@@ -1,0 +1,927 @@
+[
+  {
+    "id": "1zpresso-jx-pro",
+    "brand": "1Zpresso",
+    "model": "JX-Pro",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 48,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "12.5 microns per click (200 total clicks)",
+    "espresso_um": [
+      220,
+      380
+    ],
+    "filter_um": [
+      550,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1250
+    ],
+    "price_usd": 169,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "aeropress"
+    ]
+  },
+  {
+    "id": "1zpresso-k-ultra",
+    "brand": "1Zpresso",
+    "model": "K-Ultra",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 48,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "22 microns per click (100 clicks per rotation)",
+    "espresso_um": [
+      240,
+      400
+    ],
+    "filter_um": [
+      500,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 259,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "aeropress",
+      "french-press"
+    ]
+  },
+  {
+    "id": "1zpresso-j-ultra",
+    "brand": "1Zpresso",
+    "model": "J-Ultra",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 48,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "8.0 microns per click, 100 clicks per rotation — confirmed successor to the J-Max (J-Max moved 8.8 microns/click across 90 clicks/rotation; verified against 1Zpresso's own user manuals and multiple independent reviews, not just a retailer-redirect claim)",
+    "espresso_um": [
+      210,
+      380
+    ],
+    "filter_um": [
+      520,
+      920
+    ],
+    "coarse_um": [
+      920,
+      1250
+    ],
+    "price_usd": 249,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "enthusiast"
+    ]
+  },
+  {
+    "id": "1zpresso-zp6-special",
+    "brand": "1Zpresso",
+    "model": "ZP6 Special",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 48,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "48mm hexagonal stainless-steel burr (1Zpresso's own geometry, closer to conical than flat in practice); 22 microns per click, 90 clicks per rotation (9 numbered settings x 10 clicks) — built as the filter/pour-over specialist in the 1Zpresso line; its espresso_um range is present but narrow/secondary, not the grinder's focus, so treat it as \"can reach espresso\" rather than \"optimized for espresso\"",
+    "espresso_um": [
+      230,
+      390
+    ],
+    "filter_um": [
+      410,
+      930
+    ],
+    "coarse_um": [
+      930,
+      1250
+    ],
+    "price_usd": 219,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "filter",
+      "clarity"
+    ]
+  },
+  {
+    "id": "comandante-c40-mk4",
+    "brand": "Comandante",
+    "model": "C40 Mk4 Nitro Blade",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 39,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "~30 microns per click (Red Clix doubles resolution)",
+    "espresso_um": [
+      250,
+      400
+    ],
+    "filter_um": [
+      550,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1250
+    ],
+    "price_usd": 275,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "french-press",
+      "moka-pot"
+    ]
+  },
+  {
+    "id": "kingrinder-k6",
+    "brand": "KINGrinder",
+    "model": "K6",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 48,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "16 microns per click (60 clicks per rotation)",
+    "espresso_um": [
+      220,
+      380
+    ],
+    "filter_um": [
+      520,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1250
+    ],
+    "price_usd": 99,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "budget"
+    ]
+  },
+  {
+    "id": "timemore-sculptor-064s",
+    "brand": "Timemore",
+    "model": "Sculptor 064S",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 64,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless dial (0-6 scale)",
+    "espresso_um": [
+      200,
+      380
+    ],
+    "filter_um": [
+      500,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1200
+    ],
+    "price_usd": 499,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "single-dose"
+    ]
+  },
+  {
+    "id": "timemore-sculptor-078",
+    "brand": "Timemore",
+    "model": "Sculptor 078",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 78,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless dial tuned for filter/omni",
+    "espresso_um": [
+      280,
+      420
+    ],
+    "filter_um": [
+      480,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 599,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "batch-brew",
+      "single-dose"
+    ]
+  },
+  {
+    "id": "df64-gen-2",
+    "brand": "Turin / DF",
+    "model": "DF64 Gen 2",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 64,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless indicator ring (0-90)",
+    "espresso_um": [
+      200,
+      390
+    ],
+    "filter_um": [
+      500,
+      920
+    ],
+    "coarse_um": [
+      920,
+      1250
+    ],
+    "price_usd": 399,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "moddable"
+    ]
+  },
+  {
+    "id": "df54-v4",
+    "brand": "Turin / DF",
+    "model": "DF54 V4",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 54,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless chrome-wrapped dial with metal indicator; smaller-footprint, lower-cost sibling to the DF64 — near-zero retention without bellows. V4-specific: wider inner/outer delivery chutes than V3 to improve grounds flow and reduce clogging/static (confirmed via manufacturer + retailer listings); do not conflate with V2/V3, which lack this change",
+    "espresso_um": [
+      210,
+      390
+    ],
+    "filter_um": [
+      500,
+      930
+    ],
+    "coarse_um": [
+      930,
+      1280
+    ],
+    "price_usd": 249,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "budget-flat-burr"
+    ]
+  },
+  {
+    "id": "df83v",
+    "brand": "Turin / DF",
+    "model": "DF83V",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 83,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless dial + variable RPM (300-1600 RPM)",
+    "espresso_um": [
+      200,
+      390
+    ],
+    "filter_um": [
+      480,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 799,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "filter",
+      "variable-rpm"
+    ]
+  },
+  {
+    "id": "fellow-opus",
+    "brand": "Fellow",
+    "model": "Opus",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "Outer ring (1-11) + inner micro-ring (-2 to +2)",
+    "espresso_um": [
+      230,
+      400
+    ],
+    "filter_um": [
+      550,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1350
+    ],
+    "price_usd": 195,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "all-purpose",
+      "espresso",
+      "pour-over"
+    ]
+  },
+  {
+    "id": "fellow-ode-gen-2",
+    "brand": "Fellow",
+    "model": "Ode Brew Grinder Gen 2",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 64,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "Stepped dial (1-11 with ~31 sub-steps)",
+    "espresso_um": null,
+    "filter_um": [
+      450,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1350
+    ],
+    "price_usd": 345,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "drip",
+      "aeropress"
+    ]
+  },
+  {
+    "id": "baratza-encore-esp",
+    "brand": "Baratza",
+    "model": "Encore ESP",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "40 steps (1-20 espresso micro-steps, 21-40 coarse)",
+    "espresso_um": [
+      220,
+      400
+    ],
+    "filter_um": [
+      550,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 199,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "beginner",
+      "espresso",
+      "drip"
+    ]
+  },
+  {
+    "id": "baratza-virtuoso-plus",
+    "brand": "Baratza",
+    "model": "Virtuoso+",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "40 stepped settings + digital timer; filter-focused — multiple independent reviewers (Baratza's own retailers included) advise against it for espresso since the steps are too coarse to reliably dial in a shot",
+    "espresso_um": null,
+    "filter_um": [
+      500,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 259,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "pour-over",
+      "drip",
+      "french-press"
+    ]
+  },
+  {
+    "id": "niche-zero",
+    "brand": "Niche",
+    "model": "Zero",
+    "category": "single-dose",
+    "burr_type": "conical",
+    "burr_size_mm": 63,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless numbered collar (0-50)",
+    "espresso_um": [
+      200,
+      390
+    ],
+    "filter_um": [
+      550,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1250
+    ],
+    "price_usd": 599,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "milk-drinks",
+      "single-dose"
+    ]
+  },
+  {
+    "id": "weber-key-mk1",
+    "brand": "Weber Workshops",
+    "model": "KEY mk1",
+    "category": "single-dose",
+    "burr_type": "conical",
+    "burr_size_mm": 83,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless adjustment ring + variable RPM",
+    "espresso_um": [
+      210,
+      390
+    ],
+    "filter_um": [
+      500,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 1495,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "filter",
+      "enthusiast"
+    ]
+  },
+  {
+    "id": "mahlkonig-ek43s",
+    "brand": "Mahlkonig",
+    "model": "EK43S",
+    "category": "hopper-electric",
+    "burr_type": "flat",
+    "burr_size_mm": 98,
+    "adjustment_type": "numbered-dial",
+    "step_note": "Numbered dial (1-11)",
+    "espresso_um": [
+      220,
+      400
+    ],
+    "filter_um": [
+      480,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1400
+    ],
+    "price_usd": 2950,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "cafe",
+      "pour-over",
+      "turkish-to-cold-brew"
+    ]
+  },
+  {
+    "id": "baratza-encore",
+    "brand": "Baratza",
+    "model": "Encore",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "40 steps, coarser overall range than the Encore ESP (not espresso-capable)",
+    "espresso_um": null,
+    "filter_um": [
+      600,
+      1000
+    ],
+    "coarse_um": [
+      1000,
+      1400
+    ],
+    "price_usd": 169,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "beginner",
+      "drip",
+      "french-press"
+    ]
+  },
+  {
+    "id": "timemore-c2",
+    "brand": "Timemore",
+    "model": "C2",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 38,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "Internal stepped adjustment, no external numbered scale",
+    "espresso_um": null,
+    "filter_um": [
+      600,
+      1000
+    ],
+    "coarse_um": [
+      1000,
+      1300
+    ],
+    "price_usd": 45,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "budget",
+      "travel",
+      "pour-over"
+    ]
+  },
+  {
+    "id": "timemore-c3-esp",
+    "brand": "Timemore",
+    "model": "C3 ESP",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 38,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "S2C 660 burr set; 0.0233mm (23.3 microns) per click, 30 clicks per rotation on the internal espresso dial — corrected from an earlier 48mm estimate after checking Timemore's own published spec",
+    "espresso_um": [
+      230,
+      400
+    ],
+    "filter_um": [
+      550,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1300
+    ],
+    "price_usd": 85,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "budget",
+      "espresso",
+      "travel"
+    ]
+  },
+  {
+    "id": "eureka-mignon-specialita",
+    "brand": "Eureka",
+    "model": "Mignon Specialita",
+    "category": "hopper-electric",
+    "burr_type": "flat",
+    "burr_size_mm": 55,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless micrometric adjustment ring",
+    "espresso_um": [
+      200,
+      380
+    ],
+    "filter_um": null,
+    "coarse_um": null,
+    "price_usd": 579,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "home-cafe"
+    ]
+  },
+  {
+    "id": "eureka-mignon-zero-65",
+    "brand": "Eureka",
+    "model": "Mignon Zero 65",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 65,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless micrometric adjustment; current-generation step-up from the original (55mm) Mignon Zero, which several retailers are phasing out in favor of this model",
+    "espresso_um": [
+      205,
+      385
+    ],
+    "filter_um": null,
+    "coarse_um": null,
+    "price_usd": 479,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "single-dose"
+    ]
+  },
+  {
+    "id": "baratza-sette-270",
+    "brand": "Baratza",
+    "model": "Sette 270",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "hybrid",
+    "step_note": "31 stepped macro settings (1 fine – 31 coarse, espresso to manual brew) + a stepless micro-adjustment ring (A–I, 9 positions) within each macro step — about 270 combinations total; reclassified from \"stepless\" to a dedicated \"hybrid\" adjustment_type since it's genuinely neither pure-stepped nor pure-stepless",
+    "espresso_um": [
+      210,
+      390
+    ],
+    "filter_um": [
+      560,
+      1000
+    ],
+    "coarse_um": [
+      1000,
+      1300
+    ],
+    "price_usd": 439,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "fast-workflow"
+    ]
+  },
+  {
+    "id": "varia-vs3",
+    "brand": "Varia",
+    "model": "VS3",
+    "category": "single-dose",
+    "burr_type": "conical",
+    "burr_size_mm": 38,
+    "adjustment_type": "stepless",
+    "step_note": "Electric single-dose grinder (corrected from an earlier hand-grinder classification) with 38mm 6-core \"Supernova\" conical burrs and a stepless adjustment dial",
+    "espresso_um": [
+      210,
+      390
+    ],
+    "filter_um": [
+      500,
+      920
+    ],
+    "coarse_um": [
+      920,
+      1250
+    ],
+    "price_usd": 269,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "single-dose"
+    ]
+  },
+  {
+    "id": "kinu-m47-classic",
+    "brand": "Kinu",
+    "model": "M47 Classic",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 47,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "High-resolution stepped clicks, all-metal construction",
+    "espresso_um": [
+      220,
+      390
+    ],
+    "filter_um": [
+      520,
+      920
+    ],
+    "coarse_um": [
+      920,
+      1250
+    ],
+    "price_usd": 349,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "enthusiast"
+    ]
+  },
+  {
+    "id": "breville-smart-grinder-pro",
+    "brand": "Breville / Sage",
+    "model": "Smart Grinder Pro",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "60 stepped grind settings, Dosing IQ time-based dosing — one of the highest-volume beginner espresso/all-purpose grinders globally, so a high-traffic grind-setting lookup",
+    "espresso_um": [
+      230,
+      400
+    ],
+    "filter_um": [
+      550,
+      960
+    ],
+    "coarse_um": [
+      960,
+      1350
+    ],
+    "price_usd": 200,
+    "price_currency": "USD",
+    "price_checked": "2026-12-05",
+    "best_for": [
+      "beginner",
+      "espresso",
+      "drip",
+      "french-press"
+    ]
+  },
+  {
+    "id": "mazzer-philos",
+    "brand": "Mazzer",
+    "model": "Philos",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 64,
+    "adjustment_type": "hybrid",
+    "step_note": "Stepped + stepless micrometrical adjustment in a single mechanism (approx. 6-micron increments in stepless mode); ships with one of two interchangeable 64mm burr sets (I189D, tuned for traditional espresso, or I200D, tuned for filter clarity), with the second available as an upgrade. Reclassified to 'hybrid' for consistency with Sette 270/270Wi, which share the same macro+micro adjustment philosophy.",
+    "espresso_um": [
+      250,
+      450
+    ],
+    "filter_um": [
+      450,
+      850
+    ],
+    "coarse_um": null,
+    "price_usd": 1595,
+    "price_currency": "USD",
+    "price_checked": "2026-12-07",
+    "best_for": [
+      "single-dose",
+      "premium",
+      "espresso",
+      "filter",
+      "flat-burr-enthusiast"
+    ]
+  },
+  {
+    "id": "niche-duo",
+    "brand": "Niche",
+    "model": "Duo",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 83,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless micrometric adjustment, same mechanism family as the Niche Zero. Ships with two dedicated, quickly-interchangeable 83mm flat burr sets (one tuned for espresso, one for filter) rather than one burr covering both ranges. UK-made; US buyers should budget for import/VAT on top of list price, which has varied by retailer and burr-set configuration.",
+    "espresso_um": [
+      250,
+      450
+    ],
+    "filter_um": [
+      450,
+      900
+    ],
+    "coarse_um": null,
+    "price_usd": 799,
+    "price_currency": "USD",
+    "price_checked": "2026-12-07",
+    "best_for": [
+      "single-dose",
+      "premium",
+      "espresso",
+      "filter",
+      "flat-burr-enthusiast"
+    ]
+  },
+  {
+    "id": "baratza-sette-270wi",
+    "brand": "Baratza",
+    "model": "Sette 270Wi",
+    "category": "hopper-electric",
+    "burr_type": "conical",
+    "burr_size_mm": 40,
+    "adjustment_type": "hybrid",
+    "step_note": "Built on the same Sette 270 platform and shares its exact adjustment mechanics (31 macro settings x 9 micro positions, ~270 combinations) — the 'Wi' adds an integrated Acaia-technology scale that grinds by weight directly into a portafilter, accurate to within ~0.3g, in addition to the standard timed mode. Same adjustment_type as the base Sette 270 for consistency.",
+    "espresso_um": [
+      200,
+      400
+    ],
+    "filter_um": null,
+    "coarse_um": null,
+    "price_usd": 599.95,
+    "price_currency": "USD",
+    "price_checked": "2026-12-07",
+    "best_for": [
+      "espresso",
+      "grind-by-weight",
+      "precision",
+      "home-barista"
+    ]
+  },
+  {
+    "id": "wilfa-uniform",
+    "brand": "Wilfa",
+    "model": "Uniform",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 58,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "41 stepped grind settings via a collar around the hopper, spanning filter-focused ranges through to a coarser espresso setting; reviewers note the step size narrows precision at the fine/espresso end relative to dedicated espresso grinders. Barista-designed (with Tim Wendelboe) primarily for filter brewing; manufacturer has since released an Evo successor.",
+    "espresso_um": [
+      280,
+      450
+    ],
+    "filter_um": [
+      450,
+      1000
+    ],
+    "coarse_um": [
+      1000,
+      1200
+    ],
+    "price_usd": 299,
+    "price_currency": "USD",
+    "price_checked": "2026-12-07",
+    "best_for": [
+      "filter",
+      "pour-over",
+      "single-dose",
+      "electric"
+    ]
+  },
+  {
+    "id": "fiorenzato-pietro",
+    "brand": "Fiorenzato",
+    "model": "Pietro (Pro Brew)",
+    "category": "hand",
+    "burr_type": "flat",
+    "burr_size_mm": 58,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "Unusual vertical flat-burr orientation (most hand grinders use horizontal conical burrs) via a side-mounted folding crank; external precision dial moves in roughly 15-micron increments. M-Modal burr geometry purpose-built for filter clarity rather than espresso. Significantly heavier and slower to grind than conical hand grinders at a similar price point, per multiple reviews.",
+    "espresso_um": null,
+    "filter_um": [
+      400,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1100
+    ],
+    "price_usd": 499,
+    "price_currency": "USD",
+    "price_checked": "2026-12-07",
+    "best_for": [
+      "filter",
+      "pour-over",
+      "hand-grinder",
+      "flat-burr-enthusiast"
+    ]
+  }
+]

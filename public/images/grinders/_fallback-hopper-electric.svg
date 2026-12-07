@@ -1,0 +1,14 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="58" fill="#F4EDE1"/>
+  <g fill="none" stroke="#2B1B14" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- large bean hopper -->
+    <path d="M38 20 L82 20 L76 46 L44 46 Z"/>
+    <path d="M44 46 L50 54 L70 54 L76 46"/>
+    <!-- tall body/motor housing -->
+    <rect x="46" y="54" width="28" height="36" rx="3"/>
+    <!-- control dial -->
+    <circle cx="60" cy="68" r="5"/>
+    <!-- portafilter fork -->
+    <path d="M50 90 L46 100 L74 100 L70 90"/>
+  </g>
+</svg>
