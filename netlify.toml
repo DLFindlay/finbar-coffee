@@ -28,3 +28,17 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+
+# Common alternate spellings people type or link to
+[[redirects]]
+  from = "/ratio-calculator"
+  to = "/coffee-ratio-calculator/"
+  status = 301
+[[redirects]]
+  from = "/grind-chart"
+  to = "/grind-size-chart/"
+  status = 301
+[[redirects]]
+  from = "/grinder-comparison"
+  to = "/grinders/"
+  status = 301

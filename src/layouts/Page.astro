@@ -5,10 +5,12 @@ interface Props {
   description: string;
   eyebrow?: string;
   schema?: Record<string, unknown>[];
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage';
+  noindex?: boolean;
 }
-const { title, description, eyebrow, schema } = Astro.props;
+const { title, description, eyebrow, schema, pageType, noindex } = Astro.props;
 ---
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={schema} pageType={pageType} noindex={noindex}>
   <div class="wrap prose page">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>

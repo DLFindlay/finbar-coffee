@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GrinderFilter from '../../components/GrinderFilter.svelte';
+import ToolMeta from '../../components/ToolMeta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import PageFeedback from '../../components/PageFeedback.astro';
 import { grinders, datasetModified } from '../../lib/grinders';
 import { grinderItemList, datasetSchema, webAppSchema } from '../../lib/schema';
 
@@ -13,14 +16,19 @@ const fmt = (d?: string) =>
   title={title}
   description={description}
   schema={[
-    webAppSchema('Finbar Coffee grinder comparison', '/grinders/', description),
+    webAppSchema('Finbar Coffee grinder comparison', '/grinders/', description, [
+      'Filter by brew method, category, burr type, adjustment and price',
+      'Side-by-side comparison of up to three grinders',
+      'Dated prices',
+    ]),
     grinderItemList(grinders, 'Coffee grinders tracked by Finbar Coffee'),
-    datasetSchema({ name: 'Finbar Coffee grinder dataset', description, path: '/grinders/', modified: datasetModified }),
+    datasetSchema({ name: 'Finbar Coffee grinder dataset', description, path: '/grinders/', modified: datasetModified, size: grinders.length }),
   ]}
 >
   <div class="wrap">
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
+    <ToolMeta path="/grinders/" dataModified={datasetModified} />
     <p class="lede">
       Narrow the list by how you brew and what you want to spend, then tick up to three grinders to compare side by
       side.
@@ -55,7 +63,9 @@ const fmt = (d?: string) =>
         <a href="/guides/best-coffee-grinders/">best coffee grinders guide</a>, or
         <a href="/submit/">tell us about a grinder we are missing</a>.
       </p>
+      <PageFeedback />
     </div>
+    <RelatedLinks path="/grinders/" />
   </div>
 </Base>
 

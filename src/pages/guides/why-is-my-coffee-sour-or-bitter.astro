@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, howToSchema } from '../../lib/schema';
 
 const title = 'Why is my coffee sour or bitter? A fix-it checklist';
 const description =
@@ -22,7 +22,23 @@ const faq = [
   },
 ];
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" schema={[faqSchema(faq)]}>
+<Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'How to fix sour or bitter coffee',
+    description: 'Work through ratio, grind, brew time, water temperature, technique and beans in order.',
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    tool: ['Burr grinder', 'Kitchen scale', 'Thermometer or temperature-control kettle'],
+    steps: [
+      { name: 'Check the ratio', text: 'Make sure you are near the typical ratio for your method, such as 1:16 for pour-over.' },
+      { name: 'Adjust the grind', text: 'Sour: grind one step finer. Bitter: grind one step coarser.' },
+      { name: 'Check brew time', text: 'For a V60 aim for about 2:30 to 3:30 total. Faster and sour means finer; slower and bitter means coarser.' },
+      { name: 'Check water temperature', text: 'Use 195–205°F (90–96°C) for most hot methods.' },
+      { name: 'Improve technique', text: 'Pour in slow circles, wet all grounds during the bloom, and swirl gently to avoid channelling.' },
+      { name: 'Consider the beans', text: 'Very fresh coffee can taste sharp; old coffee tastes flat. Dark roasts want a coarser grind and cooler water.' },
+    ],
+  }),
+]}>
   <div class="summary">
     <p>
       <strong>Sour</strong> (sharp, thin, salty) usually means under-extracted: grind finer, brew longer or use hotter

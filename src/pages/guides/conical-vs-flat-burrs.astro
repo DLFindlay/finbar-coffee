@@ -40,7 +40,7 @@ const f = stat(flat);
         <tr><th scope="row">Common in</th><td>Hand grinders, budget and mid-range electrics</td><td>Mid to high-end electrics</td></tr>
         <tr><th scope="row">Speed at low RPM</th><td>Good, which is why hand grinders use them</td><td>Needs more motor power</td></tr>
         {c.n > 0 && f.n > 0 && (
-          <tr><th scope="row">In our dataset</th><td>{c.n} grinders, median {c.size} mm, median ${c.price?.toLocaleString('en-US')}</td><td>{f.n} grinders, median {f.size} mm, median ${f.price?.toLocaleString('en-US')}</td></tr>
+          <tr><th scope="row">In our dataset</th><td>{c.n} {c.n === 1 ? "grinder" : "grinders"}, median {c.size} mm, median ${c.price?.toLocaleString('en-US')}</td><td>{f.n} {f.n === 1 ? "grinder" : "grinders"}, median {f.size} mm, median ${f.price?.toLocaleString('en-US')}</td></tr>
         )}
       </tbody>
     </table>

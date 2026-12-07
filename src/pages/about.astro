@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import { AUTHORS } from '../lib/authors';
+import { personSchema } from '../lib/schema';
 import { SITE } from '../lib/site';
 const people = Object.values(AUTHORS);
 ---
@@ -8,7 +9,8 @@ const people = Object.values(AUTHORS);
   title="About Finbar Coffee"
   description="Who runs Finbar Coffee, what the site is for, and how to reach us."
   eyebrow="About"
-  schema={people.map((p) => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, worksFor: { '@type': 'Organization', name: SITE.name } }))}
+  pageType="AboutPage"
+  schema={people.map(personSchema)}
 >
   <p class="lede">
     Finbar Coffee is a reference site for dialling in: which grinder, which setting, how much coffee, how much water.

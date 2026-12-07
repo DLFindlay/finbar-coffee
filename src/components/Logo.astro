@@ -1,11 +1,11 @@
 ---
-/** Finbar Coffee mark: a precision dial with a coffee-bean needle, in the locked palette. */
-import mark from '../../public/favicon.svg?raw';
+/** Finbar Coffee mark: dial bezel with a coffee bean at its centre, vector redraw of docs/logo.png in the locked palette. */
+import mark from '../assets/logo-mark.svg?raw';
 interface Props {
   tone?: 'dark' | 'light';
   size?: number;
 }
-const { tone = 'dark', size = 40 } = Astro.props;
+const { tone = 'dark', size = 44 } = Astro.props;
 ---
 <span class={`logo logo--${tone}`}>
   <span class="logo__mark" style={`width:${size}px;height:${size}px`} aria-hidden="true" set:html={mark} />

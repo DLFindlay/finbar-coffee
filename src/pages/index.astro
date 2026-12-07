@@ -1,20 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GUIDES } from '../lib/guides';
+import { READING_LIST as GUIDES } from '../lib/pages';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
 
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
-const site = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-};
 ---
-<Base title="Dial in your grinder, ratio and brew" description={SITE.description} schema={[site]}>
+<Base title="Dial in your grinder, ratio and brew" description={SITE.description}>
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Coffee tools, checked and dated</p>
@@ -62,7 +55,7 @@ const site = {
     <h2>Guides</h2>
     <ul class="guides">
       {GUIDES.map((g) => (
-        <li><a href={g.href}>{g.title}</a><span>{g.blurb}</span></li>
+        <li><a href={g.path}>{g.title}</a><span>{g.blurb}</span></li>
       ))}
     </ul>
   </section>

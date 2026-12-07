@@ -1,0 +1,25 @@
+---
+/** EEAT line for tool pages: who maintains it, when it last changed, and the methodology link. */
+import { DEFAULT_AUTHOR } from '../lib/authors';
+import { PAGE_BY_PATH } from '../lib/pages';
+interface Props {
+  path: string;
+  dataModified?: string;
+}
+const { path, dataModified } = Astro.props;
+const meta = PAGE_BY_PATH[path];
+const modified = [meta?.modified, dataModified].filter(Boolean).sort().at(-1);
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<p class="toolmeta">
+  Maintained by <a href={`/about/#${DEFAULT_AUTHOR.id}`}>{DEFAULT_AUTHOR.name}</a>
+  {modified && <> · Updated <time datetime={modified}>{fmt(modified)}</time></>}
+  · <a href="/how-we-test/">How we test</a>
+</p>
+<style>
+  .toolmeta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: -0.25rem 0 1.5rem;
+  }
+</style>

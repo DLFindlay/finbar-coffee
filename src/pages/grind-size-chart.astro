@@ -5,7 +5,7 @@ import GrindConverter from '../components/GrindConverter.svelte';
 import GrindSpectrum from '../components/GrindSpectrum.astro';
 import Faq from '../components/Faq.astro';
 import { grinders, datasetModified } from '../lib/grinders';
-import { faqSchema, datasetSchema, webAppSchema } from '../lib/schema';
+import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../lib/schema';
 
 const title = 'Grind size chart for every brew method';
 const description =
@@ -39,12 +39,29 @@ const faq = [
   wide
   schema={[
     faqSchema(faq),
-    webAppSchema('Finbar Coffee grind size chart and converter', '/grind-size-chart/', description),
+    webAppSchema('Finbar Coffee grind size chart and converter', '/grind-size-chart/', description, [
+      'Grind size, particle size, ratio, temperature and time for 7 brew methods',
+      'Grinder-to-grinder setting converter',
+      'US customary and metric units',
+    ]),
+    howToSchema({
+      name: 'How to find the right grind size',
+      description: 'Dial in grind size for any brew method by starting mid-range and adjusting by taste.',
+      path: '/grind-size-chart/',
+      tool: ['Burr grinder', 'Kitchen scale'],
+      steps: [
+        { name: 'Find your method', text: 'Look up your brew method in the chart and note its grind description and approximate particle size.' },
+        { name: 'Start mid-range', text: 'Set your grinder near the middle of its range for that method; the converter shows where that sits on your grinder.' },
+        { name: 'Fix the ratio', text: 'Keep the coffee-to-water ratio the same while you adjust grind, so you change one thing at a time.' },
+        { name: 'Taste and adjust', text: 'If the cup is sour, grind one step finer. If it is bitter, grind one step coarser. Repeat until balanced.' },
+      ],
+    }),
     datasetSchema({
       name: 'Coffee grinder micron ranges by brew band',
       description: `Espresso, filter and coarse micron ranges for ${grinders.length} coffee grinders, with burr type, burr size, adjustment mechanism and dated prices.`,
       path: '/grind-size-chart/',
       modified: datasetModified,
+      size: grinders.length,
     }),
   ]}
 >

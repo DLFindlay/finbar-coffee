@@ -2,8 +2,11 @@
 import Base from '../layouts/Base.astro';
 import RatioCalculator from '../components/RatioCalculator.svelte';
 import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
 import { BREW_METHODS, SOURCES } from '../lib/brew-methods';
-import { faqSchema, webAppSchema } from '../lib/schema';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
 
 const title = 'Coffee to water ratio calculator';
 const description =
@@ -32,10 +35,39 @@ const faq = [
   },
 ];
 ---
-<Base title={title} description={description} schema={[webAppSchema('Finbar Coffee ratio calculator', '/coffee-ratio-calculator/', description), faqSchema(faq)]}>
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee ratio calculator', '/coffee-ratio-calculator/', description, [
+      'Solve for coffee, water or ratio',
+      'Presets for 7 brew methods',
+      'US customary and metric units',
+      'Water temperature and brew time per method',
+      'Shareable recipe links',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to work out how much coffee to use',
+      description: 'Use a coffee-to-water ratio to calculate the coffee dose for any amount of water.',
+      path: '/coffee-ratio-calculator/',
+      totalTime: 'PT1M',
+      supply: ['Whole-bean coffee', 'Water'],
+      tool: ['Kitchen scale', 'Burr grinder'],
+      steps: [
+        { name: 'Choose a ratio', text: 'Pick a ratio for your brew method, for example 1:16 for pour-over or 1:15 for French press.' },
+        { name: 'Decide how much water', text: 'Measure the water you want to brew with, by weight or volume (1 ml of water weighs about 1 g).' },
+        { name: 'Divide water by the ratio', text: 'Divide the water by the ratio number to get the coffee dose: 320 g of water ÷ 16 = 20 g of coffee.' },
+        { name: 'Adjust by taste', text: 'If the cup is too weak use a lower ratio number; if it is sour or bitter, change the grind instead.' },
+      ],
+    }),
+  ]}
+>
   <div class="wrap">
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
+    <ToolMeta path="/coffee-ratio-calculator/" />
     <p class="lede">
       Pick a brew method, then change any one number: coffee, ratio or water. The other two follow.
     </p>
@@ -90,6 +122,8 @@ const faq = [
       </p>
 
       <Faq items={faq} />
+      <PageFeedback />
     </div>
+    <RelatedLinks path="/coffee-ratio-calculator/" />
   </div>
 </Base>

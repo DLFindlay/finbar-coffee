@@ -1,12 +1,16 @@
 ---
 import Base from './Base.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
 import { AUTHORS, DEFAULT_AUTHOR } from '../lib/authors';
-import { SITE } from '../lib/site';
+import { PAGE_BY_PATH, ogSlug } from '../lib/pages';
+import { articleSchema } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
-  published: string; // YYYY-MM-DD
+  /** Defaults to the page registry (src/lib/pages.ts). */
+  published?: string; // YYYY-MM-DD
   updated?: string;
   author?: string;
   eyebrow?: string;
@@ -15,27 +19,18 @@ interface Props {
   wide?: boolean;
 }
 
-const { title, description, published, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } =
-  Astro.props;
+const { title, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } = Astro.props;
+const path = Astro.url.pathname;
+const meta = PAGE_BY_PATH[path];
+const published = Astro.props.published ?? meta?.published ?? '2026-12-07';
 const author = (authorId && AUTHORS[authorId]) || DEFAULT_AUTHOR;
-const modified = updated ?? published;
+const modified = [updated, meta?.modified, published].filter((d): d is string => Boolean(d)).sort().at(-1)!;
 const fmt = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const url = new URL(Astro.url.pathname, Astro.site).href;
-
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: title,
-  description,
-  datePublished: published,
-  dateModified: modified,
-  mainEntityOfPage: url,
-  author: { '@type': 'Person', name: author.name, url: `${SITE.url}/about/#${author.id}` },
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-};
+const image = new URL(`/og/${ogSlug(path)}.png`, Astro.site).href;
+const article = articleSchema({ path, title, description, published, modified, author, image, section: eyebrow });
 ---
-<Base title={title} description={description} schema={[articleSchema, ...schema]} ogType="article">
+<Base title={title} description={description} schema={[article, ...schema]} ogType="article">
   <article class:list={['wrap', 'article', { 'article--wide': wide }]}>
     <header class="article__head">
       <p class="eyebrow">{eyebrow}</p>
@@ -52,6 +47,10 @@ const articleSchema = {
     </header>
     <div class="article__body">
       <slot />
+    </div>
+    <div class="article__foot">
+      <PageFeedback />
+      <RelatedLinks path={path} />
     </div>
     <footer class="article__foot note">
       Links to retailers may be affiliate links. They never change what we recommend.

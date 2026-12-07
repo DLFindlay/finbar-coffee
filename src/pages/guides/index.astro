@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { GUIDES } from '../../lib/guides';
+import { READING_LIST as GUIDES } from '../../lib/pages';
+import { pageItemList } from '../../lib/schema';
 ---
-<Base title="Coffee guides" description="Plain, sourced guides to grind size, brew ratios, burr types and choosing a coffee grinder.">
+<Base title="Coffee guides" description="Plain, sourced guides to grind size, brew ratios, burr types and choosing a coffee grinder." pageType="CollectionPage" schema={[pageItemList('Finbar Coffee guides', GUIDES)]}>
   <div class="wrap">
     <p class="eyebrow">Guides</p>
     <h1>Coffee guides</h1>
@@ -10,7 +11,7 @@ import { GUIDES } from '../../lib/guides';
     <ul class="guides">
       {GUIDES.map((g) => (
         <li class="card">
-          <h2><a href={g.href}>{g.title}</a></h2>
+          <h2><a href={g.path}>{g.title}</a></h2>
           <p>{g.blurb}</p>
         </li>
       ))}

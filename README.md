@@ -53,6 +53,7 @@ create a **Custom Event trigger** plus a **GA4 Event tag** in GTM:
 | `grind_chart_method_select` | `method`, `unit_system` |
 | `grind_converter_use` (debounced) | `from_grinder`, `band`, `position`, `microns`, `matches` |
 | `submission_form_sent` / `submission_form_error` | `submission_type` |
+| `page_feedback` | `helpful` (yes/no), `page_path` |
 
 No privacy-first analytics (Plausible/Fathom) is wired yet. When one is chosen, forward events from `src/lib/track.ts`.
 
@@ -78,7 +79,8 @@ npm run build && netlify deploy --dir=dist
 netlify deploy --dir=dist --prod
 ```
 
-Run the last command only after checking the draft URL. `netlify.toml` holds the build settings, cache headers and the `/calc` → calculator redirect.
+Run the last command only after checking the draft URL. After each production deploy, ping search engines with `npm run indexnow`
+(IndexNow: Bing and other participating engines; the key file is `public/<key>.txt` and must be live). `netlify.toml` holds the build settings, cache headers and the `/calc` → calculator redirect.
 
 ## URLs
 
@@ -90,3 +92,15 @@ Run the last command only after checking the draft URL. `netlify.toml` holds the
 | `/guides/…` | Cornerstone guides |
 | `/about/`, `/how-we-test/`, `/submit/` | Masthead, methodology, contributions |
 | `/privacy/`, `/terms/`, `/affiliate-disclosure/` | Legal (verbatim from STRATEGY.md) |
+
+## SEO and AI-search plumbing
+
+- **Page registry** `src/lib/pages.ts`: one row per page (title, section, dates, related links). Drives breadcrumbs,
+  sitemap `<lastmod>`, `/rss.xml`, `/llms.txt`, related-content cards and the `/og/*.png` share images. Add a row
+  for every new page and bump `modified` when its content changes.
+- **Structured data**: every page emits a linked JSON-LD graph (Organization, WebSite, WebPage, BreadcrumbList);
+  pages add Article, FAQPage, HowTo, WebApplication, Dataset, ItemList/Product and Person as relevant
+  (`src/lib/schema.ts`). No Review/AggregateRating until real reviews exist.
+- **Crawlers**: `public/robots.txt` allows search and AI answer/citation bots and blocks AI training bots.
+- **Logo**: `src/assets/logo-mark.svg` is the vector master (redrawn from `docs/logo.png` in the locked palette);
+  `public/favicon.svg` is a simplified small-size version. PNG icons in `public/` and `public/icons/` were rendered from it.
