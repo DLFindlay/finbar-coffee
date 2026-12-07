@@ -1,24 +1,40 @@
 ---
 /**
- * Cookie consent (UK GDPR / PECR, EU GDPR / ePrivacy). Google Tag Manager, and therefore GA4, is never
- * injected until the visitor accepts; see the consent loader in Base.astro. Rejecting (or ignoring the
- * banner) leaves the site fully working with no analytics. Choice is stored for 6 months, then re-asked.
- * "Cookie settings" in the footer reopens this banner.
+ * Cookie consent (UK GDPR / PECR, EU GDPR / ePrivacy; also satisfies Google's EU User Consent Policy for
+ * AdSense). Google Tag Manager/GA4, and — once PUBLIC_ADS_ENABLED + PUBLIC_ADSENSE_CLIENT are set,
+ * AdSense — are never injected until the visitor accepts; see the consent loader in Base.astro.
+ * Rejecting (or ignoring the banner) leaves the site fully working with no analytics and no
+ * personalized/ad cookies. Choice is stored for 6 months, then re-asked. "Cookie settings" in the
+ * footer reopens this banner. Copy adapts automatically once ads go live (PUBLIC_ADS_ENABLED=true).
  */
+const adsLive = import.meta.env.PUBLIC_ADS_ENABLED === 'true' && !!import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
 <section class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-desc" hidden>
   <div class="consent__inner">
     <div class="consent__text">
-      <h2 id="consent-title">Can we use analytics cookies?</h2>
+      <h2 id="consent-title">{adsLive ? 'Can we use analytics and ad cookies?' : 'Can we use analytics cookies?'}</h2>
       <p id="consent-desc">
-        We’d like to use Google Analytics cookies to see which tools and guides people use, so we can improve them.
-        No advertising cookies, ever. Everything on the site works either way, and you can change your mind in
-        <em>Cookie settings</em> at the bottom of any page. <a href="/privacy/">Privacy policy</a>.
+        {adsLive ? (
+          <>
+            We’d like to use Google Analytics to see which tools and guides people use, and Google AdSense to show
+            ads that help fund the site. Rejecting still shows ads, just not personalized to you. Everything on the
+            site works either way, and you can change your mind in <em>Cookie settings</em> at the bottom of any
+            page. <a href="/privacy/">Privacy policy</a>.
+          </>
+        ) : (
+          <>
+            We’d like to use Google Analytics cookies to see which tools and guides people use, so we can improve
+            them. No advertising cookies, ever. Everything on the site works either way, and you can change your
+            mind in <em>Cookie settings</em> at the bottom of any page. <a href="/privacy/">Privacy policy</a>.
+          </>
+        )}
       </p>
     </div>
     <div class="consent__actions">
       <button type="button" class="consent__btn" data-consent="denied">Reject</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept analytics</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">
+        {adsLive ? 'Accept all' : 'Accept analytics'}
+      </button>
     </div>
   </div>
 </section>
@@ -59,11 +75,19 @@
       box.hidden = true;
       if (choice === 'granted') {
         window.finbarLoadGTM && window.finbarLoadGTM();
+        window.finbarLoadAds && window.finbarLoadAds();
       } else {
-        if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        if (window.gtag) {
+          window.gtag('consent', 'update', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+        }
         clearGaCookies();
-        // GTM can't be unloaded from a running page; reload so nothing keeps measuring.
-        if (previous === 'granted' || window.__gtmLoaded) location.reload();
+        // GTM/AdSense can't be unloaded from a running page; reload so nothing keeps measuring/serving.
+        if (previous === 'granted' || window.__gtmLoaded || window.__adsLoaded) location.reload();
       }
     }
 

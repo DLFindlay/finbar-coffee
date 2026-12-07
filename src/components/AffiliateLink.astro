@@ -24,6 +24,7 @@ const props = Astro.props as Props;
 
 let href: string | undefined;
 let store: string | undefined;
+let price: string | undefined;
 let offersJson: string | undefined;
 let hidden = false;
 if (props.href) {
@@ -35,6 +36,7 @@ if (props.href) {
   if (first) {
     href = first.href;
     store = first.store;
+    price = first.price;
     hidden = !offers[DEFAULT_REGION];
     offersJson = JSON.stringify(offers);
   }
@@ -55,14 +57,14 @@ if (show) Astro.locals.affiliateMarked = true;
       data-product={props.product}
       data-region={offersJson ? DEFAULT_REGION : undefined}
       data-offers={offersJson}
-    >{hasSlot ? <slot /> : <span data-aff-store>{store}</span>}<span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
+    >{hasSlot ? <slot /> : <span data-aff-store>{store}</span>}<span class="aff__price" data-aff-price hidden={!price}>{price ? ` ${price}` : ''}</span><span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
   </span>
 )}
 <script>
   import { track } from '../lib/track';
   import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
 
-  type Offer = { href: string; store: string };
+  type Offer = { href: string; store: string; price?: string };
   function apply(region: RegionId) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-offers]').forEach((a) => {
       const offers = JSON.parse(a.dataset.offers!) as Partial<Record<RegionId, Offer>>;
@@ -75,6 +77,11 @@ if (show) Astro.locals.affiliateMarked = true;
       a.dataset.region = region;
       const label = a.querySelector('[data-aff-store]');
       if (label && label.textContent !== o.store) label.textContent = o.store;
+      const priceEl = a.querySelector('[data-aff-price]');
+      if (priceEl) {
+        if (o.price) priceEl.textContent = ' ' + o.price;
+        priceEl.toggleAttribute('hidden', !o.price);
+      }
     });
   }
   if (document.querySelector('a[data-offers]')) {
@@ -99,6 +106,13 @@ if (show) Astro.locals.affiliateMarked = true;
   .aff__arrow {
     font-size: 0.8em;
     margin-left: 0.1em;
+  }
+  .aff__price {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+  .aff__price[hidden] {
+    display: none;
   }
   .aff__mark {
     font-size: 0.75em;

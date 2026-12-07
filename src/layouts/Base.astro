@@ -47,11 +47,14 @@ const year = new Date().getFullYear();
 <html lang="en">
   <head>
     <!--
-      Consent-gated Google Tag Manager (GA4 G-SWQV35H37Y fires inside the container).
-      Nothing from googletagmanager.com loads, and no cookie is set, until the visitor accepts analytics
-      in the consent banner. Consent Mode v2 defaults are all "denied" as a second safeguard.
+      Consent-gated Google Tag Manager (GA4 G-SWQV35H37Y fires inside the container) and, once
+      PUBLIC_ADS_ENABLED + PUBLIC_ADSENSE_CLIENT are set, consent-gated AdSense. Nothing from
+      googletagmanager.com or googlesyndication.com loads, and no ad/analytics cookie is set, until the
+      visitor accepts in the consent banner (src/components/ConsentBanner.astro). Consent Mode v2
+      defaults are all "denied" as a second safeguard, satisfying Google's EU User Consent Policy for
+      AdSense without a separate certified-CMP integration.
     -->
-    <script is:inline define:vars={{ gtmId }}>
+    <script is:inline define:vars={{ gtmId, adsenseClient: import.meta.env.PUBLIC_ADSENSE_CLIENT || '', adsEnabled: import.meta.env.PUBLIC_ADS_ENABLED === 'true' }}>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag(){ dataLayer.push(arguments); };
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
@@ -66,13 +69,27 @@ const year = new Date().getFullYear();
         s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
         document.head.appendChild(s);
       };
+      window.finbarLoadAds = function () {
+        if (window.__adsLoaded || !adsEnabled || !adsenseClient) return;
+        window.__adsLoaded = true;
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + adsenseClient;
+        s.crossOrigin = 'anonymous';
+        document.head.appendChild(s);
+      };
       try {
         var c = JSON.parse(localStorage.getItem('finbar:consent') || 'null');
-        if (c && c.choice === 'granted' && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182) window.finbarLoadGTM();
+        if (c && c.choice === 'granted' && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182) {
+          window.finbarLoadGTM();
+          window.finbarLoadAds();
+        }
       } catch (e) {}
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="APwyWd43XRvVNtiQ0yIxovQz7B_B-96mUw8B7WjMLfA" />
     <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
