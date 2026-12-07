@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import CostPerCupCalculator from '../components/CostPerCupCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import { BREW_METHODS, doseForOneServingG } from '../lib/brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+
+const title = 'Coffee cost per cup calculator';
+const description =
+  'Work out what each cup of coffee really costs from the bag price and weight, and compare two bags side by side per cup and per 100 g.';
+
+const faq = [
+  {
+    q: 'How do I work out the cost of a cup of coffee?',
+    a: 'Divide the bag price by its weight to get the price per gram, then multiply by the coffee you use per cup. A $18, 12 oz (340 g) bag brewed at 20 g a cup costs about $1.06 a cup.',
+  },
+  {
+    q: 'Is a bigger bag of coffee always better value?',
+    a: 'Usually per gram, but not always, and value only counts if you finish the bag while it still tastes good. Compare per 100 g (or per pound) rather than by sticker price; the calculator does both at once.',
+  },
+  {
+    q: 'How many cups are in a 12 oz bag of coffee?',
+    a: 'At 20 g a cup, a common pour-over dose, a 12 oz (340 g) bag makes about 17 cups. At the drip-machine dose of roughly 14 g per mug, it makes about 24.',
+  },
+  {
+    q: 'Does grinding at home save money?',
+    a: 'Whole beans and pre-ground coffee usually cost about the same per gram. The saving from a grinder is in flavour, and in not wasting stale coffee, rather than in price.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee cost per cup calculator', '/cost-per-cup-calculator/', description, [
+      'Cost per cup from bag price, bag weight and dose',
+      'Cost per 100 g and per pound',
+      'Two bags compared side by side',
+      'Dose presets for 7 brew methods',
+      'US customary and metric units',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to work out what a cup of coffee costs',
+      description: 'Turn a bag price into a cost per cup using the bag weight and your dose.',
+      path: '/cost-per-cup-calculator/',
+      totalTime: 'PT1M',
+      tool: ['Kitchen scale'],
+      steps: [
+        { name: 'Find the price per gram', text: 'Divide the bag price by the bag weight in grams (12 oz is 340 g; 2 lb is 907 g).' },
+        { name: 'Weigh your dose', text: 'Weigh the coffee you use for one cup, for example 20 g for a pour-over.' },
+        { name: 'Multiply', text: 'Multiply the price per gram by your dose to get the cost per cup.' },
+        { name: 'Compare per 100 g', text: 'To compare two bags fairly, multiply each price per gram by 100.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/cost-per-cup-calculator/" />
+    <p class="lede">Enter two bags and how much coffee you use per cup. Cost per cup and per 100 g update as you type.</p>
+
+    <CostPerCupCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> cost per cup = bag price ÷ bag weight × coffee per cup. An $18, 12 oz (340 g)
+          bag at 20 g a cup is about $1.06 a cup, or $5.29 per 100 g.
+        </p>
+      </div>
+
+      <h2>Coffee per cup by brew method</h2>
+      <p>The dose presets come from the same defaults as our <a href="/coffee-ratio-calculator/">coffee ratio calculator</a>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Coffee per cup</th><th scope="col">Cups from a 12 oz bag</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => {
+              const g = doseForOneServingG(m);
+              return (
+                <tr>
+                  <th scope="row">{m.name}</th>
+                  <td>{Math.round(g * 10) / 10} g ({(g / 28.3495).toFixed(2)} oz){m.servings ? ' per mug' : ''}</td>
+                  <td>{Math.floor(340 / g)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Cold brew uses a lot of coffee per batch because it’s a concentrate you dilute later; one batch makes several glasses.</p>
+
+      <h2>Making your coffee cheaper without making it worse</h2>
+      <p>
+        The dose is the number that moves cost per cup most. Most people who weigh their coffee for the first time find
+        they were using more than they needed, because scoops vary. Dial in the ratio first, then the grind: a cup
+        brewed at 1:17 uses about 6% less coffee than one at 1:16, and with a well-adjusted grind many people can’t
+        taste the difference.
+      </p>
+      <p>
+        Freshness matters more than bag size. A 2 lb bag is cheaper per gram, but whole beans start to lose aroma a few
+        weeks after opening. If a big bag takes you two months to finish, the last cups may not be worth the saving.
+      </p>
+      <p>
+        If you’re pricing up a grinder too, our <a href="/guides/best-coffee-grinders/">best coffee grinders guide</a>
+        lists dated prices for every pick, from budget hand grinders up.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+    </div>
+    <RelatedLinks path="/cost-per-cup-calculator/" />
+  </div>
+</Base>

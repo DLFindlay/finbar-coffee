@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import SubmitForm from '../components/SubmitForm.svelte';
+import { SITE } from '../lib/site';
+const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID;
+if (!formspreeId) console.warn('[finbar] PUBLIC_FORMSPREE_ID is not set — /submit/ will show an email fallback instead of the form.');
+---
+<Page
+  title="Write for us, or send a correction"
+  description="Pitch a guest article, send grinder data, or flag a mistake on Finbar Coffee."
+  eyebrow="Contribute"
+  pageType="ContactPage"
+>
+  <p class="lede">
+    Finbar Coffee is written by a small group of named contributors, and the grinder data improves every time a reader
+    flags something. Both kinds of help start here.
+  </p>
+  <h2>What we look for in a pitch</h2>
+  <ul>
+    <li>First-hand experience: gear you own, methods you brew every day, work behind a bar or a roaster.</li>
+    <li>Specific, checkable claims with named sources. “Studies show” without a link won’t get through editing.</li>
+    <li>Your own voice. Accepted contributors get a byline and an author bio on our <a href="/about/">masthead</a>.</li>
+  </ul>
+  <p class="small muted">
+    Every submission goes through the same fact-check and editing as our own articles. Affiliate links in guest posts
+    follow our <a href="/affiliate-disclosure/">disclosure rules</a> with no exceptions.
+  </p>
+
+  {formspreeId ? (
+    <SubmitForm client:visible formspreeId={formspreeId} email={SITE.email} />
+  ) : (
+    <div class="card">
+      <p><strong>Email us your pitch or correction</strong> at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Include your name, the page or grinder it concerns, and a source if you have one.</p>
+    </div>
+  )}
+</Page>

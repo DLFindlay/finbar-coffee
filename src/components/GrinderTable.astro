@@ -1,0 +1,69 @@
+---
+/** Static (zero-JS) grinder table for articles. Always fed from lib/grinders, never hand-typed. */
+import type { Grinder } from '../lib/grinder-schema';
+import { displayName, iconFor } from '../lib/grinders';
+interface Props {
+  list: Grinder[];
+  caption?: string;
+  empty?: string;
+}
+const { list, caption, empty = 'No grinders in the current dataset match this group yet.' } = Astro.props;
+const LABEL: Record<string, string> = {
+  hand: 'Hand',
+  'single-dose': 'Single-dose',
+  'hopper-electric': 'Hopper electric',
+  stepless: 'Stepless',
+  'stepped-clicks': 'Stepped',
+  'numbered-dial': 'Numbered dial',
+  hybrid: 'Hybrid',
+};
+const money = (g: Grinder) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
+const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
+---
+{list.length === 0 ? (
+  <p class="note">{empty}</p>
+) : (
+  <div class="table-scroll full">
+    <table>
+      {caption && <caption>{caption}</caption>}
+      <thead>
+        <tr>
+          <th scope="col">Grinder</th>
+          <th scope="col">Price</th>
+          <th scope="col">Type</th>
+          <th scope="col">Burrs</th>
+          <th scope="col">Espresso µm</th>
+          <th scope="col">Filter µm</th>
+          <th scope="col">Coarse µm</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((g) => (
+          <tr>
+            <th scope="row" class="gt-name"><img src={iconFor(g)} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
+            <td>{money(g)}</td>
+            <td>{LABEL[g.category]} · {LABEL[g.adjustment_type]}</td>
+            <td>{g.burr_size_mm} mm {g.burr_type}</td>
+            <td>{um(g.espresso_um)}</td>
+            <td>{um(g.filter_um)}</td>
+            <td>{um(g.coarse_um)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .gt-name {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-width: 13rem;
+  }
+  .gt-name img {
+    flex: none;
+    border-radius: 50%;
+  }
+</style>

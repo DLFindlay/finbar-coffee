@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import ColdBrewDilution from '../components/ColdBrewDilution.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import { METHOD_BY_ID } from '../lib/brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+
+const cb = METHOD_BY_ID['cold-brew'];
+const title = 'Cold brew concentrate dilution calculator';
+const description =
+  'How much water or milk to add to cold brew concentrate, how many glasses it makes, and how strong the result is compared with hot coffee.';
+
+const faq = [
+  {
+    q: 'How much water do you add to cold brew concentrate?',
+    a: `Start with equal parts: 1 part concentrate to 1 part water or milk. That suits a concentrate brewed around 1:${cb.ratio.default}. If your concentrate was brewed weaker (1:10 or more), dilute less, around 1 : ½; if you pour over a lot of ice, dilute less too, because the ice melts into the glass.`,
+  },
+  {
+    q: 'How many servings does a quart of cold brew concentrate make?',
+    a: 'A quart (32 fl oz, about 950 ml) of concentrate diluted 1:1 makes 64 fl oz of cold brew: eight 8 fl oz glasses, or about five 12 fl oz ones before ice.',
+  },
+  {
+    q: 'Can I dilute cold brew concentrate with milk?',
+    a: 'Yes. Milk or a plant milk dilutes the concentrate in exactly the same proportions as water; the calculator just changes the label. Many people go a little stronger with milk so the coffee still comes through.',
+  },
+  {
+    q: 'What does the “equivalent strength” number mean?',
+    a: 'It compares how much coffee ends up in each glass with a hot-brewed cup. After dilution, a 1:8 concentrate cut 1:1 holds about as much coffee per ounce as hot coffee brewed at 1:14, a little stronger than typical drip (1:15–1:18). Extraction differs between hot and cold brewing, so treat it as a guide, not a taste match.',
+  },
+  {
+    q: 'How long does diluted cold brew keep?',
+    a: 'Undiluted concentrate keeps best: covered in the fridge, most people use it within about a week. Dilute only what you’ll drink that day, especially with milk.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee cold brew dilution calculator', '/cold-brew-dilution-calculator/', description, [
+      'Water or milk to add for any dilution ratio',
+      'Servings for any glass size',
+      'Solve backwards from a target strength',
+      'Strength compared with hot-brewed coffee',
+      'US customary and metric units',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to dilute cold brew concentrate',
+      description: 'Turn cold brew concentrate into drinkable cold brew at the strength you want.',
+      path: '/cold-brew-dilution-calculator/',
+      totalTime: 'PT2M',
+      supply: ['Cold brew concentrate', 'Water or milk', 'Ice'],
+      steps: [
+        { name: 'Measure the concentrate', text: 'Measure how much concentrate you want to use, in fluid ounces or millilitres.' },
+        { name: 'Pick a dilution', text: 'Start at 1:1, one part water or milk for each part concentrate; use less for a weaker concentrate or lots of ice.' },
+        { name: 'Add the water or milk', text: 'Multiply the concentrate by the dilution number and add that much water or milk.' },
+        { name: 'Pour over ice and taste', text: 'Serve over ice, then adjust the dilution next time if it is too strong or too weak.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/cold-brew-dilution-calculator/" />
+    <p class="lede">
+      Already made your concentrate? Enter how much you have and how strong you like it; the water or milk to add and
+      the number of glasses update as you type.
+    </p>
+
+    <ColdBrewDilution client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> dilute cold brew concentrate 1:1, one part water or milk to one part
+          concentrate, then pour over ice. A quart (32 fl oz) of concentrate becomes 64 fl oz of cold brew, about eight
+          8 fl oz glasses.
+        </p>
+      </div>
+
+      <h2>Making the concentrate first?</h2>
+      <p>
+        This tool starts from a finished concentrate. To work out how much coffee and water to steep in the first place,
+        use the <a href="/coffee-ratio-calculator/?method=cold-brew">ratio calculator’s cold brew setting</a>: our
+        default is 1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} is the usual range), steeped {cb.time} with an
+        {cb.grindLabel.toLowerCase()} grind. The <a href="/grind-size-chart/">grind size chart</a> shows where that sits
+        on your grinder.
+      </p>
+
+      <h2>Choosing a dilution</h2>
+      <ul>
+        <li><strong>1 : ½ (strong):</strong> for a weaker concentrate, a glass packed with ice, or milk drinks.</li>
+        <li><strong>1 : 1 (classic):</strong> the usual starting point for a concentrate brewed around 1:{cb.ratio.default}.</li>
+        <li><strong>1 : 1½ to 1 : 2 (lighter):</strong> for a strong concentrate (1:4 to 1:6), or if you like it mellow.</li>
+      </ul>
+      <p>
+        The strength figure in the calculator shows what your glass compares to in hot coffee terms, so you can match a
+        drip cup you already like. Change one thing at a time: if a glass tastes thin, dilute less before you change the
+        recipe. If it tastes sour or flat rather than weak, the concentrate itself needs work; our
+        <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour or bitter checklist</a> covers grind and steep time.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+    </div>
+    <RelatedLinks path="/cold-brew-dilution-calculator/" />
+  </div>
+</Base>

@@ -1,0 +1,64 @@
+---
+/** "Where next" cards from the page registry: keeps readers moving between tools and guides. */
+import { PAGE_BY_PATH, isLive } from '../lib/pages';
+interface Props {
+  path: string;
+  heading?: string;
+}
+const { path, heading = 'Where to next' } = Astro.props;
+const items = (PAGE_BY_PATH[path]?.related ?? []).filter((p) => isLive(p)).map((p) => PAGE_BY_PATH[p]).filter(Boolean);
+---
+{items.length > 0 && (
+  <aside class="related" aria-labelledby="related-h">
+    <h2 id="related-h">{heading}</h2>
+    <ul>
+      {items.map((p) => (
+        <li class="card">
+          <span class="eyebrow">{p.section === 'tool' ? 'Tool' : 'Guide'}</span>
+          <a href={p.path}>{p.title}</a>
+          {p.blurb && <p>{p.blurb}</p>}
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+<style>
+  .related {
+    margin-top: 3rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  li {
+    padding: 1.1rem 1.2rem;
+  }
+  .eyebrow {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  a {
+    font: 600 1.1rem/1.25 var(--font-serif);
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li {
+    position: relative;
+  }
+  li:hover a {
+    color: var(--terracotta);
+  }
+  p {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>

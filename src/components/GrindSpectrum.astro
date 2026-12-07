@@ -1,0 +1,51 @@
+---
+/** SVG grind-size spectrum built from the brew-method reference values (no image files). */
+import { BREW_METHODS } from '../lib/brew-methods';
+const MAX = 1500;
+const W = 720;
+const left = 190;
+const rowH = 30;
+const x = (um: number) => left + (um / MAX) * (W - left - 16);
+const H = BREW_METHODS.length * rowH + 40;
+const ticks = [0, 250, 500, 750, 1000, 1250, 1500];
+---
+<figure class="spectrum full">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="spectrum-title spectrum-desc">
+    <title id="spectrum-title">Approximate grind size by brew method</title>
+    <desc id="spectrum-desc">
+      {BREW_METHODS.map((m) => `${m.name}: ${m.micron.min} to ${m.micron.max} microns`).join('; ')}.
+    </desc>
+    {ticks.map((t) => (
+      <g>
+        <line x1={x(t)} x2={x(t)} y1="8" y2={H - 26} stroke="#D9CCB8" stroke-dasharray="2 4" />
+        <text x={x(t)} y={H - 8} text-anchor="middle" font-size="12" fill="#6B5F53">{t}</text>
+      </g>
+    ))}
+    {BREW_METHODS.map((m, i) => (
+      <g>
+        <text x={left - 12} y={i * rowH + 27} text-anchor="end" font-size="13" fill="#2B1B14">{m.name.replace(/ \(.*\)/, '')}</text>
+        <rect x={x(m.micron.min)} y={i * rowH + 13} width={x(m.micron.max) - x(m.micron.min)} height="18" rx="9"
+          fill={m.band === 'espresso' ? '#2B1B14' : m.band === 'filter' ? '#B5542D' : '#8F4021'} opacity={m.band === 'coarse' ? 0.75 : 1} />
+      </g>
+    ))}
+  </svg>
+  <figcaption class="small muted">Approximate particle size in microns (µm). Fine on the left, coarse on the right.</figcaption>
+</figure>
+
+<style>
+  .spectrum {
+    margin: 1.5rem 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+  figcaption {
+    margin-top: 0.5rem;
+  }
+</style>

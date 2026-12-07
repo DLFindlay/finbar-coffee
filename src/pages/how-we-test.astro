@@ -1,0 +1,82 @@
+---
+import Page from '../layouts/Page.astro';
+import { grinders, datasetModified } from '../lib/grinders';
+---
+<Page
+  title="How we test and where our numbers come from"
+  description="How Finbar Coffee builds and checks its grinder dataset, what our micron ranges do and don't mean, how we handle corrections, and how we use AI."
+  eyebrow="Methodology"
+>
+  <p class="lede">
+    Every number on this site should be traceable: where it came from, when it was last checked and how sure we are of
+    it. This page explains how that works, including the limits.
+  </p>
+
+  <h2 id="dataset">The grinder dataset</h2>
+  <p>
+    All grinder information on the site comes from one file, our grinder dataset{grinders.length > 0 && <> ({grinders.length} grinders)</>}.
+    The comparison tool, the grind size chart, the converter and every grinder table in our guides read from that file
+    directly. No page has its own hand-typed copy of a grinder’s specs, so a correction made once shows up everywhere.
+  </p>
+  <p>Before a grinder is added, we confirm its burr size, burr type, adjustment mechanism and price against at least two independent sources: the manufacturer’s own page plus one retailer, or two independent retailers. A grinder we cannot verify waits on a shortlist rather than going in on a guess.</p>
+  <p>
+    We keep different versions of the same product separate (a V3 and a V4 are different entries if their specs differ),
+    and we do not remove a model on a single unconfirmed report that it has been discontinued.
+  </p>
+  <p>
+    The dataset is checked automatically every time the site is built. If an entry is malformed, such as a price
+    missing its check date, a micron range with its numbers the wrong way round or a duplicate entry, the site refuses
+    to publish until it is fixed. Bad data fails loudly instead of going live quietly.
+  </p>
+
+  <h2 id="microns">What our micron ranges mean</h2>
+  <p>
+    Each grinder lists approximate espresso, filter and coarse ranges in microns (µm). Read them as rough buckets for
+    sorting and filtering, not as measurements:
+  </p>
+  <ul>
+    <li>No grinder manufacturer we know of publishes micron figures at this resolution, and neither do the other grind-chart sites we have reviewed.</li>
+    <li>Our ranges are reasoned estimates for each grinder from its published specs, adjustment mechanism and widely reported user settings. They were not produced by one lab instrument measuring every grinder the same way.</li>
+    <li>So a 50 µm difference between two grinders in our table does not mean one grinds 50 µm finer than the other. Use the ranges to see which grinders can reach which brew methods.</li>
+  </ul>
+  <p>
+    The same applies to the brew-method targets on our <a href="/grind-size-chart/">grind size chart</a>. Brewing
+    ratios and water temperatures there follow published guidance where it exists, such as the National Coffee
+    Association’s 195–205°F, and we link to the source.
+  </p>
+
+  <h2 id="hands-on">Hands-on testing</h2>
+  <p>
+    At launch, our grinder data is compiled and cross-checked from manufacturer and retailer sources rather than
+    measured on our own bench. When we publish hands-on notes from using a grinder, the article will say who tested it,
+    on what beans and with which method, so you can tell first-hand experience apart from compiled data.
+  </p>
+
+  <h2 id="prices">Prices and freshness</h2>
+  <p>
+    Every price carries the date we checked it{datasetModified && <>, and the newest check in the dataset is {datasetModified}</>}.
+    We re-audit the whole dataset each quarter: prices, availability, model revisions and reader corrections. Prices
+    change often, so always confirm with the retailer before buying.
+  </p>
+
+  <h2 id="corrections">Corrections</h2>
+  <p>
+    If you think a number is wrong, <a href="/submit/">tell us</a>. We check the claim against sources, fix the
+    dataset if it holds up and update the page’s date. We would rather publish a correction than defend a mistake.
+  </p>
+
+  <h2 id="ai">How we use AI</h2>
+  <p>
+    AI tools help us with research and first drafts. They do not decide what we recommend and they are never the
+    source of a number. Every data point is checked against the primary sources described above, and every article is
+    edited and approved by a named person on our <a href="/about/">masthead</a> before it is published. We do not use
+    AI-generated photos of real products.
+  </p>
+
+  <h2 id="affiliate">Money</h2>
+  <p>
+    Some links to retailers are affiliate links. Recommendations are written before links are added, and a grinder’s
+    affiliate status has no effect on where it appears in any list or filter. The
+    <a href="/affiliate-disclosure/">affiliate disclosure</a> has the details.
+  </p>
+</Page>

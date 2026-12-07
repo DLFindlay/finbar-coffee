@@ -1,0 +1,52 @@
+---
+import Page from '../../layouts/Page.astro';
+import { AUTHORS } from '../../lib/authors';
+import { creditedPages } from '../../lib/pages';
+import { personSchema, personId } from '../../lib/schema';
+import { SITE } from '../../lib/site';
+
+const people = Object.values(AUTHORS);
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${SITE.name} authors and editors`,
+  itemListElement: people.map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': personId(a) } })),
+};
+---
+<Page
+  title="Our authors and editors"
+  description={`The people behind ${SITE.name}: who writes and checks each guide and tool, and what they’re responsible for.`}
+  eyebrow="Masthead"
+  pageType="CollectionPage"
+  schema={[list, ...people.map(personSchema)]}
+>
+  <p class="lede">
+    Every guide and tool on {SITE.name} names the person responsible for it. Here’s who they are and what each of
+    them looks after.
+  </p>
+  <ul class="authors">
+    {people.map((a) => {
+      const n = creditedPages(a.id).length;
+      return (
+        <li class="card author">
+          <h2><a href={`/authors/${a.id}/`}>{a.name}</a></h2>
+          <p class="role">{a.role}</p>
+          <p>{a.bio}</p>
+          <p class="small muted">Credited on {n} {n === 1 ? 'page' : 'pages'}</p>
+        </li>
+      );
+    })}
+  </ul>
+  <p>
+    Want to write for us? We publish guest and reader articles under the contributor’s own name.
+    <a href="/submit/">Pitch an idea</a>, or read <a href="/how-we-test/">how we test</a> first.
+  </p>
+</Page>
+<style>
+  .authors { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .author { position: relative; padding: 1.2rem 1.3rem; }
+  .author h2 { margin: 0; font-size: 1.4rem; }
+  .author h2 a { color: var(--espresso); text-decoration: none; }
+  .author h2 a::after { content: ''; position: absolute; inset: 0; }
+  .role { color: var(--terracotta); font-weight: 600; margin: 0.15rem 0 0.6rem; }
+</style>

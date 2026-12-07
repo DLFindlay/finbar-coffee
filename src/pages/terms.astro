@@ -1,0 +1,29 @@
+---
+// Text implemented verbatim from docs/STRATEGY.md → Legal Pages → Terms of Service.
+// Only the [date], [jurisdiction] and [contact email] placeholders are filled.
+import Page from '../layouts/Page.astro';
+import { SITE } from '../lib/site';
+---
+<Page title="Terms of Service" description="The terms for using finbarcoffee.com." eyebrow="Legal">
+  <p><em>Last updated: December 7, 2026</em></p>
+
+  <p>By using finbarcoffee.com, you agree to these terms.</p>
+
+  <p><strong>Content.</strong> Our grind-size charts, grinder comparisons, brewing guides, and tool calculators are provided as general information based on our own testing, research, and publicly available manufacturer data — not as a guarantee of any specific outcome with your own equipment. Grind settings in particular vary by bean, roast level, and individual grinder calibration; treat every number on this site as a starting point to tune from, not a fixed instruction.</p>
+
+  <p><strong>Affiliate links.</strong> Some links on this site are affiliate links, including Amazon Associates links — we may earn a commission on qualifying purchases at no extra cost to you. Full detail is in our <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
+
+  <p><strong>Accuracy.</strong> We test and research in good faith, but equipment specifications, prices, and availability change without notice and may not always be reflected on this site at the moment you read it. Verify current price and specifications with the retailer before buying.</p>
+
+  <p><strong>User submissions.</strong> If you submit an article, tip, correction, or other content to us, you grant us a non-exclusive, royalty-free license to publish, edit, and present it on this site, with credit to you as the author unless you ask otherwise. We reserve the right to decline, edit, or remove any submission.</p>
+
+  <p><strong>No professional advice.</strong> Nothing on this site is professional, medical, or safety advice. Use electrical equipment (grinders, espresso machines) according to the manufacturer's own instructions.</p>
+
+  <p><strong>Limitation of liability.</strong> To the extent permitted by law, finbarcoffee.com is not liable for any loss or damage arising from your use of this site or reliance on its content.</p>
+
+  <p><strong>Governing law.</strong> These terms are governed by the laws of Northern Ireland, United Kingdom.</p>
+
+  <p><strong>Changes.</strong> We may update these terms; continued use after a change means you accept the update.</p>
+
+  <p><strong>Contact.</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</Page>

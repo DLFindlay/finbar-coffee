@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import GrinderFilter from '../../components/GrinderFilter.svelte';
+import ToolMeta from '../../components/ToolMeta.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import PageFeedback from '../../components/PageFeedback.astro';
+import { grinders, datasetModified, grinderIcons } from '../../lib/grinders';
+import { grinderItemList, datasetSchema, webAppSchema } from '../../lib/schema';
+
+const title = 'Coffee grinder comparison';
+const description = `Filter and compare ${grinders.length || ''} coffee grinders by category, burr type, adjustment, price and brew method. Every entry is dated and sourced.`.replace('  ', ' ');
+const fmt = (d?: string) =>
+  d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee grinder comparison', '/grinders/', description, [
+      'Filter by brew method, category, burr type, adjustment and price',
+      'Side-by-side comparison of up to three grinders',
+      'Dated prices',
+    ]),
+    grinderItemList(grinders, 'Coffee grinders tracked by Finbar Coffee'),
+    datasetSchema({ name: 'Finbar Coffee grinder dataset', description, path: '/grinders/', modified: datasetModified, size: grinders.length }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/grinders/" dataModified={datasetModified} />
+    <p class="lede">
+      Narrow the list by how you brew and what you want to spend, then tick up to three grinders to compare side by
+      side.
+      {datasetModified && <> Prices last checked <time datetime={datasetModified}>{fmt(datasetModified)}</time>.</>}
+    </p>
+
+    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} />
+
+    <div class="prose after">
+      <h2>Reading the table</h2>
+      <p>
+        <strong>Category.</strong> Hand grinders are cranked by hand and are the cheapest route to a good burr set.
+        Single-dose electric grinders are built to grind exactly what you weigh out, with little coffee left inside.
+        Hopper electrics hold a bag of beans and suit households brewing several cups a day.
+      </p>
+      <p>
+        <strong>Burrs.</strong> Conical and flat are the two burr geometries. Neither is better across the board; they
+        produce different spreads of particle sizes. Our <a href="/guides/conical-vs-flat-burrs/">conical vs. flat burr
+        guide</a> explains the trade-off.
+      </p>
+      <p>
+        <strong>Micron ranges.</strong> A dash means the grinder is not suited to that range, for example an entry-level
+        grinder that cannot grind fine enough for espresso. The numbers are rough buckets for filtering, reasoned
+        separately for each grinder rather than measured with one instrument, so a 50 µm difference between two
+        grinders is not meaningful. <a href="/how-we-test/#microns">More on how we arrive at them</a>.
+      </p>
+      <p>
+        <strong>Price.</strong> The price we found on the date shown. Prices move, so check the retailer before you buy.
+      </p>
+      <p>
+        Next: find your setting on the <a href="/grind-size-chart/">grind size chart</a>, read our
+        <a href="/guides/best-coffee-grinders/">best coffee grinders guide</a>, or
+        <a href="/submit/">tell us about a grinder we are missing</a>.
+      </p>
+      <PageFeedback />
+    </div>
+    <RelatedLinks path="/grinders/" />
+  </div>
+</Base>
+
+<style>
+  .after {
+    margin-top: 3rem;
+  }
+</style>

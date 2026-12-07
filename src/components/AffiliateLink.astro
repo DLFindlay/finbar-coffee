@@ -1,0 +1,38 @@
+---
+/**
+ * Retailer link that may earn a commission. The first one on each page carries a visible "(affiliate)"
+ * marker linking to the disclosure; later ones on the same page carry a small "↗" only
+ * (docs/STRATEGY.md → "Ad-slot & affiliate-link layout"). Never use this for paid placements: those are
+ * labelled "Advertisement" (see AdSlot).
+ *   <AffiliateLink href="https://www.amazon.com/dp/..." retailer="Amazon">Timemore C2</AffiliateLink>
+ */
+interface Props {
+  href: string;
+  /** Retailer name, for analytics and the accessible label. */
+  retailer: string;
+  /** Product or grinder id, for analytics. */
+  product?: string;
+}
+const { href, retailer, product } = Astro.props;
+const first = !Astro.locals.affiliateMarked;
+Astro.locals.affiliateMarked = true;
+---
+<a class="aff" href={href} rel="sponsored nofollow noopener" target="_blank" data-affiliate={retailer} data-product={product}><slot /><span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
+<script>
+  import { track } from '../lib/track';
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-affiliate]');
+    if (a) track('affiliate_click', { retailer: a.dataset.affiliate, product: a.dataset.product, page_path: location.pathname });
+  });
+</script>
+<style>
+  .aff__arrow {
+    font-size: 0.8em;
+    margin-left: 0.1em;
+  }
+  .aff__mark {
+    font-size: 0.75em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+</style>

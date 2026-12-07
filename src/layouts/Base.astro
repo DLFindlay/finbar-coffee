@@ -1,0 +1,253 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import FloatingCta from '../components/FloatingCta.astro';
+import { SITE, NAV, FOOTER_LINKS } from '../lib/site';
+import { PAGE_BY_PATH, breadcrumbs, ogSlug } from '../lib/pages';
+import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Page-specific JSON-LD objects. */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  /** schema.org WebPage subtype for this page. */
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage' | 'ItemPage' | 'ProfilePage';
+  /** @id of the entity the page is about (e.g. the Person on a ProfilePage). */
+  mainEntity?: string;
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex = false, mainEntity } = Astro.props;
+const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-P5CHJVKX';
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const meta = PAGE_BY_PATH[path];
+const fullTitle = path === '/' ? `${SITE.name}: ${title}` : `${title} | ${SITE.name}`;
+const ogImage = new URL(`/og/${meta ? ogSlug(path) : 'home'}.png`, Astro.site).href;
+const crumbs = breadcrumbs(path);
+
+const graph = [
+  orgSchema(),
+  websiteSchema(),
+  webPageSchema({ path, title, description, type: pageType, image: ogImage, published: meta?.published, modified: meta?.modified, hasBreadcrumb: crumbs.length > 0, mainEntity }),
+  ...(crumbs.length ? [breadcrumbSchema(crumbs)] : []),
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      Consent-gated Google Tag Manager (GA4 G-SWQV35H37Y fires inside the container).
+      Nothing from googletagmanager.com loads, and no cookie is set, until the visitor accepts analytics
+      in the consent banner. Consent Mode v2 defaults are all "denied" as a second safeguard.
+    -->
+    <script is:inline define:vars={{ gtmId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(){ dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      gtag('js', new Date());
+      window.finbarLoadGTM = function () {
+        if (window.__gtmLoaded) return;
+        window.__gtmLoaded = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(s);
+      };
+      try {
+        var c = JSON.parse(localStorage.getItem('finbar:consent') || 'null');
+        if (c && c.choice === 'granted' && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182) window.finbarLoadGTM();
+      } catch (e) {}
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Finbar Coffee guides" href="/rss.xml" />
+    <meta name="theme-color" content="#2B1B14" />
+    <meta name="author" content="Finbar Coffee" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title} | Finbar Coffee`} />
+    {ogType === 'article' && meta && <meta property="article:published_time" content={meta.published} />}
+    {ogType === 'article' && meta && <meta property="article:modified_time" content={meta.modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a href="/" class="site-header__home" aria-label="Finbar Coffee home"><Logo /></a>
+        <nav aria-label="Main">
+          <ul>
+            {NAV.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <Logo tone="light" size={36} />
+          <p class="site-footer__blurb">
+            Grinder data, grind settings and brew ratios, each one dated and open to correction.
+            <a href="/submit/">Spotted an error? Tell us.</a>
+          </p>
+        </div>
+        <nav aria-label="Tools">
+          <h2>Tools</h2>
+          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Site">
+          <h2>About this site</h2>
+          <ul>{FOOTER_LINKS.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+      </div>
+      <div class="wrap site-footer__legal">
+        <p>
+          As an Amazon Associate we earn from qualifying purchases. Some links on this site are affiliate links;
+          <a href="/affiliate-disclosure/">read the full disclosure</a>.
+        </p>
+        <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>Cookie settings</a></p>
+      </div>
+    </footer>
+
+    <ConsentBanner />
+    {meta?.section !== 'tool' && <FloatingCta />}
+
+    <script is:inline>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js'); });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background: var(--oat);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-block: 0.9rem;
+  }
+  .site-header__home {
+    text-decoration: none;
+  }
+  .site-header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-header nav a {
+    color: var(--espresso);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.95rem;
+    padding-block: 0.3rem;
+    border-bottom: 2px solid transparent;
+  }
+  .site-header nav a:hover,
+  .site-header nav a[aria-current='page'] {
+    border-bottom-color: var(--terracotta);
+    color: var(--espresso);
+  }
+  main {
+    padding-block: 2.5rem 4rem;
+  }
+  .site-footer {
+    background: var(--espresso);
+    color: var(--oat-deep);
+    padding-block: 3rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  .site-footer a {
+    color: var(--oat);
+  }
+  .site-footer a:hover {
+    color: #e08a63;
+  }
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 760px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+  .site-footer__blurb {
+    margin-top: 1rem;
+    max-width: 24rem;
+  }
+  .site-footer h2 {
+    color: var(--oat);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.75rem;
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-footer li {
+    margin-bottom: 0.4rem;
+  }
+  .site-footer__legal {
+    border-top: 1px solid rgb(244 237 225 / 0.15);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+    color: #bfb2a0;
+  }
+  .site-footer__legal p {
+    margin-bottom: 0.4rem;
+  }
+</style>

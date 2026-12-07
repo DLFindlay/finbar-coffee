@@ -1,0 +1,93 @@
+---
+import Article from '../../layouts/Article.astro';
+import { grinders } from '../../lib/grinders';
+
+const title = 'Conical vs. flat burrs: what the difference does to your cup';
+const description =
+  'How conical and flat burr grinders differ in particle spread, flavour, retention and price, and which to choose for espresso or filter coffee.';
+const conical = grinders.filter((g) => g.burr_type === 'conical');
+const flat = grinders.filter((g) => g.burr_type === 'flat');
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const stat = (list: typeof grinders) => ({
+  n: list.length,
+  price: median(list.map((g) => g.price_usd)),
+  size: median(list.map((g) => g.burr_size_mm)),
+  espresso: list.filter((g) => g.espresso_um).length,
+});
+const c = stat(conical);
+const f = stat(flat);
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Gear explained">
+  <p>
+    Every burr grinder crushes beans between two toothed surfaces. In a conical grinder, a cone-shaped burr turns inside
+    a ring-shaped one. In a flat grinder, two parallel discs face each other and coffee travels outward between them.
+    Both work. They tend to produce slightly different spreads of particle sizes, and that is where the flavour
+    difference comes from.
+  </p>
+
+  <h2>The short version</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Conical</th><th scope="col">Flat</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Typical flavour reputation</th><td>More body, softer edges</td><td>More clarity, more defined flavours</td></tr>
+        <tr><th scope="row">Particle spread</th><td>Wider, with more fines</td><td>Usually narrower</td></tr>
+        <tr><th scope="row">Common in</th><td>Hand grinders, budget and mid-range electrics</td><td>Mid to high-end electrics</td></tr>
+        <tr><th scope="row">Speed at low RPM</th><td>Good, which is why hand grinders use them</td><td>Needs more motor power</td></tr>
+        {c.n > 0 && f.n > 0 && (
+          <tr><th scope="row">In our dataset</th><td>{c.n} {c.n === 1 ? "grinder" : "grinders"}, median {c.size} mm, median ${c.price?.toLocaleString('en-US')}</td><td>{f.n} {f.n === 1 ? "grinder" : "grinders"}, median {f.size} mm, median ${f.price?.toLocaleString('en-US')}</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    “Reputation” rows reflect long-running consensus among baristas and home brewers, not a controlled taste test of
+    our own. Individual grinders vary more than the burr shape alone suggests.
+  </p>
+
+  <h2>Why particle spread changes the taste</h2>
+  <p>
+    No grinder makes particles all one size. You always get a spread, including some very fine dust (fines) and some
+    larger pieces (boulders). Fines extract fast and add body and bitterness; boulders extract slowly and can add
+    sourness. A grinder with a wider spread produces a cup with more texture and a rounder, blended flavour. A narrower
+    spread tends to taste cleaner, which lets fruity or floral notes stand out.
+  </p>
+  <p>
+    That is why flat burrs have a following among light-roast pour-over drinkers, and why many espresso drinkers who
+    like a thick, chocolatey shot are happy with conical burrs. Neither is wrong. They are different targets.
+  </p>
+
+  <h2>Other practical differences</h2>
+  <p>
+    <strong>Retention.</strong> How much coffee stays inside after grinding has more to do with the grinder’s chute and
+    design than the burr shape, though conical grinders with a straight-down path often retain very little.
+  </p>
+  <p>
+    <strong>Heat and speed.</strong> Larger burrs of either type grind faster. Conical burrs bite well at low speed,
+    which is why nearly every hand grinder uses them.
+  </p>
+  <p>
+    <strong>Alignment.</strong> Flat burrs are more sensitive to being perfectly parallel. Poor alignment widens the
+    spread and erases much of their advantage.
+  </p>
+  <p>
+    <strong>Price.</strong> Large flat burr sets cost more to make and need stronger motors, so they cluster at the
+    upper end of the market.
+  </p>
+
+  <h2>Which should you choose?</h2>
+  <ul>
+    <li>Mostly espresso with milk, or you like a heavy body: conical is a safe, often cheaper choice.</li>
+    <li>Mostly light-roast pour-over and you chase clarity: a well-aligned flat burr grinder is worth the premium.</li>
+    <li>A mix of both on a budget: a good conical burr does both well, and a hand grinder is the cheapest route to one.</li>
+  </ul>
+  <p>
+    Filter the <a href="/grinders/">grinder comparison</a> by burr type to see every option we track, or read
+    <a href="/guides/best-coffee-grinders/">the best coffee grinders by brew method</a>.
+  </p>
+</Article>

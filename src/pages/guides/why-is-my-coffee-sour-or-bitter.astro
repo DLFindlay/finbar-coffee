@@ -1,0 +1,118 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Why is my coffee sour or bitter? A fix-it checklist';
+const description =
+  'Sour coffee is usually under-extracted and bitter coffee over-extracted. Work through grind, ratio, water temperature and brew time in the right order to fix it.';
+
+const faq = [
+  {
+    q: 'Why is my pour-over sour and bitter at the same time?',
+    a: 'That usually means uneven extraction: some coffee is under-extracted and some over-extracted. Common causes are a grinder producing lots of fines and boulders, channelling from an uneven pour, or a stalled drawdown. Try a slightly coarser grind, swirl the brewer after pouring, and pour more gently.',
+  },
+  {
+    q: 'Does dark roast always taste bitter?',
+    a: 'Dark roasts carry roast bitterness on their own and extract faster than light roasts. Use slightly cooler water (around 190°F / 88°C) and a coarser grind to keep it in check.',
+  },
+  {
+    q: 'Can old coffee make my brew sour?',
+    a: 'Stale coffee more often tastes flat and papery than sour. If a change of beans fixes the problem, freshness was the cause. Whole beans are usually best between about one and four weeks after roasting.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'How to fix sour or bitter coffee',
+    description: 'Work through ratio, grind, brew time, water temperature, technique and beans in order.',
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    tool: ['Burr grinder', 'Kitchen scale', 'Thermometer or temperature-control kettle'],
+    steps: [
+      { name: 'Check the ratio', text: 'Make sure you are near the typical ratio for your method, such as 1:16 for pour-over.' },
+      { name: 'Adjust the grind', text: 'Sour: grind one step finer. Bitter: grind one step coarser.' },
+      { name: 'Check brew time', text: 'For a V60 aim for about 2:30 to 3:30 total. Faster and sour means finer; slower and bitter means coarser.' },
+      { name: 'Check water temperature', text: 'Use 195–205°F (90–96°C) for most hot methods.' },
+      { name: 'Improve technique', text: 'Pour in slow circles, wet all grounds during the bloom, and swirl gently to avoid channelling.' },
+      { name: 'Consider the beans', text: 'Very fresh coffee can taste sharp; old coffee tastes flat. Dark roasts want a coarser grind and cooler water.' },
+    ],
+  }),
+]}>
+  <div class="summary">
+    <p>
+      <strong>Sour</strong> (sharp, thin, salty) usually means under-extracted: grind finer, brew longer or use hotter
+      water. <strong>Bitter</strong> (harsh, dry, lingering) usually means over-extracted: grind coarser, brew shorter or
+      use slightly cooler water. Change one thing at a time, starting with the grind.
+    </p>
+  </div>
+
+  <h2>First, name the taste correctly</h2>
+  <p>
+    Sour and bitter get confused all the time. Sourness hits the sides of your tongue straight away and makes your mouth
+    water, like lemon juice. Bitterness builds at the back of the tongue and leaves a dry, drawn feeling after you
+    swallow, like strong black tea left to steep too long. Pleasant acidity in a light roast is not a fault: if the
+    sharpness tastes like fruit rather than vinegar, you may simply prefer a darker roast.
+  </p>
+
+  <h2>The checklist, in order</h2>
+  <p>Work down this list and stop when the cup is right. Each step is cheaper to change than the one after it.</p>
+  <ol>
+    <li>
+      <strong>Check the ratio first.</strong> A weak, watery cup can read as sour. Make sure you are close to the
+      typical ratio for your method with the <a href="/coffee-ratio-calculator/">ratio calculator</a> before touching
+      anything else. 1:16 is a good baseline for pour-over.
+    </li>
+    <li>
+      <strong>Adjust the grind.</strong> This is the biggest lever. Sour: go one step finer. Bitter: go one step coarser.
+      “One step” means the smallest change your grinder can make on a stepped grinder, or a small turn on a stepless
+      one. The <a href="/grind-size-chart/">grind size chart</a> shows the starting range for each method.
+    </li>
+    <li>
+      <strong>Check brew time.</strong> For a V60, aim for about 2:30 to 3:30 total. Much faster than that with a sour
+      cup confirms you need a finer grind. Much slower with a bitter cup means coarser.
+    </li>
+    <li>
+      <strong>Check water temperature.</strong> 195–205°F (90–96°C) for most hot methods. Water straight off the boil
+      cools quickly in a kettle, so a sour cup brewed with water that sat for five minutes might just be too cool.
+    </li>
+    <li>
+      <strong>Look at your technique.</strong> Uneven pouring, a dry spot in the bed, or a stalled drawdown can make a
+      brew sour and bitter at once. Pour in slow circles, wet all the grounds during the bloom, and give the brewer a
+      gentle swirl.
+    </li>
+    <li>
+      <strong>Then the beans.</strong> Very fresh coffee (under a few days from roast) can taste sharp and gassy; old
+      coffee tastes flat. Dark roasts extract fast and turn bitter easily, so they want a coarser grind and cooler water
+      than light roasts.
+    </li>
+  </ol>
+
+  <h2>Quick reference</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">You taste</th><th scope="col">Likely cause</th><th scope="col">Try first</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sour, thin, fast brew</th><td>Under-extraction</td><td>Grind finer</td></tr>
+        <tr><th scope="row">Bitter, dry, slow brew</th><td>Over-extraction</td><td>Grind coarser</td></tr>
+        <tr><th scope="row">Weak and watery</th><td>Too little coffee</td><td>Lower the ratio (more coffee)</td></tr>
+        <tr><th scope="row">Too strong but balanced</th><td>Too much coffee</td><td>Raise the ratio (more water)</td></tr>
+        <tr><th scope="row">Sour and bitter together</th><td>Uneven extraction</td><td>Improve pouring; check grinder consistency</td></tr>
+        <tr><th scope="row">Espresso: sour, shot under 20 s</th><td>Grind too coarse</td><td>Grind finer</td></tr>
+        <tr><th scope="row">Espresso: bitter, shot over 35 s</th><td>Grind too fine</td><td>Grind coarser</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>When the grinder is the problem</h2>
+  <p>
+    If no setting tastes right, look at the grinder. Blade grinders chop beans into a mix of dust and chunks, which is
+    the classic cause of a cup that is sour and bitter at once. A burr grinder fixes this. Even burr grinders differ: a
+    budget model may not reach a fine enough espresso setting, or may jump between settings too coarsely to find the
+    right one. The <a href="/grinders/">grinder comparison</a> shows which grinders cover which ranges, and
+    <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over grind</a> explains why espresso is so much
+    pickier.
+  </p>
+
+  <Faq items={faq} />
+</Article>

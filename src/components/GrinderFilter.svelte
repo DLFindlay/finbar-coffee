@@ -1,0 +1,396 @@
+<script lang="ts">
+  import type { Grinder, Category, BurrType, Adjustment } from '../lib/grinder-schema';
+  import { CATEGORIES, BURR_TYPES, ADJUSTMENTS } from '../lib/grinder-schema';
+  import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
+  import { track } from '../lib/track';
+
+  let { grinders, icons = {} }: { grinders: Grinder[]; icons?: Record<string, string> } = $props();
+
+  const LABEL: Record<string, string> = {
+    hand: 'Hand',
+    'single-dose': 'Single-dose electric',
+    'hopper-electric': 'Hopper electric',
+    conical: 'Conical',
+    flat: 'Flat',
+    stepless: 'Stepless',
+    'stepped-clicks': 'Stepped (clicks)',
+    'numbered-dial': 'Numbered dial',
+    hybrid: 'Hybrid (steps + micro)',
+  };
+
+  const priceCeil = $derived(Math.max(100, Math.ceil(Math.max(0, ...grinders.map((g) => g.price_usd)) / 50) * 50));
+
+  let categories = $state<Category[]>([]);
+  let burrs = $state<BurrType[]>([]);
+  let adjustments = $state<Adjustment[]>([]);
+  let maxPrice = $state<number | null>(null);
+  let methodId = $state('any');
+  let sort = $state<'price-asc' | 'price-desc' | 'burr-desc' | 'name'>('price-asc');
+  let compare = $state<string[]>([]);
+
+  const effectiveMax = $derived(maxPrice ?? priceCeil);
+
+  const results = $derived.by(() => {
+    const m = METHOD_BY_ID[methodId];
+    const list = grinders.filter(
+      (g) =>
+        (!categories.length || categories.includes(g.category)) &&
+        (!burrs.length || burrs.includes(g.burr_type)) &&
+        (!adjustments.length || adjustments.includes(g.adjustment_type)) &&
+        g.price_usd <= effectiveMax &&
+        (!m || g[BANDS[m.band].field] !== null),
+    );
+    const by = {
+      'price-asc': (a: Grinder, b: Grinder) => a.price_usd - b.price_usd,
+      'price-desc': (a: Grinder, b: Grinder) => b.price_usd - a.price_usd,
+      'burr-desc': (a: Grinder, b: Grinder) => b.burr_size_mm - a.burr_size_mm,
+      name: (a: Grinder, b: Grinder) => name(a).localeCompare(name(b)),
+    }[sort];
+    return [...list].sort(by);
+  });
+
+  const compared = $derived(grinders.filter((g) => compare.includes(g.id)));
+
+  function name(g: Grinder) {
+    if (!g.brand) return g.model;
+    return g.model.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.model : `${g.brand} ${g.model}`;
+  }
+  function money(g: Grinder) {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
+    } catch {
+      return `${g.price_usd} ${g.price_currency}`;
+    }
+  }
+  function um(r: Grinder['espresso_um']) {
+    return r ? `${r.min}–${r.max}` : '—';
+  }
+
+  function toggle<T>(list: T[], v: T): T[] {
+    return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
+  }
+
+  function changed(filter: string, value: string | number) {
+    // results is derived synchronously, so the count reflects this change
+    queueMicrotask(() => {
+      track('grinder_filter_change', { filter, value: String(value), results_count: results.length });
+      if (results.length === 0) track('grinder_filter_no_results', { filter, value: String(value) });
+    });
+  }
+
+  function reset() {
+    categories = [];
+    burrs = [];
+    adjustments = [];
+    maxPrice = null;
+    methodId = 'any';
+    track('grinder_filter_reset', {});
+  }
+
+  function toggleCompare(g: Grinder) {
+    const adding = !compare.includes(g.id);
+    if (adding && compare.length >= 3) return;
+    compare = toggle(compare, g.id);
+    track(adding ? 'grinder_compare_add' : 'grinder_compare_remove', { grinder_id: g.id, compare_count: compare.length });
+  }
+</script>
+
+{#if grinders.length === 0}
+  <div class="card empty">
+    <p><strong>The grinder dataset is not loaded in this build.</strong></p>
+    <p class="muted small">Add <code>data/grinders.json</code> and rebuild; this tool reads every grinder straight from that file.</p>
+  </div>
+{:else}
+  <div class="tool">
+    <form class="filters card" onsubmit={(e) => e.preventDefault()} aria-label="Filter grinders">
+      <fieldset>
+        <legend>Brew method</legend>
+        <select bind:value={methodId} onchange={() => changed('brew_method', methodId)}>
+          <option value="any">Any method</option>
+          {#each BREW_METHODS as m}<option value={m.id}>{m.name}</option>{/each}
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Category</legend>
+        {#each CATEGORIES as c}
+          <label class="check"><input type="checkbox" checked={categories.includes(c)} onchange={() => { categories = toggle(categories, c); changed('category', c); }} /> {LABEL[c]}</label>
+        {/each}
+      </fieldset>
+
+      <fieldset>
+        <legend>Burr type</legend>
+        {#each BURR_TYPES as b}
+          <label class="check"><input type="checkbox" checked={burrs.includes(b)} onchange={() => { burrs = toggle(burrs, b); changed('burr_type', b); }} /> {LABEL[b]}</label>
+        {/each}
+      </fieldset>
+
+      <fieldset>
+        <legend>Adjustment</legend>
+        {#each ADJUSTMENTS as a}
+          <label class="check"><input type="checkbox" checked={adjustments.includes(a)} onchange={() => { adjustments = toggle(adjustments, a); changed('adjustment', a); }} /> {LABEL[a]}</label>
+        {/each}
+      </fieldset>
+
+      <fieldset>
+        <legend>Max price: <output>${effectiveMax.toLocaleString('en-US')}</output></legend>
+        <input type="range" min="50" max={priceCeil} step="25" value={effectiveMax}
+          oninput={(e) => (maxPrice = Number(e.currentTarget.value))}
+          onchange={() => changed('max_price', effectiveMax)} aria-label="Maximum price" />
+      </fieldset>
+
+      <button type="button" class="link" onclick={reset}>Clear filters</button>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div class="results__bar">
+        <p><strong>{results.length}</strong> of {grinders.length} grinders</p>
+        <label class="small">Sort
+          <select bind:value={sort} onchange={() => track('grinder_sort_change', { sort })}>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="burr-desc">Burr size, largest first</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      {#if compared.length}
+        <div class="compare card">
+          <h3>Side by side</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Spec</th>{#each compared as g}<th scope="col">{name(g)}</th>{/each}</tr></thead>
+              <tbody>
+                <tr><th scope="row">Price</th>{#each compared as g}<td>{money(g)}</td>{/each}</tr>
+                <tr><th scope="row">Category</th>{#each compared as g}<td>{LABEL[g.category]}</td>{/each}</tr>
+                <tr><th scope="row">Burrs</th>{#each compared as g}<td>{g.burr_size_mm} mm {g.burr_type}</td>{/each}</tr>
+                <tr><th scope="row">Adjustment</th>{#each compared as g}<td>{LABEL[g.adjustment_type]}</td>{/each}</tr>
+                <tr><th scope="row">Espresso µm</th>{#each compared as g}<td>{um(g.espresso_um)}</td>{/each}</tr>
+                <tr><th scope="row">Filter µm</th>{#each compared as g}<td>{um(g.filter_um)}</td>{/each}</tr>
+                <tr><th scope="row">Coarse µm</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
+                <tr><th scope="row">Best for</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
+                <tr><th scope="row">Adjustment notes</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="link" onclick={() => (compare = [])}>Clear comparison</button>
+        </div>
+      {/if}
+
+      {#if results.length === 0}
+        <div class="card empty">
+          <p>No grinders match all of those filters.</p>
+          <button type="button" class="btn" onclick={reset}>Clear filters</button>
+        </div>
+      {:else}
+        <div class="table-scroll">
+          <table>
+            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Grinder</th>
+                <th scope="col">Price</th>
+                <th scope="col">Type</th>
+                <th scope="col">Burrs</th>
+                <th scope="col">Espresso µm</th>
+                <th scope="col">Filter µm</th>
+                <th scope="col">Coarse µm</th>
+                <th scope="col"><span class="visually-hidden">Compare</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each results as g (g.id)}
+                <tr id={g.id}>
+                  <th scope="row">
+                    <div class="gname">
+                      {#if icons[g.id]}<img src={icons[g.id]} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
+                      <div>
+                        {name(g)}
+                        <span class="meta">{LABEL[g.adjustment_type]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
+                        {#if g.step_note}
+                          <details class="note-d" ontoggle={(e) => (e.currentTarget as HTMLDetailsElement).open && track('grinder_note_open', { grinder_id: g.id })}>
+                            <summary>Adjustment notes</summary>
+                            <p>{g.step_note}</p>
+                          </details>
+                        {/if}
+                      </div>
+                    </div>
+                  </th>
+                  <td>{money(g)}<span class="meta">checked {g.price_checked}</span></td>
+                  <td>{LABEL[g.category]}</td>
+                  <td>{g.burr_size_mm} mm {g.burr_type}</td>
+                  <td>{um(g.espresso_um)}</td>
+                  <td>{um(g.filter_um)}</td>
+                  <td>{um(g.coarse_um)}</td>
+                  <td>
+                    <button type="button" class="cmp" aria-pressed={compare.includes(g.id)}
+                      disabled={!compare.includes(g.id) && compare.length >= 3}
+                      onclick={() => toggleCompare(g)}>{compare.includes(g.id) ? 'Remove' : 'Compare'}</button>
+                  </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
+    </section>
+  </div>
+{/if}
+
+<style>
+  .tool {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .filters {
+      position: static;
+    }
+  }
+  .filters {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.2rem;
+    position: sticky;
+    top: 1rem;
+  }
+  fieldset {
+    min-width: 0;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  legend {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  legend output {
+    color: var(--espresso);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.9rem;
+  }
+  .check {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  input[type='checkbox'],
+  input[type='range'] {
+    accent-color: var(--terracotta);
+  }
+  .filters select,
+  .filters input[type='range'] {
+    width: 100%;
+    min-width: 0;
+  }
+  select {
+    font: 500 0.95rem var(--font-sans);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.45rem 0.5rem;
+    background: var(--white);
+    color: var(--espresso);
+  }
+  .link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--terracotta-dark);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    justify-self: start;
+  }
+  .results {
+    min-width: 0;
+  }
+  .results__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .results__bar p {
+    margin: 0;
+  }
+  tbody th {
+    font-weight: 600;
+    color: var(--espresso);
+    min-width: 12rem;
+  }
+  td .meta {
+    white-space: nowrap;
+  }
+  .gname {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .gname img {
+    flex: none;
+    border-radius: 50%;
+  }
+  .note-d summary {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--terracotta-dark);
+    cursor: pointer;
+    margin-top: 0.2rem;
+  }
+  .note-d p {
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--ink);
+    margin: 0.3rem 0 0;
+    max-width: 22rem;
+  }
+  .meta {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .cmp {
+    font: 600 0.8rem var(--font-sans);
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+    color: var(--espresso);
+  }
+  .cmp[aria-pressed='true'] {
+    background: var(--espresso);
+    color: var(--oat);
+  }
+  .cmp:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .compare {
+    margin-bottom: 1.25rem;
+  }
+  .compare h3 {
+    margin-top: 0;
+  }
+  .empty {
+    text-align: center;
+  }
+</style>

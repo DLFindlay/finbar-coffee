@@ -1,0 +1,43 @@
+---
+/** "Was this useful?" — a one-tap engagement signal pushed to the dataLayer as `page_feedback`. */
+---
+<div class="feedback" data-feedback>
+  <span>Was this page useful?</span>
+  <button type="button" data-value="yes">Yes</button>
+  <button type="button" data-value="no">No</button>
+  <span class="thanks" hidden>Thanks. <a href="/submit/">Tell us what to improve</a>.</span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-feedback]').forEach((box) => {
+    box.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const w = window as unknown as { dataLayer?: unknown[] };
+        (w.dataLayer = w.dataLayer || []).push({ event: 'page_feedback', helpful: b.dataset.value, page_path: location.pathname });
+        box.querySelectorAll('button').forEach((x) => x.remove());
+        box.querySelector<HTMLElement>('.thanks')!.hidden = false;
+      }),
+    );
+  });
+</script>
+<style>
+  .feedback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+  }
+  button {
+    font: 600 0.85rem var(--font-sans);
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--espresso);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--terracotta);
+  }
+</style>

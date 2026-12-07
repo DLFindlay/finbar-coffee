@@ -1,0 +1,249 @@
+/**
+ * Page registry: one row per indexable page. Feeds breadcrumbs, per-page social images (/og/*.png),
+ * sitemap <lastmod>, the RSS feed and related-content links. Add a row when you add a page.
+ * `modified` is the date the page's own content last changed (YYYY-MM-DD).
+ */
+import { AUTHORS } from './authors';
+
+export type Section = 'home' | 'tool' | 'guide' | 'about' | 'legal';
+
+export interface PageMeta {
+  path: string;
+  title: string;
+  /** Short label for breadcrumbs and cards. */
+  short: string;
+  section: Section;
+  published: string;
+  modified: string;
+  /** One-line description reused on cards, RSS and llms.txt. */
+  blurb?: string;
+  /** Tool pages this page should send readers to next. */
+  related?: string[];
+  /**
+   * Staged discovery (YYYY-MM-DD). Before this date the page is built and reachable by URL, but it is
+   * left out of the sitemap, feeds, llms.txt, related-links cards and every internal link, so search
+   * engines only find it once it's meant to be found. Omit for pages that are already public.
+   */
+  live?: string;
+  /** Author credited on the page (byline or "Maintained by"); key into AUTHORS. */
+  author?: string;
+}
+
+const D = '2026-12-07';
+
+/**
+ * The date the build treats as "today" for staged discovery. Netlify rebuilds pick up new stages
+ * automatically; set FINBAR_BUILD_DATE=YYYY-MM-DD to preview a future stage locally.
+ */
+export const BUILD_DATE: string =
+  (typeof process !== 'undefined' && process.env?.FINBAR_BUILD_DATE) || new Date().toISOString().slice(0, 10);
+
+/** Staged-rollout dates for the Phase 1 completion pages (Day 1 = Dec 7, 2026). */
+export const STAGE = {
+  caffeine: '2026-12-07', // Day 1
+  costPerCup: '2026-12-09', // Day 3
+  coldBrew: '2026-12-12', // Day 6
+  authors: '2026-12-13', // Day 7
+} as const;
+
+export const PAGES: PageMeta[] = [
+  { path: '/', title: 'Dial in your grinder, ratio and brew', short: 'Home', section: 'home', published: D, modified: D },
+  {
+    path: '/grinders/',
+    title: 'Coffee grinder comparison',
+    short: 'Compare grinders',
+    section: 'tool',
+    published: D,
+    modified: D,
+    blurb: 'Filter grinders by category, burr type, adjustment, price and brew method; compare three side by side.',
+    related: ['/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/', '/guides/hand-grinder-vs-electric/'],
+  },
+  {
+    path: '/grind-size-chart/',
+    title: 'Grind size chart for every brew method',
+    short: 'Grind size chart',
+    section: 'tool',
+    published: D,
+    modified: D,
+    blurb: 'Particle size, ratio, temperature and time for seven methods, plus a grinder-to-grinder converter.',
+    related: ['/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/'],
+  },
+  {
+    path: '/coffee-ratio-calculator/',
+    title: 'Coffee to water ratio calculator',
+    short: 'Ratio calculator',
+    section: 'tool',
+    published: D,
+    modified: D,
+    blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
+    related: ['/guides/coffee-to-water-ratio/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/'],
+  },
+  { path: '/guides/', title: 'Coffee guides', short: 'Guides', section: 'guide', published: D, modified: D },
+  {
+    path: '/guides/best-coffee-grinders/',
+    title: 'The best coffee grinders, sorted by how you brew',
+    short: 'Best coffee grinders',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'Shortlists for espresso, filter, hand and electric, generated from our dated dataset.',
+    related: ['/grinders/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
+  },
+  {
+    path: '/guides/espresso-vs-pour-over-grind/',
+    title: 'Espresso vs. pour-over grind: what actually changes',
+    short: 'Espresso vs. pour-over grind',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'Why espresso needs about half the particle size, and which grinders can do both.',
+    related: ['/grind-size-chart/', '/caffeine-calculator/', '/guides/best-coffee-grinders/'],
+  },
+  {
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    title: 'Why is my coffee sour or bitter? A fix-it checklist',
+    short: 'Sour or bitter coffee',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'A checklist that fixes most bad cups in the right order: ratio, grind, time, temperature.',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/'],
+  },
+  {
+    path: '/guides/coffee-to-water-ratio/',
+    title: 'The coffee-to-water ratio, explained',
+    short: 'Coffee-to-water ratio',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'What 1:16 means, where the standard numbers come from and how to convert tablespoons.',
+    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+  },
+  {
+    path: '/guides/conical-vs-flat-burrs/',
+    title: 'Conical vs. flat burrs: what the difference does to your cup',
+    short: 'Conical vs. flat burrs',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'What burr shape does to particle spread, flavour and price.',
+    related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/espresso-vs-pour-over-grind/'],
+  },
+  {
+    path: '/guides/hand-grinder-vs-electric/',
+    title: 'Hand grinder or electric? How to decide',
+    short: 'Hand vs. electric grinders',
+    section: 'guide',
+    published: D,
+    modified: D,
+    blurb: 'Better burrs for less money, or time back every morning.',
+    related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/'],
+  },
+  {
+    path: '/caffeine-calculator/',
+    title: 'Caffeine calculator: how much caffeine is in your coffee?',
+    short: 'Caffeine calculator',
+    section: 'tool',
+    published: STAGE.caffeine,
+    modified: STAGE.caffeine,
+    live: STAGE.caffeine,
+    blurb: 'Add up the caffeine in your day’s coffee, tea and soda against the FDA’s 400 mg reference figure.',
+    related: ['/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/cost-per-cup-calculator/',
+    title: 'Coffee cost per cup calculator',
+    short: 'Cost per cup',
+    section: 'tool',
+    published: STAGE.costPerCup,
+    modified: STAGE.costPerCup,
+    live: STAGE.costPerCup,
+    blurb: 'What each cup really costs, and which of two bags is better value per 100 g.',
+    related: ['/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/cold-brew-dilution-calculator/',
+    title: 'Cold brew concentrate dilution calculator',
+    short: 'Cold brew dilution',
+    section: 'tool',
+    published: STAGE.coldBrew,
+    modified: STAGE.coldBrew,
+    live: STAGE.coldBrew,
+    blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/'],
+  },
+  { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
+  { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },
+  {
+    path: '/authors/',
+    title: 'Our authors and editors',
+    short: 'Authors',
+    section: 'about',
+    published: STAGE.authors,
+    modified: STAGE.authors,
+    live: STAGE.authors,
+  },
+  ...Object.values(AUTHORS).map(
+    (a): PageMeta => ({
+      path: `/authors/${a.id}/`,
+      title: `${a.name}, ${a.role.toLowerCase()}`,
+      short: a.name,
+      section: 'about',
+      published: STAGE.authors,
+      modified: STAGE.authors,
+      live: STAGE.authors,
+    }),
+  ),
+  { path: '/submit/', title: 'Write for us, or send a correction', short: 'Contribute', section: 'about', published: D, modified: D },
+  { path: '/privacy/', title: 'Privacy Policy', short: 'Privacy', section: 'legal', published: D, modified: D },
+  { path: '/terms/', title: 'Terms of Service', short: 'Terms', section: 'legal', published: D, modified: D },
+  { path: '/affiliate-disclosure/', title: 'Affiliate & Amazon Associates Disclosure', short: 'Affiliate disclosure', section: 'legal', published: D, modified: D },
+];
+
+export const PAGE_BY_PATH = Object.fromEntries(PAGES.map((p) => [p.path, p])) as Record<string, PageMeta>;
+
+/** True once a page is meant to be discoverable. Unknown paths (not in the registry) count as live. */
+export function isLive(path: string, on: string = BUILD_DATE): boolean {
+  const live = PAGE_BY_PATH[path]?.live;
+  return !live || live <= on;
+}
+
+/** Where an author's credit links to: their profile page once /authors/ is live, the /about/ masthead before. */
+export function authorPath(authorId: string): string {
+  return isLive('/authors/') ? `/authors/${authorId}/` : `/about/#${authorId}`;
+}
+
+/** Registry rows that are discoverable in this build. */
+export const LIVE_PAGES = PAGES.filter((p) => isLive(p.path));
+
+/** Pages that credit an author (byline or "Maintained by"): every tool and guide unless set otherwise. */
+export function creditedPages(authorId: string): PageMeta[] {
+  return LIVE_PAGES.filter(
+    (p) => (p.section === 'tool' || (p.section === 'guide' && p.path !== '/guides/')) && (p.author ?? 'finbar') === authorId,
+  );
+}
+
+/** Article guides, in display order (excludes the /guides/ index). */
+export const GUIDE_PAGES = PAGES.filter((p) => p.section === 'guide' && p.path !== '/guides/');
+
+/** Slug used for the page's social image, /og/{slug}.png */
+export function ogSlug(path: string): string {
+  return path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '--');
+}
+
+/** Breadcrumb trail for a path, e.g. Home › Guides › Conical vs. flat burrs. */
+export function breadcrumbs(path: string): { name: string; path: string }[] {
+  if (path === '/') return [];
+  const trail = [{ name: 'Home', path: '/' }];
+  const parts = path.split('/').filter(Boolean);
+  let acc = '/';
+  for (const part of parts) {
+    acc += `${part}/`;
+    const meta = PAGE_BY_PATH[acc];
+    if (meta) trail.push({ name: meta.short, path: acc });
+  }
+  return trail;
+}
+
+/** Cornerstone reading list shown on the homepage and /guides/: the chart page plus every guide. */
+export const READING_LIST: PageMeta[] = [PAGE_BY_PATH['/grind-size-chart/'], ...GUIDE_PAGES];

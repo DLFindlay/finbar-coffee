@@ -1,0 +1,24 @@
+---
+/** Renders visible Q&A pairs. Pair with faqSchema() so the JSON-LD always matches the page. */
+interface Props {
+  items: { q: string; a: string }[];
+  heading?: string;
+}
+const { items, heading = 'Common questions' } = Astro.props;
+---
+<section class="faq">
+  <h2>{heading}</h2>
+  {items.map((i) => (
+    <div class="faq__item">
+      <h3>{i.q}</h3>
+      <p set:html={i.a} />
+    </div>
+  ))}
+</section>
+
+<style>
+  .faq__item h3 {
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.4rem;
+  }
+</style>

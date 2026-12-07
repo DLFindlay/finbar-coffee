@@ -1,0 +1,125 @@
+---
+import Base from './Base.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { AUTHORS, DEFAULT_AUTHOR } from '../lib/authors';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../lib/pages';
+import { articleSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Defaults to the page registry (src/lib/pages.ts). */
+  published?: string; // YYYY-MM-DD
+  updated?: string;
+  author?: string;
+  eyebrow?: string;
+  /** Optional extra JSON-LD (FAQPage, HowTo...). */
+  schema?: Record<string, unknown>[];
+  wide?: boolean;
+}
+
+const { title, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } = Astro.props;
+const path = Astro.url.pathname;
+const meta = PAGE_BY_PATH[path];
+const published = Astro.props.published ?? meta?.published ?? '2026-12-07';
+const author = (authorId && AUTHORS[authorId]) || DEFAULT_AUTHOR;
+const modified = [updated, meta?.modified, published].filter((d): d is string => Boolean(d)).sort().at(-1)!;
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+// Ad slots only on guides: never on tool pages, whose calculators must not sit beside an ad.
+const ads = meta?.section === 'guide';
+const rail = ads && !wide;
+const image = new URL(`/og/${ogSlug(path)}.png`, Astro.site).href;
+const article = articleSchema({ path, title, description, published, modified, author, image, section: eyebrow });
+---
+<Base title={title} description={description} schema={[article, ...schema]} ogType="article">
+  <article class:list={['wrap', 'article', { 'article--wide': wide, 'article--rail': rail }]}>
+    <header class="article__head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="byline">
+        By <a href={authorPath(author.id)}>{author.name}</a>, {author.role.toLowerCase()} ·
+        {modified !== published ? (
+          <>Updated <time datetime={modified}>{fmt(modified)}</time></>
+        ) : (
+          <>Published <time datetime={published}>{fmt(published)}</time></>
+        )}
+        · <a href="/how-we-test/">How we test</a>
+      </p>
+    </header>
+    <div class="article__body">
+      <slot />
+    </div>
+    {rail && (
+      <div class="article__rail">
+        <AdSlot id="guide-rail" format="rail" />
+      </div>
+    )}
+    {ads && <AdSlot id="guide-end" class="article__ad" />}
+    <div class="article__foot">
+      <PageFeedback />
+      <RelatedLinks path={path} />
+    </div>
+    <footer class="article__foot note">
+      Links to retailers may be affiliate links. They never change what we recommend.
+      <a href="/affiliate-disclosure/">Affiliate disclosure</a> · Found a mistake?
+      <a href="/submit/">Send a correction</a>.
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .article__head,
+  .article__body,
+  .article__foot {
+    max-width: var(--prose);
+  }
+  .article--wide .article__body {
+    max-width: none;
+  }
+  .article--wide .article__body > :global(:not(.full)) {
+    max-width: var(--prose);
+  }
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 2rem;
+  }
+  .article__body :global(h2) {
+    margin-top: 2.5rem;
+  }
+  .article__body :global(.full) {
+    margin-block: 1.5rem;
+  }
+  .article__foot {
+    margin-top: 3rem;
+  }
+  .article__ad {
+    max-width: var(--prose);
+  }
+  /* Outer rail: a sticky 300px column beside the text on wide screens; hidden (no space used) below that. */
+  .article__rail {
+    display: none;
+  }
+  @media (min-width: 68rem) {
+    .article--rail {
+      display: grid;
+      grid-template-columns: minmax(0, var(--prose)) 300px;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .article--rail > :not(.article__rail) {
+      grid-column: 1;
+    }
+    .article__rail {
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      position: sticky;
+      top: 1.5rem;
+      margin-top: 6rem;
+    }
+  }
+</style>

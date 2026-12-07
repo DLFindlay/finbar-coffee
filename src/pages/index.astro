@@ -1,0 +1,188 @@
+---
+import { isLive } from '../lib/pages';
+import Base from '../layouts/Base.astro';
+import { READING_LIST as GUIDES } from '../lib/pages';
+import { grinders, datasetModified } from '../lib/grinders';
+import { SITE } from '../lib/site';
+import StockImage from '../components/StockImage.astro';
+import { stockImage } from '../lib/stock';
+
+const heroPhoto = !!stockImage('home/pour-over-hero');
+
+const fmt = (d?: string) =>
+  d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
+---
+<Base title="Dial in your grinder, ratio and brew" description={SITE.description}>
+  <section class="hero">
+    <div class:list={['wrap', { 'hero--photo': heroPhoto }]}>
+      <div>
+      <p class="eyebrow">Coffee tools, checked and dated</p>
+      <h1>Get the grind and the ratio right, then get on with your morning.</h1>
+      <p class="lede">
+        Compare grinders, find the right grind size for your brewer and work out exactly how much coffee to use. Every
+        number is sourced and carries the date it was last checked.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="/coffee-ratio-calculator/">Ratio calculator</a>
+        <a class="btn" href="/grind-size-chart/">Grind size chart</a>
+      </div>
+      </div>
+      <StockImage photo="home/pour-over-hero" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
+    </div>
+  </section>
+
+  <section class="wrap tools">
+    <a class="card tool" href="/grinders/">
+      <span class="eyebrow">Compare</span>
+      <h2>Grinder comparison</h2>
+      <p>Filter {grinders.length > 0 ? `${grinders.length} grinders` : 'grinders'} by category, burr type, price and brew method. Compare three side by side.</p>
+    </a>
+    <a class="card tool" href="/grind-size-chart/">
+      <span class="eyebrow">Chart + converter</span>
+      <h2>Grind size chart</h2>
+      <p>Particle size, ratio, temperature and time for seven brew methods, and a converter between grinders.</p>
+    </a>
+    <a class="card tool" href="/coffee-ratio-calculator/">
+      <span class="eyebrow">Calculate</span>
+      <h2>Ratio calculator</h2>
+      <p>Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap. Works offline.</p>
+    </a>
+    {isLive('/caffeine-calculator/') && (
+      <a class="card tool" href="/caffeine-calculator/">
+        <span class="eyebrow">Caffeine</span>
+        <h2>Caffeine calculator</h2>
+        <p>How much caffeine is in your cup, espresso or tea, and your day’s total against the 400 mg reference figure.</p>
+      </a>
+    )}
+    {isLive('/cost-per-cup-calculator/') && (
+      <a class="card tool" href="/cost-per-cup-calculator/">
+        <span class="eyebrow">Value</span>
+        <h2>Cost per cup</h2>
+        <p>What each cup really costs, and which of two bags is better value per 100 g.</p>
+      </a>
+    )}
+    {isLive('/cold-brew-dilution-calculator/') && (
+      <a class="card tool" href="/cold-brew-dilution-calculator/">
+        <span class="eyebrow">Cold brew</span>
+        <h2>Cold brew dilution</h2>
+        <p>How much water or milk to add to your concentrate, and how many glasses it makes.</p>
+      </a>
+    )}
+  </section>
+
+  <section class="wrap promise">
+    <h2>Why trust these numbers?</h2>
+    <div class="promise__grid">
+      <p><strong>Verified before it’s added.</strong> Every grinder spec is checked against at least two independent sources.</p>
+      <p><strong>Dated.</strong> Prices and specs show when they were last checked{datasetModified && <>; the newest check was {fmt(datasetModified)}</>}.</p>
+      <p><strong>Corrections welcome.</strong> <a href="/submit/">Flag a mistake</a> and we fix it in the dataset, so every page updates at once.</p>
+      <p><strong>Named people.</strong> Articles carry a real byline. <a href="/how-we-test/">How we test</a> explains the rest, including how we use AI.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Guides</h2>
+    <ul class="guides">
+      {GUIDES.map((g) => (
+        <li><a href={g.path}>{g.title}</a><span>{g.blurb}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    margin-top: -2.5rem;
+    padding-block: 4rem 3rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgb(181 84 45 / 0.12), transparent 40%),
+      var(--oat);
+  }
+  .hero h1 {
+    max-width: 18em;
+  }
+  .hero--photo {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .hero--photo {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hero :global(.hero__photo) {
+    margin: 0;
+  }
+  .hero :global(.hero__photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 32rem;
+  }
+  @media (max-width: 63.99rem) {
+    .hero :global(.hero__photo img) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .hero__cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .tool {
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .tool:hover {
+    transform: translateY(-2px);
+    color: var(--ink);
+    box-shadow: 0 6px 24px rgb(43 27 20 / 0.12);
+  }
+  .tool h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+  }
+  .tool p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .promise {
+    margin-block: 3.5rem;
+  }
+  .promise__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+  }
+  .guides {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 0.25rem 2rem;
+  }
+  .guides li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .guides a {
+    font: 600 1.1rem var(--font-serif);
+    color: var(--espresso);
+    text-decoration: none;
+    display: block;
+  }
+  .guides a:hover {
+    color: var(--terracotta);
+  }
+  .guides span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+</style>
