@@ -13,11 +13,11 @@ export interface Author {
 }
 
 export const AUTHORS: Record<string, Author> = {
-  aaron: {
-    id: 'aaron',
-    name: 'Aaron',
+  finbar: {
+    id: 'finbar',
+    name: 'Finbar',
     role: 'Founder and editor',
-    bio: 'Aaron started Finbar Coffee to build the grinder reference he wanted when buying his own: one where every number has a date and a source, and corrections are published rather than quietly patched. He edits and approves every article and every change to the grinder dataset.',
+    bio: 'Finbar started Finbar Coffee to build the grinder reference he wanted when buying his own: one where every number has a date and a source, and corrections are published rather than quietly patched. He edits and approves every article and every change to the grinder dataset.',
     gear: ['Niche Zero', 'Fellow Stagg EKG'],
   },
   anya: {
@@ -66,4 +66,4 @@ export const AUTHORS: Record<string, Author> = {
   },
 };
 
-export const DEFAULT_AUTHOR = AUTHORS.aaron;
+export const DEFAULT_AUTHOR = AUTHORS.finbar;
