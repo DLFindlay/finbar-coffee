@@ -132,7 +132,7 @@ const fmt = (d?: string) =>
   }
   .tools {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     gap: 1rem;
   }
   .tool {
@@ -158,14 +158,14 @@ const fmt = (d?: string) =>
   }
   .promise__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: 1rem 2rem;
   }
   .guides {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
     gap: 0.25rem 2rem;
   }
   .guides li {
@@ -177,6 +177,7 @@ const fmt = (d?: string) =>
     color: var(--espresso);
     text-decoration: none;
     display: block;
+    padding-block: 0.25rem;
   }
   .guides a:hover {
     color: var(--terracotta);

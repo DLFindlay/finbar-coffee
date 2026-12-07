@@ -29,7 +29,7 @@
     <UnitToggle source="grind_chart" />
   </div>
 
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
     <table>
       <caption>
         Particle sizes are approximate targets, not lab measurements. Ratios are coffee to water by weight

@@ -20,7 +20,7 @@ const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('
   </p>
 
   {grinders.length > 0 && (
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
       <table>
         <caption>From the grinders in our dataset. Prices as last checked.</caption>
         <thead><tr><th scope="col"></th><th scope="col">Hand</th><th scope="col">Electric (single-dose + hopper)</th></tr></thead>

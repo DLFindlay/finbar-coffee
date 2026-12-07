@@ -2,7 +2,7 @@
 
 One prompt per grinder in `data/grinders.json`, built from your original 1Zpresso JX-Pro prompt's exact style template. Only the descriptive clause (shape/mechanism) changes per grinder — the framing, line style and background spec stay identical across all 32 so the set reads as one icon family.
 
-Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `/public/images/grinders/` — that convention lets the site match an image to a grinder straight from its `id` field, no extra schema field needed. Any `id` with no image yet falls back to a simple category badge (hand / single-dose / hopper-electric) until its icon is generated.
+Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/assets/grinders/` (moved from `/public/images/grinders/` on 2026-12-07 so the build resizes them; see STRATEGY.md) — that convention lets the site match an image to a grinder straight from its `id` field, no extra schema field needed. Any `id` with no image yet falls back to a simple category badge (hand / single-dose / hopper-electric) until its icon is generated.
 
 **Shared style suffix for every prompt below** (omitted from each entry to save space — append it to the descriptive clause):
 `Centered inside a 1:1 square frame with wide equal margins on all four sides, monochrome dark charcoal and warm espresso line art isolated on a 100% pure flat #FFFFFF white background, clean geometric Swiss UI design style, uniform 2px stroke weight, no off-white tint, no text, no brand logos, no shadows, no gradients.`
