@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import GrinderQuiz from '../components/GrinderQuiz.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import { grinders, datasetModified, displayName } from '../lib/grinders';
+import { CAPTURE_FORM_ID } from '../lib/email-capture';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const path = '/grinder-quiz/';
+const title = 'Which coffee grinder should I buy? Take the 30-second quiz';
+const description = `Answer four questions on how you brew, your budget and what matters most, and get matched to grinders from our dataset of ${grinders.length}, each with a dated price.`;
+
+// Only the fields the scoring reads go to the browser.
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  brand: g.brand,
+  model: g.model,
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  adjustment_type: g.adjustment_type,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+  price_usd: g.price_usd,
+  price_checked: g.price_checked,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+
+const faq = [
+  {
+    q: 'How does the quiz pick a grinder?',
+    a: 'It only looks at grinders within your budget and of the kind you chose, and if you make espresso it leaves out any grinder without a published espresso grind range. It then ranks them by how well they suit your brew methods in our dataset, and by what you said matters most: price, grind quality (burr type and size, and how finely it adjusts for espresso) or speed and ease.',
+  },
+  {
+    q: 'Is this sponsored?',
+    a: 'No. No brand pays to appear or to rank higher. Some grinders have affiliate links on our comparison page, but whether a grinder has one plays no part in the scoring.',
+  },
+  {
+    q: 'Have you tested every grinder?',
+    a: 'No. The quiz matches against our dataset of published specs and prices, each with the date we checked it. It narrows the field; read reviews of your final pick before you buy.',
+  },
+  {
+    q: 'Why doesn’t my grinder appear?',
+    a: `The dataset covers ${grinders.length} grinders so far. If a grinder you’d like included is missing, tell us through the contribute page and we’ll add it once its specs are verified.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee grinder quiz', path, description, [
+      'Matches by brew method, budget, hand or electric, and priority',
+      'Results update as you answer',
+      'Shareable result link',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} />
+    <p class="lede">Four quick questions. Your matches appear below as you answer.</p>
+
+    <GrinderQuiz client:load grinders={data} formId={CAPTURE_FORM_ID} />
+
+    <div class="prose">
+      <h2>How the matching works</h2>
+      <p>
+        Every match comes from our <a href="/grinders/">grinder dataset</a>, the same one behind the comparison table and
+        the <a href="/grind-size-chart/">grind size chart</a>. Prices were last checked {fmt(datasetModified)}; each
+        result shows its own date. The quiz never shows a grinder outside your budget, and it ranks the rest on brew-method
+        fit first, then on what you said matters most.
+      </p>
+      <p>
+        Your answers are saved in the page address, so you can bookmark the result or send it to someone. Nothing is sent
+        to us unless you choose to email yourself the result.
+      </p>
+      <Faq items={faq} />
+      <PageFeedback />
+    </div>
+    <RelatedLinks path={path} />
+  </div>
+</Base>
