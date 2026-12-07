@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+// Preload the Latin subsets of both typefaces: the headline (usually the LCP element) is set in Fraunces
+// and body text in Inter, and without this the browser only finds them after parsing the CSS.
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
@@ -68,6 +72,8 @@ const year = new Date().getFullYear();
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

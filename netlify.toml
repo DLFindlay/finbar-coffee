@@ -12,6 +12,15 @@
 [context.production.environment]
   PUBLIC_SITE_URL = "https://finbarcoffee.com"
 
+# One public host: the netlify.app address 301s to the real domain, so search engines and AI crawlers
+# never index two copies of the site. Only this exact host: deploy previews and branch deploys
+# (deploy-preview-N--finbar-coffee.netlify.app, branch--finbar-coffee.netlify.app) are unaffected.
+[[redirects]]
+  from = "https://finbar-coffee.netlify.app/*"
+  to = "https://finbarcoffee.com/:splat"
+  status = 301
+  force = true
+
 # Short, shareable calculator links, e.g. /calc?method=aeropress&dose=15 (query string is kept)
 [[redirects]]
   from = "/calc"

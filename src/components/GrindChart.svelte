@@ -71,7 +71,7 @@
   </div>
 
   <div class="detail card">
-    <h3>{method.name}: grinders that cover it</h3>
+    <h2 class="suited-h">{method.name}: grinders that cover it</h2>
     <p class="small">{method.note} <a href={`/coffee-ratio-calculator/?method=${method.id}`}>Open in the ratio calculator</a>.</p>
     {#if grinders.length === 0}
       <p class="muted small">The grinder dataset is not loaded in this build.</p>
@@ -132,8 +132,9 @@
     height: 32px;
     flex: none;
   }
-  .detail h3 {
+  .detail h2 {
     margin-top: 0;
+    font-size: 1.3rem;
   }
   .suited {
     columns: 2 16rem;

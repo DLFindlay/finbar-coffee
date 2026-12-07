@@ -105,7 +105,7 @@
     <form class="filters card" onsubmit={(e) => e.preventDefault()} aria-label="Filter grinders">
       <fieldset>
         <legend>Brew method</legend>
-        <select bind:value={methodId} onchange={() => changed('brew_method', methodId)}>
+        <select aria-label="Brew method" bind:value={methodId} onchange={() => changed('brew_method', methodId)}>
           <option value="any">Any method</option>
           {#each BREW_METHODS as m}<option value={m.id}>{m.name}</option>{/each}
         </select>
