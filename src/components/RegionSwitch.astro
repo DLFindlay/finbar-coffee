@@ -1,0 +1,58 @@
+---
+/**
+ * "Store links are for the US · Switch to UK". Place once on any page with region-aware
+ * AffiliateLinks, near the first one. The region guess (src/lib/regions.ts) can be wrong for
+ * travellers and VPN users, and a UK reader sent to amazon.com can't buy and earns nothing, so the
+ * choice is always visible. It renders as US (the HTML default) and updates on load, with the same
+ * line length either way so nothing shifts.
+ */
+import { REGION_IDS, REGIONS, DEFAULT_REGION } from '../lib/regions';
+const other = REGION_IDS.filter((r) => r !== DEFAULT_REGION);
+---
+<p class="region small" data-region-switch>
+  Store links are for the <strong data-region-current>{REGIONS[DEFAULT_REGION].label}</strong>.
+  {REGION_IDS.map((r) => (
+    <button type="button" class="region__btn" data-set-region={r} hidden={!other.includes(r)}>
+      Switch to {REGIONS[r].label}
+    </button>
+  ))}
+</p>
+<script>
+  import { track } from '../lib/track';
+  import { detectRegion, saveRegion, REGIONS, REGION_EVENT, type RegionId } from '../lib/regions';
+
+  function render(region: RegionId) {
+    document.querySelectorAll<HTMLElement>('[data-region-switch]').forEach((box) => {
+      box.querySelector('[data-region-current]')!.textContent = REGIONS[region].label;
+      box.querySelectorAll<HTMLButtonElement>('[data-set-region]').forEach((b) => {
+        b.hidden = b.dataset.setRegion === region;
+      });
+    });
+  }
+  render(detectRegion());
+  document.addEventListener(REGION_EVENT, (e) => render((e as CustomEvent<RegionId>).detail));
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-set-region]');
+    if (!b) return;
+    saveRegion(b.dataset.setRegion as RegionId);
+    track('region_switch', { region: b.dataset.setRegion, page_path: location.pathname });
+  });
+</script>
+<style>
+  .region {
+    color: var(--muted);
+    margin: 0.5rem 0 1rem;
+  }
+  .region__btn {
+    font: 600 0.9em var(--font-sans);
+    background: none;
+    border: 0;
+    padding: 0 0.25rem;
+    color: var(--terracotta-dark);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .region__btn[hidden] {
+    display: none;
+  }
+</style>

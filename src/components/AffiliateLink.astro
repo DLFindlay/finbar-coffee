@@ -4,28 +4,98 @@
  * marker linking to the disclosure; later ones on the same page carry a small "↗" only
  * (docs/STRATEGY.md → "Ad-slot & affiliate-link layout"). Never use this for paid placements: those are
  * labelled "Advertisement" (see AdSlot).
- *   <AffiliateLink href="https://www.amazon.com/dp/..." retailer="Amazon">Timemore C2</AffiliateLink>
+ *
+ * Two ways to use it:
+ *   <AffiliateLink product="timemore-c2" />          region-aware, from data/affiliate-links.json
+ *   <AffiliateLink href="https://..." retailer="Fellow">Fellow Opus</AffiliateLink>   one fixed link
+ *
+ * Region-aware links render the US store in the HTML (what crawlers and no-JS visitors get), then a
+ * small script swaps the href to the visitor's store (src/lib/regions.ts). The page's words never
+ * change, so there is still one canonical page for every region. A product with no store in the
+ * visitor's region shows no link rather than sending them to a store that won't credit or ship to them.
  */
-interface Props {
-  href: string;
-  /** Retailer name, for analytics and the accessible label. */
-  retailer: string;
-  /** Product or grinder id, for analytics. */
-  product?: string;
+import { offersFor } from '../lib/affiliate';
+import { DEFAULT_REGION } from '../lib/regions';
+
+type Props =
+  | { product: string; href?: never; retailer?: never }
+  | { href: string; retailer: string; product?: string };
+const props = Astro.props as Props;
+
+let href: string | undefined;
+let store: string | undefined;
+let offersJson: string | undefined;
+let hidden = false;
+if (props.href) {
+  href = props.href;
+  store = props.retailer;
+} else {
+  const offers = offersFor(props.product!);
+  const first = offers[DEFAULT_REGION] ?? Object.values(offers)[0];
+  if (first) {
+    href = first.href;
+    store = first.store;
+    hidden = !offers[DEFAULT_REGION];
+    offersJson = JSON.stringify(offers);
+  }
 }
-const { href, retailer, product } = Astro.props;
-const first = !Astro.locals.affiliateMarked;
-Astro.locals.affiliateMarked = true;
+const hasSlot = Astro.slots.has('default');
+const show = Boolean(href);
+const first = show && !Astro.locals.affiliateMarked;
+if (show) Astro.locals.affiliateMarked = true;
 ---
-<a class="aff" href={href} rel="sponsored nofollow noopener" target="_blank" data-affiliate={retailer} data-product={product}><slot /><span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
+{show && (
+  <span class="aff-wrap" hidden={hidden} data-aff-wrap={offersJson ? '' : undefined}>
+    <a
+      class="aff"
+      href={href}
+      rel="sponsored nofollow noopener"
+      target="_blank"
+      data-affiliate={store}
+      data-product={props.product}
+      data-region={offersJson ? DEFAULT_REGION : undefined}
+      data-offers={offersJson}
+    >{hasSlot ? <slot /> : <span data-aff-store>{store}</span>}<span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
+  </span>
+)}
 <script>
   import { track } from '../lib/track';
+  import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
+
+  type Offer = { href: string; store: string };
+  function apply(region: RegionId) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-offers]').forEach((a) => {
+      const offers = JSON.parse(a.dataset.offers!) as Partial<Record<RegionId, Offer>>;
+      const o = offers[region];
+      const wrap = a.closest<HTMLElement>('[data-aff-wrap]');
+      if (wrap) wrap.hidden = !o;
+      if (!o) return;
+      a.href = o.href;
+      a.dataset.affiliate = o.store;
+      a.dataset.region = region;
+      const label = a.querySelector('[data-aff-store]');
+      if (label && label.textContent !== o.store) label.textContent = o.store;
+    });
+  }
+  if (document.querySelector('a[data-offers]')) {
+    apply(detectRegion());
+    document.addEventListener(REGION_EVENT, (e) => apply((e as CustomEvent<RegionId>).detail));
+  }
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-affiliate]');
-    if (a) track('affiliate_click', { retailer: a.dataset.affiliate, product: a.dataset.product, page_path: location.pathname });
+    if (a)
+      track('affiliate_click', {
+        retailer: a.dataset.affiliate,
+        product: a.dataset.product,
+        region: a.dataset.region,
+        page_path: location.pathname,
+      });
   });
 </script>
 <style>
+  .aff-wrap[hidden] {
+    display: none;
+  }
   .aff__arrow {
     font-size: 0.8em;
     margin-left: 0.1em;

@@ -2,6 +2,7 @@
 import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
+import RegionSwitch from '../../components/RegionSwitch.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
 import { grinders, datasetModified } from '../../lib/grinders';
@@ -62,14 +63,15 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   </p>
 
   <h3>Grinders that can handle espresso</h3>
-  <GrinderTable list={espresso} caption="Grinders with an espresso range in our dataset, cheapest first." />
+  <RegionSwitch />
+  <GrinderTable buy list={espresso} caption="Grinders with an espresso range in our dataset, cheapest first." />
 
   <h3>Filter-focused grinders</h3>
   <p>
     These grinders have no espresso range in our data, usually because their adjustment steps are too coarse to dial a
     shot. That is a fair trade if you never pull one: you are not paying for precision you will not use.
   </p>
-  <GrinderTable list={filterOnly} caption="No espresso range listed; cheapest first." />
+  <GrinderTable buy list={filterOnly} caption="No espresso range listed; cheapest first." />
 
   <h2>Hand, single-dose or hopper?</h2>
   <p>
@@ -80,14 +82,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   </p>
 
   <h3>Hand grinders</h3>
-  <GrinderTable list={hand} />
+  <GrinderTable buy list={hand} />
 
   <h3>Single-dose electric grinders</h3>
   <p>
     Single-dose grinders are designed to be loaded with one weighed dose at a time and to leave very little coffee
     behind. They suit people who switch beans often or brew both espresso and filter.
   </p>
-  <GrinderTable list={singleDose} />
+  <GrinderTable buy list={singleDose} />
 
   <h3>Hopper electric grinders</h3>
   <p>
@@ -95,14 +97,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     retention: some ground coffee stays in the chute and comes out stale in the next dose, so purge a few grams after
     changing the setting.
   </p>
-  <GrinderTable list={hopper} />
+  <GrinderTable buy list={hopper} />
 
   <h2>Under $200</h2>
   <p>
     This is the most crowded bracket and where most people should start. Below it, electric grinders tend to cut
     corners on burr quality, so a hand grinder is usually the better buy at the very bottom of the market.
   </p>
-  <GrinderTable list={under200} />
+  <GrinderTable buy list={under200} />
   {isLive('/cost-per-cup-calculator/') && (
     <p>
       Weighing a grinder against what you spend on beans? The <a href="/cost-per-cup-calculator/">cost per cup

@@ -2,12 +2,17 @@
 /** Static (zero-JS) grinder table for articles. Always fed from lib/grinders, never hand-typed. */
 import type { Grinder } from '../lib/grinder-schema';
 import { displayName, iconFor } from '../lib/grinders';
+import { hasOffers } from '../lib/affiliate';
+import AffiliateLink from './AffiliateLink.astro';
 interface Props {
   list: Grinder[];
   caption?: string;
   empty?: string;
+  /** Add a "Where to buy" column of region-aware retailer links (pair with one <RegionSwitch /> on the page). */
+  buy?: boolean;
 }
-const { list, caption, empty = 'No grinders in the current dataset match this group yet.' } = Astro.props;
+const { list, caption, empty = 'No grinders in the current dataset match this group yet.', buy = false } = Astro.props;
+const showBuy = buy && list.some((g) => hasOffers(g.id));
 const LABEL: Record<string, string> = {
   hand: 'Hand',
   'single-dose': 'Single-dose',
@@ -36,6 +41,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
           <th scope="col">Espresso µm</th>
           <th scope="col">Filter µm</th>
           <th scope="col">Coarse µm</th>
+          {showBuy && <th scope="col">Where to buy</th>}
         </tr>
       </thead>
       <tbody>
@@ -48,6 +54,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
             <td>{um(g.espresso_um)}</td>
             <td>{um(g.filter_um)}</td>
             <td>{um(g.coarse_um)}</td>
+            {showBuy && <td class="gt-buy">{hasOffers(g.id) ? <AffiliateLink product={g.id} /> : <span aria-label="No store link yet">—</span>}</td>}
           </tr>
         ))}
       </tbody>
@@ -65,5 +72,15 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
   .gt-name img {
     flex: none;
     border-radius: 50%;
+  }
+  .gt-buy {
+    white-space: nowrap;
+  }
+  @media (pointer: coarse) {
+    .gt-buy :global(.aff) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 </style>
