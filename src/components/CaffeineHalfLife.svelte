@@ -136,7 +136,7 @@
             {/each}
           </select>
         </label>
-        <label class="field">
+        <label class="field field--size">
           <span>Size</span>
           <select value={r.size} onchange={(e) => { r.size = Number(e.currentTarget.value); logUse(); }}>
             {#each d.sizes as sz, i}<option value={i}>{sizeLabel(sz, us)}</option>{/each}
@@ -230,6 +230,11 @@
     .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
     .field--drink { grid-column: 1 / -1; }
   }
+  @media (max-width: 24rem) {
+    /* 12-hour times ("02:00 PM") need the full width on the smallest phones. */
+    .row { grid-template-columns: minmax(0, 1fr) auto; }
+    .field--drink, .field--size { grid-column: 1 / -1; }
+  }
   .row__note { grid-column: 1 / -1; margin: 0; }
   .row__rm {
     align-self: end; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px;
@@ -248,7 +253,7 @@
   .presets, .settings > p { grid-column: 1 / -1; margin: 0; }
   .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .chip {
-    font: 600 0.85rem var(--font-sans); min-height: 36px; padding: 0.3rem 0.75rem; border-radius: 999px;
+    font: 600 0.85rem var(--font-sans); min-height: 44px; padding: 0.3rem 0.75rem; border-radius: 999px;
     border: 1px solid var(--line); background: var(--white); color: var(--espresso); cursor: pointer;
   }
   .chip[aria-pressed='true'] { background: var(--espresso); color: var(--oat); border-color: var(--espresso); }
