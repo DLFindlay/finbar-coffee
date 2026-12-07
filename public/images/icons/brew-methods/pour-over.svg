@@ -1,0 +1,12 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="58" fill="#F4EDE1"/>
+  <g fill="none" stroke="#2B1B14" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- V60 dripper -->
+    <path d="M38 36 L82 36 L62 76 Z"/>
+    <path d="M58 76 L62 76 L60 86 Z"/>
+    <!-- ribs -->
+    <path d="M44 42 L58 70 M76 42 L62 70"/>
+    <!-- carafe -->
+    <path d="M44 90 L76 90 L72 104 L48 104 Z"/>
+  </g>
+</svg>

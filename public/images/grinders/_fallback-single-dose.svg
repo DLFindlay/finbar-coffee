@@ -1,0 +1,14 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="58" fill="#F4EDE1"/>
+  <g fill="none" stroke="#2B1B14" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- funnel hopper -->
+    <path d="M40 26 L80 26 L66 44 L54 44 Z"/>
+    <!-- burr chamber -->
+    <rect x="46" y="44" width="28" height="22" rx="3"/>
+    <!-- base/motor -->
+    <path d="M38 66 L82 66 L78 92 L42 92 Z"/>
+    <!-- dosing cup -->
+    <ellipse cx="60" cy="100" rx="12" ry="4"/>
+    <path d="M48 92 L48 100 M72 92 L72 100"/>
+  </g>
+</svg>
