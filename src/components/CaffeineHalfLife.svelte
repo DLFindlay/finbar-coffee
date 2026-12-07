@@ -15,6 +15,8 @@
     toDayMinutes,
     fromDayMinutes,
   } from '../lib/caffeine-half-life';
+  import { onMount } from 'svelte';
+  import { readParams, writeParams, num } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
 
   interface Row {
@@ -113,6 +115,29 @@
     rows = rows.filter((r) => r.key !== key);
     logUse();
   }
+
+  // Drinks live in the URL as d=drinkId.sizeIndex.HHMM,... plus bed=HHMM and hl=hours.
+  let urlReady = $state(false);
+  const hhmm = (t: string) => /^\d{4}$/.test(t) && Number(t.slice(0, 2)) < 24 && Number(t.slice(2)) < 60 ? `${t.slice(0, 2)}:${t.slice(2)}` : null;
+  onMount(() => {
+    const p = readParams();
+    if (p) {
+      const parsed = (p.get('d') ?? '')
+        .split(',')
+        .map((t) => t.split('.'))
+        .filter(([id, size, t]) => DRINK_BY_ID[id] && DRINK_BY_ID[id].sizes[Number(size)] && hhmm(t ?? ''))
+        .slice(0, 20)
+        .map(([id, size, t]) => ({ key: next++, drinkId: id, size: Number(size), time: hhmm(t)! }));
+      if (parsed.length) rows = parsed;
+      bedtime = hhmm(p.get('bed') ?? '') ?? bedtime;
+      halfLife = num(p, 'hl', SLIDER_RANGE_H.min, SLIDER_RANGE_H.max) ?? halfLife;
+    }
+    urlReady = true;
+  });
+  $effect(() => {
+    if (urlReady)
+      writeParams({ d: rows.map((r) => `${r.drinkId}.${r.size}.${r.time.replace(':', '')}`).join(','), bed: bedtime.replace(':', ''), hl: halfLife });
+  });
 </script>
 
 <div class="hl card">

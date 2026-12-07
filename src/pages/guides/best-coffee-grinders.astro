@@ -48,6 +48,13 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     </p>
   </div>
 
+  {isLive('/grinder-quiz/') && (
+    <p class="note">
+      <strong>Short on time?</strong> The <a href="/grinder-quiz/">30-second grinder quiz</a> asks how you brew, your
+      budget and what matters most, and matches you against the same dataset this guide uses.
+    </p>
+  )}
+
   <h2>Start with one question: do you make espresso?</h2>
   <p>
     Espresso is the most demanding thing you can ask of a grinder. It needs fine particles and very small adjustment

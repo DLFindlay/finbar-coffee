@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { isLive } from '../../lib/pages';
 import GrinderFilter from '../../components/GrinderFilter.svelte';
 import ToolMeta from '../../components/ToolMeta.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -37,6 +38,10 @@ const fmt = (d?: string) =>
       side.
       {datasetModified && <> Prices last checked <time datetime={datasetModified}>{fmt(datasetModified)}</time>.</>}
     </p>
+
+    {isLive('/grinder-quiz/') && (
+      <p class="small">Not sure what to filter for? <a href="/grinder-quiz/">Take the 30-second grinder quiz</a>.</p>
+    )}
 
     <GrinderFilter client:load grinders={grinders} icons={grinderIcons} />
 

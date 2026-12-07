@@ -4,6 +4,8 @@
   import { ML_PER_FL_OZ } from '../lib/units';
   import { DRINKS, DRINK_BY_ID, DAILY_REFERENCE_MG, type Drink, type DrinkSize } from '../lib/caffeine';
   import { SOURCES } from '../lib/brew-methods';
+  import { onMount } from 'svelte';
+  import { readParams, writeParams } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
 
   interface Row {
@@ -67,6 +69,22 @@
     rows = rows.filter((r) => r.key !== key);
     logUse();
   }
+
+  // Drinks live in the URL as d=drinkId.sizeIndex.qty,... so a day can be saved or shared.
+  let urlReady = $state(false);
+  onMount(() => {
+    const parsed = (readParams()?.get('d') ?? '')
+      .split(',')
+      .map((t) => t.split('.'))
+      .filter(([id, size, qty]) => DRINK_BY_ID[id] && DRINK_BY_ID[id].sizes[Number(size)] && Number(qty) >= 1 && Number(qty) <= 20)
+      .slice(0, 20)
+      .map(([id, size, qty]) => ({ key: next++, drinkId: id, size: Number(size), qty: Math.round(Number(qty)) }));
+    if (parsed.length) rows = parsed;
+    urlReady = true;
+  });
+  $effect(() => {
+    if (urlReady) writeParams({ d: rows.map((r) => `${r.drinkId}.${r.size}.${r.qty}`).join(',') });
+  });
 </script>
 
 <div class="calc card">

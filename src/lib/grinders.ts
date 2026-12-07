@@ -32,6 +32,23 @@ function load(): Grinder[] {
 }
 
 export const grinders: Grinder[] = load().sort((a, b) => a.price_usd - b.price_usd);
+
+/**
+ * Freshness check (docs/STRATEGY.md, "keeping data current"): warn at build time when a grinder's price
+ * hasn't been re-checked in 90 days. A warning, not a failure, so a stale price never blocks a deploy;
+ * the monthly data-check task picks these up.
+ */
+export const STALE_AFTER_DAYS = 90;
+{
+  const today = Date.parse(
+    `${(typeof process !== 'undefined' && process.env?.FINBAR_BUILD_DATE) || new Date().toISOString().slice(0, 10)}T00:00:00Z`,
+  );
+  const stale = grinders.filter((g) => (today - Date.parse(`${g.price_checked}T00:00:00Z`)) / 864e5 > STALE_AFTER_DAYS);
+  if (stale.length)
+    console.warn(
+      `\n[finbar] ${stale.length} grinder price(s) not checked in ${STALE_AFTER_DAYS}+ days: ${stale.map((g) => `${g.id} (${g.price_checked})`).join(', ')}\n`,
+    );
+}
 export const hasGrinderData = grinders.length > 0;
 
 /**

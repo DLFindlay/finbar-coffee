@@ -3,6 +3,8 @@
   import { units } from '../lib/unit-store';
   import { ML_PER_FL_OZ, volume } from '../lib/units';
   import { METHOD_BY_ID, RETENTION } from '../lib/brew-methods';
+  import { onMount } from 'svelte';
+  import { readParams, writeParams, num } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
 
   const cb = METHOD_BY_ID['cold-brew'];
@@ -77,6 +79,23 @@
   }
   const volUnit = $derived(us ? 'fl oz' : 'ml');
   const showVol = (ml: number) => (us ? round(ml / ML_PER_FL_OZ, 1) : Math.round(ml));
+
+  // Settings live in the URL so a setup can be saved or shared (src/lib/url-state.ts).
+  let urlReady = $state(false);
+  onMount(() => {
+    const p = readParams();
+    if (p) {
+      concMl = num(p, 'c', 50, 20000) ?? concMl;
+      brewRatio = num(p, 'r', 2, 20) ?? brewRatio;
+      dilution = num(p, 'd', 0, 5) ?? dilution;
+      glassMl = num(p, 'g', 30, 2000) ?? glassMl;
+      if (p.get('w') === 'milk' || p.get('w') === 'water') diluent = p.get('w') as 'water' | 'milk';
+    }
+    urlReady = true;
+  });
+  $effect(() => {
+    if (urlReady) writeParams({ c: Math.round(concMl), r: brewRatio, d: dilution, w: diluent, g: Math.round(glassMl) });
+  });
 </script>
 
 <div class="calc card">

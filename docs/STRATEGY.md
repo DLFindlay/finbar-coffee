@@ -970,3 +970,28 @@ Queued alongside the moka and glossary pages. Items marked **needs research** wa
 - High-intent buying keywords are missing, and those are where a helpful reply matters most. Add the grinder model names in the dataset (e.g. "1Zpresso J-Ultra", "Comandante C40", "Baratza Encore ESP", "DF64"), plus "grinder recommendation", "which grinder", "moka pot" and "half-life caffeine".
 - Most of those terms will match across all of Reddit. Use an email filter to label the alerts that link to r/coffee, r/espresso, r/pourover and r/JamesHoffmann as "reply today" and leave the rest as a digest, so genuine threads are seen within hours.
 - Keep the existing rule: answer first, link only when it's the honest best answer.
+
+## Decision log: engagement batch, first pass (2026-12-07)
+
+Owner decisions: start the items that need no research now, on a PR separate from the recipes PR. Email goes through Formspree if it can do the job, otherwise Buttondown. The Privacy Policy change is drafted in the PR for approval. Set up a monthly data check.
+
+- **Grinder quiz `/grinder-quiz/` (live 2026-12-10).** Four questions. Results update as you answer, and the answers are kept in the URL so a result can be bookmarked or shared. Scoring lives in `src/lib/grinder-match.ts` and is a pure function of `data/grinders.json`:
+  - **Filters:** a grinder is dropped if it's over budget or the wrong kind, if the reader makes espresso and it has no espresso range, or if it can't grind for one of the chosen methods.
+  - **Ranking:** 3 points for each method the grinder is tagged for in `best_for`, 1 point if it only has a published range for that method, then a bonus for the reader's priority. Ties go to the cheaper grinder.
+  - **Reasons:** every reason shown is built from a dataset field and ends with the dated price.
+  - **Tests:** `npm test` (Node's built-in runner, no new dependency) runs the scoring against the real dataset in CI, so a data change that breaks a recommendation fails the PR.
+  - Affiliate links play no part in the ranking, and the quiz FAQ says so.
+- **Email capture is built but switched off.** `EmailCapture.svelte` posts to a Formspree form and renders only when `PUBLIC_EMAIL_CAPTURE=on` and `PUBLIC_FORMSPREE_CAPTURE_ID` are both set. There are two lists:
+  - **quiz-result:** sends a link to the result. Getting updates as well is a separate, unticked box.
+  - **updates:** below each calculator's results, never over the tool.
+- **Formspree is not yet confirmed as able to do this.** It collects sign-ups, but emailing the reader their result needs its auto-response feature, and we haven't checked which plan includes that or whether it handles unsubscribes. Its docs are blocked from this environment. If it can't, use Buttondown for both lists, with double opt-in. Either way, switch capture on only after the Privacy Policy draft is approved.
+- **Privacy Policy draft (in the PR, not approved):** one sentence covering the quiz-result and updates emails, the quiz answers sent with a result, unsubscribing, and the fact that saved settings stay in the browser. Formspree is added to the third-party line for "email sign-ups".
+- **Calculators keep their settings in the URL** (`src/lib/url-state.ts`): ratio, caffeine, half-life, cost per cup and cold brew dilution. `SaveSetup.svelte` adds "Copy link" and named saved setups, stored in the browser only (`finbar:setups`, at most 20), so no consent is needed. URL values are checked and clamped, and a bad link falls back to the defaults.
+- **Recipe brew timer:** `RecipeTimer.svelte` follows only the creator's published clock times. Untimed steps show "when ready". It keeps the screen awake while running, where the browser supports it.
+- **Cross-links:** the quiz is linked from the homepage tool cards, `/grinders/`, the best-grinders guide and the related links on every grinder guide. Calculators link to `/grinders/`. All links are gated by `isLive()`.
+- **Data freshness:** the build warns about any grinder whose `price_checked` is more than 90 days old (`STALE_AFTER_DAYS` in `src/lib/grinders.ts`). A monthly scheduled check covers new models, spec changes and prices. It opens a PR and never merges anything.
+- **Still queued:**
+  - "X vs Y" pages: they need search-demand data to choose pairs, and that needs Firecrawl or the keyword tools.
+  - Next-step blocks and series navigation.
+  - A public changelog page.
+  - Site search, once the site reaches about 40 pages.

@@ -3,6 +3,7 @@ import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
+import RecipeTimer from '../../components/RecipeTimer.svelte';
 import { RECIPES, ratioOf, calcLink, type Recipe } from '../../lib/recipes';
 import { PAGE_BY_PATH } from '../../lib/pages';
 import { stockImage } from '../../lib/stock';
@@ -166,6 +167,8 @@ const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `
       </li>
     ))}
   </ol>
+
+  <RecipeTimer client:visible steps={r.steps} recipe={r.creator} />
 
   {kasuya && (
     <>

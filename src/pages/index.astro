@@ -59,6 +59,13 @@ const fmt = (d?: string) =>
       <h2>Ratio calculator</h2>
       <p>Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap. Works offline.</p>
     </a>
+    {isLive('/grinder-quiz/') && (
+      <a class="card tool" href="/grinder-quiz/">
+        <span class="eyebrow">Quiz</span>
+        <h2>Which grinder should I buy?</h2>
+        <p>Four questions on how you brew, your budget and what matters most, matched against our dated grinder data.</p>
+      </a>
+    )}
     {isLive('/caffeine-calculator/') && (
       <a class="card tool" href="/caffeine-calculator/">
         <span class="eyebrow">Caffeine</span>
