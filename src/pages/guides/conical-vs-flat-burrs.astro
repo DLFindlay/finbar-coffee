@@ -1,14 +1,38 @@
 ---
 import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
 import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
 
 const title = 'Conical vs. flat burrs: what the difference does to your cup';
 const description =
-  'How conical and flat burr grinders differ in particle spread, flavour, retention and price, and which to choose for espresso or filter coffee.';
+  'How conical and flat burr grinders differ in particle spread, flavour, retention and price, and which to choose for espresso or filter coffee, with named examples at each price point.';
 const conical = grinders.filter((g) => g.burr_type === 'conical');
 const flat = grinders.filter((g) => g.burr_type === 'flat');
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestConical = [...conical].sort(byPrice).slice(0, 3);
+const cheapestFlat = [...flat].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Can I tell which burr type my grinder has without opening it?',
+    a: 'Usually from the spec sheet or product listing: manufacturers nearly always state “conical” or “flat” burr. If you genuinely cannot find it, a flat-burr grinder is typically wider and shorter for its grind-rate, since the burrs sit as two parallel discs rather than a tall cone, though this is not a reliable rule on its own with every design.',
+  },
+  {
+    q: 'Do flat burrs run hotter than conical burrs?',
+    a: 'At a given RPM, a larger flat burr set generally has more surface contact and can run warmer, which is one reason higher-end flat burr grinders often use slower motors or larger burrs to manage heat. In practice, for home volumes (one or two doses at a time), heat buildup is rarely large enough to taste; it matters more for cafés grinding continuously.',
+  },
+  {
+    q: 'Is a more expensive flat burr grinder always better than a cheap conical one?',
+    a: 'No. Burr geometry is one variable among several — alignment, burr size, motor speed and the chute design all matter, and a well-aligned budget conical grinder can out-perform a poorly-aligned or misaligned flat burr unit at a higher price. Price mostly tracks build quality and consistency within a burr type, not a straightforward ranking across types.',
+  },
+  {
+    q: 'Can I swap a conical grinder\'s burrs for flat ones?',
+    a: 'Essentially never for a stock grinder. The burr geometry is built into the grinder\'s housing, motor mount and chute, so a conical-burr grinder cannot be converted to flat burrs (or vice versa) without replacing the whole unit. A handful of grinders sell alternative burr sets of the same type (for example, a different flat-burr profile) for the same model, which is a different thing.',
+  },
+];
 const median = (xs: number[]) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b);
@@ -24,7 +48,14 @@ const stat = (list: typeof grinders) => ({
 const c = stat(conical);
 const f = stat(flat);
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Gear explained">
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Gear explained"
+  author="kevin"
+  schema={[faqSchema(faq)]}
+>
   <Image
     src={heroImage}
     alt="Abstract illustration comparing a cone-shaped burr and a disc-shaped burr"
@@ -97,8 +128,34 @@ const f = stat(flat);
     <li>Mostly light-roast pour-over and you chase clarity: a well-aligned flat burr grinder is worth the premium.</li>
     <li>A mix of both on a budget: a good conical burr does both well, and a hand grinder is the cheapest route to one.</li>
   </ul>
+
+  {(cheapestConical.length > 0 || cheapestFlat.length > 0) && (
+    <>
+      <h2>Named examples at each price point</h2>
+      <p>
+        Pulled straight from our <a href="/grinders/">grinder dataset</a>, cheapest first within each burr type, so the
+        prices stay current as the dataset updates.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Burr type</th><th scope="col">Grinder</th><th scope="col">Category</th><th scope="col">Price checked</th></tr></thead>
+          <tbody>
+            {cheapestConical.map((g) => (
+              <tr><th scope="row">Conical</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+            {cheapestFlat.map((g) => (
+              <tr><th scope="row">Flat</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
   <p>
     Filter the <a href="/grinders/">grinder comparison</a> by burr type to see every option we track, or read
     <a href="/guides/best-coffee-grinders/">the best coffee grinders by brew method</a>.
   </p>
+
+  <Faq items={faq} />
 </Article>
