@@ -35,7 +35,7 @@ const micronRange = z
   .nullable();
 
 export const grinderSchema = z.object({
-  /** URL-safe slug, e.g. "baratza-encore-esp". Also the icon filename: /images/grinders/{id}.png */
+  /** URL-safe slug, e.g. "baratza-encore-esp". Also the icon filename (src/assets/grinders/{id}.png) and the key in data/affiliate-links.json */
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'id must be a lowercase kebab-case slug'),
   brand: z.string().min(1).optional(),
   /** Full model name including version/generation, e.g. "DF54 V4". */

@@ -25,6 +25,13 @@
   --prose: 42rem;
 }
 
+/* Images scale with their container and keep their shape, whatever width/height attributes they carry. */
+img,
+picture {
+  max-width: 100%;
+  height: auto;
+}
+
 *,
 *::before,
 *::after {
@@ -92,19 +99,19 @@ a:hover {
   margin-inline: auto;
 }
 .prose {
-  max-width: var(--prose);
+  max-width: min(var(--prose), 100%);
 }
 .lede {
   font-size: 1.2rem;
   color: var(--muted);
-  max-width: var(--prose);
+  max-width: min(var(--prose), 100%);
 }
 .eyebrow {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-dark); /* --terracotta is 4.2:1 on oat; small text needs 4.5:1 */
   margin-bottom: 0.5rem;
 }
 .muted {

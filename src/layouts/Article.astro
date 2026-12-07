@@ -74,13 +74,13 @@ const article = articleSchema({ path, title, description, published, modified, a
   .article__head,
   .article__body,
   .article__foot {
-    max-width: var(--prose);
+    max-width: min(var(--prose), 100%);
   }
   .article--wide .article__body {
     max-width: none;
   }
   .article--wide .article__body > :global(:not(.full)) {
-    max-width: var(--prose);
+    max-width: min(var(--prose), 100%);
   }
   .byline {
     color: var(--muted);
@@ -97,7 +97,7 @@ const article = articleSchema({ path, title, description, published, modified, a
     margin-top: 3rem;
   }
   .article__ad {
-    max-width: var(--prose);
+    max-width: min(var(--prose), 100%);
   }
   /* Outer rail: a sticky 300px column beside the text on wide screens; hidden (no space used) below that. */
   .article__rail {

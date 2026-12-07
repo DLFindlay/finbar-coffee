@@ -1,0 +1,211 @@
+{
+  "$comment": "Where each product can be bought, per shopping region. Read by src/lib/affiliate.ts; keys are grinder ids from data/grinders.json (other products need a \"name\"). Offers without an asin link to an Amazon search for the product, which never goes stale; add the asin once checked by hand. List the best-paying store first in each region. Tracking IDs are NOT stored here: they come from PUBLIC_AMAZON_TAG_US / PUBLIC_AMAZON_TAG_UK / PUBLIC_AWIN_PUBLISHER_ID. Awin offer shape: {\"region\":\"uk\",\"retailer\":\"awin\",\"store\":\"Whittard\",\"awin_mid\":\"12345\",\"url\":\"https://...\"}.",
+  "products": {
+    "timemore-c2": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "timemore-c3-esp": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "kingrinder-k6": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "1zpresso-jx-pro": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "1zpresso-j-ultra": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "1zpresso-k-ultra": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "1zpresso-zp6-special": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "comandante-c40-mk4": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "fellow-opus": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "fellow-ode-gen-2": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "baratza-encore": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "baratza-encore-esp": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "baratza-virtuoso-plus": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "df54-v4": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "df64-gen-2": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "wilfa-uniform": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon"
+        }
+      ]
+    },
+    "breville-smart-grinder-pro": {
+      "offers": [
+        {
+          "region": "us",
+          "retailer": "amazon",
+          "query": "Breville Smart Grinder Pro"
+        },
+        {
+          "region": "uk",
+          "retailer": "amazon",
+          "query": "Sage Smart Grinder Pro"
+        }
+      ]
+    }
+  }
+}

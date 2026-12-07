@@ -167,3 +167,14 @@ Run the last command only after checking the draft URL. After each production de
 - **Crawlers**: `public/robots.txt` allows search and AI answer/citation bots and blocks AI training bots.
 - **Logo**: `src/assets/logo-mark.svg` is the vector master (redrawn from `docs/logo.png` in the locked palette);
   `public/favicon.svg` is a simplified small-size version. PNG icons in `public/` and `public/icons/` were rendered from it.
+
+## Affiliate links
+
+- Retailer map: `data/affiliate-links.json` (validated by `src/lib/affiliate.ts`). Keys are grinder ids.
+- Use `<AffiliateLink product="grinder-id" />` for region-aware links, or `<AffiliateLink href retailer>` for one fixed link. Put one `<RegionSwitch />` on any page with region-aware links.
+- Tags: `PUBLIC_AMAZON_TAG_US`, `PUBLIC_AMAZON_TAG_UK`, `PUBLIC_AWIN_PUBLISHER_ID` (optional; links work untagged).
+
+## Build health
+
+- `npm run build` type-checks and builds; `npm run check-links` then fails on any broken internal link. CI runs both on every PR.
+- Daily rebuild for staged pages: add a Netlify build hook URL as the `NETLIFY_BUILD_HOOK` GitHub Actions secret.

@@ -1,0 +1,33 @@
+# Build health check on every pull request and push to main: type-check (astro check runs inside
+# `npm run build`), full static build, then a broken-internal-link scan of the output.
+# The build uses the production canonical so the output matches what Netlify ships.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUBLIC_SITE_URL: https://finbarcoffee.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-links.mjs
+      - name: No netlify.app URLs in production output
+        run: |
+          if grep -rl "finbar-coffee.netlify.app" dist; then
+            echo "::error::Production build still references the netlify.app host"; exit 1
+          fi

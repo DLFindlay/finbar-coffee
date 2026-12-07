@@ -8,7 +8,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "indexnow": "node scripts/indexnow.mjs",
-    "stock": "node scripts/prepare-stock.mjs"
+    "stock": "node scripts/prepare-stock.mjs",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
