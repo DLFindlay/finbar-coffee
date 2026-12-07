@@ -4,7 +4,7 @@
   import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
   import { track } from '../lib/track';
 
-  let { grinders, icons = {} }: { grinders: Grinder[]; icons?: Record<string, string> } = $props();
+  let { grinders, icons = {} }: { grinders: Grinder[]; icons?: Record<string, { src: string; srcset?: string }> } = $props();
 
   const LABEL: Record<string, string> = {
     hand: 'Hand',
@@ -158,7 +158,7 @@
       {#if compared.length}
         <div class="compare card">
           <h3>Side by side</h3>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
             <table>
               <thead><tr><th scope="col">Spec</th>{#each compared as g}<th scope="col">{name(g)}</th>{/each}</tr></thead>
               <tbody>
@@ -184,7 +184,7 @@
           <button type="button" class="btn" onclick={reset}>Clear filters</button>
         </div>
       {:else}
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
           <table>
             <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>.</caption>
             <thead>
@@ -204,7 +204,7 @@
                 <tr id={g.id}>
                   <th scope="row">
                     <div class="gname">
-                      {#if icons[g.id]}<img src={icons[g.id]} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
+                      {#if icons[g.id]}<img src={icons[g.id].src} srcset={icons[g.id].srcset} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
                       <div>
                         {name(g)}
                         <span class="meta">{LABEL[g.adjustment_type]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>

@@ -174,8 +174,8 @@
   .calc { display: grid; gap: 1rem; }
   .calc__top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
   .calc__title { margin: 0; font-size: 1.3rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.9rem; }
-  .grid--2 { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0.9rem; }
+  .grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
   .field { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); min-width: 0; }
   select, input[type='number'] {
     font: 500 1rem var(--font-sans); color: var(--espresso); background: var(--white);
@@ -192,7 +192,7 @@
     border: 1px solid var(--line); background: var(--white); color: var(--espresso);
   }
   .pill[aria-pressed='true'] { background: var(--espresso); color: var(--oat); border-color: var(--espresso); }
-  .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 0; }
+  .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 0.75rem; margin: 0; }
   .out div { background: var(--oat); border-radius: 8px; padding: 0.8rem 0.9rem; }
   .out .hl { background: var(--espresso); }
   .out .hl dt, .out .hl dd { color: var(--oat); }

@@ -24,7 +24,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
 {list.length === 0 ? (
   <p class="note">{empty}</p>
 ) : (
-  <div class="table-scroll full">
+  <div class="table-scroll full" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
     <table>
       {caption && <caption>{caption}</caption>}
       <thead>
@@ -41,7 +41,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
       <tbody>
         {list.map((g) => (
           <tr>
-            <th scope="row" class="gt-name"><img src={iconFor(g)} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
+            <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
             <td>{money(g)}</td>
             <td>{LABEL[g.category]} · {LABEL[g.adjustment_type]}</td>
             <td>{g.burr_size_mm} mm {g.burr_type}</td>

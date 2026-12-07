@@ -68,6 +68,7 @@
         <span class="ends small muted"><span>Finer ({fromRange.min} µm)</span><span>Coarser ({fromRange.max} µm)</span></span>
       </label>
       {#if matches.length}
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Equivalent settings (scrolls sideways)">
         <table>
           <caption>Rough equivalents by position within each grinder's own range. Use as a first setting, then adjust by taste.</caption>
           <thead><tr><th scope="col">Grinder</th><th scope="col">Its {activeBand} range</th><th scope="col">Start around</th></tr></thead>
@@ -77,6 +78,7 @@
             {/each}
           </tbody>
         </table>
+        </div>
       {:else}
         <p class="small muted">No other grinder in the dataset lists a {BANDS[activeBand].label.toLowerCase()} that reaches ≈ {microns} µm.</p>
       {/if}
@@ -91,12 +93,12 @@
   }
   .conv__inputs {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 0.75rem;
   }
   @media (max-width: 560px) {
     .conv__inputs {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   label {
@@ -107,6 +109,9 @@
     color: var(--muted);
   }
   select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
     font: 500 1rem var(--font-sans);
     border: 1px solid var(--line);
     border-radius: 8px;

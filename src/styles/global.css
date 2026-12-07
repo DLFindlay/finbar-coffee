@@ -146,9 +146,20 @@ a:hover {
 .table-scroll {
   position: relative;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--white);
+  /* Edge shadows that show only while there is more table to scroll to (pure CSS, no JS). */
+  background:
+    linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(43 29 22 / 0.18), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(43 29 22 / 0.18), transparent) right / 0.75rem 100% no-repeat scroll,
+    var(--white);
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
 }
 table {
   width: 100%;
@@ -218,4 +229,33 @@ caption {
 }
 .skip-link:focus {
   left: 0.5rem;
+}
+
+/* Touch targets (docs/STRATEGY.md, Standing Principle 2). Only on touch screens, so desktop density
+   is unchanged: every control reaches 44px, checkboxes get bigger, and links that stand alone in a
+   table row or nav list get a full-height hit area. Links inside running sentences are left alone. */
+@media (pointer: coarse) {
+  button,
+  select,
+  .btn,
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden']) {
+    min-height: 44px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  label:has(> input[type='checkbox'], > input[type='radio']) {
+    min-height: 44px;
+  }
+  input[type='range'] {
+    min-height: 44px;
+  }
+  th > a:only-child,
+  nav li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

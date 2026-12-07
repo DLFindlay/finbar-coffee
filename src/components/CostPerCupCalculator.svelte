@@ -172,7 +172,7 @@
   .input input { font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }
   .input em { font-style: normal; color: var(--muted); white-space: nowrap; }
   .hint { margin: -0.5rem 0 0; }
-  .bags { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .bags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
   .bag { background: var(--oat); border-radius: 12px; padding: 1rem; border: 2px solid transparent; display: grid; gap: 0.8rem; }
   .bag.best { border-color: var(--terracotta); }
   .bag h3 { margin: 0; font-size: 1.15rem; display: flex; gap: 0.5rem; align-items: center; }

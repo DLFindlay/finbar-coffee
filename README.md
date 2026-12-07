@@ -21,7 +21,7 @@ time against the Zod schema in `src/lib/grinder-schema.ts`:
 
 Never hardcode a grinder in a page or component. Read from `src/lib/grinders.ts`.
 Micron ranges accept either `[min, max]` or `{ "min": n, "max": n }`, and `null` means the grinder doesn't cover that range.
-Grinder icons go in `public/images/grinders/{id}.png` (not yet used by the UI).
+Grinder icons go in `src/assets/grinders/{id}.png`; the build resizes them to 40px WebP (1x/2x).
 
 ## Environment variables
 
@@ -76,7 +76,7 @@ No privacy-first analytics (Plausible/Fathom) is wired yet. When one is chosen, 
 
 ## Images
 
-- Grinder icons: `public/images/grinders/{id}.png` if present, else `_fallback-{category}.svg`.
+- Grinder icons: `src/assets/grinders/{id}.png` if present (resized by astro:assets), else `public/images/grinders/_fallback-{category}.svg`.
 - Brew-method icons: `public/images/icons/brew-methods/*.svg`.
 - Stock photos (Pexels License): drop originals in `src/assets/stock/` using these names (any of .jpg/.png/.webp),
   run `npm run stock` to cap them at 2400px, and commit. Astro builds responsive AVIF/WebP. A missing photo is simply
