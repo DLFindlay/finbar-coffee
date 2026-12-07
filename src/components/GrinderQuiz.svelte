@@ -1,11 +1,10 @@
 <script lang="ts">
   /**
    * Grinder-matcher quiz. Four questions, results update as you answer (no submit step, no spinner).
-   * Answers live in the URL so a result can be bookmarked, shared or emailed. Scoring is in
+   * Answers live in the URL so a result can be bookmarked or shared. No email is asked for. Scoring is in
    * src/lib/grinder-match.ts and is unit-tested against the real dataset.
    */
   import { onMount } from 'svelte';
-  import EmailCapture from './EmailCapture.svelte';
   import SaveSetup from './SaveSetup.svelte';
   import { track } from '../lib/track';
   import {
@@ -21,7 +20,7 @@
     type Method,
   } from '../lib/grinder-match';
 
-  let { grinders, formId = '' }: { grinders: (MatchGrinder & { name: string })[]; formId?: string } = $props();
+  let { grinders }: { grinders: (MatchGrinder & { name: string })[] } = $props();
 
   let a: Answers = $state({ methods: [], budget: '100-250', kind: 'either', priority: 'value' });
   let ready = $state(false);
@@ -34,7 +33,6 @@
 
   const results = $derived(matchGrinders(grinders, a));
   const query = $derived(answersToQuery(a));
-  const shareUrl = $derived(typeof location === 'undefined' ? '' : `${location.origin}${location.pathname}?${query}`);
 
   $effect(() => {
     if (!ready || !a.methods.length) return;
@@ -117,14 +115,6 @@
       {/each}
     </ol>
     <SaveSetup tool="grinder-quiz" label="this result" />
-    <EmailCapture
-      {formId}
-      list="quiz-result"
-      source="grinder-quiz"
-      resultUrl={shareUrl}
-      heading="Email me this result"
-      blurb="We’ll send a link back to these matches, so you can check prices when you’re ready."
-    />
   {/if}
 </section>
 

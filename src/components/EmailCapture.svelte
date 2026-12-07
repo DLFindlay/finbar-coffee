@@ -4,10 +4,8 @@
    * Renders nothing unless the page passes a form id, which pages only do when
    * PUBLIC_EMAIL_CAPTURE is "on" and the Privacy Policy covers it (owner approval, see STRATEGY.md).
    *
-   * Two uses, kept as separate lists via the `list` field:
-   *   - "quiz-result": the reader asks for their grinder-quiz result by email. The result is a link
-   *     (`resultUrl`), so nothing about the reader beyond the email and their quiz answers is sent.
-   *   - "updates": new reviews and guides. Always its own unticked box; never implied by the quiz.
+   * One list, "updates": new reviews and guides, offered below the calculators. The grinder quiz never
+   * asks for an email (owner decision 2026-12-07): its result is shown on the page.
    */
   import { track } from '../lib/track';
 
@@ -16,9 +14,8 @@
     list,
     heading,
     blurb,
-    resultUrl = '',
     source = '',
-  }: { formId: string; list: 'quiz-result' | 'updates'; heading: string; blurb: string; resultUrl?: string; source?: string } = $props();
+  }: { formId: string; list: 'updates'; heading: string; blurb: string; source?: string } = $props();
 
   let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const action = $derived(`https://formspree.io/f/${formId}`);
@@ -43,14 +40,13 @@
 {#if formId}
   <section class="capture" aria-labelledby={`cap-${uid}`}>
     {#if status === 'sent'}
-      <p role="status"><strong>Thanks.</strong> {list === 'quiz-result' ? 'Your result is on its way.' : 'Check your inbox to confirm.'}</p>
+      <p role="status"><strong>Thanks.</strong> Check your inbox to confirm.</p>
     {:else}
       <h2 id={`cap-${uid}`}>{heading}</h2>
       <p class="small">{blurb}</p>
       <form method="POST" {action} onsubmit={submit}>
         <input type="hidden" name="list" value={list} />
-        <input type="hidden" name="_subject" value={list === 'quiz-result' ? 'Grinder quiz result' : 'New subscriber'} />
-        {#if resultUrl}<input type="hidden" name="result_url" value={resultUrl} />{/if}
+        <input type="hidden" name="_subject" value="New subscriber" />
         {#if source}<input type="hidden" name="source" value={source} />{/if}
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
         <div class="row">
@@ -59,15 +55,9 @@
             <input name="email" type="email" required autocomplete="email" inputmode="email" />
           </label>
           <button class="btn" type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : list === 'quiz-result' ? 'Email me this' : 'Subscribe'}
+            {status === 'sending' ? 'Sending…' : 'Subscribe'}
           </button>
         </div>
-        {#if list === 'quiz-result'}
-          <label class="check">
-            <input type="checkbox" name="also_updates" value="yes" />
-            <span>Also send me new grinder reviews and guides (optional).</span>
-          </label>
-        {/if}
         <p class="small muted">
           We use your email only for this. Unsubscribe any time. <a href="/privacy/">Privacy policy</a>.
         </p>

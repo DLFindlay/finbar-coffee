@@ -6,7 +6,6 @@ import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
 import { grinders, datasetModified, displayName } from '../lib/grinders';
-import { CAPTURE_FORM_ID } from '../lib/email-capture';
 import { faqSchema, webAppSchema } from '../lib/schema';
 
 const path = '/grinder-quiz/';
@@ -71,7 +70,7 @@ const faq = [
     <ToolMeta path={path} dataModified={datasetModified} />
     <p class="lede">Four quick questions. Your matches appear below as you answer.</p>
 
-    <GrinderQuiz client:load grinders={data} formId={CAPTURE_FORM_ID} />
+    <GrinderQuiz client:load grinders={data} />
 
     <div class="prose">
       <h2>How the matching works</h2>
@@ -82,8 +81,8 @@ const faq = [
         fit first, then on what you said matters most.
       </p>
       <p>
-        Your answers are saved in the page address, so you can bookmark the result or send it to someone. Nothing is sent
-        to us unless you choose to email yourself the result.
+        Your answers are saved in the page address, so you can bookmark the result or send it to someone. Nothing you
+        enter is sent to us.
       </p>
       <Faq items={faq} />
       <PageFeedback />
