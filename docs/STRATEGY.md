@@ -806,3 +806,92 @@ The Traffic Architecture Upgrade (Site Intention & Targets, above) and Site Spee
 **Session 1 "done" test:** a stranger can land on the grind-size-chart tool page from a cold Google search, use the ratio calculator, read one cornerstone article with a real author byline, and find the legal pages in the footer — without hitting a single placeholder or "coming soon."
 
 Everything else in this doc — positioning, dataset-accuracy strategy, writing-style rules, visual/brand guidelines, tech stack, analytics/traffic/backlink plans, and the publishing/internal-linking schedule — is ready to hand to Claude Code as the project brief.
+
+## International/Locale Page Variants — US/UK (and beyond) Affiliate Routing
+
+David will have country-specific affiliates (e.g. Amazon Associates US vs. Amazon Associates UK pay different commissions on different domains and can't share a single link), so the site needs a locale layer without duplicating content or triggering duplicate-content SEO penalties.
+
+**Recommended approach: smart link-rewriting, not duplicated pages.**
+
+Rather than building `/us/best-coffee-grinders` and `/uk/best-coffee-grinders` as separate pages (duplicate content, double the maintenance, splits link equity and AI-crawler citations across two URLs for the same guide), keep **one canonical page per guide** and make only the *outbound affiliate links* locale-aware:
+
+1. **Geo-detect the visitor** client-side (Cloudflare's `CF-IPCountry` header, or Netlify Edge Functions' built-in `context.geo.country.code` — free, no extra service, already available since the site is on Netlify) and store the result in a cookie/localStorage on first visit.
+2. **One `AffiliateLink` component, locale-aware.** Extend the existing `AffiliateLink` component so each product reference carries a small retailer map instead of one hardcoded URL:
+   ```json
+   {
+     "amazon_us": "https://www.amazon.com/dp/B0XXXX?tag=finbarcoffee-20",
+     "amazon_uk": "https://www.amazon.co.uk/dp/B0XXXX?tag=finbarcoffeeuk-21",
+     "amazon_ca": "https://www.amazon.ca/dp/B0XXXX?tag=finbarcoffeeca-20"
+   }
+   ```
+   The component picks the right URL for the detected country at render time (client-side swap, so the server-rendered page stays one canonical URL for SEO/AEO purposes — Google and AI crawlers see one page, one set of facts, no cloaking risk because the *content* doesn't change, only which retailer a buy button points to).
+3. **A visible, dismissible region switcher** ("Shopping from the UK? Switch region") in case geo-detection gets it wrong (VPNs, shared IPs) — this is also a trust signal (per FTC/CMA — it makes clear prices/retailers differ by region) and avoids the common failure mode of silently sending a UK visitor to amazon.com where their Associates cookie won't convert.
+4. **Currency display**, not full price copy-duplication: store prices in each guide's data as `{ "usd": 349, "gbp": 299 }` where known, and fall back to "check current price" when not — don't hand-maintain exact converted prices, they go stale and read as untrustworthy.
+5. **hreflang only if content actually differs.** Since this plan keeps content identical and only swaps links, you do **not** need `hreflang="en-US"` / `hreflang="en-GB"` page variants — that machinery is for when the *words* differ (e.g. a true US vs. UK write-up with different spelling/terminology/laws). Keep that in reserve: if a page ever needs real divergence (e.g. a "best grinders under £150" guide that has no clean $-equivalent), that's the one case to actually fork into `/uk/best-grinders-under-150` with a reciprocal `hreflang` pair — do this per-page, only when the content itself must differ, not as a blanket site structure.
+6. **URL structure stays flat** (`finbarcoffee.com/guides/best-coffee-grinders`), no `/us/` or `/uk/` path prefix for the default case — prefixes are for the rare fully-diverged pages in point 5, named by their actual topic (`/guides/best-grinders-uk-under-150`), not by a blanket locale folder.
+
+This gets David US and UK (and, trivially, any future country) affiliate routing without the SEO cost of duplicate pages, and it's a small, additive change to the `AffiliateLink` component already in the codebase rather than a new system.
+
+## Affiliate Programs & Display Ads — Which, How, and When
+
+### Affiliate programs
+
+| Program | Commission | Apply when | How it integrates |
+| --- | --- | --- | --- |
+| **Amazon Associates US** | 1–10% depending on category (home/kitchen ≈ 3%); 24-hour click window, 89-day cart-add window | **From day one** — list every review/guide product on Amazon even before approval; Amazon requires the links to already be live (with placeholder/untagged links swapped for tagged ones once approved) and **3 qualifying sales within the first 180 days** of signing up or the application is auto-rejected, so sign up only once there's real guide traffic (don't start the 180-day clock with zero visitors) Amazon only reviews your application once you've driven at least three qualified sales within the first 180 days, and your own orders don't count, and content on your website must be recent (generally within the last 60 days) with at least 10 posts. | Default `amazon_us` entry in the `AffiliateLink` retailer map |
+| **Amazon Associates UK** | Up to ~12% on some categories, lower on most — check the live rate card, it's category-specific | Apply as a **separate, second application** the moment UK traffic is meaningful (don't wait for US approval first — each country has its own sign-up page, and if most of a site's readers buy from amazon.co.uk, the UK programme is the one to join, not the US one) | `amazon_uk` entry, same component |
+| **Impact / ShareASale / CJ Affiliate (coffee-gear brands directly)** | Varies, often 5–15%, sometimes flat bounties | Once the site has ~5k+ monthly sessions and a few cornerstone guides live — direct-brand programs (Baratza, Fellow, Comandante often run via these networks) usually want to see the site first | Add brand-specific entries to the same retailer map (`baratza_direct`, etc.) so a grinder page can link straight to the manufacturer when that pays better than Amazon |
+| **Awin (UK-heavy network)** | Varies | Good second network once UK traffic exists — many UK coffee/kitchen retailers (Whittard, etc.) run on Awin, not Amazon UK | Same pattern |
+
+**Editorial-trust note already locked in the strategy doc stays unchanged:** affiliate relationships never influence rankings, and every first-use link per page is marked, per the existing Affiliate Disclosure section above.
+
+### Display ad platforms
+
+Thresholds dropped sharply across the industry in the last year, so don't assume old "100k pageviews" folklore — current reality (verified live, not from memory):
+
+| Platform | Entry requirement | Typical RPM | Apply when |
+| --- | --- | --- | --- |
+| **Google AdSense** | No minimum | $2–8 | **From day one.** Zero barrier, fine while traffic is small; swap out once a better option qualifies |
+| **Journey by Mediavine** | **1,000 sessions/month** Journey allows bloggers and website owners to begin monetizing their traffic from just 1,000 sessions | Modest, below full Mediavine | Switch to this from AdSense the moment the site crosses ~1,000 monthly sessions — it's Mediavine's own on-ramp, so a later upgrade to full Mediavine is a known, smooth path rather than a cold application |
+| **Raptive** | **25,000 pageviews/month** (dropped from 100,000 in Oct 2025) Raptive lowered its minimum traffic requirement to 25,000 monthly pageviews from 100,000 | $12–32 (tech/finance-tier niches) | Apply once past 25k monthly pageviews — exclusive contract (can't run AdSense alongside it), so this is a deliberate swap, not an add-on |
+| **Mediavine (full/"Official")** | **50,000 sessions/month** (or the newer $5,000/yr ad-revenue alternative path) Main Mediavine Network: Requires a minimum of 50,000 sessions per month | $25–52 (often the strongest for lifestyle/home niches, which coffee-gear fits) | The target once past 50k sessions — generally the best RPM fit for this niche; apply here directly if traffic jumps past 50k before Journey/Raptive make sense |
+| **Ezoic** | Still effectively open via "Access Now," but **new full applicants now need 250,000 monthly users** after a Feb 2026 policy change Ezoic raised its minimum to 250,000 monthly users — up from 10,000 sessions. This is the most dramatic minimum increase in recent ad tech history. | $8–25 | Effectively **skip** — it no longer serves a small/growing site's traffic band the way it used to; Journey → Raptive/Mediavine is the cleaner path now |
+
+**Recommended sequencing ("when"):**
+1. **Launch:** AdSense, zero threshold, while building traffic and the 5–10 cornerstone pages.
+2. **~1,000 sessions/month:** switch to Journey by Mediavine.
+3. **~25,000 monthly pageviews:** evaluate Raptive vs. staying on Journey — Raptive pays more in tech/home niches but is exclusive; compare actual Journey RPM at that point before switching.
+4. **~50,000 sessions/month:** apply to full Mediavine ("Official") directly — likely the best long-run RPM fit for a coffee-gear/home niche; drop Raptive if already on it, once approved.
+
+All of this plugs into the existing `AdSlot` component (already gated behind `PUBLIC_ADS_ENABLED`, already CLS-safe at 0.0006) — no new ad-slot engineering needed, just swapping which network's script the component loads, and flipping `PUBLIC_ADS_ENABLED` on now (AdSense) rather than waiting.
+
+## Editorial Intake Process — Turning a Found Article Into an Original, SEO-Optimized Piece
+
+This is the repeatable workflow for the "I found this interesting article, let's cover it" case (the trigger example: a ScienceFocus piece on a change that improves home coffee taste).
+
+**Step 1 — Source and log, never copy.** Save the source URL, publication, and date in a running `content/inspiration-log.md` (one line per find: date, URL, one-sentence note on the angle). Read the source for its *facts and claims*, not its wording or structure — per this doc's existing copyright rules, nothing from the source is quoted or closely paraphrased; only the underlying facts (verified independently where possible, not just relayed) carry over.
+
+**Step 2 — Find the original angle, don't rehash.** A rewrite of someone else's article is weak content (duplicate-intent risk, no reason for AI search or Google to cite *this* version over the original). Instead, ask: what does Finbar Coffee's own position let us add that the source article can't?
+- **Tie it to the site's existing tools** — e.g. the ScienceFocus "one change improves taste" angle (likely about grind consistency or water ratio) becomes "we tested this against our own ratio calculator and grind chart — here's the exact setting," which no generic news outlet can offer.
+- **Verify the underlying claim independently** — check the actual study/source the article cites (not just trust the article's summary), and say so; this is both more original and more AEO-citable ("Finbar Coffee verified X against the original study").
+- **Add a data point the source doesn't have** — a reader poll, a before/after reader-submitted taste test, or a cross-check against 2–3 competitor claims on the same topic (per this doc's existing competitor cross-check methodology).
+- **This becomes the piece's actual headline/angle**, not "Does [X] Really Improve Coffee Taste?" rehashing the source's framing.
+
+**Step 3 — Write to the site's existing style rules.** Follow the Writing Style Rules section already in this doc (Wikipedia's "Signs of AI Writing" essay) and run the piece through the `humanizer` skill before publishing. Structure: a named byline (per the masthead/author-page pattern), dated "last verified," and — where relevant — a link back to the site's own tool pages (internal linking, per the existing Publishing Schedule section).
+
+**Step 4 — Original images only, two sources:**
+- **AI-generated**, matching the site's locked visual style (same approach as the grinder icon pipeline — Bing Image Creator with the monochrome-line-art or a looser editorial-photo prompt depending on what the piece needs), or
+- **Stock photography from Pexels/Unsplash** (free, properly licensed, no attribution legally required but good practice to credit in an alt tag or caption anyway) — never hot-link or screenshot an image from the source article or any other site.
+- Run every sourced image through the same visual/image standards doc already referenced in this strategy (consistent crop ratios, no watermarks, alt text that's descriptive not keyword-stuffed).
+
+**Step 5 — "Healthy" outbound links, checked before publish:**
+- Link to the **original source** once, prominently (a "this piece was inspired by [Publication]'s coverage of X" line near the top or in a footnote) — this is good practice, avoids any originality/plagiarism ambiguity, and is a normal journalistic citation, not a content-dilution risk, since the article itself is original analysis, not a rewrite.
+- Any other outbound link must be to a **live, relevant, non-spammy** page — run new outbound links through a quick broken-link/redirect check (the `broken-links` skill, or a simple HTTP-status script) before publishing, and periodically afterward (this doc's existing Broken-Link Building section already covers the inbound side; this is the outbound equivalent).
+- Prefer linking to **primary sources** (the actual study, the manufacturer spec page) over other secondary blog coverage of the same topic — stronger for both reader trust and AI-citation quality.
+- No link farms, no reciprocal-link schemes, no affiliate cloaking disguised as an editorial link — every affiliate link still gets the visible `(affiliate)` marker per the existing disclosure rules.
+
+**Step 6 — Originality/duplicate-content check before publish.** Run the draft through a plagiarism/similarity check (Copyscape or a similar free-tier tool) against the source article specifically, confirming near-zero overlap, before it goes live — a fast, cheap gate that protects both SEO (duplicate-content risk) and the site's editorial-trust positioning.
+
+**Step 7 — Schema and internal linking, same as any other article.** Apply the existing `NewsArticle`/`ScienceExplainer` schema templates (already scoped in the earlier SEO/GEO technical brief), and link the new piece into at least one existing cornerstone guide and one tool page, per the Publishing Schedule's internal-linking rules.
+
+**Summary of the full loop:** find → log (not copy) → find the original angle (usually: verify against the site's own tools/data) → write in-house style → source images from Pexels/AI, never the original → link the source once + healthy outbound links only → originality check → schema + internal links → publish. This is the same discipline already set out for guest/reader submissions in this doc's Content Originality section, applied to the "found an interesting article elsewhere" trigger specifically.
