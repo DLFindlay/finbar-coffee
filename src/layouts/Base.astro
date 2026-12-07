@@ -128,6 +128,9 @@ const year = new Date().getFullYear();
             Grinder data, grind settings and brew ratios, each one dated and open to correction.
             <a href="/submit/">Spotted an error? Tell us.</a>
           </p>
+          <a class="site-footer__bmc" href={SITE.buyMeACoffee} rel="noopener" target="_blank">
+            <span aria-hidden="true">☕</span> Buy us a coffee
+          </a>
         </div>
         <nav aria-label="Tools">
           <h2>Tools</h2>
@@ -223,6 +226,21 @@ const year = new Date().getFullYear();
   .site-footer__blurb {
     margin-top: 1rem;
     max-width: 24rem;
+  }
+  .site-footer__bmc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--oat);
+    color: var(--espresso);
+    font: 600 0.9rem var(--font-sans);
+    text-decoration: none;
+  }
+  .site-footer__bmc:hover {
+    background: #fff;
   }
   .site-footer h2 {
     color: var(--oat);

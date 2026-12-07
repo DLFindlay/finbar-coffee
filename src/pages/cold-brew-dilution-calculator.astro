@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
 import { METHOD_BY_ID } from '../lib/brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
 
@@ -107,6 +108,7 @@ const faq = [
 
       <Faq items={faq} />
       <PageFeedback />
+      <SupportLink />
     </div>
     <RelatedLinks path="/cold-brew-dilution-calculator/" />
   </div>

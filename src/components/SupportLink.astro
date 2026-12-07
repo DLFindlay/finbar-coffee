@@ -1,0 +1,15 @@
+---
+/** Small, optional "buy us a coffee" line for free tool pages. Not on every page — see Base's footer
+ * for the sitewide version. */
+import { SITE } from '../lib/site';
+---
+<p class="support small muted">
+  Free to use, and it stays that way.
+  <a href={SITE.buyMeACoffee} rel="noopener" target="_blank">Buy us a coffee</a> if this tool saved you a trip back to
+  the kitchen scale.
+</p>
+<style>
+  .support {
+    margin-top: 0.75rem;
+  }
+</style>

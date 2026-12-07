@@ -7,6 +7,7 @@ import GrindChart from '../components/GrindChart.svelte';
 import GrindConverter from '../components/GrindConverter.svelte';
 import GrindSpectrum from '../components/GrindSpectrum.astro';
 import Faq from '../components/Faq.astro';
+import SupportLink from '../components/SupportLink.astro';
 import { grinders, datasetModified } from '../lib/grinders';
 import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../lib/schema';
 
@@ -134,6 +135,7 @@ const methodPhotos = (['brew-methods/moka-pot', 'brew-methods/aeropress', 'brew-
   </p>
 
   <Faq items={faq} />
+  <SupportLink />
 </Article>
 
 <style>

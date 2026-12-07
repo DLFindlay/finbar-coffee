@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
 import { SOURCES } from '../lib/brew-methods';
 import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../lib/caffeine';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
@@ -145,6 +146,7 @@ const per8 = (d: (typeof DRINKS)[number]) => {
 
       <Faq items={faq} />
       <PageFeedback />
+      <SupportLink />
     </div>
     <RelatedLinks path="/caffeine-calculator/" />
   </div>
