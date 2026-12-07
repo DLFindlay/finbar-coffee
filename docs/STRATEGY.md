@@ -922,3 +922,25 @@ This is the repeatable workflow for the "I found this interesting article, let's
 - **Build health:** GitHub Actions runs the full build (with `astro check`), a broken-internal-link scan (`npm run check-links`) and a no-`netlify.app`-in-output check on every PR. A daily scheduled workflow triggers a Netlify rebuild through the `NETLIFY_BUILD_HOOK` repository secret so staged pages go live on their dates; it does nothing until that secret exists.
 - **One public host:** `finbar-coffee.netlify.app` 301s to `finbarcoffee.com` (deploy previews and branch deploys are unaffected).
 
+
+## Decision log: half-life calculator, recipes and moka cluster start (2026-12-07)
+
+These come from the HonestCoffeeGuide gap analysis. Every new page is built now but stays out of links, the sitemap, RSS and llms.txt until its `live` date (`STAGE` in `src/lib/pages.ts`).
+
+| Live | URL | Author |
+|---|---|---|
+| 2026-12-15 | `/caffeine-half-life-calculator/` | Finbar |
+| 2026-12-17 | `/recipes/` (hub) and `/recipes/tetsu-kasuya-4-6-method/` | Anya |
+| 2026-12-21 | `/recipes/james-hoffmann-v60/` (includes his 1-cup version) | Anya |
+| 2026-12-24 | `/recipes/james-hoffmann-aeropress/` | Anya |
+| 2026-12-28 | `/recipes/james-hoffmann-french-press/` | Anya |
+| 2026-12-31 | `/recipes/scott-rao-pour-over/` | Anya |
+| 2027-01-04 | `/guides/how-a-moka-pot-works/` | Chris |
+
+- **Caffeine half-life figures come from two sources only:** NIH StatPearls (about 5 h average; up to 15 h in late pregnancy; smokers up to 50% faster; the 6-hour bedtime guideline, citing Drake 2013) and EFSA 2015 (about 4 h, range 2–8 h; the finding that about 100 mg close to bedtime disturbs sleep). The model is plain first-order elimination, with each drink counted as absorbed when drunk. The 100 mg line is a marker, not a safe limit, and the page says so. It is not medical advice. Constants live in `src/lib/caffeine-half-life.ts` with a quote next to each.
+- **Recipes are a new top-level section, `/recipes/`,** not under `/guides/`. That keeps recipe URLs short and makes the hub a clean landing page for "[name] recipe" searches. They are `section: 'guide'` (so they carry ad slots and article schema) but are left out of the guides reading list, and get their own RSS and llms.txt entries. All five render from one template (`src/pages/recipes/[slug].astro`) with the data in `src/lib/recipes.ts`.
+- **Recipe rule: the creator's numbers, unchanged.** Every weight, time and temperature comes from the creator's own page, video description or transcript, which the page links. Where the creator gave no figure, the page says "not stated" rather than filling one in. No first-person testing claims. Each page carries a not-affiliated line. Each recipe links into the ratio calculator pre-filled (`?method=&dose=&ratio=`).
+- **Recipes not built:** Chemex and Bialetti's own moka method. Neither was verified from a primary source (the manufacturer sites are blocked from this environment).
+- **Moka cluster: only "how it works" is built so far.** It uses only verified sources: Navarini et al. 2009 (*Applied Thermal Engineering*) for the physics, plus Bialetti's own history page and MoMA's collection entry. It notes that the invention is disputed rather than stating one inventor as fact. The size guide, gasket-size guide and model comparison (Bialetti, Alessi, Pezzetti, Legnoart) are on hold. Their numbers (cup sizes in ml, gasket diameters, model specs) could not be checked against manufacturer pages: Firecrawl credits ran out until 2026-12-08 10:50 UTC, and the network allowlist blocks bialetti.com, alessi.com and legnoart.com. When they are built, the model page will be a spec comparison, not a hands-on review, because we haven't tested the pots.
+- **Drinks glossary ("what is a flat white" and so on) is on hold for the same reason.** Verified so far: INEI's espresso and cappuccino definitions, the WBC 2025 espresso rules, UNESCO's 2013 listing of Turkish coffee, and the Guardian on the flat white's origin. That isn't enough for a glossary that would mostly be unsourced. `definedTermSetSchema` is already in `src/lib/schema.ts`, ready for it.
+- **Named authors need to review.** Anya (recipes) and Chris (moka) are credited as authors. Each should read and approve their pages before the live date, per the AUTHORS rule.

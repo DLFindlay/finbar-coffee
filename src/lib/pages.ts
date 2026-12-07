@@ -50,6 +50,7 @@ export const STAGE = {
   hoffmannAeroPress: '2026-12-24',
   hoffmannFrenchPress: '2026-12-28',
   raoPourOver: '2026-12-31',
+  mokaHowItWorks: '2027-01-04',
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -85,7 +86,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Particle size, ratio, temperature and time for seven methods, plus a grinder-to-grinder converter.',
-    related: ['/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/'],
+    related: ['/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/', '/guides/how-a-moka-pot-works/'],
   },
   {
     path: '/coffee-ratio-calculator/',
@@ -211,6 +212,18 @@ export const PAGES: PageMeta[] = [
     live: STAGE.halfLife,
     blurb: 'See how much caffeine is still in your system at bedtime, using NIH and EFSA half-life figures.',
     related: ['/caffeine-calculator/', '/coffee-ratio-calculator/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/guides/how-a-moka-pot-works/',
+    title: 'How a moka pot works, and why it isn’t espresso',
+    short: 'How a moka pot works',
+    section: 'guide',
+    published: STAGE.mokaHowItWorks,
+    modified: STAGE.mokaHowItWorks,
+    live: STAGE.mokaHowItWorks,
+    blurb: 'Steam pressure, real brewing temperatures (about 94–98°C, not boiling) and why 1–2 bar isn’t espresso.',
+    author: 'chris',
+    related: ['/grind-size-chart/', '/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/'],
   },
   {
     path: '/recipes/',

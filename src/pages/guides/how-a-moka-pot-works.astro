@@ -1,0 +1,167 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { stockImage } from '../../lib/stock';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'How a moka pot works, and why it isn’t espresso';
+const description =
+  'A moka pot uses steam pressure in its base to push hot water up through the coffee. A 2009 lab study measured the water at about 94–98°C and the pressure at roughly 1–2 bar, far below espresso’s 9.';
+
+const moka = BREW_METHODS.find((m) => m.id === 'moka-pot')!;
+const hero = stockImage('brew-methods/moka-pot');
+
+const S = {
+  navarini: {
+    label: 'Navarini L, Nobile E, Pinto F, Scheri A, Suggi-Liverani F. “Experimental investigation of steam pressure coffee extraction in a stove-top coffee maker.” Applied Thermal Engineering 29 (2009) 998–1004 (accepted manuscript)',
+    url: 'https://hal.science/hal-00618977/document',
+  },
+  bialetti: {
+    label: 'Bialetti, “An idea with a mustache: do you know who invented the Moka?”',
+    url: 'https://www.bialetti.com/us_en/learn-and-brew/post/an-idea-with-a-mustache-do-you-know-who-invented-the-moka',
+  },
+  moma: {
+    label: 'The Museum of Modern Art, Alfonso Bialetti, Moka Express (collection entry)',
+    url: 'https://www.moma.org/collection/works/118645',
+  },
+};
+
+const faq = [
+  {
+    q: 'Is moka pot coffee the same as espresso?',
+    a: 'No. Espresso is made at around 9 bar of pump pressure. In the 2009 study by Navarini and colleagues, a moka pot’s steam pressure peaked at roughly 1–2 bar. The result is strong and concentrated, but it is a different drink.',
+  },
+  {
+    q: 'Does the water in a moka pot boil?',
+    a: 'Not on its way through the coffee. The study found extraction starts well below 100°C, with the water in the base averaging about 94–98°C during brewing and the coffee coming out at about 79–80°C. The water near the end gets hotter, which is when the pot starts to sputter.',
+  },
+  {
+    q: 'Why does a moka pot gurgle at the end?',
+    a: 'Once the water level in the base drops below the bottom of the funnel, steam and water are pushed up together. The researchers called this noisy last stage the “strombolian phase”, after the volcano. It’s the usual cue to take the pot off the heat, because that last spurt is the hottest water of the brew.',
+  },
+  {
+    q: 'Who invented the moka pot?',
+    a: 'Bialetti credits Alfonso Bialetti with inventing it in 1933, and MoMA’s collection lists the Moka Express as designed by him that year. Bialetti says his son Renato relaunched it as the Moka Express after the Second World War and that the patent was filed in 1950. Some accounts credit an earlier design by another inventor, so the full story is disputed.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Moka pot" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A stovetop moka pot" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> a moka pot is a sealed water chamber under a funnel of coffee. As the base
+      heats, the steam and air trapped above the water build pressure that pushes the water up through the coffee
+      and into the top chamber. A 2009 study in <em>Applied Thermal Engineering</em> measured the water at an
+      average of about 94–98°C during brewing, the coffee at about 79–80°C, and pressure peaking at roughly 1–2 bar,
+      a fraction of the 9 bar used for espresso.
+    </p>
+  </div>
+
+  <h2>The three parts</h2>
+  <ul>
+    <li><strong>The base</strong> holds the water and has a safety valve on the side.</li>
+    <li><strong>The funnel</strong> sits in the base and holds the ground coffee. Its tube reaches down into the water.</li>
+    <li><strong>The top chamber</strong> screws on over a filter plate and a rubber gasket that seals the joint. The brewed coffee rises up its central spout and collects there.</li>
+  </ul>
+
+  <h2>What happens when you heat it</h2>
+  <p>
+    Navarini and colleagues describe the moka pot as using “the steam pressure, produced by the water contained in an
+    autoclave-type aluminum kettle” to “force upwards water itself through a roasted and ground coffee bed”. In
+    other words, the base is a small pressure vessel. As it heats, the air and steam above the water expand, and the
+    only way out is down through the water, up the funnel tube and through the coffee.
+  </p>
+  <p>
+    The most useful finding for home brewers is that the coffee isn’t brewed with boiling water. Extraction “commences at pretty low temperatures”, and temperatures stay “clearly below the misbelieved value of
+    100 °C”. How early it starts depends on how much air is trapped in the base when you seal it.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <caption>Temperatures measured during extraction, from Navarini et al. (2009), Tables 1 and 2.</caption>
+      <thead>
+        <tr><th scope="col">Heater power</th><th scope="col">Water at start</th><th scope="col">Water at end</th><th scope="col">Water, mean</th><th scope="col">Coffee, mean</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">400 W</th><td>68.7°C</td><td>117.2°C</td><td>94.3°C</td><td>78.8°C</td></tr>
+        <tr><th scope="row">600 W</th><td>70.2°C</td><td>120.6°C</td><td>97.6°C</td><td>80.5°C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    In °F, the water averaged about 202–208°F and the coffee about 174–177°F. The end temperatures are above
+    boiling because the base is pressurised.
+  </p>
+
+  <h2>The gurgle at the end</h2>
+  <p>
+    The last stage of a brew is “announced by a well-known rattling sound”, which the paper calls the
+    <em>strombolian phase</em>. By then the water in the base has dropped low enough that steam and water spurt up
+    together. It’s also when the water is at its hottest, so most guides, ours included, suggest taking the pot off
+    the heat as soon as you hear it.
+  </p>
+
+  <h2>Why it isn’t espresso</h2>
+  <p>
+    The same paper defines espresso as brewed with water at 90 ± 5°C under 9 ± 2 bar of pressure. The pressure
+    the team plotted for the moka pot peaked at roughly 1–2 bar (the paper doesn’t give a single headline figure,
+    so treat that as approximate). That’s why moka coffee is strong but usually thinner than espresso, and why the
+    grind is coarser: our <a href="/grind-size-chart/">grind size chart</a> puts it at
+    {moka.grindLabel.toLowerCase()}, about {moka.micron.min}–{moka.micron.max} µm, between espresso and pour-over.
+  </p>
+
+  <h2>Practical tips that follow from the physics</h2>
+  <ul>
+    <li>
+      <strong>Don’t tamp.</strong> There’s only a bar or two of pressure to push water through the coffee. Fill the
+      basket level and leave it loose.
+    </li>
+    <li>
+      <strong>Keep below the valve.</strong> The safety valve lets out steam if the pressure gets too high. Filling the
+      water over it stops it doing its job.
+    </li>
+    <li>
+      <strong>Take it off at the first gurgle.</strong> The final spurt is the hottest water of the brew, well above
+      what the rest of the coffee was made with.
+    </li>
+    <li>
+      <strong>Start with hot water in the base.</strong> It shortens the time the pot sits on the heat before coffee
+      starts to flow. {moka.note}
+    </li>
+  </ul>
+  <p>
+    The basket size sets your dose. To work out the water for a given amount of coffee, the
+    <a href="/coffee-ratio-calculator/?method=moka-pot">ratio calculator’s moka pot setting</a> starts at
+    1:{moka.ratio.default}.
+  </p>
+
+  <h2>A short history</h2>
+  <p>
+    Bialetti says Alfonso Bialetti invented the moka in 1933 in a small rented workshop, inspired by the
+    <em>lessiveuse</em>, an early French washing machine. Production stopped during the Second World War. Afterwards
+    his son Renato took over: “This is when the Moka became the Moka Express”, and the patent was filed in 1950. The
+    moustached mascot followed in 1953. The pot’s eight-sided shape, according to the company, “allows for a better
+    grip on a wet surface”.
+  </p>
+  <p>
+    MoMA holds a Moka Express in its collection, catalogued as designed by Alfonso Bialetti in 1933, and notes that
+    “nine out of ten Italian households own a Moka Express”. Not every account agrees on who came up with the
+    design first; some credit an earlier stovetop pot by another inventor. We’ve stuck to what Bialetti and MoMA
+    say.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked="2026-12-07"
+    items={[
+      { ...S.navarini, note: 'how the moka pot works, all temperatures, the strombolian phase and the espresso comparison' },
+      { ...S.bialetti, note: 'the history, the 1950 patent and the mascot' },
+      { ...S.moma, note: 'the 1933 design date and household figure' },
+    ]}
+  />
+</Article>
