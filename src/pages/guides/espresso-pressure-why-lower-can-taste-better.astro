@@ -1,0 +1,106 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/espresso-pressure-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Espresso pressure: why 9 bar is a ceiling, not a target';
+const description =
+  "A University of Warsaw study found water flow through an espresso puck levels off around 5–6 bar, and pushing past it mostly adds channelling risk. Here's what that means for your shots.";
+
+const faq = [
+  {
+    q: 'Does this mean I should buy a pressure-adjustable machine?',
+    a: "Not necessarily. If your machine is a fixed-pressure pump (the most common type), the finding is still useful background, but there's nothing to adjust. It matters most if you already own a lever, spring, or flow-profiling machine that lets you set pressure, or if you're choosing between machines and want to know the ceiling isn't doing as much work as it looks like.",
+  },
+  {
+    q: 'Will a lower pressure make my espresso weaker?',
+    a: "Not on its own. The study found flow rate through the puck barely changes above roughly 5–6 bar, so a shot pulled at 6 bar can extract similarly to one pulled at 9, for the same grind and dose. Strength is set mainly by dose, grind size, and shot time, not by how hard you can push water through the puck.",
+  },
+  {
+    q: 'What is channelling, and why does higher pressure make it worse?',
+    a: "Channelling is when water finds an easy, low-resistance path through the puck instead of flowing evenly through it, pulling flavour unevenly and usually tasting sharp or hollow. The study describes coffee grounds as poroelastic: the puck compresses under pressure like a sponge, and once it's compressed as far as it will go, extra pressure has nowhere to go but through whatever gaps already exist, which widens them.",
+  },
+]
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Coffee science" schema={[faqSchema(faq)]}>
+  <Image
+    src={heroImage}
+    alt="Abstract illustration of an espresso portafilter in cross-section, with steam and a pressure dial motif"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="summary">
+    <p>
+      A 2026 physics study on espresso pucks found that water flow rises with pressure only up to about
+      5–6 bar, then flattens out as the puck compresses — meaning the standard 9-bar setting most machines
+      use by default is a ceiling the coffee can tolerate, not a number it needs. Pushing past that point adds
+      little extraction benefit and some real risk of channelling. If your machine lets you set pressure, it's
+      worth treating as one more variable to dial in alongside grind and dose — not a fixed constant.
+    </p>
+  </div>
+
+  <h2>What the study actually found</h2>
+  <p>
+    The finding comes from a research group at the University of Warsaw, led by Dr Maciej Lisicki, published in
+    the journal <em>Physics of Fluids</em>. Using a pressure sensor, a precision scale, and 3D scans of used
+    coffee pucks, the team modelled coffee grounds as a <strong>poroelastic material</strong> — one that behaves
+    like a sponge under pressure, compressing and reducing the size of its own pores as force increases.
+  </p>
+  <p>
+    That compression is the key mechanism. Water flow through the puck rises with pressure as expected at
+    first, but only up to roughly 5–6 bar. Past that point, the puck has already compressed about as far as
+    it's going to, so adding more pressure doesn't meaningfully push more water through — it just has less
+    room to flow evenly, which raises the odds of <strong>channelling</strong>: water carving a low-resistance
+    path through the grounds instead of passing through them evenly, producing a shot that's both
+    under-extracted in some spots and over-extracted in others. Barista and author James Hoffmann has pointed
+    to the same risk independently, noting that higher pressure tends to make problem channels more likely to
+    form, not less.
+  </p>
+
+  <h2>What this changes, practically</h2>
+  <p>
+    This is a genuinely useful data point, but it's easy to over-apply. A few things worth being precise about:
+  </p>
+  <ul>
+    <li>
+      <strong>Most home machines have no pressure dial at all.</strong> Standard pump machines are built to run
+      at a fixed ~9 bar and can't be adjusted without hardware changes. For that majority, this is interesting
+      background, not an action item.
+    </li>
+    <li>
+      <strong>If you do have adjustable pressure</strong> (a lever machine, a spring-lever design, or a
+      flow/pressure-profiling machine), the practical takeaway is to stop treating 9 bar as sacred. Try pulling
+      a shot at 6 bar with the same grind and dose you'd normally use, and compare — the study's own data
+      suggests you shouldn't lose much, if any, extraction, and you may lose some harshness.
+    </li>
+    <li>
+      <strong>Pressure isn't the only lever, and it isn't the first one to pull.</strong> If a shot tastes sour
+      or bitter, grind size, dose, and shot time still do most of the work — see our
+      <a href="/guides/why-is-my-coffee-sour-or-bitter/">troubleshooting checklist</a> for the order to work
+      through them in. This pressure finding sits alongside that list as a secondary variable, worth trying once
+      the basics are dialled in, not instead of them.
+    </li>
+    <li>
+      <strong>Grind size still interacts with pressure.</strong> A puck that's too fine for the pressure you're
+      running compresses harder and channels more easily regardless of the bar setting; our
+      <a href="/grind-size-chart/">grind size chart</a> has a starting point for espresso-range settings if
+      you're adjusting both at once.
+    </li>
+  </ul>
+
+  <h2>Why we're covering this</h2>
+  <p>
+    This result was first reported by <em>BBC Science Focus</em>, summarising the University of Warsaw team's
+    paper. We read the underlying study rather than just the summary, because the detail that actually matters
+    for a home setup — where the plateau sits, and why it causes channelling rather than just "no extra
+    benefit" — depends on the mechanism, not just the headline. If your machine gives you a pressure dial, this
+    is one more thing worth testing deliberately, the same way you'd test grind or ratio.
+  </p>
+
+  <Faq items={faq} />
+</Article>
