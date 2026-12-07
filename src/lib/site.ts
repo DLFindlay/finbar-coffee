@@ -1,6 +1,9 @@
+import { resolveSiteUrl } from './site-url.mjs';
+
 export const SITE = {
   name: 'Finbar Coffee',
-  url: 'https://finbarcoffee.com',
+  /** Canonical origin, from src/lib/site-url.mjs. */
+  url: resolveSiteUrl(import.meta.env.PUBLIC_SITE_URL),
   email: 'hello@finbarcoffee.com',
   description:
     'Grinder comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',

@@ -1,4 +1,11 @@
-# finbarcoffee.com robots.txt
+/**
+ * robots.txt, generated so the Sitemap line always points at the canonical origin (src/lib/site-url.mjs).
+ * Edit the crawler rules here.
+ */
+import type { APIRoute } from 'astro';
+import { SITE } from '../lib/site';
+
+const RULES = `# Finbar Coffee robots.txt (generated from src/pages/robots.txt.ts)
 # AI crawlers are split into two groups on purpose (docs/STRATEGY.md → EEAT, robots.txt and indexing):
 # blocking a training crawler must never accidentally block an answer/citation crawler.
 
@@ -32,4 +39,9 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://finbarcoffee.com/sitemap-index.xml
+`;
+
+export const GET: APIRoute = () =>
+  new Response(`${RULES}Sitemap: ${SITE.url}/sitemap-index.xml\n`, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });

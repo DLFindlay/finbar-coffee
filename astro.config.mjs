@@ -3,8 +3,10 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
 import { PAGE_BY_PATH, isLive } from './src/lib/pages.ts';
+import { resolveSiteUrl } from './src/lib/site-url.mjs';
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://finbarcoffee.com';
+// Canonical origin: see src/lib/site-url.mjs (single source of truth).
+const SITE = resolveSiteUrl(process.env.PUBLIC_SITE_URL);
 
 export default defineConfig({
   site: SITE,

@@ -29,7 +29,7 @@ Set these in Netlify (Site configuration → Environment variables) and in a loc
 
 | Variable | Purpose |
 | --- | --- |
-| `PUBLIC_SITE_URL` | Canonical origin (default `https://finbarcoffee.com`) |
+| `PUBLIC_SITE_URL` | Optional override of the canonical origin. The default lives in `src/lib/site-url.mjs` (currently `https://finbar-coffee.netlify.app`); canonical tags, sitemap, robots.txt, llms.txt, JSON-LD, OG images and IndexNow all follow it. To move to finbarcoffee.com once it's attached in Netlify, change that one line. |
 | `PUBLIC_GTM_ID` | Google Tag Manager container (default `GTM-P5CHJVKX`) |
 | `PUBLIC_FORMSPREE_ID` | Formspree form id for `/submit/`; without it the page shows an email fallback |
 

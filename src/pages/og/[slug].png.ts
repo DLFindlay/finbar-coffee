@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { PAGES, ogSlug, type PageMeta } from '../../lib/pages';
+import { SITE } from '../../lib/site';
 import logo from '../../assets/logo-mark.svg?raw';
 
 const require = createRequire(import.meta.url);
@@ -54,7 +55,7 @@ export const GET: APIRoute = async ({ props }) => {
         h('div', { fontFamily: 'Fraunces', fontSize: title.length > 48 ? 62 : 74, lineHeight: 1.08, color: '#2B1B14', maxWidth: 1000 }, title),
       ]),
       h('div', { justifyContent: 'space-between', alignItems: 'center', fontSize: 26, color: '#6B5F53', width: '100%' }, [
-        h('span', {}, 'finbarcoffee.com'),
+        h('span', {}, new URL(SITE.url).host),
         h('span', {}, 'Sourced · Dated · Open to correction'),
       ]),
     ],
