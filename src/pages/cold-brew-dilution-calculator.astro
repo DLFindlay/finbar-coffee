@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import SaveSetup from '../components/SaveSetup.svelte';
+import EmailCapture from '../components/EmailCapture.svelte';
+import { CAPTURE_FORM_ID } from '../lib/email-capture';
 import ColdBrewDilution from '../components/ColdBrewDilution.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -77,6 +80,18 @@ const faq = [
     </p>
 
     <ColdBrewDilution client:load />
+
+    <SaveSetup client:idle tool="cold-brew-dilution" />
+    {CAPTURE_FORM_ID && (
+      <EmailCapture
+        client:visible
+        formId={CAPTURE_FORM_ID}
+        list="updates"
+        source="cold-brew-dilution"
+        heading="Get new guides and grinder reviews"
+        blurb="An occasional email when we publish something new. No spam, and nothing about you is shared."
+      />
+    )}
 
     <div class="prose">
       <div class="summary">

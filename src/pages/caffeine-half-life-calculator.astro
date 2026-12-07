@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import SaveSetup from '../components/SaveSetup.svelte';
+import EmailCapture from '../components/EmailCapture.svelte';
+import { CAPTURE_FORM_ID } from '../lib/email-capture';
 import CaffeineHalfLife from '../components/CaffeineHalfLife.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -85,6 +88,18 @@ const faq = [
     <p class="lede">Add each drink and the time you had it, set your bedtime, and the estimate updates as you go.</p>
 
     <CaffeineHalfLife client:load />
+
+    <SaveSetup client:idle tool="caffeine-half-life" />
+    {CAPTURE_FORM_ID && (
+      <EmailCapture
+        client:visible
+        formId={CAPTURE_FORM_ID}
+        list="updates"
+        source="caffeine-half-life"
+        heading="Get new guides and grinder reviews"
+        blurb="An occasional email when we publish something new. No spam, and nothing about you is shared."
+      />
+    )}
 
     <div class="prose">
       <div class="summary">

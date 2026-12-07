@@ -3,6 +3,8 @@
   import { units } from '../lib/unit-store';
   import { G_PER_OZ } from '../lib/units';
   import { BREW_METHODS, METHOD_BY_ID, doseForOneServingG } from '../lib/brew-methods';
+  import { onMount } from 'svelte';
+  import { readParams, writeParams, num as numParam } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
 
   interface Bag {
@@ -81,6 +83,31 @@
     track('cost_per_cup_method_select', { method: id });
     logUse('method');
   }
+
+  // Settings live in the URL so a setup can be saved or shared (src/lib/url-state.ts).
+  let urlReady = $state(false);
+  onMount(() => {
+    const p = readParams();
+    if (p) {
+      const m = p.get('m');
+      if (m && METHOD_BY_ID[m]) methodId = m;
+      doseG = numParam(p, 'dose', 1, 200) ?? doseG;
+      for (const [i, key] of (['a', 'b'] as const).entries()) {
+        const [price, grams] = (p.get(key) ?? '').split('_').map(Number);
+        if (price > 0 && price < 10000 && grams > 0 && grams < 100000) bags[i] = { ...bags[i], price, grams };
+      }
+    }
+    urlReady = true;
+  });
+  $effect(() => {
+    if (urlReady)
+      writeParams({
+        m: methodId,
+        dose: Math.round(doseG * 10) / 10,
+        a: `${bags[0].price}_${Math.round(bags[0].grams)}`,
+        b: `${bags[1].price}_${Math.round(bags[1].grams)}`,
+      });
+  });
 </script>
 
 <div class="calc card">

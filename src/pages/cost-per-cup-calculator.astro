@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import SaveSetup from '../components/SaveSetup.svelte';
+import EmailCapture from '../components/EmailCapture.svelte';
+import { CAPTURE_FORM_ID } from '../lib/email-capture';
 import CostPerCupCalculator from '../components/CostPerCupCalculator.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -69,6 +72,18 @@ const faq = [
     <p class="lede">Enter two bags and how much coffee you use per cup. Cost per cup and per 100 g update as you type.</p>
 
     <CostPerCupCalculator client:load />
+
+    <SaveSetup client:idle tool="cost-per-cup" />
+    {CAPTURE_FORM_ID && (
+      <EmailCapture
+        client:visible
+        formId={CAPTURE_FORM_ID}
+        list="updates"
+        source="cost-per-cup"
+        heading="Get new guides and grinder reviews"
+        blurb="An occasional email when we publish something new. No spam, and nothing about you is shared."
+      />
+    )}
 
     <div class="prose">
       <div class="summary">
