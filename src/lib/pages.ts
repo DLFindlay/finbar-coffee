@@ -51,6 +51,7 @@ export const STAGE = {
   hoffmannFrenchPress: '2026-12-28',
   raoPourOver: '2026-12-31',
   mokaHowItWorks: '2027-01-04',
+  grinderQuiz: '2026-12-10', // Day 4
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -76,7 +77,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Filter grinders by category, burr type, adjustment, price and brew method; compare three side by side.',
-    related: ['/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/', '/guides/hand-grinder-vs-electric/'],
+    related: ['/grinder-quiz/', '/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/', '/guides/hand-grinder-vs-electric/'],
   },
   {
     path: '/grind-size-chart/',
@@ -86,7 +87,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Particle size, ratio, temperature and time for seven methods, plus a grinder-to-grinder converter.',
-    related: ['/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/', '/guides/how-a-moka-pot-works/'],
+    related: ['/grinder-quiz/', '/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/', '/guides/how-a-moka-pot-works/'],
   },
   {
     path: '/coffee-ratio-calculator/',
@@ -96,7 +97,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
-    related: ['/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/'],
+    related: ['/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/', '/grinders/'],
   },
   { path: '/guides/', title: 'Coffee guides', short: 'Guides', section: 'guide', published: D, modified: D },
   {
@@ -107,7 +108,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Shortlists for espresso, filter, hand and electric, generated from our dated dataset.',
-    related: ['/grinders/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
+    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
   },
   {
     path: '/guides/espresso-vs-pour-over-grind/',
@@ -117,7 +118,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Why espresso needs about half the particle size, and which grinders can do both.',
-    related: ['/grind-size-chart/', '/caffeine-calculator/', '/guides/best-coffee-grinders/'],
+    related: ['/grind-size-chart/', '/coffee-ratio-calculator/', '/grinder-quiz/', '/caffeine-calculator/'],
   },
   {
     path: '/guides/why-is-my-coffee-sour-or-bitter/',
@@ -157,7 +158,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What burr shape does to particle spread, flavour and price.',
-    related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/espresso-vs-pour-over-grind/'],
+    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/guides/best-coffee-grinders/'],
   },
   {
     path: '/guides/hand-grinder-vs-electric/',
@@ -167,7 +168,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Better burrs for less money, or time back every morning.',
-    related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/'],
+    related: ['/grinder-quiz/', '/grinders/', '/coffee-ratio-calculator/', '/guides/best-coffee-grinders/'],
   },
   {
     path: '/caffeine-calculator/',
@@ -189,7 +190,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.costPerCup,
     live: STAGE.costPerCup,
     blurb: 'What each cup really costs, and which of two bags is better value per 100 g.',
-    related: ['/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/coffee-to-water-ratio/'],
+    related: ['/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/coffee-to-water-ratio/', '/grinders/'],
   },
   {
     path: '/cold-brew-dilution-calculator/',
@@ -200,7 +201,18 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.coldBrew,
     live: STAGE.coldBrew,
     blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/'],
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/', '/grinders/'],
+  },
+  {
+    path: '/grinder-quiz/',
+    title: 'Which coffee grinder should I buy? Take the 30-second quiz',
+    short: 'Grinder quiz',
+    section: 'tool',
+    published: STAGE.grinderQuiz,
+    modified: STAGE.grinderQuiz,
+    live: STAGE.grinderQuiz,
+    blurb: 'Four questions on how you brew, your budget and what matters most, matched against our dated grinder dataset.',
+    related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/hand-grinder-vs-electric/', '/grind-size-chart/'],
   },
   {
     path: '/caffeine-half-life-calculator/',
