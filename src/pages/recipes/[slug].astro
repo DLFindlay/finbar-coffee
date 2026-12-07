@@ -1,0 +1,308 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { RECIPES, ratioOf, calcLink, type Recipe } from '../../lib/recipes';
+import { PAGE_BY_PATH } from '../../lib/pages';
+import { stockImage } from '../../lib/stock';
+import { faqSchema, howToSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return RECIPES.map((r) => ({ params: { slug: r.path.split('/')[2] }, props: { recipe: r } }));
+}
+
+const { recipe: r } = Astro.props as { recipe: Recipe };
+const meta = PAGE_BY_PATH[r.path];
+const title = meta.title;
+const ratio = ratioOf(r);
+const oz = (g: number) => Math.round((g / 28.3495) * 10) / 10;
+const flOz = (g: number) => Math.round((g / 29.5735) * 10) / 10;
+const CHECKED = '2026-12-07';
+
+const hero =
+  r.calcMethod === 'aeropress'
+    ? { img: stockImage('brew-methods/aeropress'), alt: 'An AeroPress brewing coffee into a cup' }
+    : r.calcMethod === 'french-press'
+      ? { img: stockImage('brew-methods/french-press'), alt: 'A French press of coffee on a table' }
+      : { img: stockImage('brew-methods/v60'), alt: 'A V60 pour-over dripper brewing coffee' };
+
+const description = `${r.creator}’s ${r.brewer.split(' (')[0]} recipe as published: ${r.doseG} g coffee to ${r.waterG} g water (1:${ratio}), ${r.grind.toLowerCase().split(';')[0].split(' (')[0]} grind, with every step timed from the original ${r.original.kind.toLowerCase()}.`;
+
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const kasuya = r.path === '/recipes/tetsu-kasuya-4-6-method/';
+const hoffV60 = r.path === '/recipes/james-hoffmann-v60/';
+const hoffAP = r.path === '/recipes/james-hoffmann-aeropress/';
+const hoffFP = r.path === '/recipes/james-hoffmann-french-press/';
+const rao = r.path === '/recipes/scott-rao-pour-over/';
+
+const faqByPath: Record<string, { q: string; a: string }[]> = {
+  '/recipes/tetsu-kasuya-4-6-method/': [
+    {
+      q: 'Why is it called the 4:6 method?',
+      a: 'Because the water is split 40% and 60%. Kasuya’s guide says the first 40% (two pours) controls the balance of sweetness and acidity, and the last 60% controls strength.',
+    },
+    {
+      q: 'How do I make 4:6 coffee sweeter or brighter?',
+      a: 'Change the size of the first two pours while keeping their total at 40%. Philocoffea’s guide says a smaller first pour and larger second pour makes the cup sweeter, and a larger first pour makes it brighter, with more acidity.',
+    },
+    {
+      q: 'How do I make 4:6 coffee stronger or weaker?',
+      a: 'Change how many pours you split the last 60% into. In Kasuya’s guide, more pours make a stronger cup and fewer pours a lighter one; the default is three.',
+    },
+  ],
+  '/recipes/james-hoffmann-v60/': [
+    {
+      q: 'What ratio does James Hoffmann use for V60?',
+      a: '60 grams of coffee per litre of water: 30 g to 500 g in his main video (about 1:16.7), and 15 g to 250 g in his later single-cup version.',
+    },
+    {
+      q: 'Why does Hoffmann swirl the V60?',
+      a: 'In the video he swirls after the bloom to make sure all the coffee is wet, and once at the end so the coffee bed settles flat, which he says helps it drain evenly.',
+    },
+  ],
+  '/recipes/james-hoffmann-aeropress/': [
+    {
+      q: 'Does Hoffmann use the inverted AeroPress method?',
+      a: 'No. This technique uses the AeroPress the standard way up, with the plunger put in just far enough to create a seal so the coffee doesn’t drip through while it steeps.',
+    },
+    {
+      q: 'Does Hoffmann rinse the AeroPress filter?',
+      a: 'No. In this video he says he doesn’t rinse the paper filter or preheat the brewer.',
+    },
+  ],
+  '/recipes/james-hoffmann-french-press/': [
+    {
+      q: 'Why doesn’t Hoffmann push the plunger all the way down?',
+      a: 'In his method the plunger is only a filter for pouring. Pushing it to the bottom stirs up the fine particles that have settled, so he lowers it only to the surface of the coffee.',
+    },
+    {
+      q: 'How long does Hoffmann’s French press method take?',
+      a: 'He gives no single total time. From his steps it’s 4 minutes of steeping, then at least 5 and up to about 8 more minutes of waiting before pouring, so roughly 9 to 12 minutes.',
+    },
+  ],
+  '/recipes/scott-rao-pour-over/': [
+    {
+      q: 'What ratio does Scott Rao use for pour-over?',
+      a: 'In his updated video it’s 20 g of coffee to 340 g of water, which he describes as a 17:1 ratio.',
+    },
+    {
+      q: 'Is this the same as Rao’s older V60 video?',
+      a: 'No. His 2017 V60 video used a different pouring pattern, and his blog now labels that one as old, pointing to this updated technique.',
+    },
+  ],
+};
+const faq = faqByPath[r.path] ?? [];
+
+const sources = [
+  { label: `${r.creator}, “${r.original.title}” (${r.original.kind.toLowerCase()}, ${fmt(r.original.date)})`, url: r.original.url, note: 'the recipe, weights, times and technique' },
+  ...(r.sources ?? []).map((s) => ({ label: `“${s.title}” (${fmt(s.date)})`, url: s.url, note: s.note })),
+];
+
+const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `At ${s.at}` : s.at ?? `Step ${i + 1}`);
+---
+<Article
+  title={title}
+  description={description}
+  author="anya"
+  eyebrow="Recipe"
+  schema={[
+    howToSchema({
+      name: `${r.creator}’s ${r.brewer.split(' (')[0]} recipe`,
+      description,
+      path: r.path,
+      ...(r.isoTime ? { totalTime: r.isoTime } : {}),
+      supply: [`${r.doseG} g coffee`, `${r.waterG} g water`],
+      tool: [r.brewer.split(' (')[0], 'Scale', 'Kettle'],
+      steps: r.steps.map((s, i) => ({ name: stepName(s, i), text: s.text })),
+    }),
+    ...(faq.length ? [faqSchema(faq)] : []),
+  ]}
+>
+  {hero.img && <ArticleHero src={hero.img} alt={hero.alt} />}
+
+  <div class="summary">
+    <p>
+      <strong>The recipe:</strong> {r.doseG} g of coffee to {r.waterG} g of water (1:{ratio}), {r.grind.split(';')[0].split(' (')[0].toLowerCase()} grind,
+      in a {r.brewer.split(' (')[0]}. Every number on this page comes from {r.creator}’s own
+      <a href={r.original.url} rel="noopener">{r.original.kind === 'Video' ? 'video' : 'guide'}</a>, published {fmt(r.original.date)}.
+      We haven’t changed it or filled in anything they didn’t say.
+    </p>
+  </div>
+
+  <p>
+    {r.creator}: {r.creatorNote}
+  </p>
+
+  <h2>What you need</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Recipe parameters (scrolls sideways on small screens)">
+    <table>
+      <caption>{r.creator}’s parameters, as published.</caption>
+      <tbody>
+        <tr><th scope="row">Coffee</th><td>{r.doseG} g ({oz(r.doseG)} oz)</td></tr>
+        <tr><th scope="row">Water</th><td>{r.waterG} g ({flOz(r.waterG)} fl oz)</td></tr>
+        <tr><th scope="row">Ratio</th><td>1:{ratio}</td></tr>
+        <tr><th scope="row">Grind</th><td>{r.grind}</td></tr>
+        <tr><th scope="row">Water temperature</th><td>{r.temp}</td></tr>
+        <tr><th scope="row">Total time</th><td>{r.time}</td></tr>
+        <tr><th scope="row">Brewer</th><td>{r.brewer}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <a class="btn" href={calcLink(r)}>Scale this recipe in the ratio calculator</a>
+  </p>
+  <p class="small muted">
+    The calculator opens at {r.doseG} g and 1:{ratio}; change the coffee or the water and the rest follows. Weights are
+    in grams because that’s how the recipe was published; a gram of water is a millilitre.
+  </p>
+
+  <h2>Step by step</h2>
+  <ol class="steps">
+    {r.steps.map((s) => (
+      <li>
+        {s.at && <span class="steps__at">{s.at}</span>}
+        <span>{s.text}</span>
+      </li>
+    ))}
+  </ol>
+
+  {kasuya && (
+    <>
+      <h2>How to adjust it</h2>
+      <p>
+        The point of the method is that each part of the brew has one job. Philocoffea’s guide splits the water 40/60:
+      </p>
+      <ul>
+        <li>
+          <strong>The first 40% sets sweetness against acidity.</strong> Keep the two pours adding up to 120 g, but make
+          the first one smaller for a sweeter cup or bigger for a brighter one.
+        </li>
+        <li>
+          <strong>The last 60% sets strength.</strong> Split the remaining 180 g into more pours for a stronger cup, or
+          fewer for a lighter one. Three pours of 60 g is the default.
+        </li>
+      </ul>
+      <p>
+        The guide also matches water temperature to the roast: about 93°C (199°F) for light roasts, 88°C (190°F) for
+        medium and 83°C (181°F) for dark.
+      </p>
+    </>
+  )}
+
+  {hoffV60 && (
+    <>
+      <h2>His single-cup version</h2>
+      <p>
+        In 2022 Hoffmann published <a href="https://www.youtube.com/watch?v=1oB1oDrDkHM" rel="noopener">A Better 1 Cup V60
+        Technique</a> for brewing a single cup, at the same 60 g per litre. The schedule from his video description:
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Single-cup schedule (scrolls sideways on small screens)">
+        <table>
+          <caption>15 g coffee, 250 g water, medium-fine grind.</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0:00</th><td>Pour 50 g to bloom</td></tr>
+            <tr><th scope="row">0:10–0:15</th><td>Gently swirl</td></tr>
+            <tr><th scope="row">0:45</th><td>Pour to 100 g, then pause</td></tr>
+            <tr><th scope="row">1:10</th><td>Pour to 150 g, then pause</td></tr>
+            <tr><th scope="row">1:30</th><td>Pour to 200 g, then pause</td></tr>
+            <tr><th scope="row">1:50</th><td>Pour to 250 g</td></tr>
+            <tr><th scope="row">2:00–2:05</th><td>Gently swirl</td></tr>
+            <tr><th scope="row">About 3:00</th><td>Drawdown finishes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <a href="/coffee-ratio-calculator/?method=pour-over&dose=15&ratio=16.7">Open the single-cup version in the ratio calculator</a>.
+      </p>
+    </>
+  )}
+
+  {hoffAP && (
+    <>
+      <h2>Why it’s so simple</h2>
+      <p>
+        There’s no inverting, rinsing or stirring. Putting the plunger in about 1 cm straight after pouring stops the
+        coffee dripping through while it steeps, so the AeroPress can stay the standard way up. The swirl at two
+        minutes takes the place of a stir.
+      </p>
+      <p>
+        One thing to watch is the grind. His written notes call it the finer end of medium, while in the video he
+        describes going finer than he would for pour-over. Start at medium-fine and taste: if it’s sour, go finer; if
+        it’s bitter or the press gets hard, go coarser. Our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour or
+        bitter guide</a> covers the signs.
+      </p>
+    </>
+  )}
+
+  {hoffFP && (
+    <>
+      <h2>Why the long wait</h2>
+      <p>
+        Most of the time in this method isn’t brewing; it’s settling. After the crust is broken and skimmed, the
+        fine particles slowly sink. Waiting five to eight minutes and then only lowering the plunger to the surface
+        leaves most of them at the bottom of the pot instead of in your cup.
+      </p>
+    </>
+  )}
+
+  {rao && (
+    <>
+      <h2>Why the spin matters</h2>
+      <p>
+        Rao’s method is built around an even, flat coffee bed. The spin after the pre-wet makes sure every ground is
+        wet, and the gentle spin at the end levels the bed so the water drains through all of it at once rather than
+        finding a shortcut. He pours from a steady height so the stream stirs the slurry without splashing up the
+        sides.
+      </p>
+      <p>
+        Rao gives the grind as a setting on his own grinder, which won’t translate to yours. Start at a medium-fine
+        pour-over grind using our <a href="/grind-size-chart/">grind size chart</a>, and adjust by taste.
+      </p>
+    </>
+  )}
+
+  <h2>If it doesn’t taste right</h2>
+  <p>
+    Follow the recipe as written first, then change one thing at a time. Grind is usually the first lever: finer if
+    the cup tastes sour or thin, coarser if it’s bitter or dry. The <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour
+    or bitter guide</a> goes through each fix, and the <a href="/grind-size-chart/">grind size chart</a> shows where
+    this recipe sits for your grinder.
+  </p>
+
+  <p class="note small">
+    Finbar Coffee isn’t affiliated with {r.creator}. This page summarises a recipe they published for free; watch or
+    read <a href={r.original.url} rel="noopener">the original</a> for the full explanation. Anya checked every number
+    against it on {fmt(CHECKED)}.
+  </p>
+
+  {faq.length > 0 && <Faq items={faq} />}
+
+  <Sources items={sources} checked={CHECKED} />
+</Article>
+<style>
+  .steps {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: minmax(4.5rem, max-content) 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line, #e5ddd3);
+  }
+  .steps__at {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--terracotta);
+  }
+  @media (max-width: 400px) {
+    .steps li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -9,6 +9,7 @@ import SupportLink from '../components/SupportLink.astro';
 import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/caffeine-calculator-hero.jpg';
 import { SOURCES } from '../lib/brew-methods';
+import { isLive } from '../lib/pages';
 import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../lib/caffeine';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
 
@@ -136,6 +137,13 @@ const per8 = (d: (typeof DRINKS)[number]) => {
         but a single shot is small, so a mug of drip usually has more in total. There’s more on how the two differ in
         <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over</a>.
       </p>
+      {isLive('/caffeine-half-life-calculator/') && (
+        <p>
+          <strong>Worried about sleep?</strong> The total for the day is only half the story; timing matters too. The
+          <a href="/caffeine-half-life-calculator/">caffeine half-life calculator</a> shows how much is still in your
+          system at bedtime.
+        </p>
+      )}
 
       <h2>Where these numbers come from</h2>
       <ul>

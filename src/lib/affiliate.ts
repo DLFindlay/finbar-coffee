@@ -27,6 +27,13 @@ const offerSchema = z
     url: z.url().optional(),
     /** Awin advertiser (merchant) ID, from the programme page in Awin. */
     awin_mid: z.string().regex(/^\d+$/, 'awin_mid must be numeric').optional(),
+    /**
+     * Display price for this region, e.g. "£45.99" or "$49.99". Manually maintained — there's no live
+     * price feed (scraping retailer prices breaks their terms of service), so this is only as current
+     * as the last person who checked the retailer's page. Omit rather than guess; no price renders
+     * when unset. Re-check periodically, since prices (especially on Amazon) drift.
+     */
+    price: z.string().min(1).optional(),
   })
   .superRefine((o, ctx) => {
     if (o.retailer !== 'amazon' && !o.url) ctx.addIssue({ code: 'custom', message: `${o.retailer} offers need a url` });
@@ -49,7 +56,7 @@ const fileSchema = z.object({
 
 export type Offer = z.output<typeof offerSchema>;
 /** What a page needs to render one buy link for one region. */
-export type ResolvedOffer = { href: string; store: string; retailer: Offer['retailer'] };
+export type ResolvedOffer = { href: string; store: string; retailer: Offer['retailer']; price?: string };
 export type RegionalOffers = Partial<Record<RegionId, ResolvedOffer>>;
 
 const files = import.meta.glob<{ default: unknown }>('/data/affiliate-links.json', { eager: true });
@@ -94,7 +101,7 @@ function awinUrl(o: Offer): string {
 
 export function resolveOffer(o: Offer, name: string): ResolvedOffer {
   const href = o.retailer === 'amazon' ? amazonUrl(o, name) : o.retailer === 'awin' ? awinUrl(o) : o.url!;
-  return { href, store: o.store ?? (o.retailer === 'amazon' ? 'Amazon' : o.retailer), retailer: o.retailer };
+  return { href, store: o.store ?? (o.retailer === 'amazon' ? 'Amazon' : o.retailer), retailer: o.retailer, price: o.price };
 }
 
 /** One offer per region (the first listed wins, so list the best-paying store first). */

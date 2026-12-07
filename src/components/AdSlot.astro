@@ -6,23 +6,52 @@
  * - Only place these in a page's outer rail or between distinct content sections, never inside, beside,
  *   directly above or directly below a calculator's input card.
  * - Labelled "Advertisement", which is deliberately different from the "(affiliate)" link marker.
- * No ad network is wired in yet. Slots render only in `npm run dev` (as placeholders) or when
- * PUBLIC_ADS_ENABLED=true; otherwise they output nothing.
+ * Renders a real AdSense unit once three things are all true: PUBLIC_ADS_ENABLED=true,
+ * PUBLIC_ADSENSE_CLIENT is set, and this slot's id has a numeric unit id in src/lib/ad-slots.ts
+ * (AdSense gives you that id when you create the matching ad unit in its dashboard). Until then —
+ * including right after PUBLIC_ADS_ENABLED flips on, before units are created — it falls back to the
+ * reserved placeholder, so nothing ever ships broken. Loading of the AdSense script itself is gated on
+ * cookie consent (src/components/ConsentBanner.astro, src/layouts/Base.astro); this component only
+ * queues the per-unit request, which AdSense's script processes once (if) it loads.
  */
+import { AD_SLOT_IDS } from '../lib/ad-slots';
+
 interface Props {
-  /** Stable slot name, used later to map to the ad network's unit id. */
+  /** Stable slot name, used to map to the ad network's unit id via AD_SLOT_IDS. */
   id: string;
   /** rail = 300×600 sticky side rail; inline = full-width unit between sections (reserves 280px). */
   format?: 'rail' | 'inline';
   class?: string;
 }
 const { id, format = 'inline', class: cls } = Astro.props;
-const enabled = import.meta.env.DEV || import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+const unitId = AD_SLOT_IDS[id];
+const live = adsEnabled && !!client && !!unitId;
+const enabled = import.meta.env.DEV || adsEnabled;
 ---
 {enabled && (
   <aside class:list={['ad', `ad--${format}`, cls]} aria-label="Advertisement" data-ad-slot={id} data-ad-format={format}>
     <span class="ad__label">Advertisement</span>
-    <div class="ad__box">{import.meta.env.DEV && <span class="ad__dev">Ad slot: {id}</span>}</div>
+    <div class="ad__box">
+      {live ? (
+        <>
+          <ins
+            class="adsbygoogle"
+            style={format === 'rail' ? 'display:inline-block;width:300px;height:600px' : 'display:block'}
+            data-ad-client={client}
+            data-ad-slot={unitId}
+            data-ad-format={format === 'rail' ? undefined : 'auto'}
+            data-full-width-responsive={format === 'rail' ? undefined : 'true'}
+          />
+          <script is:inline>
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </>
+      ) : (
+        import.meta.env.DEV && <span class="ad__dev">Ad slot: {id}{adsEnabled && !unitId ? ' (no unit id yet)' : ''}</span>
+      )}
+    </div>
   </aside>
 )}
 

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import CaffeineHalfLife from '../components/CaffeineHalfLife.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import { SOURCES } from '../lib/brew-methods';
+import {
+  HALF_LIFE_SOURCES as S,
+  TYPICAL_HALF_LIFE_H,
+  EFSA_HALF_LIFE_H,
+  ADULT_RANGE_H,
+  LATE_PREGNANCY_H,
+  SLEEP_MARKER_MG,
+  SLEEP_GAP_H,
+  remaining,
+  hoursToReach,
+} from '../lib/caffeine-half-life';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+
+const path = '/caffeine-half-life-calculator/';
+const title = 'Caffeine half-life calculator: how much is left at bedtime?';
+const description =
+  'Enter what you drank and when, and see how much caffeine is still in your system at bedtime. Uses the half-life figures from NIH StatPearls (about 5 hours) and EFSA (2 to 8 hours).';
+
+// Worked example used in the text: a 12 fl oz mug of brewed coffee (Mayo Clinic: 96 mg per 8 fl oz).
+const mug = Math.round((96 / 8) * 12);
+const after8h = Math.round(remaining(mug, 8, TYPICAL_HALF_LIFE_H));
+const hToMarker = hoursToReach(mug, SLEEP_MARKER_MG, TYPICAL_HALF_LIFE_H);
+
+const faq = [
+  {
+    q: 'What is the half-life of caffeine?',
+    a: `About ${TYPICAL_HALF_LIFE_H} hours in the average adult, according to NIH StatPearls. The European Food Safety Authority gives about ${EFSA_HALF_LIFE_H} hours, with a range of about ${ADULT_RANGE_H.min} to ${ADULT_RANGE_H.max} hours between healthy adults. Half-life is the time it takes your body to clear half of the caffeine; after two half-lives about a quarter is left.`,
+  },
+  {
+    q: 'How long does caffeine stay in your system?',
+    a: `It never drops to zero in one step; it halves every half-life. With a ${TYPICAL_HALF_LIFE_H}-hour half-life, a ${mug} mg mug of coffee is down to about ${Math.round(mug / 2)} mg after ${TYPICAL_HALF_LIFE_H} hours and about ${after8h} mg after 8 hours. Most of it is gone within a day, faster or slower depending on your own half-life.`,
+  },
+  {
+    q: 'How many hours before bed should I stop drinking coffee?',
+    a: `NIH StatPearls cites a study supporting the sleep-hygiene advice to avoid substantial caffeine at least ${SLEEP_GAP_H} hours before bedtime. EFSA found that a single dose of about ${SLEEP_MARKER_MG} mg taken close to bedtime can delay sleep and shorten it in some adults. The calculator shows both: your ${SLEEP_GAP_H}-hour last call, and when your own total drops under ${SLEEP_MARKER_MG} mg.`,
+  },
+  {
+    q: 'Why does caffeine last longer for some people?',
+    a: `Both sources list factors that change it. StatPearls says pregnancy can stretch the half-life to as much as ${LATE_PREGNANCY_H} hours in the final trimester, and that liver disease and some medicines slow it down, while smokers can clear caffeine up to 50% faster. EFSA reports longer half-lives in women taking oral contraceptives. If any of these apply to you, move the half-life slider, and ask your doctor or pharmacist if you're unsure.`,
+  },
+  {
+    q: 'Is this medical advice?',
+    a: 'No. It is an estimate from published averages, and real people vary a lot. If you are pregnant, take medication, or have a health condition, talk to your health care provider about caffeine.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee caffeine half-life calculator', path, description, [
+      'Caffeine remaining at bedtime from several drinks at different times',
+      'Half-life presets from NIH StatPearls and EFSA, plus a custom slider',
+      'Time the total drops under 100 mg, and the 6-hour last-call time',
+      'US and metric units, 12- or 24-hour clock',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to work out how much caffeine is left at bedtime',
+      description: 'Estimate the caffeine still in your body at bedtime from what you drank and when.',
+      path,
+      totalTime: 'PT2M',
+      steps: [
+        { name: 'Find each drink’s caffeine', text: 'Look up each drink: brewed coffee is about 96 mg per 8 fl oz and a shot of espresso about 63 mg (Mayo Clinic).' },
+        { name: 'Count the hours', text: 'For each drink, count the hours between drinking it and going to bed.' },
+        { name: 'Halve once per half-life', text: 'Divide the hours by your half-life (about 5 hours for a typical adult) and halve the caffeine that many times: remaining = mg × 0.5^(hours ÷ half-life).' },
+        { name: 'Add them up', text: 'Total what is left from every drink and compare it with the 100 mg EFSA found can disturb sleep when taken close to bedtime.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} />
+    <p class="lede">Add each drink and the time you had it, set your bedtime, and the estimate updates as you go.</p>
+
+    <CaffeineHalfLife client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> caffeine’s half-life is about {TYPICAL_HALF_LIFE_H} hours in the average adult
+          (<a href={S.statpearls.url} rel="noopener">NIH StatPearls</a>), and anywhere from about {ADULT_RANGE_H.min} to
+          {ADULT_RANGE_H.max} hours from person to person (<a href={S.efsa.url} rel="noopener">EFSA</a>). So a {mug} mg mug of
+          coffee at 2 p.m. still leaves roughly {after8h} mg in your system at 10 p.m. For a typical adult it takes about
+          {Math.round(hToMarker * 10) / 10} hours to fall under {SLEEP_MARKER_MG} mg, the single dose EFSA found can disturb
+          sleep when taken close to bedtime.
+        </p>
+      </div>
+
+      <h2>How the estimate works</h2>
+      <p>
+        Your liver clears caffeine at a roughly steady proportional rate, so the amount left halves every half-life. The
+        calculator takes each drink’s caffeine, works out how many half-lives have passed by bedtime, and adds up what’s
+        left: remaining = milligrams × 0.5<sup>(hours ÷ half-life)</sup>.
+      </p>
+      <p>
+        Two simplifications are worth knowing. Each drink is counted as fully absorbed the moment you finish it, while EFSA
+        says caffeine actually peaks in the blood 30 to 120 minutes after you drink it; that overstates the first hour a
+        little and makes almost no difference by bedtime. And the half-life is one number for the whole day, which is
+        what both sources describe for a healthy adult.
+      </p>
+      <p>
+        Drink figures come from the same Mayo Clinic and FDA numbers as our
+        <a href="/caffeine-calculator/">caffeine calculator</a>, which adds up a whole day against the FDA’s 400 mg
+        reference figure.
+      </p>
+
+      <h2>Why half-life varies so much</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <caption>Caffeine half-life figures as the two sources state them.</caption>
+          <thead><tr><th scope="col">Who</th><th scope="col">Half-life</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Average adult</th><td>About {TYPICAL_HALF_LIFE_H} hours</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Healthy adults</th><td>About {EFSA_HALF_LIFE_H} hours (range about {ADULT_RANGE_H.min}–{ADULT_RANGE_H.max})</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Smokers</th><td>Up to 50% shorter than non-smokers</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">During pregnancy</th><td>6–16 hours in one study of 15 women</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Final trimester</th><td>Up to {LATE_PREGNANCY_H} hours</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Liver disease, some medicines</th><td>Longer (no figure given)</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        EFSA also reports that regular coffee drinking speeds clearance and oral contraceptives slow it. Neither source
+        gives one half-life figure for those, so the calculator doesn’t have presets for them: use the slider instead.
+      </p>
+
+      <h2>Where these numbers come from</h2>
+      <ul>
+        <li><a href={S.statpearls.url} rel="noopener">{S.statpearls.label}</a>: the 5-hour average, the pregnancy and smoking figures, and the 6-hour sleep guideline (citing Drake et al., 2013).</li>
+        <li><a href={S.efsa.url} rel="noopener">{S.efsa.label}</a>: the 4-hour estimate and 2–8 hour range, absorption time, and the 100 mg sleep finding.</li>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a> and <a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a>: caffeine per drink.</li>
+      </ul>
+      <p class="small muted">
+        This is an estimate from published averages, not medical advice. If you are pregnant, take medication or have a
+        health condition, ask your health care provider about caffeine. See <a href="/how-we-test/">how we test</a>.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path={path} />
+  </div>
+</Base>

@@ -139,6 +139,13 @@ const faq = [
         </p>
       )}
 
+      {isLive('/recipes/') && (
+        <p>
+          <strong>Want a tried-and-tested starting point?</strong> Our <a href="/recipes/">recipes</a> give well-known
+          methods exactly as their creators published them, each with a link that opens it here, ready to scale.
+        </p>
+      )}
+
       <Faq items={faq} />
       <PageFeedback />
       <SupportLink />
