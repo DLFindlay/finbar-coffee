@@ -2,6 +2,7 @@
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
 import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
 import { faqSchema, howToSchema } from '../../lib/schema';
 
@@ -136,6 +137,12 @@ const faq = [
     <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over grind</a> explains why espresso is so much
     pickier.
   </p>
+
+  <StockImage
+    photo="guides/ground-coffee-texture"
+    caption="Even grind particles, not a mix of dust and boulders, is what a burr grinder buys you."
+    sizes="(min-width: 64rem) 42rem, 100vw"
+  />
 
   <Faq items={faq} />
 </Article>

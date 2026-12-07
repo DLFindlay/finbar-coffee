@@ -2,6 +2,7 @@
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
 import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 import { grinders } from '../../lib/grinders';
 import { faqSchema } from '../../lib/schema';
@@ -111,6 +112,11 @@ const faq = [
     sit in the exit chute; single-dose electrics are built specifically to minimise it and usually land close to hand
     grinders on this measure.
   </p>
+
+  <StockImage
+    photo="guides/hand-grinder"
+    caption="A hand grinder: all the budget goes into the burr set, none of it into a motor."
+  />
 
   <h2>A common route</h2>
   <p>
