@@ -262,3 +262,23 @@ export function datasetSchema(opts: { name: string; description: string; path: s
     ...(opts.modified ? { dateModified: opts.modified } : {}),
   };
 }
+
+/** Glossary page: one DefinedTerm per entry, each addressable by its #anchor. */
+export function definedTermSetSchema(o: { name: string; path: string; terms: { id: string; name: string; description: string }[] }) {
+  const url = abs(o.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${url}#terms`,
+    name: o.name,
+    url,
+    hasDefinedTerm: o.terms.map((t) => ({
+      '@type': 'DefinedTerm',
+      '@id': `${url}#${t.id}`,
+      name: t.name,
+      description: strip(t.description),
+      url: `${url}#${t.id}`,
+      inDefinedTermSet: `${url}#terms`,
+    })),
+  };
+}

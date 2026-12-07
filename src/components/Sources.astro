@@ -1,0 +1,41 @@
+---
+/**
+ * "Where these facts come from" list for articles. Every factual claim on a page should trace to one
+ * of these: named publisher, linked, with the date we checked it (docs/STRATEGY.md → house rules).
+ */
+interface Source {
+  label: string;
+  url: string;
+  /** What this source is used for on the page. */
+  note?: string;
+}
+interface Props {
+  items: Source[];
+  /** YYYY-MM-DD the links were last checked. */
+  checked: string;
+  heading?: string;
+}
+const { items, checked, heading = 'Sources' } = Astro.props;
+const fmt = new Date(`${checked}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">{heading}</h2>
+  <ol>
+    {items.map((s) => (
+      <li><a href={s.url} rel="noopener">{s.label}</a>{s.note && <>: {s.note}</>}</li>
+    ))}
+  </ol>
+  <p class="small muted">
+    Links checked <time datetime={checked}>{fmt}</time>. Spotted something out of date?
+    <a href="/submit/">Send a correction</a>.
+  </p>
+</section>
+<style>
+  .sources ol {
+    padding-left: 1.25rem;
+  }
+  .sources li {
+    margin-bottom: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+</style>
