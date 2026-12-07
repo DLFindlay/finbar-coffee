@@ -196,16 +196,16 @@ export function grinderProduct(g: Grinder) {
       { '@type': 'PropertyValue', name: 'Grinder type', value: g.category },
       { '@type': 'PropertyValue', name: 'Burr type', value: g.burr_type },
       { '@type': 'PropertyValue', name: 'Burr size', value: g.burr_size_mm, unitCode: 'MMT' },
-      { '@type': 'PropertyValue', name: 'Adjustment', value: g.adjustment },
+      { '@type': 'PropertyValue', name: 'Adjustment', value: g.adjustment_type },
       ...(['espresso_um', 'filter_um', 'coarse_um'] as const)
         .filter((k) => g[k])
         .map((k) => ({ '@type': 'PropertyValue', name: `${k.split('_')[0]} range (approx.)`, minValue: g[k]!.min, maxValue: g[k]!.max, unitText: 'µm' })),
     ],
     offers: {
       '@type': 'Offer',
-      price: g.price,
+      price: g.price_usd,
       priceCurrency: g.price_currency,
-      priceSpecification: { '@type': 'PriceSpecification', price: g.price, priceCurrency: g.price_currency, validFrom: g.price_checked },
+      priceSpecification: { '@type': 'PriceSpecification', price: g.price_usd, priceCurrency: g.price_currency, validFrom: g.price_checked },
     },
   };
 }

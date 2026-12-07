@@ -115,6 +115,7 @@
 
 <div class="calc card">
   <div class="calc__top">
+    {#if method.icon}<img class="micon" src={method.icon} alt="" width="56" height="56" />{/if}
     <label class="field field--method">
       <span>Brew method</span>
       <select value={methodId} onchange={(e) => selectMethod(e.currentTarget.value)}>
@@ -224,6 +225,10 @@
     font-weight: 600;
     color: var(--muted);
     min-width: 0;
+  }
+  .micon {
+    flex: none;
+    align-self: center;
   }
   .field--method {
     flex: 1 1 16rem;

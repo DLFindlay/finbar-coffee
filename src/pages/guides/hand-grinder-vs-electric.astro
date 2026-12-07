@@ -26,7 +26,7 @@ const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('
         <thead><tr><th scope="col"></th><th scope="col">Hand</th><th scope="col">Electric (single-dose + hopper)</th></tr></thead>
         <tbody>
           <tr><th scope="row">Grinders tracked</th><td>{hand.length}</td><td>{electric.length}</td></tr>
-          <tr><th scope="row">Price range</th><td>{money(min(hand.map((g) => g.price)))} to {money(max(hand.map((g) => g.price)))}</td><td>{money(min(electric.map((g) => g.price)))} to {money(max(electric.map((g) => g.price)))}</td></tr>
+          <tr><th scope="row">Price range</th><td>{money(min(hand.map((g) => g.price_usd)))} to {money(max(hand.map((g) => g.price_usd)))}</td><td>{money(min(electric.map((g) => g.price_usd)))} to {money(max(electric.map((g) => g.price_usd)))}</td></tr>
           <tr><th scope="row">Share with an espresso range</th><td>{espressoShare(hand) ?? '—'}%</td><td>{espressoShare(electric) ?? '—'}%</td></tr>
         </tbody>
       </table>

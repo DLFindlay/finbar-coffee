@@ -1,0 +1,161 @@
+---
+/**
+ * Cookie consent (UK GDPR / PECR, EU GDPR / ePrivacy). Google Tag Manager, and therefore GA4, is never
+ * injected until the visitor accepts; see the consent loader in Base.astro. Rejecting (or ignoring the
+ * banner) leaves the site fully working with no analytics. Choice is stored for 6 months, then re-asked.
+ * "Cookie settings" in the footer reopens this banner.
+ */
+---
+<section class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-desc" hidden>
+  <div class="consent__inner">
+    <div class="consent__text">
+      <h2 id="consent-title">Can we use analytics cookies?</h2>
+      <p id="consent-desc">
+        We’d like to use Google Analytics cookies to see which tools and guides people use, so we can improve them.
+        No advertising cookies, ever. Everything on the site works either way, and you can change your mind in
+        <em>Cookie settings</em> at the bottom of any page. <a href="/privacy/">Privacy policy</a>.
+      </p>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Reject</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept analytics</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var KEY = 'finbar:consent';
+    var MAX_AGE = 1000 * 60 * 60 * 24 * 182; // re-ask after ~6 months
+    var box = document.getElementById('consent');
+    if (!box) return;
+
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+        return v && Date.now() - v.ts < MAX_AGE ? v.choice : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function clearGaCookies() {
+      var host = location.hostname.split('.');
+      var domains = ['', location.hostname];
+      for (var i = 1; i < host.length - 1; i++) domains.push('.' + host.slice(i).join('.'));
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_gat)/.test(name)) {
+          domains.forEach(function (d) {
+            document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+    function choose(choice) {
+      var previous = read();
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ choice: choice, ts: Date.now(), v: 1 }));
+      } catch (e) {}
+      box.hidden = true;
+      if (choice === 'granted') {
+        window.finbarLoadGTM && window.finbarLoadGTM();
+      } else {
+        if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearGaCookies();
+        // GTM can't be unloaded from a running page; reload so nothing keeps measuring.
+        if (previous === 'granted' || window.__gtmLoaded) location.reload();
+      }
+    }
+
+    box.querySelectorAll('[data-consent]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        choose(b.getAttribute('data-consent'));
+      });
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        box.hidden = false;
+        box.querySelector('.consent__btn--accept').focus();
+      });
+    });
+    if (read() === null) box.hidden = false;
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    padding: 0.75rem;
+    pointer-events: none;
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent__inner {
+    pointer-events: auto;
+    max-width: 60rem;
+    margin: 0 auto;
+    background: var(--espresso);
+    color: var(--oat);
+    border-radius: 14px;
+    border-top: 4px solid var(--terracotta);
+    box-shadow: 0 10px 40px rgb(43 27 20 / 0.35);
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .consent__text {
+    flex: 1 1 26rem;
+  }
+  .consent h2 {
+    font-family: var(--font-serif);
+    color: var(--oat);
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+  }
+  .consent p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #e6dccd;
+  }
+  .consent a {
+    color: var(--oat);
+  }
+  .consent__actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  /* Equal prominence for accept and reject, as UK/EU guidance expects. */
+  .consent__btn {
+    font: 600 0.95rem var(--font-sans);
+    border-radius: 999px;
+    padding: 0.65rem 1.25rem;
+    min-width: 9rem;
+    cursor: pointer;
+    border: 2px solid var(--oat);
+    background: transparent;
+    color: var(--oat);
+  }
+  .consent__btn--accept {
+    background: var(--oat);
+    color: var(--espresso);
+  }
+  @media (max-width: 40rem) {
+    .consent__actions { width: 100%; }
+    .consent__btn { flex: 1 1 0; min-width: 0; }
+  }
+  .consent__btn:hover {
+    border-color: #e08a63;
+  }
+  .consent__btn:focus-visible {
+    outline: 3px solid #e08a63;
+    outline-offset: 2px;
+  }
+</style>

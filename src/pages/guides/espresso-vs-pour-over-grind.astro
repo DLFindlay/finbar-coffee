@@ -1,4 +1,5 @@
 ---
+import StockImage from '../../components/StockImage.astro';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
 import Faq from '../../components/Faq.astro';
@@ -11,7 +12,7 @@ const description =
   'Espresso needs a grind roughly half the particle size of pour-over. Here is why, how to tell them apart by feel, and which grinders can do both.';
 const e = METHOD_BY_ID['espresso'];
 const p = METHOD_BY_ID['pour-over'];
-const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price - b.price);
+const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price_usd - b.price_usd);
 
 const faq = [
   {
@@ -35,6 +36,11 @@ const faq = [
       {p.micron.min}–{p.micron.max} µm, so about twice the particle size. The reason is time: an espresso shot extracts
       in {e.time}, while a pour-over takes {p.time}.
     </p>
+  </div>
+
+  <div class="photo-pair">
+    <StockImage photo="brew-methods/espresso" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Espresso: fine grind, ${e.time}.`} />
+    <StockImage photo="brew-methods/v60" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Pour-over: medium grind, ${p.time}.`} />
   </div>
 
   <h2>Side by side</h2>
@@ -96,3 +102,9 @@ const faq = [
 
   <Faq items={faq} />
 </Article>
+
+<style>
+  .photo-pair { display: grid; gap: 0 1rem; }
+  @media (min-width: 48rem) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+  .photo-pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+</style>

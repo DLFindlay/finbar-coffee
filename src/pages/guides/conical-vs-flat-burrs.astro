@@ -15,7 +15,7 @@ const median = (xs: number[]) => {
 };
 const stat = (list: typeof grinders) => ({
   n: list.length,
-  price: median(list.map((g) => g.price)),
+  price: median(list.map((g) => g.price_usd)),
   size: median(list.map((g) => g.burr_size_mm)),
   espresso: list.filter((g) => g.espresso_um).length,
 });

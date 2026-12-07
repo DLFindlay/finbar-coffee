@@ -29,11 +29,14 @@ export interface BrewMethod {
   tempF: { min: number; max: number } | null;
   time: string;
   note: string;
+  /** Line icon in /images/icons/brew-methods/, where one exists. */
+  icon?: string;
 }
 
 export const BREW_METHODS: BrewMethod[] = [
   {
     id: 'espresso',
+    icon: '/images/icons/brew-methods/espresso-machine.svg',
     name: 'Espresso',
     band: 'espresso',
     grindLabel: 'Fine',
@@ -46,6 +49,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'moka-pot',
+    icon: '/images/icons/brew-methods/moka-pot.svg',
     name: 'Moka pot',
     band: 'filter',
     grindLabel: 'Fine-medium',
@@ -58,6 +62,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'aeropress',
+    icon: '/images/icons/brew-methods/aeropress.svg',
     name: 'AeroPress',
     band: 'filter',
     grindLabel: 'Medium-fine',
@@ -70,6 +75,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'pour-over',
+    icon: '/images/icons/brew-methods/pour-over.svg',
     name: 'Pour-over (V60, Kalita, Chemex)',
     band: 'filter',
     grindLabel: 'Medium',
@@ -94,6 +100,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'french-press',
+    icon: '/images/icons/brew-methods/french-press.svg',
     name: 'French press',
     band: 'coarse',
     grindLabel: 'Coarse',

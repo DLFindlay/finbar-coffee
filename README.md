@@ -33,6 +33,15 @@ Set these in Netlify (Site configuration → Environment variables) and in a loc
 | `PUBLIC_GTM_ID` | Google Tag Manager container (default `GTM-P5CHJVKX`) |
 | `PUBLIC_FORMSPREE_ID` | Formspree form id for `/submit/`; without it the page shows an email fallback |
 
+## Cookie consent
+
+GTM (and so GA4) is **not loaded** until a visitor clicks *Accept analytics* in the banner
+(`src/components/ConsentBanner.astro`). Until then, or after *Reject*, no request goes to googletagmanager.com and no
+cookie is set; the site works the same either way. The choice is stored in `localStorage` (`finbar:consent`) for
+~6 months, then the banner asks again. *Cookie settings* in the footer reopens it; withdrawing consent deletes the
+`_ga*` cookies and reloads the page so GTM stops. Consent Mode v2 defaults are all `denied` as a second safeguard.
+Events below are pushed to `dataLayer` regardless, but nothing reads them unless GTM has loaded.
+
 ## Analytics events (GTM dataLayer)
 
 GA4 runs inside the GTM container. Tools push these events to `window.dataLayer`. For each one you want in GA4,
@@ -54,8 +63,24 @@ create a **Custom Event trigger** plus a **GA4 Event tag** in GTM:
 | `grind_converter_use` (debounced) | `from_grinder`, `band`, `position`, `microns`, `matches` |
 | `submission_form_sent` / `submission_form_error` | `submission_type` |
 | `page_feedback` | `helpful` (yes/no), `page_path` |
+| `grinder_note_open` | `grinder_id` |
 
 No privacy-first analytics (Plausible/Fathom) is wired yet. When one is chosen, forward events from `src/lib/track.ts`.
+
+## Images
+
+- Grinder icons: `public/images/grinders/{id}.png` if present, else `_fallback-{category}.svg`.
+- Brew-method icons: `public/images/icons/brew-methods/*.svg`.
+- Stock photos (Pexels License): drop originals in `src/assets/stock/` using these names (any of .jpg/.png/.webp),
+  run `npm run stock` to cap them at 2400px, and commit. Astro builds responsive AVIF/WebP. A missing photo is simply
+  left out of its page.
+
+  | File | Used on |
+  |---|---|
+  | `home/pour-over-hero` | Homepage hero |
+  | `about/barista-tamping` | /about/ |
+  | `brew-methods/espresso`, `brew-methods/v60` | /guides/espresso-vs-pour-over-grind/ |
+  | `brew-methods/moka-pot`, `brew-methods/aeropress`, `brew-methods/french-press` | /grind-size-chart/ |
 
 ## Deploy (Netlify CLI)
 

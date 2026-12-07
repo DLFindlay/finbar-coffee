@@ -4,7 +4,7 @@ import GrinderFilter from '../../components/GrinderFilter.svelte';
 import ToolMeta from '../../components/ToolMeta.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import PageFeedback from '../../components/PageFeedback.astro';
-import { grinders, datasetModified } from '../../lib/grinders';
+import { grinders, datasetModified, grinderIcons } from '../../lib/grinders';
 import { grinderItemList, datasetSchema, webAppSchema } from '../../lib/schema';
 
 const title = 'Coffee grinder comparison';
@@ -35,7 +35,7 @@ const fmt = (d?: string) =>
       {datasetModified && <> Prices last checked <time datetime={datasetModified}>{fmt(datasetModified)}</time>.</>}
     </p>
 
-    <GrinderFilter client:load grinders={grinders} />
+    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} />
 
     <div class="prose after">
       <h2>Reading the table</h2>

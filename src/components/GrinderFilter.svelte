@@ -4,7 +4,7 @@
   import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
   import { track } from '../lib/track';
 
-  let { grinders }: { grinders: Grinder[] } = $props();
+  let { grinders, icons = {} }: { grinders: Grinder[]; icons?: Record<string, string> } = $props();
 
   const LABEL: Record<string, string> = {
     hand: 'Hand',
@@ -15,9 +15,10 @@
     stepless: 'Stepless',
     'stepped-clicks': 'Stepped (clicks)',
     'numbered-dial': 'Numbered dial',
+    hybrid: 'Hybrid (steps + micro)',
   };
 
-  const priceCeil = $derived(Math.max(100, Math.ceil(Math.max(0, ...grinders.map((g) => g.price)) / 50) * 50));
+  const priceCeil = $derived(Math.max(100, Math.ceil(Math.max(0, ...grinders.map((g) => g.price_usd)) / 50) * 50));
 
   let categories = $state<Category[]>([]);
   let burrs = $state<BurrType[]>([]);
@@ -35,13 +36,13 @@
       (g) =>
         (!categories.length || categories.includes(g.category)) &&
         (!burrs.length || burrs.includes(g.burr_type)) &&
-        (!adjustments.length || adjustments.includes(g.adjustment)) &&
-        g.price <= effectiveMax &&
+        (!adjustments.length || adjustments.includes(g.adjustment_type)) &&
+        g.price_usd <= effectiveMax &&
         (!m || g[BANDS[m.band].field] !== null),
     );
     const by = {
-      'price-asc': (a: Grinder, b: Grinder) => a.price - b.price,
-      'price-desc': (a: Grinder, b: Grinder) => b.price - a.price,
+      'price-asc': (a: Grinder, b: Grinder) => a.price_usd - b.price_usd,
+      'price-desc': (a: Grinder, b: Grinder) => b.price_usd - a.price_usd,
       'burr-desc': (a: Grinder, b: Grinder) => b.burr_size_mm - a.burr_size_mm,
       name: (a: Grinder, b: Grinder) => name(a).localeCompare(name(b)),
     }[sort];
@@ -56,9 +57,9 @@
   }
   function money(g: Grinder) {
     try {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price);
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
     } catch {
-      return `${g.price} ${g.price_currency}`;
+      return `${g.price_usd} ${g.price_currency}`;
     }
   }
   function um(r: Grinder['espresso_um']) {
@@ -164,11 +165,12 @@
                 <tr><th scope="row">Price</th>{#each compared as g}<td>{money(g)}</td>{/each}</tr>
                 <tr><th scope="row">Category</th>{#each compared as g}<td>{LABEL[g.category]}</td>{/each}</tr>
                 <tr><th scope="row">Burrs</th>{#each compared as g}<td>{g.burr_size_mm} mm {g.burr_type}</td>{/each}</tr>
-                <tr><th scope="row">Adjustment</th>{#each compared as g}<td>{LABEL[g.adjustment]}</td>{/each}</tr>
+                <tr><th scope="row">Adjustment</th>{#each compared as g}<td>{LABEL[g.adjustment_type]}</td>{/each}</tr>
                 <tr><th scope="row">Espresso µm</th>{#each compared as g}<td>{um(g.espresso_um)}</td>{/each}</tr>
                 <tr><th scope="row">Filter µm</th>{#each compared as g}<td>{um(g.filter_um)}</td>{/each}</tr>
                 <tr><th scope="row">Coarse µm</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
                 <tr><th scope="row">Best for</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
+                <tr><th scope="row">Adjustment notes</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
               </tbody>
             </table>
           </div>
@@ -201,9 +203,19 @@
               {#each results as g (g.id)}
                 <tr id={g.id}>
                   <th scope="row">
-                    {name(g)}
-                    <span class="meta">{LABEL[g.adjustment]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
-                    {#if g.step_note}<span class="meta">{g.step_note}</span>{/if}
+                    <div class="gname">
+                      {#if icons[g.id]}<img src={icons[g.id]} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
+                      <div>
+                        {name(g)}
+                        <span class="meta">{LABEL[g.adjustment_type]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
+                        {#if g.step_note}
+                          <details class="note-d" ontoggle={(e) => (e.currentTarget as HTMLDetailsElement).open && track('grinder_note_open', { grinder_id: g.id })}>
+                            <summary>Adjustment notes</summary>
+                            <p>{g.step_note}</p>
+                          </details>
+                        {/if}
+                      </div>
+                    </div>
                   </th>
                   <td>{money(g)}<span class="meta">checked {g.price_checked}</span></td>
                   <td>{LABEL[g.category]}</td>
@@ -325,6 +337,29 @@
   }
   td .meta {
     white-space: nowrap;
+  }
+  .gname {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .gname img {
+    flex: none;
+    border-radius: 50%;
+  }
+  .note-d summary {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--terracotta-dark);
+    cursor: pointer;
+    margin-top: 0.2rem;
+  }
+  .note-d p {
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--ink);
+    margin: 0.3rem 0 0;
+    max-width: 22rem;
   }
   .meta {
     display: block;

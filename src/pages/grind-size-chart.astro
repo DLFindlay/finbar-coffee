@@ -1,4 +1,7 @@
 ---
+import StockImage from '../components/StockImage.astro';
+import { stockImage } from '../lib/stock';
+import { METHOD_BY_ID } from '../lib/brew-methods';
 import Article from '../layouts/Article.astro';
 import GrindChart from '../components/GrindChart.svelte';
 import GrindConverter from '../components/GrindConverter.svelte';
@@ -29,6 +32,7 @@ const faq = [
     a: 'Every grinder makes a spread of particle sizes, not one size, and no grinder maker publishes laboratory micron figures at this resolution. The ranges here are rough targets to orient you. <a href="/how-we-test/#microns">How we arrive at them</a>.',
   },
 ];
+const methodPhotos = (['brew-methods/moka-pot', 'brew-methods/aeropress', 'brew-methods/french-press'] as const).filter((s) => stockImage(s));
 ---
 <Article
   title={title}
@@ -73,6 +77,14 @@ const faq = [
       if it is bitter.
     </p>
   </div>
+
+  {methodPhotos.length > 0 && (
+    <div class="photo-row">
+      {methodPhotos.map((slot) => (
+        <StockImage photo={slot} sizes="(min-width: 48rem) 16rem, 100vw" caption={METHOD_BY_ID[slot.split('/')[1]]?.name} />
+      ))}
+    </div>
+  )}
 
   <div class="full"><GrindChart client:load grinders={grinders} /></div>
 
@@ -122,3 +134,9 @@ const faq = [
 
   <Faq items={faq} />
 </Article>
+
+<style>
+  .photo-row { display: grid; gap: 0 1rem; }
+  @media (min-width: 48rem) { .photo-row { grid-template-columns: repeat(3, 1fr); } }
+  .photo-row :global(img) { aspect-ratio: 1; object-fit: cover; }
+</style>

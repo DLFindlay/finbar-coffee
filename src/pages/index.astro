@@ -3,13 +3,18 @@ import Base from '../layouts/Base.astro';
 import { READING_LIST as GUIDES } from '../lib/pages';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
+import StockImage from '../components/StockImage.astro';
+import { stockImage } from '../lib/stock';
+
+const heroPhoto = !!stockImage('home/pour-over-hero');
 
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 ---
 <Base title="Dial in your grinder, ratio and brew" description={SITE.description}>
   <section class="hero">
-    <div class="wrap">
+    <div class:list={['wrap', { 'hero--photo': heroPhoto }]}>
+      <div>
       <p class="eyebrow">Coffee tools, checked and dated</p>
       <h1>Get the grind and the ratio right, then get on with your morning.</h1>
       <p class="lede">
@@ -20,6 +25,8 @@ const fmt = (d?: string) =>
         <a class="btn btn--accent" href="/coffee-ratio-calculator/">Ratio calculator</a>
         <a class="btn" href="/grind-size-chart/">Grind size chart</a>
       </div>
+      </div>
+      <StockImage photo="home/pour-over-hero" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
     </div>
   </section>
 
@@ -71,6 +78,29 @@ const fmt = (d?: string) =>
   }
   .hero h1 {
     max-width: 18em;
+  }
+  .hero--photo {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .hero--photo {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hero :global(.hero__photo) {
+    margin: 0;
+  }
+  .hero :global(.hero__photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 32rem;
+  }
+  @media (max-width: 63.99rem) {
+    .hero :global(.hero__photo img) {
+      aspect-ratio: 16 / 9;
+    }
   }
   .hero__cta {
     display: flex;

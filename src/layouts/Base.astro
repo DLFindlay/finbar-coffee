@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE, NAV, FOOTER_LINKS } from '../lib/site';
 import { PAGE_BY_PATH, breadcrumbs, ogSlug } from '../lib/pages';
 import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
@@ -37,16 +38,31 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager (GA4 G-SWQV35H37Y fires inside this container) -->
-    <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
-    <script is:inline>
+    <!--
+      Consent-gated Google Tag Manager (GA4 G-SWQV35H37Y fires inside the container).
+      Nothing from googletagmanager.com loads, and no cookie is set, until the visitor accepts analytics
+      in the consent banner. Consent Mode v2 defaults are all "denied" as a second safeguard.
+    -->
+    <script is:inline define:vars={{ gtmId }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+      window.gtag = function gtag(){ dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
       gtag('js', new Date());
-      // Standard GTM start event: GTM's built-in "All Pages" / Page View trigger fires on it.
-      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      window.finbarLoadGTM = function () {
+        if (window.__gtmLoaded) return;
+        window.__gtmLoaded = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(s);
+      };
+      try {
+        var c = JSON.parse(localStorage.getItem('finbar:consent') || 'null');
+        if (c && c.choice === 'granted' && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182) window.finbarLoadGTM();
+      } catch (e) {}
     </script>
-    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -82,7 +98,6 @@ const year = new Date().getFullYear();
     <slot name="head" />
   </head>
   <body>
-    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
@@ -125,9 +140,11 @@ const year = new Date().getFullYear();
           As an Amazon Associate we earn from qualifying purchases. Some links on this site are affiliate links;
           <a href="/affiliate-disclosure/">read the full disclosure</a>.
         </p>
-        <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>Cookie settings</a></p>
       </div>
     </footer>
+
+    <ConsentBanner />
 
     <script is:inline>
       if ('serviceWorker' in navigator && location.hostname !== 'localhost') {

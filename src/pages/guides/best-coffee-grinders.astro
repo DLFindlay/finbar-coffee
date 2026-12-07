@@ -8,14 +8,14 @@ const title = 'The best coffee grinders, sorted by how you brew';
 const description =
   'Shortlists of coffee grinders for espresso, pour-over, French press and every budget, generated from our dated grinder dataset, with the trade-offs that matter.';
 
-const byPrice = (a: { price: number }, b: { price: number }) => a.price - b.price;
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
 const espresso = grinders.filter((g) => g.espresso_um).sort(byPrice);
 const filterOnly = grinders.filter((g) => !g.espresso_um && g.filter_um).sort(byPrice);
 const hand = grinders.filter((g) => g.category === 'hand').sort(byPrice);
 const singleDose = grinders.filter((g) => g.category === 'single-dose').sort(byPrice);
 const hopper = grinders.filter((g) => g.category === 'hopper-electric').sort(byPrice);
-const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price < 200).sort(byPrice);
-const prices = grinders.map((g) => g.price);
+const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price_usd < 200).sort(byPrice);
+const prices = grinders.map((g) => g.price_usd);
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
 <Article

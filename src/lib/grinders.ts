@@ -2,6 +2,7 @@
  * Loads and validates data/grinders.json at build time. Every grinder shown anywhere on the
  * site comes from here — never hardcode a grinder in a page or component.
  */
+import fs from 'node:fs';
 import { grindersFileSchema, type Grinder, type MicronRange } from './grinder-schema';
 import { BANDS, type Band } from './brew-methods';
 
@@ -30,8 +31,19 @@ function load(): Grinder[] {
   return parsed.data;
 }
 
-export const grinders: Grinder[] = load().sort((a, b) => a.price - b.price);
+export const grinders: Grinder[] = load().sort((a, b) => a.price_usd - b.price_usd);
 export const hasGrinderData = grinders.length > 0;
+
+/**
+ * Icon per grinder: /images/grinders/{id}.png once generated (see docs/grinder-icon-prompts.md),
+ * otherwise the category badge /images/grinders/_fallback-{category}.svg. Resolved at build time.
+ */
+export function iconFor(g: Grinder): string {
+  return fs.existsSync(`public/images/grinders/${g.id}.png`)
+    ? `/images/grinders/${g.id}.png`
+    : `/images/grinders/_fallback-${g.category}.svg`;
+}
+export const grinderIcons: Record<string, string> = Object.fromEntries(grinders.map((g) => [g.id, iconFor(g)]));
 
 export function displayName(g: Grinder): string {
   if (!g.brand) return g.model;

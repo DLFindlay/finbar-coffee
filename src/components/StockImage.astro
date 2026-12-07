@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets';
+import { stockImage, STOCK_SLOTS, type StockSlot } from '../lib/stock';
+
+interface Props {
+  photo: StockSlot;
+  alt?: string;
+  caption?: string;
+  sizes?: string;
+  widths?: number[];
+  /** Above-the-fold images load eagerly with high priority (LCP). */
+  priority?: boolean;
+  class?: string;
+}
+const { photo, alt = STOCK_SLOTS[photo], caption, sizes = '(min-width: 64rem) 40rem, 100vw', widths = [480, 800, 1200, 1600], priority = false, class: cls } = Astro.props;
+const src = stockImage(photo);
+const w = src ? widths.filter((x) => x <= src.width) : [];
+---
+{src && (
+  <figure class:list={['stock', cls]}>
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      widths={w.length ? w : [src.width]}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+
+<style>
+  .stock {
+    margin: 1.75rem 0;
+  }
+  .stock :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background: var(--oat);
+  }
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--muted, #6b6159);
+    margin-top: 0.4rem;
+  }
+</style>

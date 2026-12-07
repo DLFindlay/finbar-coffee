@@ -1,10 +1,8 @@
 /**
  * Zod schema for data/grinders.json — the single source of truth for every grinder on the site.
  *
- * PROVISIONAL: data/grinders.json was not in the repository when this was written, so the
- * field names below come from the dataset description in docs/STRATEGY.md ("Seed Dataset").
- * When the real file is committed, the build validates it against this schema; if a field name
- * differs, adjust this file only (every page and component is typed from it).
+ * Field names match the dataset as committed (32 grinders, 2026-12-07). Changing a field here is a
+ * data-schema change: update data/grinders.json in the same commit.
  *
  * A bad data point is a build failure, not a live bug: `astro build` throws with the exact
  * grinder id, field and rule that failed.
@@ -13,7 +11,7 @@ import { z } from 'zod';
 
 export const CATEGORIES = ['hand', 'single-dose', 'hopper-electric'] as const;
 export const BURR_TYPES = ['conical', 'flat'] as const;
-export const ADJUSTMENTS = ['stepless', 'stepped-clicks', 'numbered-dial'] as const;
+export const ADJUSTMENTS = ['stepless', 'stepped-clicks', 'numbered-dial', 'hybrid'] as const;
 
 /** Micron bounds sanity limits. Coarsest practical cold-brew grind is well under 2,000 µm. */
 const MIN_UM = 50;
@@ -45,8 +43,10 @@ export const grinderSchema = z.object({
   category: z.enum(CATEGORIES),
   burr_type: z.enum(BURR_TYPES),
   burr_size_mm: z.number().min(20).max(110),
-  adjustment: z.enum(ADJUSTMENTS),
-  price: z.number().positive().max(10000),
+  /** hybrid = stepped macro adjustment plus a stepless or micro ring (e.g. Baratza Sette 270). */
+  adjustment_type: z.enum(ADJUSTMENTS),
+  /** Price in USD at price_checked. */
+  price_usd: z.number().positive().max(10000),
   price_currency: z.string().length(3),
   /** ISO date the price was last verified. */
   price_checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'price_checked must be YYYY-MM-DD'),

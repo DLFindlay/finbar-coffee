@@ -49,7 +49,12 @@
       <tbody>
         {#each BREW_METHODS as m}
           <tr id={m.id} class:active={m.id === selected}>
-            <th scope="row"><button type="button" class="row-btn" onclick={() => pick(m.id)}>{m.name}</button></th>
+            <th scope="row">
+              <span class="mname">
+                {#if m.icon}<img src={m.icon} alt="" width="32" height="32" loading="lazy" />{:else}<span class="ph" aria-hidden="true"></span>{/if}
+                <button type="button" class="row-btn" onclick={() => pick(m.id)}>{m.name}</button>
+              </span>
+            </th>
             <td>{m.grindLabel}</td>
             <td>{m.micron.min}–{m.micron.max} µm</td>
             <td>1:{m.ratio.min}–1:{m.ratio.max}</td>
@@ -115,6 +120,17 @@
     text-align: left;
     text-decoration: underline dotted var(--line);
     text-underline-offset: 4px;
+  }
+  .mname {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .mname img,
+  .ph {
+    width: 32px;
+    height: 32px;
+    flex: none;
   }
   .detail h3 {
     margin-top: 0;
