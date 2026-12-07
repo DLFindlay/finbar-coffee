@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Canonical origin for production builds only (read by src/lib/site-url.mjs).
+# Set here because the Netlify env-var API returns 403 for this team; a value set in
+# Netlify's UI for the production context would be overridden by this file, so keep it in one place.
+# Deploy previews and branch deploys keep the netlify.app default, so they never claim the real domain.
+[context.production.environment]
+  PUBLIC_SITE_URL = "https://finbarcoffee.com"
+
 # Short, shareable calculator links, e.g. /calc?method=aeropress&dose=15 (query string is kept)
 [[redirects]]
   from = "/calc"
