@@ -2,7 +2,7 @@
 import { isLive } from '../../lib/pages';
 import StockImage from '../../components/StockImage.astro';
 import Article from '../../layouts/Article.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
 import GrinderTable from '../../components/GrinderTable.astro';
 import Faq from '../../components/Faq.astro';
@@ -41,14 +41,7 @@ const faq = [
 ];
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics" author="jason" schema={[faqSchema(faq)]} wide>
-  <Image
-    src={heroImage}
-    alt="Abstract illustration comparing fine espresso grounds with coarser pour-over grounds"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration comparing fine espresso grounds with coarser pour-over grounds" />
 
   <div class="summary">
     <p>

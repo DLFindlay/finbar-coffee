@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/espresso-pressure-hero.jpg';
 import { faqSchema } from '../../lib/schema';
 
@@ -25,14 +25,7 @@ const faq = [
 ]
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Coffee science" schema={[faqSchema(faq)]}>
-  <Image
-    src={heroImage}
-    alt="Abstract illustration of an espresso portafilter in cross-section, with steam and a pressure dial motif"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration of an espresso portafilter in cross-section, with steam and a pressure dial motif" />
 
   <div class="summary">
     <p>

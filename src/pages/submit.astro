@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import SubmitForm from '../components/SubmitForm.svelte';
-import { Image } from 'astro:assets';
+import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/submit-hero.jpg';
 import { SITE } from '../lib/site';
 const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID;
@@ -13,14 +13,7 @@ if (!formspreeId) console.warn('[finbar] PUBLIC_FORMSPREE_ID is not set — /sub
   eyebrow="Contribute"
   pageType="ContactPage"
 >
-  <Image
-    src={heroImage}
-    alt="Abstract illustration of an open notebook and pen beside speech-bubble shapes, representing reader contributions"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration of an open notebook and pen beside speech-bubble shapes, representing reader contributions" />
   <p class="lede">
     Finbar Coffee is written by a small group of named contributors, and the grinder data improves every time a reader
     flags something. Both kinds of help start here.

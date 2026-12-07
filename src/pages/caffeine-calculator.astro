@@ -6,7 +6,7 @@ import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
 import SupportLink from '../components/SupportLink.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/caffeine-calculator-hero.jpg';
 import { SOURCES } from '../lib/brew-methods';
 import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../lib/caffeine';
@@ -76,14 +76,7 @@ const per8 = (d: (typeof DRINKS)[number]) => {
   ]}
 >
   <div class="wrap">
-    <Image
-      src={heroImage}
-      alt="Abstract illustration of a coffee cup with radiating gauge rings, representing caffeine measurement"
-      widths={[480, 768, 1200]}
-      sizes="(max-width: 768px) 100vw, 1200px"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <ArticleHero src={heroImage} alt="Abstract illustration of a coffee cup with radiating gauge rings, representing caffeine measurement" />
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
     <ToolMeta path="/caffeine-calculator/" />

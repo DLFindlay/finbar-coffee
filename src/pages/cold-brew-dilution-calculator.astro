@@ -6,7 +6,7 @@ import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
 import SupportLink from '../components/SupportLink.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
 import { METHOD_BY_ID } from '../lib/brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
@@ -67,14 +67,7 @@ const faq = [
   ]}
 >
   <div class="wrap">
-    <Image
-      src={heroImage}
-      alt="Abstract illustration of a tall glass pitcher with layered cold brew concentrate, water and ice"
-      widths={[480, 768, 1200]}
-      sizes="(max-width: 768px) 100vw, 1200px"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <ArticleHero src={heroImage} alt="Abstract illustration of a tall glass pitcher with layered cold brew concentrate, water and ice" />
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
     <ToolMeta path="/cold-brew-dilution-calculator/" />
