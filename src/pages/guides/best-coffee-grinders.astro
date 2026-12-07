@@ -2,6 +2,8 @@
 import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
 import { grinders, datasetModified } from '../../lib/grinders';
 import { grinderItemList } from '../../lib/schema';
 
@@ -25,9 +27,19 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   published="2026-12-07"
   updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
   eyebrow="Buying guide"
+  author="mark"
   wide
   schema={grinders.length ? [grinderItemList(grinders, title)] : []}
 >
+  <Image
+    src={heroImage}
+    alt="Abstract illustration of a conical burr grinder beside a pile of ground coffee"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <div class="summary">
     <p>
       There is no single best grinder. The right one depends on whether you need espresso, how many cups you make a

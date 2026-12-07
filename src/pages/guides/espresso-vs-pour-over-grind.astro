@@ -2,6 +2,8 @@
 import { isLive } from '../../lib/pages';
 import StockImage from '../../components/StockImage.astro';
 import Article from '../../layouts/Article.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
 import GrinderTable from '../../components/GrinderTable.astro';
 import Faq from '../../components/Faq.astro';
 import { grinders } from '../../lib/grinders';
@@ -30,7 +32,16 @@ const faq = [
   },
 ];
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics" schema={[faqSchema(faq)]} wide>
+<Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics" author="jason" schema={[faqSchema(faq)]} wide>
+  <Image
+    src={heroImage}
+    alt="Abstract illustration comparing fine espresso grounds with coarser pour-over grounds"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <div class="summary">
     <p>
       Espresso uses a fine grind, around {e.micron.min}–{e.micron.max} µm. Pour-over uses a medium grind, around

@@ -4,6 +4,14 @@ Dec 5, 2026 · @David
 
 Companion doc to the Honest Coffee Guide acquisition/build analysis — this one is specific to building finbarcoffee.com as the from-scratch rival.
 
+## Standing Principles (read before any other section)
+
+These apply across the whole project, to every session (this one and Claude Code) and every future addition to this doc:
+
+1. **Engaged traffic is the north star.** Before shipping any recommendation — a content idea, an affiliate/ad sequencing call, a technical change — check it against "does this grow real, engaged traffic (visitors who read, return, or convert), not just a vanity metric." Where a choice trades traffic growth for something else (e.g. ad density vs. reader experience), say so explicitly and default to traffic/trust over short-term monetization, per the Site Intention & Targets priority order above.
+2. **Mobile optimization is non-negotiable, not assumed.** Every new page or component must work well on a phone: responsive images (the existing `astro:assets` pipeline already generates AVIF/WebP/JPEG at multiple widths — keep using it, don't hand-roll `<img>` tags), touch targets sized for fingers not cursors, no horizontal scroll, readable type without zooming, and tables/calculators that reflow rather than requiring a desktop viewport. Check this before calling any page done — it's a build requirement, not an optional pass.
+3. **This doc is the single source of truth and lives only in the repo.** `docs/STRATEGY.md` is committed to GitHub and that's the only copy — there's no separate "Netlify" version to keep in sync, since whatever's on `main` is automatically what every session (this one, Claude Code, any future one) sees. The actual discipline required: **any structural or strategic decision gets written into this doc in the same PR that makes the decision** — not after, not "I'll note it later." A decision that only lives in chat is a decision that gets lost the next time a session starts fresh.
+
 ## Site Intention & Targets
 
 **For visitors:** the fastest, most accurate way to dial in a specific grinder, ratio, or brew method — a tool-first reference site a reader bookmarks and returns to (not a one-time listicle read), backed by a frequently-audited dataset and a visible, named community of contributors rather than an anonymous content farm — tools first, widening deliberately over time into an all-encompassing coffee resource (news, glossary, curiosities, and more) once that trust is established.
@@ -831,6 +839,8 @@ Rather than building `/us/best-coffee-grinders` and `/uk/best-coffee-grinders` a
 6. **URL structure stays flat** (`finbarcoffee.com/guides/best-coffee-grinders`), no `/us/` or `/uk/` path prefix for the default case — prefixes are for the rare fully-diverged pages in point 5, named by their actual topic (`/guides/best-grinders-uk-under-150`), not by a blanket locale folder.
 
 This gets David US and UK (and, trivially, any future country) affiliate routing without the SEO cost of duplicate pages, and it's a small, additive change to the `AffiliateLink` component already in the codebase rather than a new system.
+
+**On `/en/` as a UK marker (2026-12-07):** don't use it. `/en/` is a *language* code, not a *region* code — to Google and to readers it says "this page is in English," which is true of every page on an all-English site, so it adds a redundant path segment rather than distinguishing anything. It would not signal "UK version" the way `/uk/` would. The flat, no-prefix URL structure in point 6 above is still the right default; reach for `/uk/` (not `/en/`) only in the rare case from point 5 where a page's actual content must diverge by region.
 
 ## Affiliate Programs & Display Ads — Which, How, and When
 

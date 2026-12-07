@@ -107,7 +107,17 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'A checklist that fixes most bad cups in the right order: ratio, grind, time, temperature.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/'],
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/', '/guides/espresso-pressure-why-lower-can-taste-better/'],
+  },
+  {
+    path: '/guides/espresso-pressure-why-lower-can-taste-better/',
+    title: 'Espresso pressure: why 9 bar is a ceiling, not a target',
+    short: 'Espresso pressure explained',
+    section: 'guide',
+    published: '2026-12-07',
+    modified: '2026-12-07',
+    blurb: 'A University of Warsaw puck-physics study found flow plateaus around 5–6 bar — what that means if your machine lets you adjust pressure.',
+    related: ['/guides/why-is-my-coffee-sour-or-bitter/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/'],
   },
   {
     path: '/guides/coffee-to-water-ratio/',

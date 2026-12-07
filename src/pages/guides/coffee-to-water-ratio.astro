@@ -1,13 +1,52 @@
 ---
 import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/coffee-to-water-ratio-hero.jpg';
 import { BREW_METHODS, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
 
 const title = 'The coffee-to-water ratio, explained';
 const description =
-  'What “1:16” means, where the standard ratios come from, how to convert tablespoons to grams, and why the ratio is a strength setting rather than a recipe.';
+  'What “1:16” means, where the standard ratios come from, how to convert tablespoons to grams, and why the ratio is a strength setting rather than a recipe. Per-method breakdowns for espresso, pour-over, French press, AeroPress, moka pot, drip and cold brew.';
+
+const faq = [
+  {
+    q: 'Does the ratio change if I use a dark roast instead of a light roast?',
+    a: 'Not the target ratio itself, but dark roast beans are more porous and lose more mass in roasting, so the same scoop of dark roast weighs less than the same scoop of light roast. Weighing both coffee and water removes this variable; if you measure by scoop, expect a dark roast to taste weaker at the same scoop count and compensate with an extra scoop or two.',
+  },
+  {
+    q: 'Should I use the same ratio for a big batch as for one cup?',
+    a: 'Yes. The ratio is a proportion, so it scales linearly: a 1:16 pour-over for one mug is still 1:16 for a full carafe. What changes at larger batches is brew time and agitation, which is why a 4-mug drip batch in the table above sits at the higher end of the ratio range (1:17) rather than the lower end used for a single V60 pour.',
+  },
+  {
+    q: 'Why do two reputable sources give different ratios for the same brew method?',
+    a: 'Because the “right” ratio is a taste preference standardized by an organization or manufacturer, not a law of physics. The National Coffee Association, the Specialty Coffee Association and individual brewer manufacturers each publish their own recommended range, and those ranges overlap but rarely match exactly. Treat every published number as a starting point to adjust from, not a fixed target.',
+  },
+  {
+    q: 'What happens if I get the ratio wrong by a lot?',
+    a: 'Too little coffee for the water gives a thin, watery cup with little flavor, even if the extraction itself is fine. Too much coffee gives an over-strong, often muddy cup that can taste bitter even at a correct extraction, simply because there is more of everything dissolved in the water. Neither is dangerous or wasteful beyond the extra coffee used; it is a quick fix on the next brew.',
+  },
+];
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics">
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Brewing basics"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <Image
+    src={heroImage}
+    alt="Abstract illustration of a kitchen scale with a dripper and cup, representing coffee-to-water ratio"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <p>
     A coffee ratio such as 1:16 means one part coffee to sixteen parts water, by weight. Brew 20 grams of coffee with
     320 grams of water and you have used a 1:16 ratio. Because a millilitre of water weighs a gram, 320 g of water is
@@ -49,6 +88,31 @@ const description =
     <p class="small muted" style="padding:0 0.9rem">Espresso ratios compare coffee to liquid espresso out. Cold brew figures are for concentrate, diluted before drinking.</p>
   </div>
 
+  <h2>Method by method</h2>
+  <p>
+    The table above gives you a number to start from. Each method also has its own quirks that change how you should
+    read that number, and why published ranges disagree as much as they do.
+  </p>
+  {BREW_METHODS.map((m) => (
+    <>
+      <h3>{m.name} — 1:{m.ratio.default}, usually 1:{m.ratio.min} to 1:{m.ratio.max}</h3>
+      <p>
+        {m.note} {m.tempF && <>Water runs {m.tempF.min}–{m.tempF.max}°F, and the brew itself takes about {m.time}.</>}
+        {!m.tempF && <>Brew time is {m.time}, with no heat involved.</>}
+      </p>
+    </>
+  ))}
+
+  <h2>Why manufacturers don't agree on one number</h2>
+  <p>
+    Search “French press ratio” and you will find recommendations anywhere from 1:12 to 1:18 from different brewer
+    makers and publications, all for the same device. That spread is real and not a sign that someone is wrong: a
+    recommended ratio is a taste call made by whoever wrote the recipe, calibrated to the roast, grind and audience
+    they had in mind, not a fixed physical constant. The ranges in the table above are wide for exactly this reason —
+    they cover what most people land on, not a single correct value. Start at the “first try” figure, then move the
+    ratio toward your own preference rather than chasing a specific source's number.
+  </p>
+
   <h2>Ratio controls strength, grind controls extraction</h2>
   <p>
     These two are easy to mix up. Strength is how concentrated the cup is: how much coffee is dissolved in it. The ratio
@@ -83,4 +147,6 @@ const description =
   <p>
     Next, match the grind to your method on the <a href="/grind-size-chart/">grind size chart</a>.
   </p>
+
+  <Faq items={faq} />
 </Article>

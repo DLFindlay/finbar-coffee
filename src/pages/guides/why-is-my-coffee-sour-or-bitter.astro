@@ -1,6 +1,8 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
 import { faqSchema, howToSchema } from '../../lib/schema';
 
 const title = 'Why is my coffee sour or bitter? A fix-it checklist';
@@ -22,7 +24,7 @@ const faq = [
   },
 ];
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" schema={[
+<Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" author="caitriona" schema={[
   faqSchema(faq),
   howToSchema({
     name: 'How to fix sour or bitter coffee',
@@ -39,6 +41,15 @@ const faq = [
     ],
   }),
 ]}>
+  <Image
+    src={heroImage}
+    alt="Abstract illustration of a coffee cup split between sour and bitter, with a balance-scale motif"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <div class="summary">
     <p>
       <strong>Sour</strong> (sharp, thin, salty) usually means under-extracted: grind finer, brew longer or use hotter
