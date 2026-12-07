@@ -3,7 +3,7 @@ import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
 import RegionSwitch from '../../components/RegionSwitch.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
 import { grinders, datasetModified } from '../../lib/grinders';
 import { grinderItemList } from '../../lib/schema';
@@ -32,14 +32,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   wide
   schema={grinders.length ? [grinderItemList(grinders, title)] : []}
 >
-  <Image
-    src={heroImage}
-    alt="Abstract illustration of a conical burr grinder beside a pile of ground coffee"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration of a conical burr grinder beside a pile of ground coffee" />
 
   <div class="summary">
     <p>

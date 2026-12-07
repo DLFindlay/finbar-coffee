@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/how-we-test-hero.jpg';
 import { grinders, datasetModified } from '../lib/grinders';
 ---
@@ -9,14 +9,7 @@ import { grinders, datasetModified } from '../lib/grinders';
   description="How Finbar Coffee builds and checks its grinder dataset, what our micron ranges do and don't mean, how we handle corrections, and how we use AI."
   eyebrow="Methodology"
 >
-  <Image
-    src={heroImage}
-    alt="Abstract illustration of a coffee grinder beside a magnifying glass and a checklist, representing product testing"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration of a coffee grinder beside a magnifying glass and a checklist, representing product testing" />
   <p class="lede">
     Every number on this site should be traceable: where it came from, when it was last checked and how sure we are of
     it. This page explains how that works, including the limits.

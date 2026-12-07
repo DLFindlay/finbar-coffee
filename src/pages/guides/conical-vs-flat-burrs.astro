@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
 import { grinders } from '../../lib/grinders';
 import { faqSchema } from '../../lib/schema';
@@ -56,14 +56,7 @@ const f = stat(flat);
   author="kevin"
   schema={[faqSchema(faq)]}
 >
-  <Image
-    src={heroImage}
-    alt="Abstract illustration comparing a cone-shaped burr and a disc-shaped burr"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration comparing a cone-shaped burr and a disc-shaped burr" />
 
   <p>
     Every burr grinder crushes beans between two toothed surfaces. In a conical grinder, a cone-shaped burr turns inside

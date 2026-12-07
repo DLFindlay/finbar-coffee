@@ -73,10 +73,34 @@ const fmt = (d?: string) =>
   <section class="wrap promise">
     <h2>Why trust these numbers?</h2>
     <div class="promise__grid">
-      <p><strong>Verified before it’s added.</strong> Every grinder spec is checked against at least two independent sources.</p>
-      <p><strong>Dated.</strong> Prices and specs show when they were last checked{datasetModified && <>; the newest check was {fmt(datasetModified)}</>}.</p>
-      <p><strong>Corrections welcome.</strong> <a href="/submit/">Flag a mistake</a> and we fix it in the dataset, so every page updates at once.</p>
-      <p><strong>Named people.</strong> Articles carry a real byline. <a href="/how-we-test/">How we test</a> explains the rest, including how we use AI.</p>
+      <div class="promise__item">
+        <svg class="promise__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.4-2.9 7.9-7 9-4.1-1.1-7-4.6-7-9V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <p><strong>Verified before it’s added.</strong> Every grinder spec is checked against at least two independent sources.</p>
+      </div>
+      <div class="promise__item">
+        <svg class="promise__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
+          <path d="M3.5 9.5h17M8 3v3M16 3v3" />
+        </svg>
+        <p><strong>Dated.</strong> Prices and specs show when they were last checked{datasetModified && <>; the newest check was {fmt(datasetModified)}</>}.</p>
+      </div>
+      <div class="promise__item">
+        <svg class="promise__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4.5l5 5L8 21l-5.5 1 1-5.5L14.5 4.5z" />
+          <path d="M12.5 6.5l5 5" />
+        </svg>
+        <p><strong>Corrections welcome.</strong> <a href="/submit/">Flag a mistake</a> and we fix it in the dataset, so every page updates at once.</p>
+      </div>
+      <div class="promise__item">
+        <svg class="promise__icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8.5" r="3.25" />
+          <path d="M5 20c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5" />
+        </svg>
+        <p><strong>Named people.</strong> Articles carry a real byline. <a href="/how-we-test/">How we test</a> explains the rest, including how we use AI.</p>
+      </div>
     </div>
   </section>
 
@@ -160,6 +184,19 @@ const fmt = (d?: string) =>
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: 1rem 2rem;
+  }
+  .promise__item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .promise__item p {
+    margin: 0;
+  }
+  .promise__icon {
+    flex-shrink: 0;
+    color: var(--terracotta);
+    margin-top: 0.15rem;
   }
   .guides {
     list-style: none;

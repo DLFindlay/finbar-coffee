@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
 import { faqSchema, howToSchema } from '../../lib/schema';
 
@@ -49,14 +49,7 @@ const faq = [
     ],
   }),
 ]}>
-  <Image
-    src={heroImage}
-    alt="Abstract illustration of a coffee cup split between sour and bitter, with a balance-scale motif"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration of a coffee cup split between sour and bitter, with a balance-scale motif" />
 
   <div class="summary">
     <p>

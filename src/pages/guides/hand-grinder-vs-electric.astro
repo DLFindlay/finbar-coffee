@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
+import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 import { grinders } from '../../lib/grinders';
 import { faqSchema } from '../../lib/schema';
@@ -47,14 +47,7 @@ const faq = [
   author="laura"
   schema={[faqSchema(faq)]}
 >
-  <Image
-    src={heroImage}
-    alt="Abstract illustration comparing a hand grinder and an electric grinder"
-    widths={[480, 768, 1200]}
-    sizes="(max-width: 768px) 100vw, 1200px"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <ArticleHero src={heroImage} alt="Abstract illustration comparing a hand grinder and an electric grinder" />
 
   <p>
     The deciding question is simple: how much coffee do you grind each day, and do you mind spending a minute cranking
