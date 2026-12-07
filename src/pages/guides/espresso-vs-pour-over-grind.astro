@@ -1,0 +1,98 @@
+---
+import Article from '../../layouts/Article.astro';
+import GrinderTable from '../../components/GrinderTable.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders } from '../../lib/grinders';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Espresso vs. pour-over grind: what actually changes';
+const description =
+  'Espresso needs a grind roughly half the particle size of pour-over. Here is why, how to tell them apart by feel, and which grinders can do both.';
+const e = METHOD_BY_ID['espresso'];
+const p = METHOD_BY_ID['pour-over'];
+const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price - b.price);
+
+const faq = [
+  {
+    q: 'Can I use espresso grind for pour-over?',
+    a: 'You can, but it will drain very slowly, over-extract and taste bitter and harsh. Some filter papers clog completely. Grind coarser for pour-over.',
+  },
+  {
+    q: 'Can I use pour-over grind for espresso?',
+    a: 'Not in a standard basket. Water runs through a pour-over grind in a few seconds, giving a thin, sour shot. Pressurised baskets hide some of this but still taste better with a finer grind.',
+  },
+  {
+    q: 'How many clicks apart are espresso and pour-over?',
+    a: 'It depends entirely on the grinder, since click sizes are not standardised. Use the <a href="/grind-size-chart/#converter">grind converter</a> to see where each range sits on your own grinder.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics" schema={[faqSchema(faq)]} wide>
+  <div class="summary">
+    <p>
+      Espresso uses a fine grind, around {e.micron.min}–{e.micron.max} µm. Pour-over uses a medium grind, around
+      {p.micron.min}–{p.micron.max} µm, so about twice the particle size. The reason is time: an espresso shot extracts
+      in {e.time}, while a pour-over takes {p.time}.
+    </p>
+  </div>
+
+  <h2>Side by side</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Espresso</th><th scope="col">Pour-over</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Particle size</th><td>~{e.micron.min}–{e.micron.max} µm</td><td>~{p.micron.min}–{p.micron.max} µm</td></tr>
+        <tr><th scope="row">Feels like</th><td>Finer than table salt, clumps when pinched</td><td>Coarse sand</td></tr>
+        <tr><th scope="row">Contact time</th><td>{e.time}</td><td>{p.time}</td></tr>
+        <tr><th scope="row">What pushes the water</th><td>About 9 bar of pump pressure</td><td>Gravity</td></tr>
+        <tr><th scope="row">Ratio</th><td>1:{e.ratio.min}–1:{e.ratio.max} (coffee to liquid out)</td><td>1:{p.ratio.min}–1:{p.ratio.max} (coffee to water in)</td></tr>
+        <tr><th scope="row">Sensitivity to one grind step</th><td>High: can shift a shot by 5–10 seconds</td><td>Moderate: shifts drawdown by a few seconds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why espresso has to be so fine</h2>
+  <p>
+    An espresso machine forces water through a tightly packed puck at roughly 9 bar. The puck’s resistance is what
+    holds the water back long enough to extract anything. Grind too coarse and the water finds an easy path through,
+    the shot runs in 15 seconds and tastes sour. The fine grind does two jobs at once: it creates the resistance, and
+    its large surface area lets a lot of flavour dissolve in very little time.
+  </p>
+  <p>
+    Pour-over has no pump. Gravity pulls water through a bed of coffee in a paper filter, and the grind size mostly
+    controls how fast that happens. If you use an espresso grind in a V60, the fine particles pack down and choke the
+    filter. The brew stalls, sits on the grounds far too long and comes out bitter.
+  </p>
+
+  <h2>Why one grinder often can’t do both well</h2>
+  <p>
+    The gap between the two ranges is wide, and espresso needs small, precise steps within its narrow band. Grinders
+    built for filter coffee often use bigger steps that skip straight past the setting a good shot needs. Grinders
+    built for espresso can usually reach pour-over, but switching back and forth means re-dialling each time, and on
+    some models that is several full turns of the collar.
+  </p>
+  <p>
+    The burrs matter too. Many people find flat burrs give a clearer, more separated pour-over, while conical burrs give
+    a heavier-bodied espresso, though plenty of grinders do both well. Our
+    <a href="/guides/conical-vs-flat-burrs/">conical vs. flat burrs guide</a> covers the trade-off.
+  </p>
+
+  <h3>Grinders in our dataset with both ranges</h3>
+  <GrinderTable list={both} caption="Grinders listing both an espresso and a filter range, cheapest first." />
+
+  <h2>Dialling in each one</h2>
+  <p>
+    <strong>Espresso:</strong> fix your dose (say 18 g) and target yield (say 36 g, a 1:2 ratio), then adjust only the
+    grind until the shot takes about 25–32 seconds. Shorter and sour means grind finer; longer and bitter means grind
+    coarser.
+  </p>
+  <p>
+    <strong>Pour-over:</strong> fix your dose and ratio (20 g to 320 g water is a good start), then adjust grind until the
+    total brew time lands around 3 minutes for a V60. Sour and fast, go finer. Bitter, dry and slow, go coarser. The
+    <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour or bitter guide</a> has a fuller checklist, and the
+    <a href="/coffee-ratio-calculator/?method=pour-over">ratio calculator</a> will scale the recipe to any cup size.
+  </p>
+
+  <Faq items={faq} />
+</Article>

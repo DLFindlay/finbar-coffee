@@ -1,0 +1,78 @@
+---
+import Article from '../../layouts/Article.astro';
+import { BREW_METHODS, SOURCES } from '../../lib/brew-methods';
+
+const title = 'The coffee-to-water ratio, explained';
+const description =
+  'What “1:16” means, where the standard ratios come from, how to convert tablespoons to grams, and why the ratio is a strength setting rather than a recipe.';
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics">
+  <p>
+    A coffee ratio such as 1:16 means one part coffee to sixteen parts water, by weight. Brew 20 grams of coffee with
+    320 grams of water and you have used a 1:16 ratio. Because a millilitre of water weighs a gram, 320 g of water is
+    also 320 ml. In US units, that recipe is about 0.7 oz of coffee to 10.8 fl oz of water.
+  </p>
+
+  <div class="summary">
+    <p>
+      Most filter coffee lands between 1:15 and 1:17. Lower numbers are stronger. If you want one recipe to start from,
+      use 1:16 and adjust by taste. Use the <a href="/coffee-ratio-calculator/">ratio calculator</a> to scale it to any
+      amount.
+    </p>
+  </div>
+
+  <h2>Where the standard numbers come from</h2>
+  <p>
+    Two widely quoted reference points are a few percent apart. The
+    <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a> in the US calls 1 to 2 level tablespoons of
+    ground coffee per 6 fl oz of water its “golden ratio”. The
+    <a href={SOURCES.sca.url} rel="noopener">Specialty Coffee Association</a>’s brewing standard is 55 grams of coffee
+    per litre of water, which works out to about 1:18.
+  </p>
+  <p>
+    The NCA’s tablespoon range is wide on purpose. A level tablespoon of ground coffee weighs roughly 5 to 7 grams,
+    depending on grind and roast, so “1 to 2 tablespoons per 6 oz” covers everything from about 1:35 to about 1:13.
+    That is the main argument for weighing: a scale removes the guesswork that volume measuring builds in.
+  </p>
+
+  <h2>Typical ratios by method</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Typical range</th><th scope="col">A good first try</th></tr></thead>
+      <tbody>
+        {BREW_METHODS.map((m) => (
+          <tr><th scope="row">{m.name}</th><td>1:{m.ratio.min} to 1:{m.ratio.max}</td><td>1:{m.ratio.default}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted" style="padding:0 0.9rem">Espresso ratios compare coffee to liquid espresso out. Cold brew figures are for concentrate, diluted before drinking.</p>
+  </div>
+
+  <h2>Ratio controls strength, grind controls extraction</h2>
+  <p>
+    These two are easy to mix up. Strength is how concentrated the cup is: how much coffee is dissolved in it. The ratio
+    sets that directly. Extraction is how much of the coffee’s soluble material you pulled out of the grounds, and it
+    shapes flavour. Under-extracted coffee tastes sour and thin; over-extracted coffee tastes bitter and dry.
+  </p>
+  <p>
+    So if a cup tastes too weak but otherwise pleasant, lower the ratio (use more coffee). If it tastes sour or bitter,
+    leave the ratio alone and change the grind. Changing both at once makes it hard to tell which change helped.
+  </p>
+
+  <h2>Immersion brewers lose some water</h2>
+  <p>
+    In a French press or a pour-over, the spent grounds keep some water back, roughly twice their dry weight. A French
+    press made with 30 g of coffee and 450 g of water gives you closer to 390 g in the cup. The calculator shows this
+    “in your cup” figure so you can size a brew to your mug, not to the kettle.
+  </p>
+
+  <h2>Converting a recipe you found online</h2>
+  <ul>
+    <li>Recipe in grams? Divide water by coffee. 15 g and 250 g is 1:16.7.</li>
+    <li>Recipe in cups on a drip machine? Most machine “cups” are 5 to 6 fl oz, not 8. Check the carafe markings before scaling.</li>
+    <li>Recipe in scoops? A standard coffee scoop is 2 tablespoons, so roughly 10 to 14 g. Weigh one scoop of your own coffee once to know for sure.</li>
+  </ul>
+  <p>
+    Next, match the grind to your method on the <a href="/grind-size-chart/">grind size chart</a>.
+  </p>
+</Article>

@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import RatioCalculator from '../components/RatioCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import { BREW_METHODS, SOURCES } from '../lib/brew-methods';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Coffee to water ratio calculator';
+const description =
+  'Work out how much coffee and water to use for pour-over, French press, AeroPress, drip, moka pot, espresso or cold brew. US ounces by default, grams and ml on one tap.';
+
+const faq = [
+  {
+    q: 'What is a good coffee to water ratio?',
+    a: 'For drip and pour-over, 1:15 to 1:17 by weight is the usual range: 1 gram of coffee for every 15 to 17 grams (ml) of water. The Specialty Coffee Association’s brewing standard works out to roughly 1:18. Immersion brewers like the French press often run a little stronger, around 1:12 to 1:15.',
+  },
+  {
+    q: 'How many tablespoons of coffee per cup?',
+    a: 'The National Coffee Association suggests 1 to 2 level tablespoons of ground coffee per 6 fl oz of water. A level tablespoon of medium-ground coffee weighs roughly 5 grams, though it varies with grind size and roast, which is why this calculator works by weight and shows tablespoons only as an estimate.',
+  },
+  {
+    q: 'Why does the calculator show less coffee “in your cup” than the water I used?',
+    a: 'Spent grounds hold onto water. Each gram of coffee keeps back roughly 2 grams of water, so 20 g of coffee brewed with 320 ml of water gives you about 280 ml to drink.',
+  },
+  {
+    q: 'Is an espresso ratio the same kind of ratio?',
+    a: 'No. Espresso ratios compare the dry coffee dose to the weight of liquid espresso that comes out (the yield). A 1:2 ratio means 18 g of coffee in and 36 g of espresso out, not 36 g of water in.',
+  },
+  {
+    q: 'Does the calculator work offline?',
+    a: 'Yes. All the maths runs in your browser. Once the page has loaded, it keeps working with no connection, and after a first visit it will reopen offline too.',
+  },
+];
+---
+<Base title={title} description={description} schema={[webAppSchema('Finbar Coffee ratio calculator', '/coffee-ratio-calculator/', description), faqSchema(faq)]}>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <p class="lede">
+      Pick a brew method, then change any one number: coffee, ratio or water. The other two follow.
+    </p>
+
+    <RatioCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> use about 1 gram of coffee per 16 grams of water for pour-over and drip
+          (0.7 oz of coffee to 11 fl oz of water makes one large mug). Go stronger, 1:12 to 1:15, for French press,
+          and use 1:2 coffee to liquid out for espresso.
+        </p>
+      </div>
+
+      <h2>Ratios by brew method</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Ratio range</th><th scope="col">Our default</th><th scope="col">Typical dose</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => (
+              <tr>
+                <th scope="row"><a href={`?method=${m.id}`}>{m.name}</a></th>
+                <td>1:{m.ratio.min}–1:{m.ratio.max}</td>
+                <td>1:{m.ratio.default}</td>
+                <td>{m.defaultDoseG} g ({(m.defaultDoseG / 28.3495).toFixed(2)} oz)</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to use the numbers</h2>
+      <p>
+        Weigh both coffee and water if you can. A kitchen scale that reads to 0.1 g costs less than a bag of good beans
+        and removes the biggest source of cup-to-cup variation. Measuring coffee by the scoop can be off by 20% or more,
+        because a scoop of light-roast beans weighs more than the same scoop of dark roast.
+      </p>
+      <p>
+        Treat the ratio as your strength dial and the grind as your extraction dial. If the cup tastes weak and watery,
+        use a lower number (1:15 instead of 1:17). If it tastes sour or bitter at a strength you like, change the grind
+        instead; our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour or bitter troubleshooting guide</a> walks
+        through it.
+      </p>
+      <p>
+        Water temperature comes from the <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a>
+        guidance of 195–205°F (90–96°C) for hot brewing. AeroPress’s own instructions start lower, at 175°F (80°C).
+      </p>
+      <p>
+        Want the background? Read <a href="/guides/coffee-to-water-ratio/">the coffee-to-water ratio explained</a>, or
+        find the matching grind on the <a href="/grind-size-chart/">grind size chart</a>.
+      </p>
+
+      <Faq items={faq} />
+    </div>
+  </div>
+</Base>

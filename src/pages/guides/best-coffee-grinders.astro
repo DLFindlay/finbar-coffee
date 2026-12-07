@@ -1,0 +1,109 @@
+---
+import Article from '../../layouts/Article.astro';
+import GrinderTable from '../../components/GrinderTable.astro';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { grinderItemList } from '../../lib/schema';
+
+const title = 'The best coffee grinders, sorted by how you brew';
+const description =
+  'Shortlists of coffee grinders for espresso, pour-over, French press and every budget, generated from our dated grinder dataset, with the trade-offs that matter.';
+
+const byPrice = (a: { price: number }, b: { price: number }) => a.price - b.price;
+const espresso = grinders.filter((g) => g.espresso_um).sort(byPrice);
+const filterOnly = grinders.filter((g) => !g.espresso_um && g.filter_um).sort(byPrice);
+const hand = grinders.filter((g) => g.category === 'hand').sort(byPrice);
+const singleDose = grinders.filter((g) => g.category === 'single-dose').sort(byPrice);
+const hopper = grinders.filter((g) => g.category === 'hopper-electric').sort(byPrice);
+const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price < 200).sort(byPrice);
+const prices = grinders.map((g) => g.price);
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  eyebrow="Buying guide"
+  wide
+  schema={grinders.length ? [grinderItemList(grinders, title)] : []}
+>
+  <div class="summary">
+    <p>
+      There is no single best grinder. The right one depends on whether you need espresso, how many cups you make a
+      day and whether you mind turning a crank. Every list below is built from our
+      <a href="/grinders/">grinder dataset</a>
+      {grinders.length > 0 && (
+        <>
+          ({grinders.length} grinders, {money(Math.min(...prices))} to {money(Math.max(...prices))})
+        </>
+      )}, so when a price or spec changes there, it changes here too.
+    </p>
+  </div>
+
+  <h2>Start with one question: do you make espresso?</h2>
+  <p>
+    Espresso is the most demanding thing you can ask of a grinder. It needs fine particles and very small adjustment
+    steps, because a change you would never notice in a pour-over can take a shot from 25 to 40 seconds. Plenty of good
+    filter grinders cannot do it at all. If you only brew pour-over, drip, AeroPress or French press, ignore espresso
+    capability entirely and put the money into burr quality and consistency at medium to coarse settings.
+  </p>
+
+  <h3>Grinders that can handle espresso</h3>
+  <GrinderTable list={espresso} caption="Grinders with an espresso range in our dataset, cheapest first." />
+
+  <h3>Filter-focused grinders</h3>
+  <p>
+    These grinders have no espresso range in our data, usually because their adjustment steps are too coarse to dial a
+    shot. That is a fair trade if you never pull one: you are not paying for precision you will not use.
+  </p>
+  <GrinderTable list={filterOnly} caption="No espresso range listed; cheapest first." />
+
+  <h2>Hand, single-dose or hopper?</h2>
+  <p>
+    A hand grinder gets you a better burr set for the money than any electric at the same price, because there is no
+    motor to pay for. The cost is effort: grinding 20 g for a pour-over takes most people 30 to 60 seconds, and fine
+    espresso grinding takes longer. Read <a href="/guides/hand-grinder-vs-electric/">hand vs. electric grinders</a> for
+    the full comparison.
+  </p>
+
+  <h3>Hand grinders</h3>
+  <GrinderTable list={hand} />
+
+  <h3>Single-dose electric grinders</h3>
+  <p>
+    Single-dose grinders are designed to be loaded with one weighed dose at a time and to leave very little coffee
+    behind. They suit people who switch beans often or brew both espresso and filter.
+  </p>
+  <GrinderTable list={singleDose} />
+
+  <h3>Hopper electric grinders</h3>
+  <p>
+    A hopper holds beans ready to go, which is convenient for a household making several pots a day. The usual catch is
+    retention: some ground coffee stays in the chute and comes out stale in the next dose, so purge a few grams after
+    changing the setting.
+  </p>
+  <GrinderTable list={hopper} />
+
+  <h2>Under $200</h2>
+  <p>
+    This is the most crowded bracket and where most people should start. Below it, electric grinders tend to cut
+    corners on burr quality, so a hand grinder is usually the better buy at the very bottom of the market.
+  </p>
+  <GrinderTable list={under200} />
+
+  <h2>What we look at, and what we ignore</h2>
+  <ul>
+    <li><strong>Range coverage.</strong> Which of the espresso, filter and coarse ranges a grinder can reach.</li>
+    <li><strong>Adjustment.</strong> Stepless dials let you set any point; stepped grinders click between fixed settings. Small steps matter most for espresso.</li>
+    <li><strong>Burr size and type.</strong> Larger burrs generally grind faster and run cooler. Geometry (conical or flat) changes the flavour profile, explained in <a href="/guides/conical-vs-flat-burrs/">conical vs. flat burrs</a>.</li>
+    <li><strong>Dated price.</strong> Every price carries the date we checked it.</li>
+  </ul>
+  <p>
+    We ignore wattage, marketing claims about “precision” and the number of settings printed on the dial. A grinder
+    with 40 settings that are too far apart is less useful for espresso than one with 30 well-spaced ones. Our full
+    process is on the <a href="/how-we-test/">How we test</a> page.
+  </p>
+  <p>
+    Once you have a grinder, find your starting setting on the <a href="/grind-size-chart/">grind size chart</a>.
+  </p>
+</Article>

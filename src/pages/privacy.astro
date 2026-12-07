@@ -1,0 +1,23 @@
+---
+// Text implemented verbatim from docs/STRATEGY.md → Legal Pages → Privacy Policy.
+// Only the [date] and [contact email] placeholders are filled. Do not reword without sign-off.
+import Page from '../layouts/Page.astro';
+import { SITE } from '../lib/site';
+---
+<Page title="Privacy Policy" description="What finbarcoffee.com collects, why, and your rights." eyebrow="Legal">
+  <p><em>Last updated: December 7, 2026</em></p>
+
+  <p>finbarcoffee.com ("we," "us," "the site") respects your privacy. This policy explains what we collect and why.</p>
+
+  <p><strong>What we collect.</strong> We use privacy-first analytics (Plausible or Fathom) that does not use cookies and does not collect personal data — it counts visits and page views in aggregate only. If you submit an article, tip, or correction through our submission form, the information you provide (name, email, and the content of your submission) is processed by Formspree, our form provider, and sent to us by email. If you subscribe to any future newsletter, we collect your email address for that purpose alone.</p>
+
+  <p><strong>Cookies.</strong> We do not set tracking or advertising cookies. Outbound links to retailers (Amazon and others) may set their own cookies once you leave our site — those are governed by that retailer's own privacy policy, not ours.</p>
+
+  <p><strong>Third parties.</strong> We use: [Plausible/Fathom] for analytics, Formspree for form submissions, and affiliate programs including the Amazon Associates Program, which may track clicks on outbound links for commission purposes.</p>
+
+  <p><strong>Children's privacy.</strong> This site is not directed at children under 13, and we do not knowingly collect information from them.</p>
+
+  <p><strong>Your rights.</strong> If you are in the UK or EU, you have the right under UK GDPR/GDPR to access, correct, or request deletion of any personal data we hold about you (in practice, limited to what you've submitted via our forms). If you are a California resident, you have equivalent rights under the CCPA. Contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> for any such request.</p>
+
+  <p><strong>Changes.</strong> We'll update the date above if this policy changes materially.</p>
+</Page>

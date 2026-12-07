@@ -1,0 +1,80 @@
+---
+import Article from '../../layouts/Article.astro';
+import { grinders } from '../../lib/grinders';
+
+const title = 'Hand grinder or electric? How to decide';
+const description =
+  'A hand grinder buys better burrs for less money; an electric saves time every morning. The numbers on price, effort and noise, from our grinder dataset.';
+const hand = grinders.filter((g) => g.category === 'hand');
+const electric = grinders.filter((g) => g.category !== 'hand');
+const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);
+const max = (xs: number[]) => (xs.length ? Math.max(...xs) : null);
+const espressoShare = (list: typeof grinders) =>
+  list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
+const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Buying advice">
+  <p>
+    The deciding question is simple: how much coffee do you grind each day, and do you mind spending a minute cranking
+    it? Everything else follows from that.
+  </p>
+
+  {grinders.length > 0 && (
+    <div class="table-scroll">
+      <table>
+        <caption>From the grinders in our dataset. Prices as last checked.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Hand</th><th scope="col">Electric (single-dose + hopper)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Grinders tracked</th><td>{hand.length}</td><td>{electric.length}</td></tr>
+          <tr><th scope="row">Price range</th><td>{money(min(hand.map((g) => g.price)))} to {money(max(hand.map((g) => g.price)))}</td><td>{money(min(electric.map((g) => g.price)))} to {money(max(electric.map((g) => g.price)))}</td></tr>
+          <tr><th scope="row">Share with an espresso range</th><td>{espressoShare(hand) ?? '—'}%</td><td>{espressoShare(electric) ?? '—'}%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <h2>Choose a hand grinder if…</h2>
+  <ul>
+    <li>You make one or two cups a day. Grinding 15–20 g for a pour-over takes most people well under a minute.</li>
+    <li>Your budget is tight but you want burr quality good enough for light-roast pour-over or espresso.</li>
+    <li>You travel, camp or want a grinder that runs silently at 6am.</li>
+    <li>You want something that will last: there is no motor or circuit board to fail.</li>
+  </ul>
+
+  <h2>Choose an electric if…</h2>
+  <ul>
+    <li>You brew for more than one person, or make a full drip pot. Hand-grinding 50–60 g every morning gets old.</li>
+    <li>You pull several espresso shots a day. Fine grinding by hand is the slowest and hardest kind.</li>
+    <li>You have wrist, hand or shoulder problems.</li>
+    <li>You want to set a dose and walk away.</li>
+  </ul>
+
+  <h2>The trade-offs in plain numbers</h2>
+  <p>
+    <strong>Money.</strong> At the same price, a hand grinder has better burrs because you are not paying for a motor.
+    Below roughly $150, a good hand grinder will usually beat an electric on grind consistency.
+  </p>
+  <p>
+    <strong>Time.</strong> Expect around 30 to 60 seconds of cranking for a filter dose on a good hand grinder, longer
+    for espresso and for larger doses. An electric grinder does the same in a few seconds.
+  </p>
+  <p>
+    <strong>Noise.</strong> Hand grinders are close to silent. Electric grinders range from a loud whine to a low hum,
+    with larger, slower burrs generally quieter.
+  </p>
+  <p>
+    <strong>Switching methods.</strong> Hand grinders with external, numbered adjustment rings make it easy to switch
+    between espresso and pour-over and find your way back. Some electrics need several full turns of a collar.
+  </p>
+
+  <h2>A common route</h2>
+  <p>
+    Many people start with a hand grinder, learn what they like, and add an electric later for weekday convenience,
+    keeping the hand grinder for travel or for a second type of coffee. That avoids spending a lot on an electric before
+    you know whether you lean toward espresso or filter.
+  </p>
+  <p>
+    Filter the <a href="/grinders/">grinder comparison</a> by category to see both groups side by side, or go to
+    <a href="/guides/best-coffee-grinders/">the best coffee grinders by brew method</a>.
+  </p>
+</Article>

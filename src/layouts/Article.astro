@@ -1,0 +1,90 @@
+---
+import Base from './Base.astro';
+import { AUTHORS, DEFAULT_AUTHOR } from '../lib/authors';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  published: string; // YYYY-MM-DD
+  updated?: string;
+  author?: string;
+  eyebrow?: string;
+  /** Optional extra JSON-LD (FAQPage, HowTo...). */
+  schema?: Record<string, unknown>[];
+  wide?: boolean;
+}
+
+const { title, description, published, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } =
+  Astro.props;
+const author = (authorId && AUTHORS[authorId]) || DEFAULT_AUTHOR;
+const modified = updated ?? published;
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: modified,
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: author.name, url: `${SITE.url}/about/#${author.id}` },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+<Base title={title} description={description} schema={[articleSchema, ...schema]} ogType="article">
+  <article class:list={['wrap', 'article', { 'article--wide': wide }]}>
+    <header class="article__head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="byline">
+        By <a href={`/about/#${author.id}`}>{author.name}</a>, {author.role.toLowerCase()} ·
+        {modified !== published ? (
+          <>Updated <time datetime={modified}>{fmt(modified)}</time></>
+        ) : (
+          <>Published <time datetime={published}>{fmt(published)}</time></>
+        )}
+        · <a href="/how-we-test/">How we test</a>
+      </p>
+    </header>
+    <div class="article__body">
+      <slot />
+    </div>
+    <footer class="article__foot note">
+      Links to retailers may be affiliate links. They never change what we recommend.
+      <a href="/affiliate-disclosure/">Affiliate disclosure</a> · Found a mistake?
+      <a href="/submit/">Send a correction</a>.
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .article__head,
+  .article__body,
+  .article__foot {
+    max-width: var(--prose);
+  }
+  .article--wide .article__body {
+    max-width: none;
+  }
+  .article--wide .article__body > :global(:not(.full)) {
+    max-width: var(--prose);
+  }
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 2rem;
+  }
+  .article__body :global(h2) {
+    margin-top: 2.5rem;
+  }
+  .article__body :global(.full) {
+    margin-block: 1.5rem;
+  }
+  .article__foot {
+    margin-top: 3rem;
+  }
+</style>

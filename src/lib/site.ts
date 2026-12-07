@@ -1,0 +1,23 @@
+export const SITE = {
+  name: 'Finbar Coffee',
+  url: 'https://finbarcoffee.com',
+  email: 'hello@finbarcoffee.com',
+  description:
+    'Grinder comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',
+};
+
+export const NAV = [
+  { href: '/grinders/', label: 'Compare grinders' },
+  { href: '/grind-size-chart/', label: 'Grind size chart' },
+  { href: '/coffee-ratio-calculator/', label: 'Ratio calculator' },
+  { href: '/guides/', label: 'Guides' },
+];
+
+export const FOOTER_LINKS = [
+  { href: '/about/', label: 'About & masthead' },
+  { href: '/how-we-test/', label: 'How we test' },
+  { href: '/submit/', label: 'Write for us / send a correction' },
+  { href: '/affiliate-disclosure/', label: 'Affiliate disclosure' },
+  { href: '/privacy/', label: 'Privacy policy' },
+  { href: '/terms/', label: 'Terms of service' },
+];

@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+import { AUTHORS } from '../lib/authors';
+import { SITE } from '../lib/site';
+const people = Object.values(AUTHORS);
+---
+<Page
+  title="About Finbar Coffee"
+  description="Who runs Finbar Coffee, what the site is for, and how to reach us."
+  eyebrow="About"
+  schema={people.map((p) => ({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, worksFor: { '@type': 'Organization', name: SITE.name } }))}
+>
+  <p class="lede">
+    Finbar Coffee is a reference site for dialling in: which grinder, which setting, how much coffee, how much water.
+  </p>
+  <p>
+    We started it because most grinder charts online are either undated, unsourced or quietly wrong, and readers have no
+    way to tell which. Our approach is narrower and stricter. We track fewer grinders than some sites, and every one is
+    verified against more than one source, dated, and open to correction. The tools are free and run in your browser.
+  </p>
+  <p>
+    We are a small publication with a masthead, not an anonymous content farm. Every article names the person
+    responsible for it, and our <a href="/how-we-test/">methodology page</a> explains exactly where our numbers come
+    from and how we use AI.
+  </p>
+
+  <h2>Masthead</h2>
+  {people.map((p) => (
+    <section class="person card" id={p.id}>
+      <h3>{p.name}</h3>
+      <p class="muted small">{p.role}</p>
+      <p>{p.bio}</p>
+      {p.gear && <p class="small"><strong>Uses:</strong> {p.gear.join(', ')}</p>}
+    </section>
+  ))}
+
+  <h2>Write for us</h2>
+  <p>
+    We publish reader and guest articles under the contributor’s own name, with an author bio. If you have tested gear,
+    run a café, roast coffee or simply know a brew method well, <a href="/submit/">pitch us an idea</a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For data corrections, the <a href="/submit/">submission form</a>
+    is fastest because it goes straight into our review queue.
+  </p>
+</Page>
+<style>
+  .person {
+    margin-bottom: 1rem;
+  }
+  .person h3 {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import Article from '../layouts/Article.astro';
+import GrindChart from '../components/GrindChart.svelte';
+import GrindConverter from '../components/GrindConverter.svelte';
+import GrindSpectrum from '../components/GrindSpectrum.astro';
+import Faq from '../components/Faq.astro';
+import { grinders, datasetModified } from '../lib/grinders';
+import { faqSchema, datasetSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Grind size chart for every brew method';
+const description =
+  'Grind size, particle size, ratio, water temperature and brew time for espresso, moka pot, AeroPress, pour-over, drip, French press and cold brew, plus a grinder-to-grinder setting converter.';
+
+const faq = [
+  {
+    q: 'What grind size is best for drip coffee?',
+    a: 'Medium, roughly the texture of coarse sand, around 600–900 µm. Cone-shaped baskets usually like the finer end of that and flat-bottom baskets the coarser end.',
+  },
+  {
+    q: 'What grind size should I use for a French press?',
+    a: 'Coarse, about 800–1,200 µm, similar to coarse sea salt. Going finer speeds up extraction but makes the cup muddy and the plunger hard to push.',
+  },
+  {
+    q: 'Can I use pre-ground coffee for espresso?',
+    a: 'Usually not well. Supermarket “espresso grind” is often too coarse for a non-pressurised basket, and ground coffee goes stale within days. Pressurised (dual-wall) baskets are more forgiving of it.',
+  },
+  {
+    q: 'Why are microns shown as ranges instead of exact numbers?',
+    a: 'Every grinder makes a spread of particle sizes, not one size, and no grinder maker publishes laboratory micron figures at this resolution. The ranges here are rough targets to orient you. <a href="/how-we-test/#microns">How we arrive at them</a>.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Tool + guide"
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  wide
+  schema={[
+    faqSchema(faq),
+    webAppSchema('Finbar Coffee grind size chart and converter', '/grind-size-chart/', description),
+    datasetSchema({
+      name: 'Coffee grinder micron ranges by brew band',
+      description: `Espresso, filter and coarse micron ranges for ${grinders.length} coffee grinders, with burr type, burr size, adjustment mechanism and dated prices.`,
+      path: '/grind-size-chart/',
+      modified: datasetModified,
+    }),
+  ]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> espresso is fine (like powdered sugar to table salt), moka pot is fine-medium,
+      AeroPress and pour-over are medium, drip is medium, French press is coarse and cold brew is extra coarse.
+      Start in the middle of the range below, taste, then move one step finer if the cup is sour or one step coarser
+      if it is bitter.
+    </p>
+  </div>
+
+  <div class="full"><GrindChart client:load grinders={grinders} /></div>
+
+  <h2>The grind spectrum at a glance</h2>
+  <GrindSpectrum />
+
+  <h2 id="converter">Convert a setting between grinders</h2>
+  <p>
+    Grinder dials are not standardised: “12 clicks” on one hand grinder can be finer than “20” on another. This
+    converter puts your current setting in context. Choose your grinder and how far through its range you sit, and it
+    shows where other grinders in our dataset reach the same approximate particle size.
+  </p>
+  <div class="full"><GrindConverter client:visible grinders={grinders} /></div>
+  <p class="small muted">
+    Equivalents are a first setting to try, not a promise. Two grinders at the same nominal micron size still produce
+    different spreads of particle sizes, so expect to adjust by a step or two.
+  </p>
+
+  <h2>How to describe grind size without a micron reading</h2>
+  <p>Most people will never measure particle size, so here is what each grind feels like between your fingers:</p>
+  <ul>
+    <li><strong>Extra fine</strong> (Turkish coffee): flour or powdered sugar.</li>
+    <li><strong>Fine</strong> (espresso): finer than table salt; it clumps slightly when pinched.</li>
+    <li><strong>Fine-medium</strong> (moka pot, AeroPress with a short steep): table salt.</li>
+    <li><strong>Medium</strong> (pour-over, drip): coarse sand.</li>
+    <li><strong>Coarse</strong> (French press): coarse sea salt.</li>
+    <li><strong>Extra coarse</strong> (cold brew): cracked peppercorns.</li>
+  </ul>
+
+  <h2>Why grind size matters this much</h2>
+  <p>
+    Water extracts flavour from the surface of the coffee particles. Smaller particles have more surface area per gram,
+    so they give up their flavour faster. That is why fast methods need fine grinds (espresso is done in about 30
+    seconds) and slow methods need coarse ones (cold brew steeps for most of a day). Get the pairing wrong and you
+    either under-extract, which tastes sour and thin, or over-extract, which tastes bitter and dry.
+  </p>
+  <p>
+    Grind size also changes how fast water flows. In a pour-over, going finer slows the drawdown and lengthens contact
+    time, so one grind change moves two variables. Change one thing at a time and keep the
+    <a href="/coffee-ratio-calculator/">ratio</a> fixed while you dial in.
+  </p>
+  <p>
+    For a side-by-side look at the two most common settings, read
+    <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over grind</a>. If you are choosing a grinder,
+    <a href="/grinders/">compare every grinder we track</a> by burr type, price and brew method.
+  </p>
+
+  <Faq items={faq} />
+</Article>

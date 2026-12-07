@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, eyebrow, schema } = Astro.props;
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="wrap prose page">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Base>
+<style>
+  .page :global(h2) {
+    font-size: 1.4rem;
+  }
+</style>

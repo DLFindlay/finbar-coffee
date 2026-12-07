@@ -1,0 +1,29 @@
+# finbarcoffee.com robots.txt
+# AI crawlers are split into two groups on purpose (docs/STRATEGY.md → EEAT, robots.txt and indexing):
+# blocking a training crawler must never accidentally block an answer/citation crawler.
+
+# --- AI answer / citation crawlers: ALLOWED ---------------------------------
+# These fetch pages to answer a user's question and cite/link the source. They drive AI-referral traffic.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# --- AI model-training crawlers: currently ALLOWED ----------------------------
+# A data-use decision, not an SEO one. To opt out of training, change "Allow: /" below to "Disallow: /".
+# Doing so does not affect the citation crawlers above or regular search (Googlebot, Bingbot).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+Allow: /
+
+# --- Everyone else (Googlebot, Bingbot, ...) ---------------------------------
+User-agent: *
+Allow: /
+
+Sitemap: https://finbarcoffee.com/sitemap-index.xml
