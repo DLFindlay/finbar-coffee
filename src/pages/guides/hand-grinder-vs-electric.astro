@@ -15,7 +15,7 @@ const espressoShare = (list: typeof grinders) =>
   list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
 const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Buying advice">
+<Article title={title} description={description} published="2026-12-07" eyebrow="Buying advice" author="laura">
   <Image
     src={heroImage}
     alt="Abstract illustration comparing a hand grinder and an electric grinder"
