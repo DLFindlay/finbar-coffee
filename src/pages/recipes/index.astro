@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { RECIPES, ratioOf } from '../../lib/recipes';
+import { isLive } from '../../lib/pages';
+import { pageItemList } from '../../lib/schema';
+import { PAGE_BY_PATH } from '../../lib/pages';
+
+const live = RECIPES.filter((r) => isLive(r.path));
+const title = 'Coffee recipes from the people who made them famous';
+const description =
+  'Well-known brewing methods from Tetsu Kasuya, James Hoffmann and Scott Rao, with every weight, time and temperature taken from the creator’s own video or guide.';
+---
+<Base title={title} description={description} pageType="CollectionPage" schema={[pageItemList('Finbar Coffee recipes', live.map((r) => PAGE_BY_PATH[r.path]))]}>
+  <div class="wrap">
+    <p class="eyebrow">Recipes</p>
+    <h1>{title}</h1>
+    <p class="lede">
+      Each recipe is the creator’s own, as published: we link the original, give their numbers exactly, and say “not
+      stated” where they didn’t give one. Every recipe opens in the ratio calculator so you can scale it.
+    </p>
+    <ul class="recipes">
+      {live.map((r) => (
+        <li class="card">
+          <h2><a href={r.path}>{r.name}</a></h2>
+          <p class="recipes__meta">{r.brewer.split(' (')[0]} · {r.doseG} g : {r.waterG} g (1:{ratioOf(r)})</p>
+          <p>{PAGE_BY_PATH[r.path]?.blurb}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted">
+      Finbar Coffee isn’t affiliated with any of these brewers. Spotted a change to a recipe? <a href="/submit/">Tell us</a>.
+    </p>
+  </div>
+</Base>
+<style>
+  .recipes {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .recipes h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+  .recipes h2 a {
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  .recipes h2 a:hover {
+    color: var(--terracotta);
+  }
+  .recipes p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .recipes__meta {
+    font-weight: 600;
+    margin-bottom: 0.5rem !important;
+  }
+</style>

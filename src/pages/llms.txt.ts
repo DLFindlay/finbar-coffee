@@ -3,7 +3,7 @@
  * Generated from the page registry so it never drifts from the real pages.
  */
 import type { APIRoute } from 'astro';
-import { LIVE_PAGES, READING_LIST, isLive } from '../lib/pages';
+import { LIVE_PAGES, READING_LIST, RECIPE_PAGES, isLive } from '../lib/pages';
 import { BREW_METHODS } from '../lib/brew-methods';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
@@ -26,6 +26,16 @@ export const GET: APIRoute = () => {
     '',
     ...READING_LIST.filter((p) => p.section === 'guide').map((p) => `- [${p.title}](${u(p.path)}): ${p.blurb ?? ''}`),
     '',
+    ...(RECIPE_PAGES.length
+      ? [
+          '## Recipes',
+          '',
+          'Named brewing methods; every number is taken from the creator’s own video or page, which each recipe links.',
+          '',
+          ...RECIPE_PAGES.map((p) => `- [${p.title}](${u(p.path)}): ${p.blurb ?? ''}`),
+          '',
+        ]
+      : []),
     '## Quick reference: grind and ratio by brew method',
     '',
     ...BREW_METHODS.map(

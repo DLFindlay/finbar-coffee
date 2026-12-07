@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
-import { READING_LIST } from '../lib/pages';
+import { READING_LIST, RECIPE_PAGES } from '../lib/pages';
 import { SITE } from '../lib/site';
 
 export const GET: APIRoute = (context) =>
@@ -8,7 +8,7 @@ export const GET: APIRoute = (context) =>
     title: `${SITE.name} guides`,
     description: SITE.description,
     site: context.site ?? SITE.url,
-    items: [...READING_LIST]
+    items: [...READING_LIST, ...RECIPE_PAGES]
       .sort((a, b) => b.modified.localeCompare(a.modified))
       .map((p) => ({
         title: p.title,

@@ -44,7 +44,26 @@ export const STAGE = {
   costPerCup: '2026-12-09', // Day 3
   coldBrew: '2026-12-12', // Day 6
   authors: '2026-12-13', // Day 7
+  halfLife: '2026-12-15', // Day 9
+  recipes: '2026-12-17', // Day 11: /recipes/ hub + 4:6 method
+  hoffmannV60: '2026-12-21',
+  hoffmannAeroPress: '2026-12-24',
+  hoffmannFrenchPress: '2026-12-28',
+  raoPourOver: '2026-12-31',
 } as const;
+
+const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
+  path,
+  title,
+  short,
+  section: 'guide',
+  published: live,
+  modified: live,
+  live,
+  blurb,
+  author: 'anya',
+  related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/recipes/'],
+});
 
 export const PAGES: PageMeta[] = [
   { path: '/', title: 'Dial in your grinder, ratio and brew', short: 'Home', section: 'home', published: D, modified: D },
@@ -76,7 +95,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
-    related: ['/guides/coffee-to-water-ratio/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/'],
+    related: ['/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/'],
   },
   { path: '/guides/', title: 'Coffee guides', short: 'Guides', section: 'guide', published: D, modified: D },
   {
@@ -158,7 +177,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.caffeine,
     live: STAGE.caffeine,
     blurb: 'Add up the caffeine in your day’s coffee, tea and soda against the FDA’s 400 mg reference figure.',
-    related: ['/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/', '/guides/coffee-to-water-ratio/'],
+    related: ['/caffeine-half-life-calculator/', '/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/', '/guides/coffee-to-water-ratio/'],
   },
   {
     path: '/cost-per-cup-calculator/',
@@ -182,6 +201,64 @@ export const PAGES: PageMeta[] = [
     blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
     related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/'],
   },
+  {
+    path: '/caffeine-half-life-calculator/',
+    title: 'Caffeine half-life calculator: how much is left at bedtime?',
+    short: 'Caffeine half-life',
+    section: 'tool',
+    published: STAGE.halfLife,
+    modified: STAGE.halfLife,
+    live: STAGE.halfLife,
+    blurb: 'See how much caffeine is still in your system at bedtime, using NIH and EFSA half-life figures.',
+    related: ['/caffeine-calculator/', '/coffee-ratio-calculator/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/recipes/',
+    title: 'Coffee recipes from the people who made them famous',
+    short: 'Recipes',
+    section: 'guide',
+    published: STAGE.recipes,
+    modified: STAGE.recipes,
+    live: STAGE.recipes,
+    blurb: 'Well-known brewing methods with every weight, time and temperature taken from the creator’s own video or page.',
+    author: 'anya',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/'],
+  },
+  recipe(
+    '/recipes/tetsu-kasuya-4-6-method/',
+    'Tetsu Kasuya’s 4:6 method: the recipe, step by step',
+    '4:6 method',
+    STAGE.recipes,
+    'The 2016 World Brewers Cup method: 20 g coffee, 300 g water in five pours, with how to tune sweetness and strength.',
+  ),
+  recipe(
+    '/recipes/james-hoffmann-v60/',
+    'James Hoffmann’s V60 recipe, step by step',
+    'Hoffmann V60',
+    STAGE.hoffmannV60,
+    'Hoffmann’s 30 g : 500 g V60 technique, plus his later single-cup version, with every pour timed.',
+  ),
+  recipe(
+    '/recipes/james-hoffmann-aeropress/',
+    'James Hoffmann’s AeroPress recipe, step by step',
+    'Hoffmann AeroPress',
+    STAGE.hoffmannAeroPress,
+    'Hoffmann’s 11 g : 200 g upright AeroPress technique: no rinse, no stir, a swirl and a gentle press.',
+  ),
+  recipe(
+    '/recipes/james-hoffmann-french-press/',
+    'James Hoffmann’s French press recipe, step by step',
+    'Hoffmann French press',
+    STAGE.hoffmannFrenchPress,
+    'Hoffmann’s French press technique: 4 minutes, skim, wait, and plunge only to the surface.',
+  ),
+  recipe(
+    '/recipes/scott-rao-pour-over/',
+    'Scott Rao’s pour-over recipe, step by step',
+    'Rao pour-over',
+    STAGE.raoPourOver,
+    'Rao’s updated 20 g : 340 g pour-over technique, in two main pours after a 45-second pre-wet.',
+  ),
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },
   {
@@ -233,8 +310,13 @@ export function creditedPages(authorId: string): PageMeta[] {
   );
 }
 
-/** Article guides, in display order (excludes the /guides/ index). */
-export const GUIDE_PAGES = PAGES.filter((p) => p.section === 'guide' && p.path !== '/guides/');
+/** Article guides, in display order (excludes the /guides/ index and the /recipes/ section). */
+export const GUIDE_PAGES = PAGES.filter(
+  (p) => p.section === 'guide' && p.path !== '/guides/' && !p.path.startsWith('/recipes/') && isLive(p.path),
+);
+
+/** Live recipe pages (excludes the /recipes/ hub itself). */
+export const RECIPE_PAGES = PAGES.filter((p) => p.path.startsWith('/recipes/') && p.path !== '/recipes/' && isLive(p.path));
 
 /** Slug used for the page's social image, /og/{slug}.png */
 export function ogSlug(path: string): string {
