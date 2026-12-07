@@ -1,4 +1,5 @@
 ---
+import { isLive } from '../../lib/pages';
 import StockImage from '../../components/StockImage.astro';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
@@ -86,6 +87,17 @@ const faq = [
 
   <h3>Grinders in our dataset with both ranges</h3>
   <GrinderTable list={both} caption="Grinders listing both an espresso and a filter range, cheapest first." />
+
+  {isLive('/caffeine-calculator/') && (
+    <>
+      <h2>Which has more caffeine?</h2>
+      <p>
+        Per ounce, espresso by a wide margin; per serving, usually the pour-over. Mayo Clinic puts a 1 fl oz espresso
+        shot at about 63 mg and an 8 fl oz cup of brewed coffee at about 96 mg, and most pour-overs are bigger than
+        8 fl oz. Our <a href="/caffeine-calculator/">caffeine calculator</a> works it out for your own cup size.
+      </p>
+    </>
+  )}
 
   <h2>Dialling in each one</h2>
   <p>

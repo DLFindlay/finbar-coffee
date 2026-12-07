@@ -11,6 +11,9 @@
   /** Rough weight of one level US tablespoon of medium-ground coffee. */
   const G_PER_TBSP = 5;
 
+  /** Show the link to the dilution calculator (passed in by the page once that page is live). */
+  let { coldBrewDilution = false }: { coldBrewDilution?: boolean } = $props();
+
   let methodId = $state('pour-over');
   let doseG = $state(20);
   let ratio = $state(16);
@@ -198,7 +201,13 @@
     </div>
   </dl>
 
-  <p class="note small">{method.note}</p>
+  <p class="note small">
+    {method.note}
+    {#if coldBrewDilution && method.id === 'cold-brew'}
+      Made it already? The <a href="/cold-brew-dilution-calculator/">cold brew dilution calculator</a> tells you how
+      much water or milk to add and how many glasses it makes.
+    {/if}
+  </p>
 
   <div class="calc__actions">
     <button class="btn" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link to this recipe'}</button>

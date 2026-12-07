@@ -1,0 +1,61 @@
+---
+import Page from '../../layouts/Page.astro';
+import { AUTHORS, type Author } from '../../lib/authors';
+import { creditedPages, type PageMeta } from '../../lib/pages';
+import { personSchema, personId } from '../../lib/schema';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return Object.values(AUTHORS).map((a) => ({ params: { slug: a.id }, props: { author: a } }));
+}
+
+const { author } = Astro.props as { author: Author };
+const pages = creditedPages(author.id);
+const tools = pages.filter((p) => p.section === 'tool');
+const guides = pages.filter((p) => p.section === 'guide');
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const person = {
+  ...personSchema(author),
+  knowsAbout: ['Coffee grinders', 'Coffee brewing', 'Grind size', 'Coffee-to-water ratio', 'Espresso'],
+};
+const groups: { heading: string; items: PageMeta[]; verb: string }[] = [
+  { heading: 'Tools maintained', items: tools, verb: 'Updated' },
+  { heading: 'Guides written', items: guides, verb: 'Updated' },
+];
+---
+<Page
+  title={author.name}
+  description={`${author.name}, ${author.role.toLowerCase()} at ${SITE.name}: background, responsibilities and every guide and tool credited to them.`}
+  eyebrow={author.role}
+  pageType="ProfilePage"
+  mainEntity={personId(author)}
+  schema={[person]}
+>
+  <p class="lede">{author.bio}</p>
+  {author.gear && <p><strong>Uses:</strong> {author.gear.join(', ')}</p>}
+  <p class="small muted">
+    How {author.name} checks numbers and sources: <a href="/how-we-test/">how we test</a>. Spotted a mistake in
+    their work? <a href="/submit/">Send a correction</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+
+  {groups.filter((g) => g.items.length).map((g) => (
+    <section>
+      <h2>{g.heading}</h2>
+      <ul class="credits">
+        {g.items.map((p) => (
+          <li>
+            <a href={p.path}>{p.title}</a>
+            {p.blurb && <span class="small muted"> {p.blurb}</span>}
+            <span class="small muted"> · {g.verb} <time datetime={p.modified}>{fmt(p.modified)}</time></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p><a href="/authors/">All authors</a> · <a href="/about/">About {SITE.name}</a></p>
+</Page>
+<style>
+  .credits { padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+  .credits a { font-weight: 600; }
+</style>

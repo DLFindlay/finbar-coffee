@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import CaffeineCalculator from '../components/CaffeineCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import { SOURCES } from '../lib/brew-methods';
+import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../lib/caffeine';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+
+const title = 'Caffeine calculator: how much caffeine is in your coffee?';
+const description =
+  'How much caffeine is in a cup of coffee, an espresso or a mug of tea? Add up your day’s drinks against the FDA’s 400 mg reference figure. Figures from Mayo Clinic and the FDA.';
+
+const faq = [
+  {
+    q: 'How much caffeine is in a cup of coffee?',
+    a: 'About 96 mg in an 8 fl oz (237 ml) cup of brewed coffee, according to Mayo Clinic. Most mugs are bigger than 8 fl oz: a 12 fl oz mug works out to roughly 145 mg and a 16 fl oz one to about 190 mg. The real figure varies with the bean, the roast and how the coffee is brewed.',
+  },
+  {
+    q: 'How much caffeine is in a shot of espresso?',
+    a: `Mayo Clinic gives ${ESPRESSO_SHOT_MG} mg for a 1 fl oz (30 ml) shot, so a double is about ${ESPRESSO_SHOT_MG * 2} mg. Espresso has far more caffeine per ounce than drip coffee, but a single shot usually has less in total than a full mug.`,
+  },
+  {
+    q: 'How much caffeine per day is too much?',
+    a: 'The FDA cites 400 mg a day, about two to three 12 fl oz cups of coffee, as an amount not generally associated with negative effects for most adults. It also says sensitivity varies widely, and that people who are pregnant, trying to become pregnant or breastfeeding should talk to their health care provider about whether to limit caffeine. This calculator is not medical advice.',
+  },
+  {
+    q: 'Does decaf coffee have caffeine?',
+    a: 'Yes, a little. The FDA says decaf typically has 2 to 15 mg in an 8 fl oz cup. The calculator counts the upper figure, 15 mg, so a decaf habit is not under-counted.',
+  },
+  {
+    q: 'Why aren’t moka pot or cold brew in the calculator?',
+    a: 'Neither Mayo Clinic nor the FDA publishes a figure for them, and their strength depends heavily on the recipe: cold brew concentrate can be diluted anywhere from half-and-half to much weaker. Rather than guess, we leave them out. For bottled cold brew, check the label.',
+  },
+  {
+    q: 'Does French press have more caffeine than drip coffee?',
+    a: 'Our published sources give one figure for all brewed coffee, so the calculator treats drip, pour-over, French press and AeroPress the same per ounce. In practice a stronger ratio (more coffee per cup of water) carries more caffeine; the “typical serving” sizes come from each method’s default recipe in our ratio calculator.',
+  },
+];
+
+const refRows = DRINKS.filter((d) => d.id !== 'drip' && d.id !== 'pour-over' && d.id !== 'french-press' && d.id !== 'aeropress');
+const per8 = (d: (typeof DRINKS)[number]) => {
+  const s = d.sizes.find((x) => x.ml === 237) ?? d.sizes[0];
+  return s.ml == null ? `${Math.round(s.mg)} mg per shot (1 fl oz)` : `${Math.round(s.mg)} mg per 8 fl oz`;
+};
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee caffeine calculator', '/caffeine-calculator/', description, [
+      'Caffeine per serving for brewed coffee, espresso, instant, decaf, tea, cola and energy drinks',
+      'Typical servings for drip, pour-over, French press and AeroPress',
+      'Running daily total against the FDA 400 mg reference figure',
+      'US customary and metric units',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to work out your daily caffeine intake',
+      description: 'Estimate how much caffeine you drink in a day from published per-serving figures.',
+      path: '/caffeine-calculator/',
+      totalTime: 'PT1M',
+      steps: [
+        { name: 'List your drinks', text: 'Write down every caffeinated drink you have in a day, including tea, soda and energy drinks.' },
+        { name: 'Find the size', text: 'Note the size of each in fluid ounces or millilitres; most coffee mugs hold 10 to 16 fl oz, not 8.' },
+        { name: 'Scale the reference figure', text: 'Multiply the published figure by the size: brewed coffee is about 96 mg per 8 fl oz, so a 12 fl oz mug is about 144 mg.' },
+        { name: 'Add them up', text: 'Total the drinks and compare with the 400 mg a day the FDA cites for most adults.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/caffeine-calculator/" />
+    <p class="lede">
+      Pick each drink and its size. The caffeine and your running total update as you go.
+    </p>
+
+    <CaffeineCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> an 8 fl oz (237 ml) cup of brewed coffee has about 96 mg of caffeine and a
+          1 fl oz shot of espresso about {ESPRESSO_SHOT_MG} mg, according to
+          <a href={SOURCES.mayo.url} rel="noopener">Mayo Clinic</a>. A 12 fl oz mug is roughly 145 mg. The
+          <a href={SOURCES.fda.url} rel="noopener">FDA</a> cites {DAILY_REFERENCE_MG} mg a day, about two to three
+          12 fl oz cups, as an amount not generally linked to negative effects for most adults.
+        </p>
+      </div>
+
+      <h2>Caffeine by drink</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Drink</th><th scope="col">Caffeine</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {refRows.map((d) => (
+              <tr>
+                <th scope="row">{d.name.replace(' (mug)', '')}</th>
+                <td>{per8(d)}</td>
+                <td><a href={SOURCES[d.source].url} rel="noopener">{d.source === 'fda' ? 'FDA' : 'Mayo Clinic'}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Decaf is shown at the top of the FDA’s 2–15 mg range. Per-serving figures are averages: two cups of the same
+        coffee can differ by tens of milligrams.
+      </p>
+
+      <h2>Why your cup may not match the label</h2>
+      <p>
+        Caffeine depends on the coffee as much as the method. Robusta beans carry noticeably more caffeine than
+        arabica, a stronger ratio puts more ground coffee in each cup, and longer contact time extracts more. The
+        biggest swing for most people is simply the size of the mug: the reference figure is for 8 fl oz, and many
+        mugs and café cups hold 12 to 20.
+      </p>
+      <p>
+        The “typical serving” for drip, pour-over, French press and AeroPress uses the same default recipe as our
+        <a href="/coffee-ratio-calculator/">coffee ratio calculator</a>, so you can check how much liquid your own
+        recipe makes and pick the nearest size. If you want a milder cup without giving up the ritual, a weaker ratio
+        is the easiest lever; the <a href="/guides/coffee-to-water-ratio/">coffee-to-water ratio guide</a> explains
+        how it changes strength.
+      </p>
+      <p>
+        Espresso surprises people in both directions. It has several times more caffeine per ounce than drip coffee,
+        but a single shot is small, so a mug of drip usually has more in total. There’s more on how the two differ in
+        <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over</a>.
+      </p>
+
+      <h2>Where these numbers come from</h2>
+      <ul>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a>: per-serving figures for coffee, tea, cola and energy drinks.</li>
+        <li><a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a>: the 400 mg/day reference figure and the decaf range.</li>
+      </ul>
+      <p class="small muted">
+        We don’t measure caffeine ourselves. See <a href="/how-we-test/">how we test</a> for how we choose and date
+        sources, and <a href="/submit/">tell us</a> if a figure has changed.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+    </div>
+    <RelatedLinks path="/caffeine-calculator/" />
+  </div>
+</Base>

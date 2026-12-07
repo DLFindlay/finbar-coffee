@@ -1,4 +1,5 @@
 ---
+import { isLive } from '../lib/pages';
 import Base from '../layouts/Base.astro';
 import { READING_LIST as GUIDES } from '../lib/pages';
 import { grinders, datasetModified } from '../lib/grinders';
@@ -46,6 +47,27 @@ const fmt = (d?: string) =>
       <h2>Ratio calculator</h2>
       <p>Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap. Works offline.</p>
     </a>
+    {isLive('/caffeine-calculator/') && (
+      <a class="card tool" href="/caffeine-calculator/">
+        <span class="eyebrow">Caffeine</span>
+        <h2>Caffeine calculator</h2>
+        <p>How much caffeine is in your cup, espresso or tea, and your day’s total against the 400 mg reference figure.</p>
+      </a>
+    )}
+    {isLive('/cost-per-cup-calculator/') && (
+      <a class="card tool" href="/cost-per-cup-calculator/">
+        <span class="eyebrow">Value</span>
+        <h2>Cost per cup</h2>
+        <p>What each cup really costs, and which of two bags is better value per 100 g.</p>
+      </a>
+    )}
+    {isLive('/cold-brew-dilution-calculator/') && (
+      <a class="card tool" href="/cold-brew-dilution-calculator/">
+        <span class="eyebrow">Cold brew</span>
+        <h2>Cold brew dilution</h2>
+        <p>How much water or milk to add to your concentrate, and how many glasses it makes.</p>
+      </a>
+    )}
   </section>
 
   <section class="wrap promise">

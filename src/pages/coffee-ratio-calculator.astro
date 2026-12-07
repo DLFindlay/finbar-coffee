@@ -7,6 +7,7 @@ import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
 import { BREW_METHODS, SOURCES } from '../lib/brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+import { isLive } from '../lib/pages';
 
 const title = 'Coffee to water ratio calculator';
 const description =
@@ -72,7 +73,7 @@ const faq = [
       Pick a brew method, then change any one number: coffee, ratio or water. The other two follow.
     </p>
 
-    <RatioCalculator client:load />
+    <RatioCalculator client:load coldBrewDilution={isLive('/cold-brew-dilution-calculator/')} />
 
     <div class="prose">
       <div class="summary">
@@ -120,6 +121,19 @@ const faq = [
         Want the background? Read <a href="/guides/coffee-to-water-ratio/">the coffee-to-water ratio explained</a>, or
         find the matching grind on the <a href="/grind-size-chart/">grind size chart</a>.
       </p>
+      {isLive('/cost-per-cup-calculator/') && (
+        <p>
+          Once you know your dose, the <a href="/cost-per-cup-calculator/">cost per cup calculator</a> turns your bag
+          price into a price per cup, and compares two bags.
+        </p>
+      )}
+      {isLive('/cold-brew-dilution-calculator/') && (
+        <p>
+          <strong>Cold brew:</strong> this calculator sizes the concentrate. To work out how much water or milk to add
+          afterwards, and how many glasses you’ll get, use the
+          <a href="/cold-brew-dilution-calculator/">cold brew dilution calculator</a>.
+        </p>
+      )}
 
       <Faq items={faq} />
       <PageFeedback />

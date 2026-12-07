@@ -3,14 +3,14 @@
  * Generated from the page registry so it never drifts from the real pages.
  */
 import type { APIRoute } from 'astro';
-import { PAGES, READING_LIST } from '../lib/pages';
+import { LIVE_PAGES, READING_LIST, isLive } from '../lib/pages';
 import { BREW_METHODS } from '../lib/brew-methods';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
 
 export const GET: APIRoute = () => {
   const u = (p: string) => `${SITE.url}${p}`;
-  const tools = PAGES.filter((p) => p.section === 'tool');
+  const tools = LIVE_PAGES.filter((p) => p.section === 'tool');
   const lines = [
     `# ${SITE.name}`,
     '',
@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
     '',
     `- [How we test and where our numbers come from](${u('/how-we-test/')})`,
     `- [About and masthead](${u('/about/')})`,
+    ...(isLive('/authors/') ? [`- [Authors and editors](${u('/authors/')})`] : []),
     `- [Send a correction](${u('/submit/')})`,
     '',
   ];

@@ -3,6 +3,8 @@
  * sitemap <lastmod>, the RSS feed and related-content links. Add a row when you add a page.
  * `modified` is the date the page's own content last changed (YYYY-MM-DD).
  */
+import { AUTHORS } from './authors';
+
 export type Section = 'home' | 'tool' | 'guide' | 'about' | 'legal';
 
 export interface PageMeta {
@@ -17,9 +19,32 @@ export interface PageMeta {
   blurb?: string;
   /** Tool pages this page should send readers to next. */
   related?: string[];
+  /**
+   * Staged discovery (YYYY-MM-DD). Before this date the page is built and reachable by URL, but it is
+   * left out of the sitemap, feeds, llms.txt, related-links cards and every internal link, so search
+   * engines only find it once it's meant to be found. Omit for pages that are already public.
+   */
+  live?: string;
+  /** Author credited on the page (byline or "Maintained by"); key into AUTHORS. */
+  author?: string;
 }
 
 const D = '2026-12-07';
+
+/**
+ * The date the build treats as "today" for staged discovery. Netlify rebuilds pick up new stages
+ * automatically; set FINBAR_BUILD_DATE=YYYY-MM-DD to preview a future stage locally.
+ */
+export const BUILD_DATE: string =
+  (typeof process !== 'undefined' && process.env?.FINBAR_BUILD_DATE) || new Date().toISOString().slice(0, 10);
+
+/** Staged-rollout dates for the Phase 1 completion pages (Day 1 = Dec 7, 2026). */
+export const STAGE = {
+  caffeine: '2026-12-07', // Day 1
+  costPerCup: '2026-12-09', // Day 3
+  coldBrew: '2026-12-12', // Day 6
+  authors: '2026-12-13', // Day 7
+} as const;
 
 export const PAGES: PageMeta[] = [
   { path: '/', title: 'Dial in your grinder, ratio and brew', short: 'Home', section: 'home', published: D, modified: D },
@@ -51,7 +76,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
-    related: ['/guides/coffee-to-water-ratio/', '/guides/why-is-my-coffee-sour-or-bitter/', '/grind-size-chart/'],
+    related: ['/guides/coffee-to-water-ratio/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/'],
   },
   { path: '/guides/', title: 'Coffee guides', short: 'Guides', section: 'guide', published: D, modified: D },
   {
@@ -62,7 +87,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Shortlists for espresso, filter, hand and electric, generated from our dated dataset.',
-    related: ['/grinders/', '/guides/hand-grinder-vs-electric/', '/guides/conical-vs-flat-burrs/'],
+    related: ['/grinders/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
   },
   {
     path: '/guides/espresso-vs-pour-over-grind/',
@@ -72,7 +97,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Why espresso needs about half the particle size, and which grinders can do both.',
-    related: ['/grind-size-chart/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/best-coffee-grinders/'],
+    related: ['/grind-size-chart/', '/caffeine-calculator/', '/guides/best-coffee-grinders/'],
   },
   {
     path: '/guides/why-is-my-coffee-sour-or-bitter/',
@@ -92,7 +117,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What 1:16 means, where the standard numbers come from and how to convert tablespoons.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
   },
   {
     path: '/guides/conical-vs-flat-burrs/',
@@ -114,8 +139,61 @@ export const PAGES: PageMeta[] = [
     blurb: 'Better burrs for less money, or time back every morning.',
     related: ['/grinders/', '/guides/best-coffee-grinders/', '/guides/conical-vs-flat-burrs/'],
   },
+  {
+    path: '/caffeine-calculator/',
+    title: 'Caffeine calculator: how much caffeine is in your coffee?',
+    short: 'Caffeine calculator',
+    section: 'tool',
+    published: STAGE.caffeine,
+    modified: STAGE.caffeine,
+    live: STAGE.caffeine,
+    blurb: 'Add up the caffeine in your day’s coffee, tea and soda against the FDA’s 400 mg reference figure.',
+    related: ['/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/cost-per-cup-calculator/',
+    title: 'Coffee cost per cup calculator',
+    short: 'Cost per cup',
+    section: 'tool',
+    published: STAGE.costPerCup,
+    modified: STAGE.costPerCup,
+    live: STAGE.costPerCup,
+    blurb: 'What each cup really costs, and which of two bags is better value per 100 g.',
+    related: ['/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/cold-brew-dilution-calculator/',
+    title: 'Cold brew concentrate dilution calculator',
+    short: 'Cold brew dilution',
+    section: 'tool',
+    published: STAGE.coldBrew,
+    modified: STAGE.coldBrew,
+    live: STAGE.coldBrew,
+    blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/'],
+  },
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },
+  {
+    path: '/authors/',
+    title: 'Our authors and editors',
+    short: 'Authors',
+    section: 'about',
+    published: STAGE.authors,
+    modified: STAGE.authors,
+    live: STAGE.authors,
+  },
+  ...Object.values(AUTHORS).map(
+    (a): PageMeta => ({
+      path: `/authors/${a.id}/`,
+      title: `${a.name}, ${a.role.toLowerCase()}`,
+      short: a.name,
+      section: 'about',
+      published: STAGE.authors,
+      modified: STAGE.authors,
+      live: STAGE.authors,
+    }),
+  ),
   { path: '/submit/', title: 'Write for us, or send a correction', short: 'Contribute', section: 'about', published: D, modified: D },
   { path: '/privacy/', title: 'Privacy Policy', short: 'Privacy', section: 'legal', published: D, modified: D },
   { path: '/terms/', title: 'Terms of Service', short: 'Terms', section: 'legal', published: D, modified: D },
@@ -123,6 +201,27 @@ export const PAGES: PageMeta[] = [
 ];
 
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map((p) => [p.path, p])) as Record<string, PageMeta>;
+
+/** True once a page is meant to be discoverable. Unknown paths (not in the registry) count as live. */
+export function isLive(path: string, on: string = BUILD_DATE): boolean {
+  const live = PAGE_BY_PATH[path]?.live;
+  return !live || live <= on;
+}
+
+/** Where an author's credit links to: their profile page once /authors/ is live, the /about/ masthead before. */
+export function authorPath(authorId: string): string {
+  return isLive('/authors/') ? `/authors/${authorId}/` : `/about/#${authorId}`;
+}
+
+/** Registry rows that are discoverable in this build. */
+export const LIVE_PAGES = PAGES.filter((p) => isLive(p.path));
+
+/** Pages that credit an author (byline or "Maintained by"): every tool and guide unless set otherwise. */
+export function creditedPages(authorId: string): PageMeta[] {
+  return LIVE_PAGES.filter(
+    (p) => (p.section === 'tool' || (p.section === 'guide' && p.path !== '/guides/')) && (p.author ?? 'finbar') === authorId,
+  );
+}
 
 /** Article guides, in display order (excludes the /guides/ index). */
 export const GUIDE_PAGES = PAGES.filter((p) => p.section === 'guide' && p.path !== '/guides/');

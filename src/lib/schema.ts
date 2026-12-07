@@ -8,10 +8,12 @@ import { SITE } from './site';
 import type { Grinder } from './grinder-schema';
 import { displayName } from './grinders';
 import { AUTHORS, type Author } from './authors';
+import { authorPath, isLive } from './pages';
 
 export const ORG_ID = `${SITE.url}/#organization`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
-export const personId = (a: Author) => `${SITE.url}/about/#${a.id}`;
+/** Stable Person @id: the profile page once /authors/ is live, the /about/ masthead anchor before. */
+export const personId = (a: Author) => (isLive('/authors/') ? `${SITE.url}/authors/${a.id}/#person` : `${SITE.url}/about/#${a.id}`);
 const abs = (path: string) => new URL(path, SITE.url).href;
 const strip = (html: string) => html.replace(/<[^>]+>/g, '');
 
@@ -55,6 +57,7 @@ export function webPageSchema(o: {
   published?: string;
   modified?: string;
   hasBreadcrumb: boolean;
+  mainEntity?: string;
 }) {
   const url = abs(o.path);
   return {
@@ -69,6 +72,7 @@ export function webPageSchema(o: {
     primaryImageOfPage: { '@type': 'ImageObject', url: o.image, width: 1200, height: 630 },
     ...(o.published ? { datePublished: o.published } : {}),
     ...(o.modified ? { dateModified: o.modified } : {}),
+    ...(o.mainEntity ? { mainEntity: { '@id': o.mainEntity } } : {}),
     ...(o.hasBreadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
   };
 }
@@ -90,7 +94,7 @@ export function personSchema(a: Author) {
     name: a.name,
     jobTitle: a.role,
     description: a.bio,
-    url: abs(`/about/#${a.id}`),
+    url: abs(authorPath(a.id)),
     worksFor: { '@id': ORG_ID },
   };
 }
@@ -116,7 +120,7 @@ export function articleSchema(o: {
     dateModified: o.modified,
     mainEntityOfPage: { '@id': `${url}#webpage` },
     image: { '@type': 'ImageObject', url: o.image, width: 1200, height: 630 },
-    author: { '@type': 'Person', '@id': personId(o.author), name: o.author.name, url: abs(`/about/#${o.author.id}`) },
+    author: { '@type': 'Person', '@id': personId(o.author), name: o.author.name, url: abs(authorPath(o.author.id)) },
     publisher: { '@id': ORG_ID },
     isAccessibleForFree: true,
     inLanguage: 'en-US',

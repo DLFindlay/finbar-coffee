@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
-import { PAGE_BY_PATH } from './src/lib/pages.ts';
+import { PAGE_BY_PATH, isLive } from './src/lib/pages.ts';
 
 const SITE = process.env.PUBLIC_SITE_URL || 'https://finbarcoffee.com';
 
@@ -17,7 +17,8 @@ export default defineConfig({
   integrations: [
     svelte(),
     sitemap({
-      filter: (page) => !/\/(og|404)\//.test(page),
+      // Staged pages stay out of the sitemap until their `live` date (src/lib/pages.ts).
+      filter: (page) => !/\/(og|404)\//.test(page) && isLive(new URL(page).pathname),
       serialize(item) {
         const meta = PAGE_BY_PATH[new URL(item.url).pathname];
         // lastmod only: Google ignores changefreq and priority.

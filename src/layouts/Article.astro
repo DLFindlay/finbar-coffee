@@ -2,8 +2,9 @@
 import Base from './Base.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { AUTHORS, DEFAULT_AUTHOR } from '../lib/authors';
-import { PAGE_BY_PATH, ogSlug } from '../lib/pages';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../lib/pages';
 import { articleSchema } from '../lib/schema';
 
 interface Props {
@@ -27,16 +28,19 @@ const author = (authorId && AUTHORS[authorId]) || DEFAULT_AUTHOR;
 const modified = [updated, meta?.modified, published].filter((d): d is string => Boolean(d)).sort().at(-1)!;
 const fmt = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+// Ad slots only on guides: never on tool pages, whose calculators must not sit beside an ad.
+const ads = meta?.section === 'guide';
+const rail = ads && !wide;
 const image = new URL(`/og/${ogSlug(path)}.png`, Astro.site).href;
 const article = articleSchema({ path, title, description, published, modified, author, image, section: eyebrow });
 ---
 <Base title={title} description={description} schema={[article, ...schema]} ogType="article">
-  <article class:list={['wrap', 'article', { 'article--wide': wide }]}>
+  <article class:list={['wrap', 'article', { 'article--wide': wide, 'article--rail': rail }]}>
     <header class="article__head">
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="byline">
-        By <a href={`/about/#${author.id}`}>{author.name}</a>, {author.role.toLowerCase()} ·
+        By <a href={authorPath(author.id)}>{author.name}</a>, {author.role.toLowerCase()} ·
         {modified !== published ? (
           <>Updated <time datetime={modified}>{fmt(modified)}</time></>
         ) : (
@@ -48,6 +52,12 @@ const article = articleSchema({ path, title, description, published, modified, a
     <div class="article__body">
       <slot />
     </div>
+    {rail && (
+      <div class="article__rail">
+        <AdSlot id="guide-rail" format="rail" />
+      </div>
+    )}
+    {ads && <AdSlot id="guide-end" class="article__ad" />}
     <div class="article__foot">
       <PageFeedback />
       <RelatedLinks path={path} />
@@ -85,5 +95,31 @@ const article = articleSchema({ path, title, description, published, modified, a
   }
   .article__foot {
     margin-top: 3rem;
+  }
+  .article__ad {
+    max-width: var(--prose);
+  }
+  /* Outer rail: a sticky 300px column beside the text on wide screens; hidden (no space used) below that. */
+  .article__rail {
+    display: none;
+  }
+  @media (min-width: 68rem) {
+    .article--rail {
+      display: grid;
+      grid-template-columns: minmax(0, var(--prose)) 300px;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .article--rail > :not(.article__rail) {
+      grid-column: 1;
+    }
+    .article__rail {
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      position: sticky;
+      top: 1.5rem;
+      margin-top: 6rem;
+    }
   }
 </style>

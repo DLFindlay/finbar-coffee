@@ -1,0 +1,65 @@
+---
+/**
+ * Display-ad slot (docs/STRATEGY.md → "Ad-slot & affiliate-link layout").
+ * - Space is reserved before any ad script loads (fixed aspect ratio or min-height), so a late ad never
+ *   shifts the layout (CLS).
+ * - Only place these in a page's outer rail or between distinct content sections, never inside, beside,
+ *   directly above or directly below a calculator's input card.
+ * - Labelled "Advertisement", which is deliberately different from the "(affiliate)" link marker.
+ * No ad network is wired in yet. Slots render only in `npm run dev` (as placeholders) or when
+ * PUBLIC_ADS_ENABLED=true; otherwise they output nothing.
+ */
+interface Props {
+  /** Stable slot name, used later to map to the ad network's unit id. */
+  id: string;
+  /** rail = 300×600 sticky side rail; inline = full-width unit between sections (reserves 280px). */
+  format?: 'rail' | 'inline';
+  class?: string;
+}
+const { id, format = 'inline', class: cls } = Astro.props;
+const enabled = import.meta.env.DEV || import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+---
+{enabled && (
+  <aside class:list={['ad', `ad--${format}`, cls]} aria-label="Advertisement" data-ad-slot={id} data-ad-format={format}>
+    <span class="ad__label">Advertisement</span>
+    <div class="ad__box">{import.meta.env.DEV && <span class="ad__dev">Ad slot: {id}</span>}</div>
+  </aside>
+)}
+
+<style>
+  .ad {
+    display: grid;
+    gap: 0.3rem;
+    margin-block: 2.5rem;
+  }
+  .ad__label {
+    font: 600 0.68rem var(--font-sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ad__box {
+    background: rgb(43 27 20 / 0.04);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .ad--inline .ad__box {
+    min-height: 280px;
+  }
+  .ad--rail {
+    margin: 0;
+  }
+  .ad--rail .ad__box {
+    width: 300px;
+    aspect-ratio: 300 / 600;
+  }
+  .ad__dev {
+    font-size: 0.8rem;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+  }
+</style>

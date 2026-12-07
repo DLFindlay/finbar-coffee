@@ -1,0 +1,91 @@
+---
+/**
+ * Persistent "Try the ratio calculator" pill, bottom-right, on non-tool pages. Appears after the reader
+ * scrolls a little, stays out of the way of the cookie banner, and stays dismissed once closed.
+ */
+---
+<div class="fcta" id="fcta" hidden>
+  <a class="fcta__link" href="/coffee-ratio-calculator/" data-fcta>
+    <span aria-hidden="true">⚖</span> Try the ratio calculator
+  </a>
+  <button class="fcta__x" type="button" aria-label="Hide this shortcut" data-fcta-close>×</button>
+</div>
+<script>
+  import { track } from '../lib/track';
+  const KEY = 'finbar:cta-dismissed';
+  const el = document.getElementById('fcta');
+  const consent = document.getElementById('consent');
+  let dismissed = false;
+  try {
+    dismissed = localStorage.getItem(KEY) === '1';
+  } catch {}
+  function update() {
+    if (!el) return;
+    el.hidden = dismissed || window.scrollY < 400 || !!(consent && !consent.hidden);
+  }
+  if (el && !dismissed) {
+    addEventListener('scroll', update, { passive: true });
+    if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+    update();
+    el.querySelector('[data-fcta]')?.addEventListener('click', () => track('floating_cta_click', { page_path: location.pathname }));
+    el.querySelector('[data-fcta-close]')?.addEventListener('click', () => {
+      dismissed = true;
+      try {
+        localStorage.setItem(KEY, '1');
+      } catch {}
+      update();
+      track('floating_cta_dismiss', { page_path: location.pathname });
+    });
+  }
+</script>
+<style>
+  .fcta {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    background: var(--espresso);
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgb(43 27 20 / 0.3);
+    animation: fcta-in 0.2s ease-out;
+  }
+  .fcta[hidden] {
+    display: none;
+  }
+  .fcta__link {
+    color: var(--oat);
+    text-decoration: none;
+    font: 600 0.92rem var(--font-sans);
+    padding: 0.7rem 0.4rem 0.7rem 1.1rem;
+  }
+  .fcta__link:hover {
+    color: #fff;
+  }
+  .fcta__x {
+    border: 0;
+    background: transparent;
+    color: var(--oat);
+    font-size: 1.2rem;
+    line-height: 1;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .fcta a:focus-visible,
+  .fcta__x:focus-visible {
+    outline: 3px solid #e08a63;
+    outline-offset: 2px;
+  }
+  @keyframes fcta-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fcta { animation: none; }
+  }
+  @media print {
+    .fcta { display: none !important; }
+  }
+</style>

@@ -1,12 +1,12 @@
 ---
 /** "Where next" cards from the page registry: keeps readers moving between tools and guides. */
-import { PAGE_BY_PATH } from '../lib/pages';
+import { PAGE_BY_PATH, isLive } from '../lib/pages';
 interface Props {
   path: string;
   heading?: string;
 }
 const { path, heading = 'Where to next' } = Astro.props;
-const items = (PAGE_BY_PATH[path]?.related ?? []).map((p) => PAGE_BY_PATH[p]).filter(Boolean);
+const items = (PAGE_BY_PATH[path]?.related ?? []).filter((p) => isLive(p)).map((p) => PAGE_BY_PATH[p]).filter(Boolean);
 ---
 {items.length > 0 && (
   <aside class="related" aria-labelledby="related-h">

@@ -4,6 +4,8 @@ import Page from '../layouts/Page.astro';
 import { AUTHORS } from '../lib/authors';
 import { personSchema } from '../lib/schema';
 import { SITE } from '../lib/site';
+import { isLive } from '../lib/pages';
+const profiles = isLive('/authors/');
 const people = Object.values(AUTHORS);
 ---
 <Page
@@ -29,12 +31,14 @@ const people = Object.values(AUTHORS);
   </p>
 
   <h2>Masthead</h2>
+  {profiles && <p>Every author has a <a href="/authors/">profile page</a> listing the guides and tools they’re credited on.</p>}
   {people.map((p) => (
     <section class="person card" id={p.id}>
       <h3>{p.name}</h3>
       <p class="muted small">{p.role}</p>
       <p>{p.bio}</p>
       {p.gear && <p class="small"><strong>Uses:</strong> {p.gear.join(', ')}</p>}
+      {profiles && <p class="small"><a href={`/authors/${p.id}/`}>Full profile and everything {p.name} has worked on</a></p>}
     </section>
   ))}
 

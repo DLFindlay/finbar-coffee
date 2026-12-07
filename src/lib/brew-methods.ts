@@ -31,6 +31,8 @@ export interface BrewMethod {
   note: string;
   /** Line icon in /images/icons/brew-methods/, where one exists. */
   icon?: string;
+  /** Cups the default dose makes, when it's a batch rather than one serving (drip: about 4 mugs). */
+  servings?: number;
 }
 
 export const BREW_METHODS: BrewMethod[] = [
@@ -94,6 +96,7 @@ export const BREW_METHODS: BrewMethod[] = [
     micron: { min: 600, max: 900 },
     ratio: { min: 15, max: 18, default: 17 },
     defaultDoseG: 55,
+    servings: 4,
     tempF: { min: 195, max: 205 },
     time: '4–6 min',
     note: 'Default dose here is a 32 fl oz (about 4-mug) batch. Flat-bottom baskets like a slightly coarser grind than cone baskets.',
@@ -140,4 +143,25 @@ export const SOURCES = {
     label: 'AeroPress, brewing instructions',
     url: 'https://aeropress.com/pages/how-to-use',
   },
+  mayo: {
+    label: 'Mayo Clinic, “Caffeine content for coffee, tea, soda and more” (Feb 6, 2025)',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372',
+  },
+  fda: {
+    label: 'U.S. FDA, “Spilling the Beans: How Much Caffeine is Too Much?” (Aug 28, 2024)',
+    url: 'https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much',
+  },
 };
+
+/** Grams of water a gram of spent grounds holds back (immersion and percolation). */
+export const RETENTION = 2;
+
+/** Liquid one serving of a method gives, in ml (≈ g). Espresso is the yield; filter methods lose water to the grounds. */
+export function servingMl(m: BrewMethod): number {
+  const water = m.defaultDoseG * m.ratio.default;
+  const out = m.id === 'espresso' ? water : water - m.defaultDoseG * RETENTION;
+  return out / (m.servings ?? 1);
+}
+
+/** Coffee dose for one serving, in grams (batch doses split across their servings). */
+export const doseForOneServingG = (m: BrewMethod) => m.defaultDoseG / (m.servings ?? 1);

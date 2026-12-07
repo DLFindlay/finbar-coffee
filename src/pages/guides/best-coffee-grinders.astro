@@ -1,4 +1,5 @@
 ---
+import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
 import { grinders, datasetModified } from '../../lib/grinders';
@@ -90,6 +91,12 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     corners on burr quality, so a hand grinder is usually the better buy at the very bottom of the market.
   </p>
   <GrinderTable list={under200} />
+  {isLive('/cost-per-cup-calculator/') && (
+    <p>
+      Weighing a grinder against what you spend on beans? The <a href="/cost-per-cup-calculator/">cost per cup
+      calculator</a> shows what each cup costs you now, and which bag size is better value.
+    </p>
+  )}
 
   <h2>What we look at, and what we ignore</h2>
   <ul>

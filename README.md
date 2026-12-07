@@ -64,6 +64,13 @@ create a **Custom Event trigger** plus a **GA4 Event tag** in GTM:
 | `submission_form_sent` / `submission_form_error` | `submission_type` |
 | `page_feedback` | `helpful` (yes/no), `page_path` |
 | `grinder_note_open` | `grinder_id` |
+| `caffeine_calculator_use` (debounced) | `total_mg`, `drinks`, `rows`, `over_reference`, `unit_system` |
+| `caffeine_drink_select` / `caffeine_drink_add` | `drink` / `rows` |
+| `cost_per_cup_use` (debounced) | `edited_field`, `method`, `dose_g`, `cost_per_cup_a`, `cost_per_cup_b`, `unit_system` |
+| `cost_per_cup_method_select` | `method` |
+| `cold_brew_dilution_use` (debounced) | `edited_field`, `concentrate_ml`, `brew_ratio`, `dilution`, `diluent`, `servings`, `unit_system` |
+| `affiliate_click` | `retailer`, `product`, `page_path` |
+| `floating_cta_click` / `floating_cta_dismiss` | `page_path` |
 
 No privacy-first analytics (Plausible/Fathom) is wired yet. When one is chosen, forward events from `src/lib/track.ts`.
 
@@ -81,6 +88,33 @@ No privacy-first analytics (Plausible/Fathom) is wired yet. When one is chosen, 
   | `about/barista-tamping` | /about/ |
   | `brew-methods/espresso`, `brew-methods/v60` | /guides/espresso-vs-pour-over-grind/ |
   | `brew-methods/moka-pot`, `brew-methods/aeropress`, `brew-methods/french-press` | /grind-size-chart/ |
+
+## Staged discovery for new pages
+
+New pages carry a `live` date in `src/lib/pages.ts` (`STAGE`). Before that date the page is built and reachable
+by URL, but it is left out of the sitemap, RSS, llms.txt, related-links cards and every internal link (including
+author bylines). Each build compares against today's date (UTC), so **a rebuild on each stage date publishes the
+next stage**: trigger a deploy in Netlify on those days (Deploys → Trigger deploy), or point a scheduled job at a
+Netlify build hook. Preview any stage locally with `FINBAR_BUILD_DATE=2026-12-13 npm run build`.
+
+| Date | What goes live | Linked from (already-indexed pages only) | Then |
+|---|---|---|---|
+| Dec 7 (Day 1) | `/caffeine-calculator/` | Homepage tools, espresso vs. pour-over, coffee-to-water ratio guide | Search Console → URL Inspection → Request indexing |
+| Dec 9 (Day 3) | `/cost-per-cup-calculator/` | Best coffee grinders, ratio calculator page, homepage | Rebuild, then URL Inspection |
+| Dec 12 (Day 6) | `/cold-brew-dilution-calculator/` | Ratio calculator (cold brew method card + page), homepage | Rebuild, then URL Inspection |
+| Dec 13 (Day 7) | `/authors/`, `/authors/finbar/` | Every byline and "Maintained by" line; /about/ masthead | Rebuild, then URL Inspection |
+
+New pages link out only to existing pages, never to each other before both are live. `/about/#finbar` stays
+in place, so old inbound links keep working.
+
+## Ads and affiliate links
+
+- `AdSlot` (`src/components/AdSlot.astro`) reserves its space before any ad loads (300×600 rail, or a 280px
+  inline unit), so a late ad can't shift the layout. Slots sit only on guides: a sticky outer rail on wide screens
+  and one unit after the article. They never go on tool pages or beside a calculator. They render nothing until
+  `PUBLIC_ADS_ENABLED=true`; `npm run dev` shows them as placeholders. Label: "Advertisement".
+- `AffiliateLink` adds `rel="sponsored nofollow"`, a "↗" and, on the first affiliate link of each page, an
+  "(affiliate)" marker linking to the disclosure. It is deliberately different from the "Advertisement" label.
 
 ## Deploy (Netlify CLI)
 
@@ -114,6 +148,10 @@ Run the last command only after checking the draft URL. After each production de
 | `/grinders/` | Grinder comparison and filter tool |
 | `/grind-size-chart/` | Grind size chart, grind spectrum, grinder converter |
 | `/coffee-ratio-calculator/` | Ratio calculator (prefill: `?method=aeropress&dose=15&ratio=14`, dose in grams; `/calc` redirects here) |
+| `/caffeine-calculator/` | Caffeine per drink and daily total vs. the FDA 400 mg figure (live Dec 7) |
+| `/cost-per-cup-calculator/` | Cost per cup and per 100 g, two bags side by side (live Dec 9) |
+| `/cold-brew-dilution-calculator/` | Water/milk to add to concentrate, servings, equivalent strength (live Dec 12) |
+| `/authors/`, `/authors/{id}/` | Masthead and author profiles with credited pages (live Dec 13) |
 | `/guides/…` | Cornerstone guides |
 | `/about/`, `/how-we-test/`, `/submit/` | Masthead, methodology, contributions |
 | `/privacy/`, `/terms/`, `/affiliate-disclosure/` | Legal (verbatim from STRATEGY.md) |

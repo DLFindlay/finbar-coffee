@@ -1,4 +1,5 @@
 ---
+import { isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import { BREW_METHODS, SOURCES } from '../../lib/brew-methods';
 
@@ -58,6 +59,13 @@ const description =
     So if a cup tastes too weak but otherwise pleasant, lower the ratio (use more coffee). If it tastes sour or bitter,
     leave the ratio alone and change the grind. Changing both at once makes it hard to tell which change helped.
   </p>
+  {isLive('/caffeine-calculator/') && (
+    <p>
+      A stronger ratio also means more caffeine per cup, because there’s more coffee in it. The
+      <a href="/caffeine-calculator/">caffeine calculator</a> shows roughly how much is in your usual mug and adds up
+      your day.
+    </p>
+  )}
 
   <h2>Immersion brewers lose some water</h2>
   <p>
