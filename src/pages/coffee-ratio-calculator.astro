@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
 import { BREW_METHODS, SOURCES } from '../lib/brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
 import { isLive } from '../lib/pages';
@@ -137,6 +138,7 @@ const faq = [
 
       <Faq items={faq} />
       <PageFeedback />
+      <SupportLink />
     </div>
     <RelatedLinks path="/coffee-ratio-calculator/" />
   </div>

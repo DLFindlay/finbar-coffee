@@ -5,6 +5,7 @@ export const SITE = {
   /** Canonical origin, from src/lib/site-url.mjs. */
   url: resolveSiteUrl(import.meta.env.PUBLIC_SITE_URL),
   email: 'hello@finbarcoffee.com',
+  buyMeACoffee: 'https://buymeacoffee.com/FinbarCoffee',
   description:
     'Grinder comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',
 };
