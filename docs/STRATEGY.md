@@ -1,0 +1,740 @@
+# Finbar Coffee — Competitive Landscape, Brand & Content Strategy
+
+Dec 5, 2026 · @David
+
+Companion doc to the Honest Coffee Guide acquisition/build analysis — this one is specific to building finbarcoffee.com as the from-scratch rival.
+
+## Site Intention & Targets
+
+**For visitors:** the fastest, most accurate way to dial in a specific grinder, ratio, or brew method — a tool-first reference site a reader bookmarks and returns to (not a one-time listicle read), backed by a frequently-audited dataset and a visible, named community of contributors rather than an anonymous content farm — tools first, widening deliberately over time into an all-encompassing coffee resource (news, glossary, curiosities, and more) once that trust is established.
+
+**For David:** a low-maintenance, mostly-passive content/affiliate asset built once and incrementally improved — not a second job. Three things it needs to do: (1) validate the "buy an undervalued coffee-tools site and out-execute it" thesis from the HCG due diligence, cheaply, before committing real acquisition capital; (2) generate its own standalone display/affiliate revenue over 12–24 months; (3) build a genuine dataset/audience asset that's either kept long-term or becomes a credible thing to sell later (the same kind of asset HCG itself is).
+
+**Traffic strategy, in priority order:** rather than a tools-only niche play, the ambition is a genuinely all-encompassing coffee site over time — tools first (the near-term wedge and point of difference), then widening deliberately into whatever reliably brings visitors in. Roughly in the order to chase them:
+
+1. **Tool-intent long-tail search** (already the core plan) — fastest to rank, highest purchase-intent, the wedge that gets the site indexed and trusted at all.
+2. **High-volume, low-difficulty informational keywords** (general coffee how-tos, troubleshooting, drink explainers) — the highest-ceiling, most scalable traffic source once there's enough domain trust to compete for them; identify these with the seo-strategy skill's keyword-cluster scoring (volume vs. difficulty) rather than guessing.
+3. **Coffee news/current events** — new product launches, industry happenings, viral coffee moments — a smaller but real and very fast-to-index traffic source (Google rewards freshness on news-adjacent queries), and a natural fit for the Tracking Coffee Research & News workflow, below; an ongoing light content stream, not a pivot into a news site.
+4. **AI-citation/AEO traffic** (already planned) — slower to show up, but compounding and increasingly important.
+5. **Traffic architecture upgrade (2026-12-07), folded in from a second-opinion review.** The four Tier 1–4 priorities above stay, but each gets a concrete execution upgrade rather than staying a single interactive widget:
+   - **Programmatic Grinder × Brew Method + Ratio × Dose pages.** Instead of one lookup tool, statically generate a dedicated page per grinder-per-method (e.g. `/grinders/baratza-encore/v60`) and per ratio-dose pairing, rendered at build time directly from the Zod-validated dataset — a correction to one grinder's verified setting propagates to every associated page and its `dateModified` automatically, with zero extra editorial work. Even 30 verified grinders × 6 brew methods is 180+ ultra-specific, high-intent indexable pages from day one, well beyond what a single calculator widget can rank for.
+   - **Re-prioritize Tier 2 toward diagnostic troubleshooting ("why is my V60 bitter and sour") and X-vs-Y gear/ratio comparisons** ahead of generic how-tos and drink explainers — these convert at meaningfully higher affiliate rates than broad explainer content, which is also the content type most exposed to AI Overview click-loss. General how-tos and explainers stay in the mix, just lower in sequence.
+   - **A lightweight seasonal layer** — 10–15 evergreen hubs refreshed twice a year (iced/cold-brew ratios each spring, gifting/gear hubs each Q4) — to catch the genuine seasonal lift in coffee affiliate/display demand without adding ongoing maintenance.
+   - **Make Tier 4 (AI-citation/AEO) active rather than passive**: every grinder/ratio page ships a plain HTML `<table>` (never canvas/JS-only) plus a short, direct summary block, and Dataset + HowTo/FAQPage JSON-LD schema alongside the `dateModified` + changelog already planned — small incremental additions on top of existing build scope, not new infrastructure.
+   - **A zero-cost distribution loop**: answer real grind/troubleshooting questions on r/espresso, r/pourover etc. linking to a pre-filled calculator state (e.g. `finbarcoffee.com/calc?grinder=encore&method=v60&dose=15`), and offer small roasters a free embeddable brew-ratio/grind-calculator widget for their own bean pages — giving the planned "named community of contributors" an actual off-site distribution job, not just an on-site trust signal.
+
+   Note on the source: two of the specific multiplier claims in that review ("3–5× higher affiliate RPM" on comparison content, "2–3× RPM spike" in Q4) came with no citation and should be treated as directionally plausible, not planning numbers — everything else above is either standard, well-established practice or a direct extension of infrastructure already in this plan.
+
+**Targets (rough, directional — not commitments):**
+
+| Milestone | Traffic | Monthly revenue (display + affiliate) | Monthly cost | Monthly profit |
+| --- | --- | --- | --- | --- |
+| Month 3 (launch + indexing) | <1,000 sessions | $0–50 | \~$30–60 (hosting, domain, tools) | Net loss |
+| Month 12 | 5,000–15,000 sessions | $150–500 | \~$50–100 | Breakeven to modest profit |
+| Month 24 (base case) | 30,000–60,000 sessions | $800–2,500 | \~$75–150 | $700–2,300 |
+| Month 24 (HCG-comparable, stretch) | 100,000+ sessions | $2,500–6,000+ | \~$100–200 | $2,300–5,800+ |
+
+These bands come from the geographic RPM tiering and display-vs-affiliate split documented earlier, and from HCG's own \~122K pageviews/mo as the proof-of-concept ceiling — not from a model of Finbar Coffee's actual traffic curve, which doesn't exist yet. Revisit this table once there's real Search Console data to anchor it.
+
+**Costs:** domain (about $12–15/yr), hosting (likely $0–20/mo on Vercel/Netlify's free/hobby tier at this traffic level), Plausible/Fathom (about $9–15/mo once past their free tier), any paid SEO tooling deferred per Traffic Acquisition, above — so realistically $20–60/mo all-in before any paid content or design help.
+
+## Brand/Domain Name Risk Check
+
+**The "Dial In Coffee" name-space is already crowded — this is a real risk, not a formality to wave through.** Your screenshot of Instagram's search results for "dial in" coffee shows five existing handles in the same niche:
+
+| Handle | Display name | Status |
+| --- | --- | --- |
+| dialin.coffee | "Dial In" | Active, unverified |
+| dial.in.coffee | "Dial-in Coffee" | Active, unverified |
+| dialin\_coffee | "Dial In Coffee" | Active, unverified |
+| thefinbar coffee | "Dial In Coffee" | Active, unverified |
+| **dialing.in.coffee** | **"Dial In \| Coffee & Gear"** | **Verified, 11K followers** |
+
+The last one is the problem. A **verified Instagram account with 11,000 followers**, already using "Dial In | Coffee & Gear" as its name, operating in the exact content space you're entering (coffee + gear), is not a trademark conflict you can route around with a slightly different spelling — it's an existing audience that already associates "Dial In" + coffee gear with someone else. Launching finbarcoffee.com into that space risks: people assuming you're affiliated with or copying that account; your own social handles getting confused with theirs in search and tagging; and, if that account ever expands into a website, a direct collision.
+
+**Trademark screen (USPTO, live search):** no exact registered word mark for "Dial In Coffee" turned up. The closest existing marks are [DIAL A BREW](https://trademarks.justia.com/861/87/dial-a-86187972.html) (registered 2018, coffee-brewing-device hardware classes, not content/media) and a separate cold-brew beverage company trading as "Dialed Coffee" (unregistered so far per the one portfolio search I could run). Neither is an exact or class-identical block, so a formal trademark refusal is unlikely — but trademark clearance and brand-confusion risk are two different tests, and you're failing the second one before you've started.
+
+**Domain:** finbarcoffee.com did not surface as a live, indexed site in search — a good sign the domain itself is likely unregistered or parked, but this is not a substitute for an actual WHOIS/registrar check, which hasn't been run yet. Do that before you buy anything else.
+
+**Why .com over .coffee (or another new gTLD) — confirmed 2026-12-07.** Sticking with .com rather than a coffee-specific extension: trust surveys put .com meaningfully ahead on consumer confidence (one widely-cited survey found \~70% of people trust a .com or .co.uk domain more than a newer extension; a separate 1,500-respondent study scored .com 3.5/5 on trust vs 3.3/5 for the next-best, and found people 3.8x more likely to guess an unfamiliar domain is .com by default). That recall/trust edge matters doubly for an affiliate site: readers click through to Amazon and other retailers based on how much they trust the referring page, and a .coffee domain (while legible and on-theme) is one more unfamiliar-extension speed bump at exactly the point of highest scrutiny. A 2015 industry case study (3CaratDiamonds.com vs. a new-gTLD variant) found .com converting meaningfully higher in some categories, though results like that vary a lot by niche and that specific study is now a decade old — treat it as a historical data point, not current gospel. SEO ranking impact of the extension itself is neutral either way (Google doesn't directly rank .com above .coffee), so the decision here is entirely about user trust/conversion, not search visibility — and finbarcoffee.com is also simply the more natural, memorable spelling of the brand name without a hyphen or truncation. No reason to reconsider .coffee.
+
+## Brand Name Clearance Check (2026-12-07)
+
+**Two other live things already use "Dial In Coffee."** Checking finbarcoffee.com in SEMrush turned up a spammy, scraper-generated backlink profile (3.1K backlinks, mostly junk "premium SEO link building" portfolio pages) rather than anything real — confirmed by the fact that finbarcoffee.com itself is unregistered and parked for sale on GoDaddy, so there's no real site for those links to attach to. But following the thread turned up something more substantive: **dialincoffee.org is a live, free espresso grind-size calculator** (no account needed, covers conical and flat burrs, lists several of the same grinders in our own dataset — Mazzer Philos, Niche Duo, Baratza Sette 270, Mahlkönig X54, Option-O Lagom P64). It's low-traffic (SEMrush Authority Score 0, 19 referring domains, 126 backlinks) but genuinely built and live. There's also a **live Google Play app called "Dial-In Coffee"** (package `eu.vellutto.dialincoffee`), a pressure-profiling/troubleshooting companion app from Vellutto — a small but real Spain/Netherlands-based espresso-machine retailer (Trustpilot presence, founded \~2024–2025) selling under the Wendougee brand. Very low adoption (5+ installs), but a legitimate commercial use of the name, not a squatter.
+
+**Trademark check: done.** David ran the UK IPO keyword search (trademarks.ipo.gov.uk) and USPTO TESS directly himself for "Finbar Coffee" across the relevant classes — no conflicting registered mark found. Closed.
+
+**Net assessment:** real but moderate risk, not a blocker. Both existing uses are low-traffic and in adjacent-but-different categories (a grind calculator tool; a retailer's companion app) rather than a competing review/buying-guide site, and no registered trademark has surfaced to date. David's decision (2026-12-07): keep the finbarcoffee.com name and proceed, pending his own direct confirmation via the two links above.
+
+**Recommendation:** don't treat this as settled. Options, in order of how much it changes:
+
+1. **Proceed anyway**, but budget real differentiation work (below, in Brand Identity) so your visual identity reads distinctly from the existing "Dial In" circular badge/wordmark style already in your screenshot, and don't use "Dial In | Coffee & Gear"-style naming on social.
+2. **Add a distinguishing word** — e.g. FinbarCoffeeGuide.com, FinbarCoffeeLab.com, GetDialedIn.com — keeping the "dial in" concept (which is genuinely good: it's a real, widely-understood coffee term, distinct from HCG's generic "Honest" framing) while putting clear water between you and the 11K-follower account.
+3. **Walk the name back entirely** if, once you check further, that account turns out to sell products or run affiliate content (not just personal posts) — that would make the collision commercial, not just cosmetic.
+
+This is the one open item in this document that's genuinely yours to decide, not mine to resolve — but I'd be doing you a disservice building out a full brand kit on a name with an unresolved confusion risk sitting underneath it. Worth 15 minutes on a registrar site + a look at what dialing.in.coffee actually posts before going further.
+
+**Decision (2026-12-05) — proceeding with the domain and a distinguishing handle.** New detail from the "dialing.in.coffee" account's profile and link page: its bio reads "Dial In | Coffee & Gear," 140 posts, 11K followers, and its link page is a monetized affiliate hub — discount codes for The Roasters Pack, Depogorelyi, and Codale, plus a YouTube channel. This confirms it as an active, commercially-monetized personal content-creator brand, not a dormant handle — the confusion risk is real, not hypothetical, because there's real commercial activity under a near-identical name.
+
+That said, the handle itself is **"dialing.in.coffee"** (gerund "dialing," dot-separated), not an exact match for **finbarcoffee.com** or an Instagram handle of **"dial in coffee official"** — there's a genuine spelling/form distinction, and no exact word-mark registration was found blocking it (per the trademark screen above). Given that, proceeding with:
+
+- The domain **finbarcoffee.com** as planned
+- An Instagram handle along the lines of **"dial in coffee official"** — the "official" qualifier does useful work here: it signals a distinct, separate identity rather than impersonating or shadowing the existing creator, which is a reasonable way to coexist in a crowded name-space rather than a loophole that eliminates risk entirely
+
+**Residual risk, carried forward rather than resolved:** people will still occasionally conflate the two, especially in casual spoken reference ("the dial-in coffee person") where the spelling distinction disappears. Mitigate this the same way settled above — a visually distinct logo/colour system (dial/gauge motif, teal/copper palette) that reads nothing like the badge styling already in use — and keep an eye on it via the Google Alerts/F5Bot monitoring workflow (below) rather than treating it as a one-time check.
+
+## Competitor Landscape
+
+Live-researched (web search, Dec 2026), not from memory. Two tiers: **direct tool-format competitors** (fighting for the same queries HCG ranks for) and **general review/buying-guide sites** (broader reach, weaker tool differentiation).
+
+### Tier 1 — Direct tool-format competitors (the real fight)
+
+| Site | Core tools | Scale signal | Notable |
+| --- | --- | --- | --- |
+| **Honest Coffee Guide** (honestcoffeeguide.com) | Grind size chart (200+ grinders), coffee-to-water ratio calculator, bean-weight-to-volume calculator, burr finder, brew timer | 122K pageviews/mo | Your acquisition target — 7 interactive tools, static-fallback 11ty build; Reddit-documented accuracy complaints on the grind chart |
+| **Home Grounds** (homegrounds.co) | Grind chart, coffee-to-water ratio calculator, buying guides | Large, well-aged editorial site, ranks on "last coffee grind chart you'll ever need" | Reader-supported/affiliate; strong buying-guide content, simpler tools than HCG's |
+| **Coffee Chronicler** (coffeechronicler.com) | Crowdsourced grind size chart + database, gear reviews | Solo-operator, high personal-voice trust ("I personally pen 99% of reviews") | Explicit editorial policy page; smaller scale, high perceived authenticity |
+| **Miss Vickie** (missvickie.com) | Grind size calculator (micron output), moka pot ratio calculator | General recipe/lifestyle site with a coffee-tool vertical | Near-functional clone of HCG's calculator format, bolted onto a non-coffee-specialist site |
+| **Beeancoffee** (beeancoffee.com) | Grinder setting converter (cross-grinder equivalence calculator) | Niche, product-page-embedded tool ("turn your product page into a tiny brewing app") | Different angle — converts between grinders rather than charting one; crowdsourced data, same approach as HCG |
+| **BaristaLife.co** | Far more than a ratio suite: \~30 tools across Buying, Fixing, Money, Brewing, Caffeine, and "Skills and fun" categories — the ratio calculator alone solves for any two of dose/water/ratio and cites a primary source (National Coffee Association, AeroPress, Bialetti) per method, with a working grams/ounces unit toggle | Niche tool cluster, cross-links a "coffee price tracker" | The single toughest competitor on tool breadth and per-claim sourcing discipline — also runs a Coffee Dictionary glossary, a sourced "Statistics" hub, a Discord community, and gamified quizzes/trivia; genuinely worth studying in depth, not just its UX |
+| **CoffeeGeek** (coffeegeek.com) | Full/snapshot gear reviews, no calculator tools | 25 years online, multiple staff writers, has a published **AI-use policy** | Authority/trust leader by tenure and editorial depth, not a tool competitor — but the AI-policy page is a direct signal of what this audience expects re: originality (see Content Originality section) |
+| **Whole Latte Love** (wholelattelove.com) | Reviews + video, no calculator tools | Retailer-affiliated (sells equipment), video-led content | Commerce-first, not content-first — different business model, same audience |
+| **Seattle Coffee Gear** (seattlecoffeegear.com) | Reviews, "gear of the year" roundups | Retailer-affiliated, large YouTube presence | Same pattern as Whole Latte Love — retailer content marketing, not an independent publisher |
+
+### Tier 2 — General buying-guide sites (broad reach, generic competition)
+
+Choice (AU), Which? (UK), Homes & Gardens, Tom's Guide, NBC Select, BestReviews, Consumer Reports, PriceSpy. These rank heavily for broad "best coffee grinder" queries by domain authority alone, not by tool depth — none of them offer an interactive grind-chart or ratio calculator. They're not who you're trying to out-tool; they're who you're trying to out-rank on the mid-tail, tool-intent queries ("coffee grind size chart for \[specific grinder\]", "moka pot ratio calculator") where a real tool beats a listicle.
+
+**Read on this:** the tool-format niche (Tier 1) is smaller and more winnable than the broad buying-guide niche (Tier 2). HCG, Home Grounds, Coffee Chronicler, Miss Vickie and Beeancoffee are your actual competitive set. None of them has combined HCG's breadth (200+ grinders) with a genuinely more accurate, more frequently-audited dataset — that gap is Finbar Coffee's opening (detailed in Positioning, next).
+
+**Correction on closer inspection:** BaristaLife.co is deeper than the first pass above suggested — roughly 30 tools, a cited-to-primary-source ratio calculator with a working unit toggle, a glossary, a sourced-statistics hub, and a community/gamification layer. It still hasn't combined that breadth with a 200+ grinder-specific dataset the way HCG has, so the core opening (grinder-data breadth + accuracy) still stands — but BaristaLife, not HCG, is now the bar to match on tool-count, citation discipline, and "exhaustive utility site" ambition specifically.
+
+### Live Site-Element Audit (reviewed 2026-12-05)
+
+Checked the direct tool-format competitors live rather than from memory, to catalogue specific UX/structural elements worth matching or beating. (Chrome extension wasn't connected this session, so this is a direct-fetch review, not a full visual/interactive walkthrough — worth a deeper Chrome-based pass once build starts.)
+
+| Site | Notable elements seen live |
+| --- | --- |
+| Honest Coffee Guide | Dark/light mode toggle; tools organised as "Brew recipes & timer" / "Other tools" card grids; grind charts split into a general chart plus per-grinder pages; drink explainers as a distinct content type; no search, no newsletter signup, no comments — genuine gaps to beat |
+| Home Grounds | Site search in header; 20,000+ subscriber newsletter (2 signup forms); explicit "How We Test" and "Editorial Guidelines" pages; full legal suite (Privacy, Disclaimer, Amazon Disclosure, DMCA, Returns/Complaints); 4-language switcher |
+| Coffee Chronicler | Crowdsourced data via a plain Google Form (under 5 min, explicitly labelled); named author byline with photo, Q Grader credential, and social links; explicit editorial-policy page; newsletter signup; no comments |
+| Miss Vickie | FTC-style affiliate disclosure statement; visible author + date; "related articles" sidebar; note this specific page has no actual calculator despite the URL/title — a content gap to out-execute directly |
+| Beeancoffee | Converter tool gated behind no visible explanation of method (inputs/outputs undocumented on-page) — a trust/transparency gap; also runs a B2B "Pro"/roaster-dashboard tier, outside this project's scope |
+| BaristaLife.co | Large "Tools" mega-menu (\~12 entries) as the primary nav organising principle; a free downloadable "brew ratio card" PDF; a separate coffee price-tracker tool; affiliate disclosure in footer |
+
+**What this adds to the plan (fold into build scope, not yet itemised above):**
+
+1. **Site search** — Home Grounds and Miss Vickie both have it; add from day one rather than retrofitting.
+2. **A published "How We Test" / methodology page** — the single most-repeated trust signal across competitors (Home Grounds, Coffee Chronicler, CoffeeGeek's AI-use policy). This is the natural home for the AI-content-disclosure stance already drafted in Content Originality, so it should be one real page, not scattered footnotes.
+3. **Required legal/disclosure pages** — Privacy Policy, Terms, Affiliate/Amazon Associates Disclosure, and a Cookie Policy (Plausible/Fathom reduce but don't eliminate this need wherever an affiliate cookie is set) are standard across every competitor reviewed and weren't yet an explicit line item in this doc — add as a pre-launch checklist item.
+4. **Named author bio pages with a real credential** — Coffee Chronicler's Q-Grader-credentialed byline is a direct trust-signal model to match under the masthead approach (Content Originality, above): each contributing author gets a real bio page, not just a name on an article.
+5. **A downloadable, linkable asset** (BaristaLife's brew-ratio-card PDF) — cheap to produce, naturally shareable/pinnable, and reinforces the Pinterest/linkable-embed tactics already in Traffic Acquisition.
+6. **A credited crowdsourcing intake** (Coffee Chronicler's Google Form) — a concrete, low-cost mechanism for the "crowd-submitted reader photos" and community-data model already planned in Visual Originality and Content Originality; a plain Google Form is sufficient at launch, no custom build needed.
+7. **Confirmed differentiation:** no competitor reviewed combines a true live calculator *and* search *and* a published methodology page *and* a named-author-with-credential model — doing all four from day one is a genuine edge, not just a dataset-accuracy claim.
+
+## Positioning — what each competitor offers, and how Finbar Coffee improves on it
+
+| Competitor | What they offer | Where they're exposed | How Finbar Coffee improves on it |
+| --- | --- | --- | --- |
+| Honest Coffee Guide | Breadth (200+ grinders), first-mover SEO equity, Mediavine-approved traffic | Reddit-documented chart inaccuracy; static 11ty + Vue fallback (no live interactivity); Ezoic-vs-Mediavine listing inconsistency suggests under-maintenance | Zod-validated data layer makes a bad data point a build failure, not a live bug — directly closes the accuracy gap that's HCG's most-cited weakness; visible `dateModified` + a public changelog turns "we fixed this" into provable, not just claimed |
+| Home Grounds | Domain authority, broad buying-guide content | Tools are simpler/less interactive; written in a generic lifestyle-site voice, not a specialist one | Narrower focus (tools-first, not buying-guide-first) lets Finbar Coffee out-execute on the specific comparison/calculator query, even without Home Grounds' overall domain strength |
+| Coffee Chronicler | High personal-voice authenticity, explicit editorial policy | Single-operator bottleneck — content velocity capped by one person's time; limited tool interactivity | Match the authenticity (named, accountable authorship) while building tools that scale past what one person can hand-maintain |
+| Miss Vickie | Working grind calculator with micron output | Bolted onto a non-specialist site — no community trust, no depth beyond the single tool | A specialist domain name + focused content around each tool (not just the widget) wins the comparison on trust and depth |
+| Beeancoffee | Clever niche angle (grinder-to-grinder conversion) | Narrow — one tool, no broader content or community presence | Borrow the conversion-tool idea as a complementary feature, don't compete head-on; combine it with HCG-style breadth |
+| BaristaLife.co | Closest structural analog — full calculator suite, consistent cross-tool UX | Less brand/content investment around the tools (thin supporting articles) | Pair the same tool-suite structure with deeper, genuinely original supporting articles per brew method — out-content them around the same tools |
+| CoffeeGeek | 25-year authority, published AI-use policy, deep review bench | No interactive tools at all | Not a tool competitor — but their AI-policy page is the clearest signal in this whole landscape that this audience actively checks for and penalizes undisclosed AI content. Treat this as a floor requirement, not a differentiator: Finbar Coffee needs real, defensible human authorship, visibly signaled, or it starts behind CoffeeGeek's readership on trust alone |
+| Whole Latte Love / Seattle Coffee Gear | Retailer trust, video content, large audiences | Commerce-first; content serves sales, not SEO/AI-citation goals | Not direct competitors for organic/AI-citation traffic — note as potential future affiliate or comparison-citation partners rather than rivals |
+
+**Net positioning for Finbar Coffee:** don't try to out-breadth HCG on day one (200+ grinders took them 7 years). Win the **accuracy and freshness** argument first — fewer grinders, each one verified and dated, beats more grinders with known errors — then expand breadth once the Zod-validated pipeline makes scaling safe. This is the same "where a new entrant can win" conclusion as Thread 3 of the HCG due-diligence doc, now aimed specifically at named competitors rather than the category in general.
+
+## Content Originality & AI-Detection Avoidance — Articles
+
+CoffeeGeek's published AI-use policy (found during competitor research) confirms this audience actively watches for AI content, and HCG itself markets "all content created without AI assistance" as a selling point in its own Flippa listing — so originality here isn't just an abstract ranking concern, it's a stated expectation of the exact readers you want.
+
+**What "original" actually means for AI citation and for human trust — these are two different tests, both worth passing:**
+
+1. **Primary-source data, not rewritten summaries.** HCG's core asset is grinder click-range data — numbers from physical testing or crowdsourced submission, not paraphrased from another site. Finbar Coffee's dataset (grind ranges, ratios, brew times) must come from the same place: your own measurements, a documented crowdsourcing/submission form (as HCG and Coffee Chronicler both do openly), or cited primary manufacturer specs — never silently reworded from a competitor's chart. This is both the AI-citation moat (RAG engines lift verifiable structured data) and the plagiarism/duplicate-content defense.
+2. **A visible human in the byline** — across a community of named authors, not one voice. Coffee Chronicler's "I personally pen 99% of reviews" framing and CoffeeGeek's named writers are doing real trust work, but Finbar Coffee is positioning as a community with multiple contributing authors rather than a single-operator blog. That's workable and arguably stronger — a masthead of several real, named people with their own gear, their own testing notes and their own author pages reads as a genuine publication, not a content farm, provided each author page is substantive (real bio, real coffee background, a photo, their own article list) rather than a thin name slapped on AI output. The risk to actively avoid: a roster of named-but-interchangeable "authors" whose articles all read identically is a bigger tell than no byline at all, since it signals fabricated personas rather than an anonymous-but-honest single voice. Each author's pages should have a genuinely distinct voice and testing angle.
+3. **Write the draft, then edit for voice — don't publish the first AI pass.** The Wikipedia "Signs of AI Writing" style rules (next section) are the mechanical checklist; apply them as an edit pass on every article before publishing, whether the first draft came from Claude, a human writer, or a mix.
+4. **State your own AI-use policy, openly, rather than hiding it.** CoffeeGeek's approach — a public policy page — is a differentiator you can match or exceed: disclose how AI is and isn't used in your workflow (e.g. "AI assists research and drafting; every data point is manually verified against primary sources; every article is edited and approved by a named human"). This converts a vulnerability (readers suspecting AI slop) into a trust signal (transparency competitors haven't bothered with, besides CoffeeGeek).
+5. **Run outbound content through an AI-detector as a QA step, not a goal in itself.** Detectors are unreliable at the margins, but a piece that scores as obviously-AI on multiple tools is a signal your edit pass didn't go far enough — treat a high score as a prompt to revise structure and voice, not just word-swap synonyms.
+6. **Avoid publishing in recognizable batches.** A dozen articles going live on the same day, all structurally identical, is its own tell — independent of how each one reads individually. Stagger publication and vary structure article-to-article (see Writing Style Rules for structural variety specifically).
+
+### Reader & Guest Article Submissions
+
+Since the site is positioned as a community with multiple contributing authors, not a single voice, a submission channel needs a real process from day one, not an ad-hoc inbox:
+
+1. **Intake:** a simple submissions page with a Google Form or Formspree embed (the same low-cost pattern as Coffee Chronicler's data-crowdsourcing form) — pitch/topic, a short writing sample or outline, and the contributor's name/credential for the bio.
+2. **Editorial review, every submission:** fact-check against the same sourcing standard as in-house content (named, linked sources only — no "industry reports show"); an originality/plagiarism check (Copyscape or Originality.ai, both cheap/free-tier) before publishing, since a guest-submitted article carries the same AI-detection and duplicate-content risk as anything else on the site.
+3. **Compensation — open decision, flag rather than assume:** options range from unpaid (byline + bio + backlink only, standard for a pre-revenue site) to a small flat fee once the site earns. Starting unpaid with clear byline/bio credit is the default until revenue justifies otherwise.
+4. **Disclosure:** any affiliate links a guest author wants to include go through the same disclosure and link-placement rules as in-house content — no exceptions for guest posts, since that's exactly where competitor sites' disclosure gaps tend to show up.
+5. **Bylines feed the masthead/author-bio model directly** (see the Live Site-Element Audit, point 4, above) — every accepted contributor gets a real author page, reinforcing the "community of named authors" positioning rather than diluting it.
+
+### Additional Content Pillars
+
+Two content types worth adding to the site's scope from the start, beyond grinder data and brewing guides:
+
+- **A glossary.** A single, well-structured glossary page (or small glossary section) covering every term used across the tool pages and guides (burrs, WDT, bloom, TDS, Q Grader, bypass shot, etc.), each entry linking out to the fuller article where one exists. Cheap to build, a strong internal-linking hub, and a frequent target for both regular search ("what is TDS in coffee") and AI-answer citation, since glossary-style Q&A content is exactly the format AI engines parse most easily.
+- **"Coffee curiosities"** — occasional articles about genuinely interesting, offbeat coffee stories unrelated to gear or brewing technique (a watch made from coffee grounds, unusual coffee-growing regions, historical oddities, record-breaking cups). These serve a different job than the tool-adjacent content: they're shareable/social-friendly, broaden the site's appeal beyond the hardcore gear audience, and support the all-encompassing-site ambition in Site Intention, above — low-frequency (maybe one every week or two), sourced from the same news/research-tracking workflow below.
+
+## Visual Originality Strategy — Images and Illustrations
+
+The same pressure applies visually: HCG's "no AI" claim and the wider coffee-gear niche's taste for real, hands-on photography (Coffee Chronicler's whole brand is built on "I personally tested this") means AI-generated product photography would be both a trust problem and a practical one — AI images of specific named products (a Baratza Encore, a Timemore grinder) are often visibly wrong in ways an enthusiast audience catches instantly.
+
+**Approach, by image type:**
+
+- **Product imagery ****(grinders, moka pots, named gear) — the honest trade-off.** No own photography is planned, and manufacturers won't be asked for permission — only credited after the fact. Be clear-eyed about what that means: using a manufacturer's press photo without a license, even credited, is still potential copyright exposure. Many manufacturers tolerate editorial/review use of their own press images because it's free publicity, but "tolerate" isn't "permitted," and a few actively enforce takedowns. Lower-risk order of preference: (1) sources explicitly licensed for media use — manufacturer press kits that state so (check each one's own terms), Wikimedia Commons images under a compatible license, and properly licensed stock photography of generic, non-branded coffee gear (Pexels, Pixabay, and similar free-license libraries are a solid first stop — they cover generic brewing/grounds/café imagery well, though they rarely have a specific named product); (2) crowd-submitted reader photos, credited by name — the same model HCG and Coffee Chronicler already use for their data, and a community-building mechanism in its own right; (3) only as a last resort, a credited-but-unlicensed manufacturer image, used narrowly (a small thumbnail, never a hero image) and swapped out the moment a lower-risk alternative exists.
+- **Charts, grind-range visuals, ratio diagrams:** build these as real HTML/SVG/chart output from your own dataset, not as images at all — sidesteps the licensing question entirely and is more AI-citation-friendly than a flattened chart image.
+- **Decorative/editorial imagery (hero images, section dividers):** with no owned photography and no branded images here either, this is where carefully AI-assisted, then hand-finished illustration earns its place — nothing specific is being misrepresented (no real product, no real place), so the accuracy risk that rules AI out for product shots doesn't apply. Keep it abstract/illustrative (grounds, steam, a stylized dial motif) rather than photorealistic.
+- **Logo and brand illustration:** confirmed as carefully AI-assisted, then human-finished — draft options with AI, then a real designer (or careful manual refinement) tightens the final mark. See the mockup in Brand Identity below for a rough starting direction.
+- **Diagrams explaining concepts (grind-size spectrum, extraction theory):** real vector diagrams (SVG), consistent with the brand system, for the same reasons as the data charts above.
+
+## Writing Style Rules, per Wikipedia's "Signs of AI Writing" Essay
+
+Source: the real text of [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), supplied directly rather than reconstructed from secondary coverage (the earlier attempt to fetch it live failed). It's a field guide for spotting undisclosed AI writing on Wikipedia specifically, with its own caveat: these are signs of a potential problem, not proof on their own — and the essay's own sources note that human detection of AI text is close to chance-level without practice. Treat the list below as an editing checklist, not a certainty test.
+
+**Content-level patterns to avoid (the "meaning" tells):**
+
+1. **Puffery about significance.** Phrases like "stands/serves as a testament," "plays a pivotal/crucial role," "underscores its importance," "marks a turning point," "forms part of the wider." State the fact plainly instead.
+2. **Superficial "-ing" tail clauses.** Sentences ending with a dangling participial clause claiming significance ("...highlighting the growing interest in..."). Either make the claim directly and back it with a source, or cut the clause.
+3. **Vague expressions of connection.** "Associated with," "in connection with," instead of a direct, checkable relationship ("X worked at Y from 2019–2022," not "X is associated with Y").
+4. **Vague attribution / weasel wording.** "Industry reports show," "experts argue," "several sources note" without naming who. Every claim needs a real, named, linked source — already Finbar Coffee's house rule.
+5. **Negative parallelisms.** "Not only X but also Y," "it's not just X, it's Y," "rather than X, Y." A rhetorical crutch when overused; fine once an article, not every paragraph.
+6. **Rule-of-three listing.** Exactly three adjectives or phrases, every time ("innovative, precise, and reliable"). Vary list length deliberately.
+7. **Hedging disclaimers about thin sources.** "While specific details are limited...", "based on available information..." If data's genuinely thin, say exactly what's missing, don't pad with a vague hedge.
+8. **"AI vocabulary" density.** Overused words that cluster together: delve, boasts, crucial, pivotal, underscore, tapestry, landscape (as an abstract noun), meticulous, robust, vibrant, testament, intricate, fostering, garner, align with, showcase, leverage, multifaceted. One or two is nothing; several in one article, together, is the tell — and the specific words in fashion shift by AI model/era, so density matters more than any single word.
+9. **Avoiding plain "is/has."** Swapping a simple copula for "serves as," "stands as," "boasts," "features," "offers" ("the Encore features 40 settings" instead of "the Encore has 40 settings"). Prefer the plain version.
+10. **Tidy section summaries.** "In summary," "in conclusion," "overall" wrap-ups that restate what was just said. End on the last concrete fact or instruction instead.
+
+**Formatting-level tells, independent of wording:** em-dash overuse (especially spaced — like this — for punchy emphasis where a comma would do, though as of late 2026 some models have overcorrected into avoiding dashes entirely, which is becoming its own tell in combination with other signs — so don't force dashes in or out, let punctuation vary naturally); title case in headings instead of sentence case; excessive boldface or stray markdown asterisks bleeding into rendered text; curly "smart quotes" mixed inconsistently with straight ones; canned chatbot-style formatting (emoji at the start of headings, "About Me"/"Let's Connect"-style sectioning); and **elegant variation** — swapping out a repeated word for an awkward synonym every time rather than letting natural repetition stand, which the essay flags as its own overcorrection. Vary article structure (section order, heading phrasing, intro style) article-to-article, since a dozen structurally-identical articles is a stronger tell than any single wording choice.
+
+**Lean into the countersignals, not just avoid the tells.** The essay's own "signs of human writing" are worth writing toward directly: plain is/has constructions ("there is a," "it has a") over fancier alternatives; plain synonyms over stiff ones (wrote, not authored; used, not utilized; died, not passed away); superlative and definitive statements where they're actually true ("the only," "was the first") rather than hedged-down ones; and qualifiers/intensifiers (very, perhaps, tends to) used naturally rather than scrubbed out for false confidence.
+
+**The caveat the essay itself makes, worth repeating to writers:** none of this is a banned-word list or proof of AI authorship on its own — human writers use em dashes and rule-of-three too, and by the essay's own account, without practice, human ability to spot AI text is close to random chance. The point is pattern density: one em dash is nothing; five in one article plus a tidy wrap-up plus a rule-of-three list plus several "AI vocabulary" words is a tell. Edit for the combination, not any single item.
+
+## Publishing Schedule & Internal Linking
+
+**Before real Search Console data exists, use proxy intent signals to decide publishing order, rather than guessing:** Google Keyword Planner's volume bands (no ad spend required to see rough ranges), Google Trends' relative interest over time, free-tier Ubersuggest/AlsoAsked-style question mining, and the ai-prompt-discovery skill for the AI-side equivalent. The clearest signal of all, though, is competitors' own scale: HCG's and BaristaLife's tool lists are themselves revealed demand — if six independent sites all built a coffee-to-water ratio calculator, that query space is proven, so the core tool pages don't need intent research to justify going first. Once the site is live, switch to real signals fast: Search Console starts showing impressions (even at position 50–100) for queries a page is only weakly ranking for within 1–2 weeks of indexing — that's real intent data, and it should override any pre-launch guess within the first month.
+
+**Indexing pace:** don't publish the full planned content set on day one. A sudden burst of hundreds of thin-to-average pages is itself a weak signal to Google; a staged rollout reads as a real, growing site:
+
+- **Weeks 1–2 (launch):** the core tool pages only (grind chart, ratio calculators) plus 5–10 cornerstone guides that each tool page links to — enough for the site to have a coherent topical cluster from day one, not a bare tool with no context.
+- **Weeks 3–12:** add 2–4 new grinder/tool pages and 1–2 articles per week, roughly matching or slightly undercutting HCG's own apparent publishing cadence (visible in its \~17 articles against a mature, established dataset) so growth looks organic rather than templated.
+- **Month 4 onward:** settle into a sustainable cadence (realistically 1–3 pieces/week for a solo operator, plus occasional guest posts) and let the seo-strategy skill's keyword-cluster output set the order — publish each cluster's cornerstone piece before its supporting pages, not scattered across clusters.
+
+**Internal linking rules:**
+
+- Every grinder/tool page links to (a) the relevant brewing-method guide, (b) the general grind-size-chart page, and (c) at least one comparison/buying-guide piece — the hub-and-spoke model already implicit in Positioning.
+- Every article links back to at least one tool page where genuinely relevant (a grind-size article links to the grind-chart tool), so content and tools reinforce each other's rankings rather than existing as separate silos.
+- New pages get inbound internal links added to them within the same publishing session — an orphaned page is invisible to both crawlers and readers.
+- A quarterly internal-link audit (a simple Search Console "Links" export cross-referenced against the sitemap) to catch orphaned or under-linked pages as the site grows past the point this is trackable by memory alone.
+
+## Monitoring Workflow — F5Bot + Google Alerts + Visualping
+
+### F5Bot — Reddit (and Hacker News) mention alerts
+
+F5Bot (f5bot.com) is a free tool that emails you whenever a chosen keyword appears in a new Reddit comment, Reddit post, or Hacker News comment — effectively a live, low-latency Reddit search alert, which matters here because the earlier HCG due-diligence work found genuine organic discussion of grind-gear sites happening in r/espresso, r/pourover, r/Timemore and similar subreddits, where direct `reddit.com` navigation is blocked to this session's browser but a human can read and reply freely.
+
+**Set up keywords for:**
+
+- "Finbar Coffee" / "dial in coffee" (your own brand, to catch mentions and misattributions)
+- "Honest Coffee Guide" / "honestcoffeeguide" (the acquisition target / main competitor)
+- "grind size chart" / "grind chart wrong" (surfaces the exact accuracy-complaint threads already documented against HCG — these are your highest-value reply opportunities)
+- "coffee ratio calculator" / "moka pot calculator"
+- Your own grinder-model keywords as the dataset grows (e.g. a specific grinder you've just added data for, to catch people asking about it in real time)
+
+**Workflow once an alert lands:** read the thread, and where it's a genuine question your tool answers, reply helpfully with a direct link — never a drive-by drop-link, always answer the actual question first, link second. This is the single highest-leverage, zero-cost distribution channel available pre-launch and post-launch alike, and it directly targets the same complaint pattern (chart inaccuracy) that's HCG's documented weak point — a well-timed, genuinely helpful reply in a thread complaining about a competitor's wrong grind data is close to the best possible organic introduction for a more accurate rival tool.
+
+### Google Alerts — competitor tracking
+
+Google Alerts (google.com/alerts) emails you when new, newly-indexed web content matches a query — slower and noisier than F5Bot (it only catches what Google has crawled, and misses most Reddit/forum content), but it's free and covers the open web Reddit doesn't.
+
+**Set up alerts for:**
+
+- **Live now (13 alerts total, 2026-12-07):** "Finbar Coffee", "finbarcoffee.com" and "Honest Coffee Guide", "BaristaLife.co", "Home Grounds" coffee, "Coffee Chronicler", "Miss Vickie" coffee, "Beeancoffee", "CoffeeGeek", "Whole Latte Love", "Seattle Coffee Gear" — full Tier-1 competitor set, catching new content, press mentions, or (eventually) a sale/relaunch signal
+- "specialty coffee grinder news" (broad, no quotes) — a topical catch-all for sector news
+- **Live now (added 2026-12-07):** "coffee brewing science research" and "specialty coffee industry news" (as-it-happens) — a dedicated feed for interesting coffee news and research worth sharing with readers (new studies, brewing-science papers, notable industry stories), distinct from competitor tracking, intended to feed the content calendar rather than just defensive monitoring
+- Your core keyword targets ("best moka pot," "coffee grind size chart," "coffee to water ratio") set to "as-it-happens" delivery, to see who's newly ranking or publishing in your target space
+
+**Cadence:** weekly review is enough for Google Alerts (set digest delivery to avoid alert fatigue); F5Bot is worth checking closer to daily once launched, since Reddit reply windows close fast — a helpful reply to a 6-hour-old thread lands very differently than one to a 6-day-old thread.
+
+**Visualping (visualping.io) — page-level change monitoring.** Live for honestcoffeeguide.com and baristalife.co (both set up 2026-12-07). Different job to F5Bot/Alerts: instead of catching new *mentions* of the brand, it watches a specific page for *changes* and emails/screenshots when one happens. Free plan covers 5 monitored pages, 150 checks/month, minimum 60-minute interval — enough to watch a handful of things that matter but don't need near-real-time alerting: a key competitor's homepage or pricing/affiliate-disclosure page for changes, a target backlink page to confirm a placed link stays live, or a manufacturer's spec page for a model in the dataset (catches a silent V3→V4-style revision before a customer does). Not a replacement for F5Bot/Alerts — use all three: F5Bot/Alerts for new mentions appearing anywhere, Visualping for known pages changing.
+
+### Tracking Coffee Research & News (for content freshness)
+
+To keep content relatively original and current rather than a one-time write-and-forget, a lightweight recurring research habit:
+
+- **RSS/Feedly folder** for Perfect Daily Grind, Barista Hustle's blog, Sprudge, European Coffee Trip, and manufacturer blogs (Baratza, Fellow, Comandante) for new product launches and firmware/mechanical changes that affect grind-setting data.
+- **Google Alerts** (the same mechanism as the brand-monitoring workflow above) for "coffee extraction research," "specialty coffee study," and "\[grinder brand\] new model" — catches both consumer-facing news and the occasional academic study.
+- **r/coffee and r/espresso** (via the existing F5Bot setup) for real-world grind-setting disputes and new-gear discussion — doubles as both a content-freshness signal and the backlink/engagement channel already documented.
+- **Quarterly re-audit of the grinder dataset** — the single most valuable recurring task, since it's the dataset-accuracy edge the whole positioning rests on (per Positioning, above): re-check settings against manufacturer specs and reader-submitted corrections, note what changed, and surface a visible "last verified" date per grinder page (a trust signal none of the Tier 1 competitors reviewed currently display).
+- **Academic angle, lower priority:** a standing Google Scholar alert for "coffee extraction" or "coffee brewing science" surfaces genuinely new research a couple of times a year — useful for occasional deeper-dive articles, not a weekly habit.
+
+## Traffic Acquisition, Backlink Strategy & Analytics Tooling
+
+### Why Plausible/Fathom alongside GA4
+
+Three reasons, not just one. **Independent cross-check:** the HCG due-diligence work found contradictory traffic numbers across different widgets on the same Flippa listing page — almost certainly different tools (or the same tool configured differently) disagreeing. Running a second, independently-coded analytics tool from day one means Finbar Coffee's own numbers get a sanity check built in, rather than trusting one black box. **Privacy-first, no cookie banner:** Plausible/Fathom don't use cookies or collect personal data, so they don't legally require a cookie-consent banner in the UK/EU — one less piece of friction on every page. **Simpler, faster dashboards:** GA4's interface is powerful but famously unintuitive for quick checks; Plausible/Fathom give a genuinely usable at-a-glance view without training, which matters for a solo operator checking numbers between other work.
+
+### Why not Semrush (at least not yet)
+
+Semrush's own pricing, hit directly during the HCG due-diligence browsing, is $139.95/mo after a nominal free trial — a real ongoing cost not justified before the site has revenue to offset it. Free/cheap alternatives cover most of what a pre-revenue site actually needs:
+
+| Need | Free/cheap alternative |
+| --- | --- |
+| Which queries you rank for, impressions, clicks, indexing issues | **Google Search Console** — free, and the single most important tool here regardless of budget |
+| Backlink profile / referring domains | **Ahrefs Webmaster Tools** (free for verified site owners) or Search Console's own links report |
+| Keyword research / competitor gap analysis | **Google Keyword Planner** (free with a Google Ads account, no spend required), Ubersuggest (cheap tier), or manual SERP analysis |
+| Site health / technical SEO | Search Console's Core Web Vitals report plus free crawlers (Screaming Frog's free tier, up to 500 URLs) |
+
+Revisit Semrush (or Ahrefs' paid tier) once the site earns enough that $140/mo is a rounding error rather than a meaningful cost — likely once display-ad/affiliate revenue clears a few hundred dollars a month.
+
+### Tracking organic, AI, and other traffic
+
+GA4's default channel grouping already splits Organic Search, Direct, Referral, Social and Paid — the gap is **AI-driven traffic**, which GA4 doesn't bucket on its own and which splits into two genuinely different things:
+
+1. **AI crawlers indexing your content** (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and similar) — these don't show up in GA4 at all, since they don't execute JavaScript; you'd see them in raw server/Cloudflare logs instead. Cloudflare's dashboard has a basic bot-traffic view; for more detail, Cloudflare Radar or a simple log-parsing script filtering by known crawler user-agents does the job for free.
+2. **Humans clicking through from an AI answer** (someone asks ChatGPT/Perplexity/Gemini a grinder question and clicks a cited link to your site) — this does show up in GA4, as referral traffic from domains like chatgpt.com, perplexity.ai, gemini.google.com. Build a custom GA4 channel grouping or exploration rule that buckets those specific referrer domains into an "AI referral" segment — free to set up, just needs the referrer-domain list kept current as new AI products launch.
+
+For a dedicated view of actual AI-citation visibility (whether and how often your pages get cited in AI answers, not just the resulting click-through), that's a newer, separate category of tool (Profound, Otterly, Nightwatch-style AEO trackers) — worth watching as the market matures, but not essential pre-launch; the free GA4 referral-segment approach covers the traffic side adequately for now.
+
+**AEO tracker comparison, if/when dedicated AI-citation tracking is worth paying for:**
+
+| Tool | Entry price | What you get at entry tier | Fit for Finbar Coffee |
+| --- | --- | --- | --- |
+| Otterly.AI | $29/mo (Lite) | About 15 tracked search prompts across ChatGPT, Google AI Overviews, Perplexity, and Copilot; weekly brand-mention/ranking data | Cheapest real option — the one to start with once GA4's free "AI referral" segment (above) stops being enough |
+| Nightwatch | Roughly $32–$39/mo entry (reported figures vary by source and plan; confirm current pricing directly before buying), scaling to roughly $399/mo at the agency tier | Combines traditional Google rank tracking with AI-engine tracking (ChatGPT, Claude, Gemini, Perplexity, AI Overviews) in one tool | Worth it only if a separate rank tracker is wanted anyway — redundant with free GSC rank data pre-revenue |
+| Profound | Roughly $82.50–$99/mo entry ("Growth" tier: 3 answer engines, 100 prompts), agency/enterprise tiers running into the hundreds per month | Deepest prompt-level AI-citation detail, a FactCheck feature for AI misinformation about a brand, citation analysis | Enterprise-grade and priced for it — skip until the site has real scale and revenue; Otterly answers the same core question ("are we cited?") far more cheaply at this stage |
+
+**Recommendation:** stay on the free GA4 "AI referral" segment through launch and the first few months. Add Otterly.AI's $29/mo Lite plan once there's enough indexed content to make prompt-level tracking meaningful — likely the same month-6-to-12 window where Semrush itself gets revisited. Treat Nightwatch and Profound as later-stage upgrades, not launch tools. Pricing for all three changes often and varies by source — confirm current figures on each vendor's own pricing page before committing.
+
+### Backlink acquisition, beyond asking
+
+Directly asking for links is one lever, not the only one. Lower-effort, higher-durability approaches:
+
+- **Linkable embeds.** Make the calculators and charts embeddable (an iframe or widget snippet other sites can paste in), with a mandatory, non-removable attribution link back to Finbar Coffee baked into the embed code. Every site that embeds the tool is a backlink that didn't require an ask — this is exactly how the general-purpose calculator sites found in the Competitor Landscape research (miniwebtool, Omni Calculator, gigacalculator) built their own link profiles.
+- **Genuinely original data, pitched to journalists.** Once the grinder dataset has real breadth, a short, factual "state of coffee gear" stat is the kind of concrete, sourceable data point food/lifestyle journalists pick up via HARO-style journalist-request services (Qwoted, Help a B2B Writer, Connectively) — free to respond to, and a single pickup in a mid-tier outlet is worth more than a dozen cold outreach links.
+- **The F5Bot/Reddit workflow above is a backlink channel too, not just a traffic one** — when people cite a genuinely better answer in their own blog posts, forum signatures, or follow-up Reddit threads, those become organic, unprompted links over time.
+- **Directory/launch submissions**, the same move HCG made: Product Hunt, relevant coffee-gear subreddits' wikis (where permitted, not spammed), niche directory sites — low effort, one-time, modest but real link equity.
+- **Broken-link building on existing resource pages.** Many coffee/brewing resource-list pages (university brewing clubs, hobbyist wikis, old "useful links" pages) have dead links to defunct calculator tools; a polite note offering your working tool as a replacement is a targeted, high-relevance tactic.
+
+#### Broken-Link Building — Execution Plan
+
+1. **Source candidate pages:** search operators like `site:.edu "brewing" "resources" intitle:links`, `"grind size chart" "dead link"`, and the outbound links on the Tier 1/Tier 2 competitor set's own resource/roundup pages (their old roundups often link to now-defunct tools).
+2. **Verify breakage:** run candidate URLs through a free dead-link checker (Dr. Link Check, W3C Link Checker, or a simple script hitting each URL and checking for a 404/DNS failure) rather than manually clicking hundreds of links.
+3. **Build the matching replacement page first** — never pitch a broken link before the equivalent tool/page exists on Finbar Coffee; the ask is "here's a live, working replacement for your dead link," not "please link to us."
+4. **Outreach:** a short, specific email to the page owner/webmaster — name the exact dead link and page, offer the specific replacement URL, no generic template blast.
+5. **Track and prioritize** by the linking page's apparent authority (a university brewing-club resource page outranks a personal blog's old links list) and batch outreach in rounds of 20–30 rather than one at a time.
+6. **Cadence:** a quarterly pass once the core tool set is live — a background, low-volume tactic, not a weekly task.
+
+#### Free/Low-Effort Backlinks — Launch Checklist
+
+Alongside the broken-link outreach above, these cost nothing but time and are worth working through in the first couple of weeks post-launch, before any content-driven links exist. Checked three backlink-database sites David pointed to (anslation.com, altftool.com, ayautomate.com) for anything genuinely relevant beyond what's below — they're mostly SaaS/dev-tool link databases (Chrome Web Store listings, Docker Hub, GitHub Pages, Android Arsenal, LobeHub) that don't fit a consumer coffee-review site, so they're skipped rather than padded in. The two items from those three sites actually worth doing are folded into the list below (Blogger, Blogarama) and already cross-check against your own list.
+
+**Profile backlinks** (set these up once, five minutes each, bio pointing at finbarcoffee.com):
+
+- LinkedIn (personal profile + consider a simple Company Page)
+- Medium (claim the handle, link in bio — also a channel to republish/syndicate articles later)
+- GitHub (even with no code to host, a profile README can link out)
+- Pinterest (particularly relevant here: coffee/brewing content performs well as Pinterest pins, so this is worth setting up properly rather than as a bare profile link)
+- Gravatar
+- Tumblr
+- Buy Me a Coffee (profile page with a link back to finbarcoffee.com — counts as a profile backlink here, and separately as a tip-jar/monetization line below)
+  - Reddit (profile link only — do
+
+  **not** use Reddit for link-drops in comments/posts; r/coffee and r/espresso both have zero tolerance for that and it'll get the account banned, which closes off a genuinely valuable community-monitoring channel you're already using via F5Bot)
+- Quora (same caution as Reddit — answer genuinely, link only when it's the honest best answer to a specific question, not as a tagline)
+
+**Publishing-platform backlinks** (an article or two, not just a bio link):
+
+- Blogger — confirmed dofollow; a one-off "why we started Finbar Coffee" post works here
+- WordPress.com (hosted, not self-hosted)
+- Blogarama (blog directory submission — confirmed as a real, free, listed directory)
+
+**UK business/local directories** (five-minute submissions, and several double as local-SEO signals, not just links):
+
+- Google Business Profile — do this even though the site has no physical premises; a service-area/online-business profile is still allowed and is also how the site shows up in local coffee-shop-adjacent searches
+- Bing Places
+- Yell
+- FreeIndex
+- Brownbook — confirmed dofollow (DA \~64 per third-party estimate), not UK-specific but free and quick
+- Cylex UK
+- Hotfrog
+
+**Coffee-specific niche opportunities** (higher relevance than generic directories, worth prioritizing over the SaaS-style lists above, which don't fit this niche):
+
+- Home-Barista.com and r/coffee/r/espresso — not for link-dropping, but genuine participation in threads (the "Buying Advice" and "Grinders" sub-forums particularly) builds the kind of real community presence and occasional natural link that actually moves the needle for a review site, and ties directly into the F5Bot/Reddit monitoring already set up above
+- Guest-post outreach to mid-tier coffee blogs (not the Tier-1/Tier-2 competitors already mapped above, but smaller, non-competing coffee or lifestyle blogs) once there are 8–10 published articles to point to — too early pre-launch, but worth queuing as a 60-day-post-launch task
+- AllTop, Feedspot-style "best coffee blogs" list submissions once the Articles section has real content — these are typically free to submit to and give a legitimate, on-topic dofollow-or-not backlink plus occasional referral traffic
+
+**Worth doing anyway — lower relevance, still free and legitimate** (padding these in deliberately: a free dofollow-or-not link still helps even where the fit isn't tight, as long as it's not spammy):
+
+- **Crunchbase** — free company profile, five minutes, no product requirement. Worth doing for any registered business regardless of niche.
+- **Goodreads Author Program** — confirmed dofollow by one of the three sites checked; a stretch for a coffee site specifically, but if any long-form guide/ebook ever gets published this becomes directly relevant, and the profile costs nothing to claim now.
+- **AlternativeTo / BetaList / Product Hunt** — not useful *yet* since there's no standalone product to list, but the grind-size calculator/comparison tool planned for the site is exactly the kind of free micro-tool these accept; worth queuing as a post-launch task once that tool exists, rather than skipping outright.
+- **Docker Hub / GitHub Pages** — only relevant if the site (or the grind calculator) is ever open-sourced as a small repo; not worth forcing otherwise, but GitHub itself is already on the profile-backlink list above regardless.
+
+**Genuinely skip** (not "a degree" relevant — these require an unrelated business type, and listing a coffee content site on them reads as spam rather than padding): Houzz, BuildZoom, TripAdvisor, OpenTable (home-services/hospitality trade directories), Healthgrades, Zocdoc, Avvo, Justia (medical/legal licensing-based directories), Capterra/G2 (B2B software review platforms requiring an actual SaaS product and a vendor listing process, not a content site). These show up on generic "free backlink site" lists because those lists are written for a general audience, not because any version of this project fits them.
+
+### Traffic acquisition, beyond SEO alone
+
+- **Organic/SEO** (the default, slow-build channel): tool-intent long-tail keywords, targeted at the mid-tail queries Tier-1 competitors under-serve.
+- **AI-citation traffic**: the semantic-HTML approach already locked into the tech stack (real HTML tables/H2-answer pairs RAG engines can lift and cite) — a genuinely new acquisition channel that didn't exist when HCG was built in 2019.
+- **Reddit/community (the F5Bot workflow)**: the single highest-leverage, zero-cost channel pre-launch.
+- **Pinterest**: underused by every Tier-1 competitor in the Competitor Landscape research except as an afterthought — grind-chart and ratio-calculator graphics are exactly the kind of practical, save-able, highly-visual content Pinterest rewards.
+-
+- **Email from day one**: capture emails against the calculators themselves ("save your grinder's settings" as the hook), building an owned audience not dependent on any single algorithm.
+- **A real launch moment**: Product Hunt plus a coordinated first-week push — the same playbook HCG itself used — concentrating the early signals (first backlinks, first shares) that compound into organic growth later.
+
+## Brand Identity Document
+
+Built with the Brand/Domain Risk Check front of mind: the existing "Dial In" accounts (per your screenshot) lean on a **red/yellow circular badge** and a **blue "D1" wordmark** style — both classic coffee-badge/roastery tropes. Finbar Coffee's visual identity should deliberately avoid both, to reduce confusion and to differentiate from HCG's own visual language (HCG leans warm browns/creams, typical "cozy coffee blog" styling).
+
+### Colour scheme
+
+Recommend **moving away from brown/cream (HCG's territory) and away from red/yellow circular badges (the existing "Dial In" accounts' territory)** toward a palette that reads as precise and technical — matching the "accuracy and verified data" positioning from the Positioning section. **Decision: locked**, alongside the Fonts decision above (Fraunces + Inter) — both confirmed by David, no further exploration needed before build:
+
+- **Primary: deep espresso/near-black roast brown (#2B1B14)** — darker and bolder than HCG's lighter caramel/cream palette, reads as "dark roast, precision" rather than "cozy blog," while staying unmistakably coffee.
+- **Accent: coffee-cherry terracotta/rust (#B5542D)** — warm and coffee-adjacent (the colour of a ripe coffee cherry, not just roasted beans) without defaulting to the red/yellow combination the existing "Dial In" circular badge accounts already use, and without the generic caramel/amber most gear sites reach for.
+- **Secondary: warm oat/cream (#F4EDE1)** — keeps the coffee warmth as a background/neutral tone rather than the dominant colour, which is where it would collide most with HCG's cream-forward look.
+- **Ink/body text: warm dark brown-grey (#3A332C)** rather than pure black — keeps long articles comfortable to read while staying in the same warm, coffee-toned family as the rest of the palette.
+- Avoid: red+yellow combinations (the existing "Dial In" badge accounts' territory) and light-caramel-dominant palettes (Honest Coffee Guide's and most of the review-site field's territory) — the espresso-brown + terracotta pairing reads as coffee without reading as either of those.
+
+### Fonts
+
+- **Headline/editorial serif: Fraunces** (variable, free via Google Fonts) — warm, slightly rounded, used widely in 2026 lifestyle/DTC branding for a considered, human register rather than a SaaS one; pairs cleanly with the locked espresso/terracotta palette.
+- **Body/UI sans: Inter** (variable, free) — near-universal legibility at small sizes, handles the data-heavy grinder tables, filters and grind-chart UI cleanly, and loads fast as a single variable-font file.
+- **Body/UI sans: Inter** (variable, free) — near-universal legibility at small sizes, handles the data-heavy grinder tables, filters and grind-chart UI cleanly, and loads fast as a single variable-font file.
+- **Close alternate considered:** Lora + Jost — a pairing directly tagged by type foundries as suited to food/beverage/lifestyle brands; kept as a fallback if Fraunces reads too stylised once mocked up against the palette.
+- **Decision: locked.** Fraunces + Inter, so Claude Code never has to guess a font mid-build. Both are free, self-hostable (next/font or a static @font-face), and need no license management.
+
+### Tone of voice
+
+- **Precise, not folksy.** State facts, cite sources, show your work (methodology, data provenance) — avoid HCG's and the broader niche's tendency toward warm-blog chattiness. This is a direct extension of the Content Originality and Writing Style sections: a precise, plain voice is both more trustworthy to this audience and naturally avoids most AI-writing tells (puffery, grandiose language, tidy wrap-ups).
+- **Confident but not salesy.** Never oversell a product recommendation; state trade-offs plainly, including when Finbar Coffee's own data has a caveat or margin of error.
+- **Accountable**, and plural. First person where a real named author is speaking ("I tested this on five grinders"), never an anonymous corporate "we" — but since Finbar Coffee is positioned as a community of contributing authors rather than one voice, the house style needs one more layer: a consistent editorial baseline (the structure, sourcing and style rules in this document) that every author follows, while each author's own voice, specialisms and testing approach stay visibly their own. Think a small specialist publication with a masthead, not a single-operator blog pretending to be bigger, and not a content farm pretending its authors are more distinct than they are.
+- **Technical confidence without jargon-gatekeeping.** Explain microns, burr types and ratios plainly enough for a first-time reader, without the condescension some gear sites slip into.
+
+### Logo direction
+
+- A **mark built around a dial/indicator motif** (a needle, a gauge tick, a precise pointer) rather than a circular badge or a coffee-cup silhouette — literalizes "dial in" as *precision instrument*, not *coffee shop badge*, which is both more distinctive versus the existing "Dial In" social accounts and more aligned with the accuracy/tool positioning.
+- Wordmark in the Space Grotesk-style heading font, lowercase or mixed-case rather than all-caps badge styling (avoids reading as a roastery/café brand, which it isn't).
+- Keep the mark simple enough to work as a small favicon/app icon and as a single-color stamp on data charts (a small "verified Finbar Coffee data" badge on each chart reinforces the accuracy-and-attribution brand promise visually, every time a chart is shared or screenshotted elsewhere).
+
+&#91;image: DialInCoffee logo mockup — a dial/gauge icon with a coffee-bean needle, beside a lowercase "dial in coffee" wordmark in espresso brown and terracotta\]
+
+*A rough concept, not a finished mark — the dial/gauge motif with a bean-shaped needle literalizes "dial in" as a precision instrument rather than a roastery badge, directly distinct from the existing "Dial In" circular badge and "D1" wordmark styles shown in the original screenshot. Worth a professional illustration pass (AI-assisted, then hand-finished) before actual use.*
+
+&#91;image: DialInCoffee logo option 1 — submitted mockup\]
+
+&#91;image: DialInCoffee logo option 2 — submitted mockup, lighter weight\]
+
+*Two submitted logo directions — both already land close to the specified colour scheme (terracotta ring, espresso-dark centre, cream bean/mark); worth tightening to the exact hex values above (#2B1B14 / #B5542D / #F4EDE1) for consistency, but the direction itself is right.*
+
+These are starting directions, not a finished kit — worth commissioning a real logo pass (or doing a careful AI-assisted-then-hand-finished pass, consistent with the Visual Originality rules above) once the brand-name decision in the first section is actually settled.
+
+## Tech Stack Comfort Assessment — Can You Comfortably Make Changes Yourself?
+
+Stack, as settled in the companion HCG doc: **Astro + Svelte islands + Sanity CMS + Astro Content Collections (Zod-validated) + Cloudflare Pages + GA4/GSC + Plausible/Fathom.**
+
+**Short answer: yes, for the large majority of day-to-day changes — with one real learning curve up front (the Svelte islands), not an ongoing one.**
+
+Broken down by what "making a change" actually means in practice:
+
+| Change you'll want to make | How hard, with this stack | Why |
+| --- | --- | --- |
+| Edit an article's text, add a new article | **Easy** | Sanity CMS gives you a proper visual editing interface — no code, no deploy step to think about, same experience as any blog CMS |
+| Add/correct a grinder's data (click range, bounds) | **Easy, and safer than most alternatives** | Edits go into a Zod-validated JSON/CSV file; if you type something out of bounds or malformed, the build fails loudly and tells you exactly what's wrong, instead of silently shipping bad data (this is the exact failure mode documented against HCG) |
+| Add a brand-new calculator/tool from scratch | **Moderate — the real learning curve** | This needs actual Svelte component code, not just data entry. Realistically budget time to learn basic Svelte (smaller, more beginner-friendly framework than React/Vue — this was part of the original case for picking it), or lean on Claude Code to write new components while you review and adjust them |
+| Change the site's visual design (colours, fonts, layout) | **Easy to moderate** | Mostly CSS, which is approachable to learn incrementally; Astro's component structure keeps layout changes localized rather than needing to touch dozens of files |
+| Change hosting/deployment settings | **Easy, mostly invisible** | Cloudflare Pages auto-deploys on every git push — once set up once, you generally never touch deployment config again |
+| Diagnose "why did the build fail" | **Easy once you learn the pattern** | Zod's error messages name the exact field and the exact rule it violated (e.g. "grind\_max must be ≤ 1400, got 14000") — this is the entire point of validating at build time, and it's genuinely more beginner-friendly than a bug that silently ships |
+
+**The honest caveat:** "comfortably" depends on how much of this you've touched before. If you have zero prior coding experience, the CMS/content/data-editing side (the majority of ongoing work once the tools exist) will feel comfortable fast. Building genuinely new interactive tools in Svelte is a real skill to pick up — doable, especially with Claude Code doing the heavy lifting on component code while you direct it and review changes, but not instant. The Zod-validated data layer specifically exists to make the *riskiest* kind of change (editing live grinder data) the *safest* one for a non-specialist to do solo, which was the explicit design goal when this stack was chosen.
+
+**Recommendation:** plan for Claude Code — confirmed as the build tool — to handle the initial tool components and the CMS schema, then hand you a workflow where 90%+ of your week-to-week work is content and data edits through Sanity's interface — not raw code. Reserve code-level changes for when you want to add a genuinely new tool type, and treat those as occasional projects rather than routine maintenance.
+
+**Hosting: Netlify.** Vercel's free Hobby tier explicitly disallows commercial, revenue-generating sites (any site that earns money is required to move to the $20/mo Pro plan) — Finbar Coffee carries affiliate links from day one, so that free tier isn't actually available to us as published. Netlify's free Starter tier has no such restriction and stays free for a commercial site, with a strong, mature track record on exactly this kind of static/JAMstack build. Revisit only if a later need for Next.js-specific ISR or edge personalisation makes Vercel Pro worth $20/mo — not a cost worth taking on before launch.
+
+## Site Speed, SEO & AI (AEO) Best Practices
+
+The brief here is explicitly to aim for best-in-class, not merely adequate — on a solo-operator budget, that means picking the right high-leverage items (below) rather than chasing every possible micro-optimization.
+
+**Performance:**
+
+- Target Core Web Vitals comfortably in the "good" band: LCP under 2.5s, INP under 200ms, CLS under 0.1 — realistic on the Astro + Svelte-islands stack already chosen, since Astro ships zero JS by default and only hydrates the interactive calculator components themselves.
+- Images: serve WebP/AVIF, lazy-load everything below the fold, and size-constrain the Pexels/Pixabay/crowd-submitted photos at build time rather than serving originals.
+- Hosting on Vercel or Netlify's edge network (already the working assumption in Tech Stack) handles CDN/caching without extra configuration; set long cache headers on static assets and short ones on any page with a comments/submission form.
+- Minimize third-party scripts — Plausible/Fathom's own script is intentionally tiny (around 1KB) for exactly this reason; resist adding anything heavier later without checking its Core Web Vitals cost first.
+
+**Pushing for best-in-class, not just "good":**
+
+- Aim past the Core Web Vitals pass/fail line toward genuinely fast: sub-1.5s LCP and sub-100ms INP on tool pages specifically, since these carry the most affiliate/conversion weight.
+- Calculators should feel instant — client-side computation with no server round-trip and no loading spinner for anything that's pure arithmetic (ratio/weight calculators); reserve any server calls for genuinely dynamic data.
+- Target a 95+ Lighthouse performance score on the homepage and every tool page as a build-acceptance bar, not an afterthought metric checked post-launch.
+- Preload/prefetch the next-likely page in a hub-and-spoke cluster (e.g., prefetch the ratio calculator from a brewing guide that links to it) for near-instant perceived navigation.
+
+**Technical SEO:**
+
+- Clean, descriptive URLs per tool and per grinder (`/grind-size/baratza-encore/`, not query-string-based).
+- Canonical tags on every page, an XML sitemap submitted to Search Console, and a clean `robots.txt` that explicitly allows the major AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) — blocking them would cut off the AI-citation traffic channel already planned in Traffic Acquisition.
+- Internal linking from every grinder/tool page back to the relevant brewing-method guide and vice versa, mirroring the "tool pages feed content, content feeds tool pages" loop already implicit in Positioning.
+- Schema.org structured data: `Article` on guides, `HowTo` on brew recipes, `FAQPage` where genuine FAQs exist, and `Product`/`Review` schema if and when product reviews are added — all free ranking/rich-result upside, and directly supports the AI-citation strategy, since structured data is exactly what RAG-style engines parse most reliably.
+
+**AI/AEO-specific:**
+
+- An `llms.txt` file at the root, summarizing the site's purpose and linking to its key tool/content pages — an emerging, low-cost convention for signaling AI-crawler-friendliness; cheap to add, no proven downside.
+- Semantic HTML with direct H2-question/answer pairs (already locked into the content strategy) is the single highest-leverage AEO tactic — real `<table>` markup for the grind charts themselves, not a flattened image, so an AI engine can parse and cite the actual values.
+- Re-run the ai-visibility-audit skill (see Claude Skills, below) a few months post-launch, once there's enough indexed content to meaningfully test citation rates.
+
+**EEAT, robots.txt and indexing — filling the gaps:**
+
+- **EEAT** (Experience, Expertise, Authoritativeness, Trust) is already supported structurally by the masthead/author-bio model and the "How We Test" page flagged in the Live Site-Element Audit — the concrete addition is making sure *every* tool/review page carries a visible author byline, a last-verified/updated date, and a link to the methodology page, since Google's own guidance treats these as the measurable signals on a review site, not an abstract quality score.
+- **robots.txt — split training crawlers from answer/citation crawlers**, rather than one blanket rule: GPTBot, ClaudeBot, Google-Extended and CCBot are *training* crawlers (a data-use judgment call, not an SEO one), while OAI-SearchBot, ChatGPT-User, PerplexityBot and Claude's own search/retrieval agents are *answer/citation* crawlers that drive the AI-citation traffic this project is explicitly chasing — Allow those explicitly by user-agent. Accidentally blocking a citation bot while trying to opt out of training is the most common real-world mistake here, so the two decisions need to be made separately, not with a single `Disallow: /` or `Allow: /` for "AI bots."
+- **llms.txt** — keep it (cheap, harmless, already in this doc's plan), but don't over-invest: current guidance, including Google's own public stance, is that it's a voluntary convention most crawlers don't reliably read, and distinctive content plus ordinary technical SEO does more of the real work than the file itself.
+- **Google indexing** — submit the XML sitemap in Search Console on day one, then use URL Inspection to request indexing directly on the 5–10 cornerstone pages rather than waiting for a crawl; otherwise let the staged-rollout plan above be the throttle — dumping dozens of pages onto a brand-new, zero-authority domain at once doesn't speed anything up.
+- **Bing (+ IndexNow)** — import the already-verified Search Console property straight into Bing Webmaster Tools (one click, no re-verification needed), then wire the IndexNow protocol into the publish flow: it's a simple webhook ping on publish, supports batches of up to 10,000 URLs per request, and gets new or updated pages in front of Bing (and every other IndexNow-participating engine) within minutes rather than on the next crawl — worth the half-day of setup given organic traffic is the stated top goal.
+
+## Claude Skills — Applied Now vs. Later
+
+**Applied directly in this planning pass:** the SEO/AEO guidance above draws on this account's `seo-strategy` and `ai-crawler-readiness` skill frameworks (keyword-cluster prioritization logic, and the llms.txt/structured-data checklist respectively), folded directly into this doc rather than run as separate standalone outputs, since there's no live site yet to audit.
+
+**Worth running once there's a working build or draft content (next few weeks):**
+
+- `seo-strategy` — full keyword-cluster + content-calendar pass once the grinder dataset and initial article list are scoped, to sequence what gets written first.
+- `ai-prompt-discovery` — find the actual questions people ask AI assistants about grinder settings/ratios, before finalizing FAQ sections and H2 structure.
+- `taste` — a design-critique pass on the actual built pages (not just this doc's colour/logo direction) before launch.
+
+**Worth running periodically, post-launch:**
+
+- `ai-visibility-audit` — re-check AI-citation rates every few months, paired with `ai-consensus-builder` if a gap shows up on a specific target query.
+- `seo-audit` (searchfit-seo) — a periodic technical/on-page health check once there's enough live content to audit.
+- `humanizer` — a pass over any copy that's started to accumulate the AI-writing tells documented in Writing Style Rules, above, if an editorial self-check ever misses one.
+- `analytics` — if the GA4/Plausible tracking plan ever needs a structured audit or event-naming cleanup as the site grows past the simple setup described in Traffic Acquisition.
+
+**Not relevant at this stage:** anything content-type-specific to a format this project doesn't use (`pptx`, `docx`, video-production skills), and the LinkedIn-ads/B2B-marketing skill families, which target a different audience entirely.
+
+**Additional skills checked by description (full catalogue pass):**
+
+*Use now, in addition to the above:* `dataviz` (the RPM/targets tables above could become real charts later); `deep-research` (useful for any single open research question that needs a synthesized report, like this competitor review); `file-reading`/`pdf`/`xlsx` as plain utility skills, used as needed rather than scheduled.
+
+*Use once there's a live site with real pages/traffic:* `cro`, `click-to-convert-audit`, `landing-page` (tool pages are effectively landing pages once affiliate links are live); `competitor-profiling` (a more formal, periodic version of the Live Site-Element Audit, above); `review-reputation-management` (once the site has any reviews/testimonials to manage); `affiliate-creator-partnerships` (roaster/manufacturer partnership outreach, a step up from the backlink tactics above); `copywriting`/`copy-quality` for ongoing page copy; `customer-research` once there's real reader feedback to mine (Reddit/F5Bot threads, submission-form responses).
+
+*Not relevant to this project:* the entire LinkedIn-ads-skills, b2b-events-pr-and-launches, b2b-research-market-and-account, b2b-personal-branding, b2b-sales-enablement, and Full Circle B2B skill families (different audience/channel entirely); Findigo and KiqIQ skill families (other projects); vidIQ, Canva, and video-production skills (no video content planned initially); Resend/email-product and Google Workspace skills (no transactional-email product or Google Docs/Sheets workflow in this project — Claude Docs covers planning, and newsletter sending will use whatever ESP is chosen, not Resend specifically, unless that changes); job-application and career-coaching skills (unrelated); `pricing-packaging-strategy` (the site has no pricing tiers to design); `product-self-knowledge` (Anthropic's own product facts, not relevant here).
+
+## Pre-Build Checklist — Before Handing Off to Claude Code
+
+This doc is now comprehensive enough to brief a build from, but a few things only David can do before the first Claude Code session starts:
+
+1. **Domain:** confirm finbarcoffee.com is actually registered (or register it now) and DNS access is in hand — Claude Code will need to point it wherever it's hosted.
+2. **Hosting account:** create a Netlify account (free tier — chosen over Vercel, since Vercel's free Hobby plan disallows commercial/revenue-generating sites and this one runs affiliate links from day one; see Tech Stack, above) and have its deploy token/API access ready, since Claude Code will want to deploy directly rather than this being done by hand.
+3. **Repository:** create an empty GitHub repo for the project and have Claude Code's access to it (or a local git setup) ready — this doc doesn't yet specify which, so decide before the first session.
+4. **Analytics accounts:** create the GA4 property and the Plausible/Fathom account (both free to start) so their tracking IDs can be wired in from the first deploy, rather than retrofitted.
+5. **Seed dataset:** done — a 27-grinder data/grinders.json is ready and has been through a verification/correction pass (hand/single-dose/hopper-electric, conical/flat burrs, $45–$2,950, stepless/stepped-clicks/numbered-dial, with espresso/filter/coarse micron ranges, four deliberate null-espresso edge cases, and `price_currency`/`price_checked` fields on every entry). See the Seed Dataset section below for the accuracy note and the standing grinder-addition rule Claude Code needs to see before using it.
+6. **Brand assets:** finalize the logo (from the two submitted mockups, tightened to the exact hex values above) and confirm the colour palette/fonts are locked, so these don't change mid-build.
+7. **Legal pages' content:** done — full drafts of the Privacy Policy, Terms of Service, and Affiliate/Amazon Associates Disclosure are below (Legal Pages section); Claude Code should treat them as content to implement, not content to write.
+8. **Submission/intake forms:** decided — Formspree, despite the 50-submissions/month free-tier cap: at this traffic stage 50/month is very unlikely to bind, its embedded-form UX is cleaner than a Google Form redirect for a public-facing submissions page, and it's a five-minute swap to a paid tier or an alternative later if volume ever gets there. Have the account created and the form endpoint ready before the build session.
+9. **Scope for the first Claude Code session:** done — see the Sprint Plan section below for the bounded Session 1 scope (core tool set + grind chart only, per the recommendation here).
+
+## Domain Email & Launch-Day Account Setup
+
+**Does buying the domain include an email address?** No — registering finbarcoffee.com by itself does not give you a working inbox. Every registrar handles this differently, but a bare domain purchase is just DNS ownership; an email inbox at `you@finbarcoffee.com` is a separate step, usually one of:
+
+- **Cloudflare Email Routing + Gmail "Send mail as" — free, two-way.** Cloudflare Email Routing forwards `hello@finbarcoffee.com` into your existing Gmail inbox at no cost (free plan, no card required); add the same address as a "Send mail as" alias in Gmail (Settings → Accounts and Import → Send mail as, via SMTP relay `smtp.gmail.com` port 587 with a Gmail App Password) and you can send as hello@finbarcoffee.com too — a genuinely free, fully two-way custom-domain inbox with no subscription. One cosmetic caveat: some mail clients may show "via gmail.com" next to your name unless your domain's SPF/DKIM are aligned with Google's own sending servers, which this method doesn't fully achieve — not a deliverability blocker, just worth knowing.
+- **Zoho Mail Forever Free plan** — on paper a genuine free inbox (not just forwarding) on your own domain, but the free tier's availability has been rolling out unevenly by region through 2026 and is not reliably offered to new UK signups — David confirmed it isn't free/available for him. Treat it as unreliable rather than a dependable free option.
+- **Google Workspace** — paid (roughly £5–£6/user/month), but gives a real Gmail inbox on your domain and sits naturally alongside the Google account you'll already be using for GA4, Google Search Console and Google Business Profile.
+
+**Decision: Cloudflare Email Routing + Gmail "Send mail as" (updated 2026-12-07).** Zoho's free plan turned out not to be available at signup for David as a UK-based user — a known, unevenly-rolled-out regional restriction, not a one-off glitch — so the original Zoho pick is out. The replacement is free end-to-end: Cloudflare Email Routing (free plan, no card required) handles receiving, forwarding hello@finbarcoffee.com straight into an existing Gmail inbox, and Gmail's native "Send mail as" feature (an SMTP relay via smtp.gmail.com with an App Password — no Google Workspace subscription) handles sending as that same address. Important distinction: this is *not* the same as Cloudflare's own "Email Sending" API feature, which now sits behind the paid Workers plan ($5/month) as of June 2026 — the free route here never touches that feature, it only uses Cloudflare for inbound routing and Gmail for outbound. Set this up before creating any of the other accounts below, same as the earlier plan. (Google Workspace remains the fallback if the SPF/DKIM cosmetic quirk — mail sometimes showing "via gmail.com" — ever becomes a real problem worth £5–£6/month to remove.)
+
+**Critical update (2026-12-07): Gmail's "Send mail as" is being retired.** Google has confirmed, on its own support page (support.google.com/mail/answer/17101213), that starting January 2027 Gmail removes the "Send as" feature for any third-party/custom-domain address, on both web and mobile — this is the exact mechanism the plan above relies on, and it goes away regardless of which SMTP host sits behind it (smtp.gmail.com, Brevo, SMTP2GO, anything). Google Workspace's own "Send as" is unaffected, so this specifically targets the free-account version of this trick. The fix that keeps it genuinely free long-term: a desktop mail client — **Thunderbird** (free, Windows/Mac/Linux) — composes and sends as hello@finbarcoffee.com through its own SMTP connection, a completely separate mechanism from Gmail's web "Send as" picker that isn't touched by the January 2027 change. Point Thunderbird at the same SMTP relay credentials below and the whole setup survives the cutoff with zero changes needed later. Near-term, Gmail's own web/mobile "Send mail as" still works fine day-to-day, so there's no need to rush — but worth getting Thunderbird configured as the durable long-term answer well before the cutoff.
+
+**Which free SMTP relay — Brevo (recommended) vs SMTP2GO.** Both replace smtp.gmail.com as the relay behind "Send mail as" (or, later, behind Thunderbird), and both are genuinely free, no card required. **Brevo** — 300 emails/day (\~9,000/month), host `smtp-relay.brevo.com`, port 587. **SMTP2GO** — 1,000 emails/month but capped at 200/day, host `mail.smtp2go.com`, port 2525 (587 also works). Brevo's daily cap is far more generous for the same monthly ceiling, so it's the pick here unless a reason to prefer SMTP2GO turns up. Setup: (1) sign up free at Brevo, no card; (2) verify the finbarcoffee.com sending domain — Brevo gives DKIM/SPF/DMARC TXT records to add in Cloudflare's DNS tab, the same place the domain's other DNS already lives; (3) generate an SMTP key under Account → SMTP & API (an SMTP key, not the API key); (4) in Gmail, Settings → Accounts and Import → "Send mail as" → edit info for hello@finbarcoffee.com → "Send through smtp-relay.brevo.com" → host `smtp-relay.brevo.com`, port 587, username = the Brevo account email, password = the generated SMTP key, TLS on; (5) Gmail sends a verification code to hello@finbarcoffee.com, which Cloudflare Email Routing forwards straight into this same Gmail inbox — confirm it and sending is live. The same host/port/username/key drop straight into Thunderbird's outgoing-server settings once that becomes the long-term home.
+
+**Launch-day order of operations** (for the Chrome session):
+
+1. Confirm domain purchased and DNS access confirmed (registrar dashboard).
+2. Set up the business email address (pick one of the three options above) — do this first.
+3. Netlify account, signed up with that email.
+4. GitHub account, signed up with that email (per the "no local git" note above, this is for the GitHub profile backlink and as a future option, not for this build's deploy pipeline).
+5. Formspree account + form endpoint.
+6. Google Analytics 4 property (Plausible/Fathom deliberately deferred — noted in Traffic Acquisition Measurement above).
+7. Buy Me a Coffee profile.
+
+I'm ready to go through all of this with you in Chrome tomorrow. A few of these steps (creating accounts, entering any payment detail for Google Workspace if you go that route) need your explicit go-ahead at each step rather than me running ahead — normal practice for account creation, not a sign of anything being wrong.
+
+## Exit Readiness — Keeping the Site Easy to Sell
+
+Carried over from the Flippa/Honest Coffee Guide due-diligence work: a site's resale value depends heavily on how cleanly its assets separate from the owner's personal accounts and how transferable each piece actually is. Worth building this in from day one rather than untangling it later:
+
+- **One dedicated business email, used for everything** (see above) — Netlify, GitHub, Formspree, GA4, Google Search Console, Google Business Profile, Buy Me a Coffee, Amazon Associates, any other affiliate program. A buyer wants a clean handover of accounts, not a request to extract data out of your personal Gmail.
+- **Domain registrar**: use one with a straightforward transfer process (Namecheap and Cloudflare Registrar are both well-regarded for this) and keep WHOIS/registrant details accurate and under the business email, not a personal one.
+- **Amazon Associates will never transfer on sale** — confirmed during the Honest Coffee Guide due diligence (Amazon's own program terms prohibit account transfer). A buyer has to apply for and build their own Associates account from zero, which is a known, expected friction point in affiliate-site sales — not a blocker, but worth knowing from the start rather than discovering it at sale time. Keep a running note of which affiliate programs are and aren't transferable as they're added.
+- **Analytics continuity is itself a sellable asset** — a clean, unbroken GA4 history (and Search Console history) from day one is one of the first things a buyer's due diligence checks, exactly as happened in the Honest Coffee Guide appraisal. Don't let the property get recreated or reset later for convenience.
+- **Document the full asset list somewhere outside this doc as it grows** (domain registrar + login, email provider, hosting, repo, analytics property IDs, affiliate accounts, social/profile accounts) — a simple one-page list is what turns "selling the site" from a scramble into a straightforward handover whenever that decision comes up.
+
+## Stack Gap-Check — PostHog, Resend, Clerk, Neon, Supabase, Hostinger, Pusher
+
+David flagged these from a tools list to check against the current stack (Astro + Svelte, static `data/grinders.json`, Netlify hosting, Formspree forms, GA4). None are must-haves for the MVP as scoped, but worth a real assessment rather than a blanket yes or no:
+
+- **Resend** (transactional email API) — the one genuinely worth planning for. Formspree already handles the contact-form notification email, but once there's a newsletter signup or any custom-branded confirmation email, Resend is the right tool for sending it reliably from the domain. Not needed for Session 1; add when a newsletter/email-capture feature is scoped.
+- **PostHog** (product analytics, session replay, feature flags) — optional upgrade path once GA4 feels thin (e.g. wanting session recordings of how people use the grinder comparison tool). Not needed alongside GA4 at launch; the two overlap heavily and running both from day one is just noise.
+- **Neon / Supabase** (serverless Postgres / backend-as-a-service) — not needed. The entire grinder dataset is a static JSON file by design (see Seed Dataset above) — there's no user data, accounts, or anything requiring a real database yet. This becomes relevant only if the site later adds user accounts, saved favourites, or user-submitted reviews/ratings that need real persistence.
+- **Clerk** (authentication-as-a-service) — not needed. The site has no login/accounts in scope at all; this only becomes relevant alongside Neon/Supabase if a "save your grinder" or user-reviews feature is ever added.
+- **Hostinger** — not needed for hosting (Netlify is the decided choice, see Tech Stack above) or email (Zoho Mail Free is the decision, see above). It's also sometimes used as a domain registrar — if David hasn't registered the domain yet, Namecheap or Cloudflare Registrar are still the better pick for the easy-resale-transfer reasons noted in Exit Readiness; Hostinger bundles domains with its own hosting in a way that's more friction to untangle later.
+- **Pusher** (realtime/websockets) — not needed. Nothing in this site's scope needs realtime updates (no live chat, no live dashboards, no collaborative features).
+
+None of these change the Pre-Build Checklist or Sprint Plan — Resend and PostHog are the two worth remembering as the natural next additions once the site has a newsletter and/or outgrows GA4's level of detail, not gaps in the current plan.
+
+## Business Structure & Tax — UK Sole Trader, US-Primary Market
+
+*Not legal or tax advice — general information only; confirm anything below with an accountant before relying on it, especially once real money starts moving.*
+
+**Structure: sole trader is the right starting point.** For a solo-run content/affiliate site, sole trader is simpler than incorporating (no Companies House filing, no separate Corporation Tax return) and is the standard choice until profit reaches a level where a limited company's liability protection or tax efficiency (via dividends) starts to outweigh the extra admin — worth revisiting with an accountant if/when the site is consistently profitable, not before.
+
+**Registering with HMRC:**
+
+- You register as a sole trader by registering for Self Assessment with HMRC — required once self-employment income exceeds the £1,000 trading allowance in a tax year.
+- Deadline: 5 October following the end of the tax year you started trading in (e.g. start trading any time in the 2026/27 tax year — 6 April 2026 to 5 April 2027 — and you must register by 5 October 2027). Register as soon as the site is earning rather than waiting for the deadline.
+- Registration is free, done via the gov.uk Self Assessment portal, and takes about 15 minutes once you have a Government Gateway account.
+
+**What you'll pay, roughly:** Income Tax on profits above your Personal Allowance, plus Class 4 National Insurance — 6% on profits between £12,570–£50,270 and 2% above that for the 2026/27 tax year. VAT registration is optional below £90,000 taxable turnover (2026/27 threshold) and mandatory above it — extremely unlikely to bind for a while, but worth knowing the number.
+
+**"Primarily US market" doesn't change where you're taxed.** As a UK resident sole trader, you're taxed in the UK on worldwide trading profit regardless of where the customers, advertisers or affiliate programs sending the money are based — one UK Self Assessment return covers all of it, there's no separate US tax filing obligation just from having US traffic/affiliate income.
+
+**US-sourced affiliate income — the W-8BEN step.** Amazon (and most US affiliate/ad programs) withhold up to 30% from non-US affiliates' earnings by default, unless you complete a tax interview and submit Form **W-8BEN** (the individual/sole-trader version — W-8BEN-E is for companies) claiming the reduced rate under the UK–US tax treaty. Do this as part of setting up the Amazon Associates account — it's a form inside the Associates dashboard, not a separate IRS filing, and gets the withholding down from the default 30%. Some UK Associates report Amazon's own tax-interview flow mis-flagging non-US-sourced referral income as US-sourced and withholding regardless — if that happens, Amazon's own support guidance is to retake the tax interview and re-confirm the treaty claim rather than accept the 30% rate.
+
+**Which program: US, UK, or both?** Yes — a UK resident can sign up for and use the US Associates Program (amazon.com), same as any non-US applicant; nothing restricts it beyond the W-8BEN step above. Given "primarily US market," the US program should be the primary account. Two extra mechanics worth knowing: *OneLink* lets a US-program Associate use a single store ID to also monetize traffic that gets geo-redirected to UK/Canada/EU5 Amazon sites — those redirected earnings land in that country's own Associates account (e.g. a UK shopper redirected to Amazon.co.uk earns at the UK program's rate, credited to a UK account), not the US one, so a UK account may still be worth opening later if UK-based traffic grows. Payment doesn't require a US bank account either: the *Fx4Cash international transfers* feature lets US-program Associates receive direct deposit into a UK bank account in GBP, so there's no need for a US bank account just to get paid.
+
+**Tie-in to Exit Readiness above:** a sole-trader site is sold as an asset sale (the domain, code, accounts, and goodwill transfer; there's no "company" to sell shares in) — simple and standard for sites in this size range, same as what came up repeatedly in the Honest Coffee Guide due diligence. If the site is ever profitable enough to justify incorporating, that's a separate decision to revisit then, not something to pre-empt now.
+
+## Brand Audio — Suno Downloads
+
+David has a Suno subscription with 10–15 free downloads to use — all 10 have now been generated and downloaded (3 initial: a loopable lo-fi instrumental, a 3–5s brand ident, an energetic alternate cut; 7 follow-up: a long-form video intro/outro theme, a head-to-head comparison track, a "how we test" narrative track, a data-reveal/stat-segment track, two alternate ident variants at different tempos, and a Shorts/social background loop). Earmarked for Finbar Coffee's short-form marketing (Reels/TikTok/Shorts clips promoting articles, video intros/outros, and background use). The ready-to-paste Suno prompts used to generate these are in the chat history — not duplicated here to avoid this doc going stale as styles are iterated; treat this line as the pointer to what exists and why.
+
+## Seed Dataset — data/grinders.json
+
+**32 grinders, validated JSON, ready to hand to Claude Code as the single source of truth.** Built from the 15-grinder starter spec you supplied, cross-referenced against the competitor research in this doc and extended in three rounds: first with 7 grinders (plain Baratza Encore, Timemore C2 and C3 ESP, Eureka Mignon Specialita, Baratza Sette 270, Varia VS3, Kinu M47 Classic), then with a second pass that corrected 4 entries and added 5 more after two independent outside reviews of the v1 dataset (see "Second-opinion review, December 2026" below), then a third pass that added the full re-audit shortlist from that review — Mazzer Philos, Niche Duo, Baratza Sette 270Wi, Wilfa Uniform, Fiorenzato Pietro — once David confirmed he wanted them pulled in before build rather than held for a later quarterly re-audit.
+
+**Coverage:** all three categories (hand, single-dose, hopper-electric), both burr types (conical, flat), all three adjustment mechanics (stepless, stepped-clicks, numbered-dial), $45–$2,950, and three deliberate null-`espresso_um` edge cases (plain Baratza Encore, Fellow Ode Gen 2, Eureka Mignon Specialita’s missing filter/coarse ranges) so the UI's empty states and range filters get exercised on real rows rather than only on happy-path data.
+
+**Accuracy note — read before use:** the micron ranges in this file, including in the original 15-grinder spec, are reasoned estimates for UI/filtering purposes, not lab-measured or manufacturer-published figures — no grinder manufacturer publishes precise micron specs at this resolution, and neither do any of the Tier-1 competitors reviewed in this doc. Treat them the same way this project treats every other data point: useful for sorting, filtering and comparison, not as a claim of laboratory precision. Claude Code should **not** present these as manufacturer-verified numbers anywhere in the UI (no "as specified by the manufacturer" language), and the quarterly grinder-dataset re-audit (see Tracking Coffee Research & News, above) is the mechanism for tightening any of these over time as real community/lab data becomes available. **Specifically:** the ranges are not produced by one consistent measurement methodology across grinders (unlike, say, a single lab's laser-diffraction output for every unit tested) — so a UI that shows "ZP6 Special: 410–930μm filter range" next to "Smart Grinder Pro: 550–960μm filter range" should present both as rough, independently-reasoned buckets for sorting/filtering, never imply the two numbers are directly comparable particle-size distributions from the same instrument.
+
+**Second-opinion review, December 2026 — what was actioned and what wasn't.** Two outside AIs reviewed the v1 (22-grinder) dataset. Rather than applying either verbatim, every contested point was independently re-verified against manufacturer pages and multiple independent retailers/reviews before acting. Actioned (confirmed correct by research):
+
+- **Varia VS3** reclassified from "hand" to "single-dose" (it's electric), burr corrected from 48mm to 38mm.
+- **Timemore C3 ESP** burr corrected from 48mm to 38mm, with the exact published click resolution (23.3 microns/click) added to the step note.
+- **Baratza Virtuoso+** `espresso_um` set to null — multiple independent reviews confirm its stepped adjustment is too coarse to reliably dial espresso.
+- Added 5 verified new entries: **1Zpresso J-Ultra** (current flagship, successor to the discontinued J-Max), **Breville/Sage Smart Grinder Pro** (40mm conical, confirmed — not flat as a published comparison table had implied), **DF54 V4** (54mm flat, stepless), **1Zpresso ZP6 Special** (48mm hexagonal burr, filter-focused), and **Eureka Mignon Zero 65** (the current-generation Mignon Zero — several retailers list the original 55mm Mignon Zero as phased out in its favor, so the 65 was added instead of the older model).
+- Added `price_currency` and `price_checked` fields to every entry (cheap, high-value additions both reviews suggested).
+
+**Declined / handled differently:**
+
+- One review suggested nulling out Baratza Sette 270's `filter_um`/`coarse_um` ranges. Checked against Baratza's own marketing, which states the Sette 270 grinds "from espresso to manual brew" — the 31 macro steps do reach filter-range coarseness, so the ranges were kept. The step note was rewritten instead to describe the real hybrid mechanism (31 macro steps x 9-position stepless micro-ring, A–I).
+- 1Zpresso JX-Pro was **not** removed, despite one review flagging it as discontinued. Evidence was contradictory — one retailer calls a specific variant "sold out," but 1Zpresso's own product pages still list it and a recent retailer comment says it's still made. J-Ultra was added alongside it rather than replacing it.
+- The heavier suggested schema fields (manufacturer, burr\_material, burr\_geometry, retention\_type, rpm, weight\_g, dimensions\_mm, hopper\_capacity\_g, separate espresso\_capable/filter\_optimized booleans) were **not** added now — judged as scope-creep for an MVP dataset. They're a natural target for the quarterly re-audit once there's a reason to verify them grinder-by-grinder, rather than being added in bulk with unverified placeholder values.
+- Of the \~16 candidate grinders proposed across both reviews, 10 are now in the dataset. The first pass added 5 (Niche Zero-era additions covered above); a second pass on 2026-12-07 added the remaining re-audit shortlist David confirmed before build — Mazzer Philos, Niche Duo, Baratza Sette 270Wi, Wilfa Uniform and Fiorenzato Pietro. Left out, still unverified and still a shortlist for the next quarterly re-audit: Mahlkonig X54, Option-O Lagom Mini 2, Fiorenzato AllGround Sense, Eureka Mignon Libra, Baratza Vario+, Kinu M47 Phoenix, Comandante C40 MK5, Lagom P64.
+
+**Standing rule — always adding relevant grinders.** This dataset is never "finished." New grinders ship constantly, and a stale database is a direct hit to the site's main credibility claim (accuracy the bigger competitors don't bother with). From here on, any addition to `data/grinders.json` — whether made during the quarterly re-audit or ad hoc when a new model is spotted — follows this checklist:
+
+**Grinder icons.** Every grinder gets a small flat-vector line-art icon, generated in Bing AI Images from David's own prompt template (reused for the 1Zpresso JX-Pro icon he supplied). Convention: each icon is saved as `/public/images/grinders/{id}.png`, matched straight off the dataset's `id` field — no extra schema field needed, and a missing file falls back to a simple category badge (hand / single-dose / hopper-electric). The full set of 27 tailored prompts (one per grinder, same framing/line-weight/background spec, only the shape description changes per category) is in a separate reference file for whoever's generating the images — see `grinder-icon-prompts.md`. As new grinders are added under the standing addition rule above, add their prompt there using the matching category template, generate the PNG, and drop it into the same folder.
+
+1. **Trigger.** Add a grinder when at least one is true: it's named in a Tier-1 competitor's own current buying guide or best-of list; it fills a genuine gap in the dataset's price, burr-type, mechanism or brewing-specialization coverage (not a near-duplicate of something already listed); a reader or retailer flags it as newly released or newly popular; or it turns up during the quarterly re-audit pass.
+2. **Verify before adding, never after.** Confirm burr size, burr type, adjustment mechanism and price against at least two independent sources (the manufacturer's own page plus one retailer, or two independent retailers) before the entry goes in the file. An unverified grinder does not get added on a guess — it goes on a shortlist for the next re-audit instead.
+3. **Version/generation discipline.** Never conflate different generations or versions of the same product line (e.g. DF54 V3 vs V4, DF64 vs DF64 Gen 2, Lagom P64 vs Lagom Mini 2) — each gets its own `id` if its specs differ, with the version/generation named in the `model` field.
+4. **Discontinued models.** Don't remove a model on a single unverified claim of discontinuation — check the manufacturer's own current product pages first. If a model is confirmed discontinued/replaced, keep the old entry's `id` working (for any existing links) but update `model`/`step_note` to point to the successor, or add the successor as a new entry and note the relationship in both `step_note`s (as done for Eureka Mignon Zero → Zero 65 above).
+5. **Every addition updates `price_checked`** to the date it was verified, and gets a one-line rationale for its `best_for` tags so the next person auditing the file understands why it's there.
+6. **Target size, not padding.** Favor genuine diversity (price point, burr geometry, adjustment mechanism, brewing specialization) over raw count. A dataset of 30-45 well-verified, genuinely distinct grinders beats hundreds of near-duplicate listings — this is a deliberate product decision, not a resourcing shortcut.
+
+This rule folds into the existing quarterly grinder-dataset re-audit (see Tracking Coffee Research & News, above): each quarter, re-check prices/availability on existing entries, work through the standing shortlist of not-yet-verified candidate grinders, and apply this same checklist to anything new that's shipped since the last pass.
+
+**Validation:** `node -e "JSON.parse(require('fs').readFileSync('data/grinders.json','utf8'))"` passes clean — 22 unique ids, no syntax errors. Lock the rule in the Claude Code prompt: treat `data/grinders.json` as the single source of truth, generate a Zod/TypeScript schema from it, and never invent placeholder grinders.
+
+## Legal Pages
+
+Drafted in full below, ready to implement as static pages. These are solid working drafts for a content/affiliate site at this scale — not a substitute for a solicitor's sign-off before the site carries real traffic and real affiliate income, but there's no reason to block the build session on that review. Replace every `[bracketed]` placeholder before publishing.
+
+### Privacy Policy
+
+*Last updated: \[date\]*
+
+finbarcoffee.com ("we," "us," "the site") respects your privacy. This policy explains what we collect and why.
+
+**What we collect.** We use privacy-first analytics (Plausible or Fathom) that does not use cookies and does not collect personal data — it counts visits and page views in aggregate only. If you submit an article, tip, or correction through our submission form, the information you provide (name, email, and the content of your submission) is processed by Formspree, our form provider, and sent to us by email. If you subscribe to any future newsletter, we collect your email address for that purpose alone.
+
+**Cookies.** We do not set tracking or advertising cookies. Outbound links to retailers (Amazon and others) may set their own cookies once you leave our site — those are governed by that retailer's own privacy policy, not ours.
+
+**Third parties.** We use: \[Plausible/Fathom\] for analytics, Formspree for form submissions, and affiliate programs including the Amazon Associates Program, which may track clicks on outbound links for commission purposes.
+
+**Children's privacy.** This site is not directed at children under 13, and we do not knowingly collect information from them.
+
+**Your rights.** If you are in the UK or EU, you have the right under UK GDPR/GDPR to access, correct, or request deletion of any personal data we hold about you (in practice, limited to what you've submitted via our forms). If you are a California resident, you have equivalent rights under the CCPA. Contact us at \[contact email\] for any such request.
+
+**Changes.** We'll update the date above if this policy changes materially.
+
+### Terms of Service
+
+*Last updated: \[date\]*
+
+By using finbarcoffee.com, you agree to these terms.
+
+**Content.** Our grind-size charts, grinder comparisons, brewing guides, and tool calculators are provided as general information based on our own testing, research, and publicly available manufacturer data — not as a guarantee of any specific outcome with your own equipment. Grind settings in particular vary by bean, roast level, and individual grinder calibration; treat every number on this site as a starting point to tune from, not a fixed instruction.
+
+**Affiliate links.** Some links on this site are affiliate links, including Amazon Associates links — we may earn a commission on qualifying purchases at no extra cost to you. Full detail is in our [Affiliate Disclosure](#affiliate-disclosure).
+
+**Accuracy.** We test and research in good faith, but equipment specifications, prices, and availability change without notice and may not always be reflected on this site at the moment you read it. Verify current price and specifications with the retailer before buying.
+
+**User submissions.** If you submit an article, tip, correction, or other content to us, you grant us a non-exclusive, royalty-free license to publish, edit, and present it on this site, with credit to you as the author unless you ask otherwise. We reserve the right to decline, edit, or remove any submission.
+
+**No professional advice.** Nothing on this site is professional, medical, or safety advice. Use electrical equipment (grinders, espresso machines) according to the manufacturer's own instructions.
+
+**Limitation of liability.** To the extent permitted by law, finbarcoffee.com is not liable for any loss or damage arising from your use of this site or reliance on its content.
+
+**Governing law.** These terms are governed by the laws of \[jurisdiction — e.g. Northern Ireland/UK\].
+
+**Changes.** We may update these terms; continued use after a change means you accept the update.
+
+**Contact.** \[contact email\]
+
+### Affiliate & Amazon Associates Disclosure {#affiliate-disclosure}
+
+*Last updated: \[date\]*
+
+finbarcoffee.com is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. We may also participate in other retailers' affiliate programs.
+
+**What this means.** When you click certain links on this site and make a purchase, we may earn a small commission — at no additional cost to you. The price you pay is the same whether you use our link or go directly to the retailer.
+
+**Editorial independence.** Affiliate relationships do not influence which grinders or tools we recommend, how we rank them, or what we say about them. Our testing notes and recommendations are written before we decide which links to include, not the other way round — see our [How We Test](#how-we-test) page for the methodology behind every recommendation on this site.
+
+**Scope.** This disclosure applies sitewide, including to reader-submitted and guest articles; any affiliate links within a guest submission are disclosed in that article per our submission guidelines.
+
+## Sprint Plan — Claude Code Session 1
+
+**Version control: no local git.** David has said not to use local git for this project. Claude Code should build and edit files directly in the project folder without running `git init` or any git commands. Deploy to Netlify via the Netlify CLI (`netlify deploy`, then `netlify deploy --prod` once checked) pointing at the built output folder, not via a Netlify-connected Git repository — Netlify's drag-and-drop/CLI deploy path doesn't require a repo. If David later wants the project pushed to GitHub, that's a separate step for him to do himself, not part of the Claude Code build.
+
+**Scope: the core tool set and grind chart only** — matching the staged-publishing plan (weeks 1–2: core tools + 5–10 cornerstone guides), not "build everything."
+
+**In scope:**
+
+1. **Project scaffold** — Astro + Svelte islands (per the Tech Stack decision), deployed to Netlify, repo on GitHub, environment variables wired for analytics and Formspree.
+2. **Design system** — Fraunces/Inter fonts, the locked colour palette as CSS variables/theme tokens, and the hex-tightened logo in header and footer.
+3. **Grinder database** — ingest `data/grinders.json` as the single source of truth; generate a Zod/TypeScript schema from it; build the grinder comparison/filter tool page (filterable by category, burr type, price, brew method) and the grind-size chart/converter tool, both reading live from the JSON — no hardcoded placeholder grinders anywhere.
+4. **Coffee-to-water ratio calculator** — the direct competitive benchmark flagged against BaristaLife above: client-side, instant computation, no spinner, works once loaded even if the connection drops.
+5. **5–10 cornerstone content pages**, seeded with real copy (not lorem ipsum) — e.g. "Best Coffee Grinders," "Grind Size Chart for Every Brew Method," "Espresso vs. Pour-Over Grind" — pulling live data from `grinders.json` where relevant.
+6. **Legal/essential pages live** — Privacy Policy, Terms, Affiliate Disclosure (content above), an About/masthead page with author bios, and the How We Test methodology page.
+7. **Reader/guest submission intake form**, wired to Formspree.
+8. **Technical SEO baseline** — sitemap.xml, robots.txt (with the training/citation crawler split documented above), basic Schema.org Product/Review markup on tool pages, canonical tags.
+9. **Analytics wired** — the chosen privacy-first analytics script live, with event tracking on the ratio calculator and grinder filters specifically (meaningful engagement signals, not just pageviews).
+10. **Units: US customary by default, metric toggle.** Every calculator and the grind-size chart default to US customary (°F, oz/fl oz) since the primary audience is the US, with a visible, persistent toggle to switch to metric (°C, g/ml) — matching the unit-toggle pattern already flagged as a BaristaLife strength above.
+
+**Explicitly deferred to later sessions:**
+
+- The glossary and "Coffee curiosities" content pillars.
+- The full guest-submission editorial workflow (originality checking, the compensation decision).
+- AEO tracker subscriptions (Otterly.AI etc.) — add once there's traffic worth measuring.
+- Broken-link-building outreach — a post-launch activity.
+- The `llms.txt` file — trivial to add in Session 1 if time allows, otherwise Session 2; not worth letting it hold anything else up.
+- Any short-form video or social content, per the earlier decision not to do this initially.
+
+**Session 1 "done" test:** a stranger can land on the grind-size-chart tool page from a cold Google search, use the ratio calculator, read one cornerstone article with a real author byline, and find the legal pages in the footer — without hitting a single placeholder or "coming soon."
+
+Everything else in this doc — positioning, dataset-accuracy strategy, writing-style rules, visual/brand guidelines, tech stack, analytics/traffic/backlink plans, and the publishing/internal-linking schedule — is ready to hand to Claude Code as the project brief.
