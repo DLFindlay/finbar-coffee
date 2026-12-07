@@ -4,6 +4,7 @@ import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
 import RegionSwitch from '../../components/RegionSwitch.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
 import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
 import { grinders, datasetModified } from '../../lib/grinders';
 import { grinderItemList } from '../../lib/schema';
@@ -91,6 +92,11 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     changing the setting.
   </p>
   <GrinderTable buy list={hopper} />
+
+  <StockImage
+    photo="guides/electric-grinder"
+    caption="A hopper electric at work: convenient for several pots a day, but purge a few grams after changing the setting."
+  />
 
   <h2>Under $200</h2>
   <p>
