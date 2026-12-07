@@ -30,6 +30,14 @@ const faq = [
     q: 'How many clicks apart are espresso and pour-over?',
     a: 'It depends entirely on the grinder, since click sizes are not standardised. Use the <a href="/grind-size-chart/#converter">grind converter</a> to see where each range sits on your own grinder.',
   },
+  {
+    q: 'Do I need to purge the grinder when switching between the two?',
+    a: 'On a hopper or single-dose grinder, yes: a few grams of the old grind size are usually left in the chute or around the burrs, and they will mix into your next dose if you don’t purge or weigh past them. Single-dose grinders with a bellows or straight-through chute need less purging than hopper grinders, which is one reason people who switch often prefer them.',
+  },
+  {
+    q: 'Why does my shot taste different at the same grind setting as yesterday?',
+    a: 'The most common cause isn’t the grinder at all: bean freshness changes week to week, humidity changes how fast the grind packs, and a burr set slowly wears, needing a finer setting over months. Rule out the obvious first (dose, yield, time) before assuming the grinder setting itself has drifted.',
+  },
 ];
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Brewing basics" author="jason" schema={[faqSchema(faq)]} wide>

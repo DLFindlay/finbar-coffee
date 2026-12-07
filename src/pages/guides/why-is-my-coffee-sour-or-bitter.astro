@@ -22,6 +22,14 @@ const faq = [
     q: 'Can old coffee make my brew sour?',
     a: 'Stale coffee more often tastes flat and papery than sour. If a change of beans fixes the problem, freshness was the cause. Whole beans are usually best between about one and four weeks after roasting.',
   },
+  {
+    q: 'Can my tap water be the cause, not the grind or ratio?',
+    a: 'Yes. Very soft or very hard water both throw off extraction: too few minerals and coffee under-extracts and tastes sour or flat no matter how you dial in the grind; too much hardness (especially high carbonate/alkalinity) mutes flavour and can taste flat or chalky. If you have ruled out grind, ratio and temperature and the cup still tastes off, try the same recipe with bottled or filtered water as a quick test.',
+  },
+  {
+    q: 'I fixed the grind and ratio, but the first sip is fine and the last sip is bitter. Why?',
+    a: 'This is common and is usually about extraction order within the brew, not a mistake in your recipe: the final portion of liquid through the bed carries more of the slower-dissolving, more bitter compounds. A touch coarser grind, a shorter total brew time, or stopping the pour-over draw-down a little earlier (discarding the very last of the drips) all reduce it.',
+  },
 ];
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Troubleshooting" author="caitriona" schema={[
@@ -114,6 +122,17 @@ const faq = [
       </tbody>
     </table>
   </div>
+
+  <h2>The one most people skip: water</h2>
+  <p>
+    Grind, ratio and temperature get all the attention, but water makeup matters more than most home brewers assume.
+    Coffee is over 98% water, and the minerals dissolved in it change how much flavour comes out of the grounds. The
+    <a href={'https://sca.coffee/'} rel="noopener">Specialty Coffee Association</a>'s water standard targets roughly
+    150 ppm total dissolved solids with moderate hardness, well short of both ends: distilled or very soft water
+    under-extracts (sour, flat) and very hard, high-alkalinity water mutes flavour (dull, chalky) however well everything
+    else is dialled in. If you've worked through the checklist above and a cup still tastes wrong, water is worth
+    ruling in or out before you blame the grinder.
+  </p>
 
   <h2>When the grinder is the problem</h2>
   <p>

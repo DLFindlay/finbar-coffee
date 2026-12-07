@@ -1,12 +1,14 @@
 ---
 import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
 
 const title = 'Hand grinder or electric? How to decide';
 const description =
-  'A hand grinder buys better burrs for less money; an electric saves time every morning. The numbers on price, effort and noise, from our grinder dataset.';
+  'A hand grinder buys better burrs for less money; an electric saves time every morning. The numbers on price, effort, noise and retention, from our grinder dataset.';
 const hand = grinders.filter((g) => g.category === 'hand');
 const electric = grinders.filter((g) => g.category !== 'hand');
 const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);
@@ -14,8 +16,37 @@ const max = (xs: number[]) => (xs.length ? Math.max(...xs) : null);
 const espressoShare = (list: typeof grinders) =>
   list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
 const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestHand = [...hand].sort(byPrice).slice(0, 3);
+const cheapestElectric = [...electric].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Does a hand grinder take noticeably longer for espresso than for pour-over?',
+    a: 'Yes, by a wide margin. Espresso’s fine grind has far more burr contact per gram than a pour-over grind, so a dose that takes 30-40 seconds by hand for pour-over can take 60-90 seconds or more for espresso, depending on the grinder’s gear ratio. This is the single biggest reason heavy espresso drinkers tend toward electric.',
+  },
+  {
+    q: 'Can a hand grinder really match an electric grinder’s consistency?',
+    a: 'At the same price point, often yes, because every part of the budget goes into the burr set rather than a motor, gearbox and housing. Above roughly $300–400, well-engineered electrics catch up and usually pull ahead, since that’s where manufacturers can afford larger, more precisely-aligned burr sets alongside the motor.',
+  },
+  {
+    q: 'Do hand grinders have retention problems like electrics do?',
+    a: 'Less of an issue, generally. Most hand grinders have a short, straight path from burr to catch cup, so very little coffee hides inside between doses. Hopper electrics are the worst offenders here, since ground coffee can sit in the chute; single-dose electrics sit in between, closer to a hand grinder’s low retention.',
+  },
+  {
+    q: 'Is grinding by hand bad for a wrist or shoulder injury?',
+    a: 'It can be, since fine grinding especially asks for sustained, repeated force. If you have an existing wrist, hand or shoulder problem, an electric grinder removes that entirely and is the safer default; this isn’t medical advice, so check with a doctor or physiotherapist if a specific condition is a concern.',
+  },
+];
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Buying advice" author="laura">
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Buying advice"
+  author="laura"
+  schema={[faqSchema(faq)]}
+>
   <Image
     src={heroImage}
     alt="Abstract illustration comparing a hand grinder and an electric grinder"
@@ -78,14 +109,47 @@ const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('
     between espresso and pour-over and find your way back. Some electrics need several full turns of a collar.
   </p>
 
+  <h2>Retention: the number that doesn't make it onto spec sheets</h2>
+  <p>
+    Retention is how much ground coffee stays trapped inside the grinder after a dose, rather than landing in your cup.
+    It rarely gets a number on a product page, but it matters: retained grounds from a previous, different setting leak
+    into your next dose, and old retained coffee can taste stale. Hand grinders tend to retain very little, since the
+    path from burr to catch cup is short and straight. Hopper electrics are the worst for it, because ground coffee can
+    sit in the exit chute; single-dose electrics are built specifically to minimise it and usually land close to hand
+    grinders on this measure.
+  </p>
+
   <h2>A common route</h2>
   <p>
     Many people start with a hand grinder, learn what they like, and add an electric later for weekday convenience,
     keeping the hand grinder for travel or for a second type of coffee. That avoids spending a lot on an electric before
     you know whether you lean toward espresso or filter.
   </p>
+
+  {(cheapestHand.length > 0 || cheapestElectric.length > 0) && (
+    <>
+      <h2>Named examples at each price point</h2>
+      <p>Cheapest first in each category, pulled live from our <a href="/grinders/">grinder dataset</a>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Category</th><th scope="col">Grinder</th><th scope="col">Price checked</th><th scope="col">Espresso range?</th></tr></thead>
+          <tbody>
+            {cheapestHand.map((g) => (
+              <tr><th scope="row">Hand</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
+            ))}
+            {cheapestElectric.map((g) => (
+              <tr><th scope="row">Electric</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
   <p>
     Filter the <a href="/grinders/">grinder comparison</a> by category to see both groups side by side, or go to
     <a href="/guides/best-coffee-grinders/">the best coffee grinders by brew method</a>.
   </p>
+
+  <Faq items={faq} />
 </Article>
