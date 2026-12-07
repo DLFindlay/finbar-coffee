@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 import { grinders } from '../../lib/grinders';
 
 const title = 'Hand grinder or electric? How to decide';
@@ -14,6 +16,15 @@ const espressoShare = (list: typeof grinders) =>
 const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Buying advice">
+  <Image
+    src={heroImage}
+    alt="Abstract illustration comparing a hand grinder and an electric grinder"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <p>
     The deciding question is simple: how much coffee do you grind each day, and do you mind spending a minute cranking
     it? Everything else follows from that.

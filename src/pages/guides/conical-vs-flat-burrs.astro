@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
 import { grinders } from '../../lib/grinders';
 
 const title = 'Conical vs. flat burrs: what the difference does to your cup';
@@ -23,6 +25,15 @@ const c = stat(conical);
 const f = stat(flat);
 ---
 <Article title={title} description={description} published="2026-12-07" eyebrow="Gear explained">
+  <Image
+    src={heroImage}
+    alt="Abstract illustration comparing a cone-shaped burr and a disc-shaped burr"
+    widths={[480, 768, 1200]}
+    sizes="(max-width: 768px) 100vw, 1200px"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <p>
     Every burr grinder crushes beans between two toothed surfaces. In a conical grinder, a cone-shaped burr turns inside
     a ring-shaped one. In a flat grinder, two parallel discs face each other and coffee travels outward between them.
