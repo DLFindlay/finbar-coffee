@@ -1616,3 +1616,30 @@ Built `/guides/grinder-retention-explained/` — the total-vs-exchange-retention
 Used the single real data point available — `grinders.json`'s one `step_note` mention of "near-zero retention without bellows" (DF54 V4) — as a concrete example of a total-retention claim on a real spec sheet, with the article explicit that this is a manufacturer/retailer claim about total retention, not a measured exchange figure (no grinder in the dataset has one). Cross-linked from `single-dose-vs-hopper-grinders`, `burr-replacement-timing`, `static-in-grounds` and `coffee-equipment-terms`. No hero image (same blocked chain). `npm run build` (310 pages) / `npx astro check` (0/0/0) / `npm run check-links` (13,173 links) / `npm test` all clean.
 
 **Still queued, not yet built:** `coffeeFreshness151515Rule` (2027-01-21) and `descaleByWaterHardness` (2027-01-23) from this same batch.
+
+## Built: 15-15-15 coffee freshness rule (2026-12-08, later the same day)
+
+Built `/guides/coffee-freshness-15-15-15-rule/` — the three-window mnemonic (15 months green beans,
+15 days roasted beans, 15 minutes grind-to-brew). Checked for existing coverage first
+(`grep -rln "15-15-15\|fifteen days\|15 days.*15 minutes\|coffee freshness" src/pages/ src/lib/`
+came back empty) — genuinely new topic, no near-duplicate risk this time.
+
+This was the one page in the batch flagged as "zero new research" in the original keyword-gap
+table, and that held up: searched live and found the claim is consistent across every independent
+explainer (The Takeout, Tasting Table, Chowhound, Food Republic all state the same three numbers
+with no disagreement), so the research step was mostly about picking which sources to cite and
+which framing each contributed, not resolving any conflict. Chowhound's piece was the most useful
+single source since it attributes the mnemonic to a named person (Matt Killen, IMUA Coffee
+Roasters) rather than leaving it as unattributed folk wisdom — gives the page a real "who says
+this" instead of the vague-attribution pattern the style guide bans. Tasting Table's framing (grind
+timing matters more in practice than the exact day-counts) became the page's "which number actually
+matters most" section rather than presenting all three as equally load-bearing.
+
+Cross-linked from `/grind-size-chart/`, `dial-in-espresso`, `static-in-grounds`, and
+`grinder-retention-explained` (added back-links from each). No hero image (fallback chain still
+blocked as of the last check this session — not re-tested again intraday per the standing note
+above). `npm run build` (311 pages) / `npx astro check` (0/0/0) / `npm run check-links` (13,210
+links) / `npm test` (5/5) all clean on first attempt.
+
+**Still queued, not yet built:** `descaleByWaterHardness` (2027-01-23) — the last item in this
+batch, reuses the already-built `water-hardness.ts` dataset.

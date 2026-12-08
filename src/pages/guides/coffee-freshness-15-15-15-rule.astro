@@ -1,0 +1,130 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'The 15-15-15 coffee rule, explained';
+const description =
+  'Green beans within 15 months of harvest, roasted beans within 15 days of the roast date, grounds within 15 minutes of grinding — where the 15-15-15 rule comes from and how literally to take each number.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  takeout: {
+    label: 'The Takeout, "The 15-15-15 Rule For The Freshest Coffee Possible"',
+    url: 'https://www.thetakeout.com/2183706/15-15-15-rule-freshest-coffee/',
+  },
+  tastingTable: {
+    label: 'Tasting Table, "The Rule Of Fifteens Will Make Sure You\'re Drinking The Freshest Coffee Possible"',
+    url: 'https://www.tastingtable.com/1936515/fifteen-rule-coffee-freshness',
+  },
+  chowhound: {
+    label: 'Chowhound, "The 15-15-15 Rule You Need To Follow For The Freshest Coffee"',
+    url: 'https://chowhound.com/2179327/15-15-15-coffee-freshness-rule',
+  },
+  foodRepublic: {
+    label: 'Food Republic, "How To Make The Freshest Coffee With The 15-15-15 Rule"',
+    url: 'https://www.foodrepublic.com/2193383/how-to-make-freshest-coffee-15-15-15-rule/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Where does the 15-15-15 rule actually come from?',
+    a: `It isn't a standards-body figure — it's a mnemonic roasters use to teach the same three timing windows at once. Chowhound's writeup attributes it to Matt Killen, co-owner and principal roaster at IMUA Coffee Roasters, describing it as a rule "a quality coffee roaster may follow... by instinct" rather than a measured threshold (${S.chowhound.label}).`,
+  },
+  {
+    q: 'Is 15 days after roasting a hard cutoff?',
+    a: `No — it's a peak-flavor window, not an expiry date. Tasting Table's sourcing puts the sharpest emphasis on grinding right before brewing rather than the 15-day figure itself: "It's important to grind coffee just before brewing it to ensure freshness" (${S.tastingTable.label}). Beans roasted 20 or 30 days ago aren't unsafe or undrinkable, they're past that particular peak.`,
+  },
+  {
+    q: 'Does the 15-minute grind-to-brew window apply to cold brew?',
+    a: "No. The rule is built around hot-brewed methods, where ground coffee's exposed surface area oxidizes and loses aromatics quickly. Cold brew's longer, cooler extraction doesn't follow the same clock, which is why some versions of the rule drop the grind-to-brew line entirely for that method.",
+  },
+  {
+    q: 'What if my bag has no roast date on it?',
+    a: 'Treat that as a separate, bigger problem than the 15-15-15 numbers: without a roast date you have no fixed point to measure 15 days from, and a bag that omits it is often further from fresh than one that states a date past 15 days.',
+  },
+  {
+    q: 'Why 15 months for green beans specifically?',
+    a: 'Unroasted green beans are far more stable than roasted coffee — they still lose moisture and vibrancy over time, but on a scale of months or years rather than days. 15 months is the rough point several roasters cite as where that slower decline starts affecting cup quality, not a point where the beans spoil.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.coffeeFreshness151515Rule}
+  eyebrow="Coffee basics"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    The 15-15-15 rule packages three separate freshness windows — for green beans, roasted beans,
+    and ground coffee — into one phrase roasters use when they only get a few seconds to explain
+    why timing matters. The Takeout states it plainly: "Green and unroasted coffee beans should be
+    roasted within 15 months of harvest, roasted coffee beans are best used within 15 days, and
+    coffee grounds should be brewed within 15 minutes" (<a href={S.takeout.url} target="_blank" rel="noopener noreferrer">{S.takeout.label}</a>).
+  </p>
+
+  <h2>The three windows</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Stage</th><th scope="col">Window</th><th scope="col">What's actually happening</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Green, unroasted beans</th><td>15 months from harvest</td><td>Slow loss of moisture and vibrancy; measured in months, not days</td></tr>
+        <tr><th scope="row">Roasted whole beans</th><td>15 days from roast date</td><td>CO₂ degassing settles and aromatic compounds begin fading; peak flavor window</td></tr>
+        <tr><th scope="row">Ground coffee</th><td>15 minutes from grinding</td><td>Exposed surface area oxidizes fast, so grounds stale far quicker than whole beans</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Food Republic's version of the rule lines up with the same three numbers — "15 months for
+    green beans, 15 days for roasted beans, and 15 minutes for coffee grounds" (<a href={S.foodRepublic.url} target="_blank" rel="noopener noreferrer">{S.foodRepublic.label}</a>) —
+    and that consistency across independently written explainers is the useful part: none of the
+    competing writeups dispute the three figures, only how strictly to apply them.
+  </p>
+
+  <h2>Which number actually matters most</h2>
+  <p>
+    Of the three, the 15-minute grind-to-brew window does the most work, because it's the stage
+    where staleness happens fastest. Whole beans have a relatively small surface area exposed to
+    air; ground coffee's surface area increases dramatically, so the same oxidation that takes
+    days to noticeably affect whole beans takes minutes on grounds. That's the reasoning behind
+    buying a decent grinder and grinding to order rather than buying pre-ground — a point Tasting
+    Table's sourcing puts ahead of the specific day-count figures, treating grind-to-brew timing as
+    the rule's most actionable line (<a href={S.tastingTable.url} target="_blank" rel="noopener noreferrer">{S.tastingTable.label}</a>).
+  </p>
+  <p>
+    The 15-day roasted-bean window is the one worth treating as a target rather than a deadline.
+    Coffee roasted 20 or 25 days ago hasn't gone bad; it's past the point several roasters consider
+    peak, and the practical effect is a flatter, less aromatic cup rather than an unsafe one. The
+    15-month green-bean window matters least to a home buyer, since almost nobody is buying
+    unroasted green coffee directly — it's mainly relevant to roasters deciding how long stock can
+    sit before roasting it.
+  </p>
+
+  <h2>What the rule doesn't account for</h2>
+  <p>
+    All three numbers assume typical storage and a typical roast. A bean kept in an opened bag in
+    a hot kitchen will fall off faster than 15 days; one frozen in an airtight, portioned container
+    immediately after the bag is opened can hold up meaningfully longer. The rule is also written
+    around hot-brewing methods — espresso, pour-over, drip — rather than cold brew, where a much
+    longer, cooler extraction doesn't follow the same oxidation clock. Grind size and brew method
+    also change how forgiving the 15-minute window is in practice; see our{' '}
+    <a href="/grind-size-chart/">grind size chart</a> for how much coarser grounds (slower to
+    oxidize per gram) compare with fine espresso grounds.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.takeout, note: 'the three-number statement of the rule' },
+      { ...S.chowhound, note: 'attribution to a named roaster and the "rule of instinct" framing' },
+      { ...S.tastingTable, note: 'which part of the rule matters most in practice' },
+      { ...S.foodRepublic, note: 'independent confirmation of the same three figures' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
