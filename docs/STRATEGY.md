@@ -1319,3 +1319,16 @@ instruction to split rather than batch these as one giant piece.
   - The page says both.
   - `ico.org` was added to the allowlist, because www.ico.org now redirects there.
 - **Refresh.** The ICO publishes monthly; the NCA publishes the NCDT in spring and fall plus the Specialty report. Update `coffee-stats.ts` when each lands.
+
+## Decision log: "Coffee words" part 3 — bean and roast terms (2026-12-08)
+
+- **`/guides/coffee-bean-and-roast-terms/`, live 2027-02-11, eyebrow "Coffee words".** Three groups: species/variety/cultivar (arabica, robusta, eugenioides, hybrid, cross), grading green coffee (water activity, sample size), and roasting (roast profile, time to first crack, development time, second crack).
+- **Sourcing.** Plant and grading terms come from the SCA's public "Coffee Plants of the World" glossary and its Coffee Standards PDF (water activity under 0.70aw, 350g grading sample). The variety/cultivar distinction also cites World Coffee Research's Varieties Catalog (UPOV-based uniform-and-stable test). Roasting terms cite two DOI-linked peer-reviewed papers: Münchow et al., *Beverages* 6(2):29 (2020) for first crack, time to first crack and development time, and a 2024 *Scientific Reports* paper (14:8237) for the roast-profile framing and a titratable-acidity finding around second crack.
+- **Deliberately left out, and why:**
+  - Category-1/category-2 green-coffee defect definitions and moisture content: the SCA's public Coffee Standards PDF doesn't define these (it points to a separate paid grading handbook), so they're omitted rather than guessed.
+  - Specific first/second-crack temperatures: the only sources found were USPTO patent documents, not authoritative enough to cite.
+  - Processing methods (washed/natural/honey): the clearest source so far is trade journalism (Daily Coffee News), not a primary standard or peer-reviewed paper. Waits for a stronger source, same "omit rather than guess" discipline as everything else on this site.
+  - WorldCoffeeResearch.org's varieties-catalog page itself returned a client error on direct fetch; the needed facts came from search-result snippets of the same catalog instead, cited to the specific sub-page (`varieties.worldcoffeeresearch.org/about-the-catalog/whats-included`).
+- **Diagram:** `RoastTimelineDiagram.astro`, a vertical timeline (start → first crack → end), SVG, wrapped in `DiagramFigure`, sourced to Münchow et al. (2020).
+- **Cross-links:** parts 1 and 2's `related` arrays now point to this page in place of `/coffee-ratio-calculator/` and `/grind-size-chart/` respectively; this page's own `related` points back to parts 1 and 2 plus `/guides/what-is-espresso/`.
+- **Next in the series:** processing-methods terms, once a primary or peer-reviewed source for washed/natural/honey terminology turns up.
