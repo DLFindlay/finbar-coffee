@@ -951,8 +951,8 @@ David asked for the full process "from finding keywords and sources to publishin
 
 **Stage 1 — Write.** Editorial Intake Process Steps 2–3 (original angle, house style + `humanizer` skill) apply whether the piece started from a found article or a keyword-cluster gap. Use the `Article` layout per CLAUDE.md's house conventions unless there's a specific reason not to.
 
-**Stage 2 — Images, both kinds, per piece.** Per CLAUDE.md:
-- **AI-illustration hero/decoration**: try `mcp__vidIQ__vidiq_image_generate`+`vidiq_job_poll` → `mcp__Vercel__generate_ai_gateway_image` → `mcp__Canva__generate-image`+`get-generate-image-job`, moving to the next on any failure, never stalling on credits/auth (Canva is the proven default as of 2026-12-08).
+**Stage 2 — Images, per piece.** Per CLAUDE.md (updated 2026-12-08: heroes and card images are real photos only, never AI; a piece with no suitable photo ships without a hero):
+- ~~**AI-illustration hero/decoration**~~ Superseded 2026-12-08 by David's real-photo policy. AI image generation (vidIQ → Vercel → Canva fallback order in CLAUDE.md) is now for grinder icons and non-hero decoration only, never a hero or card image.
 - **Real-life photography**: Pexels/Pixabay via Claude in Chrome + the device bridge, scrolling 2–3 screens before picking (never grab a top-3 result), then check `src/lib/stock.ts`'s `STOCK_SLOTS` and grep the codebase before reusing — one photo, one place on the site, no exceptions, including across `/guides/`/homepage card grids (`GUIDE_HERO` map) and across different guides/articles/cards.
 - Every diagram built from data or hand-drawn (not decorative AI art) gets wrapped in `DiagramFigure.astro` per CLAUDE.md, giving it the lightbox/download/share affordances.
 
@@ -960,7 +960,7 @@ David asked for the full process "from finding keywords and sources to publishin
 
 **Stage 4 — Schema, internal linking, glossary pass.** Editorial Intake Process Steps 7–8: `NewsArticle`/`ScienceExplainer` (or the matching existing template) schema, link into at least one cornerstone guide and one tool page per Publishing Schedule's internal-linking rules, and the glossary pass (link first mention to an existing entry, add one if missing, or spin out a standalone page if the term has real standalone search intent).
 
-**Stage 5 — Build/verify/push.** `npm run build`, `npm run check-links`, `npx astro check` clean; `git fetch origin claude/eager-ritchie-7ml0nu` and rebase before pushing (shared branch).
+**Stage 5 — Build/verify/push.** `npm run build`, `npm run check-links`, `npm run check-copy`, `npx astro check` and `npm run check-mobile` clean (check-copy enforces STYLE.md and table wrappers; check-mobile enforces the 320px phone layout and frozen table columns; for a page staged for a future date, also build with `FINBAR_BUILD_DATE` into a scratch outDir and run check-copy on it); `git fetch origin claude/eager-ritchie-7ml0nu` and rebase before pushing (shared branch).
 
 **Stage 6 — Indexing, the actual working path.** Direct `api.indexnow.org` POSTs are blocked by this container's network allowlist — don't retry that path. The confirmed working substitute (per the 2026-12-08 decision log below): Bing Webmaster Tools' **URL Submission** panel (left nav → "URL Submission", not the "IndexNow" tab) — submit the new/changed URL(s) there, within the daily 100-URL quota. The sitemap (`astro.config.mjs`'s `isLive`-filtered list) and `llms.txt` pick up newly-live pages automatically once their `STAGE`/`GRINDER_BATCH_DATES` date passes and a deploy has happened since.
 
