@@ -8,10 +8,15 @@ import PageFeedback from '../../components/PageFeedback.astro';
 import { grinders, datasetModified, grinderIcons } from '../../lib/grinders';
 import { grinderItemList, datasetSchema, webAppSchema } from '../../lib/schema';
 import ArticleHero from '../../components/ArticleHero.astro';
+import RegionSwitch from '../../components/RegionSwitch.astro';
 import heroImage from '../../assets/stock/articles/grinders-index-hero.jpg';
+import { offersFor } from '../../lib/affiliate';
 
 const title = 'Coffee grinder comparison';
 const description = `Filter and compare ${grinders.length || ''} coffee grinders by category, burr type, adjustment, price and brew method. Every entry is dated and sourced.`.replace('  ', ' ');
+// Manually-checked UK price per grinder (data/affiliate-links.json), resolved server-side and passed
+// in as a plain prop so GrinderFilter.svelte's client bundle doesn't need src/lib/affiliate.ts itself.
+const ukPrices = Object.fromEntries(grinders.map((g) => [g.id, offersFor(g.id).uk?.price]));
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 ---
@@ -42,8 +47,9 @@ const fmt = (d?: string) =>
     {isLive('/grinder-quiz/') && (
       <p class="small">Not sure what to filter for? <a href="/grinder-quiz/">Take the 30-second grinder quiz</a>.</p>
     )}
+    <RegionSwitch />
 
-    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} />
+    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} ukPrices={ukPrices} />
 
     <div class="prose after">
       <h2>Reading the table</h2>

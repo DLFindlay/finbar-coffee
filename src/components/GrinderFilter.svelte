@@ -3,8 +3,33 @@
   import { CATEGORIES, BURR_TYPES, ADJUSTMENTS } from '../lib/grinder-schema';
   import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
   import { track } from '../lib/track';
+  import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
 
-  let { grinders, icons = {} }: { grinders: Grinder[]; icons?: Record<string, { src: string; srcset?: string }> } = $props();
+  let {
+    grinders,
+    icons = {},
+    ukPrices = {},
+  }: {
+    grinders: Grinder[];
+    icons?: Record<string, { src: string; srcset?: string }>;
+    /** Manually-checked UK retail price per grinder id, from data/affiliate-links.json (same source
+     * GrinderTable.astro and AffiliateLink.astro use) -- passed in from the page rather than read here
+     * via src/lib/affiliate.ts, so that module (and its zod validation of the whole affiliate-links
+     * file) doesn't get pulled into this client:load component's browser bundle. */
+    ukPrices?: Record<string, string | undefined>;
+  } = $props();
+
+  // Store-currency display only (src/lib/regions.ts: no server call, no invented FX rate). The max-
+  // price filter below stays denominated in price_usd regardless of region -- there's no live
+  // exchange rate to convert it accurately, and the dataset's checked UK prices don't track USD by a
+  // fixed ratio, so relabelling the slider's number as "£" would misstate the actual threshold.
+  let region = $state<RegionId>('us');
+  $effect(() => {
+    region = detectRegion();
+    const onRegion = (e: Event) => (region = (e as CustomEvent<RegionId>).detail);
+    document.addEventListener(REGION_EVENT, onRegion);
+    return () => document.removeEventListener(REGION_EVENT, onRegion);
+  });
 
   const LABEL: Record<string, string> = {
     hand: 'Hand',
@@ -56,6 +81,7 @@
     return g.model.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.model : `${g.brand} ${g.model}`;
   }
   function money(g: Grinder) {
+    if (region === 'uk' && ukPrices[g.id]) return ukPrices[g.id]!;
     try {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
     } catch {
