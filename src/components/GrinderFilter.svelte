@@ -4,6 +4,8 @@
   import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
   import { track } from '../lib/track';
   import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
+  import { scoreFor } from '../lib/grinder-scores';
+  import { cupFills } from '../lib/cup-fills';
 
   let {
     grinders,
@@ -55,7 +57,7 @@
   let adjustments = $state<Adjustment[]>([]);
   let maxPrice = $state<number | null>(null);
   let methodId = $state('any');
-  let sort = $state<'price-asc' | 'price-desc' | 'burr-desc' | 'name'>('price-asc');
+  let sort = $state<'price-asc' | 'price-desc' | 'burr-desc' | 'score-desc' | 'name'>('price-asc');
   let compare = $state<string[]>([]);
 
   const effectiveMax = $derived(maxPrice ?? priceCeil);
@@ -74,6 +76,7 @@
       'price-asc': (a: Grinder, b: Grinder) => a.price_usd - b.price_usd,
       'price-desc': (a: Grinder, b: Grinder) => b.price_usd - a.price_usd,
       'burr-desc': (a: Grinder, b: Grinder) => b.burr_size_mm - a.burr_size_mm,
+      'score-desc': (a: Grinder, b: Grinder) => scoreFor(b, grinders).overall - scoreFor(a, grinders).overall,
       name: (a: Grinder, b: Grinder) => name(a).localeCompare(name(b)),
     }[sort];
     return [...list].sort(by);
@@ -182,6 +185,7 @@
             <option value="price-asc">Price, low to high</option>
             <option value="price-desc">Price, high to low</option>
             <option value="burr-desc">Burr size, largest first</option>
+            <option value="score-desc">Score, highest first</option>
             <option value="name">Name</option>
           </select>
         </label>
@@ -203,6 +207,27 @@
                 <tr><th scope="row">Coarse µm</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
                 <tr><th scope="row">Best for</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
                 <tr><th scope="row">Adjustment notes</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
+                <tr>
+                  <th scope="row">Spec score<span class="meta">not a review</span></th>
+                  {#each compared as g}
+                    <td>
+                      <span class="cup-score" role="img" aria-label={`Overall spec score: ${scoreFor(g, grinders).overall} of 5`} title="Spec score — see how we test">
+                        {#each cupFills(scoreFor(g, grinders).overall) as f, i (i)}
+                          <svg viewBox="0 0 24 24" width="14" height="14" class="cup" aria-hidden="true">
+                            {#if f > 0}
+                              <clipPath id={`cmp-${g.id}-${i}`} clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width={24 * f} height="24" /></clipPath>
+                            {/if}
+                            <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
+                            <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
+                            {#if f > 0}
+                              <path class="cup-fill" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" clip-path={`url(#cmp-${g.id}-${i})`} />
+                            {/if}
+                          </svg>
+                        {/each}
+                      </span>
+                    </td>
+                  {/each}
+                </tr>
               </tbody>
             </table>
           </div>
@@ -218,7 +243,7 @@
       {:else}
         <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
           <table>
-            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>.</caption>
+            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>. Score is a spec score from dataset fields, not a review. <a href="/how-we-test/#scores">How we compute it</a>.</caption>
             <thead>
               <tr>
                 <th scope="col">Grinder</th>
@@ -228,6 +253,7 @@
                 <th scope="col">Espresso µm</th>
                 <th scope="col">Filter µm</th>
                 <th scope="col">Coarse µm</th>
+                <th scope="col">Score<span class="meta">not a review</span></th>
                 <th scope="col"><span class="visually-hidden">Compare</span></th>
               </tr>
             </thead>
@@ -255,6 +281,22 @@
                   <td>{um(g.espresso_um)}</td>
                   <td>{um(g.filter_um)}</td>
                   <td>{um(g.coarse_um)}</td>
+                  <td>
+                    <span class="cup-score" role="img" aria-label={`Overall spec score: ${scoreFor(g, grinders).overall} of 5`} title="Spec score — see how we test">
+                      {#each cupFills(scoreFor(g, grinders).overall) as f, i (i)}
+                        <svg viewBox="0 0 24 24" width="14" height="14" class="cup" aria-hidden="true">
+                          {#if f > 0}
+                            <clipPath id={`res-${g.id}-${i}`} clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width={24 * f} height="24" /></clipPath>
+                          {/if}
+                          <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
+                          <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
+                          {#if f > 0}
+                            <path class="cup-fill" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" clip-path={`url(#res-${g.id}-${i})`} />
+                          {/if}
+                        </svg>
+                      {/each}
+                    </span>
+                  </td>
                   <td>
                     <button type="button" class="cmp" aria-pressed={compare.includes(g.id)}
                       disabled={!compare.includes(g.id) && compare.length >= 3}
@@ -424,5 +466,25 @@
   }
   .empty {
     text-align: center;
+  }
+  .cup-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+  .cup {
+    flex: none;
+  }
+  .cup-outline,
+  .cup-handle {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cup-fill {
+    fill: var(--terracotta);
+    stroke: none;
   }
 </style>

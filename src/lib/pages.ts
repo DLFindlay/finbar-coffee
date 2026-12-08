@@ -423,7 +423,7 @@ export const PAGES: PageMeta[] = [
     STAGE.hoffmannClever,
     'Hoffmann’s water-first Clever Dripper technique: 15 g to 250 g, a 2-minute steep and a fast drawdown.',
   ),
-  { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
+  { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: '2026-12-08' },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },
   {
     path: '/authors/',

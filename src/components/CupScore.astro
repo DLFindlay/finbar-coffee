@@ -1,0 +1,61 @@
+---
+/**
+ * Renders a 0-5 spec score (grinder-scores.ts) as filled coffee-cup icons, in half-cup steps.
+ * This is a spec score, not a star rating or review -- see grinder-scores.ts's header comment and
+ * how-we-test.astro#scores for why. `uid` must be unique on the page (e.g. `${grinderId}-coverage`)
+ * so each cup's clip path doesn't collide with another instance's.
+ */
+import { cupFills } from '../lib/cup-fills';
+
+interface Props {
+  score: number;
+  label: string;
+  uid: string;
+  size?: number;
+}
+const { score, label, uid, size = 18 } = Astro.props;
+const fills = cupFills(score);
+---
+<span class="cup-score" role="img" aria-label={label} title={label}>
+  {fills.map((f, i) => (
+    <svg viewBox="0 0 24 24" width={size} height={size} class="cup" aria-hidden="true">
+      {f > 0 && (
+        <clipPath id={`${uid}-${i}`} clipPathUnits="userSpaceOnUse">
+          <rect x="0" y="0" width={24 * f} height="24" />
+        </clipPath>
+      )}
+      <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
+      <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
+      {f > 0 && (
+        <path
+          class="cup-fill"
+          d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z"
+          clip-path={`url(#${uid}-${i})`}
+        />
+      )}
+    </svg>
+  ))}
+</span>
+
+<style>
+  .cup-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+  .cup {
+    flex: none;
+  }
+  .cup-outline,
+  .cup-handle {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cup-fill {
+    fill: var(--terracotta);
+    stroke: none;
+  }
+</style>

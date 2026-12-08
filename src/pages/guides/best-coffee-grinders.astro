@@ -65,14 +65,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
   <h3>Grinders that can handle espresso</h3>
   <RegionSwitch />
-  <GrinderTable buy list={espresso} caption="Grinders with an espresso range in our dataset, cheapest first." />
+  <GrinderTable buy scores list={espresso} caption="Grinders with an espresso range in our dataset, cheapest first." />
 
   <h3>Filter-focused grinders</h3>
   <p>
     These grinders have no espresso range in our data, usually because their adjustment steps are too coarse to dial a
     shot. That is a fair trade if you never pull one: you are not paying for precision you will not use.
   </p>
-  <GrinderTable buy list={filterOnly} caption="No espresso range listed; cheapest first." />
+  <GrinderTable buy scores list={filterOnly} caption="No espresso range listed; cheapest first." />
 
   <h2>Hand, single-dose or hopper?</h2>
   <p>
@@ -83,14 +83,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   </p>
 
   <h3>Hand grinders</h3>
-  <GrinderTable buy list={hand} />
+  <GrinderTable buy scores list={hand} />
 
   <h3>Single-dose electric grinders</h3>
   <p>
     Single-dose grinders are designed to be loaded with one weighed dose at a time and to leave very little coffee
     behind. They suit people who switch beans often or brew both espresso and filter.
   </p>
-  <GrinderTable buy list={singleDose} />
+  <GrinderTable buy scores list={singleDose} />
 
   <h3>Hopper electric grinders</h3>
   <p>
@@ -98,7 +98,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     retention: some ground coffee stays in the chute and comes out stale in the next dose, so purge a few grams after
     changing the setting.
   </p>
-  <GrinderTable buy list={hopper} />
+  <GrinderTable buy scores list={hopper} />
 
   <StockImage
     photo="guides/electric-grinder"
@@ -110,7 +110,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     This is the most crowded bracket and where most people should start. Below it, electric grinders tend to cut
     corners on burr quality, so a hand grinder is usually the better buy at the very bottom of the market.
   </p>
-  <GrinderTable buy list={under200} />
+  <GrinderTable buy scores list={under200} />
   {isLive('/cost-per-cup-calculator/') && (
     <p>
       Weighing a grinder against what you spend on beans? The <a href="/cost-per-cup-calculator/">cost per cup

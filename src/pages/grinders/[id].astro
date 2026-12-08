@@ -18,6 +18,8 @@ import { reaches, similar } from '../../lib/grinder-ranges';
 import { grinderHref, isLive } from '../../lib/pages';
 import { hasOffers, offersFor } from '../../lib/affiliate';
 import { faqSchema, grinderProduct } from '../../lib/schema';
+import CupScore from '../../components/CupScore.astro';
+import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
 
 export function getStaticPaths() {
   return grinders.map((g) => ({ params: { id: g.id }, props: { g } }));
@@ -62,6 +64,7 @@ const rangeText = (r: NonNullable<Grinder['espresso_um']>) => `${r.min}–${r.ma
 const offers = offersFor(g.id);
 const alternatives = similar(g, grinders);
 const chartLive = isLive('/grind-size-chart/');
+const scores = scoreFor(g, grinders);
 
 const summary = `The ${name} is a ${CATEGORY[g.category]} with ${g.burr_size_mm} mm ${g.burr_type} burrs and ${ADJUST[g.adjustment_type].split(',')[0].split(':')[0]}. Our dataset lists it at ${price} (price checked ${fmtDate(g.price_checked)}). Its grind ranges reach ${reached.length} of the ${BREW_METHODS.length} brew-method targets on our grind size chart${reached.length ? `: ${list(reached.map(methodName))}` : ''}.`;
 
@@ -164,6 +167,29 @@ const faq = [
     </>
   )}
 
+  <h2 id="scores">Spec scores</h2>
+  <p>
+    A 0–5 score on three dataset fields, not a review: we haven’t bench-tested the {name}, so these aren’t a
+    taste or build-quality rating. <a href="/how-we-test/#scores">How we compute them</a>.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} spec scores (scrolls sideways on small screens)`}>
+    <table>
+      <thead><tr><th scope="col">Criteria</th><th scope="col">Score</th></tr></thead>
+      <tbody>
+        {SCORE_CRITERIA.map((c) => (
+          <tr>
+            <th scope="row">{c.label}<span class="sc-blurb">{c.blurb}</span></th>
+            <td><CupScore score={scores[c.id]} uid={`${g.id}-${c.id}`} label={`${c.label}: ${scores[c.id]} of 5`} /></td>
+          </tr>
+        ))}
+        <tr class="sc-overall">
+          <th scope="row">Overall</th>
+          <td><CupScore score={scores.overall} uid={`${g.id}-overall`} label={`Overall: ${scores.overall} of 5`} /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2>Price</h2>
   <p>
     {price}, checked {fmtDate(g.price_checked)}{offers.uk?.price ? `. UK price we found: ${offers.uk.price}` : ''}{offers.eu?.price ? `. EU price: ${offers.eu.price}` : ''}.
@@ -201,4 +227,6 @@ const faq = [
   .gp-note { margin: 0 0 1rem; padding: 0.75rem 1rem; border-left: 3px solid var(--terracotta); background: var(--oat); }
   .gp-note p { margin: 0; }
   .gp-alt li { margin: 0.25rem 0; }
+  .sc-blurb { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; max-width: 28rem; }
+  .sc-overall th { font-weight: 700; }
 </style>

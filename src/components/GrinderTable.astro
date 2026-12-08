@@ -2,17 +2,27 @@
 import { grinderHref } from '../lib/pages';
 /** Static (zero-JS) grinder table for articles. Always fed from lib/grinders, never hand-typed. */
 import type { Grinder } from '../lib/grinder-schema';
-import { displayName, iconFor } from '../lib/grinders';
+import { grinders as allGrinders, displayName, iconFor } from '../lib/grinders';
 import { hasOffers, offersFor } from '../lib/affiliate';
 import AffiliateLink from './AffiliateLink.astro';
+import CupScore from './CupScore.astro';
+import { scoreFor } from '../lib/grinder-scores';
 interface Props {
   list: Grinder[];
   caption?: string;
   empty?: string;
   /** Add a "Where to buy" column of region-aware retailer links (pair with one <RegionSwitch /> on the page). */
   buy?: boolean;
+  /** Add an overall spec-score column (grinder-scores.ts) — a 0-5 cup rating from dataset fields, not a review. */
+  scores?: boolean;
 }
-const { list, caption, empty = 'No grinders in the current dataset match this group yet.', buy = false } = Astro.props;
+const {
+  list,
+  caption,
+  empty = 'No grinders in the current dataset match this group yet.',
+  buy = false,
+  scores = false,
+} = Astro.props;
 const showBuy = buy && list.some((g) => hasOffers(g.id));
 /**
  * UK and EU retail prices (manually checked, from data/affiliate-links.json), shown alongside the
@@ -54,6 +64,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
           <th scope="col">Espresso µm</th>
           <th scope="col">Filter µm</th>
           <th scope="col">Coarse µm</th>
+          {scores && <th scope="col">Score<span class="gt-score-note">spec score, not a review</span></th>}
           {showBuy && <th scope="col">Where to buy</th>}
         </tr>
       </thead>
@@ -69,12 +80,28 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
             <td>{um(g.espresso_um)}</td>
             <td>{um(g.filter_um)}</td>
             <td>{um(g.coarse_um)}</td>
+            {scores && (
+              <td>
+                <CupScore
+                  score={scoreFor(g, allGrinders).overall}
+                  uid={`gt-${g.id}`}
+                  label={`Overall spec score: ${scoreFor(g, allGrinders).overall} of 5`}
+                  size={14}
+                />
+              </td>
+            )}
             {showBuy && <td class="gt-buy">{hasOffers(g.id) ? <AffiliateLink product={g.id} /> : <span aria-label="No store link yet">—</span>}</td>}
           </tr>
         ))}
       </tbody>
     </table>
   </div>
+)}
+{scores && list.length > 0 && (
+  <p class="small muted gt-score-foot">
+    Score is a 0–5 spec score computed from dataset fields (grind range coverage, adjustment mechanism, burr size) —
+    not a hands-on review. <a href="/how-we-test/#scores">How we compute it</a>.
+  </p>
 )}
 
 <style>
@@ -90,6 +117,16 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
   }
   .gt-buy {
     white-space: nowrap;
+  }
+  .gt-score-note {
+    display: block;
+    font-weight: 400;
+    text-transform: none;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .gt-score-foot {
+    margin-top: 0.5rem;
   }
   @media (pointer: coarse) {
     .gt-buy :global(.aff) {
