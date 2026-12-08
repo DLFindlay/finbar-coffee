@@ -19,6 +19,8 @@ export const STOCK_SLOTS = {
   'brew-methods/aeropress': 'An AeroPress brewing coffee',
   'brew-methods/moka-pot': 'A stovetop moka pot',
   'brew-methods/french-press': 'A French press of coffee',
+  'brew-methods/drip': 'An automatic drip coffee machine brewing into a carafe',
+  'brew-methods/cold-brew': 'Cold brew coffee concentrate steeping or being poured over ice',
   'guides/hand-grinder': 'A manual hand coffee grinder on a wooden table, with a pour-over dripper in the background',
   'guides/electric-grinder': 'A professional electric espresso grinder with a bean hopper, on a café counter',
   'guides/ground-coffee-texture': 'An extreme close-up of ground coffee, showing the texture and particle size',

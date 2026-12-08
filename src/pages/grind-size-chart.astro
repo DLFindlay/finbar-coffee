@@ -1,7 +1,6 @@
 ---
 import StockImage from '../components/StockImage.astro';
-import { stockImage } from '../lib/stock';
-import { METHOD_BY_ID } from '../lib/brew-methods';
+import { stockImage, type StockSlot } from '../lib/stock';
 import Article from '../layouts/Article.astro';
 import GrindChart from '../components/GrindChart.svelte';
 import GrindConverter from '../components/GrindConverter.svelte';
@@ -10,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { grinders, datasetModified } from '../lib/grinders';
 import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../lib/schema';
+import { BREW_METHODS } from '../lib/brew-methods';
 
 const title = 'Grind size chart for every brew method';
 const description =
@@ -33,7 +33,15 @@ const faq = [
     a: 'Every grinder makes a spread of particle sizes, not one size, and no grinder maker publishes laboratory micron figures at this resolution. The ranges here are rough targets to orient you. <a href="/how-we-test/#microns">How we arrive at them</a>.',
   },
 ];
-const methodPhotos = (['brew-methods/moka-pot', 'brew-methods/aeropress', 'brew-methods/french-press'] as const).filter((s) => stockImage(s));
+/** One photo slot per brew method, in BREW_METHODS order. 'pour-over' uses the v60 photo (our only
+ * pour-over dripper shot); every other id matches its slot name directly. Methods with no committed
+ * photo yet (currently drip, cold-brew) are simply left out -- see stockImage()'s own graceful-miss
+ * behaviour and README.md's Images section for how to add one. */
+const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
+const methodPhotos = BREW_METHODS.map((m) => ({
+  method: m,
+  slot: SLOT_OVERRIDE[m.id] ?? (`brew-methods/${m.id}` as StockSlot),
+})).filter((p) => stockImage(p.slot));
 ---
 <Article
   title={title}
@@ -81,9 +89,11 @@ const methodPhotos = (['brew-methods/moka-pot', 'brew-methods/aeropress', 'brew-
   </div>
 
   {methodPhotos.length > 0 && (
-    <div class="photo-row">
-      {methodPhotos.map((slot) => (
-        <StockImage photo={slot} sizes="(min-width: 48rem) 16rem, 100vw" caption={METHOD_BY_ID[slot.split('/')[1]]?.name} />
+    <div class="photo-row" tabindex="0" aria-label="Brew methods, scroll to see more">
+      {methodPhotos.map((p) => (
+        <div class="photo-row__item">
+          <StockImage photo={p.slot} sizes="(min-width: 48rem) 16rem, 60vw" caption={p.method.name} class="photo-row__img" />
+        </div>
       ))}
     </div>
   )}
@@ -139,7 +149,68 @@ const methodPhotos = (['brew-methods/moka-pot', 'brew-methods/aeropress', 'brew-
 </Article>
 
 <style>
-  .photo-row { display: grid; gap: 0 1rem; }
-  @media (min-width: 48rem) { .photo-row { grid-template-columns: repeat(3, 1fr); } }
-  .photo-row :global(img) { aspect-ratio: 1; object-fit: cover; }
+  /* Horizontal drag/scroll carousel so every brew method fits regardless of count --
+     see the .table-scroll pattern in global.css for the same edge-fade technique. */
+  .photo-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.1rem 0.75rem;
+    margin: 0 -0.1rem;
+    cursor: grab;
+    background:
+      linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(43 29 22 / 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(43 29 22 / 0.18), transparent) right / 0.6rem 100% no-repeat scroll,
+      var(--white);
+  }
+  .photo-row:active { cursor: grabbing; }
+  .photo-row:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  .photo-row__item {
+    flex: 0 0 auto;
+    width: 12rem;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .photo-row__item { width: 15rem; }
+  }
 </style>
+<style>
+  /* .photo-row__img is a class passed as a prop into StockImage.astro, which renders it onto
+     a <figure> in StockImage's own component scope -- not this page's. Per CLAUDE.md's Astro
+     scoped-CSS gotcha, that selector must be :global() on both sides or it silently matches
+     nothing. */
+  :global(.photo-row__img) { margin: 0 !important; }
+  :global(.photo-row__img img) { aspect-ratio: 1; object-fit: cover; }
+</style>
+
+<script>
+  // Small drag-to-scroll enhancement for desktop mouse users; touch/trackpad scrolling
+  // already works natively via overflow-x: auto above.
+  function enableDragScroll(el: HTMLElement) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    el.addEventListener('pointerdown', (e) => {
+      isDown = true;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      el.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    const stop = () => { isDown = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    el.addEventListener('pointerleave', stop);
+  }
+  document.querySelectorAll<HTMLElement>('.photo-row').forEach(enableDragScroll);
+</script>
