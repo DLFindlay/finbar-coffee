@@ -21,8 +21,9 @@ const oz = (g: number) => Math.round((g / 28.3495) * 10) / 10;
 const flOz = (g: number) => Math.round((g / 29.5735) * 10) / 10;
 const CHECKED = r.checked ?? '2026-12-07';
 
-const hero =
-  r.calcMethod === 'aeropress'
+const hero = r.noHero
+  ? { img: undefined, alt: '' }
+  : r.calcMethod === 'aeropress'
     ? { img: stockImage('brew-methods/aeropress'), alt: 'An AeroPress brewing coffee into a cup' }
     : r.calcMethod === 'french-press'
       ? { img: stockImage('brew-methods/french-press'), alt: 'A French press of coffee on a table' }
@@ -41,6 +42,8 @@ const hoffAP = r.path === '/recipes/james-hoffmann-aeropress/';
 const hoffFP = r.path === '/recipes/james-hoffmann-french-press/';
 const rao = r.path === '/recipes/scott-rao-pour-over/';
 const hoffMoka = r.path === '/recipes/james-hoffmann-moka-pot/';
+const winton = r.path === '/recipes/matt-winton-five-pour-v60/';
+const clever = r.path === '/recipes/james-hoffmann-clever-dripper/';
 
 const faqByPath: Record<string, { q: string; a: string }[]> = {
   '/recipes/tetsu-kasuya-4-6-method/': [
@@ -95,6 +98,34 @@ const faqByPath: Record<string, { q: string; a: string }[]> = {
     {
       q: 'Is this the same as Rao’s older V60 video?',
       a: 'No. His 2017 V60 video used a different pouring pattern, and his blog now labels that one as old, pointing to this updated technique.',
+    },
+  ],
+  '/recipes/matt-winton-five-pour-v60/': [
+    {
+      q: 'What ratio does Matt Winton use?',
+      a: '1:15: 20 g of coffee to 300 g of water, split into five pours of 60 g each.',
+    },
+    {
+      q: 'How do I scale the five-pour method?',
+      a: 'Winton says to divide the total water by five and pour that amount each time. For 15 g of coffee at the same 1:15 ratio, that is 225 g of water in five pours of 45 g.',
+    },
+    {
+      q: 'When do you make each pour?',
+      a: 'The second pour comes about 30 seconds after the first. After that there are no fixed times: you make each pour once the water has drained down and the dripper is just dripping.',
+    },
+  ],
+  '/recipes/james-hoffmann-clever-dripper/': [
+    {
+      q: 'Why does Hoffmann put the water in the Clever Dripper before the coffee?',
+      a: 'He credits the idea to Workshop Coffee in London: adding water first and coffee second makes the drawdown much faster, up to twice as fast, because adding coffee first seems to clog the paper filter.',
+    },
+    {
+      q: 'What ratio does Hoffmann use for the Clever Dripper?',
+      a: 'He says he used to recommend 75 g per litre for immersion but now enjoys closer to 60 to 65 g per litre. The demo is 15 g to 250 g, which is 60 g per litre.',
+    },
+    {
+      q: 'Does Hoffmann use the Clever Dripper lid?',
+      a: 'No. He says he found no benefit to it in testing.',
     },
   ],
   '/recipes/james-hoffmann-moka-pot/': [
@@ -281,6 +312,46 @@ const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `
       <p>
         Rao gives the grind as a setting on his own grinder, which won’t translate to yours. Start at a medium-fine
         pour-over grind using our <a href="/grind-size-chart/">grind size chart</a>, and adjust by taste.
+      </p>
+    </>
+  )}
+
+  {winton && (
+    <>
+      <h2>Adjusting it</h2>
+      <p>
+        Winton tunes the recipe by grind and by how much water ends up in the cup:
+      </p>
+      <ul>
+        <li>
+          <strong>Grind.</strong> If the brew runs long and tastes dry or bitter, go coarser so it flows faster. If it
+          runs fast and tastes hollow, sharp or sour, go finer.
+        </li>
+        <li>
+          <strong>Pour weights.</strong> Being a little over or under 60 g a pour is fine. A little over 300 g in total
+          makes a weaker cup; a little under makes it stronger and possibly more acidic.
+        </li>
+        <li>
+          <strong>Scaling.</strong> Divide your total water by five and pour that each time.
+        </li>
+      </ul>
+    </>
+  )}
+
+  {clever && (
+    <>
+      <h2>Why water first</h2>
+      <p>
+        Hoffmann credits this to Workshop Coffee in London. Putting the water in before the coffee makes the drawdown
+        much quicker, he says up to twice as fast, because coffee first seems to clog the paper. He also tried half the
+        water, then the coffee, then the rest: faster than coffee first, but slower than water first, with no
+        difference in taste.
+      </p>
+      <p>
+        The first liquid out looks weak. That’s water that sat outside the paper and didn’t take part in the brew;
+        he accepts it rather than pushing the paper down. Timing is forgiving: he says steeping 30 seconds to 2 minutes
+        longer still gives a good cup, though he sees no benefit beyond 2 minutes. If the cup tastes hollow, grind
+        finer; if it turns harsh and bitter, back off a little coarser.
       </p>
     </>
   )}

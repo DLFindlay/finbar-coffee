@@ -52,6 +52,8 @@ export const STAGE = {
   raoPourOver: '2026-12-31',
   mokaHowItWorks: '2027-01-04',
   hoffmannMoka: '2027-01-07',
+  wintonV60: '2027-01-11',
+  hoffmannClever: '2027-01-14',
   grinderQuiz: '2026-12-10', // Day 4
 } as const;
 
@@ -291,6 +293,20 @@ export const PAGES: PageMeta[] = [
     'Hoffmann moka pot',
     STAGE.hoffmannMoka,
     'Hoffmann’s moka technique: boiling water in the base, a full basket, gentle heat, and stop at the first sputter.',
+  ),
+  recipe(
+    '/recipes/matt-winton-five-pour-v60/',
+    'Matt Winton’s five-pour V60 recipe, step by step',
+    'Winton five-pour V60',
+    STAGE.wintonV60,
+    'The 2021 World Brewers Cup champion’s V60 recipe: 20 g to 300 g in five equal pours of 60 g.',
+  ),
+  recipe(
+    '/recipes/james-hoffmann-clever-dripper/',
+    'James Hoffmann’s Clever Dripper recipe, step by step',
+    'Hoffmann Clever Dripper',
+    STAGE.hoffmannClever,
+    'Hoffmann’s water-first Clever Dripper technique: 15 g to 250 g, a 2-minute steep and a fast drawdown.',
   ),
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },

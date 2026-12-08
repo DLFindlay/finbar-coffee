@@ -1020,3 +1020,19 @@ The Netlify account moved to the credit-based **Personal plan ($9/month, 1,000 c
 **What this does *not* mean:** pushing commits to the production branch itself doesn't appear to cost anything directly — deploys on this project are triggered via the build hook (cron or a manual "Trigger deploy"), not automatically on every git push (confirmed: the live deploy as of this writing is still running an older commit than several that have been pushed since, with no new deploy having fired in between). So there's no need to hold back individual commits for fear of each one triggering a build — the actual lever is how often *deploys* (the cron, or a manual trigger) fire, not how often we push.
 
 **Practical rule going forward:** let routine work (price updates, content, strategy docs) just get pushed as it's done — it's free until something actually deploys. Don't manually trigger an extra "Trigger deploy" in the Netlify dashboard or re-run the GitHub Action between the twice-weekly cron runs unless something is actually time-sensitive (e.g. AdSense verification waiting on a live `ads.txt`); batching several days' or multiple sessions' commits into one deploy is exactly right and already how the twice-weekly cron behaves. Once there's real traffic, revisit bandwidth (image sizes/compression) as the next thing likely to matter — not deploy frequency.
+
+## Decision log: content clusters, second pass (2026-12-08)
+
+Research access on 2026-12-08: the container reaches no outside host (every request fails at the proxy, including WebFetch), and Firecrawl's daily allowance was used up as soon as it reset at 10:50 UTC (next reset 2026-12-09 10:50 UTC). YouTube transcripts through vidIQ still work, so this pass adds only recipes whose primary source is a video.
+
+| Live | URL | Author | Primary source |
+|---|---|---|---|
+| 2027-01-07 | `/recipes/james-hoffmann-moka-pot/` | Anya | Hoffmann, “The Ultimate Moka Pot Technique (Episode #3)”, 2022-01-28 |
+| 2027-01-11 | `/recipes/matt-winton-five-pour-v60/` | Anya | Hario Official Channel, “V60 Five-Pour Recipe - Matt Winton”, 2022-09-23 |
+| 2027-01-14 | `/recipes/james-hoffmann-clever-dripper/` | Anya | Hoffmann, “The Ultimate Clever Dripper Technique”, 2020-12-03 |
+
+- **Live dates sit on cron days.** Every staged date from 2026-12-14 onward falls on a Monday or Thursday, so a page appears on the rebuild of its own date rather than up to three days later. The half-life calculator moved from 2026-12-15 to 2026-12-14 for this reason (owner request).
+- **Recipes without clock times get no timer.** The template only shows the brew-along timer when a step carries an m:ss time from the creator. Hoffmann’s moka method is judged by sound and flow, not the clock, so its steps are labelled (Heat, Flow, Finish) instead.
+- **The “checked” note no longer names an author.** It said Anya checked every number; she reviews after publication, so it now says when the numbers were checked against the original. Each recipe can carry its own `checked` date.
+- **Not built, and why:** Hoffmann’s Chemex video only describes changes from his V60 method rather than a full recipe, so filling it in would mean writing steps he didn’t give. Chemex’s own brew guide is on chemexcoffeemaker.com (blocked). His “Making Cappuccino/Latte/Flat White at Home” video explicitly declines to define the drinks, so it can’t source the glossary.
+- **Still blocked:** the moka size guide, gasket guide and model comparison (they need bialetti.com, alessi.com, legnoart.com and Pezzetti’s site) and the drinks glossary (it needs britannica.com, ich.unesco.org, theguardian.com, wcc.coffee and the INEI document). Web search summaries disagree on basic figures (for example the 6-cup Moka Express boiler is given as both 250 ml and 270 ml across Bialetti’s own regional pages), so we don’t publish from them.

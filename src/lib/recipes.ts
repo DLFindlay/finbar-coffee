@@ -31,6 +31,8 @@ export interface Recipe {
   /** ISO 8601 duration for HowTo schema, only when the creator states a time. */
   isoTime?: string;
   steps: RecipeStep[];
+  /** Set when no stock photo matches the brewer (the template would otherwise use the method's photo). */
+  noHero?: boolean;
   /** Date every number was checked against the original, when not 2026-12-07. */
   checked?: string;
   /** Pre-filled ratio calculator link: method id from brew-methods.ts. */
@@ -222,6 +224,64 @@ export const RECIPES: Recipe[] = [
     ],
     checked: '2026-12-08',
     calcMethod: 'moka-pot',
+  },
+  {
+    path: '/recipes/matt-winton-five-pour-v60/',
+    name: 'Matt Winton’s five-pour V60',
+    creator: 'Matt Winton',
+    creatorNote: 'Winner of the 2021 World Brewers Cup. He demonstrates this, the recipe he says won him the title, on Hario’s official channel.',
+    brewer: 'Hario V60 (he uses the metal 01 dripper; he says the 02 size works too)',
+    original: {
+      title: '[HARIO] V60 Five-Pour Recipe - Matt Winton (World Brewers Cup Champion)',
+      url: 'https://www.youtube.com/watch?v=YIC-2nFQ7vM',
+      date: '2022-09-23',
+      kind: 'Video',
+    },
+    doseG: 20,
+    waterG: 300,
+    temp: '93°C (199°F). At home, bring the kettle to the boil and wait 30 seconds to a minute. He leaves the kettle off its base so the later pours are a little cooler',
+    grind: 'About 12 clicks on a Hario hand grinder; much coarser than espresso so each pour drains through quickly',
+    time: 'about 3:30 (he says a light washed Ethiopian can take a little longer)',
+    isoTime: 'PT3M30S',
+    steps: [
+      { at: 'Before', text: 'Fold the paper filter along its seam, open it into a cone, put it in the V60 and rinse it. With a metal or plastic dripper the rinse water can be hot or cold; preheat a porcelain one with hot water. Discard the rinse water.' },
+      { at: 'Before', text: 'Add 20 g of coffee and make sure the bed is flat.' },
+      { at: '0:00', text: 'Start the timer and pour 60 g, starting in the middle and then circling out so all the coffee is wet.' },
+      { at: '0:30', text: 'After about 30 seconds, pour up to 120 g, in the centre first and then around the sides.' },
+      { at: 'Then', text: 'Each time the water has drained down to a drip, pour the next 60 g: to 180 g, then to 240 g.' },
+      { at: 'Then', text: 'When it has drained again, make the last pour, up to 300 g.' },
+      { at: '3:30', text: 'Around here the brew should be nearly done. Take the dripper off once it’s mostly finished; he says the last drips taste a little bitter anyway.' },
+    ],
+    checked: '2026-12-08',
+    calcMethod: 'pour-over',
+  },
+  {
+    path: '/recipes/james-hoffmann-clever-dripper/',
+    name: 'James Hoffmann’s Clever Dripper technique',
+    creator: 'James Hoffmann',
+    creatorNote: 'Winner of the 2007 World Barista Championship and author of The World Atlas of Coffee.',
+    brewer: 'Clever Coffee Dripper (large size, with size 4 Melitta-style paper filters)',
+    original: {
+      title: 'The Ultimate Clever Dripper Technique',
+      url: 'https://www.youtube.com/watch?v=RpOdennxP24',
+      date: '2020-12-03',
+      kind: 'Video',
+    },
+    doseG: 15,
+    waterG: 250,
+    temp: 'Straight off the boil',
+    grind: 'Medium-fine; finer than most people use for immersion, close to what he uses for a 2-cup V60',
+    time: 'not stated as a total; 2 minutes steeping, about 30 seconds settling, then a drawdown of roughly 45 seconds to 1:15',
+    steps: [
+      { at: 'Before', text: 'Fold the paper along its seams, put it in the brewer and rinse it with hot water (hot tap water is fine). Grind the coffee but don’t add it yet.' },
+      { at: '0:00', text: 'Pour in all 250 g of water straight off the boil, then add the coffee as quickly as you can and stir just enough that no dry pockets are left. He doesn’t use the lid.' },
+      { at: '2:00', text: 'Break the crust: give the brewer a little shake, or a gentle stir, so the coffee falls to the bottom.' },
+      { at: '2:30', text: 'After about 30 seconds of settling, put the Clever on your mug or carafe to start the drawdown.' },
+      { at: 'Then', text: 'Let it drain to a flat bed. With a good grinder it takes him about 45 seconds; with a Wilfa Uniform, about a minute to 1:15. Don’t push the paper down into the bottom of the brewer.' },
+    ],
+    noHero: true,
+    checked: '2026-12-08',
+    calcMethod: 'pour-over',
   },
 ];
 
