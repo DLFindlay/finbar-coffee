@@ -1332,3 +1332,7 @@ instruction to split rather than batch these as one giant piece.
 - **Diagram:** `RoastTimelineDiagram.astro`, a vertical timeline (start → first crack → end), SVG, wrapped in `DiagramFigure`, sourced to Münchow et al. (2020).
 - **Cross-links:** parts 1 and 2's `related` arrays now point to this page in place of `/coffee-ratio-calculator/` and `/grind-size-chart/` respectively; this page's own `related` points back to parts 1 and 2 plus `/guides/what-is-espresso/`.
 - **Next in the series:** processing-methods terms, once a primary or peer-reviewed source for washed/natural/honey terminology turns up.
+- **Hero image is pending (2026-12-08).**
+  - A Canva illustration exists, Canva media MAHdJukto6Y, but neither session could download the full-size file: canva.com is unreachable from both containers.
+  - The page ships with text and chart only. It picks the hero up automatically from `src/assets/stock/articles/coffee-statistics-hero.jpg` once that file is added.
+  - If Canva stays unreachable, the fallback is Pexels or Pixabay via Chrome and the device bridge.

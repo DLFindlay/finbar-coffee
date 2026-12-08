@@ -1,4 +1,5 @@
 ---
+import SupportLink from '../../components/SupportLink.astro';
 import Base from '../../layouts/Base.astro';
 import { isLive, LIVE_GRINDER_IDS } from '../../lib/pages';
 import GrinderFilter from '../../components/GrinderFilter.svelte';
@@ -79,6 +80,7 @@ const fmt = (d?: string) =>
         <a href="/submit/">tell us about a grinder we are missing</a>.
       </p>
       <PageFeedback />
+      <SupportLink />
     </div>
     <RelatedLinks path="/grinders/" />
   </div>

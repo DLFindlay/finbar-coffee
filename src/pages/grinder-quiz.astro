@@ -1,4 +1,5 @@
 ---
+import SupportLink from '../components/SupportLink.astro';
 import { LIVE_GRINDER_IDS } from '../lib/pages';
 import Base from '../layouts/Base.astro';
 import ArticleHero from '../components/ArticleHero.astro';
@@ -90,6 +91,7 @@ const faq = [
       </p>
       <Faq items={faq} />
       <PageFeedback />
+      <SupportLink />
     </div>
     <RelatedLinks path={path} />
   </div>
