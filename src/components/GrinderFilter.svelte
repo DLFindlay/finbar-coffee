@@ -504,6 +504,10 @@
     background: color-mix(in srgb, var(--terracotta) 12%, transparent);
     transition: background 1.5s ease-out 1.5s;
   }
+  .table-scroll tbody tr:target th:first-child {
+    background: color-mix(in srgb, var(--terracotta) 12%, var(--white));
+    transition: background 1.5s ease-out 1.5s;
+  }
   td .meta {
     white-space: nowrap;
   }

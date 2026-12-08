@@ -72,7 +72,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
       <tbody>
         {list.map((g) => (
           <tr>
-            <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={grinderHref(g.id)}>{displayName(g)}</a></th>
+            <th scope="row" class="gt-name"><span class="gt-name__in"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={grinderHref(g.id)}>{displayName(g)}</a></span></th>
             <td>{money(g)}</td>
             {showUkPrice && <td>{ukPrice(g) ?? '—'}</td>}
             {showEuPrice && <td>{euPrice(g) ?? '—'}</td>}
@@ -117,10 +117,21 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
 
 <style>
   .gt-name {
+    min-width: 13rem;
+  }
+  /* Flex lives on an inner span: a display:flex <th> stops being a table cell, so it no longer
+     fills the row height and scrolled cells show through below the frozen column. */
+  .gt-name__in {
     display: flex;
     gap: 0.5rem;
     align-items: center;
-    min-width: 13rem;
+  }
+  /* The name column is frozen (global.css) on phones, so keep it narrow enough to leave room
+     for the columns scrolling past it; long names wrap instead. */
+  @media (max-width: 40rem) {
+    .gt-name {
+      min-width: 9.5rem;
+    }
   }
   .gt-name img {
     flex: none;
