@@ -109,8 +109,26 @@
   tr.active {
     background: #fbf3ea;
   }
-  tr.active th {
-    box-shadow: inset 4px 0 0 var(--terracotta);
+  /* Freeze the brew-method column so it stays visible while the table scrolls sideways
+     on narrow screens (same pattern as the /grinders/ table in GrinderFilter.svelte). */
+  .table-scroll th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 2px 0 4px -2px rgb(43 29 22 / 0.18);
+  }
+  .table-scroll thead th:first-child {
+    z-index: 3;
+    background: var(--oat-deep);
+  }
+  .table-scroll tbody th:first-child {
+    background: var(--white);
+  }
+  .table-scroll tr.active th:first-child {
+    background: #fbf3ea;
+    box-shadow:
+      inset 4px 0 0 var(--terracotta),
+      2px 0 4px -2px rgb(43 29 22 / 0.18);
   }
   .row-btn {
     background: none;
