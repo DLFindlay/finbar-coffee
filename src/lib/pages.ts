@@ -92,6 +92,16 @@ export const STAGE = {
   bestGrinderAeropress: '2027-01-06', // keyword-gap
   diagnosticPourOver: '2027-01-08', // keyword-gap: pour-over-specific troubleshooting cluster
   diagnosticEspresso: '2027-01-09', // keyword-gap: espresso-specific troubleshooting cluster
+
+  // Second keyword-gap research pass (2026-12-08, see STRATEGY.md decision log of the same date):
+  // Google AI-Overview/PAA research (DataForSEO and Firecrawl both credit-exhausted that night, so this
+  // round used the free live-SERP fallback instead). Reserved ahead of each page's own build, same
+  // pattern as the first batch above.
+  rossDropletTechnique: '2027-01-13', // keyword-gap: RDT, cross-links static-in-grounds + burr-replacement-timing
+  espressoPuckPrepWdt: '2027-01-15', // keyword-gap: WDT/puck prep, deeper companion to dial-in-espresso
+  grinderRetentionExplained: '2027-01-19', // keyword-gap: total vs exchange retention, definitional
+  coffeeFreshness151515Rule: '2027-01-21', // keyword-gap: zero new research, synthesis of already-public figures
+  descaleByWaterHardness: '2027-01-23', // keyword-gap: reuses water-hardness.ts dataset, strongest differentiator of this batch
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
