@@ -28,6 +28,10 @@ export function orgSchema() {
     email: SITE.email,
     description: SITE.description,
     contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: SITE.email, url: abs('/submit/') },
+    /* sameAs: links Ahrefs' AI Discoverability check flagged this Organization entity as missing
+       (2026-12-08). Only list profiles that are genuinely ours; add social accounts here once they
+       exist rather than inventing placeholders. */
+    sameAs: [SITE.buyMeACoffee],
     publishingPrinciples: abs('/how-we-test/'),
     correctionsPolicy: abs('/how-we-test/#corrections'),
     ethicsPolicy: abs('/how-we-test/#ai'),
