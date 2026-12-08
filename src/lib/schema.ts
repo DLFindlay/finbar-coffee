@@ -165,21 +165,24 @@ export function howToSchema(o: { name: string; description: string; path: string
   };
 }
 
+/**
+ * Markup for an in-browser tool page (calculator, quiz, grid). Deliberately typed as WebPage, not
+ * WebApplication/SoftwareApplication: Google's structured-data guidelines require an aggregateRating
+ * or review on any SoftwareApplication subtype, and (per grinderProduct's comment above) we don't
+ * fabricate ratings we haven't earned. Semrush's site audit flagged 75 "Software App" items as
+ * invalid for exactly this missing field (2026-12-08) -- the fix is the honest type, not a rating.
+ */
 export function webAppSchema(name: string, path: string, description: string, featureList: string[] = []) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'WebPage',
     '@id': `${abs(path)}#app`,
     name,
     url: abs(path),
     description,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requires JavaScript. Works offline once loaded.',
     isAccessibleForFree: true,
     inLanguage: 'en-US',
-    ...(featureList.length ? { featureList } : {}),
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    ...(featureList.length ? { about: featureList.map((f) => ({ '@type': 'Thing', name: f })) } : {}),
     publisher: { '@id': ORG_ID },
   };
 }

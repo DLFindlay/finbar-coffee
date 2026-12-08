@@ -1,6 +1,8 @@
 ---
 /** "Where next" cards from the page registry: keeps readers moving between tools and guides. */
+import { Image } from 'astro:assets';
 import { PAGE_BY_PATH, isLive } from '../lib/pages';
+import { GUIDE_HERO } from '../lib/guide-photos';
 interface Props {
   path: string;
   heading?: string;
@@ -12,13 +14,21 @@ const items = (PAGE_BY_PATH[path]?.related ?? []).filter((p) => isLive(p)).map((
   <aside class="related" aria-labelledby="related-h">
     <h2 id="related-h">{heading}</h2>
     <ul>
-      {items.map((p) => (
-        <li class="card">
-          <span class="eyebrow">{p.section === 'tool' ? 'Tool' : 'Guide'}</span>
-          <a href={p.path}>{p.title}</a>
-          {p.blurb && <p>{p.blurb}</p>}
-        </li>
-      ))}
+      {items.map((p) => {
+        const hero = GUIDE_HERO[p.path];
+        return (
+          <li class="card">
+            {hero && (
+              <figure class="card__photo">
+                <Image src={hero} alt="" widths={[300, 480]} sizes="(min-width: 48rem) 15rem, 50vw" loading="lazy" />
+              </figure>
+            )}
+            <span class="eyebrow">{p.section === 'tool' ? 'Tool' : 'Guide'}</span>
+            <a href={p.path}>{p.title}</a>
+            {p.blurb && <p>{p.blurb}</p>}
+          </li>
+        );
+      })}
     </ul>
   </aside>
 )}
@@ -35,6 +45,16 @@ const items = (PAGE_BY_PATH[path]?.related ?? []).filter((p) => isLive(p)).map((
   }
   li {
     padding: 1.1rem 1.2rem;
+    overflow: hidden;
+  }
+  .card__photo {
+    margin: -1.1rem -1.2rem 0.75rem;
+  }
+  .card__photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
   }
   .eyebrow {
     display: block;

@@ -7,6 +7,7 @@ import Article from '../layouts/Article.astro';
 import GrindChart from '../components/GrindChart.svelte';
 import GrindConverter from '../components/GrindConverter.svelte';
 import GrindSpectrum from '../components/GrindSpectrum.astro';
+import DiagramFigure from '../components/DiagramFigure.astro';
 import Faq from '../components/Faq.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { grinders, datasetModified } from '../lib/grinders';
@@ -105,7 +106,9 @@ const methodPhotos = BREW_METHODS.map((m) => ({
   <div class="full"><GrindChart client:load grinders={grinders} /></div>
 
   <h2>The grind spectrum at a glance</h2>
-  <GrindSpectrum />
+  <DiagramFigure title="Grind size by brew method" filename="grind-size-chart-spectrum">
+    <GrindSpectrum />
+  </DiagramFigure>
 
   <h2 id="converter">Convert a setting between grinders</h2>
   <p>

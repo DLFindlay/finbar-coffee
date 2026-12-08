@@ -1,0 +1,244 @@
+---
+/**
+ * Wraps a diagram (an inline <svg> passed via the default slot) with the interaction pattern every
+ * diagram on the site should have: tap/click to zoom into a full-size lightbox, plus a Download and
+ * a Share button. Mobile readers can't otherwise see fine diagram detail, zoom with a pinch (SVGs
+ * don't pinch-zoom like a photo), or easily save/forward a diagram they want to keep or post.
+ *
+ * Only wraps true diagrams (charts built from data, not decorative photos) -- GrindSpectrum.astro is
+ * the first. Wrap any future inline-SVG diagram the same way: <DiagramFigure title="..."
+ * filename="some-slug"><MyDiagram /></DiagramFigure>.
+ */
+interface Props {
+  /** Accessible name for the zoom/download/share controls, e.g. "Grind size by brew method". */
+  title: string;
+  /** Used for the downloaded file's name (no extension, no spaces -- becomes "<filename>.png"). */
+  filename: string;
+}
+const { title, filename } = Astro.props;
+const uid = `diagram-${Math.random().toString(36).slice(2, 9)}`;
+---
+<figure class="diagram-figure" data-diagram-root data-filename={filename} data-title={title}>
+  <div
+    class="diagram-figure__zoom-trigger"
+    role="button"
+    tabindex="0"
+    aria-haspopup="dialog"
+    aria-controls={`${uid}-dialog`}
+    aria-label={`Zoom into ${title}`}
+  >
+    <span class="diagram-figure__content"><slot /></span>
+    <span class="diagram-figure__hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tap to zoom
+    </span>
+  </div>
+
+  <div class="diagram-figure__toolbar">
+    <button type="button" class="diagram-figure__btn" data-action="zoom" aria-controls={`${uid}-dialog`}>Zoom</button>
+    <button type="button" class="diagram-figure__btn" data-action="download">Download</button>
+    <button type="button" class="diagram-figure__btn" data-action="share" hidden>Share</button>
+  </div>
+
+  <dialog id={`${uid}-dialog`} class="diagram-figure__dialog" aria-label={title}>
+    <button type="button" class="diagram-figure__close" data-action="close" aria-label="Close">✕</button>
+    <div class="diagram-figure__dialog-content"></div>
+  </dialog>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin: 0;
+    position: relative;
+  }
+  .diagram-figure__zoom-trigger {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+    position: relative;
+  }
+  .diagram-figure__zoom-trigger:focus-visible {
+    outline: 2px solid var(--terracotta, #b5542d);
+    outline-offset: 2px;
+  }
+  .diagram-figure__content :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The "tap to zoom" hint only matters on touch screens, where there's no hover affordance; on a
+     pointer device the cursor:zoom-in above is the cue, and a persistent hint would just be clutter. */
+  .diagram-figure__hint {
+    display: none;
+    align-items: center;
+    gap: 0.3rem;
+    position: absolute;
+    bottom: 0.6rem;
+    right: 0.6rem;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(43, 27, 20, 0.82);
+    color: var(--oat, #f4ede1);
+    font: 600 0.7rem var(--font-sans);
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .diagram-figure__hint {
+      display: inline-flex;
+    }
+  }
+  .diagram-figure__toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .diagram-figure__btn {
+    font: 600 0.8rem var(--font-sans);
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line, #d9ccb8);
+    border-radius: 999px;
+    background: var(--white, #fff);
+    color: var(--espresso, #2b1b14);
+    cursor: pointer;
+  }
+  .diagram-figure__btn:hover {
+    border-color: var(--terracotta, #b5542d);
+    color: var(--terracotta, #b5542d);
+  }
+  .diagram-figure__dialog {
+    position: relative;
+    border: 0;
+    border-radius: 14px;
+    padding: 1rem;
+    max-width: min(92vw, 60rem);
+    max-height: 92vh;
+    background: var(--white, #fff);
+  }
+  .diagram-figure__dialog::backdrop {
+    background: rgba(20, 12, 8, 0.72);
+  }
+  .diagram-figure__dialog-content {
+    overflow: auto;
+    margin-top: 2rem;
+    max-height: calc(92vh - 5rem);
+  }
+  .diagram-figure__dialog-content :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 42rem;
+  }
+  .diagram-figure__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--line, #d9ccb8);
+    background: var(--white, #fff);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+</style>
+
+<script>
+  function initDiagramFigures(root: ParentNode) {
+    root.querySelectorAll<HTMLElement>('[data-diagram-root]').forEach((fig) => {
+      if (fig.dataset.diagramInit) return;
+      fig.dataset.diagramInit = 'true';
+
+      const dialog = fig.querySelector('dialog') as HTMLDialogElement | null;
+      const dialogContent = fig.querySelector('.diagram-figure__dialog-content');
+      const sourceContent = fig.querySelector('.diagram-figure__content');
+      const trigger = fig.querySelector('.diagram-figure__zoom-trigger');
+      const filename = fig.dataset.filename || 'diagram';
+      const title = fig.dataset.title || 'Diagram';
+
+      function openDialog() {
+        if (!dialog || !dialogContent || !sourceContent) return;
+        dialogContent.innerHTML = sourceContent.innerHTML;
+        dialog.showModal();
+      }
+
+      trigger?.addEventListener('click', openDialog);
+      trigger?.addEventListener('keydown', (e) => {
+        const ke = e as KeyboardEvent;
+        if (ke.key === 'Enter' || ke.key === ' ') {
+          ke.preventDefault();
+          openDialog();
+        }
+      });
+      fig.querySelector('[data-action="zoom"]')?.addEventListener('click', openDialog);
+      fig.querySelector('[data-action="close"]')?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (e) => {
+        // Click on the backdrop (the dialog element itself, outside its content box) closes it.
+        if (e.target === dialog) dialog.close();
+      });
+
+      /** Rasterizes the diagram's live SVG to a PNG blob at 2x for crisp downloads/shares. */
+      async function toPngBlob(): Promise<Blob | null> {
+        const svg = sourceContent?.querySelector('svg');
+        if (!svg) return null;
+        const scale = 2;
+        const vb = svg.viewBox.baseVal;
+        const w = (vb && vb.width) || svg.clientWidth || 800;
+        const h = (vb && vb.height) || svg.clientHeight || 400;
+        const serialized = new XMLSerializer().serializeToString(svg);
+        const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(serialized)}`;
+        const img = new Image();
+        const loaded = new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error('svg rasterize failed'));
+        });
+        img.src = svgUrl;
+        await loaded;
+        const canvas = document.createElement('canvas');
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        return new Promise((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'));
+      }
+
+      fig.querySelector('[data-action="download"]')?.addEventListener('click', async () => {
+        const blob = await toPngBlob();
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${filename}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      const shareBtn = fig.querySelector<HTMLButtonElement>('[data-action="share"]');
+      if (shareBtn && navigator.share) {
+        shareBtn.hidden = false;
+        shareBtn.addEventListener('click', async () => {
+          const blob = await toPngBlob();
+          if (!blob) return;
+          const file = new File([blob], `${filename}.png`, { type: 'image/png' });
+          const shareData: ShareData & { files?: File[] } = { title, url: location.href, files: [file] };
+          try {
+            if (navigator.canShare && !navigator.canShare({ files: [file] })) {
+              await navigator.share({ title, url: location.href });
+            } else {
+              await navigator.share(shareData);
+            }
+          } catch {
+            /* user cancelled the share sheet -- nothing to do */
+          }
+        });
+      }
+    });
+  }
+
+  initDiagramFigures(document);
+  document.addEventListener('astro:page-load', () => initDiagramFigures(document));
+</script>

@@ -8,19 +8,28 @@ import coffeeToWaterRatioHero from '../assets/stock/articles/coffee-to-water-rat
 import conicalVsFlatBurrsHero from '../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
 import handGrinderVsElectricHero from '../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 import grindSizeChartHero from '../assets/stock/articles/grind-size-chart-hero.jpg';
+import caffeineCalculatorHero from '../assets/stock/articles/caffeine-calculator-hero.jpg';
+import coffeeRatioCalculatorHero from '../assets/stock/articles/coffee-ratio-calculator-hero.jpg';
+import coldBrewDilutionCalculatorHero from '../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
+import costPerCupCalculatorHero from '../assets/stock/articles/cost-per-cup-calculator-hero.jpg';
+import grindersIndexHero from '../assets/stock/articles/grinders-index-hero.jpg';
+import howWeTestHero from '../assets/stock/articles/how-we-test-hero.jpg';
+import submitHero from '../assets/stock/articles/submit-hero.jpg';
 
 /**
- * One representative photo per guide (by path), shared between the homepage's guide card grid
- * (src/pages/index.astro) and the /guides/ index (src/pages/guides/index.astro) so both use the same
- * image for the same guide.
+ * One representative photo per page (by path): every guide and tool page's own dedicated
+ * AI-illustration hero, keyed by the page's path. Shared by three things that all need the same
+ * "one card, one image" lookup: the homepage's guide card grid (src/pages/index.astro), the
+ * /guides/ index (src/pages/guides/index.astro), and RelatedLinks.astro's "Where to next" cards.
  *
- * Every guide below reuses its own article hero (never another guide's) -- the site rule is one
- * image, one place: no stock photo appears under two different guides/articles. GUIDE_PHOTO is a
- * fallback for a guide with no dedicated hero of its own -- currently empty, since the grind size
- * chart's former real-photo fallback (brew-methods/v60) was replaced with its own AI-illustration
- * hero below, for visual consistency with the rest of the card grid (every other card is an
- * illustration; a real photo stood out). Add a GUIDE_HERO entry once a guide gets its own hero
- * photo, rather than pointing two guides at the same stock slot.
+ * Every page below reuses its own article hero (never another page's) -- the site rule is one
+ * image, one place: no stock photo appears under two different guides/articles/cards. GUIDE_PHOTO
+ * is a fallback for a page with no dedicated hero of its own -- currently empty: every guide/tool
+ * page with a hero has one of its own. A few tool pages (brew-timer, grinder-quiz,
+ * caffeine-half-life-calculator) have no hero yet at all (not a fallback gap, a not-yet-made-one
+ * gap) -- their RelatedLinks cards simply render without an image until one is made for them.
+ * Add a GUIDE_HERO entry once a page gets its own hero photo, rather than pointing two pages at
+ * the same stock slot.
  */
 export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/best-coffee-grinders/': bestCoffeeGrindersHero,
@@ -31,7 +40,14 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/conical-vs-flat-burrs/': conicalVsFlatBurrsHero,
   '/guides/hand-grinder-vs-electric/': handGrinderVsElectricHero,
   '/grind-size-chart/': grindSizeChartHero,
+  '/caffeine-calculator/': caffeineCalculatorHero,
+  '/coffee-ratio-calculator/': coffeeRatioCalculatorHero,
+  '/cold-brew-dilution-calculator/': coldBrewDilutionCalculatorHero,
+  '/cost-per-cup-calculator/': costPerCupCalculatorHero,
+  '/grinders/': grindersIndexHero,
+  '/how-we-test/': howWeTestHero,
+  '/submit/': submitHero,
 };
 
-/** Fallback for a guide with no hero of its own -- see the comment on GUIDE_HERO above. */
+/** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
 export const GUIDE_PHOTO: Record<string, StockSlot> = {};
