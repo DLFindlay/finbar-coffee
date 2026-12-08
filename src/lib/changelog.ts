@@ -3,6 +3,7 @@
  * newest-first. Add new entries to the JSON file, not here.
  */
 import { z } from 'zod';
+import { BUILD_DATE } from './pages';
 
 const EntrySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
@@ -34,8 +35,12 @@ function load(): ChangelogEntry[] {
   return [...parsed.data.entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
-/** All changelog entries, newest first. */
-export const CHANGELOG: ChangelogEntry[] = load();
+/**
+ * Entries dated on or before the build date, newest first. An entry for a staged page is dated on that
+ * page's `live` date (src/lib/pages.ts), so it appears in the same rebuild as the page and never
+ * announces something readers can't find yet.
+ */
+export const CHANGELOG: ChangelogEntry[] = load().filter((e) => e.date <= BUILD_DATE);
 
 const TAG_LABEL: Record<ChangelogEntry['tag'], string> = {
   launch: 'Launch',

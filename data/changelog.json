@@ -1,25 +1,55 @@
 {
-  "$comment": "Public changelog entries, newest first within each date. Each entry: date (YYYY-MM-DD), summary (one line, reader-facing, no internal jargon/ticket numbers), and an optional tag for light visual grouping. Keep entries short and genuinely reader-relevant (new data, new tools, corrections) — not every internal commit belongs here, only things a returning reader would care about.",
+  "$comment": "Public changelog entries, newest first within each date. Each entry: date (YYYY-MM-DD), summary (one line, reader-facing, no internal jargon/ticket numbers), and an optional tag for light visual grouping. Keep entries short and genuinely reader-relevant (new data, new tools, corrections) — not every internal commit belongs here, only things a returning reader would care about. Date an entry for a staged page on its live date (STAGE in src/lib/pages.ts): entries dated in the future are hidden until that build date, the same as the page.",
   "entries": [
+    {
+      "date": "2027-01-04",
+      "tag": "guide",
+      "summary": "New guide: how a moka pot works, with brewing temperatures and pressures from a 2009 lab study, and why it isn't espresso."
+    },
+    {
+      "date": "2026-12-31",
+      "tag": "guide",
+      "summary": "New recipe: Scott Rao's pour-over technique, with every number taken from his own video."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "guide",
+      "summary": "New recipe: James Hoffmann's French press technique."
+    },
+    {
+      "date": "2026-12-24",
+      "tag": "guide",
+      "summary": "New recipe: James Hoffmann's AeroPress technique."
+    },
+    {
+      "date": "2026-12-21",
+      "tag": "guide",
+      "summary": "New recipe: James Hoffmann's V60 technique, including his later single-cup version."
+    },
+    {
+      "date": "2026-12-17",
+      "tag": "guide",
+      "summary": "New recipes section, starting with Tetsu Kasuya's 4:6 method. Each recipe uses the creator's own published numbers, opens in the ratio calculator, and has a brew-along timer that follows their timings."
+    },
+    {
+      "date": "2026-12-15",
+      "tag": "tool",
+      "summary": "New caffeine half-life calculator: see how much caffeine is likely still in your system at bedtime, using NIH and EFSA figures."
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "tool",
+      "summary": "New grinder quiz: four questions on how you brew, your budget and what matters most, matched against our dated grinder data. Your result shows on the page straight away."
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "tool",
+      "summary": "Calculators now remember your settings in the page link, so you can bookmark or share a setup, or save named setups in your browser."
+    },
     {
       "date": "2026-12-08",
       "tag": "data",
-      "summary": "Added current UK retail prices to all 17 tracked grinders, so the comparison table and guides show a real price alongside the US figure."
-    },
-    {
-      "date": "2026-12-07",
-      "tag": "fix",
-      "summary": "Simplified the grinder quiz: your result now shows on the page immediately, with no email step required to see it."
-    },
-    {
-      "date": "2026-12-07",
-      "tag": "tool",
-      "summary": "Added the caffeine half-life calculator, showing how much caffeine is likely still in your system by bedtime."
-    },
-    {
-      "date": "2026-12-07",
-      "tag": "guide",
-      "summary": "Published named brew recipes (James Hoffmann's V60, AeroPress and French press; Scott Rao's pour-over; the Tetsu Kasuya 4:6 method), each sourced from the creator's own published method."
+      "summary": "Added UK retail prices beside the UK buying links in our best coffee grinders guide, for each of the 17 grinders we link to."
     },
     {
       "date": "2026-12-05",
