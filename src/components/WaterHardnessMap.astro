@@ -1,0 +1,57 @@
+---
+/**
+ * Schematic US map: one dot per state, positioned by approximate centroid lat/lon, colored by USGS
+ * hardness classification. Same honest-schematic approach as CostOfCoffeeMap — real SVG from our own
+ * dataset, explicitly not a precise cartographic projection.
+ */
+import type { StateHardness } from '../lib/water-hardness';
+
+interface Props {
+  states: StateHardness[];
+}
+const { states } = Astro.props;
+const bbox: [number, number, number, number] = [-125, -66, 24, 50];
+const [minLon, maxLon, minLat, maxLat] = bbox;
+const W = 720;
+const H = 440;
+const pad = 20;
+const x = (lon: number) => pad + ((lon - minLon) / (maxLon - minLon)) * (W - pad * 2);
+const y = (lat: number) => pad + (1 - (lat - minLat) / (maxLat - minLat)) * (H - pad * 2);
+const colorFor = (c: StateHardness['classification']) =>
+  c === 'Soft' ? '#D9CCB8' : c === 'Moderately hard' ? '#B5542D' : c === 'Hard' ? '#8F4021' : '#2B1B14';
+// Alaska and Hawaii sit far outside the mainland bbox; draw them as labelled inset chips instead of
+// stretching the whole projection to fit two outliers.
+const mainland = states.filter((s) => s.state !== 'Alaska' && s.state !== 'Hawaii');
+const insets = states.filter((s) => s.state === 'Alaska' || s.state === 'Hawaii');
+---
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hardness-title hardness-desc">
+  <title id="hardness-title">US water hardness by state</title>
+  <desc id="hardness-desc">
+    {states.map((s) => `${s.state}: ${s.classification}, ${s.mgL} mg/L (${s.gpg} gpg)`).join('; ')}.
+  </desc>
+  <rect x={pad - 10} y={pad - 10} width={W - pad * 2 + 20} height={H - pad * 2 + 20} fill="#F4EDE1" rx="10" />
+  {mainland.map((s) => (
+    <circle cx={x(s.lon)} cy={y(s.lat)} r="7" fill={colorFor(s.classification)} opacity="0.9">
+      <title>{s.state}: {s.classification} ({s.mgL} mg/L)</title>
+    </circle>
+  ))}
+  {insets.map((s, i) => (
+    <g transform={`translate(${pad + 10 + i * 70}, ${H - pad - 30})`}>
+      <circle cx="10" cy="10" r="7" fill={colorFor(s.classification)} opacity="0.9" />
+      <text x="22" y="14" font-size="11" fill="#2B1B14">{s.state}</text>
+    </g>
+  ))}
+  <g transform={`translate(${W - 190}, ${pad + 10})`}>
+    <rect x="-8" y="-8" width="190" height="104" fill="#FFFFFF" opacity="0.85" rx="8" />
+    {(['Soft', 'Moderately hard', 'Hard', 'Very hard'] as const).map((label, i) => (
+      <g transform={`translate(0, ${i * 22})`}>
+        <circle cx="8" cy="8" r="6" fill={colorFor(label)} />
+        <text x="22" y="12" font-size="12" fill="#2B1B14">{label}</text>
+      </g>
+    ))}
+  </g>
+</svg>
+<p class="small muted" style="margin-top:0.5rem;">
+  One schematic dot per state, positioned by approximate centroid — not a precise map projection.
+  Hover or tap a dot for its exact value.
+</p>

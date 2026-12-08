@@ -1,0 +1,130 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import CostOfCoffeeMap from '../../components/CostOfCoffeeMap.astro';
+import type { CityPrice } from '../../lib/coffee-prices';
+import { EU_CITIES, DB_REPORT } from '../../lib/coffee-prices';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'The cost of a cup of coffee in the EU, by country';
+const description =
+  'A cappuccino’s price across 16 EU member states, from Deutsche Bank Research Institute’s 2026 cross-city survey — Denmark highest, Italy lowest of the countries the report covers.';
+
+// Deutsche Bank's panel is city-level; this page groups those cities by EU member state (excluding
+// Switzerland's Zurich and Geneva, which are in the same report but aren't EU members) and averages
+// multi-city countries (Germany, Italy, Spain) rather than cherry-picking one city per country.
+const COUNTRY_OF: Record<string, string> = {
+  Copenhagen: 'Denmark',
+  Helsinki: 'Finland',
+  Vienna: 'Austria',
+  Stockholm: 'Sweden',
+  Paris: 'France',
+  Berlin: 'Germany',
+  Frankfurt: 'Germany',
+  Munich: 'Germany',
+  Amsterdam: 'Netherlands',
+  Luxembourg: 'Luxembourg',
+  Warsaw: 'Poland',
+  Brussels: 'Belgium',
+  Athens: 'Greece',
+  Prague: 'Czechia',
+  Budapest: 'Hungary',
+  Madrid: 'Spain',
+  Barcelona: 'Spain',
+  Lisbon: 'Portugal',
+  Rome: 'Italy',
+  Milan: 'Italy',
+};
+
+type CountryRow = { country: string; usd: number; cities: CityPrice[] };
+const byCountry = new Map<string, CityPrice[]>();
+for (const c of EU_CITIES) {
+  const country = COUNTRY_OF[c.city];
+  if (!country) continue; // drops Zurich/Geneva (Switzerland, not EU)
+  if (!byCountry.has(country)) byCountry.set(country, []);
+  byCountry.get(country)!.push(c);
+}
+const countries: CountryRow[] = [...byCountry.entries()]
+  .map(([country, cities]) => ({
+    country,
+    usd: cities.reduce((a, c) => a + c.usd, 0) / cities.length,
+    cities,
+  }))
+  .sort((a, b) => b.usd - a.usd);
+
+// One schematic marker per country, positioned at its representative/averaged city coordinates.
+const mapPoints = countries.map((row) => ({
+  city: row.country,
+  lat: row.cities.reduce((a, c) => a + c.lat, 0) / row.cities.length,
+  lon: row.cities.reduce((a, c) => a + c.lon, 0) / row.cities.length,
+  usd: row.usd,
+}));
+
+const avg = (countries.reduce((a, c) => a + c.usd, 0) / countries.length).toFixed(2);
+
+const faq = [
+  {
+    q: 'Why do Germany, Italy and Spain show one averaged figure instead of per-city prices?',
+    a: 'Deutsche Bank’s report is city-level, and three EU countries have more than one city in the panel — Germany (Berlin, Frankfurt, Munich), Italy (Rome, Milan) and Spain (Madrid, Barcelona). To give one honest figure per country rather than picking a single city and implying it speaks for the whole country, we averaged that country’s own cities from the same report.',
+  },
+  {
+    q: 'Why isn’t Switzerland on this page?',
+    a: 'Zurich and Geneva are both in Deutsche Bank’s panel and are in fact the two most expensive cities it tracks worldwide, but Switzerland isn’t an EU member state, so they’re left off a page specifically framed around EU countries.',
+  },
+  {
+    q: 'Does this cover every EU country?',
+    a: `No — Deutsche Bank’s 69-city panel covers 16 of the EU’s 27 member states. Countries it doesn’t track (such as Ireland’s neighbours in the Baltics, or most of southeastern Europe) aren’t estimated here; see our separate <a href="/guides/cost-of-a-cup-of-coffee-in-ireland/">Ireland page</a> for Dublin specifically.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.costOfCoffeeEU}
+  eyebrow="Coffee statistics"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Across the {countries.length} EU member states in Deutsche Bank Research Institute’s 2026
+    cross-city price survey, a regular cappuccino averages <strong>${avg}</strong>. Denmark is the
+    most expensive at <strong>${countries[0].usd.toFixed(2)}</strong> (from Copenhagen), and Italy the
+    least expensive at <strong>${countries[countries.length - 1].usd.toFixed(2)}</strong> (averaging
+    Rome and Milan).
+  </p>
+
+  <DiagramFigure title="Cost of a cup of coffee by EU country" filename="cost-of-coffee-eu-map">
+    <CostOfCoffeeMap cities={mapPoints} bbox={[-10, 27, 35, 61]} label="EU countries" />
+  </DiagramFigure>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <caption>
+        Cappuccino price by country, USD (averaged across each country’s own cities in the report where
+        there’s more than one). Source: <a href={DB_REPORT.url} target="_blank" rel="noopener">{DB_REPORT.publisher}, “{DB_REPORT.name}”</a>,{' '}
+        {DB_REPORT.authors}, {DB_REPORT.date}, {DB_REPORT.figure}.
+      </caption>
+      <thead><tr><th scope="col">Country</th><th scope="col">Cappuccino price (USD)</th><th scope="col">City or cities averaged</th></tr></thead>
+      <tbody>
+        {countries.map((row) => (
+          <tr>
+            <th scope="row">{row.country}</th>
+            <td>${row.usd.toFixed(2)}</td>
+            <td>{row.cities.map((c) => c.city).join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where this fits with cost per cup at home</h2>
+  <p>
+    Every country above sits well above what a cup brewed at home costs in beans alone — use the{' '}
+    <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
+    work out to.
+  </p>
+
+  <Faq items={faq} />
+</Article>

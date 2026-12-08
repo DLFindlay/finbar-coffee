@@ -1,0 +1,110 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { IE_CITIES, DB_REPORT } from '../../lib/coffee-prices';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'The cost of a cup of coffee in Ireland, by city';
+const description =
+  'Dublin’s cappuccino price from Deutsche Bank Research Institute’s 2026 cross-city survey, plus a wider, EUR-based Numbeo panel covering Cork, Waterford and several smaller Irish towns.';
+
+const dublin = IE_CITIES[0];
+
+// Numbeo-sourced Irish town/city cappuccino prices (EUR), via combien-coute.net, updated 2026-11-10.
+// Kept in EUR and in a separate table from the DB (USD) figure above — different source, different
+// currency, not blended into one number.
+const NUMBEO_IE_TOWNS: { city: string; eur: number }[] = [
+  { city: 'Waterford', eur: 3.6 },
+  { city: 'Arklow', eur: 3.7 },
+  { city: 'Drogheda', eur: 3.7 },
+  { city: 'Wicklow', eur: 3.7 },
+  { city: 'Ennis', eur: 3.8 },
+  { city: 'Malahide', eur: 3.8 },
+];
+const ieAvgEur = 4.0; // combien-coute.net / Numbeo, national average, updated 2026-11-10
+
+const faq = [
+  {
+    q: 'Why does this page only have one city in the main table?',
+    a: `Deutsche Bank’s 2026 “Mapping the World’s Prices” report tracks one Irish city — Dublin — in its 69-city benchmark panel, at $${dublin.usd.toFixed(2)}. Rather than estimate a figure for other Irish cities to fill out a map, we’ve added a second, EUR-based source below that does cover more of them, kept in its own table so the two aren’t blended.`,
+  },
+  {
+    q: 'How does Dublin compare with smaller Irish towns?',
+    a: `On the Numbeo-sourced national dataset below, Ireland’s average cappuccino price is €${ieAvgEur.toFixed(2)}, with towns like Waterford (€3.60) and Arklow, Drogheda and Wicklow (€3.70 each) running below that. Dublin isn’t broken out separately in that same dataset, so it can’t be directly compared line-for-line with this list — only against the Deutsche Bank figure above.`,
+  },
+  {
+    q: 'Is this the price of any cappuccino, or a specific size?',
+    a: `The Dublin figure uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report — a regular cappuccino at a standard cafe, cross-referenced against Numbeo. The EUR table below comes from Numbeo’s own crowdsourced submissions, aggregated by combien-coute.net.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.costOfCoffeeIE}
+  eyebrow="Coffee statistics"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Deutsche Bank Research Institute’s 2026 cross-city price survey tracks one Irish city — Dublin — at{' '}
+    <strong>${dublin.usd.toFixed(2)}</strong> for a regular cappuccino, in the upper-middle of the
+    report’s full 69-city range: above New York ($6.01) is Zurich at the very top ($7.13), and well
+    above Lisbon at the bottom ($2.94).
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <caption>
+        Source: <a href={DB_REPORT.url} target="_blank" rel="noopener">{DB_REPORT.publisher}, “{DB_REPORT.name}”</a>,{' '}
+        {DB_REPORT.authors}, {DB_REPORT.date}, {DB_REPORT.figure}.
+      </caption>
+      <thead><tr><th scope="col">City</th><th scope="col">Cappuccino price (USD)</th></tr></thead>
+      <tbody><tr><th scope="row">Dublin</th><td>${dublin.usd.toFixed(2)}</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>A wider, EUR-based panel</h2>
+  <p>
+    Deutsche Bank’s benchmark-city method only covers one Irish city per edition, so for more of the
+    country we turned to Numbeo’s own crowdsourced submissions (aggregated by combien-coute.net, last
+    updated 2026-11-10), which puts Ireland’s national average cappuccino price at{' '}
+    <strong>€{ieAvgEur.toFixed(2)}</strong> and breaks out several towns below that average:
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <caption>
+        Source: <a href="https://www.combien-coute.net/cappuccino/irlande/" target="_blank" rel="noopener">combien-coute.net, via Numbeo</a>, updated 2026-11-10.
+      </caption>
+      <thead><tr><th scope="col">Town</th><th scope="col">Cappuccino price (EUR)</th></tr></thead>
+      <tbody>
+        {NUMBEO_IE_TOWNS.map((t) => (
+          <tr><th scope="row">{t.city}</th><td>€{t.eur.toFixed(2)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    This EUR panel and the Dublin USD figure above come from different methods and aren’t directly
+    comparable line for line — we’ve kept them in separate tables rather than converting one into the
+    other’s currency and implying a precision neither source actually offers.
+  </p>
+
+  <h2>Where this fits with cost per cup at home</h2>
+  <p>
+    Every figure above sits well above what a cup brewed at home costs in beans alone — use the{' '}
+    <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
+    work out to.
+  </p>
+
+  <p>
+    See how Ireland compares: <a href="/guides/cost-of-a-cup-of-coffee-in-the-uk/">UK</a>,{' '}
+    <a href="/guides/cost-of-a-cup-of-coffee-in-the-us/">US</a>,{' '}
+    <a href="/guides/cost-of-a-cup-of-coffee-in-australia/">Australia</a> and{' '}
+    <a href="/guides/cost-of-a-cup-of-coffee-in-the-eu/">the EU</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>
