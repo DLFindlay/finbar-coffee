@@ -1,0 +1,137 @@
+---
+import { STAGE, grinderHref } from '../../lib/pages';
+import { grinders, displayName } from '../../lib/grinders';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Grinder retention explained: total retention vs. exchange';
+const description =
+  '"Low retention" gets claimed on spec sheets without saying which kind. Total retention is everything sitting inside a grinder at a snapshot; exchange retention is the much smaller, practically relevant slice that actually ends up in your next dose.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  clive: {
+    label: 'Clive Coffee, "Grind Retention: What, why, and is it a big deal?"',
+    url: 'https://clivecoffee.com/blogs/learn/grind-retention',
+  },
+  kaffeemacher: {
+    label: 'Kaffeemacher, "What is retention in a coffee grinder?"',
+    url: 'https://kaffeemacher.de/en/blogs/coffee-knowledge/retention',
+  },
+  homeBarista: {
+    label: 'Home-Barista.com forum, "Grinder retention — how much really matters?"',
+    url: 'https://www.home-barista.com/grinders/grinder-retention-how-much-really-matters-t87034-30.html',
+  },
+};
+
+const df54 = grinders.find((g) => g.id === 'df54-v4');
+
+const faq = [
+  {
+    q: 'If a grinder claims "near-zero retention," which kind does that mean?',
+    a: `Usually total retention, measured as a single snapshot weight, and usually under favorable test conditions — manufacturers rarely publish an exchange figure at all, since it depends on dose size, grind setting and how long the beans have been sitting between dose and grind, not just the grinder itself (${S.clive.label}).`,
+  },
+  {
+    q: 'Does a low total-retention number guarantee a clean-tasting next shot?',
+    a: 'Not on its own. A grinder can have very little total retention and still have most of it be exchange retention — the part that actually mixes into your next dose — while a grinder with more total retention might have most of it stuck in dead space that never reaches the portafilter at all.',
+  },
+  {
+    q: 'Does retention matter if I only ever grind the same bean?',
+    a: `Much less. Exchange retention from the same bean at the same grind setting is mixing fresh coffee with slightly-less-fresh coffee of an identical origin and roast — a real staleness effect over a long gap between grinds, but not the flavor-contamination problem that shows up when switching beans or roast levels (${S.kaffeemacher.label}).`,
+  },
+  {
+    q: 'Is there an agreed way to measure exchange retention?',
+    a: 'Not a single industry-standard test. Home baristas commonly estimate it with a dye or a visually distinct bean swapped in for one dose, then checking how much of the new color shows up in the next dose’s grounds — a rougher, DIY measurement than the dismantle-and-weigh method used for total retention, and one that varies by who’s running it.',
+  },
+  {
+    q: 'Is 0.3-0.5g of retention actually worth worrying about?',
+    a: `Opinions genuinely differ among people who measure this closely. Some home baristas treat differences of a few tenths of a gram between grinders as decisive; others consider that level of difference close to noise once you account for how a single dose, grind setting and gap between shots all swing the real-world result more than the grinder's base number does (${S.homeBarista.label}).`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.grinderRetentionExplained}
+  eyebrow="Grinders"
+  author="chris"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    <a href="/guides/coffee-equipment-terms/#retention">Retention</a> gets used as if it's one
+    number, but a spec sheet or forum post claiming "low retention" is rarely specific about which
+    of two different things it's measuring. Total retention and exchange retention answer different
+    questions, and a grinder can score well on one while telling you very little about the other.
+  </p>
+
+  <h2>Total retention: what's inside the grinder right now</h2>
+  <p>
+    Total retention is the weight of every loose ground particle sitting inside a grinder at a
+    given moment — in the burr chamber, the chute, behind the exit screen. Clive Coffee's own
+    testing method grinds a batch through a grinder until no more coffee comes out, then opens the
+    burr chamber, sweeps out the loose grounds, clears the chute and screen, and weighs everything
+    collected: "This measurement is what we counted as the grinder's total retention" (
+    <a href={S.clive.url} target="_blank" rel="noopener noreferrer">{S.clive.label}</a>
+    ). That single number is useful for comparing grinders on paper, but it doesn't say how much of
+    that retained coffee will actually show up mixed into your next dose — some of it may never
+    leave the grinder at all.
+  </p>
+
+  <h2>Exchange retention: the part that actually reaches your cup</h2>
+  <p>
+    Kaffeemacher draws a related distinction between permanent and temporary retention that maps
+    onto this. Permanent retention is coffee that physically sticks in places like screw grooves and
+    around the grinding discs and stays there — it ages and can taint flavor through contact and
+    abrasion, but it "isn't part of the next extraction." Temporary retention is different: it "is
+    emptied and refilled with each grind," which means it becomes part of your next shot unless it's
+    deliberately ground out first (
+    <a href={S.kaffeemacher.url} target="_blank" rel="noopener noreferrer">{S.kaffeemacher.label}</a>
+    ). That temporary, dose-to-dose portion is what home baristas usually mean by "exchange" — the
+    practically relevant slice of total retention, and typically much smaller than the total figure
+    a dismantle-and-weigh test reports.
+  </p>
+
+  <h2>Why the distinction changes what you should actually worry about</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Term</th><th scope="col">What it measures</th><th scope="col">How it's typically measured</th><th scope="col">When it matters most</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Total retention</th><td>Everything loose inside the grinder at a snapshot</td><td>Dismantle, sweep, weigh</td><td>Comparing grinders on a spec sheet</td></tr>
+        <tr><th scope="row">Exchange (temporary) retention</th><td>The portion that mixes into your very next dose</td><td>No standard test; rough DIY methods like a dye or distinct-bean swap</td><td>Switching beans or roast levels back to back</td></tr>
+        <tr><th scope="row">Permanent retention</th><td>Coffee stuck in dead space that never gets ejected</td><td>Not separable from total retention without disassembly</td><td>Long-term staleness and off-flavors from buildup, not the very next shot</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    This is also why single-dose grinders are generally built to minimize retention in the first
+    place — see our{' '}
+    <a href="/guides/single-dose-vs-hopper-grinders/">single-dose vs. hopper-fed comparison</a>{' '}
+    for how that design goal shows up across the grinders we track. {df54 && (
+      <>One example from our dataset: the <a href={grinderHref(df54.id)}>{displayName(df54)}</a>{' '}
+      is documented as "near-zero retention without bellows" — a manufacturer/retailer-sourced claim
+      about total retention specifically, not a measured exchange figure, since nobody in the
+      industry publishes exchange numbers on a spec sheet.</>
+    )}
+  </p>
+
+  <p>
+    Retention is also a separate issue from worn burrs producing an inconsistent grind, or static
+    causing grounds to clump before they even settle — see{' '}
+    <a href="/guides/burr-replacement-timing/">when to replace your grinder's burrs</a> and{' '}
+    <a href="/guides/static-in-grounds/">static in grounds (RDT)</a> if those are the symptoms you're
+    actually seeing.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.clive, note: 'total retention, its measurement methodology, and what it doesn’t test for' },
+      { ...S.kaffeemacher, note: 'the permanent vs. temporary retention distinction' },
+      { ...S.homeBarista, note: 'how home baristas use and debate "exchange" as a distinct, harder-to-measure figure' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
