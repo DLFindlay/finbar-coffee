@@ -1,4 +1,5 @@
 ---
+import { LIVE_GRINDER_IDS } from '../lib/pages';
 import StockImage from '../components/StockImage.astro';
 import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/grind-size-chart-hero.jpg';
@@ -103,7 +104,7 @@ const methodPhotos = BREW_METHODS.map((m) => ({
     </div>
   )}
 
-  <div class="full"><GrindChart client:load grinders={grinders} /></div>
+  <div class="full"><GrindChart client:load grinders={grinders} liveIds={LIVE_GRINDER_IDS} /></div>
 
   <h2>The grind spectrum at a glance</h2>
   <DiagramFigure title="Grind size by brew method" filename="grind-size-chart-spectrum">
