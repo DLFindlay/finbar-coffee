@@ -5,13 +5,16 @@
  *
  * Shared by the server (link building) and the browser (region detection), so no Node imports here.
  */
-export const REGION_IDS = ['us', 'uk'] as const;
+export const REGION_IDS = ['us', 'uk', 'eu'] as const;
 export type RegionId = (typeof REGION_IDS)[number];
 export const DEFAULT_REGION: RegionId = 'us';
 
 export const REGIONS: Record<RegionId, { label: string; amazonHost: string }> = {
   us: { label: 'US', amazonHost: 'www.amazon.com' },
   uk: { label: 'UK', amazonHost: 'www.amazon.co.uk' },
+  // amazon.de: the largest EU Amazon marketplace and the usual default for EUR-priced Associates
+  // links; there is no single pan-EU Amazon store.
+  eu: { label: 'EU', amazonHost: 'www.amazon.de' },
 };
 
 export const REGION_KEY = 'finbar:region';
@@ -31,10 +34,15 @@ export function detectRegion(): RegionId {
     /* storage blocked: fall through to the guess */
   }
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  // Ireland is included: amazon.co.uk ships there and Amazon has no Irish store.
+  // Ireland is included with the UK: amazon.co.uk ships there and Amazon has no Irish store.
   if (/^Europe\/(London|Belfast|Dublin|Guernsey|Jersey|Isle_of_Man)$/.test(tz)) return 'uk';
+  // Eurozone-ish time zones default to EUR pricing.
+  if (/^Europe\/(Berlin|Paris|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Helsinki|Athens|Warsaw|Prague|Zurich|Luxembourg|Vilnius|Riga|Tallinn|Bratislava|Ljubljana|Nicosia|Malta|Monaco|Andorra)$/.test(tz)) {
+    return 'eu';
+  }
   const lang = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
   if (lang === 'en-gb' || lang === 'en-ie') return 'uk';
+  if (/^(de|fr|es|it|nl|pt|pl|el|fi|sv)(-|$)/.test(lang)) return 'eu';
   return DEFAULT_REGION;
 }
 

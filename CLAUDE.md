@@ -41,3 +41,24 @@ numbers, explicit "sources disagree here" callouts where they do) than theirs is
   fight, a non-match). Wrap both sides in `:global()` when styling a prop-passed class that lands
   on another component's markup.
 - Run `npm run build`, `npm run check-links`, and `npx astro check` before every push.
+
+## Stock photography — never reuse an image
+
+One photo, one place on the site. No stock image (in `src/assets/stock/`) may appear under two
+different guides, articles, or cards — not as a hero, not as an inline image, not as a thumbnail for
+two different guides on `/guides/` or the homepage. Before adding a `StockImage` call or a new hero
+import, check `src/lib/stock.ts`'s `STOCK_SLOTS` and `grep -rn "StockSlot-name-or-hero-import" src/`
+for where it's already used; if it's already in use anywhere else on the site, it's not available for
+the new spot — source a different photo instead (see below), even if the existing one is a perfect
+fit content-wise. The `/guides/` and homepage card grids get each guide's own dedicated hero image
+(`src/lib/guide-photos.ts`'s `GUIDE_HERO` map) rather than a shared category photo, specifically to
+avoid this.
+
+**Sourcing a new photo:** this session's shell cannot reach pexels.com or pixabay.com directly
+(blocked at the network layer), so photos come from Claude in Chrome + the device bridge: search
+Pexels/Pixabay in Chrome, **scroll down at least 2–3 screens (don't just take one of the first 2–3
+results on page load)** so the site doesn't end up visually monotonous from everyone grabbing the
+same top-ranked photo for the same search term, download it (lands in the user's Downloads folder),
+`device_stage_files` it into the container, copy it into `src/assets/stock/{section}/{name}.jpg`,
+register it in `STOCK_SLOTS` (or as a new hero import in `guide-photos.ts`), then run `npm run stock`
+to cap/re-encode it before committing.

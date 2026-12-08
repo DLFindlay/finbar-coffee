@@ -4,9 +4,10 @@ import Base from '../layouts/Base.astro';
 import { READING_LIST as GUIDES } from '../lib/pages';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
+import { Image } from 'astro:assets';
 import StockImage from '../components/StockImage.astro';
 import { stockImage } from '../lib/stock';
-import { GUIDE_PHOTO } from '../lib/guide-photos';
+import { GUIDE_HERO, GUIDE_PHOTO } from '../lib/guide-photos';
 
 const heroPhoto = !!stockImage('home/pour-over-hero');
 
@@ -116,12 +117,15 @@ const fmt = (d?: string) =>
     <h2>Guides</h2>
     <ul class="guides">
       {GUIDES.map((g) => {
+        const hero = GUIDE_HERO[g.path];
         const photo = GUIDE_PHOTO[g.path];
         return (
           <li>
             <a href={g.path} class="guides__link">
-              {photo && (
-                <StockImage photo={photo} alt="" sizes="6rem" widths={[120, 240]} class="guides__thumb" />
+              {hero ? (
+                <Image src={hero} alt="" widths={[120, 240]} sizes="6rem" loading="lazy" class="guides__thumb" />
+              ) : (
+                photo && <StockImage photo={photo} alt="" sizes="6rem" widths={[120, 240]} class="guides__thumb" />
               )}
               <span class="guides__text">
                 <span class="guides__title">{g.title}</span>
@@ -248,7 +252,10 @@ const fmt = (d?: string) =>
     flex-shrink: 0;
     margin: 0 !important;
   }
-  :global(.guides__thumb img) {
+  /* Covers both shapes: .guides__thumb on a StockImage <figure> (img is a descendant) and, for a
+     guide using its own hero via astro:assets <Image>, .guides__thumb landing directly on the <img>. */
+  :global(.guides__thumb img),
+  :global(img.guides__thumb) {
     width: 4.5rem !important;
     height: 4.5rem !important;
     aspect-ratio: 1 / 1;

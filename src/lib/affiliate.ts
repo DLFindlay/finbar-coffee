@@ -7,6 +7,7 @@
  * links ship first and the tags are switched on later with no code change.
  *   PUBLIC_AMAZON_TAG_US   e.g. finbarcoffee-20    (Amazon Associates US)
  *   PUBLIC_AMAZON_TAG_UK   e.g. finbarcoffee-21    (Amazon Associates UK)
+ *   PUBLIC_AMAZON_TAG_EU   e.g. finbarcoffee-22    (Amazon Associates DE/EU — amazon.de is the EU host)
  *   PUBLIC_AWIN_PUBLISHER_ID  numeric Awin publisher ID
  */
 import { z } from 'zod';
@@ -78,6 +79,7 @@ const env = import.meta.env;
 const AMAZON_TAG: Record<RegionId, string | undefined> = {
   us: env.PUBLIC_AMAZON_TAG_US?.trim() || undefined,
   uk: env.PUBLIC_AMAZON_TAG_UK?.trim() || undefined,
+  eu: env.PUBLIC_AMAZON_TAG_EU?.trim() || undefined,
 };
 const AWIN_ID = env.PUBLIC_AWIN_PUBLISHER_ID?.trim() || undefined;
 

@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { READING_LIST as GUIDES } from '../../lib/pages';
 import { pageItemList } from '../../lib/schema';
+import { Image } from 'astro:assets';
 import StockImage from '../../components/StockImage.astro';
-import { GUIDE_PHOTO } from '../../lib/guide-photos';
+import { GUIDE_HERO, GUIDE_PHOTO } from '../../lib/guide-photos';
 
 /* Filters (category, brew method, etc.) aren't worth building yet: with only ${GUIDES.length} guides
    live, a one-screen grid is still the whole list -- filter UI would just be chrome around nothing to
@@ -18,11 +19,18 @@ import { GUIDE_PHOTO } from '../../lib/guide-photos';
     <p class="lede">Each guide links to the tool it explains, and every number in them comes from the same dataset the tools use.</p>
     <ul class="guides">
       {GUIDES.map((g) => {
+        const hero = GUIDE_HERO[g.path];
         const photo = GUIDE_PHOTO[g.path];
         return (
           <li class="card">
             <a href={g.path} class="guides__link">
-              {photo && <StockImage photo={photo} alt="" sizes="(min-width: 48rem) 18rem, 100vw" widths={[360, 540]} class="guides__photo" />}
+              {hero ? (
+                <figure class="guides__photo">
+                  <Image src={hero} alt="" widths={[360, 540]} sizes="(min-width: 48rem) 18rem, 100vw" loading="lazy" />
+                </figure>
+              ) : (
+                photo && <StockImage photo={photo} alt="" sizes="(min-width: 48rem) 18rem, 100vw" widths={[360, 540]} class="guides__photo" />
+              )}
               <h2>{g.title}</h2>
               <p>{g.blurb}</p>
             </a>

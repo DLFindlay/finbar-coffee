@@ -1092,3 +1092,109 @@ The owner allowlisted the manufacturer and reference domains, so these were buil
   - Firecrawl was out of credits for the day. We don’t build either page from secondary summaries.
 - **Grinder setting converter (Beeancoffee’s angle):** not built as a click-to-click converter yet. The grind chart already has a micron-position converter. A “setting 15 on grinder A → setting on grinder B” version needs each grinder’s microns-per-step and zero point, verified against the maker; the dataset’s `step_note` values aren’t sourced on the page. That verification comes first, and it needs the makers’ sites to be reachable.
 - **Bean weight-to-volume and burr finder:** need sourced density figures and a burr-compatibility dataset respectively; neither exists yet, and neither will be estimated.
+
+## Decision log: task split, Phase 2, currency, images, brew methods (2026-12-08)
+
+**Task split between the two concurrent Claude sessions.** No existing convention for this was
+found in this doc, so one is set now, based on each session's actual recent work (per `git log`):
+this session has been doing infrastructure, data-model and code-quality work (region/currency
+plumbing, schema fixes, image-pipeline/dedup work, calculator layout bugs); the other session has
+been doing content production (moka cluster, drinks glossary, recipes, brew timer). Going forward:
+- **This session:** site architecture and data model (grinders/affiliate/region schemas), technical
+  SEO/AEO plumbing (schema.org, `llms.txt`, sitemap), calculators/tools code, build/CI health,
+  cross-cutting fixes (image dedup, currency, accessibility), and anything that touches more than
+  one guide's underlying code.
+- **Other session:** new guides/articles, recipes, the glossary and moka cluster, and — per this
+  pass's new work below — the Ireland+coffee article and the IG/Pinterest quote/stat content log.
+  It should follow the new "never reuse an image" rule in `CLAUDE.md` for every new photo it adds,
+  including the still-unshipped moka cluster, which currently reuses `brew-methods/moka-pot` across
+  three staged guides (`how-a-moka-pot-works`, `moka-pot-sizes`, `moka-pots-compared`) — that needs
+  two more distinct moka photos sourced before those pages go live.
+This isn't a rigid lane split — either session can pick up anything that's clearly idle — but it's
+the default so two sessions don't duplicate the same page.
+
+**Phase 2: yes, and it's already under way.** "Phase 1" (per the Sprint Plan above) was the four
+core calculators (ratio, grind chart, grinder comparison, cost-per-cup) plus the cornerstone content
+set — all live. This doc's own "Explicitly deferred to later sessions" list under the Sprint Plan
+(glossary, AEO tooling, broken-link outreach, `llms.txt`, social content) is Phase 2, and it's
+partly done already: the glossary and moka cluster are built (staged), AEO schema work is ongoing,
+and `llms.txt` was added in this pass (was flagged as trivial and not worth blocking on; it no
+longer is blocking anything). Social content (Instagram/Pinterest) was explicitly deferred in the
+original Sprint Plan ("per the earlier decision not to do this initially") — the owner has now asked
+for it directly, so that decision is reversed; see the content-pipeline entry below.
+
+**EUR/`eu` region: wired, prices not yet entered.** `src/lib/regions.ts`, `src/lib/affiliate.ts`,
+`GrinderFilter.svelte` and `GrinderTable.astro` all now support a third region (`eu`, Amazon host
+`amazon.de`, env var `PUBLIC_AMAZON_TAG_EU`), with the same detect/switch/fallback behaviour as `uk`.
+No EUR offers have been added to `data/affiliate-links.json` yet — the `affiliate.ts` header already
+states the house rule ("omit rather than guess; no price renders when unset"), and guessing 32
+EUR prices from a USD/GBP conversion would violate that rule and risk shipping wrong numbers on a
+site whose AEO pitch is "exact, checked numbers." That's a discrete task for whichever session has
+time: check each grinder's amazon.de price (or the best EU retailer) and add an `eu` offer per
+product, the same way the `uk` offers were done.
+
+**Image dedup: rule + first fix.** Added the "never reuse an image" rule to `CLAUDE.md` (sourcing
+via Chrome, scroll 2-3 screens deep rather than always grabbing a top result). Fixed the two
+duplicate pairs that were already live: `/guides/index.astro` and the homepage guide-card grid now
+use each guide's own dedicated hero image (`guide-photos.ts`'s new `GUIDE_HERO` map) instead of a
+shared `brew-methods/*`/`guides/*` category photo, which is what had put the same photo under two
+different guides. `GUIDE_PHOTO` is now only a fallback for a guide with no hero of its own (just the
+grind size chart). The one remaining known duplicate (`brew-methods/moka-pot` across three staged
+moka guides) isn't live yet — logged above as a task for whichever session ships that cluster.
+Also added a real in-article photo (a barista tamping, sourced fresh via Pexels) to the
+espresso-pressure guide, which previously had only its hero image and no in-body photo.
+
+**Grind size chart: staying at 7 methods, not expanding to 15–25.** The current `BREW_METHODS`
+(espresso, moka pot, AeroPress, pour-over, drip, French press, cold brew) covers the methods with
+real search volume and a clean, sourceable micron range each. A 15–25-method version would mostly
+add low-traffic methods (ibrik/Turkish, siphon, percolator, cupping, Chemex as separate from
+pour-over, etc.) that need their own verified grind-size ranges before they could ship — not
+something to fill in from memory on a site whose whole pitch is checked numbers. If worth doing,
+the next two to add (most commonly asked after the current 7, each with a findable manufacturer/SCA
+reference) are **Turkish/ibrik** (extra-fine, below espresso) and **siphon/vacuum pot** (similar
+range to pour-over) — flagged here as a scoped task, not done in this pass.
+
+**Daily traffic/metrics: a scheduled check-in, not a dashboard.** Set up a daily scheduled task
+(8:17am Europe/Belfast) that opens Google Search Console's Performance report and the Netlify
+deploys page via Claude in Chrome (so it needs David's computer/Chrome to be reachable at that
+time) and sends a short clicks/impressions/CTR/position + latest-deploy summary. This is the
+"simple" version requested — no new analytics stack, just a daily read of what's already there.
+
+**Instagram/Pinterest content plan (first pass — not yet built):**
+- **Two post types, offset in time, per the owner's brief:** (1) a quote/stat text post — doesn't
+  need to relate to any specific article — and (2) an image post that links back to one site
+  article, published separately (not as a matched pair at the same time).
+- **Build a quote/stat log first**, as a simple data file (e.g. `data/social-quotes.json`): each
+  entry a sourced coffee quote or stat (named source, same sourcing bar as article content — no
+  invented stats), plus which have been posted and when, so the log itself prevents repeats.
+- **Image posts** draw one photo per article (reusing that article's own hero — not a new photo, so
+  this doesn't fight the "never reuse" site rule, since an article's hero appearing once on Instagram
+  and once on the article page is the same photo representing the same thing, not two different
+  places standing in for two different subjects) with a caption linking to the article.
+- **Posting cadence:** not simultaneous — e.g. quote posts on a steady drip (2-3x/week) independent
+  of publishing, image-post-per-article within a few days of that article going live, Pinterest pin
+  following a day or two after the Instagram post for the same article so the two don't look
+  copy-pasted.
+- **Not yet decided:** which tool posts them (vidIQ is connected and lists Instagram/Pinterest/
+  TikTok publish and analytics tools; worth using instead of a new one) and the actual visual style
+  for stat/quote image posts (the `@coffeeprops` reference the owner sent is text-on-photo stat
+  cards — doable with the existing brand palette/fonts once a template is picked). Next step:
+  draft 10-15 real quote/stat entries and one visual template, then wire up `vidIQ`'s social-post
+  tools against the Instagram/Pinterest accounts already open in Chrome.
+
+**Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
+process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
+cadence in the decision logs is staged publishing of already-written content, not live news-jacking).
+Assigned to the other session as a Phase 2 task, alongside the quote/stat log: (1) a lightweight
+weekly pass — `last30days`-style skill, or a plain news search for "coffee" + "grinder" recall
+pairs/studies — logged here with what ran and what it found, even on weeks that turn up nothing
+publishable; (2) the Ireland+coffee article, for which the strongest honest angle is **moka-pot and
+espresso culture in Ireland specifically** (distinct from the UK, given the existing Ireland→`uk`
+Amazon-routing note above) — needs a real named source (CSO/Bord Bia consumption data, or a named
+Irish coffee-culture piece) before it's written, not assumed from general knowledge.
+
+**"Antithetical statements" and image-quality review: not done in this pass** — a full sitewide
+contradiction sweep and a per-photo quality re-check are both real audits, not a quick grep (a
+contradiction is semantic, not a string match), and this pass already ran long. Logged as the next
+audit task; the `anthropic-skills:big-if-true` skill (claim-by-claim fact-checking) is the right tool
+for the contradiction sweep once picked up.

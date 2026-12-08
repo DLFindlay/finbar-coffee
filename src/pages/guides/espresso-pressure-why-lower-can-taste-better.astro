@@ -2,6 +2,7 @@
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
 import heroImage from '../../assets/stock/articles/espresso-pressure-hero.jpg';
 import { faqSchema } from '../../lib/schema';
 
@@ -39,11 +40,20 @@ const faq = [
 
   <h2>What the study actually found</h2>
   <p>
-    The finding comes from a research group at the University of Warsaw, led by Dr Maciej Lisicki, published in
-    the journal <em>Physics of Fluids</em>. Using a pressure sensor, a precision scale, and 3D scans of used
-    coffee pucks, the team modelled coffee grounds as a <strong>poroelastic material</strong> — one that behaves
-    like a sponge under pressure, compressing and reducing the size of its own pores as force increases.
+    The finding comes from a research group at the University of Warsaw, led by Dr Maciej Lisicki, published as
+    <a href="https://doi.org/10.1063/5.0319611" target="_blank" rel="noopener noreferrer">
+      "Under pressure: poroelastic regulation of flow in espresso brewing"
+    </a> in the journal <em>Physics of Fluids</em> (Phys. Fluids 38, 063113, 2026). Using a pressure sensor, a
+    precision scale, and hundreds of brewed shots, the team modelled coffee grounds as a
+    <strong>poroelastic material</strong> — one that behaves like a sponge under pressure, compressing and
+    reducing the size of its own pores as force increases.
   </p>
+
+  <StockImage
+    photo="articles/espresso-pressure-tamping"
+    caption="Tamping is the first compression the puck sees — the same poroelastic behaviour the study measured continues once water starts flowing through it."
+  />
+
   <p>
     That compression is the key mechanism. Water flow through the puck rises with pressure as expected at
     first, but only up to roughly 5–6 bar. Past that point, the puck has already compressed about as far as
@@ -88,8 +98,10 @@ const faq = [
 
   <h2>Why we're covering this</h2>
   <p>
-    This result was first reported by <em>BBC Science Focus</em>, summarising the University of Warsaw team's
-    paper. We read the underlying study rather than just the summary, because the detail that actually matters
+    This result was first reported by
+    <a href="https://www.sciencefocus.com/science/one-change-home-coffee-taste-better" target="_blank" rel="noopener noreferrer">
+      <em>BBC Science Focus</em>
+    </a>, summarising the University of Warsaw team's paper. We read the underlying study rather than just the summary, because the detail that actually matters
     for a home setup — where the plateau sits, and why it causes channelling rather than just "no extra
     benefit" — depends on the mechanism, not just the headline. If your machine gives you a pressure dial, this
     is one more thing worth testing deliberately, the same way you'd test grind or ratio.

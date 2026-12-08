@@ -14,12 +14,15 @@ interface Props {
 const { list, caption, empty = 'No grinders in the current dataset match this group yet.', buy = false } = Astro.props;
 const showBuy = buy && list.some((g) => hasOffers(g.id));
 /**
- * UK retail price (manually checked, from data/affiliate-links.json), shown alongside the US
- * price_usd. Skipped when `buy` is set: the "Where to buy" column already shows this price
- * region-aware, next to the link, so a separate column there would just repeat it.
+ * UK and EU retail prices (manually checked, from data/affiliate-links.json), shown alongside the
+ * US price_usd. Skipped when `buy` is set: the "Where to buy" column already shows this price
+ * region-aware, next to the link, so a separate column there would just repeat it. The EU column
+ * stays hidden until EUR prices are actually entered for at least one grinder in the list.
  */
 const ukPrice = (g: Grinder) => offersFor(g.id).uk?.price;
+const euPrice = (g: Grinder) => offersFor(g.id).eu?.price;
 const showUkPrice = !buy && list.some((g) => ukPrice(g));
+const showEuPrice = !buy && list.some((g) => euPrice(g));
 const LABEL: Record<string, string> = {
   hand: 'Hand',
   'single-dose': 'Single-dose',
@@ -44,6 +47,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
           <th scope="col">Grinder</th>
           <th scope="col">Price</th>
           {showUkPrice && <th scope="col">UK price</th>}
+          {showEuPrice && <th scope="col">EU price</th>}
           <th scope="col">Type</th>
           <th scope="col">Burrs</th>
           <th scope="col">Espresso µm</th>
@@ -58,6 +62,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
             <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
             <td>{money(g)}</td>
             {showUkPrice && <td>{ukPrice(g) ?? '—'}</td>}
+            {showEuPrice && <td>{euPrice(g) ?? '—'}</td>}
             <td>{LABEL[g.category]} · {LABEL[g.adjustment_type]}</td>
             <td>{g.burr_size_mm} mm {g.burr_type}</td>
             <td>{um(g.espresso_um)}</td>

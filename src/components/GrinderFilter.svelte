@@ -9,14 +9,16 @@
     grinders,
     icons = {},
     ukPrices = {},
+    euPrices = {},
   }: {
     grinders: Grinder[];
     icons?: Record<string, { src: string; srcset?: string }>;
-    /** Manually-checked UK retail price per grinder id, from data/affiliate-links.json (same source
+    /** Manually-checked UK/EU retail price per grinder id, from data/affiliate-links.json (same source
      * GrinderTable.astro and AffiliateLink.astro use) -- passed in from the page rather than read here
      * via src/lib/affiliate.ts, so that module (and its zod validation of the whole affiliate-links
      * file) doesn't get pulled into this client:load component's browser bundle. */
     ukPrices?: Record<string, string | undefined>;
+    euPrices?: Record<string, string | undefined>;
   } = $props();
 
   // Store-currency display only (src/lib/regions.ts: no server call, no invented FX rate). The max-
@@ -82,6 +84,7 @@
   }
   function money(g: Grinder) {
     if (region === 'uk' && ukPrices[g.id]) return ukPrices[g.id]!;
+    if (region === 'eu' && euPrices[g.id]) return euPrices[g.id]!;
     try {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
     } catch {

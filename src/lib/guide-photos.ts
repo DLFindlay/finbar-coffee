@@ -1,19 +1,35 @@
+import type { ImageMetadata } from 'astro';
 import type { StockSlot } from './stock';
+import bestCoffeeGrindersHero from '../assets/stock/articles/best-coffee-grinders-hero.jpg';
+import espressoVsPourOverGrindHero from '../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
+import whyIsMyCoffeeSourOrBitterHero from '../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
+import espressoPressureHero from '../assets/stock/articles/espresso-pressure-hero.jpg';
+import coffeeToWaterRatioHero from '../assets/stock/articles/coffee-to-water-ratio-hero.jpg';
+import conicalVsFlatBurrsHero from '../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
+import handGrinderVsElectricHero from '../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
 
 /**
  * One representative real photo per guide (by path), shared between the homepage's guide card grid
  * (src/pages/index.astro) and the /guides/ index (src/pages/guides/index.astro) so both use the same
- * image for the same guide. A guide with no entry here just shows no thumbnail -- see stockImage()'s
- * own graceful-miss behaviour -- rather than failing the build; add an entry once a guide has a photo
- * worth using as its preview.
+ * image for the same guide.
+ *
+ * Every guide below reuses its own article hero (never another guide's) -- the site rule is one
+ * image, one place: no stock photo appears under two different guides/articles. GUIDE_PHOTO is now
+ * only a fallback for a guide that has no dedicated hero of its own (currently just the grind size
+ * chart, which uses its brew-method photo carousel instead of a single hero). Add a GUIDE_HERO entry
+ * once a guide gets its own hero photo, rather than pointing two guides at the same stock slot.
  */
+export const GUIDE_HERO: Record<string, ImageMetadata> = {
+  '/guides/best-coffee-grinders/': bestCoffeeGrindersHero,
+  '/guides/espresso-vs-pour-over-grind/': espressoVsPourOverGrindHero,
+  '/guides/why-is-my-coffee-sour-or-bitter/': whyIsMyCoffeeSourOrBitterHero,
+  '/guides/espresso-pressure-why-lower-can-taste-better/': espressoPressureHero,
+  '/guides/coffee-to-water-ratio/': coffeeToWaterRatioHero,
+  '/guides/conical-vs-flat-burrs/': conicalVsFlatBurrsHero,
+  '/guides/hand-grinder-vs-electric/': handGrinderVsElectricHero,
+};
+
+/** Fallback for a guide with no hero of its own -- see the comment on GUIDE_HERO above. */
 export const GUIDE_PHOTO: Record<string, StockSlot> = {
   '/grind-size-chart/': 'brew-methods/v60',
-  '/guides/best-coffee-grinders/': 'guides/electric-grinder',
-  '/guides/espresso-vs-pour-over-grind/': 'brew-methods/espresso',
-  '/guides/why-is-my-coffee-sour-or-bitter/': 'guides/ground-coffee-texture',
-  '/guides/espresso-pressure-why-lower-can-taste-better/': 'brew-methods/espresso',
-  '/guides/coffee-to-water-ratio/': 'brew-methods/v60',
-  '/guides/conical-vs-flat-burrs/': 'guides/electric-grinder',
-  '/guides/hand-grinder-vs-electric/': 'guides/hand-grinder',
 };
