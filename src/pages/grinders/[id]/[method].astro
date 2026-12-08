@@ -22,7 +22,7 @@ import { grinders, displayName } from '../../../lib/grinders';
 import type { Grinder } from '../../../lib/grinder-schema';
 import { BREW_METHODS, type BrewMethod } from '../../../lib/brew-methods';
 import { reaches } from '../../../lib/grinder-ranges';
-import { grinderHref } from '../../../lib/pages';
+import { grinderHref, comboHref } from '../../../lib/pages';
 import { offersFor } from '../../../lib/affiliate';
 import { faqSchema, howToSchema, breadcrumbSchema } from '../../../lib/schema';
 
@@ -52,6 +52,23 @@ const calcHref = `/coffee-ratio-calculator/?method=${m.id}&dose=${doseG}&ratio=$
 
 const offers = offersFor(g.id);
 const path = `/grinders/${g.id}/${m.id}/`;
+
+/** Same grinder, other methods it reaches; and other grinders that reach this method, cheapest first. */
+const midName = (b: BrewMethod) => {
+  const n = b.name.replace(/ \(.*\)/, '');
+  return n === 'AeroPress' ? n : n.charAt(0).toLowerCase() + n.slice(1);
+};
+const siblings = BREW_METHODS.filter((b) => b.id !== m.id && reaches(g, b)).flatMap((b) => {
+  const href = comboHref(g.id, b.id);
+  return href ? [{ href, label: midName(b) }] : [];
+});
+const others = grinders
+  .filter((o) => o.id !== g.id && reaches(o, m))
+  .sort((a, b) => a.price_usd - b.price_usd)
+  .flatMap((o) => {
+    const href = comboHref(o.id, m.id);
+    return href ? [{ href, label: displayName(o) }] : [];
+  });
 
 const title = `${name} for ${methodMid}: grind setting, ratio and dose`;
 const summary = `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${range ? rangeText(range) : 'no published range'} – ${
@@ -136,6 +153,33 @@ const howTo = howToSchema({
 
   <Faq items={faq} />
 
+  {siblings.length > 0 && (
+    <>
+      <h2>The {name} for other brew methods</h2>
+      <ul class="combo-links">
+        {siblings.map((x) => <li><a href={x.href}>{name} for {x.label}</a></li>)}
+      </ul>
+    </>
+  )}
+  {others.length > 0 && (
+    <>
+      <h2>Other grinders for {methodMid}</h2>
+      <p class="small muted">Every other grinder in our dataset whose range reaches {methodMid}, cheapest first.</p>
+      <ul class="combo-links combo-links--cols">
+        {others.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
+      </ul>
+    </>
+  )}
+
   <p><a href={grinderHref(g.id)}>← Full {name} page (all three ranges, burrs, adjustment, price)</a></p>
   <p><a href="/grind-size-chart/">See every brew method on the grind size chart →</a></p>
 </Article>
+
+<style>
+  .combo-links {
+    padding-left: 1.1rem;
+  }
+  .combo-links--cols {
+    columns: 2 14rem;
+  }
+</style>

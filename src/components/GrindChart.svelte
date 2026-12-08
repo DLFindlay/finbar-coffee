@@ -6,9 +6,14 @@
   import type { Grinder } from '../lib/grinder-schema';
   import { track } from '../lib/track';
 
-  let { grinders, liveIds = [] }: { grinders: Grinder[]; liveIds?: string[] } = $props();
+  let { grinders, liveIds = [], liveCombos = [] }: { grinders: Grinder[]; liveIds?: string[]; liveCombos?: string[] } = $props();
   /** A grinder's own page once it's live (lib/pages.ts LIVE_GRINDER_IDS), else its comparison-table row. */
   const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
+  /** The grinder's page for this brew method once it's live, else its own page. */
+  const methodPageOf = (id: string, methodId: string) => {
+    const combo = `/grinders/${id}/${methodId}/`;
+    return liveCombos.includes(combo) ? combo : pageOf(id);
+  };
   let selected = $state('pour-over');
 
   const method = $derived(BREW_METHODS.find((m) => m.id === selected)!);
@@ -83,7 +88,7 @@
       <ul class="suited">
         {#each suited as g (g.id)}
           {@const r = g[BANDS[method.band].field]!}
-          <li><a href={pageOf(g.id)}>{name(g)}</a> <span class="muted">{r.min}–{r.max} µm</span></li>
+          <li><a href={methodPageOf(g.id, method.id)}>{name(g)}</a> <span class="muted">{r.min}–{r.max} µm</span></li>
         {/each}
       </ul>
       <p class="small muted">{suited.length} of {grinders.length} grinders list a {BANDS[method.band].label.toLowerCase()}.</p>

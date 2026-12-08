@@ -918,5 +918,14 @@ export function grinderHref(id: string, on: string = BUILD_DATE): string {
   return isLive(`/grinders/${id}/`, on) ? `/grinders/${id}/` : `/grinders/#${id}`;
 }
 
+/** A grinder × brew method page (/grinders/{id}/{method}/) if it exists and is live, else null. */
+export function comboHref(grinderId: string, methodId: string, on: string = BUILD_DATE): string | null {
+  const path = `/grinders/${grinderId}/${methodId}/`;
+  return PAGE_BY_PATH[path] && isLive(path, on) ? path : null;
+}
+
+/** Every live grinder × brew method path (passed to client components). */
+export const LIVE_COMBO_PATHS: string[] = PAGES.filter((p) => /^\/grinders\/[^/]+\/[^/]+\/$/.test(p.path) && isLive(p.path)).map((p) => p.path);
+
 /** Ids of grinders whose own page is live in this build (passed to client components). */
 export const LIVE_GRINDER_IDS: string[] = RAW_GRINDERS.map((g) => g.id).filter((id) => isLive(`/grinders/${id}/`));

@@ -15,7 +15,7 @@ import { grinders, displayName, iconFor } from '../../lib/grinders';
 import type { Grinder } from '../../lib/grinder-schema';
 import { BREW_METHODS } from '../../lib/brew-methods';
 import { reaches, similar } from '../../lib/grinder-ranges';
-import { grinderHref, isLive } from '../../lib/pages';
+import { grinderHref, isLive, comboHref } from '../../lib/pages';
 import { hasOffers, offersFor } from '../../lib/affiliate';
 import { faqSchema, grinderProduct } from '../../lib/schema';
 import CupScore from '../../components/CupScore.astro';
@@ -51,6 +51,11 @@ const RANGES = [
 const missing = RANGES.filter((x) => !x.r);
 const reached = BREW_METHODS.filter((m) => reaches(g, m));
 const notReached = BREW_METHODS.filter((m) => !reaches(g, m));
+/** Live per-method setup pages for this grinder (/grinders/{id}/{method}/). */
+const methodPages = reached.flatMap((m) => {
+  const href = comboHref(g.id, m.id);
+  return href ? [{ href, m }] : [];
+});
 // Mid-sentence form: "pour-over", "french press", but proper names keep their capitals.
 const methodName = (m: (typeof BREW_METHODS)[number]) => {
   const n = m.name.replace(/ \(.*\)/, '');
@@ -145,6 +150,14 @@ const faq = [
     <p>
       They don’t reach the targets for {list(notReached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))}.
     </p>
+  )}
+  {methodPages.length > 0 && (
+    <>
+      <p>Starting dose, ratio and the grind range to aim for, one page per method:</p>
+      <ul class="method-pages">
+        {methodPages.map(({ href, m }) => <li><a href={href}>{name} for {methodName(m)}</a></li>)}
+      </ul>
+    </>
   )}
   {g.best_for.length > 0 && <p>Our dataset tags it as: {g.best_for.map(tagText).join(', ')}.</p>}
   {chartLive && (

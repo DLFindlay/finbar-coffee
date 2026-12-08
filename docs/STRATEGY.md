@@ -1692,3 +1692,11 @@ rule in CLAUDE.md or STYLE.md, and where a script can check it, a script does:
   AI-image section had still described generating heroes), and data that renders on the site is
   reader-facing copy with no internal notes.
 
+
+### 2026-12-08: site structure review, and linking the 204 grinder × method pages
+
+Mapped every live page (the 256 in the sitemap) by click depth from the homepage and in-content inbound links.
+- **Found:** all 204 grinder × brew method pages (`/grinders/{id}/{method}/`) went live and into the sitemap today with zero internal links, not even from their own grinder's page. Search engines could only find them through the sitemap, and orphaned programmatic pages are the pattern most likely to be crawled slowly or treated as low value.
+- **Fixed:** each grinder page now lists its live method pages; each method page links to the same grinder's other methods and to every other grinder that reaches that method (cheapest first); the grind size chart's "grinders that cover it" list now links to the grinder's page for the selected method. New helpers `comboHref()` and `LIVE_COMBO_PATHS` in `pages.ts` keep the links behind `isLive()`. Result: every live page reachable within 3 clicks of the homepage, each method page has 29–38 inbound links (was 0).
+- **Already healthy:** every other live page is within 2 clicks; every live guide/tool has in-content inbound links; breadcrumb schema on every page except the homepage; no duplicate titles or descriptions; sitemap carries lastmod; only changelog, privacy and terms rely on footer links alone, which is normal.
+- **Rule going forward:** a page set that goes live needs its internal links in the same change. A sitemap entry alone isn't discovery.
