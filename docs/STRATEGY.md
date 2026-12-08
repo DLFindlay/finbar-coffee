@@ -254,6 +254,8 @@ F5Bot (f5bot.com) is a free tool that emails you whenever a chosen keyword appea
 
 **Workflow once an alert lands:** read the thread, and where it's a genuine question your tool answers, reply helpfully with a direct link — never a drive-by drop-link, always answer the actual question first, link second. This is the single highest-leverage, zero-cost distribution channel available pre-launch and post-launch alike, and it directly targets the same complaint pattern (chart inaccuracy) that's HCG's documented weak point — a well-timed, genuinely helpful reply in a thread complaining about a competitor's wrong grind data is close to the best possible organic introduction for a more accurate rival tool.
 
+**Quora — same response workflow, no F5Bot equivalent.** F5Bot only covers Reddit and Hacker News, so Quora mentions/questions need their own monitoring: follow the relevant topics directly on Quora (Coffee, Espresso, Coffee Grinders, Home Brewing and similar) and turn on its question-digest email, plus a standing Google Alert for `site:quora.com "grind size" coffee` and `site:quora.com coffee grinder` to catch new questions Google has indexed. Same rule as Reddit once a question turns up: answer the actual question in full, genuinely, and only link to a tool/page when it's honestly the best answer — never a tagline drop. Same account-identity choice as Reddit, see below.
+
 ### Google Alerts — competitor tracking
 
 Google Alerts (google.com/alerts) emails you when new, newly-indexed web content matches a query — slower and noisier than F5Bot (it only catches what Google has crawled, and misses most Reddit/forum content), but it's free and covers the open web Reddit doesn't.
@@ -343,7 +345,7 @@ Alongside the broken-link outreach above, these cost nothing but time and are wo
 **Profile backlinks** (set these up once, five minutes each, bio pointing at finbarcoffee.com):
 
 - LinkedIn (personal profile + consider a simple Company Page)
-- Medium (claim the handle, link in bio — also a channel to republish/syndicate articles later)
+- Medium (claim the handle, link in bio — also a channel to republish/syndicate articles later; its links are nofollow, so treat it as audience/distribution, not SEO equity — republish with a canonical link back to the original finbarcoffee.com article so it doesn't compete with the real page in search)
 - GitHub (even with no code to host, a profile README can link out)
 - Pinterest (particularly relevant here: coffee/brewing content performs well as Pinterest pins, so this is worth setting up properly rather than as a bare profile link)
 - Gravatar
@@ -353,6 +355,8 @@ Alongside the broken-link outreach above, these cost nothing but time and are wo
 
   **not** use Reddit for link-drops in comments/posts; r/coffee and r/espresso both have zero tolerance for that and it'll get the account banned, which closes off a genuinely valuable community-monitoring channel you're already using via F5Bot)
 - Quora (same caution as Reddit — answer genuinely, link only when it's the honest best answer to a specific question, not as a tagline)
+
+**Account identity for Reddit and Quora (decision): sign up as "Finbar," not as David personally and not as a bare "Finbar Coffee" brand account.** Both communities actively detect and penalize faceless brand accounts posting self-promotional answers — a corporate-looking handle gets suspicion/downvotes/bans even when the content is genuinely helpful, which defeats the point. A personal David Findlay account works but ties his real identity publicly to the site and to every answer, with no upside over the alternative. Posting as "Finbar" — the site's own named founder/editor persona already established in the masthead/byline strategy above — gets the best of both: reads as a real enthusiast genuinely answering (not a brand), is consistent with the author voice readers already see on-site if they click through, and keeps David's personal identity separate. Use a normal-looking personal bio ("Finbar, write about coffee grinders at Finbar Coffee") rather than a company-page-style profile.
 
 **Publishing-platform backlinks** (an article or two, not just a bio link):
 
@@ -392,7 +396,7 @@ Alongside the broken-link outreach above, these cost nothing but time and are wo
 - **Reddit/community (the F5Bot workflow)**: the single highest-leverage, zero-cost channel pre-launch.
 - **Pinterest**: underused by every Tier-1 competitor in the Competitor Landscape research except as an afterthought — grind-chart and ratio-calculator graphics are exactly the kind of practical, save-able, highly-visual content Pinterest rewards.
 -
-- **Email from day one**: capture emails against the calculators themselves ("save your grinder's settings" as the hook), building an owned audience not dependent on any single algorithm.
+- **Email from day one**: capture emails against the calculators themselves ("save your grinder's settings" as the hook), building an owned audience not dependent on any single algorithm. **Substack, considered and held for later:** it's the fastest way to ship an actual newsletter (free, built-in reader app, some cross-pollination via Substack's own recommendation network of other coffee/food Substacks) — but it's a companion channel, not a priority. The site's growth plan already runs on tool pages + programmatic SEO + Reddit/Quora, not essay-style writing, so there's nothing to put in a newsletter yet. Revisit once there are 15–20 articles and a real reason to send a regular digest (new grinder data, a roundup of what's new) — at that point Substack is a reasonable lightweight choice specifically because it needs no ESP setup, versus building a custom signup flow on Resend now for an audience that doesn't exist yet.
 - **A real launch moment**: Product Hunt plus a coordinated first-week push — the same playbook HCG itself used — concentrating the early signals (first backlinks, first shares) that compound into organic growth later.
 
 ## Brand Identity Document
