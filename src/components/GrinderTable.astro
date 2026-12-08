@@ -2,7 +2,7 @@
 /** Static (zero-JS) grinder table for articles. Always fed from lib/grinders, never hand-typed. */
 import type { Grinder } from '../lib/grinder-schema';
 import { displayName, iconFor } from '../lib/grinders';
-import { hasOffers } from '../lib/affiliate';
+import { hasOffers, offersFor } from '../lib/affiliate';
 import AffiliateLink from './AffiliateLink.astro';
 interface Props {
   list: Grinder[];
@@ -13,6 +13,13 @@ interface Props {
 }
 const { list, caption, empty = 'No grinders in the current dataset match this group yet.', buy = false } = Astro.props;
 const showBuy = buy && list.some((g) => hasOffers(g.id));
+/**
+ * UK retail price (manually checked, from data/affiliate-links.json), shown alongside the US
+ * price_usd. Skipped when `buy` is set: the "Where to buy" column already shows this price
+ * region-aware, next to the link, so a separate column there would just repeat it.
+ */
+const ukPrice = (g: Grinder) => offersFor(g.id).uk?.price;
+const showUkPrice = !buy && list.some((g) => ukPrice(g));
 const LABEL: Record<string, string> = {
   hand: 'Hand',
   'single-dose': 'Single-dose',
@@ -36,6 +43,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
         <tr>
           <th scope="col">Grinder</th>
           <th scope="col">Price</th>
+          {showUkPrice && <th scope="col">UK price</th>}
           <th scope="col">Type</th>
           <th scope="col">Burrs</th>
           <th scope="col">Espresso µm</th>
@@ -49,6 +57,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
           <tr>
             <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
             <td>{money(g)}</td>
+            {showUkPrice && <td>{ukPrice(g) ?? '—'}</td>}
             <td>{LABEL[g.category]} · {LABEL[g.adjustment_type]}</td>
             <td>{g.burr_size_mm} mm {g.burr_type}</td>
             <td>{um(g.espresso_um)}</td>
