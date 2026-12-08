@@ -80,13 +80,13 @@ const per8 = (d: (typeof DRINKS)[number]) => {
   ]}
 >
   <div class="wrap">
-    <ArticleHero src={heroImage} alt="Abstract illustration of a coffee cup with radiating gauge rings, representing caffeine measurement" />
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
     <ToolMeta path="/caffeine-calculator/" />
     <p class="lede">
       Pick each drink and its size. The caffeine and your running total update as you go.
     </p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of a coffee cup with radiating gauge rings, representing caffeine measurement" />
 
     <CaffeineCalculator client:load />
 

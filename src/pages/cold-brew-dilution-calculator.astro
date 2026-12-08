@@ -70,7 +70,6 @@ const faq = [
   ]}
 >
   <div class="wrap">
-    <ArticleHero src={heroImage} alt="Abstract illustration of a tall glass pitcher with layered cold brew concentrate, water and ice" />
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
     <ToolMeta path="/cold-brew-dilution-calculator/" />
@@ -78,6 +77,7 @@ const faq = [
       Already made your concentrate? Enter how much you have and how strong you like it; the water or milk to add and
       the number of glasses update as you type.
     </p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of a tall glass pitcher with layered cold brew concentrate, water and ice" />
 
     <ColdBrewDilution client:load />
 

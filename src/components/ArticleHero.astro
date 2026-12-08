@@ -33,6 +33,11 @@ const { src, alt, priority = true } = Astro.props;
     border-radius: 14px;
     margin-bottom: 1.75rem;
     background: var(--oat, #f4ede1);
+    /* Always cap to the prose column, even when a page places this outside .article__body (tool
+       pages use a bare .wrap, which is wider): a full .wrap-width 16:9 banner reads as oversized,
+       especially above the fold before any title/text is visible. Guides get this for free because
+       .article__body is already prose-width; this makes it true everywhere ArticleHero is used. */
+    max-width: min(var(--prose, 42rem), 100%);
   }
   .hero-image :global(img) {
     display: block;

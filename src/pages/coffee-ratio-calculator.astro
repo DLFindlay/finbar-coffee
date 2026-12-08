@@ -72,13 +72,13 @@ const faq = [
   ]}
 >
   <div class="wrap">
-    <ArticleHero src={heroImage} alt="Abstract illustration of a dial and sliding scale, representing a brewing ratio calculator" />
     <p class="eyebrow">Tool</p>
     <h1>{title}</h1>
     <ToolMeta path="/coffee-ratio-calculator/" />
     <p class="lede">
       Pick a brew method, then change any one number: coffee, ratio or water. The other two follow.
     </p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of a dial and sliding scale, representing a brewing ratio calculator" />
 
     <RatioCalculator client:load coldBrewDilution={isLive('/cold-brew-dilution-calculator/')} />
 

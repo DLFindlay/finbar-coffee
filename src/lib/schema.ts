@@ -23,7 +23,7 @@ export function orgSchema() {
     '@id': ORG_ID,
     name: SITE.name,
     url: `${SITE.url}/`,
-    logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 600, height: 600 },
+    logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 1080, height: 1080 },
     image: abs('/logo.png'),
     email: SITE.email,
     description: SITE.description,
