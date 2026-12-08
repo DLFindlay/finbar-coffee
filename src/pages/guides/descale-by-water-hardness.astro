@@ -1,0 +1,142 @@
+---
+import { STAGE } from '../../lib/pages';
+import { HARDNESS_BANDS, HARDNESS_SOURCE } from '../../lib/water-hardness';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'How often to descale, based on your water hardness';
+const description =
+  'Manufacturer descaling schedules are built around water hardness, not a flat number of months. Here is what Nespresso, De’Longhi and others actually recommend at each hardness band, and the signs that say "now" regardless of the calendar.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  nespresso: {
+    label: 'Nespresso, "How often should I descale my machine?"',
+    url: 'https://www.contact.nespresso.com/faq/pl/en/detail/11600',
+  },
+  scgDescale: {
+    label: 'Seattle Coffee Gear, "How to Descale Your Espresso Machine"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/how-to-descale-espresso-machine',
+  },
+  scgAsking: {
+    label: 'Seattle Coffee Gear, "Why Does My Machine Keep Asking Me to Descale?"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/machine-keeps-asking-to-descale',
+  },
+  delonghi: {
+    label: 'De’Longhi, "How to Descale a Coffee Machine"',
+    url: 'https://www.delonghi.com/en-us/e/r/descale-coffee-machine',
+  },
+};
+
+const faq = [
+  {
+    q: 'My machine has a built-in water hardness setting. Should I bother checking my own number?',
+    a: `Yes — the setting only works if it's accurate. Most built-in descale alerts count uses or days against whatever hardness value you entered when you set the machine up, and ${S.delonghi.label} notes some machines ship with that value set to the manufacturer's default rather than your actual tap water. A wrong setting means the alert fires on the wrong schedule in either direction.`,
+  },
+  {
+    q: 'Can I just descale on a fixed schedule and ignore the hardness number?',
+    a: `You can, but you'll either descale more than you need to (wasting descaler and machine wear on soft water) or less than you need to (letting scale build up on hard water). ${S.nespresso.label} gives the width of that gap directly: soft water stretches to 3–6 months between descales, hard water needs 1–2 months — a 3x-plus difference the fixed-schedule approach ignores.`,
+  },
+  {
+    q: 'Is vinegar an acceptable substitute for a proper descaling solution?',
+    a: `No. ${S.scgAsking.label} is direct about this: "Skip vinegar entirely." Vinegar's acidity isn't formulated for the seals and internal materials in an espresso machine the way a purpose-made descaler (citric-acid-based products like Urnex Dezcal, or a manufacturer's own solution) is, and vinegar residue is harder to fully rinse out, which can taint the next several shots.`,
+  },
+  {
+    q: 'Why does my descale light come back on right after I just descaled?',
+    a: `A few common causes, per ${S.scgAsking.label}: the cycle didn't register as fully complete, the hardness setting is higher than your actual water (so the counter resets on a shorter cycle than it needs to), or the machine doesn't know a water filter is installed and is counting uses as if it weren't there. Checking those three first saves a second unnecessary descale.`,
+  },
+  {
+    q: 'Does a prosumer machine (heat exchanger, dual boiler) descale the same way?',
+    a: `Not safely as a DIY job in every case. ${S.scgAsking.label} flags that "prosumer heat exchanger and dual boiler machines have complex water circuits where descaling solution can become trapped," and recommends professional descaling for those rather than running the same cycle you'd use on a simpler single-boiler machine.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.descaleByWaterHardness}
+  eyebrow="Coffee statistics"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Every manufacturer's descaling guidance comes back to the same variable: how hard your water
+    is. Nespresso states the three tiers directly — "Hard water: every 1–2 months. Medium hardness:
+    every 2–3 months. Soft water: every 3–6 months" (<a href={S.nespresso.url} target="_blank" rel="noopener noreferrer">{S.nespresso.label}</a>),
+    and Seattle Coffee Gear's general guidance lands in the same range: "every two to three months
+    for daily home use, but this varies significantly based on your water hardness. Hard water areas
+    may need monthly descaling" (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
+    Checking <a href="/guides/water-hardness-by-state/">your state's median hardness</a> is the
+    fastest way to know which end of that range you're actually in.
+  </p>
+
+  <h2>Descaling frequency, by hardness band</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Hardness band</th><th scope="col">mg/L as CaCO₃</th><th scope="col">Typical descale interval</th></tr></thead>
+      <tbody>
+        {HARDNESS_BANDS.map((b) => (
+          <tr>
+            <th scope="row">{b.label}</th>
+            <td>{b.mgL}</td>
+            <td>
+              {b.label === 'Soft' && 'Every 3–6 months'}
+              {b.label === 'Moderately hard' && 'Every 2–3 months'}
+              {b.label === 'Hard' && 'Every 1–2 months'}
+              {b.label === 'Very hard' && 'Monthly, or sooner if your machine flags it first'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These intervals come from manufacturer guidance built around three named tiers (soft, medium,
+    hard); the "very hard" row above is this site's own extrapolation from Seattle Coffee Gear's
+    note that hard-water areas may need monthly cycles, applied to the hardest classification band
+    in <a href="/guides/water-hardness-by-state/">our state-by-state dataset</a>, sourced from{' '}
+    {HARDNESS_SOURCE.publisher} — not a separate manufacturer figure for that specific band. If your
+    machine has its own built-in descale counter, that counter overrides any general schedule here
+    once it's set to your actual water hardness.
+  </p>
+
+  <h2>Signs that override the calendar</h2>
+  <p>
+    A schedule is a starting point, not a guarantee. Descale sooner than planned if you notice
+    slower-than-normal flow from the group head or steam wand, a machine that takes longer to reach
+    brewing temperature, unusual knocking or sputtering from the pump, or a flat, muted taste that
+    doesn't go away after cleaning the portafilter and basket. These are the practical symptoms of
+    scale narrowing internal passages and insulating heating elements, regardless of what the
+    calendar says.
+  </p>
+
+  <h2>What not to use</h2>
+  <p>
+    {S.scgAsking.label} is blunt about one common shortcut: <q>Skip vinegar entirely.</q> Use a
+    descaler made for espresso machines — a citric-acid product like Urnex Dezcal, or your
+    manufacturer's own branded solution — rather than vinegar, both because vinegar isn't formulated
+    for the machine's internal seals and because its residue is harder to fully rinse out before your
+    next shot.
+  </p>
+
+  <p>
+    If you're troubleshooting a machine that keeps demanding a descale right after you've already
+    run one, start with the hardness setting itself — see{' '}
+    <a href="/guides/water-hardness-by-state/">water hardness by US state</a> for how your state
+    compares, and recheck your machine's configured value against it before assuming the machine is
+    faulty.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.nespresso, note: 'the three-tier hard/medium/soft descaling schedule' },
+      { ...S.scgDescale, note: 'general descaling frequency guidance and symptoms of scale buildup' },
+      { ...S.scgAsking, note: 'vinegar warning, repeat-alert troubleshooting, and prosumer-machine caveat' },
+      { ...S.delonghi, note: 'how a machine’s built-in hardness setting drives its own descale alert' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

@@ -1641,5 +1641,36 @@ blocked as of the last check this session — not re-tested again intraday per t
 above). `npm run build` (311 pages) / `npx astro check` (0/0/0) / `npm run check-links` (13,210
 links) / `npm test` (5/5) all clean on first attempt.
 
-**Still queued, not yet built:** `descaleByWaterHardness` (2027-01-23) — the last item in this
-batch, reuses the already-built `water-hardness.ts` dataset.
+## Built: descale by water hardness (2026-12-08, later the same day)
+
+Built `/guides/descale-by-water-hardness/` — turns `water-hardness-by-state.astro`'s one-line "very
+hard water, consider descaling on a shorter cycle" aside into a full schedule. Checked for existing
+coverage first (`grep -rln "descal\|water hardness\|scale build"` turned up only a source-citation
+mention of descaling in `moka-pot-gaskets.astro` and the water-hardness map page itself, neither a
+dedicated descaling-schedule guide) — genuinely the deeper companion piece this slot was scheduled
+for, same precedent as burrs→conical-vs-flat and the WDT glossary-to-article pattern.
+
+Sourced the actual hardness-tiered schedule from Nespresso's own support FAQ (hard: 1–2 months,
+medium: 2–3 months, soft: 3–6 months) and cross-checked the general range against Seattle Coffee
+Gear's independent guidance (2–3 months typical, monthly for hard-water areas) — the two didn't
+disagree, so no "sources differ here" callout was needed. Mapped those three named tiers onto our
+four-band `HARDNESS_BANDS` (Soft/Moderately hard/Hard/Very hard) from `water-hardness.ts`, and was
+explicit in the body text that the "Very hard" row is this site's own extrapolation from the
+hard-water guidance, not a fourth manufacturer-stated figure — avoids presenting an invented number
+as an equally-sourced one. Also pulled two practical, concretely-sourced details that aren't just
+padding: Seattle Coffee Gear's explicit "skip vinegar entirely" warning (with the reasoning — seal
+compatibility and rinse residue) and its caveat that prosumer heat-exchanger/dual-boiler machines
+need professional descaling rather than a DIY cycle, which most "how to descale" content treats as a
+single undifferentiated case.
+
+Cross-linked with `water-hardness-by-state` (added a back-link) and `moka-pot-gaskets` (added a
+back-link, since that page's own Bialetti source already touches descaling for moka pots too). No
+hero image (fallback chain still blocked, not re-tested again intraday). `npm run build` (312 pages)
+/ `npx astro check` (0/0/0) / `npm run check-links` (13,249 links) / `npm test` (5/5) all clean on
+first attempt.
+
+**Keyword-gap batch from the second research pass is now fully built out** (5 of 5 reserved slots
+resolved: 2 built earlier this session — WDT/puck-prep and grinder-retention — plus the 15-15-15
+rule and this descaling guide; `rossDropletTechnique` was dropped as a near-duplicate rather than
+built, see the correction above). Next STAGE-scheduled item after this batch is `mokaModels`
+(2027-01-28).
