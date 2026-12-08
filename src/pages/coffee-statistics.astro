@@ -2,6 +2,7 @@
 import Article from '../layouts/Article.astro';
 import Faq from '../components/Faq.astro';
 import Sources from '../components/Sources.astro';
+import ArticleHero from '../components/ArticleHero.astro';
 import DiagramFigure from '../components/DiagramFigure.astro';
 import WorldCoffeeBalanceChart from '../components/WorldCoffeeBalanceChart.astro';
 import { faqSchema } from '../lib/schema';
@@ -16,6 +17,11 @@ import { HALF_LIFE_SOURCES, TYPICAL_HALF_LIFE_H, ADULT_RANGE_H } from '../lib/ca
  * the libraries the caffeine tools already use (Mayo Clinic, FDA, StatPearls, EFSA); none is typed
  * into this page. Where two releases from the same body disagree, the page shows both and says why.
  */
+// Hero: an AI illustration (Canva), used on this page only (CLAUDE.md: never reuse an image). Picked
+// up from src/assets/stock/articles/coffee-statistics-hero.jpg when that file exists.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/stock/articles/coffee-statistics-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
 const title = 'Coffee statistics 2026: world production, US drinking habits and caffeine';
 const description = `World coffee production and consumption from the International Coffee Organization, US drinking habits from the National Coffee Association’s 2026 surveys, and caffeine figures from the FDA and Mayo Clinic. Every number dated and linked to its source.`;
 
@@ -52,6 +58,7 @@ const faq = [
 ];
 ---
 <Article title={title} description={description} author="finbar" eyebrow="Statistics" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="Illustration of coffee beans flowing into rising bar shapes, in espresso brown, terracotta and cream" />}
   <div class="summary">
     <p>
       <strong>Short version:</strong> the world produced an estimated <strong>{now.production} million bags</strong> of
