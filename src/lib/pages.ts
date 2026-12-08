@@ -475,11 +475,14 @@ export const PAGES: PageMeta[] = [
 
 
 /**
- * Per-grinder pages (/grinders/{id}/), staged four at a time on cron days that already deploy, so they
- * cost no extra builds. Order: the grinders most often searched by name first (our judgement), then
- * the rest in dataset order. Any grinder not listed goes in the last batch.
+ * Per-grinder pages (/grinders/{id}/). Previously staged four at a time (see git history) per the
+ * anti-batch-publishing principle elsewhere in this doc. Owner override (2026-12-08, see STRATEGY.md's
+ * decision log of the same date): every grinder gets its own linked page immediately — the staged
+ * reveal was producing a visibly broken experience (plain, unlinked text for not-yet-live grinders in
+ * the comparison table) rather than a growing-site signal. All pages are live as of the date below;
+ * GRINDER_ORDER is kept only so a newly-added grinder can still be slotted in a sensible position.
  */
-const GRINDER_BATCH_DATES = ['2026-12-21', '2026-12-24', '2026-12-28', '2026-12-31', '2027-01-04', '2027-01-07', '2027-01-11', '2027-01-14'];
+const GRINDER_LIVE_DATE = '2026-12-08';
 const GRINDER_ORDER = [
   'niche-zero', 'baratza-encore-esp', 'comandante-c40-mk4', 'df64-gen-2',
   '1zpresso-k-ultra', 'fellow-ode-gen-2', 'breville-smart-grinder-pro', 'baratza-encore',
@@ -489,9 +492,7 @@ const GRINDER_ORDER = [
 type RawGrinder = { id: string; brand?: string; model: string };
 const RAW_GRINDERS = grinderData as RawGrinder[];
 const orderedIds = [...GRINDER_ORDER.filter((id) => RAW_GRINDERS.some((g) => g.id === id)), ...RAW_GRINDERS.map((g) => g.id).filter((id) => !GRINDER_ORDER.includes(id))];
-export const GRINDER_LIVE: Record<string, string> = Object.fromEntries(
-  orderedIds.map((id, i) => [id, GRINDER_BATCH_DATES[Math.min(Math.floor(i / 4), GRINDER_BATCH_DATES.length - 1)]]),
-);
+export const GRINDER_LIVE: Record<string, string> = Object.fromEntries(orderedIds.map((id) => [id, GRINDER_LIVE_DATE]));
 const rawName = (g: RawGrinder) => (!g.brand || g.model.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.model : `${g.brand} ${g.model}`);
 const GRINDER_PAGES: PageMeta[] = RAW_GRINDERS.map((g) => ({
   path: `/grinders/${g.id}/`,

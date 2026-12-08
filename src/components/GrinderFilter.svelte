@@ -4,7 +4,7 @@
   import { BREW_METHODS, METHOD_BY_ID, BANDS } from '../lib/brew-methods';
   import { track } from '../lib/track';
   import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
-  import { scoreFor } from '../lib/grinder-scores';
+  import { scoreFor, SCORE_CRITERIA } from '../lib/grinder-scores';
   import { cupFills } from '../lib/cup-fills';
 
   let {
@@ -57,8 +57,12 @@
   let adjustments = $state<Adjustment[]>([]);
   let maxPrice = $state<number | null>(null);
   let methodId = $state('any');
-  let sort = $state<'price-asc' | 'price-desc' | 'burr-desc' | 'score-desc' | 'name'>('price-asc');
+  type SortKey = 'price-asc' | 'price-desc' | 'burr-desc' | 'score-desc' | 'coverage-desc' | 'adjustment-desc' | 'burrSize-desc' | 'name';
+  let sort = $state<SortKey>('price-asc');
   let compare = $state<string[]>([]);
+  // Minimum spec score per criterion (grinder-scores.ts), 0-5 half-cup steps. 0 means "no filter" on
+  // that axis. Keyed by SCORE_CRITERIA's own ids so this stays in sync if a criterion is ever added.
+  let minScores = $state<Record<(typeof SCORE_CRITERIA)[number]['id'], number>>({ coverage: 0, adjustment: 0, burrSize: 0 });
 
   // Deep links like /grinders/#timemore-c3-esp point at this table's <tr id={g.id}> rows (below),
   // but this whole table is a client:load island: it doesn't exist in the DOM yet when the browser
@@ -83,16 +87,20 @@
         (!burrs.length || burrs.includes(g.burr_type)) &&
         (!adjustments.length || adjustments.includes(g.adjustment_type)) &&
         g.price_usd <= effectiveMax &&
-        (!m || g[BANDS[m.band].field] !== null),
+        (!m || g[BANDS[m.band].field] !== null) &&
+        SCORE_CRITERIA.every((c) => scoreFor(g, grinders)[c.id] >= minScores[c.id]),
     );
-    const by = {
-      'price-asc': (a: Grinder, b: Grinder) => a.price_usd - b.price_usd,
-      'price-desc': (a: Grinder, b: Grinder) => b.price_usd - a.price_usd,
-      'burr-desc': (a: Grinder, b: Grinder) => b.burr_size_mm - a.burr_size_mm,
-      'score-desc': (a: Grinder, b: Grinder) => scoreFor(b, grinders).overall - scoreFor(a, grinders).overall,
-      name: (a: Grinder, b: Grinder) => name(a).localeCompare(name(b)),
-    }[sort];
-    return [...list].sort(by);
+    const by: Record<SortKey, (a: Grinder, b: Grinder) => number> = {
+      'price-asc': (a, b) => a.price_usd - b.price_usd,
+      'price-desc': (a, b) => b.price_usd - a.price_usd,
+      'burr-desc': (a, b) => b.burr_size_mm - a.burr_size_mm,
+      'score-desc': (a, b) => scoreFor(b, grinders).overall - scoreFor(a, grinders).overall,
+      'coverage-desc': (a, b) => scoreFor(b, grinders).coverage - scoreFor(a, grinders).coverage,
+      'adjustment-desc': (a, b) => scoreFor(b, grinders).adjustment - scoreFor(a, grinders).adjustment,
+      'burrSize-desc': (a, b) => scoreFor(b, grinders).burrSize - scoreFor(a, grinders).burrSize,
+      name: (a, b) => name(a).localeCompare(name(b)),
+    };
+    return [...list].sort(by[sort]);
   });
 
   const compared = $derived(grinders.filter((g) => compare.includes(g.id)));
@@ -132,6 +140,7 @@
     adjustments = [];
     maxPrice = null;
     methodId = 'any';
+    minScores = { coverage: 0, adjustment: 0, burrSize: 0 };
     track('grinder_filter_reset', {});
   }
 
@@ -149,6 +158,22 @@
     <p class="muted small">Add <code>data/grinders.json</code> and rebuild; this tool reads every grinder straight from that file.</p>
   </div>
 {:else}
+  {#snippet cupScore(value: number, keyPrefix: string, label: string)}
+    <span class="cup-score" role="img" aria-label={label} title={label}>
+      {#each cupFills(value) as f, i (i)}
+        <svg viewBox="0 0 24 24" width="14" height="14" class="cup" aria-hidden="true">
+          {#if f > 0}
+            <clipPath id={`${keyPrefix}-${i}`} clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width={24 * f} height="24" /></clipPath>
+          {/if}
+          <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
+          <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
+          {#if f > 0}
+            <path class="cup-fill" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" clip-path={`url(#${keyPrefix}-${i})`} />
+          {/if}
+        </svg>
+      {/each}
+    </span>
+  {/snippet}
   <div class="tool">
     <form class="filters card" onsubmit={(e) => e.preventDefault()} aria-label="Filter grinders">
       <fieldset>
@@ -187,6 +212,27 @@
           onchange={() => changed('max_price', effectiveMax)} aria-label="Maximum price" />
       </fieldset>
 
+      <fieldset>
+        <legend>Minimum spec score</legend>
+        {#each SCORE_CRITERIA as c}
+          <div class="score-filter">
+            <label for={`min-${c.id}`}>{c.label}: <output>{minScores[c.id] === 0 ? 'Any' : `${minScores[c.id]}+`}</output></label>
+            <input
+              id={`min-${c.id}`}
+              type="range"
+              min="0"
+              max="5"
+              step="0.5"
+              value={minScores[c.id]}
+              title={c.blurb}
+              oninput={(e) => (minScores = { ...minScores, [c.id]: Number(e.currentTarget.value) })}
+              onchange={() => changed(`min_${c.id}`, minScores[c.id])}
+            />
+          </div>
+        {/each}
+        <p class="small muted">Spec scores, not reviews. <a href="/how-we-test/#scores">How we compute them</a>.</p>
+      </fieldset>
+
       <button type="button" class="link" onclick={reset}>Clear filters</button>
     </form>
 
@@ -197,8 +243,11 @@
           <select bind:value={sort} onchange={() => track('grinder_sort_change', { sort })}>
             <option value="price-asc">Price, low to high</option>
             <option value="price-desc">Price, high to low</option>
-            <option value="burr-desc">Burr size, largest first</option>
-            <option value="score-desc">Score, highest first</option>
+            <option value="burr-desc">Burr size (mm), largest first</option>
+            <option value="score-desc">Overall spec score, highest first</option>
+            <option value="coverage-desc">Grind coverage score, highest first</option>
+            <option value="adjustment-desc">Adjustment precision score, highest first</option>
+            <option value="burrSize-desc">Burr size score, highest first</option>
             <option value="name">Name</option>
           </select>
         </label>
@@ -220,25 +269,18 @@
                 <tr><th scope="row">Coarse µm</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
                 <tr><th scope="row">Best for</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
                 <tr><th scope="row">Adjustment notes</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
+                {#each SCORE_CRITERIA as c}
+                  <tr>
+                    <th scope="row">{c.label}<span class="meta">not a review</span></th>
+                    {#each compared as g}
+                      <td>{@render cupScore(scoreFor(g, grinders)[c.id], `cmp-${g.id}-${c.id}`, `${c.label}: ${scoreFor(g, grinders)[c.id]} of 5`)}</td>
+                    {/each}
+                  </tr>
+                {/each}
                 <tr>
-                  <th scope="row">Spec score<span class="meta">not a review</span></th>
+                  <th scope="row">Overall spec score<span class="meta">not a review</span></th>
                   {#each compared as g}
-                    <td>
-                      <span class="cup-score" role="img" aria-label={`Overall spec score: ${scoreFor(g, grinders).overall} of 5`} title="Spec score — see how we test">
-                        {#each cupFills(scoreFor(g, grinders).overall) as f, i (i)}
-                          <svg viewBox="0 0 24 24" width="14" height="14" class="cup" aria-hidden="true">
-                            {#if f > 0}
-                              <clipPath id={`cmp-${g.id}-${i}`} clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width={24 * f} height="24" /></clipPath>
-                            {/if}
-                            <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
-                            <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
-                            {#if f > 0}
-                              <path class="cup-fill" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" clip-path={`url(#cmp-${g.id}-${i})`} />
-                            {/if}
-                          </svg>
-                        {/each}
-                      </span>
-                    </td>
+                    <td>{@render cupScore(scoreFor(g, grinders).overall, `cmp-${g.id}-overall`, `Overall spec score: ${scoreFor(g, grinders).overall} of 5`)}</td>
                   {/each}
                 </tr>
               </tbody>
@@ -256,7 +298,7 @@
       {:else}
         <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
           <table>
-            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>. Score is a spec score from dataset fields, not a review. <a href="/how-we-test/#scores">How we compute it</a>.</caption>
+            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>. Scores are spec scores from dataset fields, not a review. <a href="/how-we-test/#scores">How we compute them</a>.</caption>
             <thead>
               <tr>
                 <th scope="col">Grinder</th>
@@ -266,7 +308,10 @@
                 <th scope="col">Espresso µm</th>
                 <th scope="col">Filter µm</th>
                 <th scope="col">Coarse µm</th>
-                <th scope="col">Score<span class="meta">not a review</span></th>
+                {#each SCORE_CRITERIA as c}
+                  <th scope="col" title={c.blurb}>{c.label}<span class="meta">not a review</span></th>
+                {/each}
+                <th scope="col">Overall<span class="meta">not a review</span></th>
                 <th scope="col"><span class="visually-hidden">Compare</span></th>
               </tr>
             </thead>
@@ -294,22 +339,10 @@
                   <td>{um(g.espresso_um)}</td>
                   <td>{um(g.filter_um)}</td>
                   <td>{um(g.coarse_um)}</td>
-                  <td>
-                    <span class="cup-score" role="img" aria-label={`Overall spec score: ${scoreFor(g, grinders).overall} of 5`} title="Spec score — see how we test">
-                      {#each cupFills(scoreFor(g, grinders).overall) as f, i (i)}
-                        <svg viewBox="0 0 24 24" width="14" height="14" class="cup" aria-hidden="true">
-                          {#if f > 0}
-                            <clipPath id={`res-${g.id}-${i}`} clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width={24 * f} height="24" /></clipPath>
-                          {/if}
-                          <path class="cup-outline" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" />
-                          <path class="cup-handle" d="M17 6.5h1.5a2.75 2.75 0 0 1 0 5.5H17" />
-                          {#if f > 0}
-                            <path class="cup-fill" d="M4 3h13v9.5A4.5 4.5 0 0 1 12.5 17h-4A4.5 4.5 0 0 1 4 12.5V3z" clip-path={`url(#res-${g.id}-${i})`} />
-                          {/if}
-                        </svg>
-                      {/each}
-                    </span>
-                  </td>
+                  {#each SCORE_CRITERIA as c}
+                    <td>{@render cupScore(scoreFor(g, grinders)[c.id], `res-${g.id}-${c.id}`, `${c.label}: ${scoreFor(g, grinders)[c.id]} of 5`)}</td>
+                  {/each}
+                  <td>{@render cupScore(scoreFor(g, grinders).overall, `res-${g.id}-overall`, `Overall spec score: ${scoreFor(g, grinders).overall} of 5`)}</td>
                   <td>
                     <button type="button" class="cmp" aria-pressed={compare.includes(g.id)}
                       disabled={!compare.includes(g.id) && compare.length >= 3}
@@ -392,6 +425,18 @@
     padding: 0.45rem 0.5rem;
     background: var(--white);
     color: var(--espresso);
+  }
+  .score-filter {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .score-filter label {
+    font-size: 0.85rem;
+    color: var(--espresso);
+  }
+  .score-filter output {
+    color: var(--terracotta-dark);
+    font-weight: 600;
   }
   .link {
     background: none;

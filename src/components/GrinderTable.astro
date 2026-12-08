@@ -6,7 +6,7 @@ import { grinders as allGrinders, displayName, iconFor } from '../lib/grinders';
 import { hasOffers, offersFor } from '../lib/affiliate';
 import AffiliateLink from './AffiliateLink.astro';
 import CupScore from './CupScore.astro';
-import { scoreFor } from '../lib/grinder-scores';
+import { scoreFor, SCORE_CRITERIA } from '../lib/grinder-scores';
 interface Props {
   list: Grinder[];
   caption?: string;
@@ -64,7 +64,8 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
           <th scope="col">Espresso µm</th>
           <th scope="col">Filter µm</th>
           <th scope="col">Coarse µm</th>
-          {scores && <th scope="col">Score<span class="gt-score-note">spec score, not a review</span></th>}
+          {scores && SCORE_CRITERIA.map((c) => <th scope="col" title={c.blurb}>{c.label}<span class="gt-score-note">not a review</span></th>)}
+          {scores && <th scope="col">Overall<span class="gt-score-note">not a review</span></th>}
           {showBuy && <th scope="col">Where to buy</th>}
         </tr>
       </thead>
@@ -80,11 +81,21 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
             <td>{um(g.espresso_um)}</td>
             <td>{um(g.filter_um)}</td>
             <td>{um(g.coarse_um)}</td>
+            {scores && SCORE_CRITERIA.map((c) => (
+              <td>
+                <CupScore
+                  score={scoreFor(g, allGrinders)[c.id]}
+                  uid={`gt-${g.id}-${c.id}`}
+                  label={`${c.label}: ${scoreFor(g, allGrinders)[c.id]} of 5`}
+                  size={14}
+                />
+              </td>
+            ))}
             {scores && (
               <td>
                 <CupScore
                   score={scoreFor(g, allGrinders).overall}
-                  uid={`gt-${g.id}`}
+                  uid={`gt-${g.id}-overall`}
                   label={`Overall spec score: ${scoreFor(g, allGrinders).overall} of 5`}
                   size={14}
                 />
