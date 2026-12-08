@@ -10,6 +10,8 @@
     "indexnow": "node scripts/indexnow.mjs",
     "stock": "node scripts/prepare-stock.mjs",
     "check-links": "node scripts/check-links.mjs",
+    "check-copy": "node scripts/check-copy.mjs",
+    "check-mobile": "node scripts/check-mobile.mjs",
     "test": "node --test \"tests/**/*.test.ts\""
   },
   "dependencies": {

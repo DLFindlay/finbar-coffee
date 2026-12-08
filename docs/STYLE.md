@@ -76,6 +76,13 @@ know" or "sources disagree" rather than smoothing over a gap with a confident-so
 Before publishing, read the draft once specifically looking for the patterns above, the same way
 `npm run check-links` is a mechanical pass before a page ships.
 
+## Automated check
+
+`npm run check-copy` (also run in CI) fails the build output on em dashes in prose, the vocabulary
+above, "not only... but", "it's not just X", throat-clearing phrases, more than one bold-lead-in
+list per page, and tables missing their `.table-scroll` wrapper. Quoted source text and a lone
+"—" table cell are ignored. Rule-of-three cadence and sentence rhythm still need a human read.
+
 ## Why this is also an SEO/AEO move, not just a tone preference
 
 AI answer engines (ChatGPT, Perplexity, Gemini, AI Overviews) weight citability by specificity and

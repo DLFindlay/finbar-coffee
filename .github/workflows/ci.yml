@@ -27,6 +27,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/check-links.mjs
+      - run: node scripts/check-copy.mjs
       - name: No netlify.app URLs in production output
         run: |
           if grep -rl "finbar-coffee.netlify.app" dist; then

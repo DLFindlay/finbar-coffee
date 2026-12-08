@@ -14,6 +14,16 @@ that costs reader trust and actively hurts this site's chances of being cited by
 which is a named strategic goal (see `docs/STRATEGY.md`'s AEO sections). This applies to every
 session and every writer on this project, not just one pass.
 
+`npm run check-copy` enforces the mechanical half of STYLE.md on the built site, and CI runs it:
+no em dashes in prose, none of the AI-tell words, no "not only... but" or "it's not just X",
+no throat-clearing ("it's worth noting"), and at most one list per page whose items all open with
+a bold mini-heading. Rule-of-three cadence and uniform sentence rhythm can't be checked by a
+script, so read every draft once for those. To check pages that aren't live yet, build them with
+`FINBAR_BUILD_DATE=2099-01-01 npx astro build --outDir <scratch dir>` and run
+`node scripts/check-copy.mjs <scratch dir>`. Data that renders on the site (grinder `step_note`s,
+glossary definitions, recipe text) is reader-facing copy too: no internal notes such as
+"corrected from an earlier estimate" or "a high-traffic lookup".
+
 ## Outbound links for science-backed articles
 
 Any guide or article that cites a study, paper, or other primary source links to it directly —
@@ -35,9 +45,15 @@ saved/forwarded the way a photo can. See `GrindSpectrum.astro` (`/grind-size-cha
 `CuppingDiagram.astro` (`/guides/coffee-tasting-terms/`) for the pattern. Apply this to every new
 diagram, including the "coffee words" and "types of coffee" article diagrams.
 
-## AI image generation — fallback order, never wait
+## AI image generation: grinder icons only, fallback order, never wait
 
-For any AI-illustration hero/diagram-decoration image (abstract, on-brand, palette #2B1B14 /
+**Heroes and teaser images are real photos, never AI** (David's policy, 2026-12-08). That covers
+article, guide, tool, recipe and statistics-hub heroes and the card images on `/guides/` and the
+homepage. Source them as in "Stock photography" below. A page with no suitable photo yet ships
+without a hero rather than with an AI one. AI generation is for grinder icons and other non-hero
+decoration only.
+
+For those AI images (abstract, on-brand, palette #2B1B14 /
 #B5542D / #F4EDE1, "no text"), try tools in this order and move to the next one immediately on
 failure — never stop and wait for credits/auth to come back:
 1. `mcp__vidIQ__vidiq_image_generate` + `vidiq_job_poll` (12 credits/image).
@@ -94,6 +110,34 @@ on breadth. Don't just match a competitor's tool or page; make the Finbar Coffee
 specific, better sourced, and more directly answerable by an AI engine (named sources, exact
 numbers, explicit "sources disagree here" callouts where they do) than theirs is.
 
+## Phone layout and tables
+
+Every page has to fit a 320px-wide screen. `npm run check-mobile` loads every built page in a real
+browser at 320px and fails on the two bugs below; run it before pushing any layout change.
+
+- **Nothing wider than the screen outside a scroll container.** One over-wide element makes phones
+  zoom the whole page out, so everything looks shrunk. The usual culprits are a `<select>` sized
+  to its longest option, a flex row that doesn't wrap, or a fixed `min-width`. Give form controls
+  `max-width: 100%; min-width: 0`, and give flex rows `flex-wrap: wrap`.
+- **Mobile overrides come after the base rule.** A `@media (max-width: …)` block that overrides
+  `.foo` must sit after `.foo { … }` in the same stylesheet. Same specificity means source order
+  wins, and on `/grinders/` a sticky filter panel covered the table because the override came
+  first.
+- **Every `<table>` sits inside `<div class="table-scroll" tabindex="0" role="region"
+  aria-label="…">`.** That gives sideways scrolling on phones and, from `global.css`, a frozen
+  first column. `check-copy` fails on an unwrapped table. Don't re-implement the freeze in a
+  component.
+- **Never put `display: flex` (or grid) on a `<th>`/`<td>`.** The cell stops being a table cell,
+  doesn't fill the row height, and scrolled cells show through under the frozen column. Put the
+  flex layout on an inner `<span>` (see `GrinderTable.astro`'s `.gt-name__in`).
+- **Keep the first column narrow on phones**, around 40% of the table at most, so the columns
+  scrolling past have room. Let long names wrap.
+- **A component that tints a row** (an active or `:target` row) must tint the frozen first cell
+  too, since that cell has an opaque background (see `GrindChart.svelte`'s `tr.active` rule).
+- **Elements created by JavaScript** (search results, anything `innerHTML` builds) don't get
+  Astro's scope attribute, so their styles need `:global()`, the same as prop-passed classes
+  below.
+
 ## House conventions
 
 - Grinder data lives in one file (`src/lib/grinders.ts` + the dataset it reads); never hand-type a
@@ -107,7 +151,11 @@ numbers, explicit "sources disagree here" callouts where they do) than theirs is
   an element a different component rendered, the rule matches nothing at all (not a losing cascade
   fight, a non-match). Wrap both sides in `:global()` when styling a prop-passed class that lands
   on another component's markup.
-- Run `npm run build`, `npm run check-links`, and `npx astro check` before every push.
+- Run `npm run build`, `npm run check-links`, `npm run check-copy` and `npx astro check` before
+  every push, plus `npm run check-mobile` after any layout, CSS or table change.
+- Page content goes inside `<main>`, and page chrome uses the existing classes (`eyebrow`,
+  `byline`, `toolmeta`, `<nav>`). `scripts/build-search-index.mjs` strips those so search
+  snippets show the article text, not breadcrumbs and bylines.
 
 ## Stock photography — never reuse an image
 

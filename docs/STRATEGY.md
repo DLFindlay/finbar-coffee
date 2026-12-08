@@ -1674,3 +1674,21 @@ resolved: 2 built earlier this session â€” WDT/puck-prep and grinder-retention â
 rule and this descaling guide; `rossDropletTechnique` was dropped as a near-duplicate rather than
 built, see the correction above). Next STAGE-scheduled item after this batch is `mokaModels`
 (2027-01-28).
+
+### 2026-12-08: this session's fixes become standing rules
+
+David asked for the recent fixes to apply to all new pages and content. Each one is now a written
+rule in CLAUDE.md or STYLE.md, and where a script can check it, a script does:
+- `scripts/check-copy.mjs` (`npm run check-copy`, in CI): no em dashes in prose, no AI-tell
+  vocabulary, no "not only / not just" set-ups or throat-clearing, at most one bold-lead-in list
+  per page, every table inside `.table-scroll`. Today's site-wide copy pass (098a28a) took visible
+  em dashes from about 470 to zero, so the check starts clean.
+- `scripts/check-mobile.mjs` (`npm run check-mobile`, local only because it needs Playwright):
+  every page fits 320px with no sideways overflow, and every table's frozen first column is a real
+  table cell that fills its row.
+- Written-only rules (CLAUDE.md "Phone layout and tables"): mobile overrides after base rules,
+  capped form controls, narrow frozen columns on phones, row tints that cover the frozen cell, and
+  `:global()` for JS-built elements. Also: heroes are real photos, never AI (CLAUDE.md's
+  AI-image section had still described generating heroes), and data that renders on the site is
+  reader-facing copy with no internal notes.
+
