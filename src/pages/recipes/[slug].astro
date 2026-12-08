@@ -19,16 +19,20 @@ const title = meta.title;
 const ratio = ratioOf(r);
 const oz = (g: number) => Math.round((g / 28.3495) * 10) / 10;
 const flOz = (g: number) => Math.round((g / 29.5735) * 10) / 10;
-const CHECKED = '2026-12-07';
+const CHECKED = r.checked ?? '2026-12-07';
 
 const hero =
   r.calcMethod === 'aeropress'
     ? { img: stockImage('brew-methods/aeropress'), alt: 'An AeroPress brewing coffee into a cup' }
     : r.calcMethod === 'french-press'
       ? { img: stockImage('brew-methods/french-press'), alt: 'A French press of coffee on a table' }
-      : { img: stockImage('brew-methods/v60'), alt: 'A V60 pour-over dripper brewing coffee' };
+      : r.calcMethod === 'moka-pot'
+        ? { img: stockImage('brew-methods/moka-pot'), alt: 'A stovetop moka pot' }
+        : { img: stockImage('brew-methods/v60'), alt: 'A V60 pour-over dripper brewing coffee' };
 
-const description = `${r.creator}’s ${r.brewer.split(' (')[0]} recipe as published: ${r.doseG} g coffee to ${r.waterG} g water (1:${ratio}), ${r.grind.toLowerCase().split(';')[0].split(' (')[0]} grind, with every step timed from the original ${r.original.kind.toLowerCase()}.`;
+/** The brew-along timer only makes sense when the creator published clock times. */
+const timed = r.steps.some((s) => s.at && /\d:\d{2}/.test(s.at));
+const description = `${r.creator}’s ${r.brewer.split(' (')[0]} recipe as published: ${r.doseG} g coffee to ${r.waterG} g water (1:${ratio}), ${r.grind.toLowerCase().split(';')[0].split(' (')[0]} grind, with every step ${timed ? 'timed ' : ''}from the original ${r.original.kind.toLowerCase()}.`;
 
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const kasuya = r.path === '/recipes/tetsu-kasuya-4-6-method/';
@@ -36,6 +40,7 @@ const hoffV60 = r.path === '/recipes/james-hoffmann-v60/';
 const hoffAP = r.path === '/recipes/james-hoffmann-aeropress/';
 const hoffFP = r.path === '/recipes/james-hoffmann-french-press/';
 const rao = r.path === '/recipes/scott-rao-pour-over/';
+const hoffMoka = r.path === '/recipes/james-hoffmann-moka-pot/';
 
 const faqByPath: Record<string, { q: string; a: string }[]> = {
   '/recipes/tetsu-kasuya-4-6-method/': [
@@ -90,6 +95,20 @@ const faqByPath: Record<string, { q: string; a: string }[]> = {
     {
       q: 'Is this the same as Rao’s older V60 video?',
       a: 'No. His 2017 V60 video used a different pouring pattern, and his blog now labels that one as old, pointing to this updated technique.',
+    },
+  ],
+  '/recipes/james-hoffmann-moka-pot/': [
+    {
+      q: 'What ratio does James Hoffmann use for a moka pot?',
+      a: 'About 10 to 1, water to coffee, as a starting point. He says most pots hold roughly ten times as much water (filled to just below the valve) as coffee in a full basket. His 6-cup pot took about 30 g of coffee and just under 300 g of water.',
+    },
+    {
+      q: 'Why does Hoffmann put boiling water in the moka pot base?',
+      a: 'He says starting with freshly boiled water brings the brew temperature down to the low 90s °C and makes the brew faster, giving a better-extracted cup than starting with cold water.',
+    },
+    {
+      q: 'What should I do when my moka pot starts sputtering?',
+      a: 'Stop the brew. Hoffmann says the sputtering phase is steam forcing through the coffee and makes it taste very bitter, so he rinses the base under the cold tap to cool it straight away.',
     },
   ],
 };
@@ -168,7 +187,7 @@ const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `
     ))}
   </ol>
 
-  <RecipeTimer client:visible steps={r.steps} recipe={r.creator} />
+  {timed && <RecipeTimer client:visible steps={r.steps} recipe={r.creator} />}
 
   {kasuya && (
     <>
@@ -266,6 +285,35 @@ const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `
     </>
   )}
 
+  {hoffMoka && (
+    <>
+      <h2>Adjusting for roast and pot size</h2>
+      <p>
+        Hoffmann treats the steps above as constants and gives three things to adjust:
+      </p>
+      <ul>
+        <li>
+          <strong>Roast.</strong> Lighter roasts need a finer grind and a full boiler, to push as much water through as
+          possible. With darker roasts he fills the boiler less, which stops the brew earlier and gives a stronger,
+          richer cup with less harsh bitterness; he’d be happy with 120 to 150 g out of the same pot.
+        </li>
+        <li>
+          <strong>If it sputters too early.</strong> Either the grind is too fine, which makes the pot heat up faster,
+          or the pot got too hot too quickly. He prefers to keep the grind fine and turn the heat down sooner.
+        </li>
+        <li>
+          <strong>Pot size.</strong> A small pot needs almost no heat once coffee appears; he takes it nearly straight
+          off. A large pot holds much more water and needs heat for a little longer.
+        </li>
+      </ul>
+      <p>
+        The result is strong. He suggests diluting it with hot water, like a moka pot Americano, or using it as the
+        base of a milk drink. For why the pot behaves this way, see <a href="/guides/how-a-moka-pot-works/">how a moka
+        pot works</a>.
+      </p>
+    </>
+  )}
+
   <h2>If it doesn’t taste right</h2>
   <p>
     Follow the recipe as written first, then change one thing at a time. Grind is usually the first lever: finer if
@@ -276,8 +324,8 @@ const stepName = (s: { at?: string }, i: number) => (s.at && /\d/.test(s.at) ? `
 
   <p class="note small">
     Finbar Coffee isn’t affiliated with {r.creator}. This page summarises a recipe they published for free; watch or
-    read <a href={r.original.url} rel="noopener">the original</a> for the full explanation. Anya checked every number
-    against it on {fmt(CHECKED)}.
+    read <a href={r.original.url} rel="noopener">the original</a> for the full explanation. Every number here was
+    checked against it on {fmt(CHECKED)}.
   </p>
 
   {faq.length > 0 && <Faq items={faq} />}

@@ -51,6 +51,7 @@ export const STAGE = {
   hoffmannFrenchPress: '2026-12-28',
   raoPourOver: '2026-12-31',
   mokaHowItWorks: '2027-01-04',
+  hoffmannMoka: '2027-01-07',
   grinderQuiz: '2026-12-10', // Day 4
 } as const;
 
@@ -283,6 +284,13 @@ export const PAGES: PageMeta[] = [
     'Rao pour-over',
     STAGE.raoPourOver,
     'Rao’s updated 20 g : 340 g pour-over technique, in two main pours after a 45-second pre-wet.',
+  ),
+  recipe(
+    '/recipes/james-hoffmann-moka-pot/',
+    'James Hoffmann’s moka pot technique, step by step',
+    'Hoffmann moka pot',
+    STAGE.hoffmannMoka,
+    'Hoffmann’s moka technique: boiling water in the base, a full basket, gentle heat, and stop at the first sputter.',
   ),
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: D },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },

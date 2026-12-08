@@ -31,8 +31,10 @@ export interface Recipe {
   /** ISO 8601 duration for HowTo schema, only when the creator states a time. */
   isoTime?: string;
   steps: RecipeStep[];
+  /** Date every number was checked against the original, when not 2026-12-07. */
+  checked?: string;
   /** Pre-filled ratio calculator link: method id from brew-methods.ts. */
-  calcMethod: 'pour-over' | 'aeropress' | 'french-press';
+  calcMethod: 'pour-over' | 'aeropress' | 'french-press' | 'moka-pot';
 }
 
 export const RECIPES: Recipe[] = [
@@ -190,6 +192,36 @@ export const RECIPES: Recipe[] = [
       { at: 'Then', text: 'Give the brewer a gentle spin so the bed settles flat, and let it drain.' },
     ],
     calcMethod: 'pour-over',
+  },
+  {
+    path: '/recipes/james-hoffmann-moka-pot/',
+    name: 'James Hoffmann’s moka pot technique',
+    creator: 'James Hoffmann',
+    creatorNote: 'Winner of the 2007 World Barista Championship and author of The World Atlas of Coffee.',
+    brewer: 'Moka pot (he demonstrates a 6-cup aluminium Bialetti; he says the technique is for any size)',
+    original: {
+      title: 'The Ultimate Moka Pot Technique (Episode #3)',
+      url: 'https://www.youtube.com/watch?v=BfDLoIvb0w4',
+      date: '2022-01-28',
+      kind: 'Video',
+    },
+    doseG: 30,
+    waterG: 280,
+    temp: 'Freshly boiled water poured into the base, which he says brings it down to the low 90s °C. If you boil it in the base, let it cool a little first',
+    grind: 'Finer than filter but a good bit coarser than espresso (for his lighter roast he compares it to a fine AeroPress grind)',
+    time: 'not stated; you stop when it starts to sputter',
+    steps: [
+      { at: 'Before', text: 'Grind the coffee fresh and fill the basket. A full basket is one of his constants; it holds roughly a tenth of the water’s weight.' },
+      { at: 'Before', text: 'Pour freshly boiled water into the base, up to just below the safety valve for a lighter roast. For a darker roast he fills it only two-thirds to three-quarters full.' },
+      { at: 'Optional', text: 'Tap the basket to settle the coffee, or break up clumps with a needle tool. In a 3-cup pot or bigger, you can fit an AeroPress paper filter under the top section, wetted so it stays in place.' },
+      { at: 'Then', text: 'Screw the pot together, holding the hot base with a towel.' },
+      { at: 'Heat', text: 'Put it on a low heat, below half power, with the lid open so you can watch. On an electric hob, preheat the hob first.' },
+      { at: 'Flow', text: 'As soon as coffee starts to come through, cut the heat as far as you can without the flow stopping. If it speeds up, take the pot off the heat for a moment; if it stalls, add a little heat back.' },
+      { at: 'Finish', text: 'At the first sputtering, stop: rinse the base under the cold tap to end the brew, and pour the coffee out of the pot straight away.' },
+      { at: 'Check', text: 'Weigh what you got. He says about two-thirds of the water you put in is the most you’ll realistically get; his 6-cup brew gave about 200 g from about 280 g.' },
+    ],
+    checked: '2026-12-08',
+    calcMethod: 'moka-pot',
   },
 ];
 

@@ -6,6 +6,9 @@ import Sources from '../../components/Sources.astro';
 import { stockImage } from '../../lib/stock';
 import { BREW_METHODS } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+const hoffmannLive = isLive('/recipes/james-hoffmann-moka-pot/');
 
 const title = 'How a moka pot works, and why it isn’t espresso';
 const description =
@@ -138,6 +141,12 @@ const faq = [
     <a href="/coffee-ratio-calculator/?method=moka-pot">ratio calculator’s moka pot setting</a> starts at
     1:{moka.ratio.default}.
   </p>
+  {hoffmannLive && (
+    <p>
+      For a full method built on these ideas, see <a href="/recipes/james-hoffmann-moka-pot/">James Hoffmann’s moka pot
+      technique</a>, step by step.
+    </p>
+  )}
 
   <h2>A short history</h2>
   <p>
