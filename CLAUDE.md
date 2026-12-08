@@ -24,6 +24,17 @@ practice for reader trust. See `espresso-pressure-why-lower-can-taste-better.ast
 pattern — direct `<a>` to the DOI and to the BBC Science Focus writeup, right where each claim
 is made. Applies to new science content and to a pass over existing articles alike.
 
+## Diagrams: always wrap in DiagramFigure
+
+Every inline-SVG diagram (a chart built from data or a hand-drawn SVG, as opposed to a decorative
+AI-illustration hero) gets wrapped in `src/components/DiagramFigure.astro`:
+`<DiagramFigure title="..." filename="some-slug"><MyDiagram /></DiagramFigure>`. This gives readers
+tap-to-zoom (a lightbox), a Download button (rasterizes the SVG to PNG) and a Share button (Web
+Share API where supported) — needed on mobile, where an inline SVG can't be pinch-zoomed or easily
+saved/forwarded the way a photo can. See `GrindSpectrum.astro` (`/grind-size-chart/`) and
+`CuppingDiagram.astro` (`/guides/coffee-tasting-terms/`) for the pattern. Apply this to every new
+diagram, including the "coffee words" and "types of coffee" article diagrams.
+
 ## Strategy and competitive position
 
 `docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home

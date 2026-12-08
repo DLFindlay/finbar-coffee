@@ -4,6 +4,7 @@ import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import CuppingDiagram from '../../components/CuppingDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
 import { faqSchema, definedTermSetSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
 
@@ -169,7 +170,9 @@ const faq = [
     <a href="#references">Reference tastes</a>
   </nav>
 
-  <CuppingDiagram />
+  <DiagramFigure title="The SCA cupping method" filename="sca-cupping-method">
+    <CuppingDiagram />
+  </DiagramFigure>
 
   {GROUPS.map((g) => (
     <section>
