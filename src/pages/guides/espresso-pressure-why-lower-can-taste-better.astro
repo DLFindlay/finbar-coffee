@@ -8,7 +8,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'Espresso pressure: why 9 bar is a ceiling, not a target';
 const description =
-  "A University of Warsaw study found water flow through an espresso puck levels off around 5–6 bar, and pushing past it mostly adds channelling risk. Here's what that means for your shots.";
+  "A University of Warsaw study found water flow through an espresso puck levels off around 5–6 bar. Here's what that means for your shots.";
 
 const faq = [
   {
@@ -25,7 +25,7 @@ const faq = [
   },
 ]
 ---
-<Article title={title} description={description} published="2026-12-07" eyebrow="Coffee science" schema={[faqSchema(faq)]}>
+<Article title={title} seoTitle="Espresso pressure: why 9 bar is a ceiling" description={description} published="2026-12-07" eyebrow="Coffee science" schema={[faqSchema(faq)]}>
   <ArticleHero src={heroImage} alt="Abstract illustration of an espresso portafilter in cross-section, with steam and a pressure dial motif" />
 
   <div class="summary">

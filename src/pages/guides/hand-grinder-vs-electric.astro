@@ -10,7 +10,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'Hand grinder or electric? How to decide';
 const description =
-  'A hand grinder buys better burrs for less money; an electric saves time every morning. The numbers on price, effort, noise and retention, from our grinder dataset.';
+  'A hand grinder buys better burrs for less money; an electric saves time each morning. The numbers on price, effort, noise and retention from our dataset.';
 const hand = grinders.filter((g) => g.category === 'hand');
 const electric = grinders.filter((g) => g.category !== 'hand');
 const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);

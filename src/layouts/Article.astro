@@ -9,6 +9,8 @@ import { articleSchema } from '../lib/schema';
 
 interface Props {
   title: string;
+  /** Overrides the <title> tag only (H1 stays on `title`), for a heading that reads better longer than its search-result title should be. */
+  seoTitle?: string;
   description: string;
   /** Defaults to the page registry (src/lib/pages.ts). */
   published?: string; // YYYY-MM-DD
@@ -20,7 +22,7 @@ interface Props {
   wide?: boolean;
 }
 
-const { title, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } = Astro.props;
+const { title, seoTitle, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } = Astro.props;
 const path = Astro.url.pathname;
 const meta = PAGE_BY_PATH[path];
 const published = Astro.props.published ?? meta?.published ?? '2026-12-07';
@@ -34,7 +36,7 @@ const rail = ads && !wide;
 const image = new URL(`/og/${ogSlug(path)}.png`, Astro.site).href;
 const article = articleSchema({ path, title, description, published, modified, author, image, section: eyebrow });
 ---
-<Base title={title} description={description} schema={[article, ...schema]} ogType="article">
+<Base title={title} seoTitle={seoTitle} description={description} schema={[article, ...schema]} ogType="article">
   <article class:list={['wrap', 'article', { 'article--wide': wide, 'article--rail': rail }]}>
     <header class="article__head">
       <p class="eyebrow">{eyebrow}</p>

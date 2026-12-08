@@ -18,7 +18,7 @@ import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
 
 const title = 'Caffeine calculator: how much caffeine is in your coffee?';
 const description =
-  'How much caffeine is in a cup of coffee, an espresso or a mug of tea? Add up your day’s drinks against the FDA’s 400 mg reference figure. Figures from Mayo Clinic and the FDA.';
+  'How much caffeine is in a cup of coffee, an espresso or a mug of tea? Add up your day’s drinks against the FDA’s 400 mg reference figure.';
 
 const faq = [
   {
@@ -55,6 +55,7 @@ const per8 = (d: (typeof DRINKS)[number]) => {
 ---
 <Base
   title={title}
+  seoTitle="Caffeine calculator: how much is in your coffee?"
   description={description}
   schema={[
     webAppSchema('Finbar Coffee caffeine calculator', '/caffeine-calculator/', description, [

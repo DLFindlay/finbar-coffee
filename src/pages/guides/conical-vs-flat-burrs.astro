@@ -9,7 +9,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'Conical vs. flat burrs: what the difference does to your cup';
 const description =
-  'How conical and flat burr grinders differ in particle spread, flavour, retention and price, and which to choose for espresso or filter coffee, with named examples at each price point.';
+  'How conical and flat burr grinders differ in particle spread, flavour and price, and which to choose for espresso or filter coffee, with named examples.';
 const conical = grinders.filter((g) => g.burr_type === 'conical');
 const flat = grinders.filter((g) => g.burr_type === 'flat');
 const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
@@ -51,6 +51,7 @@ const f = stat(flat);
 ---
 <Article
   title={title}
+  seoTitle="Conical vs. flat burrs: what's the difference?"
   description={description}
   published="2026-12-07"
   eyebrow="Gear explained"

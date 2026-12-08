@@ -16,6 +16,8 @@ import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../li
 
 interface Props {
   title: string;
+  /** Overrides title in the <title> tag only (H1 and OG stay on `title`), for a page whose on-page heading reads better longer than its search-result title should be. */
+  seoTitle?: string;
   description: string;
   /** Page-specific JSON-LD objects. */
   schema?: Record<string, unknown>[];
@@ -27,12 +29,13 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex = false, mainEntity } = Astro.props;
+const { title, seoTitle, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex = false, mainEntity } = Astro.props;
 const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-P5CHJVKX';
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const meta = PAGE_BY_PATH[path];
-const fullTitle = path === '/' ? `${SITE.name}: ${title}` : `${title} | ${SITE.name}`;
+const titleForSeo = seoTitle ?? title;
+const fullTitle = path === '/' ? `${SITE.name}: ${titleForSeo}` : `${titleForSeo} | ${SITE.name}`;
 const ogImage = new URL(`/og/${meta ? ogSlug(path) : 'home'}.png`, Astro.site).href;
 const crumbs = breadcrumbs(path);
 

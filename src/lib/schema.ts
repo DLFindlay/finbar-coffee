@@ -192,6 +192,13 @@ export function webAppSchema(name: string, path: string, description: string, fe
  * Deliberately no Review / AggregateRating: we have not published reviews or collected ratings, and
  * Google treats review markup without visible, genuine reviews as spam (manual-action risk).
  * Add them alongside real hands-on reviews or reader ratings, never before.
+ *
+ * `image` is included only when we hold a real photo of that exact grinder (public/images/grinders/
+ * {id}.png); we don't license or hotlink manufacturer/retailer product shots. Ahrefs flags every
+ * grinder lacking one as "Missing required image property for Merchant listing" (2026-12-08) --
+ * that's accurate and accepted: it costs us eligibility for Google's Merchant-listing rich result on
+ * those 32 entries, which is the honest trade-off, not a bug to silently paper over with a stock or
+ * placeholder image. Add `image` only as real per-grinder photos are sourced.
  */
 export function grinderProduct(g: Grinder) {
   return {
