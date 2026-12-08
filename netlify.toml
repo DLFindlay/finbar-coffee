@@ -21,6 +21,22 @@
   status = 301
   force = true
 
+# Collapse the www alias straight to the canonical apex HTTPS host in one hop. Without this explicit
+# rule, http://www.finbarcoffee.com/ was going through Netlify's automatic HTTPS-upgrade redirect
+# first (→ https://www.finbarcoffee.com/) and only THEN the domain-alias redirect to the apex
+# (→ https://finbarcoffee.com/) — a 2-hop chain Ahrefs flagged as "Redirect chain" (2026-12-08).
+# This rule matches both http and https www.* and sends them directly to the final apex URL.
+[[redirects]]
+  from = "http://www.finbarcoffee.com/*"
+  to = "https://finbarcoffee.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.finbarcoffee.com/*"
+  to = "https://finbarcoffee.com/:splat"
+  status = 301
+  force = true
+
 # Short, shareable calculator links, e.g. /calc?method=aeropress&dose=15 (query string is kept)
 [[redirects]]
   from = "/calc"

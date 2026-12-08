@@ -132,8 +132,11 @@ export const METHOD_BY_ID = Object.fromEntries(BREW_METHODS.map((m) => [m.id, m]
 
 export const SOURCES = {
   nca: {
-    label: 'National Coffee Association, “How to Brew Coffee”',
-    url: 'https://www.ncausa.org/About-Coffee/How-to-Brew-Coffee',
+    // Was https://www.ncausa.org/About-Coffee/How-to-Brew-Coffee, which 302s here — the NCA moved its
+    // consumer brewing guide to aboutcoffee.org. Linked directly to the final destination so we're not
+    // sending readers (or crawlers) through a redirect hop (Ahrefs "Page has links to redirect", 2026-12-08).
+    label: 'National Coffee Association, “Brewing”',
+    url: 'https://www.aboutcoffee.org/brewing/',
   },
   sca: {
     label: 'Specialty Coffee Association, Coffee Standards',
