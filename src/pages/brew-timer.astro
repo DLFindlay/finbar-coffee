@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import BrewTimer from '../components/BrewTimer.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import { RECIPES } from '../lib/recipes';
+import { isLive } from '../lib/pages';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+/**
+ * Presets are the named recipes that are live on this build and have at least two published clock
+ * times (a timer with one cue isn't worth it; the moka technique has none). As each recipe goes live,
+ * the next scheduled rebuild adds it here.
+ */
+const recipesLive = isLive('/recipes/');
+const timedSteps = (r: (typeof RECIPES)[number]) => r.steps.filter((s) => s.at && /\d:\d{2}/.test(s.at)).length;
+const presets = RECIPES.filter((r) => isLive(r.path) && timedSteps(r) >= 2).map((r) => ({
+  slug: r.path.split('/').filter(Boolean).at(-1)!,
+  name: r.name,
+  creator: r.creator,
+  brewer: r.brewer.split(' (')[0],
+  path: r.path,
+  doseG: r.doseG,
+  waterG: r.waterG,
+  temp: r.temp,
+  grind: r.grind,
+  sourceTitle: r.original.kind === 'Video' ? `video, “${r.original.title}”` : `guide, “${r.original.title}”`,
+  sourceKind: r.original.kind,
+  sourceUrl: r.original.url,
+  steps: r.steps,
+}));
+
+const title = 'Coffee brew timer with step-by-step cues';
+const description =
+  'A pour-over, AeroPress and French press timer that calls out each step at the time the recipe’s creator published, or runs your own steps. Beeps, vibrates and keeps your screen on.';
+
+const faq = [
+  {
+    q: 'Where do the recipe timings come from?',
+    a: 'Each recipe in the timer uses the clock times its creator published in their own video or guide, linked under the recipe. Where the creator gave no time for a step, such as “pour again when it has drained”, the timer shows it as “when ready” instead of making a time up.',
+  },
+  {
+    q: 'Why doesn’t the timer just count down the whole brew?',
+    a: 'Most of these recipes time the pours, not the drawdown, because the drawdown depends on your grind and your coffee. The timer cues each published step and leaves the untimed ones to you, so you can see when your brew runs fast or slow against the creator’s.',
+  },
+  {
+    q: 'Can I use it for my own recipe?',
+    a: 'Yes. Choose “Your own steps”, then add a time and a note for each step. Your steps are saved in this browser only; nothing is sent to us. With no steps it works as a plain stopwatch.',
+  },
+  {
+    q: 'Will my phone screen stay on?',
+    a: 'In browsers that support the Screen Wake Lock API, which includes current Chrome, Edge and Safari, the timer asks to keep the screen on while it runs and lets it sleep again when you pause. Phones that support vibration also buzz at each step.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee brew timer', '/brew-timer/', description, [
+      'Step cues at each creator’s published times',
+      'Your own steps, saved in your browser',
+      'Beep and vibration at each step',
+      'Keeps the screen awake while brewing',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/brew-timer/" />
+    <p class="lede">
+      Pick a recipe and press Start as you begin the first pour. The timer calls out each step at the time its creator
+      published, or you can set your own steps.
+    </p>
+
+    <BrewTimer client:load presets={presets} />
+
+    <div class="prose">
+      <h2>How the timer works</h2>
+      <p>
+        Every recipe here comes from our {recipesLive ? <a href="/recipes/">recipe pages</a> : 'recipe pages'}, where each weight, temperature and time
+        is checked against the creator’s own video or guide. The timer uses those clock times and nothing else. A step
+        the creator didn’t put a time on stays “when ready”, because the right moment depends on how fast your coffee
+        drains.
+      </p>
+      <p>
+        At each timed step the timer beeps (you can turn that off) and, on phones that support it, vibrates. While it
+        runs it asks the browser to keep your screen awake, so you don’t have to touch the phone with wet hands.
+      </p>
+      <p>
+        To scale a recipe to a different amount of coffee, use the
+        <a href="/coffee-ratio-calculator/">ratio calculator</a>; for the grind, the
+        <a href="/grind-size-chart/">grind size chart</a> shows where each method sits on your grinder.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/brew-timer/" />
+  </div>
+</Base>

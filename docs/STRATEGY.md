@@ -1081,3 +1081,14 @@ The owner allowlisted the manufacturer and reference domains, so these were buil
 - **Still unreachable:** britannica.com and theguardian.com return 403 to plain requests (bot protection at the site, not our proxy); the Guardian pages loaded in a real browser, Britannica didn’t, so Britannica isn’t used. The WBC rules PDFs are hosted on `static1.squarespace.com`, which isn’t allowlisted.
 - **Capacities are the maker’s, not measured.** Bialetti’s AU page lists the 6-cup Moka Express at 250 ml; Hoffmann says his 6-cup holds just under 300 g to the valve. The size guide shows both.
 
+
+## Decision log: competitor-gap tools, first pass (2026-12-08)
+
+- **Style pass on the moka pages and drinks glossary against `docs/STYLE.md`.** None of the listed vocabulary turned up; there are no em dashes. The main tell was bold lead-ins on bullet lists (“**Water only.** Rinse…”) in the gasket, size, comparison and how-it-works pages; those lists are now plain. Bold stays only where it marks a defined part or a number. “Classic Moka Express” became “original”.
+- **Brew timer (`/brew-timer/`, live 2026-12-17 with the recipes hub).** Built first because it had the best effort-to-impact ratio: the recipe data and the timer logic already existed. It beats HCG’s timer on sourcing. Each preset is one of our named recipes, with the clock times its creator published, linked to the original. Steps with no published time show as “when ready” and are never given an invented time. A preset only appears once its recipe is live and has at least two timed steps, so the list grows on the cron rebuilds (the moka technique has no times and is never a preset). “Your own steps” saves to localStorage only. It beeps (and can be muted), vibrates and uses Screen Wake Lock. The recipes hub links to it, gated by `isLive`.
+- **Blocked by the network allowlist, not started:**
+  - The **statistics hub** needs www.fas.usda.gov (Coffee: World Markets and Trade), www.ico.org and www.ncausa.org (National Coffee Data Trends releases).
+  - The **brewing/grinder terms dictionary** needs sca.coffee and worldcoffeeresearch.org (the sensory lexicon).
+  - Firecrawl was out of credits for the day. We don’t build either page from secondary summaries.
+- **Grinder setting converter (Beeancoffee’s angle):** not built as a click-to-click converter yet. The grind chart already has a micron-position converter. A “setting 15 on grinder A → setting on grinder B” version needs each grinder’s microns-per-step and zero point, verified against the maker; the dataset’s `step_note` values aren’t sourced on the page. That verification comes first, and it needs the makers’ sites to be reachable.
+- **Bean weight-to-volume and burr finder:** need sourced density figures and a burr-compatibility dataset respectively; neither exists yet, and neither will be estimated.

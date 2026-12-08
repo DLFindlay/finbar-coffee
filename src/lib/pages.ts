@@ -59,6 +59,7 @@ export const STAGE = {
   mokaGaskets: '2027-01-25',
   mokaModels: '2027-01-28',
   grinderQuiz: '2026-12-10', // Day 4
+  brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -187,6 +188,17 @@ export const PAGES: PageMeta[] = [
     live: STAGE.caffeine,
     blurb: 'Add up the caffeine in your day’s coffee, tea and soda against the FDA’s 400 mg reference figure.',
     related: ['/caffeine-half-life-calculator/', '/coffee-ratio-calculator/', '/guides/espresso-vs-pour-over-grind/', '/guides/coffee-to-water-ratio/'],
+  },
+  {
+    path: '/brew-timer/',
+    title: 'Coffee brew timer with step-by-step cues',
+    short: 'Brew timer',
+    section: 'tool',
+    published: STAGE.brewTimer,
+    modified: STAGE.brewTimer,
+    live: STAGE.brewTimer,
+    blurb: 'Cues each step at the time the recipe’s creator published, or runs your own steps.',
+    related: ['/recipes/', '/coffee-ratio-calculator/', '/grind-size-chart/'],
   },
   {
     path: '/cost-per-cup-calculator/',
