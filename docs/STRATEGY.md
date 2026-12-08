@@ -1277,3 +1277,18 @@ instruction to split rather than batch these as one giant piece.
   - `grinderHref(id)` returns the page once it's live and the comparison-table anchor before that. The grinder table, the guides that list grinders and the similar-grinders lists all use it.
   - The `/grinders/` filter and the quiz result receive `LIVE_GRINDER_IDS` as a prop, so their client bundles don't import the registry.
   - Not yet changed: `GrindChart.svelte`'s converter result still links to the comparison-table anchor. It's a small follow-up.
+
+## Decision log: types of coffee, part 1 (espresso) (2026-12-08)
+
+- **`/guides/what-is-espresso/`, live 2027-02-08, with the eyebrow "Types of coffee".**
+  - It stays under `/guides/`, like the Coffee words articles, so it adds no new URL pattern.
+  - The diagram is `EspressoDiagram.astro`: SVG, wrapped in `DiagramFigure`. It covers the brewing conditions, the portafilter, the cup with its crema layer and the milk beverage. Every label is from the rules, and the layer heights are marked as not to scale.
+- **The definition comes from the 2026 WBC rules, framed as competition rules.**
+  - Sections 3.1, 3.2 and 15.1: about 30 ml, poured from one side of a double portafilter in one continuous extraction, 8.5–9.5 bar, 90.5–96°C, and the crema test (no holes or breaks). The dose isn't fixed.
+  - The page says plainly that cafés aren't bound by these rules.
+  - The "sources disagree" callout is pressure: the WBC's 8.5–9.5 bar against the 2026 *Physics of Fluids* finding that flow plateaus at about 5–6 bar. It links the DOI directly, per the science-link rule.
+- **INEI is left out for now.**
+  - espressoitaliano.org is on the environment allowlist (added 2026-12-08), but the site's own server returns 403 to automated requests. We don't work around that.
+  - The page has a "What we couldn't check" section saying so. Someone needs to read INEI's figures on its own site in a browser before they go in.
+  - The drinks glossary's INEI table still links the brochure through its nespressoguide.com copy. That should be re-pointed to INEI's own URL once someone has it.
+- **Firecrawl is out of credits until 2026-12-09** (the daily MCP allowance), so it wasn't a fallback here.

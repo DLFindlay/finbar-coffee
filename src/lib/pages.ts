@@ -62,6 +62,7 @@ export const STAGE = {
   grinderQuiz: '2026-12-10', // Day 4
   tastingTerms: '2027-02-01', // Coffee words, part 1
   extractionTerms: '2027-02-04', // Coffee words, part 2
+  whatIsEspresso: '2027-02-08', // Types of coffee, part 1
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
 
@@ -304,6 +305,18 @@ export const PAGES: PageMeta[] = [
     blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
     author: 'finbar',
     related: ['/guides/coffee-tasting-terms/', '/coffee-ratio-calculator/', '/grind-size-chart/'],
+  },
+  {
+    path: '/guides/what-is-espresso/',
+    title: 'What is espresso? The official definition, in numbers',
+    short: 'What is espresso?',
+    section: 'guide',
+    published: STAGE.whatIsEspresso,
+    modified: STAGE.whatIsEspresso,
+    live: STAGE.whatIsEspresso,
+    blurb: 'About 30 ml, 8.5–9.5 bar, 90.5–96°C and unbroken crema: espresso by the 2026 World Barista Championship rules, and what they leave open.',
+    author: 'finbar',
+    related: ['/guides/coffee-drinks-glossary/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/grind-size-chart/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',

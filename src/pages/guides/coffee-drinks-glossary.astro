@@ -47,6 +47,7 @@ const S = {
 
 const mokaLive = isLive('/guides/how-a-moka-pot-works/');
 const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const espressoLive = isLive('/guides/what-is-espresso/');
 
 /** Plain-text definitions for the DefinedTermSet schema; the page body expands on each. */
 const TERMS = [
@@ -164,6 +165,12 @@ const faq = [
     dose that would produce “maybe 36 to 40 grams of liquid” as espresso. He also points out that an AeroPress can’t
     make true espresso, because it can’t produce the pressure or the concentration.
   </p>
+  {espressoLive && (
+    <p>
+      The World Barista Championship defines espresso differently, as about 30 ml brewed at 8.5–9.5 bar:
+      <a href="/guides/what-is-espresso/">what is espresso</a> sets out its rules.
+    </p>
+  )}
 
   <h2 id="cappuccino">Cappuccino</h2>
   <p>

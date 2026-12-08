@@ -1,0 +1,91 @@
+---
+/**
+ * What an espresso is, per the 2026 World Barista Championship rules (section 3.1, Espresso, and
+ * 3.2, Milk Beverage): one side of a double portafilter, one continuous extraction, about 30 ml,
+ * brewed at 90.5–96°C and 8.5–9.5 bar, crema present with no break in coverage. A milk beverage is
+ * one single shot plus steamed milk. Every label is from the rules; nothing is ours. Layer heights
+ * in the cup are drawn for legibility, not to scale (the rules give no crema thickness).
+ * Wrap in DiagramFigure.
+ */
+const E = '#2B1B14';
+const T = '#B5542D';
+const O = '#F4EDE1';
+const W = 360;
+const H = 520;
+---
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="espdiag-t espdiag-d" xmlns="http://www.w3.org/2000/svg" class="espdiag">
+  <title id="espdiag-t">What counts as an espresso under the 2026 World Barista Championship rules</title>
+  <desc id="espdiag-d">
+    Water at 90.5 to 96 degrees Celsius (195 to 205 Fahrenheit) and 8.5 to 9.5 bar goes through ground coffee in one
+    side of a double portafilter, in one continuous extraction. The result is about 30 ml (1 fluid ounce) of espresso,
+    with crema present and no break in its coverage. The rules don't fix the dose. A milk beverage is one single shot of
+    that espresso plus steamed milk. Layer heights are not to scale.
+  </desc>
+  <rect x="0" y="0" width={W} height={H} rx="12" fill="#FFFFFF" />
+
+  <!-- Brewing conditions -->
+  <text x="16" y="28" font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">1 · BREWING</text>
+  <g>
+    <rect x="16" y="40" width="156" height="50" rx="10" fill={O} stroke={E} stroke-width="1.2" />
+    <text x="94" y="62" text-anchor="middle" font-size="16" font-weight="700" fill={E}>8.5–9.5 bar</text>
+    <text x="94" y="80" text-anchor="middle" font-size="11" fill={E}>machine brewing pressure</text>
+    <rect x={W - 172} y="40" width="156" height="50" rx="10" fill={O} stroke={E} stroke-width="1.2" />
+    <text x={W - 94} y="62" text-anchor="middle" font-size="16" font-weight="700" fill={E}>90.5–96°C</text>
+    <text x={W - 94} y="80" text-anchor="middle" font-size="11" fill={E}>brewing temp (195–205°F)</text>
+  </g>
+
+  <!-- Portafilter: a double basket, one side poured -->
+  <g>
+    <rect x="96" y="108" width="168" height="30" rx="8" fill={E} />
+    <rect x="264" y="116" width="70" height="14" rx="7" fill={E} />
+    <text x="180" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill={O}>double portafilter</text>
+    <path d="M 142 138 h 20 l -10 14 z" fill={E} />
+    <path d="M 202 138 h 20 l -10 14 z" fill={E} />
+    <path d="M 152 154 v 38" stroke={T} stroke-width="5" stroke-linecap="round" />
+    <text x="16" y="168" font-size="11" fill={E}>one side,</text>
+    <text x="16" y="182" font-size="11" fill={E}>one continuous</text>
+    <text x="16" y="196" font-size="11" fill={E}>extraction</text>
+    <text x="226" y="168" font-size="11" fill="#8A7E72">other side:</text>
+    <text x="226" y="182" font-size="11" fill="#8A7E72">not part of</text>
+    <text x="226" y="196" font-size="11" fill="#8A7E72">this shot</text>
+  </g>
+
+  <!-- Cup -->
+  <text x="16" y="222" font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">2 · IN THE CUP</text>
+  <g>
+    <path d="M 102 236 h 100 l -8 92 a 12 12 0 0 1 -12 11 h -60 a 12 12 0 0 1 -12 -11 z" fill="#FFFFFF" stroke={E} stroke-width="2" />
+    <path d="M 202 256 q 26 2 24 26 q -2 22 -26 22" fill="none" stroke={E} stroke-width="2" />
+    <path d="M 104.6 262 h 94.8 l -2.2 26 h -90.4 z" fill={T} />
+    <path d="M 106.8 288 h 90.4 l -3.6 40 a 12 12 0 0 1 -12 11 h -60 a 12 12 0 0 1 -11.5 -11 z" fill={E} />
+    <ellipse cx="152" cy="350" rx="66" ry="7" fill="none" stroke={E} stroke-width="1.5" />
+    <line x1="236" y1="274" x2="214" y2="274" stroke={T} stroke-width="1.2" />
+    <text x="240" y="270" font-size="12" font-weight="700" fill={T}>Crema</text>
+    <text x="240" y="285" font-size="11" fill={E}>present, no break</text>
+    <text x="240" y="298" font-size="11" fill={E}>in coverage</text>
+    <text x="16" y="300" font-size="20" font-weight="700" fill={E}>≈30 ml</text>
+    <text x="16" y="318" font-size="11" fill={E}>(about 1 fl oz)</text>
+    <text x="16" y="378" font-size="11" fill="#6B5F53">Dose isn’t fixed: “Espresso may be prepared</text>
+    <text x="16" y="392" font-size="11" fill="#6B5F53">with various amounts of coffee.”</text>
+  </g>
+
+  <!-- Milk beverage -->
+  <line x1="16" x2={W - 16} y1="412" y2="412" stroke="#E5DDD0" />
+  <text x="16" y="434" font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">3 · THE MILK BEVERAGE</text>
+  <g>
+    <rect x="16" y="448" width="98" height="44" rx="10" fill={E} />
+    <text x="65" y="467" text-anchor="middle" font-size="12" font-weight="700" fill={O}>1 single</text>
+    <text x="65" y="482" text-anchor="middle" font-size="12" font-weight="700" fill={O}>shot</text>
+    <text x="132" y="477" text-anchor="middle" font-size="20" font-weight="700" fill={T}>+</text>
+    <rect x="150" y="448" width="98" height="44" rx="10" fill={O} stroke={E} stroke-width="1.2" />
+    <text x="199" y="467" text-anchor="middle" font-size="12" font-weight="700" fill={E}>steamed</text>
+    <text x="199" y="482" text-anchor="middle" font-size="12" font-weight="700" fill={E}>milk</text>
+    <text x="260" y="466" font-size="11" fill={E}>latte art or a</text>
+    <text x="260" y="480" font-size="11" fill={E}>white central</text>
+    <text x="260" y="494" font-size="11" fill={E}>circle allowed</text>
+  </g>
+  <text x="16" y={H - 10} font-size="10" fill="#8A7E72">Source: 2026 WBC Official Rules, sections 3.1–3.2. Layers not to scale.</text>
+</svg>
+
+<style>
+  .espdiag { width: 100%; max-width: 34rem; height: auto; display: block; margin: 0 auto; font-family: var(--font-sans, system-ui, sans-serif); }
+</style>

@@ -1,0 +1,243 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import EspressoDiagram from '../../components/EspressoDiagram.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+
+/**
+ * Types of coffee, part 1: espresso. The definition is the 2026 World Barista Championship rules
+ * (sections 3.1, 3.2 and 15.1), read from the PDF the World Coffee Championships publish, checked
+ * 2026-12-08. The Italian Espresso National Institute (INEI) is the other primary source we planned
+ * to use, but its site (espressoitaliano.org) refuses automated requests, so its numbers stay out
+ * of this page until someone checks them on INEI's own site. The copy hosted on nespressoguide.com
+ * is not used (docs/STRATEGY.md).
+ *
+ * The hero is picked up from src/assets/stock/articles/what-is-espresso-hero.jpg when that file
+ * exists; it must be used on this page only (CLAUDE.md: never reuse an image).
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/what-is-espresso-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'What is espresso? The official definition, in numbers';
+const description =
+  'Espresso by the 2026 World Barista Championship rules: about 30 ml from one side of a double portafilter, 8.5–9.5 bar, 90.5–96°C and unbroken crema, plus what the rules leave open.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  wbc: {
+    label: 'World Coffee Championships, “2026 World Barista Championship Official Rules and Regulations” (PDF)',
+    url: 'https://wcc.coffee/s/2026-World-Barista-Championship-Official-Rules-and-Regulations.pdf',
+  },
+  lisicki: {
+    label: '“Under pressure: poroelastic regulation of flow in espresso brewing”, Physics of Fluids 38, 063113 (2026)',
+    url: 'https://doi.org/10.1063/5.0319611',
+  },
+  cameron: {
+    label: 'Cameron et al., Matter 2(3):631–648 (2020)',
+    url: 'https://doi.org/10.1016/j.matt.2019.12.019',
+  },
+  bialetti: {
+    label: 'Bialetti, “How the Moka works: lift the lid and discover all its secrets”',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works',
+  },
+};
+
+const esp = METHOD_BY_ID.espresso;
+const pressureLive = isLive('/guides/espresso-pressure-why-lower-can-taste-better/');
+const mokaLive = isLive('/guides/how-a-moka-pot-works/');
+const drinksLive = isLive('/guides/coffee-drinks-glossary/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const chartLive = isLive('/grind-size-chart/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+
+const faq = [
+  {
+    q: 'How many ml is an espresso?',
+    a: 'About 30 ml (1 fl oz), by the 2026 World Barista Championship rules, which define espresso as a beverage of around that size poured from one side of a double portafilter in one continuous extraction.',
+  },
+  {
+    q: 'What pressure is espresso brewed at?',
+    a: 'The 2026 World Barista Championship rules set competition machines between 8.5 and 9.5 bar. A 2026 study in Physics of Fluids found that flow through the coffee stops rising with pressure at about 5–6 bar, so 9 bar is a convention more than a requirement of the coffee.',
+  },
+  {
+    q: 'What temperature is espresso brewed at?',
+    a: 'Between 90.5 and 96°C (195–205°F) on competition machines, per the 2026 World Barista Championship rules.',
+  },
+  {
+    q: 'How many grams of coffee go into an espresso?',
+    a: `The World Barista Championship rules don’t fix it: “Espresso may be prepared with various amounts of coffee.” Our grind size chart starts from an ${esp.defaultDoseG} g dose at a 1:${esp.ratio.default} ratio by weight, a common home starting point rather than a standard.`,
+  },
+  {
+    q: 'Does espresso have to have crema?',
+    a: 'For competition, yes. The 2026 rules say crema should be present when the espresso is served, and judges only mark it as present if it stretches across the entire surface with no holes or broken spots.',
+  },
+  {
+    q: 'Is moka pot coffee espresso?',
+    a: 'No. Bialetti puts the pressure in a moka pot at about 1.5 bar, far below the 8.5–9.5 bar the World Barista Championship sets for espresso machines.',
+  },
+];
+---
+<Article title={title} description={description} author="finbar" eyebrow="Types of coffee" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="Illustration of a single espresso in a small cup, with a band of crema on top" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> the 2026 World Barista Championship rules define espresso as a drink of
+      <strong>about 30 ml</strong> (1 fl oz), poured from one side of a double portafilter in one continuous extraction,
+      on a machine set to <strong>8.5–9.5 bar</strong> and <strong>90.5–96°C</strong>, with crema covering the whole
+      surface. They don’t fix the dose, the ratio or the shot time.
+    </p>
+  </div>
+
+  <DiagramFigure title="What counts as an espresso" filename="what-is-espresso">
+    <EspressoDiagram />
+  </DiagramFigure>
+
+  <h2>The definition</h2>
+  <p>
+    Most definitions of espresso describe a method: hot water pushed through finely ground coffee under pressure. The
+    most precise published one is in the rules of the World Barista Championship, which the World Coffee Championships
+    publish each year. Section 3.1 of the 2026 rules says espresso “is a beverage (around 1 fl. oz. / 30 ml) made from
+    ground coffee, poured from 1 side of a double portafilter in 1 continuous extraction.”
+  </p>
+  <p>
+    “One side of a double portafilter” means one espresso is what comes out of one of a double basket’s two spouts,
+    not the whole basket. “One continuous extraction” rules out pulling a shot, stopping and topping it up.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Espresso parameters in the WBC rules (scrolls sideways on small screens)">
+    <table>
+      <caption>Espresso in the 2026 World Barista Championship rules, sections 3.1 and 15.1.</caption>
+      <thead><tr><th scope="col">Parameter</th><th scope="col">Rule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Volume</th><td>Around 30 ml (1 fl oz)</td></tr>
+        <tr><th scope="row">How it’s poured</th><td>One side of a double portafilter, one continuous extraction</td></tr>
+        <tr><th scope="row">Brewing temperature</th><td>90.5–96°C (195–205°F), one temperature across group heads</td></tr>
+        <tr><th scope="row">Brewing pressure</th><td>8.5–9.5 bar</td></tr>
+        <tr><th scope="row">Crema</th><td>Present, covering the whole surface with no holes or broken spots</td></tr>
+        <tr><th scope="row">In the basket</th><td>Ground coffee and water only</td></tr>
+        <tr><th scope="row">Dose</th><td>Not fixed: “Espresso may be prepared with various amounts of coffee”</td></tr>
+        <tr><th scope="row">Shot time</th><td>Not fixed; paired shots must be within 3.0 seconds of each other</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    These are competition rules, written so that judges can compare baristas fairly. They’re the most exact public
+    definition we’ve found, but a café isn’t bound by them.
+  </p>
+
+  <h2>Crema, and how judges check it</h2>
+  <p>
+    Crema is the layer of fine foam on top of a fresh espresso. The rules require it to be present when the shot is
+    served, and section 15.1.1 sets the test: to score a “yes”, “the crema must stretch across the entire surface of the
+    espresso and not have any holes or broken spots.” The rules don’t give a thickness or a colour.
+  </p>
+  <p>
+    Judges then stir the espresso three times with a spoon, front to back, to mix the shot, and take at least two full
+    sips. They score flavour and aftertaste, and separately the tactile experience: the thickness and texture of the
+    espresso in the mouth.
+    {tastingLive && (
+      <>
+        Our guide to <a href="/guides/coffee-tasting-terms/">coffee tasting terms</a> defines flavour, aftertaste and
+        mouthfeel as the SCA uses them.
+      </>
+    )}
+  </p>
+
+  <h2>What the rules leave open</h2>
+  <p>
+    The rules fix the size, the pressure and the temperature but not the recipe. There’s no required dose, no ratio
+    and no shot time beyond keeping pairs of shots consistent. That’s where home recipes come in.
+    {chartLive ? (
+      <>
+        Our <a href="/grind-size-chart/">grind size chart</a> starts espresso at an {esp.defaultDoseG} g dose,
+      </>
+    ) : (
+      <>Our grind size chart starts espresso at an {esp.defaultDoseG} g dose,</>
+    )}
+    a ratio of 1:{esp.ratio.min} to 1:{esp.ratio.max} by weight (coffee in to liquid espresso out), {esp.time} and a
+    grind of about {esp.micron.min}–{esp.micron.max} µm. Those are starting points to adjust by taste, not a standard.
+    {ratioLive && (
+      <>
+        The <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> works out the yield for any dose.
+      </>
+    )}
+  </p>
+  <p>
+    Grinding finer doesn’t always extract more. A 2020 modelling and experiment paper in <em>Matter</em> on espresso
+    (<a href={S.cameron.url} target="_blank" rel="noopener noreferrer">Cameron et al.</a>) found that extraction yield can
+    fall once the grind gets very fine, because fine particles clog parts of the bed and force water around them
+    instead of through them.
+    {extractionLive && (
+      <>
+        Our <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide explains extraction yield
+        and channeling.
+      </>
+    )}
+  </p>
+
+  <h2>Where sources disagree: is 9 bar necessary?</h2>
+  <p>
+    The rules set competition machines to 8.5–9.5 bar, and 9 bar is a common default on home machines. A 2026 study from the
+    University of Warsaw,
+    <a href={S.lisicki.url} target="_blank" rel="noopener noreferrer">“Under pressure: poroelastic regulation of flow in espresso brewing”</a>
+    in <em>Physics of Fluids</em>, found that flow through the coffee rises with pressure only up to about 5–6 bar and
+    then levels off as the puck compresses. That doesn’t make lower-pressure shots “not espresso” under any rule we know
+    of outside competition, but it does mean 9 bar is a convention more than a requirement of the coffee.
+    {pressureLive && (
+      <>
+        We cover the study in <a href="/guides/espresso-pressure-why-lower-can-taste-better/">why lower pressure can
+        taste better</a>.
+      </>
+    )}
+  </p>
+
+  <h2>Espresso and moka pot coffee</h2>
+  <p>
+    A stovetop moka pot makes strong coffee, but not espresso by this definition. Bialetti
+    (<a href={S.bialetti.url} target="_blank" rel="noopener noreferrer">How the Moka works</a>) puts the pressure in a
+    moka pot at about 1.5 bar, against 8.5–9.5 bar on a competition espresso machine.
+    {mokaLive && (
+      <>
+        <a href="/guides/how-a-moka-pot-works/">How a moka pot works</a> goes through the rest.
+      </>
+    )}
+  </p>
+
+  <h2>Espresso as the base of milk drinks</h2>
+  <p>
+    The same rules define the competition milk drink from the espresso: section 3.2 calls it “a combination of 1 single
+    shot of espresso … and milk steamed with the WBC-provided espresso machine”. It may be served with latte art or a
+    central circle of white milk, and nothing can be added: no sugar, spices or flavourings. The rules don’t name it a
+    cappuccino or a latte, or give a milk volume.
+    {drinksLive && (
+      <>
+        For named drinks and their measures, see <a href="/guides/coffee-drinks-glossary/">coffee drinks explained</a>.
+      </>
+    )}
+  </p>
+
+  <h2>What we couldn’t check</h2>
+  <p>
+    The Italian Espresso National Institute (INEI) publishes its own definition of a certified Italian espresso. Its website refused our requests when we checked on {new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })},
+    so its figures aren’t on this page yet. We’ll add them, with a link to INEI’s own page, once we’ve read them there.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.wbc, note: 'sections 3.1 (espresso), 3.2 (milk beverage) and 15.1 (espresso evaluation, crema)' },
+      { ...S.lisicki, note: 'flow through the puck levelling off above about 5–6 bar' },
+      { ...S.cameron, note: 'extraction yield falling at very fine grinds' },
+      { ...S.bialetti, note: 'moka pot pressure of about 1.5 bar' },
+    ]}
+  />
+</Article>
