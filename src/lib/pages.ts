@@ -61,6 +61,7 @@ export const STAGE = {
   mokaModels: '2027-01-28',
   grinderQuiz: '2026-12-10', // Day 4
   tastingTerms: '2027-02-01', // Coffee words, part 1
+  extractionTerms: '2027-02-04', // Coffee words, part 2
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
 
@@ -290,7 +291,19 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.tastingTerms,
     live: STAGE.tastingTerms,
     blurb: 'Fragrance, aroma, acidity, mouthfeel and the cupping score, defined from the SCA’s 2024 cupping standards.',
-    related: ['/guides/coffee-drinks-glossary/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/coffee-extraction-terms/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+  },
+  {
+    path: '/guides/coffee-extraction-terms/',
+    title: 'Brewing and extraction terms: TDS, extraction yield and the Brewing Control Chart',
+    short: 'Brewing and extraction terms',
+    section: 'guide',
+    published: STAGE.extractionTerms,
+    modified: STAGE.extractionTerms,
+    live: STAGE.extractionTerms,
+    blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
+    author: 'finbar',
+    related: ['/guides/coffee-tasting-terms/', '/coffee-ratio-calculator/', '/grind-size-chart/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',

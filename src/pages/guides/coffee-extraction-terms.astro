@@ -1,0 +1,303 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import BrewingControlChartDiagram from '../../components/BrewingControlChartDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * Coffee words, part 2: brewing and extraction. Every number is from SCA Standard 310-2021 (home
+ * drip brewers) or from peer-reviewed papers in Scientific Reports and Matter, checked 2026-12-08.
+ * The Brewing Control Chart itself goes back to Lockhart (1957) via the SCA's Coffee Brewing
+ * Handbook; we cite the modern restatements of it rather than the 1957 original, which has no DOI
+ * or stable public link.
+ *
+ * The hero is a commissioned illustration, used on this page only (CLAUDE.md: never reuse an image).
+ * It's picked up from src/assets/stock/articles/coffee-extraction-terms-hero.jpg when that file exists.
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-extraction-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'Brewing and extraction terms: TDS, extraction yield and the Brewing Control Chart';
+const description =
+  'TDS, extraction yield, brew ratio, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature, with exact numbers and sources.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  s310: {
+    label: 'SCA Standard 310-2021, Home Coffee Brewers: Specifications and Test Methods (PDF)',
+    url: 'https://sca.coffee/s/SCA_Standard_310-2021.pdf',
+  },
+  batali: {
+    label: 'Batali, Ristenpart & Guinard, Scientific Reports 10:16450 (2020)',
+    url: 'https://doi.org/10.1038/s41598-020-73341-4',
+  },
+  liang: {
+    label: 'Liang, Chan & Ristenpart, Scientific Reports 11:6904 (2021)',
+    url: 'https://doi.org/10.1038/s41598-021-85787-1',
+  },
+  cameron: {
+    label: 'Cameron et al., Matter 2(3):631–648 (2020)',
+    url: 'https://doi.org/10.1016/j.matt.2019.12.019',
+  },
+  smrke: {
+    label: 'Smrke, Eiermann & Yeretzian, Scientific Reports 14:5620 (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-55831-x',
+  },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'numbers',
+    heading: 'The two numbers that describe any brew',
+    intro: 'Almost everything else on this page is built from these two measurements and how they relate.',
+    terms: [
+      {
+        id: 'tds',
+        name: 'TDS (total dissolved solids)',
+        def: 'Also called brew strength: the mass fraction of dissolved solids in the brewed coffee, estimated with a coffee refractometer. It says nothing on its own about how much of the ground coffee ended up in the cup.',
+      },
+      {
+        id: 'extraction-yield',
+        name: 'Extraction yield (brew yield, percent extraction)',
+        def: 'The percentage, by mass, of the dry ground coffee that dissolved into the brew. SCA Standard 310 defines brew yield as the percentage of the fresh grounds extracted into the brew once a cycle finishes.',
+      },
+      {
+        id: 'brew-ratio',
+        name: 'Brew ratio',
+        def: 'Grams of dry coffee per kilogram of brew water. SCA Standard 310 sets its home-brewer certification ratio at 55 g per kg (roughly 1:18) and measures the water at 17 ± 3°C before brewing.',
+      },
+      {
+        id: 'solubles',
+        name: 'Solubles',
+        def: 'The compounds in roasted coffee that will dissolve in water at all: acids, sugars, melanoidins, caffeine and more. Roasted coffee is roughly 28–30% soluble, which is why extraction yield has a ceiling well under 100%.',
+      },
+    ],
+  },
+  {
+    id: 'control-chart',
+    heading: 'The Brewing Control Chart and the Golden Cup Standard',
+    intro:
+      'TDS and extraction yield move together through the brew ratio, and the SCA plots them on one chart to call a brew weak, strong, under- or over-extracted.',
+    terms: [
+      {
+        id: 'brewing-control-chart',
+        name: 'Coffee Brewing Control Chart',
+        def: 'A chart, developed by Ernest Lockhart in 1957 and reproduced in the SCA’s Coffee Brewing Handbook, that plots TDS against extraction yield and splits the result into nine named regions. SCA Standard 310 cites “the latest SCA Brewing Control Chart” as the reference for turning a measured brew ratio and strength into a yield.',
+      },
+      {
+        id: 'golden-cup',
+        name: 'Golden Cup Standard',
+        def: 'The chart’s centre region: TDS of 1.15–1.35% and extraction yield of 18–22%. SCA Standard 310 sets its certification brew strength slightly wider, at 1.15–1.55%, at the standard 55 g/kg ratio.',
+      },
+      {
+        id: 'pe-tds-ratio',
+        name: 'How the two numbers relate',
+        def: 'Extraction yield equals TDS times the brew ratio (adjusted for the water retained in the grounds), so a lighter dose at the same strength always implies a higher yield. One paper’s model puts it as PE = TDS × (mass of brew ÷ mass of grounds).',
+      },
+      {
+        id: 'under-over',
+        name: 'Underextracted / overextracted',
+        def: 'Extraction yield below about 18% (underextracted) or above about 22% (overextracted) on the Brewing Control Chart, independent of strength: a brew can be weak and underextracted, strong and underextracted, or any other combination of the chart’s nine cells.',
+      },
+    ],
+  },
+  {
+    id: 'mechanics',
+    heading: 'How extraction actually happens',
+    intro: 'Terms from the brewing-science papers that model what happens inside the coffee bed, not just what the finished cup measures.',
+    terms: [
+      {
+        id: 'immersion',
+        name: 'Full immersion brewing',
+        def: 'Adding all the brew water to the grounds at once, letting them steep, then separating the grounds from the brew: French press, cupping and cold brew all work this way.',
+      },
+      {
+        id: 'percolation',
+        name: 'Percolation (flow, drip) brewing',
+        def: 'Passing fresh water through a bed of grounds so the brew flows out the far side as the water goes in, as in pour-over, drip machines and espresso — as opposed to full immersion, where the water and grounds sit together.',
+      },
+      {
+        id: 'equilibrium',
+        name: 'Equilibrium extraction yield',
+        def: 'In full-immersion brewing, the extraction yield once TDS stops changing with more time, treated by the modelling literature as a practical rather than a true thermodynamic equilibrium. One model puts typical equilibrium yields around 19–24%, with only a small effect from grind size or temperature between 80 and 99°C.',
+      },
+      {
+        id: 'fines',
+        name: 'Fines',
+        def: 'The smallest particles in a batch of ground coffee, defined in one study as those under 100 micrometres. A higher share of fines reduces how easily water moves through the coffee bed, slowing flow and lengthening extraction time.',
+      },
+      {
+        id: 'channeling',
+        name: 'Channeling (inhomogeneous extraction)',
+        def: 'Water moving unevenly through the coffee bed instead of flowing through it uniformly: some parts of the bed get most of the flow and are over-extracted, other parts get little and stay under-extracted. A 2020 model and experiment paper found this is why extraction yield can fall, rather than keep rising, as grind gets very fine.',
+      },
+      {
+        id: 'agitation',
+        name: 'Agitation (turbulence)',
+        def: 'Stirring, swirling or pouring in a way that moves water through the grounds rather than letting them settle. The SCA’s own certification language for automatic brewers ties water temperature, saturation (bloom) time and turbulence together as the conditions a brewer must hit to meet the Golden Cup Standard.',
+      },
+      {
+        id: 'bloom',
+        name: 'Bloom (pre-infusion, saturation)',
+        def: 'Wetting the grounds with a small amount of water before the main pour and pausing briefly, which lets trapped carbon dioxide escape before the rest of the water goes through.',
+      },
+      {
+        id: 'contact-time',
+        name: 'Contact time',
+        def: 'How long the water and grounds are in contact during the brew. SCA Standard 310 doesn’t set a fixed number for this on automatic drip brewers; it instead times the cycle from start until a visible break appears in the stream into the carafe.',
+      },
+    ],
+  },
+  {
+    id: 'certification',
+    heading: 'Words from the SCA’s brewer certification standard',
+    intro:
+      'SCA Standard 310-2021 is the specification automatic home drip brewers are tested against to earn SCA certification. It covers only drip brewers — pour-over, French press, espresso and pod machines are explicitly out of scope.',
+    terms: [
+      {
+        id: 'uniformity-extraction',
+        name: 'Uniformity of extraction rating',
+        def: 'A 0–100 score in SCA Standard 310 for how evenly a batch of brewer extracts across repeated cycles. Below 60 is rated “needs improvement”, 60 is “good”, above 75 “excellent” and above 90 “outstanding”.',
+      },
+      {
+        id: 'slurry-temp',
+        name: 'Slurry temperature',
+        def: 'The temperature of the water-and-grounds mixture during brewing. The certification requires the slurry to reach 90–96°C by the time a third of the water, by mass, has been sprayed onto the grounds, and to stay in that range for the rest of the cycle.',
+      },
+      {
+        id: 'grind-distribution',
+        name: 'Grind size distribution (certification test grind)',
+        def: 'The specific particle-size spread SCA Standard 310 brews its test coffee at: for a conical basket, no more than 12% of particles above 850 µm, at least 68% between 425 and 850 µm, and no more than 20% below 425 µm (flat-bottom baskets use a coarser spread).',
+      },
+    ],
+  },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const grindLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: 'What is a good extraction yield for filter coffee?',
+    a: 'The SCA’s Golden Cup Standard, built on the Coffee Brewing Control Chart, sets the ideal band at 18–22% extraction yield, alongside a TDS (brew strength) of 1.15–1.35%. SCA Standard 310, the specification used to certify home drip brewers, sets a slightly wider certification strength of 1.15–1.55% at a 55 g/kg brew ratio.',
+  },
+  {
+    q: 'Does the Brewing Control Chart have known problems?',
+    a: 'Yes. A 2020 Scientific Reports paper that traced the chart to Ernest Lockhart’s 1957 original argues it can be misleading: it implies bitterness should rise with extraction yield, but the paper’s sensory data showed bitterness tracking TDS (strength) instead. A brew can also land in the chart’s centre box by two wrong numbers — say, a coarser grind and a longer brew time — cancelling out rather than both being correct.',
+  },
+  {
+    q: 'What’s the difference between TDS and extraction yield?',
+    a: 'TDS (total dissolved solids), also called brew strength, is how concentrated the finished brew is. Extraction yield is what fraction of the dry ground coffee’s mass ended up dissolved in that brew. The two are linked by the brew ratio: extraction yield equals TDS times the ratio of brew mass to coffee mass, so the same TDS can come from very different yields depending on how much coffee was used.',
+  },
+  {
+    q: 'What causes channeling in a coffee brew?',
+    a: 'Channeling is water moving unevenly through the bed of grounds rather than flowing through it uniformly, so some parts of the bed are over-extracted and others under-extracted. A 2020 modeling and experiment paper on espresso found this is why extraction yield can fall, not keep rising, once grind gets very fine: fine particles clog parts of the bed and force water around them instead of through them.',
+  },
+  {
+    q: 'What counts as “fines” in ground coffee?',
+    a: 'A 2024 Scientific Reports study on espresso extraction defines fines as the particles under 100 micrometres in a batch of ground coffee. A higher share of fines reduces how easily water can move through the coffee bed, which slows the flow rate and lengthens extraction time.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee words"
+  schema={[
+    definedTermSetSchema({ name: 'Coffee brewing and extraction terms', path: '/guides/coffee-extraction-terms/', terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }),
+    faqSchema(faq),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="Abstract illustration of water flowing evenly through a bed of coffee grounds, with a strength-versus-yield grid in the background" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> brewed coffee is described by two numbers — TDS (how strong it is) and
+      extraction yield (what share of the grounds’ mass ended up in the cup) — which move together through the brew
+      ratio. The SCA’s Coffee Brewing Control Chart, going back to Ernest Lockhart’s 1957 original, plots the two
+      against each other and marks a centre “Golden Cup” box. This page defines the terms behind that chart and the
+      mechanics of extraction itself, from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a group of terms">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+  </nav>
+
+  <DiagramFigure title="The Coffee Brewing Control Chart" filename="coffee-brewing-control-chart">
+    <BrewingControlChartDiagram />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2>Where these numbers come from in practice</h2>
+  <p>
+    SCA Standard 310 fixes its test brew ratio at 55 g of coffee per kilogram of water{ratioLive && (
+      <>, close to the 1:18 default in the <a href="/coffee-ratio-calculator/">ratio calculator</a></>
+    )}. Grind size changes the extraction yield only a little on its own — one full-immersion model found yield
+    staying within roughly 19–23% across a range of grind settings{grindLive && (
+      <>, though the right grind still depends on the brew method; see the <a href="/grind-size-chart/">grind size chart</a></>
+    )} — but grind interacts strongly with channeling once it gets fine enough to slow or block water flow through
+    parts of the bed.
+  </p>
+  {tastingLive && (
+    <p>
+      These brewing numbers measure what went into the cup. For how a cupper describes and scores what the cup tastes
+      like once it’s made, see <a href="/guides/coffee-tasting-terms/">coffee tasting terms</a>.
+    </p>
+  )}
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.s310, note: 'brew ratio, certification strength range, slurry temperature, grind size distribution and the uniformity of extraction rating' },
+      { ...S.batali, note: 'the TDS/extraction-yield definitions, the Brewing Control Chart’s history and its documented limits' },
+      { ...S.liang, note: 'equilibrium extraction yield and how yield and TDS relate to brew ratio and grind size in full immersion' },
+      { ...S.cameron, note: 'channeling (inhomogeneous extraction) and the non-monotonic grind-size-versus-yield finding' },
+      { ...S.smrke, note: 'the definition of fines and their effect on bed permeability and flow' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

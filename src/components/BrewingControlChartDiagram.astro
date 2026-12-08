@@ -1,0 +1,100 @@
+---
+/**
+ * The Coffee Brewing Control Chart: brew strength (TDS%) against extraction yield (EY%), split into
+ * 9 regions, with the SCA's Golden Cup box in the centre. Numbers are from SCA Standard 310-2021 and
+ * Batali, Ristenpart & Guinard, Scientific Reports 10:16450 (2020), which traces the chart to Lockhart
+ * (1957). Drawn as SVG (not an AI image) so the axis numbers stay exact and sharp at any size.
+ */
+const E = 'var(--espresso, #2b1b14)';
+const T = 'var(--terracotta, #b5542d)';
+const O = 'var(--oat, #f4ede1)';
+
+const W = 360;
+const H = 330;
+const padL = 54;
+const padB = 40;
+const padT = 14;
+const padR = 14;
+const gridW = W - padL - padR;
+const gridH = H - padT - padB;
+
+// Column bounds (extraction yield %): under 18, 18-22 (ideal), over 22. Columns sized to roughly
+// reflect the real axis span (14% to 26%, ideal band 18-22 in the middle third).
+const colX = [padL, padL + gridW * 0.3, padL + gridW * 0.68, padL + gridW];
+// Row bounds (TDS %): over 1.35 (strong, top), 1.15-1.35 (ideal), under 1.15 (weak, bottom).
+const rowY = [padT, padT + gridH * 0.32, padT + gridH * 0.68, padT + gridH];
+
+const cells = [
+  { c: 0, r: 0, label: 'Weak,\nunderextracted' },
+  { c: 1, r: 0, label: 'Underextracted' },
+  { c: 2, r: 0, label: 'Strong,\noverextracted' },
+  { c: 0, r: 1, label: 'Weak' },
+  { c: 1, r: 1, label: 'Golden Cup\n(ideal)', gold: true },
+  { c: 2, r: 1, label: 'Strong' },
+  { c: 0, r: 2, label: 'Weak,\nunderextracted' },
+  { c: 1, r: 2, label: 'Underextracted' },
+  { c: 2, r: 2, label: 'Strong,\noverextracted' },
+];
+---
+<figure class="bccdiag">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="bccdiag-t bccdiag-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="bccdiag-t">The Coffee Brewing Control Chart</title>
+    <desc id="bccdiag-d">
+      A grid with extraction yield (percent) along the bottom, from under 18 through the 18 to 22 ideal band to over
+      22, and brew strength (TDS percent) up the side, from under 1.15 through the 1.15 to 1.35 ideal band to over
+      1.35. The centre cell, where both are ideal, is the SCA's Golden Cup Standard. The other eight cells are
+      combinations of weak or strong with underextracted or overextracted, or weak/strong at an ideal extraction
+      yield.
+    </desc>
+    {cells.map((cell) => (
+      <g>
+        <rect
+          x={colX[cell.c]}
+          y={rowY[cell.r]}
+          width={colX[cell.c + 1] - colX[cell.c]}
+          height={rowY[cell.r + 1] - rowY[cell.r]}
+          fill={cell.gold ? T : O}
+          stroke={E}
+          stroke-width="1"
+        />
+        {cell.label.split('\n').map((line, i) => (
+          <text
+            x={(colX[cell.c] + colX[cell.c + 1]) / 2}
+            y={(rowY[cell.r] + rowY[cell.r + 1]) / 2 + i * 13 - (cell.label.split('\n').length - 1) * 6.5}
+            text-anchor="middle"
+            class={cell.gold ? 'cell-gold' : 'cell'}
+          >
+            {line}
+          </text>
+        ))}
+      </g>
+    ))}
+
+    {/* Y axis labels (TDS%) */}
+    <text x={padL - 8} y={(rowY[0] + rowY[1]) / 2 + 4} text-anchor="end" class="axis">&gt;1.35%</text>
+    <text x={padL - 8} y={(rowY[1] + rowY[2]) / 2 + 4} text-anchor="end" class="axis">1.15–1.35%</text>
+    <text x={padL - 8} y={(rowY[2] + rowY[3]) / 2 + 4} text-anchor="end" class="axis">&lt;1.15%</text>
+    <text x={14} y={H / 2 - 30} text-anchor="middle" class="axis-title" transform={`rotate(-90 14 ${H / 2 - 30})`}>Brew strength (TDS)</text>
+
+    {/* X axis labels (EY%) */}
+    <text x={(colX[0] + colX[1]) / 2} y={H - padB + 16} text-anchor="middle" class="axis">&lt;18%</text>
+    <text x={(colX[1] + colX[2]) / 2} y={H - padB + 16} text-anchor="middle" class="axis">18–22%</text>
+    <text x={(colX[2] + colX[3]) / 2} y={H - padB + 16} text-anchor="middle" class="axis">&gt;22%</text>
+    <text x={W / 2} y={H - 6} text-anchor="middle" class="axis-title">Extraction yield</text>
+  </svg>
+  <figcaption>
+    The Coffee Brewing Control Chart, after Lockhart (1957) and the SCA's Golden Cup Standard: brew strength (TDS)
+    against extraction yield. A cup can land in the centre box by two wrong numbers cancelling out, which is one of
+    the chart's documented limits (see “Does the Brewing Control Chart have known problems?” below).
+  </figcaption>
+</figure>
+
+<style>
+  .bccdiag { margin: 1.5rem auto; max-width: 30rem; }
+  .bccdiag svg { width: 100%; height: auto; display: block; font-family: var(--font-sans, system-ui, sans-serif); }
+  .bccdiag figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  .cell { font-size: 11px; fill: var(--espresso, #2b1b14); }
+  .cell-gold { font-size: 11.5px; font-weight: 700; fill: #fff; }
+  .axis { font-size: 11px; fill: var(--espresso, #2b1b14); opacity: 0.85; }
+  .axis-title { font-size: 11.5px; font-weight: 700; fill: var(--espresso, #2b1b14); }
+</style>
