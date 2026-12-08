@@ -87,7 +87,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£195.00"
         }
       ]
     },
