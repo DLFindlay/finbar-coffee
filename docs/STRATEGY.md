@@ -300,6 +300,16 @@ Semrush's own pricing, hit directly during the HCG due-diligence browsing, is $1
 
 Revisit Semrush (or Ahrefs' paid tier) once the site earns enough that $140/mo is a rounding error rather than a meaningful cost — likely once display-ad/affiliate revenue clears a few hundred dollars a month.
 
+**Named-tool decision (2026-12-08, owner question): Outrank.so, Moz Pro, SEOSpace, SE Ranking / SE Visible.** David asked which of these to trial and when, having spotted them while shopping free trials. Verdict, checked against each vendor's current terms:
+
+- **SEOSpace — skip entirely, wrong category.** It's a Squarespace-only SEO plugin (its own tagline is literally "The SEO Plugin for Squarespace"); it has no way to integrate with an Astro/Netlify site at all. Not a timing question — it doesn't apply to this stack.
+- **Outrank.so — skip, redundant with the editorial process.** It's an AI article-generation/publishing tool (~$99–299/mo, credit-based), built to replace a human writer. This site's whole differentiation is named-author, verified-data content (see Writing Style Rules) — paying for an AI content mill cuts against that, and Claude is already writing the content for free.
+- **Ahrefs Webmaster Tools — do this now, not a trial.** Already in the table above: free forever for a verified site owner, no clock running. Verify finbarcoffee.com there alongside Search Console/Bing if not already done; costs nothing and never expires.
+- **SE Ranking and Moz Pro — hold off starting the clock until there's indexed content to look at.** Both trials are short (SE Ranking: 14 days, no card; Moz Pro: reported as anywhere from 7 to 30 days depending on source and plan, card requirement also inconsistently reported across sources — read the specific terms at signup). A brand-new, near-zero-traffic domain burns most of that window looking at "not ranked yet." Trigger to actually start: once Search Console shows real impression data for a reasonable base of published pages (this doc's own "within 1–2 weeks of indexing" / first-month signal, above) — at that point, run **SE Ranking's trial first** (broadest single-tool coverage: rank tracking, site audit, keyword research, and competitor analysis together, which matters most for a one-person site), then **Moz Pro's trial right after** specifically for a second opinion on Domain Authority/backlink data — the same "independent cross-check" principle already applied to GA4 + Plausible, above.
+- **SE Visible (visible.seranking.com) — this is the AEO/GEO one, not a general SEO tool; don't confuse it with SE Ranking proper.** $99/mo, 10-day free trial, no card. It measures AI-answer-engine visibility/share-of-voice, directly overlapping the AEO Tracker Comparison table below. Given that table already recommends **Otterly.AI's $29/mo Lite plan** for the same job at a third of the ongoing cost, SE Visible's trial is worth a side-by-side look (and it may bundle conveniently if the SE Ranking trial above is already running on the same account) but Otterly stays the default pick for the actual paid subscription once one's needed — same month-6-to-12 trigger as Semrush/Otterly, above, not before.
+
+**Free, no-trial-clock tools to set up immediately regardless of the above:** Google Search Console (if not already verified), Bing Webmaster Tools (one-click import from the GSC property, per the Google indexing section below), and Ahrefs Webmaster Tools. None of these expire or cost anything, so there's no reason to wait on any of them.
+
 ### Tracking organic, AI, and other traffic
 
 GA4's default channel grouping already splits Organic Search, Direct, Referral, Social and Paid — the gap is **AI-driven traffic**, which GA4 doesn't bucket on its own and which splits into two genuinely different things:
@@ -524,6 +534,8 @@ The brief here is explicitly to aim for best-in-class, not merely adequate — o
 - `seo-audit` (searchfit-seo) — a periodic technical/on-page health check once there's enough live content to audit.
 - `humanizer` — a pass over any copy that's started to accumulate the AI-writing tells documented in Writing Style Rules, above, if an editorial self-check ever misses one.
 - `analytics` — if the GA4/Plausible tracking plan ever needs a structured audit or event-naming cleanup as the site grows past the simple setup described in Traffic Acquisition.
+
+**Gap found on 2026-12-08 review, worth adding now:** `last30days` wasn't in this list. It surfaces what the internet's actually been saying about a topic in the last 30 days (news coverage, Reddit debates, emerging angles) — a direct fit for the Tracking Coffee Research & News workflow's "I found this interesting article" trigger, below, but proactive rather than reactive: run it periodically to *find* a fresh news-adjacent angle worth covering, rather than only reacting to an angle David happens to spot first.
 
 **Not relevant at this stage:** anything content-type-specific to a format this project doesn't use (`pptx`, `docx`, video-production skills), and the LinkedIn-ads/B2B-marketing skill families, which target a different audience entirely.
 
