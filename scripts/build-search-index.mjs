@@ -4,6 +4,8 @@
  * et al need an npm install this environment won't approve) — just dist/*.html, stripped to text, at
  * build time. Run after `astro build`:  node scripts/build-search-index.mjs
  *
+ * Only pages in the sitemap are indexed, so staged pages stay hidden until their live date.
+ *
  * Deliberately excludes legal pages (privacy/terms/affiliate-disclosure) and the changelog: noise for
  * "find the grind size for X" style queries. Everything else indexable goes in.
  */
@@ -45,9 +47,18 @@ const files = [];
   }
 })(DIST);
 
+// Staged pages are built ahead of their live date but must stay undiscoverable until then
+// (src/lib/pages.ts, STAGE). The sitemap already applies that rule, so only index what it lists.
+const live = new Set();
+for (const f of fs.readdirSync(DIST).filter((n) => /^sitemap-\d+\.xml$/.test(n))) {
+  for (const m of fs.readFileSync(path.join(DIST, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) live.add(new URL(m[1]).pathname);
+}
+if (!live.size) throw new Error('[finbar] search index: no sitemap found in dist/, refusing to index staged pages');
+
 const entries = [];
 for (const f of files) {
   const url = urlPathFor(f);
+  if (!live.has(url)) continue;
   if (SKIP_PREFIXES.some((prefix) => url.startsWith(prefix))) continue;
   const html = fs.readFileSync(f, 'utf8');
   if (/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)) continue;
