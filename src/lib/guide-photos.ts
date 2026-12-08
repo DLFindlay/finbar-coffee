@@ -18,6 +18,8 @@ import submitHero from '../assets/stock/articles/submit-hero.jpg';
 import brewTimerHero from '../assets/stock/articles/brew-timer-hero.jpg';
 import grinderQuizHero from '../assets/stock/articles/grinder-quiz-hero.jpg';
 import caffeineHalfLifeCalculatorHero from '../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
+import coffeeTastingTermsHero from '../assets/stock/articles/coffee-tasting-terms-hero.jpg';
+import whatIsEspressoHero from '../assets/stock/articles/what-is-espresso-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -52,6 +54,8 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/brew-timer/': brewTimerHero,
   '/grinder-quiz/': grinderQuizHero,
   '/caffeine-half-life-calculator/': caffeineHalfLifeCalculatorHero,
+  '/guides/coffee-tasting-terms/': coffeeTastingTermsHero,
+  '/guides/what-is-espresso/': whatIsEspressoHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

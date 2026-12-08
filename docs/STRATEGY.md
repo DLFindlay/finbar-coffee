@@ -1454,3 +1454,14 @@ David hit `/grinders/#timemore-c3-esp` directly (an in-page anchor, not a standa
   - No changes needed to `grinder-scores.ts` itself (`SCORE_CRITERIA` already existed with the right id/label/blurb shape) or to `how-we-test.astro#scores` (its text already described a per-criterion breakdown on "the grinder comparison" — the UI just hadn't matched that yet).
 
 Verified via `npm run build`, `npm run check-links` (3652 links, 86 pages) and `npx astro check` (0/0/0), plus `npm test` (grinder-quiz scoring, unaffected) before pushing.
+
+## Decision log: last 3 missing article hero photos sourced (2026-12-08)
+
+Followed up on the open item left by the other concurrent session (session_01RHGBzxF8tyow8ABcTeAb15): that session built the Canva stats-hub hero before David's "real photos only" policy landed, then reworked all three affected pages (`coffee-statistics.astro`, `guides/coffee-tasting-terms.astro`, `guides/what-is-espresso.astro`) to drop the AI image and wait for a real photo at each page's own `{slug}-hero.jpg`, and explicitly handed real-photo sourcing to whichever session had Chrome + the device bridge. By the time this session returned to it, every other GUIDE_HERO slot (18 of them, guide articles + calculator/tool pages + `/grinders/`) had already been re-sourced as real Pexels photos in two earlier commits (`fe3ff0c`, `f31d0c6`) — these 3 were the only ones left.
+
+- Sourced one real, topic-specific Pexels photo per page (distinct searches, scrolled 2–3 screens per CLAUDE.md, checked against `STOCK_SLOTS`/grep first — none of the three was already in use anywhere on the site): an espresso machine pouring into a glass cup (`what-is-espresso`), a hands-with-spoons cupping session over several bowls (`coffee-tasting-terms`), and a worker packing coffee into burlap export sacks (`coffee-statistics`).
+- Downloaded via Chrome + the device bridge, placed at each page's own expected `src/assets/stock/articles/{slug}-hero.jpg` path (no code changes needed for these two since they're picked up by `import.meta.glob`), capped/re-encoded via `npm run stock`.
+- Updated each page's fallback alt text to describe the actual photo (no more illustration-era placeholder text).
+- Added the two `/guides/` pages to `guide-photos.ts`'s `GUIDE_HERO` map so their photo also shows on the homepage card grid, `/guides/` index and `RelatedLinks.astro` ("Where to next"). `coffee-statistics.astro` isn't referenced in any card grid yet, so nothing to wire there.
+
+All 18 GUIDE_HERO-mapped pages plus these 3 article-only heroes are now real photos — no AI-illustration heroes remain on the site. Verified via `npm run build`, `npm run check-links` (still clean) and `npx astro check` (0/0/0) before pushing.
