@@ -1,0 +1,292 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import RoastTimelineDiagram from '../../components/RoastTimelineDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * Coffee words, part 3: the plant, green-coffee grading and roasting. Species/variety/cultivar terms
+ * and the arabica/robusta definitions are from the SCA's "Coffee Plants of the World" glossary and
+ * World Coffee Research's Varieties Catalog ("What's Included"), checked 2026-12-08. Green-grading
+ * numbers are from the SCA's public Coffee Standards PDF. Roasting terms are from Münchow, Alstrup,
+ * Steen & Giacalone, Beverages 6(2):29 (2020) and the 2024 Scientific Reports roast-profile/acidity
+ * study -- both peer-reviewed, both linked by DOI per the science-link house rule.
+ *
+ * Processing terms (washed/natural/honey) are deliberately left out of this part: the best sources
+ * found so far are trade journalism, not a primary or peer-reviewed definition, so they wait for a
+ * stronger source rather than going in under a weaker citation.
+ *
+ * The hero is a commissioned illustration, used on this page only (CLAUDE.md: never reuse an image).
+ * It's picked up from src/assets/stock/articles/coffee-bean-and-roast-terms-hero.jpg when that file exists.
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-bean-and-roast-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'Coffee bean and roast terms: arabica, robusta and what happens in the roaster';
+const description =
+  'Coffea arabica and canephora, what a variety and a cultivar actually are, how the SCA grades green coffee, and what roasters mean by time to first crack and development time — each defined from the SCA, World Coffee Research and peer-reviewed roasting research.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  scaPlants: {
+    label: 'Specialty Coffee Association, “Coffee Plants of the World”',
+    url: 'https://www.sca.coffee/research/coffee-plants-of-the-world',
+  },
+  wcrCatalog: {
+    label: 'World Coffee Research, Varieties Catalog — “What’s Included”',
+    url: 'https://varieties.worldcoffeeresearch.org/about-the-catalog/whats-included',
+  },
+  scaStandards: {
+    label: 'Specialty Coffee Association, Coffee Standards (PDF)',
+    url: 'https://sca.coffee/s/Coffee-Standards-1.pdf',
+  },
+  munchow: {
+    label: 'Münchow, Alstrup, Steen & Giacalone, Beverages 6(2):29 (2020)',
+    url: 'https://doi.org/10.3390/beverages6020029',
+  },
+  roastProfile2024: {
+    label: 'Effect of roast profiles on titratable acidity, Scientific Reports 14:8237 (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-57256-y',
+  },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'species',
+    heading: 'The plant: species, varieties and cultivars',
+    intro:
+      'The SCA’s “Coffee Plants of the World” glossary and World Coffee Research’s Varieties Catalog define these the same way plant scientists do, which is narrower than how a coffee bag usually uses them.',
+    terms: [
+      {
+        id: 'coffea',
+        name: 'Coffea',
+        def: 'The genus of coffee plants: more than 120 species, mostly evergreen shrubs or small understory trees, with most growing wild in tropical forests, per the SCA.',
+      },
+      {
+        id: 'coffea-arabica',
+        name: 'Coffea arabica (arabica)',
+        def: 'The species behind most specialty coffee. The SCA traces its origin to the forests of Ethiopia and South Sudan, before it spread worldwide.',
+      },
+      {
+        id: 'coffea-canephora',
+        name: 'Coffea canephora (robusta)',
+        def: 'A separate species, originating in western and central sub-Saharan Africa, described more than 100 years after C. arabica. The SCA notes it has higher productivity and caffeine content than arabica.',
+      },
+      {
+        id: 'coffea-eugenioides',
+        name: 'Coffea eugenioides',
+        def: 'A species native to East African highlands, lower in caffeine than arabica. The SCA names it as one of C. arabica’s two diploid parent species — the other being C. canephora, which makes arabica itself a natural hybrid.',
+      },
+      {
+        id: 'species',
+        name: 'Species',
+        def: 'In sexually reproducing plants like coffee, the SCA defines it by interbreeding: “individuals that can breed with each other to produce viable offspring.”',
+      },
+      {
+        id: 'variety',
+        name: 'Variety',
+        def: 'A botanical rank below species and subspecies. The SCA notes that for plant breeders and in legal texts, “variety” is often used to mean the same thing as “cultivar”.',
+      },
+      {
+        id: 'cultivar',
+        name: 'Cultivar',
+        def: 'A cultivated variant produced by human selection that is clearly distinct, uniform and stable, and keeps those traits when it’s propagated properly (SCA). World Coffee Research’s catalog builds its own variety definition on the same idea, via the International Union for the Protection of New Varieties of Plants (UPOV): to qualify, a variety must stay uniform and stable from one generation to the next.',
+      },
+      {
+        id: 'hybrid',
+        name: 'Hybrid',
+        def: 'Offspring of parents from different species, varieties, cultivars or lines, per the SCA. In the strictest sense, only a cross between two different species counts.',
+      },
+      {
+        id: 'cross',
+        name: 'Cross',
+        def: 'The deliberate breeding of two individuals, producing offspring that carry genetic material from both parents. The SCA notes the parents can be closely related species or simply different varieties.',
+      },
+    ],
+  },
+  {
+    id: 'grading',
+    heading: 'Grading green coffee',
+    intro:
+      'Before any roasting happens, green (unroasted) coffee is graded. The SCA’s published Coffee Standards set out some of the numbers graders work to.',
+    terms: [
+      {
+        id: 'green-coffee',
+        name: 'Green coffee',
+        def: 'Coffee seeds after processing and drying but before roasting — the form coffee is traded and shipped in.',
+      },
+      {
+        id: 'water-activity',
+        name: 'Water activity (aw)',
+        def: 'A measure of how much water in the bean is free to support microbial growth, distinct from raw moisture percentage. The SCA’s standard: specialty-grade green coffee must measure below 0.70aw.',
+      },
+      {
+        id: 'grading-sample',
+        name: 'Grading sample',
+        def: 'The portion graded for defects at one time. The SCA’s protocol calls for a 350-gram sample.',
+      },
+    ],
+  },
+  {
+    id: 'roasting',
+    heading: 'Roasting',
+    intro:
+      'Roasters describe a roast by its temperature curve over time and by two named phases either side of one audible event.',
+    terms: [
+      {
+        id: 'roast-profile',
+        name: 'Roast profile',
+        def: 'The bean temperature plotted against time through a roast. A 2024 Scientific Reports study calls it “one of the most crucial factors” in what a coffee tastes like, since the same final color can be reached by very different profiles.',
+      },
+      {
+        id: 'first-crack',
+        name: 'First crack',
+        def: 'The point where built-up steam pressure inside the bean causes it to crack audibly, per Münchow, Alstrup, Steen & Giacalone (2020) — the moment most roasters use to mark the start of a drinkable roast.',
+      },
+      {
+        id: 'time-to-first-crack',
+        name: 'Time to first crack',
+        def: 'The time elapsed between the start of roasting and first crack (Münchow et al., 2020).',
+      },
+      {
+        id: 'development-time',
+        name: 'Development time',
+        def: 'The time elapsed from first crack to the end of the roasting process (Münchow et al., 2020). Their study found that at a given roast color, varying development time changed the coffee’s flavor more than varying time to first crack did.',
+      },
+      {
+        id: 'second-crack',
+        name: 'Second crack',
+        def: 'A second, later cracking sound some roasts are taken past. The 2024 Scientific Reports study tracked a high-temperature, short-time roast profile continuing titratable acidity increases beyond the start of second crack, while a slower, cooler profile (210°C) behaved differently.',
+      },
+    ],
+  },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const espressoLive = isLive('/guides/what-is-espresso/');
+
+const faq = [
+  {
+    q: 'What is the difference between a coffee variety and a cultivar?',
+    a: 'The SCA treats “variety” as a botanical rank, but notes that breeders and legal texts often use it interchangeably with “cultivar” — a human-selected variant that is clearly distinct, uniform and stable across generations. World Coffee Research’s own catalog applies that same uniform-and-stable test, via the UPOV definition, when deciding which varieties to include.',
+  },
+  {
+    q: 'Is arabica a hybrid?',
+    a: 'Yes. The SCA names Coffea eugenioides and Coffea canephora (robusta) as arabica’s two diploid parent species, which makes Coffea arabica itself a natural hybrid, even though it’s usually discussed as its own distinct species today.',
+  },
+  {
+    q: 'What does “time to first crack” mean versus “development time”?',
+    a: 'Both come from a 2020 study in Beverages. Time to first crack is the time from the start of roasting to first crack; development time is the time from first crack to the end of the roast. The study found development time mattered more for flavor at a fixed roast color.',
+  },
+  {
+    q: 'What is water activity in green coffee, and how is it different from moisture?',
+    a: 'Water activity (aw) measures how much of the water in a bean is free to support microbial growth, rather than the total amount of water present (moisture content). The SCA’s standard requires specialty-grade green coffee to measure below 0.70aw.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee words"
+  schema={[
+    definedTermSetSchema({
+      name: 'Coffee bean and roast terms',
+      path: '/guides/coffee-bean-and-roast-terms/',
+      terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })),
+    }),
+    faqSchema(faq),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="Illustration of green coffee beans beside a roaster, with roasted beans at different roast colors" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> Coffea arabica, the species behind most specialty coffee, is itself a natural
+      hybrid of two older species. “Variety” and “cultivar” get used loosely on coffee bags, but both the SCA and
+      World Coffee Research apply a stricter test: does it stay distinct, uniform and stable across generations?
+      Green coffee is graded on measurable numbers like water activity before it’s ever roasted, and once it is,
+      roasters talk about two phases either side of first crack — time to first crack, and development time —
+      which a 2020 study found matters more for flavor than when first crack itself happens.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a group of terms">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+  </nav>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+      {g.id === 'roasting' && (
+        <DiagramFigure title="The two named phases of a coffee roast" filename="roast-timeline">
+          <RoastTimelineDiagram />
+        </DiagramFigure>
+      )}
+    </section>
+  ))}
+
+  <h2>What this leaves out</h2>
+  <p>
+    Processing methods — washed, natural and honey — aren’t defined here. The clearest source we’ve found so far
+    that actually distinguishes them (rather than using “wet process” and “washed” as synonyms, which specialists
+    say they shouldn’t be) is trade journalism, not a primary standard or a peer-reviewed paper. We’d rather leave a
+    gap than cite a weaker source, so processing terms wait for a future installment.
+  </p>
+
+  <p class="small muted">
+    More coffee words:
+    {tastingLive && <> <a href="/guides/coffee-tasting-terms/">tasting and cupping terms</a>,</>}
+    {extractionLive && <> <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a>,</>}
+    {espressoLive && <> and <a href="/guides/what-is-espresso/">what is espresso?</a></>}
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scaPlants, note: 'Coffea, C. arabica, C. canephora, C. eugenioides, species, variety, cultivar, hybrid and cross' },
+      { ...S.wcrCatalog, note: 'the variety catalog’s UPOV-based uniform-and-stable test' },
+      { ...S.scaStandards, note: 'water activity and the green-grading sample size' },
+      { ...S.munchow, note: 'first crack, time to first crack and development time' },
+      { ...S.roastProfile2024, note: 'the roast-profile framing and the second-crack acidity finding' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

@@ -63,6 +63,7 @@ export const STAGE = {
   tastingTerms: '2027-02-01', // Coffee words, part 1
   extractionTerms: '2027-02-04', // Coffee words, part 2
   whatIsEspresso: '2027-02-08', // Types of coffee, part 1
+  beanRoastTerms: '2027-02-11', // Coffee words, part 3
   statistics: '2026-12-31', // coffee statistics hub
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
@@ -293,7 +294,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.tastingTerms,
     live: STAGE.tastingTerms,
     blurb: 'Fragrance, aroma, acidity, mouthfeel and the cupping score, defined from the SCA’s 2024 cupping standards.',
-    related: ['/guides/coffee-extraction-terms/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/', '/guides/why-is-my-coffee-sour-or-bitter/'],
   },
   {
     path: '/guides/coffee-extraction-terms/',
@@ -305,7 +306,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.extractionTerms,
     blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
     author: 'finbar',
-    related: ['/guides/coffee-tasting-terms/', '/coffee-ratio-calculator/', '/grind-size-chart/'],
+    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-bean-and-roast-terms/', '/grind-size-chart/'],
   },
   {
     path: '/coffee-statistics/',
@@ -330,6 +331,18 @@ export const PAGES: PageMeta[] = [
     blurb: 'About 30 ml, 8.5–9.5 bar, 90.5–96°C and unbroken crema: espresso by the 2026 World Barista Championship rules, and what they leave open.',
     author: 'finbar',
     related: ['/guides/coffee-drinks-glossary/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/grind-size-chart/'],
+  },
+  {
+    path: '/guides/coffee-bean-and-roast-terms/',
+    title: 'Coffee bean and roast terms: arabica, robusta and what happens in the roaster',
+    short: 'Bean and roast terms',
+    section: 'guide',
+    published: STAGE.beanRoastTerms,
+    modified: STAGE.beanRoastTerms,
+    live: STAGE.beanRoastTerms,
+    blurb: 'Coffea arabica and canephora, variety and cultivar, green coffee grading, and what roasters mean by time to first crack and development time — from the SCA, World Coffee Research and peer-reviewed roasting research.',
+    author: 'finbar',
+    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',

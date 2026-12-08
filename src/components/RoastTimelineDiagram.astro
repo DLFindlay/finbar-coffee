@@ -1,0 +1,72 @@
+---
+/**
+ * The two named phases of a roast, as defined by Münchow, Alstrup, Steen & Giacalone (2020),
+ * Beverages 6(2):29 (doi.org/10.3390/beverages6020029): "time to first crack" runs from the start
+ * of roasting to first crack, and "development time" runs from first crack to the end of roasting.
+ * Drawn as SVG (not an AI image) so the words stay exact and sharp at any size -- see
+ * coffee-bean-and-roast-terms.astro and how-we-test.astro for the full sourcing.
+ */
+const E = 'var(--espresso, #2b1b14)';
+const T = 'var(--terracotta, #b5542d)';
+const O = 'var(--oat, #f4ede1)';
+
+const W = 360;
+const CX = 44;
+const Y_START = 28;
+const Y_CRACK = 150;
+const Y_END = 272;
+const H = Y_END + 40;
+---
+<figure class="roastdiag">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="roastdiag-t roastdiag-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="roastdiag-t">The two named phases of a coffee roast</title>
+    <desc id="roastdiag-d">
+      A vertical timeline with three points: the start of roasting, first crack, and the end of roasting. The segment
+      from start to first crack is labeled "time to first crack". The segment from first crack to the end of
+      roasting is labeled "development time". Source: Münchow, Alstrup, Steen and Giacalone, Beverages 6(2):29, 2020.
+    </desc>
+
+    <line x1={CX} y1={Y_START} x2={CX} y2={Y_END} stroke={E} stroke-width="3" stroke-linecap="round" />
+
+    <g>
+      <rect x={CX + 24} y={Y_START - 34} width={W - CX - 40} height="68" rx="10" fill={O} stroke={T} stroke-width="1.2" />
+      <text x={CX + 36} y={Y_START - 10} class="h">Time to first crack</text>
+      <text x={CX + 36} y={Y_START + 10} class="s">The onset of roasting to the moment accumulated</text>
+      <text x={CX + 36} y={Y_START + 24} class="s">steam pressure cracks the bean.</text>
+    </g>
+
+    <g>
+      <rect x={CX + 24} y={(Y_CRACK + Y_END) / 2 - 34} width={W - CX - 40} height="68" rx="10" fill={O} stroke={T} stroke-width="1.2" />
+      <text x={CX + 36} y={(Y_CRACK + Y_END) / 2 - 10} class="h">Development time</text>
+      <text x={CX + 36} y={(Y_CRACK + Y_END) / 2 + 10} class="s">From first crack to the end of the roasting</text>
+      <text x={CX + 36} y={(Y_CRACK + Y_END) / 2 + 24} class="s">process.</text>
+    </g>
+
+    <circle cx={CX} cy={Y_START} r="7" fill={E} />
+    <text x={CX - 14} y={Y_START - 14} text-anchor="end" class="pt">Start of roast</text>
+
+    <circle cx={CX} cy={Y_CRACK} r="8" fill={T} />
+    <text x={CX - 14} y={Y_CRACK + 4} text-anchor="end" class="pt pt--em">First crack</text>
+
+    <circle cx={CX} cy={Y_END} r="7" fill={E} />
+    <text x={CX - 14} y={Y_END + 4} text-anchor="end" class="pt">End of roast</text>
+
+    <text x={CX} y={H - 8} text-anchor="middle" class="sf">Münchow, Alstrup, Steen &amp; Giacalone, Beverages 6(2):29 (2020)</text>
+  </svg>
+  <figcaption>
+    The two phases a roast profile is usually split into. Neither phase has a fixed length: a roaster can reach the
+    same final color by any combination of the two, which is why two coffees at the same roast color can still taste
+    different.
+  </figcaption>
+</figure>
+
+<style>
+  .roastdiag { margin: 1.5rem auto; max-width: 30rem; }
+  .roastdiag svg { width: 100%; height: auto; display: block; font-family: var(--font-sans, system-ui, sans-serif); }
+  .roastdiag figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  .h { font-size: 14px; font-weight: 700; fill: var(--espresso, #2b1b14); }
+  .s { font-size: 11px; fill: var(--espresso, #2b1b14); opacity: 0.85; }
+  .pt { font-size: 12.5px; font-weight: 600; fill: var(--espresso, #2b1b14); }
+  .pt--em { font-weight: 700; fill: var(--terracotta-dark, #8a3d1f); }
+  .sf { font-size: 9.5px; fill: var(--muted, #6b5e52); }
+</style>
