@@ -60,6 +60,19 @@
   let sort = $state<'price-asc' | 'price-desc' | 'burr-desc' | 'score-desc' | 'name'>('price-asc');
   let compare = $state<string[]>([]);
 
+  // Deep links like /grinders/#timemore-c3-esp point at this table's <tr id={g.id}> rows (below),
+  // but this whole table is a client:load island: it doesn't exist in the DOM yet when the browser
+  // does its own one-time scroll-to-fragment on initial navigation, so that scroll is a no-op and
+  // the page is left at the top. Once hydrated, finish that scroll ourselves. (:target in the CSS
+  // below handles the highlight automatically — no JS needed for that part, and it keeps working if
+  // the hash changes later via history.pushState.)
+  $effect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    // Wait a frame so the rows above (filters, hero, etc.) have settled their layout first.
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'center' }));
+  });
+
   const effectiveMax = $derived(maxPrice ?? priceCeil);
 
   const results = $derived.by(() => {
@@ -408,6 +421,11 @@
     font-weight: 600;
     color: var(--espresso);
     min-width: 12rem;
+  }
+  /* Deep-link target, e.g. /grinders/#timemore-c3-esp (see the $effect above that scrolls here). */
+  tbody tr:target {
+    background: color-mix(in srgb, var(--terracotta) 12%, transparent);
+    transition: background 1.5s ease-out 1.5s;
   }
   td .meta {
     white-space: nowrap;
