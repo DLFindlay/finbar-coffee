@@ -7,7 +7,7 @@ export const SITE = {
   email: 'hello@finbarcoffee.com',
   buyMeACoffee: 'https://buymeacoffee.com/finbarcoffee',
   description:
-    'Grinder comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',
+    'Grinder reviews and comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',
 };
 
 export const NAV = [

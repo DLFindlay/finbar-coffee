@@ -14,7 +14,11 @@ const heroPhoto = !!stockImage('home/pour-over-hero');
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 ---
-<Base title="Dial in your grinder, ratio and brew" description={SITE.description}>
+<Base
+  title="Dial in your grinder, ratio and brew"
+  seoTitle="Coffee Grinder Reviews, Ratio Calculator & Grind Size Chart"
+  description={SITE.description}
+>
   <section class="hero">
     <div class:list={['wrap', { 'hero--photo': heroPhoto }]}>
       <div>
@@ -36,8 +40,8 @@ const fmt = (d?: string) =>
   <section class="wrap tools">
     <a class="card tool" href="/grinders/">
       <span class="eyebrow">Compare</span>
-      <h2>Grinder comparison</h2>
-      <p>Filter {grinders.length > 0 ? `${grinders.length} grinders` : 'grinders'} by category, burr type, price and brew method. Compare three side by side.</p>
+      <h2>Grinder reviews & comparison</h2>
+      <p>Read our grinder reviews and filter {grinders.length > 0 ? `${grinders.length} grinders` : 'grinders'} by category, burr type, price and brew method. Compare three side by side.</p>
     </a>
     <a class="card tool" href="/grind-size-chart/">
       <span class="eyebrow">Chart + converter</span>
