@@ -21,7 +21,8 @@ import caffeineHalfLifeCalculatorHero from '../assets/stock/articles/caffeine-ha
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
- * AI-illustration hero, keyed by the page's path. Shared by three things that all need the same
+ * real-photo hero (sourced from Pexels, not AI-generated), keyed by the page's path. Shared by
+ * three things that all need the same
  * "one card, one image" lookup: the homepage's guide card grid (src/pages/index.astro), the
  * /guides/ index (src/pages/guides/index.astro), and RelatedLinks.astro's "Where to next" cards.
  *
