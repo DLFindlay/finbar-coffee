@@ -467,6 +467,21 @@
     color: var(--espresso);
     min-width: 12rem;
   }
+  /* Freeze the first column (grinder name / spec label) so it stays visible while a wide
+     table scrolls horizontally on narrow viewports — see CLAUDE.md's "free first column". */
+  .table-scroll table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 2px 0 4px -2px rgb(43 29 22 / 0.18);
+  }
+  .table-scroll thead th:first-child {
+    z-index: 3;
+    background: var(--oat-deep);
+  }
+  .table-scroll tbody th:first-child {
+    background: var(--white);
+  }
   /* Deep-link target, e.g. /grinders/#timemore-c3-esp (see the $effect above that scrolls here). */
   tbody tr:target {
     background: color-mix(in srgb, var(--terracotta) 12%, transparent);

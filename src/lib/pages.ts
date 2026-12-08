@@ -284,7 +284,22 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.drinksGlossary,
     live: STAGE.drinksGlossary,
     blurb: 'What’s in an espresso, a cappuccino, a flat white or a long black, from the Italian Espresso National Institute, UNESCO and named sources.',
-    related: ['/guides/espresso-vs-pour-over-grind/', '/caffeine-calculator/', '/guides/how-a-moka-pot-works/'],
+    related: ['/guides/espresso-vs-pour-over-grind/', '/caffeine-calculator/', '/guides/how-a-moka-pot-works/', '/guides/glossary/'],
+  },
+  {
+    path: '/guides/glossary/',
+    title: 'Coffee glossary: every term, from grind to cup',
+    short: 'Glossary',
+    section: 'guide',
+    // Gated to the LATEST of the four themed pages it links to (beanRoastTerms, Feb 11), not the
+    // earliest: the hub must not go live/discoverable before every page whose anchors it links to
+    // is itself live, or it would leak those pages' existence ahead of their own staged date.
+    published: STAGE.beanRoastTerms,
+    modified: STAGE.beanRoastTerms,
+    live: STAGE.beanRoastTerms,
+    blurb: 'Every coffee term defined on Finbar Coffee, alphabetically, searchable, each linking to its full definition.',
+    author: 'finbar',
+    related: ['/guides/coffee-drinks-glossary/', '/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/'],
   },
   {
     path: '/guides/coffee-tasting-terms/',
@@ -295,7 +310,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.tastingTerms,
     live: STAGE.tastingTerms,
     blurb: 'Fragrance, aroma, acidity, mouthfeel and the cupping score, defined from the SCA’s 2024 cupping standards.',
-    related: ['/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/glossary/'],
   },
   {
     path: '/guides/coffee-extraction-terms/',
@@ -307,7 +322,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.extractionTerms,
     blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
     author: 'finbar',
-    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-bean-and-roast-terms/', '/grind-size-chart/'],
+    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-bean-and-roast-terms/', '/grind-size-chart/', '/guides/glossary/'],
   },
   {
     path: '/coffee-statistics/',
@@ -343,7 +358,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.beanRoastTerms,
     blurb: 'Coffea arabica and canephora, variety and cultivar, green coffee grading, and what roasters mean by time to first crack and development time — from the SCA, World Coffee Research and peer-reviewed roasting research.',
     author: 'finbar',
-    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/'],
+    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/', '/guides/glossary/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',
@@ -518,13 +533,16 @@ PAGES.push(...GRINDER_PAGES);
  * astro:assets into a module every page/layout imports, for a registry-only check that doesn't need
  * it). The page template itself uses the validated dataset for its actual content.
  *
- * COMBO_LIVE_DATE is a placeholder, not a real schedule: David asked to "begin building out things
- * to be pushed when you advise" rather than pick a date himself, so this whole ~100+ page batch is
- * built, staged and reachable by URL now, but held out of the sitemap/feeds/related-links behind a
- * date far in the future until he decides the real publish timing (see STRATEGY.md's decision log,
- * 2026-12-08: "programmatic grinder × brew method pages built, staged behind a placeholder date").
+ * COMBO_LIVE_DATE: published all at once (2026-12-08), not spread across cron days. David asked to
+ * "begin building out things to be pushed when you advise," so this is the advised call, made under
+ * the standing Netlify-credit-conservation constraint (2026-12-08 budget note, below): spreading 204
+ * pages' discovery across many staged dates needs a rebuild on each of those dates for the gating to
+ * flip, which burns a deploy's worth of credits per date for pages that need no further editorial
+ * work and have no quality reason to drip-feed. One deploy, all 204 live together, is the cheaper and
+ * equally honest option (see STRATEGY.md's decision log, 2026-12-08: "programmatic grinder × brew
+ * method pages, published").
  */
-const COMBO_LIVE_DATE = '2099-01-01';
+const COMBO_LIVE_DATE = '2026-12-08';
 type RawGrinderRanges = RawGrinder & { espresso_um: [number, number] | null; filter_um: [number, number] | null; coarse_um: [number, number] | null };
 function reachesRaw(g: RawGrinderRanges, m: (typeof BREW_METHODS)[number]): boolean {
   return (['espresso_um', 'filter_um', 'coarse_um'] as const).some((k) => {

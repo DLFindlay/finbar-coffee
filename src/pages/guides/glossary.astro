@@ -1,0 +1,188 @@
+---
+import Article from '../../layouts/Article.astro';
+import { definedTermSetSchema } from '../../lib/schema';
+import { GLOSSARY_TERMS } from '../../lib/glossary-terms';
+
+/**
+ * Glossary hub: one alphabetical index of every term defined across the four themed "coffee words"
+ * pages (coffee-drinks-glossary, coffee-tasting-terms, coffee-extraction-terms,
+ * coffee-bean-and-roast-terms). Built per the 2026-12-08 glossary proposal in docs/STRATEGY.md,
+ * point 1: no new sourcing, every term here already lives on its themed page — this page is the
+ * single discoverable index linking out to each entry's in-page anchor. The combined
+ * DefinedTermSet schema is the AI-crawler-facing version of the same index.
+ */
+const title = 'Coffee glossary: every term, from grind to cup';
+const description =
+  'Every coffee term defined on Finbar Coffee in one alphabetical list — tasting and cupping, brewing and extraction, beans and roasting, and the drinks themselves — each linking to its full definition.';
+
+const terms = [...GLOSSARY_TERMS].sort((a, b) => a.name.localeCompare(b.name));
+const letters = [...new Set(terms.map((t) => t.name[0].toUpperCase()))].sort();
+const byLetter = letters.map((letter) => ({
+  letter,
+  terms: terms.filter((t) => t.name[0].toUpperCase() === letter),
+}));
+---
+
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee words"
+  schema={[definedTermSetSchema({ name: 'Finbar Coffee glossary', path: '/guides/glossary/', terms })]}
+>
+  <div class="summary">
+    <p>
+      <strong>{terms.length} terms</strong>, pulled together from our four themed glossary pages: coffee
+      drinks, tasting and cupping, brewing and extraction, and beans and roasting. Search or jump to a
+      letter, or open a themed page directly for the fuller explanation each term sits in.
+    </p>
+  </div>
+
+  <div class="search-wrap">
+    <label for="glossary-search" class="visually-hidden">Search the glossary</label>
+    <input id="glossary-search" type="search" placeholder="Search terms, e.g. “bloom” or “TDS”" autocomplete="off" />
+    <p id="glossary-count" class="meta" aria-live="polite"></p>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a letter">
+    {letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
+  </nav>
+
+  <div id="glossary-list">
+    {byLetter.map((group) => (
+      <section id={`letter-${group.letter}`} class="letter-group">
+        <h2>{group.letter}</h2>
+        <dl>
+          {group.terms.map((t) => (
+            <div class="entry" data-term={`${t.name} ${t.description}`.toLowerCase()}>
+              <dt>
+                <a href={`${t.page}#${t.id}`}>{t.name}</a>
+                <span class="from">from <a href={t.page}>{t.pageTitle}</a></span>
+              </dt>
+              <dd>{t.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+
+  <p id="glossary-empty" class="meta" hidden>No terms match that search.</p>
+</Article>
+
+<style>
+  .summary {
+    background: var(--oat-deep);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary p {
+    margin: 0;
+  }
+  .search-wrap {
+    margin-bottom: 1rem;
+  }
+  #glossary-search {
+    width: 100%;
+    font: 500 1rem var(--font-sans);
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--espresso);
+  }
+  #glossary-count {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.75rem;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--oat);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--espresso);
+  }
+  .letter-group {
+    margin-bottom: 1.75rem;
+    scroll-margin-top: 1rem;
+  }
+  .letter-group h2 {
+    font-size: 1.1rem;
+    color: var(--terracotta-dark);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.75rem;
+  }
+  dl {
+    margin: 0;
+  }
+  .entry {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry:last-child {
+    border-bottom: 0;
+  }
+  dt {
+    font-weight: 650;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  dt a {
+    font-size: 1.02rem;
+  }
+  .from {
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  // Client-side filter only — no backend, no new data. Hides non-matching entries and letter
+  // groups that end up empty; shows an empty-state line when nothing matches.
+  const input = document.getElementById('glossary-search') as HTMLInputElement | null;
+  const count = document.getElementById('glossary-count');
+  const empty = document.getElementById('glossary-empty');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.letter-group'));
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('.entry'));
+  const total = entries.length;
+
+  function applyFilter() {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const entry of entries) {
+      const match = !q || (entry.dataset.term ?? '').includes(q);
+      entry.hidden = !match;
+      if (match) shown++;
+    }
+    for (const group of groups) {
+      const anyVisible = group.querySelectorAll('.entry:not([hidden])').length > 0;
+      group.hidden = !anyVisible;
+    }
+    if (count) count.textContent = q ? `${shown} of ${total} terms match “${q}”` : `${total} terms`;
+    if (empty) empty.hidden = shown !== 0 || !q;
+  }
+
+  input?.addEventListener('input', applyFilter);
+  applyFilter();
+</script>
