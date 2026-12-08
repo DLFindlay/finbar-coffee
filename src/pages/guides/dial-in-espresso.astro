@@ -7,7 +7,7 @@ import { faqSchema, howToSchema } from '../../lib/schema';
 
 const title = 'How to dial in espresso: a step-by-step process, not a recipe';
 const description =
-  'Dialing in means adjusting one variable at a time — grind, dose, then time — until the shot lands in a target ratio and tastes right, grounded in the Golden Cup Standard and SCA extraction terms.';
+  'Dialing in means adjusting one variable at a time (grind, dose, then time) until the shot lands in a target ratio and tastes right, grounded in the Golden Cup Standard and SCA extraction terms.';
 
 const esp = METHOD_BY_ID.espresso;
 const ratioLive = isLive('/coffee-ratio-calculator/');
@@ -16,7 +16,7 @@ const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const steps = [
   {
     title: 'Fix your dose first',
-    body: `Weigh your dry coffee into the portafilter and keep that number constant while you adjust everything else. Our grind size reference starts espresso at ${esp.defaultDoseG} g for a standard double basket, but the number stamped on your basket (check the manufacturer's recommended range) matters more than ours — baskets vary.`,
+    body: `Weigh your dry coffee into the portafilter and keep that number constant while you adjust everything else. Our grind size reference starts espresso at ${esp.defaultDoseG} g for a standard double basket, but the number stamped on your basket (check the manufacturer's recommended range) matters more than ours. Baskets vary.`,
   },
   {
     title: 'Pick a target ratio and yield',
@@ -28,17 +28,17 @@ const steps = [
   },
   {
     title: 'Read the shot against time and taste, not just time alone',
-    body: 'If the shot hits your target weight well before your time window, the grind is too coarse — water moved through too fast, which under-extracts and often tastes sour or thin. If it runs past the window, or stalls before reaching target weight, the grind is too fine — over-extraction, often bitter, dry or harsh.',
+    body: 'If the shot hits your target weight well before your time window, the grind is too coarse: water moved through too fast, which under-extracts and often tastes sour or thin. If it runs past the window, or stalls before reaching target weight, the grind is too fine. That is over-extraction, often bitter, dry or harsh.',
   },
   {
     title: 'Adjust grind in one direction, then re-pull',
-    body: 'Change the grind setting one step at a time and pull again, keeping dose and target yield fixed. Resist changing dose, ratio and grind all in the same shot — if the next shot tastes different, you want to know which variable caused it.',
+    body: 'Change the grind setting one step at a time and pull again, keeping dose and target yield fixed. Resist changing dose, ratio and grind all in the same shot. If the next shot tastes different, you want to know which variable caused it.',
   },
   {
     title: 'Taste against the extraction fundamentals, not just the clock',
     body: extractionLive
       ? 'A shot that hits your time window can still taste wrong because time is a proxy, not the thing itself: extraction yield and strength are the actual targets. Our brewing and extraction terms guide covers the Golden Cup Standard (18–22% extraction yield) and how channeling can make even a correctly-timed shot taste uneven.'
-      : 'A shot that hits your time window can still taste wrong, because time is a proxy for extraction yield, not the thing itself — channeling and uneven tamping can make a correctly-timed shot taste uneven regardless of the clock.',
+      : 'A shot that hits your time window can still taste wrong, because time is a proxy for extraction yield, not the thing itself. Channeling and uneven tamping can make a correctly-timed shot taste uneven regardless of the clock.',
   },
 ];
 
@@ -49,7 +49,7 @@ const faq = [
   },
   {
     q: 'What should I change first when a shot tastes bitter?',
-    a: 'Grind coarser. A bitter, harsh or dry shot that ran slow, or stalled before reaching the target weight, points to over-extraction from too fine a grind — the opposite adjustment from a sour shot.',
+    a: 'Grind coarser. A bitter, harsh or dry shot that ran slow, or stalled before reaching the target weight, points to over-extraction from too fine a grind. It is the opposite adjustment from a sour shot.',
   },
   {
     q: 'Should I change dose or grind to fix a shot?',
@@ -57,7 +57,7 @@ const faq = [
   },
   {
     q: 'Does the same grind setting work across different coffees?',
-    a: 'No — a different roast level, bean density or days-since-roast can all shift where a given grind setting lands within the fine/coarse spectrum, which is why dialing in is a per-bag process rather than a one-time setting.',
+    a: 'No. A different roast level, bean density or days-since-roast can all shift where a given grind setting lands within the fine/coarse spectrum, which is why dialing in is a per-bag process rather than a one-time setting.',
   },
   {
     q: 'How long should a shot take to dial in?',
@@ -84,7 +84,7 @@ const faq = [
   <p>
     "Dialing in" means adjusting a grinder and shot until espresso from a given bag of beans lands
     in a target ratio and tastes the way you want. It isn't a fixed recipe, because the right grind
-    setting for one bag of coffee rarely matches the right setting for another — roast level, bean
+    setting for one bag of coffee rarely matches the right setting for another. Roast level, bean
     density and days since roast all shift it. What stays constant is the process: change one
     variable, re-pull, taste, and read the result against time and weight rather than guessing.
   </p>
@@ -103,14 +103,14 @@ const faq = [
       <tbody>
         <tr><th scope="row">Shot runs fast, finishes light and sour</th><td>Under-extraction: grind too coarse for the dose/ratio</td><td>Grind finer</td></tr>
         <tr><th scope="row">Shot runs slow or stalls, tastes bitter or dry</th><td>Over-extraction: grind too fine</td><td>Grind coarser</td></tr>
-        <tr><th scope="row">Shot tastes uneven shot to shot at the same setting</th><td>Channeling — water finding an easy path through the puck instead of flowing evenly</td><td>Check tamp level and distribution, not grind</td></tr>
+        <tr><th scope="row">Shot tastes uneven shot to shot at the same setting</th><td>Channeling: water finding an easy path through the puck instead of flowing evenly</td><td>Check tamp level and distribution, not grind</td></tr>
         <tr><th scope="row">Shot hits time and weight target but still tastes off</th><td>Time and weight are proxies for extraction yield, not the target itself</td><td>Taste against a known-good reference shot before changing anything</td></tr>
       </tbody>
     </table>
   </div>
 
   <p>
-    This is a starting process, not a full diagnostic list — for symptom-by-symptom troubleshooting
+    This is a starting process, not a full diagnostic list. For symptom-by-symptom troubleshooting
     once a shot still tastes wrong after dialing in, see our{' '}
     <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide for what
     channeling, fines and extraction yield actually mean, and the espresso diagnostic guide for

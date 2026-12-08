@@ -9,7 +9,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'The cost of a cup of coffee in the US, by city';
 const description =
-  'What a cappuccino costs in five major US cities, from Deutsche Bank Research Institute’s 2026 cross-city price survey — New York highest at $6.01, Boston lowest of the five at $5.04.';
+  'What a cappuccino costs in five major US cities, from Deutsche Bank Research Institute’s 2026 cross-city price survey. New York is highest at $6.01, Boston lowest of the five at $5.04.';
 
 const sorted = [...US_CITIES].sort((a, b) => b.usd - a.usd);
 const avg = (sorted.reduce((a, c) => a + c.usd, 0) / sorted.length).toFixed(2);
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'Does this account for tipping?',
-    a: 'No — this is the menu price for a cappuccino, before any tip. US cafe tipping norms vary by region and by whether you order at a counter or get table service, and aren’t part of this dataset.',
+    a: 'No. This is the menu price for a cappuccino, before any tip. US cafe tipping norms vary by region and by whether you order at a counter or get table service, and aren’t part of this dataset.',
   },
 ];
 ---
@@ -66,14 +66,14 @@ const faq = [
   <h2>A second source, for context</h2>
   <p>
     <a href={US_CORROBORATION.url} target="_blank" rel="noopener">{US_CORROBORATION.label}</a> uses a
-    different method — a broader survey rather than a fixed benchmark-city panel — and lands on lower
+    different method (a broader survey rather than a fixed benchmark-city panel) and lands on lower
     figures overall. {US_CORROBORATION.note} We’ve kept the two separate rather than averaging them
     together, since they measure different things.
   </p>
 
   <h2>Where this fits with cost per cup at home</h2>
   <p>
-    All five cafe prices above are well above what a cup brewed at home costs in beans alone — use the{' '}
+    All five cafe prices above are well above what a cup brewed at home costs in beans alone. Use the{' '}
     <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
     work out to, and compare it against what a cafe charges in your own city.
   </p>

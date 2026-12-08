@@ -27,15 +27,15 @@ const ieAvgEur = 4.0; // combien-coute.net / Numbeo, national average, updated 2
 const faq = [
   {
     q: 'Why does this page only have one city in the main table?',
-    a: `Deutsche Bank’s 2026 “Mapping the World’s Prices” report tracks one Irish city — Dublin — in its 69-city benchmark panel, at $${dublin.usd.toFixed(2)}. Rather than estimate a figure for other Irish cities to fill out a map, we’ve added a second, EUR-based source below that does cover more of them, kept in its own table so the two aren’t blended.`,
+    a: `Deutsche Bank’s 2026 “Mapping the World’s Prices” report tracks one Irish city, Dublin, in its 69-city benchmark panel, at $${dublin.usd.toFixed(2)}. Rather than estimate a figure for other Irish cities to fill out a map, we’ve added a second, EUR-based source below that does cover more of them, kept in its own table so the two aren’t blended.`,
   },
   {
     q: 'How does Dublin compare with smaller Irish towns?',
-    a: `On the Numbeo-sourced national dataset below, Ireland’s average cappuccino price is €${ieAvgEur.toFixed(2)}, with towns like Waterford (€3.60) and Arklow, Drogheda and Wicklow (€3.70 each) running below that. Dublin isn’t broken out separately in that same dataset, so it can’t be directly compared line-for-line with this list — only against the Deutsche Bank figure above.`,
+    a: `On the Numbeo-sourced national dataset below, Ireland’s average cappuccino price is €${ieAvgEur.toFixed(2)}, with towns like Waterford (€3.60) and Arklow, Drogheda and Wicklow (€3.70 each) running below that. Dublin isn’t broken out separately in that same dataset, so it can’t be directly compared line-for-line with this list, only against the Deutsche Bank figure above.`,
   },
   {
     q: 'Is this the price of any cappuccino, or a specific size?',
-    a: `The Dublin figure uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report — a regular cappuccino at a standard cafe, cross-referenced against Numbeo. The EUR table below comes from Numbeo’s own crowdsourced submissions, aggregated by combien-coute.net.`,
+    a: `The Dublin figure uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report: a regular cappuccino at a standard cafe, cross-referenced against Numbeo. The EUR table below comes from Numbeo’s own crowdsourced submissions, aggregated by combien-coute.net.`,
   },
 ];
 ---
@@ -48,7 +48,7 @@ const faq = [
   schema={[faqSchema(faq)]}
 >
   <p>
-    Deutsche Bank Research Institute’s 2026 cross-city price survey tracks one Irish city — Dublin — at{' '}
+    Deutsche Bank Research Institute’s 2026 cross-city price survey tracks one Irish city, Dublin, at{' '}
     <strong>${dublin.usd.toFixed(2)}</strong> for a regular cappuccino, in the upper-middle of the
     report’s full 69-city range: above New York ($6.01) is Zurich at the very top ($7.13), and well
     above Lisbon at the bottom ($2.94).
@@ -88,13 +88,13 @@ const faq = [
   </div>
   <p>
     This EUR panel and the Dublin USD figure above come from different methods and aren’t directly
-    comparable line for line — we’ve kept them in separate tables rather than converting one into the
+    comparable line for line. We’ve kept them in separate tables rather than converting one into the
     other’s currency and implying a precision neither source actually offers.
   </p>
 
   <h2>Where this fits with cost per cup at home</h2>
   <p>
-    Every figure above sits well above what a cup brewed at home costs in beans alone — use the{' '}
+    Every figure above sits well above what a cup brewed at home costs in beans alone. Use the{' '}
     <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
     work out to.
   </p>

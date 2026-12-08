@@ -26,7 +26,7 @@ const faq = [
   },
   {
     q: 'Can I single-dose a hopper grinder by just not filling the hopper?',
-    a: 'Partially — plenty of people do pour a single dose into an otherwise-empty hopper. It won’t clear retained grounds from the chute the way a purpose-built single-dose grinder’s shorter path does, so expect some of the previous dose’s grounds to carry into the next cup regardless.',
+    a: 'Partially. Plenty of people do pour a single dose into an otherwise-empty hopper. It won’t clear retained grounds from the chute the way a purpose-built single-dose grinder’s shorter path does, so expect some of the previous dose’s grounds to carry into the next cup regardless.',
   },
   {
     q: 'Why do single-dose grinders cost more on average in this dataset?',
@@ -49,7 +49,7 @@ const faq = [
   <p>
     The two labels describe how beans get to the burrs. A hopper grinder has a bean container
     mounted on top that feeds the burrs by gravity, so beans sit loaded and ready. A single-dose
-    grinder takes no bean storage at all — you weigh out exactly what you want to grind and drop it
+    grinder takes no bean storage at all. You weigh out exactly what you want to grind and drop it
     in right before grinding. Our <a href="/grinders/">grinder comparison</a> tags every model as
     one of three categories: hand, single-dose or hopper-electric.
   </p>
@@ -63,8 +63,8 @@ const faq = [
     <a href={grinderHref('baratza-encore')}>Baratza Encore</a>) to{' '}
     {money(hopper.length ? Math.max(...hopper.map((g) => g.price_usd)) : 0)} (the{' '}
     <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a>), which doubles as a cafe-volume
-    grinder rather than a strictly domestic one. A full hopper means less to do each morning — press
-    the button and grind — at the cost of beans sitting exposed in the hopper rather than sealed in
+    grinder rather than a strictly domestic one. A full hopper means less to do each morning (press
+    the button and grind), at the cost of beans sitting exposed in the hopper rather than sealed in
     their bag, and some ground coffee staying behind in the chute between doses.
   </p>
 
@@ -73,9 +73,9 @@ const faq = [
     The {singleDose.length} single-dose grinders in our dataset are built around the opposite
     trade-off: a short, direct path from burr to catch cup that minimises how much coffee stays
     behind, at the cost of weighing out beans before every grind rather than scooping from a
-    hopper. {tagShare(singleDose, 'espresso') ?? 0}% carry an espresso range, and several — including
+    hopper. {tagShare(singleDose, 'espresso') ?? 0}% carry an espresso range, and several, including
     the <a href={grinderHref('timemore-sculptor-064s')}>Timemore Sculptor 064S</a> and the{' '}
-    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a> — are tagged{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a>, are tagged{' '}
     <code>single-dose</code> directly in their own <code>best_for</code> field, meaning the
     manufacturer designed and markets them specifically around that workflow rather than it being
     an incidental side effect.

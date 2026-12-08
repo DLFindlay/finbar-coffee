@@ -18,7 +18,7 @@ const softest = [...sorted].reverse().slice(0, 5);
 const faq = [
   {
     q: 'Does harder water make coffee taste worse?',
-    a: 'Not necessarily worse, but different. Minerals in water — particularly magnesium — bind to coffee compounds during extraction and affect how flavour compounds come across; very soft water can taste flat or under-extracted even at a normal brew ratio, while very hard water can taste muted or chalky and leaves more scale behind in a kettle or espresso machine.',
+    a: 'Not necessarily worse, but different. Minerals in water, particularly magnesium, bind to coffee compounds during extraction and affect how flavour compounds come across; very soft water can taste flat or under-extracted even at a normal brew ratio, while very hard water can taste muted or chalky and leaves more scale behind in a kettle or espresso machine.',
   },
   {
     q: 'Should I use filtered or bottled water if my state has hard water?',
@@ -26,7 +26,7 @@ const faq = [
   },
   {
     q: 'How reliable is a state-level average?',
-    a: `Treat it as a starting point, not your own tap's number — hardness varies a lot within a state and even street to street depending on the water source. ${HARDNESS_SOURCE.publisher}'s dataset is built from ${HARDNESS_SOURCE.measuredCities.toLocaleString()} individually measured cities out of ${HARDNESS_SOURCE.totalTracked.toLocaleString()} tracked, so some state medians (a few rest on only 2–3 measured cities) are much better supported than others. Your water utility's own annual Consumer Confidence Report is the most reliable number for your specific tap.`,
+    a: `Treat it as a starting point, not your own tap's number. Hardness varies a lot within a state and even street to street depending on the water source. ${HARDNESS_SOURCE.publisher}'s dataset is built from ${HARDNESS_SOURCE.measuredCities.toLocaleString()} individually measured cities out of ${HARDNESS_SOURCE.totalTracked.toLocaleString()} tracked, so some state medians (a few rest on only 2–3 measured cities) are much better supported than others. Your water utility's own annual Consumer Confidence Report is the most reliable number for your specific tap.`,
   },
 ];
 ---
@@ -39,7 +39,7 @@ const faq = [
   schema={[faqSchema(faq)]}
 >
   <p>
-    Water hardness — the amount of dissolved calcium and magnesium in your tap water — affects both
+    Water hardness, the amount of dissolved calcium and magnesium in your tap water, affects both
     how coffee extracts and how much scale builds up inside a kettle or espresso machine over time.
     The five hardest states by median hardness are {hardest.map((s) => s.state).join(', ')}; the five
     softest are {softest.map((s) => s.state).join(', ')}.
@@ -86,7 +86,7 @@ const faq = [
   <h2>What to actually do about it</h2>
   <ul>
     <li><strong>Soft water (under 60 mg/L):</strong> extraction can run fast and taste thin; a slightly finer grind or a touch more coffee can help.</li>
-    <li><strong>Moderately hard to hard (60–180 mg/L):</strong> generally the range most brewing guidance (including the SCA’s own water standard) is written around — least likely to need adjustment.</li>
+    <li><strong>Moderately hard to hard (60–180 mg/L):</strong> generally the range most brewing guidance (including the SCA’s own water standard) is written around, and the least likely to need adjustment.</li>
     <li><strong>Very hard (over 180 mg/L):</strong> expect faster scale buildup in a kettle, drip machine or espresso machine, and consider a filter pitcher or descaling on a shorter cycle than the manufacturer’s default.</li>
   </ul>
 

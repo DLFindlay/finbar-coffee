@@ -38,13 +38,13 @@ export const AUTHORS: Record<string, Author> = {
     id: 'caitriona',
     name: 'Caitríona',
     role: 'Contributing writer',
-    bio: 'Caitríona writes the troubleshooting pieces — sour, bitter, channeling, the stuff that goes wrong between the grinder and the cup. She came to coffee through a part-time bar job and kept the habit of diagnosing a bad shot by taste.',
+    bio: 'Caitríona writes the troubleshooting pieces: sour, bitter, channeling, the stuff that goes wrong between the grinder and the cup. She came to coffee through a part-time bar job and kept the habit of diagnosing a bad shot by taste.',
   },
   laura: {
     id: 'laura',
     name: 'Laura',
     role: 'Contributing writer',
-    bio: 'Laura focuses on buying advice — what to get on a given budget, and what the spec sheets leave out. She tests mostly entry-level and mid-range gear, since that is what most readers are actually choosing between.',
+    bio: 'Laura focuses on buying advice: what to get on a given budget, and what the spec sheets leave out. She tests mostly entry-level and mid-range gear, since that is what most readers are actually choosing between.',
   },
   chris: {
     id: 'chris',
@@ -62,7 +62,7 @@ export const AUTHORS: Record<string, Author> = {
     id: 'mark',
     name: 'Mark',
     role: 'Contributing writer',
-    bio: 'Mark writes comparison pieces — grinder to grinder, method to method — and keeps the site\'s grind-size chart entries up to date as new grinders come in.',
+    bio: 'Mark writes comparison pieces (grinder to grinder, method to method) and keeps the site\'s grind-size chart entries up to date as new grinders come in.',
   },
 };
 

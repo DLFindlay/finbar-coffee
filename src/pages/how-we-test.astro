@@ -80,7 +80,7 @@ const article = articleSchema({ path: '/how-we-test/', title, description, publi
   <h2 id="scores">Spec scores</h2>
   <p>
     Each grinder page, the <a href="/grinders/">grinder comparison</a> and some of our guides show a 0–5 cup
-    score. These are not reviews, star ratings or "users say" claims — we deliberately carry no
+    score. These are not reviews, star ratings or "users say" claims. We deliberately carry no
     review or rating schema on any grinder page until we have bench-tested it (see "Hands-on testing"
     above). A spec score is just three dataset fields, already shown elsewhere on the page, rescaled
     to a common 0–5 axis so grinders are easier to compare at a glance:
@@ -88,11 +88,11 @@ const article = articleSchema({ path: '/how-we-test/', title, description, publi
   <ul>
     <li><strong>Grind range coverage.</strong> How many of the seven brew-method targets on our <a href="/grind-size-chart/">grind size chart</a> a grinder's espresso, filter and coarse ranges overlap.</li>
     <li><strong>Adjustment precision.</strong> A fixed tier by adjustment type: stepless and hybrid mechanisms can be set to any point between settings, numbered-dial and stepped-click mechanisms move only between fixed positions. That's a property of the mechanism stated in plain English on every grinder page, not a measured outcome.</li>
-    <li><strong>Burr size.</strong> Burr diameter in millimeters, scaled against the smallest and largest burr in our dataset. Larger burrs generally turn at lower RPM for the same output, which published grinder engineering commonly links to less heat and more consistent particle size — we're scoring a spec, not claiming any specific grinder tastes better.</li>
+    <li><strong>Burr size.</strong> Burr diameter in millimeters, scaled against the smallest and largest burr in our dataset. Larger burrs generally turn at lower RPM for the same output, which published grinder engineering commonly links to less heat and more consistent particle size. We're scoring a spec, not claiming any specific grinder tastes better.</li>
   </ul>
   <p>
     The overall score shown alongside them is the plain average of the three. None of this reads step_note (our
-    free-text adjustment notes) or any other unstructured field — only the same structured numbers already in
+    free-text adjustment notes) or any other unstructured field. It uses only the same structured numbers already in
     <a href="/grinders/">the comparison table</a>.
   </p>
 

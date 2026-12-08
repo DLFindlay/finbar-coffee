@@ -31,19 +31,19 @@ const df54 = grinders.find((g) => g.id === 'df54-v4');
 const faq = [
   {
     q: 'If a grinder claims "near-zero retention," which kind does that mean?',
-    a: `Usually total retention, measured as a single snapshot weight, and usually under favorable test conditions — manufacturers rarely publish an exchange figure at all, since it depends on dose size, grind setting and how long the beans have been sitting between dose and grind, not just the grinder itself (${S.clive.label}).`,
+    a: `Usually total retention, measured as a single snapshot weight, and usually under favorable test conditions. Manufacturers rarely publish an exchange figure at all, since it depends on dose size, grind setting and how long the beans have been sitting between dose and grind, not just the grinder itself (${S.clive.label}).`,
   },
   {
     q: 'Does a low total-retention number guarantee a clean-tasting next shot?',
-    a: 'Not on its own. A grinder can have very little total retention and still have most of it be exchange retention — the part that actually mixes into your next dose — while a grinder with more total retention might have most of it stuck in dead space that never reaches the portafilter at all.',
+    a: 'Not on its own. A grinder can have very little total retention and still have most of it be exchange retention (the part that actually mixes into your next dose), while a grinder with more total retention might have most of it stuck in dead space that never reaches the portafilter at all.',
   },
   {
     q: 'Does retention matter if I only ever grind the same bean?',
-    a: `Much less. Exchange retention from the same bean at the same grind setting is mixing fresh coffee with slightly-less-fresh coffee of an identical origin and roast — a real staleness effect over a long gap between grinds, but not the flavor-contamination problem that shows up when switching beans or roast levels (${S.kaffeemacher.label}).`,
+    a: `Much less. Exchange retention from the same bean at the same grind setting is mixing fresh coffee with slightly-less-fresh coffee of an identical origin and roast. That's a real staleness effect over a long gap between grinds, but not the flavor-contamination problem that shows up when switching beans or roast levels (${S.kaffeemacher.label}).`,
   },
   {
     q: 'Is there an agreed way to measure exchange retention?',
-    a: 'Not a single industry-standard test. Home baristas commonly estimate it with a dye or a visually distinct bean swapped in for one dose, then checking how much of the new color shows up in the next dose’s grounds — a rougher, DIY measurement than the dismantle-and-weigh method used for total retention, and one that varies by who’s running it.',
+    a: 'Not a single industry-standard test. Home baristas commonly estimate it with a dye or a visually distinct bean swapped in for one dose, then checking how much of the new color shows up in the next dose’s grounds. It is a rougher, DIY measurement than the dismantle-and-weigh method used for total retention, and it varies by who’s running it.',
   },
   {
     q: 'Is 0.3-0.5g of retention actually worth worrying about?',
@@ -69,13 +69,13 @@ const faq = [
   <h2>Total retention: what's inside the grinder right now</h2>
   <p>
     Total retention is the weight of every loose ground particle sitting inside a grinder at a
-    given moment — in the burr chamber, the chute, behind the exit screen. Clive Coffee's own
+    given moment: in the burr chamber, the chute, behind the exit screen. Clive Coffee's own
     testing method grinds a batch through a grinder until no more coffee comes out, then opens the
     burr chamber, sweeps out the loose grounds, clears the chute and screen, and weighs everything
     collected: "This measurement is what we counted as the grinder's total retention" (
     <a href={S.clive.url} target="_blank" rel="noopener noreferrer">{S.clive.label}</a>
     ). That single number is useful for comparing grinders on paper, but it doesn't say how much of
-    that retained coffee will actually show up mixed into your next dose — some of it may never
+    that retained coffee will actually show up mixed into your next dose. Some of it may never
     leave the grinder at all.
   </p>
 
@@ -83,13 +83,13 @@ const faq = [
   <p>
     Kaffeemacher draws a related distinction between permanent and temporary retention that maps
     onto this. Permanent retention is coffee that physically sticks in places like screw grooves and
-    around the grinding discs and stays there — it ages and can taint flavor through contact and
+    around the grinding discs and stays there. It ages and can taint flavor through contact and
     abrasion, but it "isn't part of the next extraction." Temporary retention is different: it "is
     emptied and refilled with each grind," which means it becomes part of your next shot unless it's
     deliberately ground out first (
     <a href={S.kaffeemacher.url} target="_blank" rel="noopener noreferrer">{S.kaffeemacher.label}</a>
-    ). That temporary, dose-to-dose portion is what home baristas usually mean by "exchange" — the
-    practically relevant slice of total retention, and typically much smaller than the total figure
+    ). That temporary, dose-to-dose portion is what home baristas usually mean by "exchange": the
+    practically relevant slice of total retention, typically much smaller than the total figure
     a dismantle-and-weigh test reports.
   </p>
 
@@ -107,11 +107,11 @@ const faq = [
 
   <p>
     This is also why single-dose grinders are generally built to minimize retention in the first
-    place — see our{' '}
+    place. See our{' '}
     <a href="/guides/single-dose-vs-hopper-grinders/">single-dose vs. hopper-fed comparison</a>{' '}
     for how that design goal shows up across the grinders we track. {df54 && (
       <>One example from our dataset: the <a href={grinderHref(df54.id)}>{displayName(df54)}</a>{' '}
-      is documented as "near-zero retention without bellows" — a manufacturer/retailer-sourced claim
+      is documented as "near-zero retention without bellows." That is a manufacturer/retailer-sourced claim
       about total retention specifically, not a measured exchange figure, since nobody in the
       industry publishes exchange numbers on a spec sheet.</>
     )}
@@ -119,7 +119,7 @@ const faq = [
 
   <p>
     Retention is also a separate issue from worn burrs producing an inconsistent grind, or static
-    causing grounds to clump before they even settle — see{' '}
+    causing grounds to clump before they even settle. See{' '}
     <a href="/guides/burr-replacement-timing/">when to replace your grinder's burrs</a> and{' '}
     <a href="/guides/static-in-grounds/">static in grounds (RDT)</a> if those are the symptoms you're
     actually seeing.

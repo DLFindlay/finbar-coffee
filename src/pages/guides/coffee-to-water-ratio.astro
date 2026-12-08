@@ -88,7 +88,7 @@ const faq = [
   </p>
   {BREW_METHODS.map((m) => (
     <>
-      <h3>{m.name} — 1:{m.ratio.default}, usually 1:{m.ratio.min} to 1:{m.ratio.max}</h3>
+      <h3>{m.name} (1:{m.ratio.default}, usually 1:{m.ratio.min} to 1:{m.ratio.max})</h3>
       <p>
         {m.note} {m.tempF && <>Water runs {m.tempF.min}–{m.tempF.max}°F, and the brew itself takes about {m.time}.</>}
         {!m.tempF && <>Brew time is {m.time}, with no heat involved.</>}
@@ -101,8 +101,8 @@ const faq = [
     Search “French press ratio” and you will find recommendations anywhere from 1:12 to 1:18 from different brewer
     makers and publications, all for the same device. That spread is real and not a sign that someone is wrong: a
     recommended ratio is a taste call made by whoever wrote the recipe, calibrated to the roast, grind and audience
-    they had in mind, not a fixed physical constant. The ranges in the table above are wide for exactly this reason —
-    they cover what most people land on, not a single correct value. Start at the “first try” figure, then move the
+    they had in mind, not a fixed physical constant. The ranges in the table above are wide for exactly this reason.
+    They cover what most people land on, not a single correct value. Start at the “first try” figure, then move the
     ratio toward your own preference rather than chasing a specific source's number.
   </p>
 

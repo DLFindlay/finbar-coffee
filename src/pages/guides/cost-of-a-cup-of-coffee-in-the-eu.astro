@@ -10,7 +10,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'The cost of a cup of coffee in the EU, by country';
 const description =
-  'A cappuccino’s price across 16 EU member states, from Deutsche Bank Research Institute’s 2026 cross-city survey — Denmark highest, Italy lowest of the countries the report covers.';
+  'A cappuccino’s price across 16 EU member states, from Deutsche Bank Research Institute’s 2026 cross-city survey. Denmark is highest and Italy lowest of the countries the report covers.';
 
 // Deutsche Bank's panel is city-level; this page groups those cities by EU member state (excluding
 // Switzerland's Zurich and Geneva, which are in the same report but aren't EU members) and averages
@@ -67,7 +67,7 @@ const avg = (countries.reduce((a, c) => a + c.usd, 0) / countries.length).toFixe
 const faq = [
   {
     q: 'Why do Germany, Italy and Spain show one averaged figure instead of per-city prices?',
-    a: 'Deutsche Bank’s report is city-level, and three EU countries have more than one city in the panel — Germany (Berlin, Frankfurt, Munich), Italy (Rome, Milan) and Spain (Madrid, Barcelona). To give one honest figure per country rather than picking a single city and implying it speaks for the whole country, we averaged that country’s own cities from the same report.',
+    a: 'Deutsche Bank’s report is city-level, and three EU countries have more than one city in the panel: Germany (Berlin, Frankfurt, Munich), Italy (Rome, Milan) and Spain (Madrid, Barcelona). To give one honest figure per country rather than picking a single city and implying it speaks for the whole country, we averaged that country’s own cities from the same report.',
   },
   {
     q: 'Why isn’t Switzerland on this page?',
@@ -75,7 +75,7 @@ const faq = [
   },
   {
     q: 'Does this cover every EU country?',
-    a: `No — Deutsche Bank’s 69-city panel covers 16 of the EU’s 27 member states. Countries it doesn’t track (such as Ireland’s neighbours in the Baltics, or most of southeastern Europe) aren’t estimated here; see our separate <a href="/guides/cost-of-a-cup-of-coffee-in-ireland/">Ireland page</a> for Dublin specifically.`,
+    a: `No. Deutsche Bank’s 69-city panel covers 16 of the EU’s 27 member states. Countries it doesn’t track (such as Ireland’s neighbours in the Baltics, or most of southeastern Europe) aren’t estimated here; see our separate <a href="/guides/cost-of-a-cup-of-coffee-in-ireland/">Ireland page</a> for Dublin specifically.`,
   },
 ];
 ---
@@ -121,7 +121,7 @@ const faq = [
 
   <h2>Where this fits with cost per cup at home</h2>
   <p>
-    Every country above sits well above what a cup brewed at home costs in beans alone — use the{' '}
+    Every country above sits well above what a cup brewed at home costs in beans alone. Use the{' '}
     <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
     work out to.
   </p>

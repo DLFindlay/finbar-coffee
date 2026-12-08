@@ -41,7 +41,7 @@ export const US_CITIES: CityPrice[] = [
 export const US_CORROBORATION = {
   label: 'GoBankingRates / Clever Real Estate, 2026 city-cappuccino survey',
   url: 'https://www.clever.com/',
-  note: 'National average $4.36; highest New York $4.96 and Phoenix $4.80; lowest Houston $4.03 and San Antonio $4.17 — a lower, survey-based figure than Deutsche Bank’s, consistent in ranking New York highest of the cities both cover.',
+  note: 'National average $4.36; highest New York $4.96 and Phoenix $4.80; lowest Houston $4.03 and San Antonio $4.17. This is a lower, survey-based figure than Deutsche Bank’s, and it also ranks New York highest of the cities both cover.',
 };
 
 export const UK_CITIES: CityPrice[] = [
@@ -53,7 +53,7 @@ export const UK_CITIES: CityPrice[] = [
 export const UK_CORROBORATION = {
   label: 'Finder.com, 2026 UK coffee-price survey',
   url: 'https://www.finder.com/uk',
-  note: 'Puts the UK average at £3.97 and London highest at £4.52, with Bristol, Liverpool and Edinburgh the next most expensive — a GBP, survey-based figure rather than Deutsche Bank’s USD benchmark-city figure, but agreeing that London leads.',
+  note: 'Puts the UK average at £3.97 and London highest at £4.52, with Bristol, Liverpool and Edinburgh the next most expensive. This is a GBP, survey-based figure rather than Deutsche Bank’s USD benchmark-city figure, but it agrees that London leads.',
 };
 
 export const IE_CITIES: CityPrice[] = [{ city: 'Dublin', lat: 53.35, lon: -6.26, usd: 5.05 }];

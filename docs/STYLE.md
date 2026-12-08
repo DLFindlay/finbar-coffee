@@ -15,7 +15,11 @@ testament, stands as a testament, plays a vital role, rich history/heritage, vib
 tapestry, nestled, in the heart of, navigate, realm, landscape (metaphorical), elevate, unwavering,
 seamless, game-changer, unlock, harness, foster, cutting-edge, comprehensive, meticulously,
 garnered, showcases, a blend of, transformative, robust (as filler), must-visit, breathtaking,
-journey (metaphorical, e.g. "embark on a journey to great coffee").**
+journey (metaphorical, e.g. "embark on a journey to great coffee"), leverage, spearhead,
+streamline, reimagine, crucial, pivotal, vital, holistic, ever-evolving, realm, beacon, cornerstone,
+paradigm; and the transitions moreover, furthermore, additionally, consequently, notably,
+ultimately.** "Robusta" the coffee species is fine, and so is any of these inside a direct quote
+from a source.
 
 If a sentence would read fine with the word deleted, delete it. If a grinder's burrs are "robust,"
 say what that actually means (steel vs ceramic, a stated lifespan, a manufacturer warranty) instead
@@ -36,6 +40,9 @@ of the adjective alone.
   or cut the claim.
 - **Editorializing asides** ("it's important to note that," "it's worth mentioning," "no discussion
   of X would be complete without"). These inject opinion where the page should just state the fact.
+- **Uniform sentence rhythm.** A paragraph where every sentence runs 15 to 25 words reads as
+  generated. Mix them: a four-word sentence for the point that matters, a longer one for the
+  mechanism behind it.
 - **Section-ending summaries** ("In summary," "Overall," "In conclusion," "To sum up"). A guide
   section ends when the information ends, not with a restatement of it.
 - **Overused conjunctions/connectors stacking up into essay-voice**: moreover, furthermore,
@@ -48,10 +55,16 @@ of the adjective alone.
   extraction," not "How Grind Size Affects Extraction").
 - **Bullet lists standing in for a sentence or two of prose.** A list is for genuinely parallel,
   scannable items (step sequences, spec comparisons) — not a default structure for every paragraph.
+- **Lists where every item opens with a bold mini-heading and a colon** ("**Grind:** ...",
+  "**Pour weights:** ..."). Fold the label into the sentence, or write it as prose. Keep bold
+  labels only for a genuinely parallel reference list readers scan by term (grind names,
+  hardness bands, glossary entries), and at most one such list per page.
 - **Excessive bold** used to simulate emphasis/skimmability rather than to mark something a reader
   is actually looking for (a term being defined, a number being highlighted).
-- **Em dash overuse** in place of a comma, colon, or parenthesis. One or two per page reads as
-  natural prose; one or two per paragraph reads as a tic.
+- **Em dashes in prose.** Use a comma, colon, parentheses or a full stop instead. A site-wide
+  pass (2026-12-08) took visible prose from about 470 em dashes to near zero. The ones left are
+  quoted source titles and the lone "—" used as an empty table cell, which is fine. New copy
+  should not add them back.
 - Emoji in body copy (fine sparingly in social captions, never in guide/article prose).
 
 ## The actual bar

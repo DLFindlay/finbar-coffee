@@ -67,7 +67,7 @@
     "burr_type": "conical",
     "burr_size_mm": 48,
     "adjustment_type": "stepped-clicks",
-    "step_note": "8.0 microns per click, 100 clicks per rotation — confirmed successor to the J-Max (J-Max moved 8.8 microns/click across 90 clicks/rotation; verified against 1Zpresso's own user manuals and multiple independent reviews, not just a retailer-redirect claim)",
+    "step_note": "8.0 microns per click, 100 clicks per rotation. Successor to the J-Max, which moved 8.8 microns per click across 90 clicks per rotation (per 1Zpresso's own user manuals and independent reviews).",
     "espresso_um": [
       210,
       380
@@ -96,7 +96,7 @@
     "burr_type": "conical",
     "burr_size_mm": 48,
     "adjustment_type": "stepped-clicks",
-    "step_note": "48mm hexagonal stainless-steel burr (1Zpresso's own geometry, closer to conical than flat in practice); 22 microns per click, 90 clicks per rotation (9 numbered settings x 10 clicks) — built as the filter/pour-over specialist in the 1Zpresso line; its espresso_um range is present but narrow/secondary, not the grinder's focus, so treat it as \"can reach espresso\" rather than \"optimized for espresso\"",
+    "step_note": "48mm hexagonal stainless-steel burr (1Zpresso's own geometry, closer to conical than flat in practice); 22 microns per click, 90 clicks per rotation (9 numbered settings x 10 clicks). Built as the filter/pour-over specialist in the 1Zpresso line: it can reach espresso, but its espresso range is narrow and the grinder isn't optimized for it.",
     "espresso_um": [
       230,
       390
@@ -276,7 +276,7 @@
     "burr_type": "flat",
     "burr_size_mm": 54,
     "adjustment_type": "stepless",
-    "step_note": "Stepless chrome-wrapped dial with metal indicator; smaller-footprint, lower-cost sibling to the DF64 — near-zero retention without bellows. V4-specific: wider inner/outer delivery chutes than V3 to improve grounds flow and reduce clogging/static (confirmed via manufacturer + retailer listings); do not conflate with V2/V3, which lack this change",
+    "step_note": "Stepless chrome-wrapped dial with metal indicator. A smaller, lower-cost sibling to the DF64, with near-zero retention and no bellows. The V4 has wider inner and outer delivery chutes than the V3, which improves grounds flow and reduces clogging and static (per manufacturer and retailer listings); the V2 and V3 lack this change.",
     "espresso_um": [
       210,
       390
@@ -423,7 +423,7 @@
     "burr_type": "conical",
     "burr_size_mm": 40,
     "adjustment_type": "stepped-clicks",
-    "step_note": "40 stepped settings + digital timer; filter-focused — multiple independent reviewers (Baratza's own retailers included) advise against it for espresso since the steps are too coarse to reliably dial in a shot",
+    "step_note": "40 stepped settings + digital timer; filter-focused. Multiple independent reviewers (Baratza's own retailers included) advise against it for espresso because the steps are too coarse to reliably dial in a shot.",
     "espresso_um": null,
     "filter_um": [
       500,
@@ -594,7 +594,7 @@
     "burr_type": "conical",
     "burr_size_mm": 38,
     "adjustment_type": "stepped-clicks",
-    "step_note": "S2C 660 burr set; 0.0233mm (23.3 microns) per click, 30 clicks per rotation on the internal espresso dial — corrected from an earlier 48mm estimate after checking Timemore's own published spec",
+    "step_note": "S2C 660 burr set; 0.0233mm (23.3 microns) per click, 30 clicks per rotation on the internal espresso dial, per Timemore's own published spec.",
     "espresso_um": [
       230,
       400
@@ -670,7 +670,7 @@
     "burr_type": "conical",
     "burr_size_mm": 40,
     "adjustment_type": "hybrid",
-    "step_note": "31 stepped macro settings (1 fine – 31 coarse, espresso to manual brew) + a stepless micro-adjustment ring (A–I, 9 positions) within each macro step — about 270 combinations total; reclassified from \"stepless\" to a dedicated \"hybrid\" adjustment_type since it's genuinely neither pure-stepped nor pure-stepless",
+    "step_note": "31 stepped macro settings (1 fine – 31 coarse, espresso to manual brew) plus a stepless micro-adjustment ring (A–I, 9 positions) within each macro step, for about 270 combinations. Listed here as \"hybrid\" because it is neither purely stepped nor purely stepless.",
     "espresso_um": [
       210,
       390
@@ -699,7 +699,7 @@
     "burr_type": "conical",
     "burr_size_mm": 38,
     "adjustment_type": "stepless",
-    "step_note": "Electric single-dose grinder (corrected from an earlier hand-grinder classification) with 38mm 6-core \"Supernova\" conical burrs and a stepless adjustment dial",
+    "step_note": "Electric single-dose grinder with 38mm 6-core \"Supernova\" conical burrs and a stepless adjustment dial",
     "espresso_um": [
       210,
       390
@@ -759,7 +759,7 @@
     "burr_type": "conical",
     "burr_size_mm": 40,
     "adjustment_type": "stepped-clicks",
-    "step_note": "60 stepped grind settings, Dosing IQ time-based dosing — one of the highest-volume beginner espresso/all-purpose grinders globally, so a high-traffic grind-setting lookup",
+    "step_note": "60 stepped grind settings, Dosing IQ time-based dosing. One of the highest-volume beginner espresso/all-purpose grinders globally.",
     "espresso_um": [
       230,
       400
@@ -790,7 +790,7 @@
     "burr_type": "flat",
     "burr_size_mm": 64,
     "adjustment_type": "hybrid",
-    "step_note": "Stepped + stepless micrometrical adjustment in a single mechanism (approx. 6-micron increments in stepless mode); ships with one of two interchangeable 64mm burr sets (I189D, tuned for traditional espresso, or I200D, tuned for filter clarity), with the second available as an upgrade. Reclassified to 'hybrid' for consistency with Sette 270/270Wi, which share the same macro+micro adjustment philosophy.",
+    "step_note": "Stepped + stepless micrometrical adjustment in a single mechanism (approx. 6-micron increments in stepless mode); ships with one of two interchangeable 64mm burr sets (I189D, tuned for traditional espresso, or I200D, tuned for filter clarity), with the second available as an upgrade. Listed as \"hybrid\", like the Sette 270 and 270Wi, which use the same macro-plus-micro adjustment approach.",
     "espresso_um": [
       250,
       450
@@ -848,7 +848,7 @@
     "burr_type": "conical",
     "burr_size_mm": 40,
     "adjustment_type": "hybrid",
-    "step_note": "Built on the same Sette 270 platform and shares its exact adjustment mechanics (31 macro settings x 9 micro positions, ~270 combinations) — the 'Wi' adds an integrated Acaia-technology scale that grinds by weight directly into a portafilter, accurate to within ~0.3g, in addition to the standard timed mode. Same adjustment_type as the base Sette 270 for consistency.",
+    "step_note": "Built on the Sette 270 platform with the same adjustment mechanics (31 macro settings x 9 micro positions, ~270 combinations). The Wi adds an integrated Acaia-technology scale that grinds by weight directly into a portafilter, accurate to within ~0.3g, alongside the standard timed mode.",
     "espresso_um": [
       200,
       400

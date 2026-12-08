@@ -33,11 +33,11 @@ const S = {
 const faq = [
   {
     q: 'My machine has a built-in water hardness setting. Should I bother checking my own number?',
-    a: `Yes — the setting only works if it's accurate. Most built-in descale alerts count uses or days against whatever hardness value you entered when you set the machine up, and ${S.delonghi.label} notes some machines ship with that value set to the manufacturer's default rather than your actual tap water. A wrong setting means the alert fires on the wrong schedule in either direction.`,
+    a: `Yes. The setting only works if it's accurate. Most built-in descale alerts count uses or days against whatever hardness value you entered when you set the machine up, and ${S.delonghi.label} notes some machines ship with that value set to the manufacturer's default rather than your actual tap water. A wrong setting means the alert fires on the wrong schedule in either direction.`,
   },
   {
     q: 'Can I just descale on a fixed schedule and ignore the hardness number?',
-    a: `You can, but you'll either descale more than you need to (wasting descaler and machine wear on soft water) or less than you need to (letting scale build up on hard water). ${S.nespresso.label} gives the width of that gap directly: soft water stretches to 3–6 months between descales, hard water needs 1–2 months — a 3x-plus difference the fixed-schedule approach ignores.`,
+    a: `You can, but you'll either descale more than you need to (wasting descaler and machine wear on soft water) or less than you need to (letting scale build up on hard water). ${S.nespresso.label} gives the width of that gap directly: soft water stretches to 3–6 months between descales, hard water needs 1–2 months. That's a 3x-plus difference the fixed-schedule approach ignores.`,
   },
   {
     q: 'Is vinegar an acceptable substitute for a proper descaling solution?',
@@ -63,7 +63,7 @@ const faq = [
 >
   <p>
     Every manufacturer's descaling guidance comes back to the same variable: how hard your water
-    is. Nespresso states the three tiers directly — "Hard water: every 1–2 months. Medium hardness:
+    is. Nespresso states the three tiers directly: "Hard water: every 1–2 months. Medium hardness:
     every 2–3 months. Soft water: every 3–6 months" (<a href={S.nespresso.url} target="_blank" rel="noopener noreferrer">{S.nespresso.label}</a>),
     and Seattle Coffee Gear's general guidance lands in the same range: "every two to three months
     for daily home use, but this varies significantly based on your water hardness. Hard water areas
@@ -97,7 +97,7 @@ const faq = [
     hard); the "very hard" row above is this site's own extrapolation from Seattle Coffee Gear's
     note that hard-water areas may need monthly cycles, applied to the hardest classification band
     in <a href="/guides/water-hardness-by-state/">our state-by-state dataset</a>, sourced from{' '}
-    {HARDNESS_SOURCE.publisher} — not a separate manufacturer figure for that specific band. If your
+    {HARDNESS_SOURCE.publisher}. It is not a separate manufacturer figure for that specific band. If your
     machine has its own built-in descale counter, that counter overrides any general schedule here
     once it's set to your actual water hardness.
   </p>
@@ -115,15 +115,15 @@ const faq = [
   <h2>What not to use</h2>
   <p>
     {S.scgAsking.label} is blunt about one common shortcut: <q>Skip vinegar entirely.</q> Use a
-    descaler made for espresso machines — a citric-acid product like Urnex Dezcal, or your
-    manufacturer's own branded solution — rather than vinegar, both because vinegar isn't formulated
+    descaler made for espresso machines (a citric-acid product like Urnex Dezcal, or your
+    manufacturer's own branded solution) rather than vinegar, both because vinegar isn't formulated
     for the machine's internal seals and because its residue is harder to fully rinse out before your
     next shot.
   </p>
 
   <p>
     If you're troubleshooting a machine that keeps demanding a descale right after you've already
-    run one, start with the hardness setting itself — see{' '}
+    run one, start with the hardness setting itself. See{' '}
     <a href="/guides/water-hardness-by-state/">water hardness by US state</a> for how your state
     compares, and recheck your machine's configured value against it before assuming the machine is
     faulty.

@@ -9,7 +9,7 @@ import { faqSchema } from '../../lib/schema';
 
 const title = 'The cost of a cup of coffee in Australia, by city';
 const description =
-  'What a cappuccino costs in Sydney and Melbourne, from Deutsche Bank Research Institute’s 2026 cross-city price survey — among the least expensive of the cities the report tracks worldwide.';
+  'What a cappuccino costs in Sydney and Melbourne, from Deutsche Bank Research Institute’s 2026 cross-city price survey. Both are among the least expensive of the cities the report tracks worldwide.';
 
 const sorted = [...AU_CITIES].sort((a, b) => b.usd - a.usd);
 const avg = (sorted.reduce((a, c) => a + c.usd, 0) / sorted.length).toFixed(2);
@@ -21,11 +21,11 @@ const faq = [
   },
   {
     q: 'Does the report cover any other Australian cities?',
-    a: 'Not in this edition — Sydney and Melbourne are the only two Australian cities in Deutsche Bank’s 69-city panel. We’ve kept the page to those two rather than estimating a figure for Brisbane, Perth or Adelaide.',
+    a: 'Not in this edition. Sydney and Melbourne are the only two Australian cities in Deutsche Bank’s 69-city panel. We’ve kept the page to those two rather than estimating a figure for Brisbane, Perth or Adelaide.',
   },
   {
     q: 'Is this the price of any cappuccino, or a specific size?',
-    a: `This map uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report — a regular cappuccino at a standard cafe, cross-referenced against Numbeo, built for city-to-city comparison rather than one chain’s menu.`,
+    a: `This map uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report: a regular cappuccino at a standard cafe, cross-referenced against Numbeo, built for city-to-city comparison rather than one chain’s menu.`,
   },
 ];
 ---
@@ -39,7 +39,7 @@ const faq = [
 >
   <p>
     Deutsche Bank Research Institute’s 2026 cross-city price survey tracks two Australian cities, and a
-    regular cappuccino averages <strong>${avg}</strong> between them — Melbourne at{' '}
+    regular cappuccino averages <strong>${avg}</strong> between them, with Melbourne at{' '}
     <strong>${AU_CITIES.find((c) => c.city === 'Melbourne')!.usd.toFixed(2)}</strong>, just above Sydney
     at <strong>${AU_CITIES.find((c) => c.city === 'Sydney')!.usd.toFixed(2)}</strong>. Both sit toward
     the inexpensive end of the report’s full 69-city range, well below benchmark cities like Zurich
@@ -67,7 +67,7 @@ const faq = [
 
   <h2>Where this fits with cost per cup at home</h2>
   <p>
-    Both cafe prices above sit above what a cup brewed at home costs in beans alone — use the{' '}
+    Both cafe prices above sit above what a cup brewed at home costs in beans alone. Use the{' '}
     <a href="/cost-per-cup-calculator/">cost-per-cup calculator</a> to see what your own bag and ratio
     work out to.
   </p>

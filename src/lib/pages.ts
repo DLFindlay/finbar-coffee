@@ -189,7 +189,7 @@ export const PAGES: PageMeta[] = [
     section: 'guide',
     published: '2026-12-07',
     modified: '2026-12-07',
-    blurb: 'A University of Warsaw puck-physics study found flow plateaus around 5–6 bar — what that means if your machine lets you adjust pressure.',
+    blurb: 'A University of Warsaw puck-physics study found flow plateaus around 5–6 bar. Here is what that means if your machine lets you adjust pressure.',
     related: ['/guides/why-is-my-coffee-sour-or-bitter/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/'],
   },
   {
@@ -405,7 +405,7 @@ export const PAGES: PageMeta[] = [
     published: STAGE.beanRoastTerms,
     modified: STAGE.beanRoastTerms,
     live: STAGE.beanRoastTerms,
-    blurb: 'Coffea arabica and canephora, variety and cultivar, green coffee grading, and what roasters mean by time to first crack and development time — from the SCA, World Coffee Research and peer-reviewed roasting research.',
+    blurb: 'Coffea arabica and canephora, variety and cultivar, green coffee grading, and what roasters mean by time to first crack and development time, from the SCA, World Coffee Research and peer-reviewed roasting research.',
     author: 'finbar',
     related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/', '/guides/glossary/'],
   },
@@ -466,7 +466,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.costOfCoffeeUS,
     live: STAGE.costOfCoffeeUS,
     author: 'finbar',
-    blurb: 'A cappuccino by US city, from Deutsche Bank Research Institute’s 2026 cross-city price survey — New York highest, Boston lowest of the five tracked.',
+    blurb: 'A cappuccino by US city, from Deutsche Bank Research Institute’s 2026 cross-city price survey. New York is highest, Boston lowest of the five tracked.',
     related: ['/cost-per-cup-calculator/', '/coffee-statistics/', '/guides/cost-of-a-cup-of-coffee-in-the-uk/', '/guides/cost-of-a-cup-of-coffee-in-the-eu/'],
   },
   {
@@ -478,7 +478,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.costOfCoffeeUK,
     live: STAGE.costOfCoffeeUK,
     author: 'finbar',
-    blurb: 'A cappuccino by UK city, from Deutsche Bank Research Institute’s 2026 survey and Finder.com’s 2026 UK coffee-price survey — London highest in both.',
+    blurb: 'A cappuccino by UK city, from Deutsche Bank Research Institute’s 2026 survey and Finder.com’s 2026 UK coffee-price survey. London is highest in both.',
     related: ['/cost-per-cup-calculator/', '/coffee-statistics/', '/guides/cost-of-a-cup-of-coffee-in-the-us/', '/guides/cost-of-a-cup-of-coffee-in-ireland/'],
   },
   {
@@ -490,7 +490,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.costOfCoffeeAU,
     live: STAGE.costOfCoffeeAU,
     author: 'finbar',
-    blurb: 'Sydney and Melbourne cappuccino prices from Deutsche Bank Research Institute’s 2026 cross-city survey — among the least expensive cities the report tracks.',
+    blurb: 'Sydney and Melbourne cappuccino prices from Deutsche Bank Research Institute’s 2026 cross-city survey, among the least expensive cities the report tracks.',
     related: ['/cost-per-cup-calculator/', '/coffee-statistics/', '/guides/cost-of-a-cup-of-coffee-in-the-us/'],
   },
   {
@@ -514,7 +514,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.costOfCoffeeEU,
     live: STAGE.costOfCoffeeEU,
     author: 'finbar',
-    blurb: 'A cappuccino’s price across 16 EU member states, from Deutsche Bank Research Institute’s 2026 cross-city survey — Denmark highest, Italy lowest.',
+    blurb: 'A cappuccino’s price across 16 EU member states, from Deutsche Bank Research Institute’s 2026 cross-city survey. Denmark is highest, Italy lowest.',
     related: ['/cost-per-cup-calculator/', '/coffee-statistics/', '/guides/cost-of-a-cup-of-coffee-in-the-us/', '/guides/cost-of-a-cup-of-coffee-in-ireland/'],
   },
   {
@@ -538,7 +538,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.descaleByWaterHardness,
     live: STAGE.descaleByWaterHardness,
     author: 'finbar',
-    blurb: 'Nespresso’s own schedule runs from monthly on hard water to every 3–6 months on soft — a flat descaling calendar ignores a 3x-plus difference manufacturers already build in.',
+    blurb: 'Nespresso’s own schedule runs from monthly on hard water to every 3–6 months on soft. A flat descaling calendar ignores a 3x-plus difference manufacturers already build in.',
     related: ['/guides/water-hardness-by-state/', '/guides/moka-pot-gaskets/', '/grind-size-chart/'],
   },
   {
@@ -618,7 +618,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.bestGrinderAeropress,
     live: STAGE.bestGrinderAeropress,
     author: 'laura',
-    blurb: 'AeroPress spans a wide 400–800 micron range — which grinders in our comparison are tagged for it directly, and which fully span that range.',
+    blurb: 'AeroPress spans a wide 400–800 micron range: which grinders in our comparison are tagged for it directly, and which fully span that range.',
     related: ['/grinders/', '/grind-size-chart/', '/guides/hand-grinder-vs-electric/', '/guides/single-dose-vs-hopper-grinders/', '/recipes/james-hoffmann-aeropress/'],
   },
   {
@@ -630,7 +630,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.dialInEspresso,
     live: STAGE.dialInEspresso,
     author: 'jason',
-    blurb: 'Adjust one variable at a time — grind, dose, then time — until the shot lands in a target ratio and tastes right.',
+    blurb: 'Adjust one variable at a time (grind, dose, then time) until the shot lands in a target ratio and tastes right.',
     related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/guides/what-is-espresso/', '/guides/espresso-puck-prep-wdt/', '/guides/coffee-freshness-15-15-15-rule/'],
   },
   {
@@ -647,14 +647,14 @@ export const PAGES: PageMeta[] = [
   },
   {
     path: '/guides/static-in-grounds/',
-    title: 'Why coffee grounds cling to everything — and the fix (RDT)',
+    title: 'Why coffee grounds cling to everything, and the fix (RDT)',
     short: 'Static in grounds (RDT)',
     section: 'guide',
     published: STAGE.staticInGrounds,
     modified: STAGE.staticInGrounds,
     live: STAGE.staticInGrounds,
     author: 'caitriona',
-    blurb: 'A 2023 peer-reviewed study in Matter found grinder static depends mainly on bean moisture — which is why the Ross Droplet Technique works.',
+    blurb: 'A 2023 peer-reviewed study in Matter found grinder static depends mainly on bean moisture, which is why the Ross Droplet Technique works.',
     related: ['/guides/burr-replacement-timing/', '/guides/espresso-troubleshooting/', '/guides/espresso-puck-prep-wdt/', '/guides/grinder-retention-explained/', '/guides/coffee-freshness-15-15-15-rule/'],
   },
   {
@@ -666,7 +666,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.grindWithoutGrinder,
     live: STAGE.grindWithoutGrinder,
     author: 'anya',
-    blurb: 'Mortar and pestle, rolling pin, blender or knife — what works, what doesn’t, and which brew method is most forgiving of the result.',
+    blurb: 'Mortar and pestle, rolling pin, blender or knife: what works, what doesn’t, and which brew method is most forgiving of the result.',
     related: ['/guides/coffee-extraction-terms/', '/grind-size-chart/'],
   },
   {
@@ -678,7 +678,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.decafGrindSize,
     live: STAGE.decafGrindSize,
     author: 'mark',
-    blurb: 'Decaffeination changes a bean’s cell structure regardless of method — most sources say grind coarser to compensate, though the advice splits by roast level.',
+    blurb: 'Decaffeination changes a bean’s cell structure regardless of method. Most sources say grind coarser to compensate, though the advice splits by roast level.',
     related: ['/guides/dial-in-espresso/', '/grind-size-chart/'],
   },
   {
@@ -714,7 +714,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.espressoPuckPrepWdt,
     live: STAGE.espressoPuckPrepWdt,
     author: 'jason',
-    blurb: 'WDT alone doesn’t prevent channeling — dose, stir, level, then tamp is the full sequence, and skipping a step is why some people still get an uneven shot.',
+    blurb: 'WDT alone doesn’t prevent channeling. Dose, stir, level, then tamp is the full sequence, and skipping a step is why some people still get an uneven shot.',
     related: ['/guides/dial-in-espresso/', '/guides/coffee-equipment-terms/', '/guides/static-in-grounds/', '/guides/espresso-troubleshooting/'],
   },
   {
@@ -726,7 +726,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.grinderRetentionExplained,
     live: STAGE.grinderRetentionExplained,
     author: 'chris',
-    blurb: '"Low retention" on a spec sheet usually means total retention, a single snapshot weight — not exchange, the much smaller slice that actually reaches your next dose.',
+    blurb: '"Low retention" on a spec sheet usually means total retention, a single snapshot weight, not exchange, the much smaller slice that actually reaches your next dose.',
     related: ['/guides/single-dose-vs-hopper-grinders/', '/guides/burr-replacement-timing/', '/guides/static-in-grounds/', '/grinders/', '/guides/coffee-freshness-15-15-15-rule/'],
   },
   {
@@ -738,7 +738,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.coffeeFreshness151515Rule,
     live: STAGE.coffeeFreshness151515Rule,
     author: 'anya',
-    blurb: 'Green beans within 15 months, roasted beans within 15 days, grounds within 15 minutes — which of the three numbers actually matters most, and which is closer to a guideline than a deadline.',
+    blurb: 'Green beans within 15 months, roasted beans within 15 days, grounds within 15 minutes: which of the three numbers actually matters most, and which is closer to a guideline than a deadline.',
     related: ['/grind-size-chart/', '/guides/static-in-grounds/', '/guides/dial-in-espresso/', '/guides/grinder-retention-explained/'],
   },
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: '2026-12-08' },
@@ -771,7 +771,7 @@ export const PAGES: PageMeta[] = [
     section: 'about',
     published: '2026-12-08',
     modified: '2026-12-08',
-    blurb: 'What changed on Finbar Coffee and when — new tools, guides, data updates and fixes.',
+    blurb: 'What changed on Finbar Coffee and when: new tools, guides, data updates and fixes.',
   },
   { path: '/privacy/', title: 'Privacy Policy', short: 'Privacy', section: 'legal', published: D, modified: D },
   { path: '/terms/', title: 'Terms of Service', short: 'Terms', section: 'legal', published: D, modified: D },

@@ -13,7 +13,7 @@ import { GLOSSARY_TERMS } from '../../lib/glossary-terms';
  */
 const title = 'Coffee glossary: every term, from grind to cup';
 const description =
-  'Every coffee term defined on Finbar Coffee in one alphabetical list — tasting and cupping, brewing and extraction, beans and roasting, and the drinks themselves — each linking to its full definition.';
+  'Every coffee term defined on Finbar Coffee in one alphabetical list (tasting and cupping, brewing and extraction, beans and roasting, and the drinks themselves), each linking to its full definition.';
 
 const terms = [...GLOSSARY_TERMS].sort((a, b) => a.name.localeCompare(b.name));
 const letters = [...new Set(terms.map((t) => t.name[0].toUpperCase()))].sort();

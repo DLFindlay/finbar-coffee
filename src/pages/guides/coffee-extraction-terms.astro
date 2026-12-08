@@ -111,7 +111,7 @@ const GROUPS: Group[] = [
   {
     id: 'mechanics',
     heading: 'How extraction actually happens',
-    intro: 'Terms from the brewing-science papers that model what happens inside the coffee bed, not just what the finished cup measures.',
+    intro: 'Terms from the brewing-science papers that model what happens inside the coffee bed, rather than only what the finished cup measures.',
     terms: [
       {
         id: 'immersion',
@@ -121,7 +121,7 @@ const GROUPS: Group[] = [
       {
         id: 'percolation',
         name: 'Percolation (flow, drip) brewing',
-        def: 'Passing fresh water through a bed of grounds so the brew flows out the far side as the water goes in, as in pour-over, drip machines and espresso — as opposed to full immersion, where the water and grounds sit together.',
+        def: 'Passing fresh water through a bed of grounds so the brew flows out the far side as the water goes in, as in pour-over, drip machines and espresso. The opposite is full immersion, where the water and grounds sit together.',
       },
       {
         id: 'equilibrium',
@@ -159,7 +159,7 @@ const GROUPS: Group[] = [
     id: 'certification',
     heading: 'Words from the SCA’s brewer certification standard',
     intro:
-      'SCA Standard 310-2021 is the specification automatic home drip brewers are tested against to earn SCA certification. It covers only drip brewers — pour-over, French press, espresso and pod machines are explicitly out of scope.',
+      'SCA Standard 310-2021 is the specification automatic home drip brewers are tested against to earn SCA certification. It covers only drip brewers. Pour-over, French press, espresso and pod machines are explicitly out of scope.',
     terms: [
       {
         id: 'uniformity-extraction',
@@ -192,7 +192,7 @@ const faq = [
   },
   {
     q: 'Does the Brewing Control Chart have known problems?',
-    a: 'Yes. A 2020 Scientific Reports paper that traced the chart to Ernest Lockhart’s 1957 original argues it can be misleading: it implies bitterness should rise with extraction yield, but the paper’s sensory data showed bitterness tracking TDS (strength) instead. A brew can also land in the chart’s centre box by two wrong numbers — say, a coarser grind and a longer brew time — cancelling out rather than both being correct.',
+    a: 'Yes. A 2020 Scientific Reports paper that traced the chart to Ernest Lockhart’s 1957 original argues it can be misleading: it implies bitterness should rise with extraction yield, but the paper’s sensory data showed bitterness tracking TDS (strength) instead. A brew can also land in the chart’s centre box by two wrong numbers (say, a coarser grind and a longer brew time) cancelling out rather than both being correct.',
   },
   {
     q: 'What’s the difference between TDS and extraction yield?',
@@ -222,8 +222,8 @@ const faq = [
 
   <div class="summary">
     <p>
-      <strong>Short version:</strong> brewed coffee is described by two numbers — TDS (how strong it is) and
-      extraction yield (what share of the grounds’ mass ended up in the cup) — which move together through the brew
+      <strong>Short version:</strong> brewed coffee is described by two numbers: TDS (how strong it is) and
+      extraction yield (what share of the grounds’ mass ended up in the cup). They move together through the brew
       ratio. The SCA’s Coffee Brewing Control Chart, going back to Ernest Lockhart’s 1957 original, plots the two
       against each other and marks a centre “Golden Cup” box. This page defines the terms behind that chart and the
       mechanics of extraction itself, from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.
@@ -257,10 +257,10 @@ const faq = [
   <p>
     SCA Standard 310 fixes its test brew ratio at 55 g of coffee per kilogram of water{ratioLive && (
       <>, close to the 1:18 default in the <a href="/coffee-ratio-calculator/">ratio calculator</a></>
-    )}. Grind size changes the extraction yield only a little on its own — one full-immersion model found yield
+    )}. Grind size changes the extraction yield only a little on its own: one full-immersion model found yield
     staying within roughly 19–23% across a range of grind settings{grindLive && (
       <>, though the right grind still depends on the brew method; see the <a href="/grind-size-chart/">grind size chart</a></>
-    )} — but grind interacts strongly with channeling once it gets fine enough to slow or block water flow through
+    )}. Where grind matters a lot is channeling, once it gets fine enough to slow or block water flow through
     parts of the bed.
   </p>
   {tastingLive && (
