@@ -14,7 +14,8 @@ import { isLive } from '../../lib/pages';
  * checked 2026-12-08. Definitions are paraphrased with short quotes: the SCA allows reproduction only
  * with its consent and attribution.
  *
- * The hero is a commissioned illustration, used on this page only (CLAUDE.md: never reuse an image).
+ * The hero is a real-life photo (David, 2026-12-08: article heroes are photos, not AI illustrations), used on this page only (CLAUDE.md: never reuse an image); set its alt text to
+ * describe the actual photo when it lands.
  * It's picked up from src/assets/stock/articles/coffee-tasting-terms-hero.jpg when that file exists.
  */
 const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-tasting-terms-hero.jpg', { eager: true });
@@ -154,7 +155,7 @@ const faq = [
   eyebrow="Coffee words"
   schema={[definedTermSetSchema({ name: 'Coffee tasting and cupping terms', path: '/guides/coffee-tasting-terms/', terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }), faqSchema(faq)]}
 >
-  {hero && <ArticleHero src={hero} alt="Illustration of a cupping table: five bowls of coffee with domed crusts, one being broken with a spoon" />}
+  {hero && <ArticleHero src={hero} alt="A coffee cupping table" />}
 
   <div class="summary">
     <p>

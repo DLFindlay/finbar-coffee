@@ -17,8 +17,9 @@ import { HALF_LIFE_SOURCES, TYPICAL_HALF_LIFE_H, ADULT_RANGE_H } from '../lib/ca
  * the libraries the caffeine tools already use (Mayo Clinic, FDA, StatPearls, EFSA); none is typed
  * into this page. Where two releases from the same body disagree, the page shows both and says why.
  */
-// Hero: an AI illustration (Canva), used on this page only (CLAUDE.md: never reuse an image). Picked
-// up from src/assets/stock/articles/coffee-statistics-hero.jpg when that file exists.
+// Hero: a real-life photo (David, 2026-12-08: article heroes are photos, not AI illustrations), used on this page only (CLAUDE.md: never reuse an image). Picked up from
+// src/assets/stock/articles/coffee-statistics-hero.jpg when that file exists; set the alt text below to
+// describe the actual photo when it lands.
 const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/stock/articles/coffee-statistics-hero.jpg', { eager: true });
 const hero = Object.values(heroFiles)[0]?.default;
 
@@ -58,7 +59,7 @@ const faq = [
 ];
 ---
 <Article title={title} description={description} author="finbar" eyebrow="Statistics" schema={[faqSchema(faq)]}>
-  {hero && <ArticleHero src={hero} alt="Illustration of coffee beans flowing into rising bar shapes, in espresso brown, terracotta and cream" />}
+  {hero && <ArticleHero src={hero} alt="Coffee beans" />}
   <div class="summary">
     <p>
       <strong>Short version:</strong> the world produced an estimated <strong>{now.production} million bags</strong> of

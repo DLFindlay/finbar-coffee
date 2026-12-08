@@ -1335,7 +1335,7 @@ instruction to split rather than batch these as one giant piece.
 - **Hero image is pending (2026-12-08).**
   - A Canva illustration exists, Canva media MAHdJukto6Y, but neither session could download the full-size file: canva.com is unreachable from both containers.
   - The page ships with text and chart only. It picks the hero up automatically from `src/assets/stock/articles/coffee-statistics-hero.jpg` once that file is added.
-  - If Canva stays unreachable, the fallback is Pexels or Pixabay via Chrome and the device bridge.
+  - Superseded the same day: David wants article and guide heroes to be real-life photos, not AI illustrations, so the Canva image is not to be used. The stats hub, the espresso article and the tasting-terms article stay without heroes until the photo-sourcing session adds a photo at each page's `{slug}-hero.jpg` path and updates the page's alt text to match.
 
 ## Decision log: AEO/ops pass — llms.txt fix, git-fetch gotcha, directories/ops review (2026-12-08)
 
