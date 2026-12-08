@@ -365,6 +365,15 @@
     gap: 1.5rem;
     align-items: start;
   }
+  .filters {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.2rem;
+    position: sticky;
+    top: 1rem;
+  }
+  /* Must come after the base .filters rule: same specificity, so source order decides, and
+     a sticky filter panel on a one-column layout covers the table while scrolling. */
   @media (max-width: 860px) {
     .tool {
       grid-template-columns: minmax(0, 1fr);
@@ -372,13 +381,6 @@
     .filters {
       position: static;
     }
-  }
-  .filters {
-    display: grid;
-    gap: 1.1rem;
-    padding: 1.2rem;
-    position: sticky;
-    top: 1rem;
   }
   fieldset {
     min-width: 0;
@@ -456,11 +458,26 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     margin-bottom: 0.75rem;
   }
   .results__bar p {
     margin: 0;
+  }
+  /* The longest sort option is wide enough to push the page past a phone's viewport
+     (which makes mobile browsers zoom the whole page out), so cap the select. */
+  .results__bar label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .results__bar select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
   }
   tbody th {
     font-weight: 600;
