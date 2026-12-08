@@ -1251,3 +1251,29 @@ instruction to split rather than batch these as one giant piece.
   - They are removed as heroes from the three moka guides (how it works, sizes, compared) and from the recipe template, which showed the same V60 photo on four recipes and the moka photo on another.
   - Each of those pages now shows only its own file, once one exists.
 - **`nespressoguide.com` is not a source.** It's an unofficial review site. The types-of-coffee articles will cite primary sources only: INEI, the WBC rules (the 2026 rules PDF defines espresso as about 30 ml with crema and defines the milk beverage), SCA standards and creators' own guides. Drinks with no primary definition (cortado, macchiato) wait until one is found, and the page will say where sources disagree.
+
+## Decision log: per-grinder pages (2026-12-08)
+
+- **One page per grinder, at `/grinders/{id}/`.**
+  - A dynamic route (`src/pages/grinders/[id].astro`) builds one page for each of the 32 grinders in `data/grinders.json`.
+  - Each page carries Article chrome, a byline, a date and `section: 'grinder'` in the page registry. That section keeps the pages out of the guides list, RSS and ad slots.
+  - The aim is AEO: a direct, quotable answer to "can the X grind for espresso / what burrs / stepped or stepless / how much". Competitors answer those questions in long reviews. Ours answer them from a dated dataset.
+- **Content rule: dataset fields only.**
+  - Every sentence is built from that grinder's own fields: category, burrs, adjustment, step_note, the three micron ranges, price and price_checked, best_for, and the UK/EU price in `affiliate-links.json`.
+  - Plain arithmetic on those fields is allowed (`src/lib/grinder-ranges.ts`):
+    - which grind-size-chart targets a range overlaps;
+    - the three nearest grinders in price within the same category.
+  - Nothing else is added: no reviews, ratings, "users say" or hands-on claims. The page says plainly that we haven't reviewed it, and it links to `/how-we-test/#microns` for the limits of the micron estimates.
+  - `grinderProduct()` still carries no Review or AggregateRating. Its `url` now points to the grinder's own page once that page is live. Its `@id` stays `/grinders/#id`, so the entity's ID doesn't change.
+- **One diagram per grinder, generated from data.**
+  - `GrinderRangeDiagram.astro` is SVG, wrapped in `DiagramFigure` for zoom, download and share.
+  - It shows that grinder's three ranges in the grind size chart's bar colours.
+  - Below them it shows the chart's seven brew-method targets: filled when one of the grinder's ranges reaches the target, outlined when none does.
+  - Every number comes from the dataset, so the diagram can't drift from the table.
+- **Staged four per cron day, 21 Dec to 14 Jan.**
+  - The `GRINDER_LIVE` batches in `pages.ts` use the existing Monday/Thursday rebuilds, so they cost no extra deploy credits.
+  - The best-known models go first, ordered by search interest as we judge it, not by measured volume. The rest follow in dataset order.
+- **Links gated on live date.**
+  - `grinderHref(id)` returns the page once it's live and the comparison-table anchor before that. The grinder table, the guides that list grinders and the similar-grinders lists all use it.
+  - The `/grinders/` filter and the quiz result receive `LIVE_GRINDER_IDS` as a prop, so their client bundles don't import the registry.
+  - Not yet changed: `GrindChart.svelte`'s converter result still links to the comparison-table anchor. It's a small follow-up.

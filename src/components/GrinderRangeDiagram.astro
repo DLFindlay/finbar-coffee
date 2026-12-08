@@ -1,0 +1,110 @@
+---
+/**
+ * One grinder's grind ranges, drawn in the grind size chart's bar style (GrindSpectrum.astro), with
+ * the chart's brew-method targets underneath: a target is filled where it overlaps any of this
+ * grinder's ranges, outlined where it doesn't. Every number comes from data/grinders.json and
+ * src/lib/brew-methods.ts; nothing is drawn by hand. Wrap in DiagramFigure.
+ */
+import type { Grinder } from '../lib/grinder-schema';
+import { BREW_METHODS } from '../lib/brew-methods';
+import { reaches } from '../lib/grinder-ranges';
+
+interface Props {
+  grinder: Grinder;
+  name: string;
+}
+const { grinder: g, name } = Astro.props;
+
+const MAX = 1500;
+const W = 480;
+const left = 104;
+const right = 14;
+const x = (um: number) => left + (Math.min(um, MAX) / MAX) * (W - left - right);
+const COLOR = { espresso: '#2B1B14', filter: '#B5542D', coarse: '#8F4021' } as const;
+
+const ranges = [
+  { key: 'espresso', label: 'Espresso', r: g.espresso_um },
+  { key: 'filter', label: 'Filter', r: g.filter_um },
+  { key: 'coarse', label: 'Coarse', r: g.coarse_um },
+] as const;
+
+const top = 40;
+const rangeH = 34;
+const methodsTop = top + ranges.length * rangeH + 34;
+const methodH = 24;
+const axisY = methodsTop + BREW_METHODS.length * methodH + 8;
+const H = axisY + 26;
+const ticks = [0, 250, 500, 750, 1000, 1250, 1500];
+
+const desc = [
+  ...ranges.map((x) => `${x.label} range: ${x.r ? `${x.r.min} to ${x.r.max} microns` : 'none in our dataset'}`),
+  ...BREW_METHODS.map((m) => `${m.name} target ${m.micron.min} to ${m.micron.max} microns: ${reaches(g, m) ? 'within reach' : 'outside its ranges'}`),
+].join('. ');
+const uid = `grd-${g.id}`;
+// Short row labels so the left gutter fits at 320px; the full names are in <desc> and the page text.
+const short = (n: string) => n.replace(/ \(.*\)/, '').replace('Automatic drip machine', 'Drip machine');
+---
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t ${uid}-d`} xmlns="http://www.w3.org/2000/svg" class="grd">
+  <title id={`${uid}-t`}>{name}: grind ranges in our dataset against brew-method targets</title>
+  <desc id={`${uid}-d`}>{desc}.</desc>
+  <rect x="0" y="0" width={W} height={H} rx="12" fill="#FFFFFF" />
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#2B1B14">{name}</text>
+  <text x={W - right} y="24" text-anchor="end" font-size="11" fill="#6B5F53">{g.burr_size_mm} mm {g.burr_type} burrs</text>
+
+  {ticks.map((t) => (
+    <line x1={x(t)} x2={x(t)} y1={top - 4} y2={axisY} stroke="#D9CCB8" stroke-dasharray="2 4" />
+  ))}
+
+  {ranges.map((row, i) => (
+    <g>
+      <text x={left - 10} y={top + i * rangeH + 19} text-anchor="end" font-size="13" font-weight="600" fill="#2B1B14">{row.label}</text>
+      {row.r ? (
+        <>
+          <rect x={x(row.r.min)} y={top + i * rangeH + 5} width={Math.max(4, x(row.r.max) - x(row.r.min))} height="20" rx="10" fill={COLOR[row.key]} />
+          <text
+            x={x(row.r.max) + 6 > W - 70 ? x(row.r.min) - 6 : x(row.r.max) + 6}
+            y={top + i * rangeH + 19}
+            text-anchor={x(row.r.max) + 6 > W - 70 ? 'end' : 'start'}
+            font-size="11.5"
+            fill="#2B1B14"
+          >{row.r.min}–{row.r.max} µm</text>
+        </>
+      ) : (
+        <text x={left} y={top + i * rangeH + 19} font-size="11.5" font-style="italic" fill="#6B5F53">no {row.label.toLowerCase()} range in our dataset</text>
+      )}
+    </g>
+  ))}
+
+  <line x1="14" x2={W - right} y1={methodsTop - 16} y2={methodsTop - 16} stroke="#E5DDD0" />
+  <text x="14" y={methodsTop - 2} font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">BREW-METHOD TARGETS (GRIND SIZE CHART)</text>
+
+  {BREW_METHODS.map((m, i) => {
+    const ok = reaches(g, m);
+    const yy = methodsTop + 8 + i * methodH;
+    return (
+      <g>
+        <text x={left - 10} y={yy + 11} text-anchor="end" font-size="11.5" fill={ok ? '#2B1B14' : '#8A7E72'}>{short(m.name)}</text>
+        <rect
+          x={x(m.micron.min)}
+          y={yy}
+          width={x(m.micron.max) - x(m.micron.min)}
+          height="14"
+          rx="7"
+          fill={ok ? COLOR[m.band] : 'none'}
+          opacity={ok ? 0.55 : 1}
+          stroke={ok ? 'none' : '#B3A79A'}
+          stroke-dasharray={ok ? undefined : '3 3'}
+        />
+        <text x={W - right} y={yy + 11} text-anchor="end" font-size="11" fill={ok ? '#2E7D4F' : '#8A7E72'}>{ok ? '✓' : '–'}</text>
+      </g>
+    );
+  })}
+
+  {ticks.map((t) => (
+    <text x={x(t)} y={axisY + 16} text-anchor="middle" font-size="11" fill="#6B5F53">{t}</text>
+  ))}
+</svg>
+
+<style>
+  .grd { width: 100%; height: auto; display: block; font-family: var(--font-sans, system-ui, sans-serif); }
+</style>

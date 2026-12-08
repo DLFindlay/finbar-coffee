@@ -1,4 +1,5 @@
 ---
+import { grinderHref } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -134,10 +135,10 @@ const f = stat(flat);
           <thead><tr><th scope="col">Burr type</th><th scope="col">Grinder</th><th scope="col">Category</th><th scope="col">Price checked</th></tr></thead>
           <tbody>
             {cheapestConical.map((g) => (
-              <tr><th scope="row">Conical</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+              <tr><th scope="row">Conical</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
             ))}
             {cheapestFlat.map((g) => (
-              <tr><th scope="row">Flat</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+              <tr><th scope="row">Flat</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
             ))}
           </tbody>
         </table>

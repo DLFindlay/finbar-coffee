@@ -10,6 +10,7 @@
     icons = {},
     ukPrices = {},
     euPrices = {},
+    liveIds = [],
   }: {
     grinders: Grinder[];
     icons?: Record<string, { src: string; srcset?: string }>;
@@ -19,6 +20,8 @@
      * file) doesn't get pulled into this client:load component's browser bundle. */
     ukPrices?: Record<string, string | undefined>;
     euPrices?: Record<string, string | undefined>;
+    /** Grinders whose own page (/grinders/{id}/) is live at build time (lib/pages.ts LIVE_GRINDER_IDS). */
+    liveIds?: string[];
   } = $props();
 
   // Store-currency display only (src/lib/regions.ts: no server call, no invented FX rate). The max-
@@ -235,7 +238,7 @@
                     <div class="gname">
                       {#if icons[g.id]}<img src={icons[g.id].src} srcset={icons[g.id].srcset} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
                       <div>
-                        {name(g)}
+                        {#if liveIds.includes(g.id)}<a href={`/grinders/${g.id}/`}>{name(g)}</a>{:else}{name(g)}{/if}
                         <span class="meta">{LABEL[g.adjustment_type]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
                         {#if g.step_note}
                           <details class="note-d" ontoggle={(e) => (e.currentTarget as HTMLDetailsElement).open && track('grinder_note_open', { grinder_id: g.id })}>

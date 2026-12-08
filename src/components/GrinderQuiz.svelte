@@ -20,7 +20,9 @@
     type Method,
   } from '../lib/grinder-match';
 
-  let { grinders }: { grinders: (MatchGrinder & { name: string })[] } = $props();
+  let { grinders, liveIds = [] }: { grinders: (MatchGrinder & { name: string })[]; liveIds?: string[] } = $props();
+  /** A grinder's own page once it's live (lib/pages.ts staging), else its row on the comparison table. */
+  const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
 
   let a: Answers = $state({ methods: [], budget: '100-250', kind: 'either', priority: 'value' });
   let ready = $state(false);
@@ -106,7 +108,7 @@
       {#each results as r, i}
         <li class="match card">
           <p class="match__rank">{i === 0 ? 'Best match' : `Also consider`}</p>
-          <h3><a href={`/grinders/#${r.grinder.id}`}>{nameOf(r.grinder)}</a></h3>
+          <h3><a href={pageOf(r.grinder.id)}>{nameOf(r.grinder)}</a></h3>
           <ul>
             {#each r.reasons as reason}<li>{reason}</li>{/each}
           </ul>

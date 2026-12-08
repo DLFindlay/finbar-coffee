@@ -8,7 +8,7 @@ import { SITE } from './site';
 import type { Grinder } from './grinder-schema';
 import { displayName } from './grinders';
 import { AUTHORS, type Author } from './authors';
-import { authorPath, isLive } from './pages';
+import { authorPath, grinderHref, isLive } from './pages';
 
 export const ORG_ID = `${SITE.url}/#organization`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
@@ -200,7 +200,7 @@ export function grinderProduct(g: Grinder) {
     name: displayName(g),
     ...(g.brand ? { brand: { '@type': 'Brand', name: g.brand } } : {}),
     category: 'Coffee grinder',
-    url: abs(`/grinders/#${g.id}`),
+    url: abs(grinderHref(g.id)),
     ...(fs.existsSync(`public/images/grinders/${g.id}.png`) ? { image: abs(`/images/grinders/${g.id}.png`) } : {}),
     ...(g.step_note ? { description: g.step_note } : {}),
     additionalProperty: [

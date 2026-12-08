@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { isLive } from '../../lib/pages';
+import { isLive, LIVE_GRINDER_IDS } from '../../lib/pages';
 import GrinderFilter from '../../components/GrinderFilter.svelte';
 import ToolMeta from '../../components/ToolMeta.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -50,7 +50,7 @@ const fmt = (d?: string) =>
     )}
     <RegionSwitch />
 
-    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} ukPrices={ukPrices} euPrices={euPrices} />
+    <GrinderFilter client:load grinders={grinders} icons={grinderIcons} ukPrices={ukPrices} euPrices={euPrices} liveIds={LIVE_GRINDER_IDS} />
 
     <div class="prose after">
       <h2>Reading the table</h2>

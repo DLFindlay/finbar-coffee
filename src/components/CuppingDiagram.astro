@@ -63,7 +63,7 @@ const H = scoreTop + 128;
       affective assessment each of the eight sections is rated 1 to 9; all 9s give a score of 100 and all 5s give 79,
       minus 2 points for each non-uniform cup and 4 for each defective cup.
     </desc>
-    {blocks.map((b, i) => (
+    {blocks.map((b) => (
       <g>
         <rect x={X} y={b.top} width={BOX} height={b.h} rx="12" fill={O} stroke={E} stroke-width="1.5" />
         <circle cx={X + 24} cy={b.top + 23} r="13" fill={T} />

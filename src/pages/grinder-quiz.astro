@@ -1,4 +1,5 @@
 ---
+import { LIVE_GRINDER_IDS } from '../lib/pages';
 import Base from '../layouts/Base.astro';
 import GrinderQuiz from '../components/GrinderQuiz.svelte';
 import Faq from '../components/Faq.astro';
@@ -70,7 +71,7 @@ const faq = [
     <ToolMeta path={path} dataModified={datasetModified} />
     <p class="lede">Four quick questions. Your matches appear below as you answer.</p>
 
-    <GrinderQuiz client:load grinders={data} />
+    <GrinderQuiz client:load grinders={data} liveIds={LIVE_GRINDER_IDS} />
 
     <div class="prose">
       <h2>How the matching works</h2>

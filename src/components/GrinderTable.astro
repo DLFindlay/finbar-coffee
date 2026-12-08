@@ -1,4 +1,5 @@
 ---
+import { grinderHref } from '../lib/pages';
 /** Static (zero-JS) grinder table for articles. Always fed from lib/grinders, never hand-typed. */
 import type { Grinder } from '../lib/grinder-schema';
 import { displayName, iconFor } from '../lib/grinders';
@@ -59,7 +60,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
       <tbody>
         {list.map((g) => (
           <tr>
-            <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={`/grinders/#${g.id}`}>{displayName(g)}</a></th>
+            <th scope="row" class="gt-name"><img src={iconFor(g).src} srcset={iconFor(g).srcset} alt="" width="32" height="32" loading="lazy" decoding="async" /><a href={grinderHref(g.id)}>{displayName(g)}</a></th>
             <td>{money(g)}</td>
             {showUkPrice && <td>{ukPrice(g) ?? '—'}</td>}
             {showEuPrice && <td>{euPrice(g) ?? '—'}</td>}

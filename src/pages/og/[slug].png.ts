@@ -24,6 +24,7 @@ const EYEBROW: Record<PageMeta['section'], string> = {
   home: 'Coffee tools, checked and dated',
   tool: 'Free tool',
   guide: 'Guide',
+  grinder: 'Grinder',
   about: 'Finbar Coffee',
   legal: 'Finbar Coffee',
 };

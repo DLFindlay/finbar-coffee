@@ -4,8 +4,9 @@
  * `modified` is the date the page's own content last changed (YYYY-MM-DD).
  */
 import { AUTHORS } from './authors';
+import grinderData from '../../data/grinders.json';
 
-export type Section = 'home' | 'tool' | 'guide' | 'about' | 'legal';
+export type Section = 'home' | 'tool' | 'guide' | 'grinder' | 'about' | 'legal';
 
 export interface PageMeta {
   path: string;
@@ -420,6 +421,40 @@ export const PAGES: PageMeta[] = [
   { path: '/affiliate-disclosure/', title: 'Affiliate & Amazon Associates Disclosure', short: 'Affiliate disclosure', section: 'legal', published: D, modified: D },
 ];
 
+
+/**
+ * Per-grinder pages (/grinders/{id}/), staged four at a time on cron days that already deploy, so they
+ * cost no extra builds. Order: the grinders most often searched by name first (our judgement), then
+ * the rest in dataset order. Any grinder not listed goes in the last batch.
+ */
+const GRINDER_BATCH_DATES = ['2026-12-21', '2026-12-24', '2026-12-28', '2026-12-31', '2027-01-04', '2027-01-07', '2027-01-11', '2027-01-14'];
+const GRINDER_ORDER = [
+  'niche-zero', 'baratza-encore-esp', 'comandante-c40-mk4', 'df64-gen-2',
+  '1zpresso-k-ultra', 'fellow-ode-gen-2', 'breville-smart-grinder-pro', 'baratza-encore',
+  'timemore-c3-esp', '1zpresso-j-ultra', 'eureka-mignon-specialita', 'fellow-opus',
+  'kingrinder-k6', 'timemore-c2', 'df54-v4', 'baratza-sette-270',
+];
+type RawGrinder = { id: string; brand?: string; model: string };
+const RAW_GRINDERS = grinderData as RawGrinder[];
+const orderedIds = [...GRINDER_ORDER.filter((id) => RAW_GRINDERS.some((g) => g.id === id)), ...RAW_GRINDERS.map((g) => g.id).filter((id) => !GRINDER_ORDER.includes(id))];
+export const GRINDER_LIVE: Record<string, string> = Object.fromEntries(
+  orderedIds.map((id, i) => [id, GRINDER_BATCH_DATES[Math.min(Math.floor(i / 4), GRINDER_BATCH_DATES.length - 1)]]),
+);
+const rawName = (g: RawGrinder) => (!g.brand || g.model.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.model : `${g.brand} ${g.model}`);
+const GRINDER_PAGES: PageMeta[] = RAW_GRINDERS.map((g) => ({
+  path: `/grinders/${g.id}/`,
+  title: `${rawName(g)}: grind ranges, burrs and adjustment`,
+  short: rawName(g),
+  section: 'grinder',
+  published: GRINDER_LIVE[g.id],
+  modified: GRINDER_LIVE[g.id],
+  live: GRINDER_LIVE[g.id],
+  blurb: `What our dataset says about the ${rawName(g)}: burrs, adjustment, price and the brew methods its grind ranges reach.`,
+  related: ['/grinders/', '/grind-size-chart/', '/grinder-quiz/'],
+}));
+
+PAGES.push(...GRINDER_PAGES);
+
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map((p) => [p.path, p])) as Record<string, PageMeta>;
 
 /** True once a page is meant to be discoverable. Unknown paths (not in the registry) count as live. */
@@ -472,3 +507,11 @@ export function breadcrumbs(path: string): { name: string; path: string }[] {
 
 /** Cornerstone reading list shown on the homepage and /guides/: the chart page plus every guide. */
 export const READING_LIST: PageMeta[] = [PAGE_BY_PATH['/grind-size-chart/'], ...GUIDE_PAGES];
+
+/** Where a link to a grinder goes: its own page once live, its row in the /grinders/ table before. */
+export function grinderHref(id: string, on: string = BUILD_DATE): string {
+  return isLive(`/grinders/${id}/`, on) ? `/grinders/${id}/` : `/grinders/#${id}`;
+}
+
+/** Ids of grinders whose own page is live in this build (passed to client components). */
+export const LIVE_GRINDER_IDS: string[] = RAW_GRINDERS.map((g) => g.id).filter((id) => isLive(`/grinders/${id}/`));

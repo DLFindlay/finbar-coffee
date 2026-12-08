@@ -1,4 +1,5 @@
 ---
+import { grinderHref } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -134,10 +135,10 @@ const faq = [
           <thead><tr><th scope="col">Category</th><th scope="col">Grinder</th><th scope="col">Price checked</th><th scope="col">Espresso range?</th></tr></thead>
           <tbody>
             {cheapestHand.map((g) => (
-              <tr><th scope="row">Hand</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
+              <tr><th scope="row">Hand</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
             ))}
             {cheapestElectric.map((g) => (
-              <tr><th scope="row">Electric</th><td><a href={`/grinders/#${g.id}`}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
+              <tr><th scope="row">Electric</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Yes' : 'No'}</td></tr>
             ))}
           </tbody>
         </table>
