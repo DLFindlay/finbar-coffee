@@ -933,7 +933,7 @@ These come from the HonestCoffeeGuide gap analysis. Every new page is built now 
 
 | Live | URL | Author |
 |---|---|---|
-| 2026-12-15 | `/caffeine-half-life-calculator/` | Finbar |
+| 2026-12-14 | `/caffeine-half-life-calculator/` (moved from Dec 15 on 2026-12-08 so it lands on the Monday rebuild) | Finbar |
 | 2026-12-17 | `/recipes/` (hub) and `/recipes/tetsu-kasuya-4-6-method/` | Anya |
 | 2026-12-21 | `/recipes/james-hoffmann-v60/` (includes his 1-cup version) | Anya |
 | 2026-12-24 | `/recipes/james-hoffmann-aeropress/` | Anya |

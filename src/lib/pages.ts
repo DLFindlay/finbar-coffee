@@ -44,7 +44,7 @@ export const STAGE = {
   costPerCup: '2026-12-09', // Day 3
   coldBrew: '2026-12-12', // Day 6
   authors: '2026-12-13', // Day 7
-  halfLife: '2026-12-15', // Day 9
+  halfLife: '2026-12-14', // Day 9 (moved from Dec 15 to land on the Mon cron)
   recipes: '2026-12-17', // Day 11: /recipes/ hub + 4:6 method
   hoffmannV60: '2026-12-21',
   hoffmannAeroPress: '2026-12-24',
