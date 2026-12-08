@@ -1,5 +1,7 @@
 ---
 import StockImage from '../components/StockImage.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/grind-size-chart-hero.jpg';
 import { stockImage, type StockSlot } from '../lib/stock';
 import Article from '../layouts/Article.astro';
 import GrindChart from '../components/GrindChart.svelte';
@@ -79,6 +81,8 @@ const methodPhotos = BREW_METHODS.map((m) => ({
     }),
   ]}
 >
+  <ArticleHero src={heroImage} alt="Abstract illustration of coffee grounds ranging from fine powder to coarse particles, next to a grinder burr motif" />
+
   <div class="summary">
     <p>
       <strong>Short version:</strong> espresso is fine (like powdered sugar to table salt), moka pot is fine-medium,

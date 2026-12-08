@@ -14,6 +14,16 @@ that costs reader trust and actively hurts this site's chances of being cited by
 which is a named strategic goal (see `docs/STRATEGY.md`'s AEO sections). This applies to every
 session and every writer on this project, not just one pass.
 
+## Outbound links for science-backed articles
+
+Any guide or article that cites a study, paper, or other primary source links to it directly —
+a real hyperlink to the DOI/paper itself (and, where one exists, a reputable science-journalism
+writeup), not just a bare citation or source name in prose. This is deliberate: it's part of the
+"named sources, exact numbers" AEO positioning in `docs/STRATEGY.md`, and it's also just good
+practice for reader trust. See `espresso-pressure-why-lower-can-taste-better.astro` for the
+pattern — direct `<a>` to the DOI and to the BBC Science Focus writeup, right where each claim
+is made. Applies to new science content and to a pass over existing articles alike.
+
 ## Strategy and competitive position
 
 `docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home
