@@ -71,6 +71,27 @@ export const STAGE = {
   statistics: '2026-12-31', // coffee statistics hub
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
   curiosities1: '2027-02-18', // first "Coffee curiosities" piece (Additional Content Pillars, STRATEGY.md)
+
+  // David's 9-item approval (2026-12-08, see STRATEGY.md decision log of the same date): water-hardness
+  // map, 5 cost-of-coffee maps, ambient stock video (no page/STAGE entry — a homepage hero feature, not
+  // a route), and the long-tail keyword-gap articles folded into content supply. Reserved ahead of each
+  // page's own build, same pattern as curiosities1 above; PAGES entries land when each page is written.
+  waterHardnessUS: '2026-12-11',
+  costOfCoffeeUS: '2026-12-18',
+  costOfCoffeeUK: '2026-12-19',
+  costOfCoffeeEU: '2026-12-20',
+  costOfCoffeeAU: '2026-12-22',
+  costOfCoffeeIE: '2026-12-23',
+  steppedVsStepless: '2026-12-15', // keyword-gap: zero new research, built from grinders.json adjustment_type
+  singleDoseVsHopper: '2026-12-16', // keyword-gap: zero new research, built from grinders.json category
+  burrReplacementTiming: '2026-12-26', // keyword-gap
+  staticInGrounds: '2026-12-27', // keyword-gap
+  grindWithoutGrinder: '2026-12-29', // keyword-gap
+  decafGrindSize: '2026-12-30', // keyword-gap
+  dialInEspresso: '2027-01-05', // keyword-gap
+  bestGrinderAeropress: '2027-01-06', // keyword-gap
+  diagnosticPourOver: '2027-01-08', // keyword-gap: pour-over-specific troubleshooting cluster
+  diagnosticEspresso: '2027-01-09', // keyword-gap: espresso-specific troubleshooting cluster
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -177,7 +198,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What burr shape does to particle spread, flavour and price.',
-    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/guides/best-coffee-grinders/', '/guides/coffee-equipment-terms/'],
+    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/guides/best-coffee-grinders/', '/guides/coffee-equipment-terms/', '/guides/stepped-vs-stepless-grinders/'],
   },
   {
     path: '/guides/hand-grinder-vs-electric/',
@@ -187,7 +208,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Better burrs for less money, or time back every morning.',
-    related: ['/grinder-quiz/', '/grinders/', '/coffee-ratio-calculator/', '/guides/best-coffee-grinders/'],
+    related: ['/grinder-quiz/', '/grinders/', '/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/single-dose-vs-hopper-grinders/'],
   },
   {
     path: '/caffeine-calculator/',
@@ -350,7 +371,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.statistics,
     blurb: 'World production and consumption from the ICO, US drinking habits from the NCA’s 2026 surveys, and caffeine figures, each dated and linked to its source.',
     author: 'finbar',
-    related: ['/caffeine-calculator/', '/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/'],
+    related: ['/caffeine-calculator/', '/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/', '/guides/cost-of-a-cup-of-coffee-in-the-us/'],
   },
   {
     path: '/guides/what-is-espresso/',
@@ -399,6 +420,42 @@ export const PAGES: PageMeta[] = [
     blurb: 'Six moka pots from Bialetti and Alessi side by side: material, induction, sizes and capacities, from the makers’ own pages.',
     author: 'chris',
     related: ['/guides/moka-pot-sizes/', '/guides/moka-pot-gaskets/', '/guides/how-a-moka-pot-works/'],
+  },
+  {
+    path: '/guides/stepped-vs-stepless-grinders/',
+    title: 'Stepped vs. stepless grinders: what the click actually buys you',
+    short: 'Stepped vs. stepless',
+    section: 'guide',
+    published: STAGE.steppedVsStepless,
+    modified: STAGE.steppedVsStepless,
+    live: STAGE.steppedVsStepless,
+    author: 'laura',
+    blurb: 'What adjustment_type and step size actually mean, with click sizes from 1Zpresso, Comandante, Baratza and others in our dataset.',
+    related: ['/grinders/', '/guides/single-dose-vs-hopper-grinders/', '/guides/conical-vs-flat-burrs/', '/grinder-quiz/'],
+  },
+  {
+    path: '/guides/single-dose-vs-hopper-grinders/',
+    title: 'Single-dose vs. hopper-fed grinders: what you’re actually trading off',
+    short: 'Single-dose vs. hopper',
+    section: 'guide',
+    published: STAGE.singleDoseVsHopper,
+    modified: STAGE.singleDoseVsHopper,
+    live: STAGE.singleDoseVsHopper,
+    author: 'laura',
+    blurb: 'Retention, convenience and price across the single-dose and hopper-electric grinders in our dataset.',
+    related: ['/grinders/', '/guides/stepped-vs-stepless-grinders/', '/guides/hand-grinder-vs-electric/', '/grinder-quiz/'],
+  },
+  {
+    path: '/guides/cost-of-a-cup-of-coffee-in-the-us/',
+    title: 'The cost of a cup of coffee in the US, by city',
+    short: 'Cost of coffee: US',
+    section: 'guide',
+    published: STAGE.costOfCoffeeUS,
+    modified: STAGE.costOfCoffeeUS,
+    live: STAGE.costOfCoffeeUS,
+    author: 'finbar',
+    blurb: 'A cappuccino by US city, from Deutsche Bank Research Institute’s 2026 cross-city price survey — New York highest, Boston lowest of the five tracked.',
+    related: ['/cost-per-cup-calculator/', '/coffee-statistics/'],
   },
   {
     path: '/recipes/',

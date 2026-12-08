@@ -1,0 +1,119 @@
+---
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Single-dose vs. hopper-fed grinders: what you’re actually trading off';
+const description =
+  'A hopper holds a day’s worth of beans and feeds the burrs by gravity; a single-dose grinder takes exactly what you weigh out, nothing more. What our dataset’s price, retention and best_for fields show for each.';
+
+const singleDose = grinders.filter((g) => g.category === 'single-dose');
+const hopper = grinders.filter((g) => g.category === 'hopper-electric');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestSingleDose = [...singleDose].sort(byPrice).slice(0, 3);
+const cheapestHopper = [...hopper].sort(byPrice).slice(0, 3);
+const tagShare = (list: typeof grinders, tag: string) =>
+  list.length ? Math.round((list.filter((g) => g.best_for.includes(tag)).length / list.length) * 100) : null;
+
+const faq = [
+  {
+    q: 'Does a hopper grinder waste coffee between doses?',
+    a: 'Some does get retained in the chute and around the burrs rather than reaching every cup, which is why single-dose grinders exist: their shorter, more direct path from burr to catch cup is built specifically to minimise that carryover. How much a given hopper grinder retains varies by model and isn’t something we test directly; treat it as a design difference, not a fixed number.',
+  },
+  {
+    q: 'Can I single-dose a hopper grinder by just not filling the hopper?',
+    a: 'Partially — plenty of people do pour a single dose into an otherwise-empty hopper. It won’t clear retained grounds from the chute the way a purpose-built single-dose grinder’s shorter path does, so expect some of the previous dose’s grounds to carry into the next cup regardless.',
+  },
+  {
+    q: 'Why do single-dose grinders cost more on average in this dataset?',
+    a: `The single-dose grinders we track run from ${money(singleDose.length ? Math.min(...singleDose.map((g) => g.price_usd)) : 0)} to ${money(singleDose.length ? Math.max(...singleDose.map((g) => g.price_usd)) : 0)}, averaging ${money(avg(singleDose.map((g) => g.price_usd)) ?? 0)}. They're generally built around minimising retention and maximising burr precision rather than speed or hopper capacity, which tends to put more of the budget into the burr set itself.`,
+  },
+  {
+    q: 'Is a hopper grinder better for a household that shares one grinder?',
+    a: 'Usually yes, for convenience: load the hopper once and anyone can grind without weighing beans first. The trade-off is that beans sit exposed to air and light in the hopper rather than being ground fresh from a sealed bag each time, which can matter more for a lightly-roasted, more delicate coffee than a darker one.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.singleDoseVsHopper}
+  eyebrow="Buying advice"
+  author="laura"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    The two labels describe how beans get to the burrs. A hopper grinder has a bean container
+    mounted on top that feeds the burrs by gravity, so beans sit loaded and ready. A single-dose
+    grinder takes no bean storage at all — you weigh out exactly what you want to grind and drop it
+    in right before grinding. Our <a href="/grinders/">grinder comparison</a> tags every model as
+    one of three categories: hand, single-dose or hopper-electric.
+  </p>
+
+  <h2>Hopper-electric: load once, grind on demand</h2>
+  <p>
+    Of the {hopper.length} hopper-electric grinders in our dataset, {tagShare(hopper, 'beginner') ?? 0}%
+    are tagged for a beginner setup and {tagShare(hopper, 'espresso') ?? 0}% have an espresso range.
+    Prices run from{' '}
+    {money(hopper.length ? Math.min(...hopper.map((g) => g.price_usd)) : 0)} (the{' '}
+    <a href={grinderHref('baratza-encore')}>Baratza Encore</a>) to{' '}
+    {money(hopper.length ? Math.max(...hopper.map((g) => g.price_usd)) : 0)} (the{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a>), which doubles as a cafe-volume
+    grinder rather than a strictly domestic one. A full hopper means less to do each morning — press
+    the button and grind — at the cost of beans sitting exposed in the hopper rather than sealed in
+    their bag, and some ground coffee staying behind in the chute between doses.
+  </p>
+
+  <h2>Single-dose: nothing left over, more handling each time</h2>
+  <p>
+    The {singleDose.length} single-dose grinders in our dataset are built around the opposite
+    trade-off: a short, direct path from burr to catch cup that minimises how much coffee stays
+    behind, at the cost of weighing out beans before every grind rather than scooping from a
+    hopper. {tagShare(singleDose, 'espresso') ?? 0}% carry an espresso range, and several — including
+    the <a href={grinderHref('timemore-sculptor-064s')}>Timemore Sculptor 064S</a> and the{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a> — are tagged{' '}
+    <code>single-dose</code> directly in their own <code>best_for</code> field, meaning the
+    manufacturer designed and markets them specifically around that workflow rather than it being
+    an incidental side effect.
+  </p>
+
+  {(cheapestSingleDose.length > 0 || cheapestHopper.length > 0) && (
+    <>
+      <h2>Named examples at each price point</h2>
+      <p>Cheapest first in each category, pulled live from our dataset.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Category</th><th scope="col">Grinder</th><th scope="col">Price checked</th><th scope="col">Best for</th></tr></thead>
+          <tbody>
+            {cheapestSingleDose.map((g) => (
+              <tr><th scope="row">Single-dose</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+            {cheapestHopper.map((g) => (
+              <tr><th scope="row">Hopper-electric</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Which one to buy</h2>
+  <ul>
+    <li>One or two people, happy to weigh beans each time, want minimal retention: single-dose.</li>
+    <li>A household that shares one grinder and wants to press a button and go: hopper-electric.</li>
+    <li>Cafe-scale volume or a grinder that will also serve filter, pour-over and Turkish grinds in one machine: a larger hopper grinder like the EK43S.</li>
+  </ul>
+
+  <p>
+    Filter the <a href="/grinders/">grinder comparison</a> by category to compare both groups side
+    by side, or read{' '}
+    <a href="/guides/stepped-vs-stepless-grinders/">stepped vs. stepless grinders</a> for the other
+    major split in how grinders are built.
+  </p>
+
+  <Faq items={faq} />
+</Article>

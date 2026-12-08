@@ -1,0 +1,58 @@
+---
+/**
+ * Schematic SVG "map": cities positioned by normalized lat/lon within a region's bounding box, sized
+ * and shaded by price. This is explicitly NOT a precise cartographic projection (no state/country
+ * border paths) — it's an honest, labelled dot-plot of real geography, built as real SVG from our own
+ * dataset rather than a licensed or AI-generated map image, matching the site's Visual Originality
+ * Strategy (STRATEGY.md). Pairs with a plain HTML table underneath for the AEO-citable version.
+ */
+import type { CityPrice } from '../lib/coffee-prices';
+
+interface Props {
+  cities: CityPrice[];
+  /** Bounding box for the schematic projection: [minLon, maxLon, minLat, maxLat]. */
+  bbox: [number, number, number, number];
+  label: string;
+}
+const { cities, bbox, label } = Astro.props;
+const [minLon, maxLon, minLat, maxLat] = bbox;
+const W = 640;
+const H = 420;
+const pad = 50;
+const x = (lon: number) => pad + ((lon - minLon) / (maxLon - minLon)) * (W - pad * 2);
+// SVG y grows downward; latitude grows upward, so flip.
+const y = (lat: number) => pad + (1 - (lat - minLat) / (maxLat - minLat)) * (H - pad * 2);
+const prices = cities.map((c) => c.usd);
+const min = Math.min(...prices);
+const max = Math.max(...prices);
+const r = (usd: number) => (max === min ? 10 : 8 + ((usd - min) / (max - min)) * 14);
+const shade = (usd: number) => {
+  const t = max === min ? 0.5 : (usd - min) / (max - min);
+  // Light oat → terracotta → espresso, matching the site palette.
+  if (t < 0.5) return '#B5542D';
+  return '#2B1B14';
+};
+const sorted = [...cities].sort((a, b) => b.usd - a.usd);
+---
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="costmap-title costmap-desc">
+  <title id="costmap-title">{label}: a cappuccino by city, in USD</title>
+  <desc id="costmap-desc">
+    {sorted.map((c) => `${c.city}: $${c.usd.toFixed(2)}`).join('; ')}.
+  </desc>
+  <rect x={pad - 30} y={pad - 30} width={W - pad * 2 + 60} height={H - pad * 2 + 60} fill="#F4EDE1" rx="10" />
+  {cities.map((c) => (
+    <g>
+      <circle cx={x(c.lon)} cy={y(c.lat)} r={r(c.usd)} fill={shade(c.usd)} opacity="0.88" />
+      <text x={x(c.lon)} y={y(c.lat) - r(c.usd) - 6} text-anchor="middle" font-size="13" font-weight="700" fill="#2B1B14">
+        {c.city}
+      </text>
+      <text x={x(c.lon)} y={y(c.lat) + 4} text-anchor="middle" font-size="11" font-weight="700" fill="#F4EDE1">
+        ${c.usd.toFixed(2)}
+      </text>
+    </g>
+  ))}
+</svg>
+<p class="small muted" style="margin-top:0.5rem;">
+  A schematic dot-plot positioned by each city’s approximate longitude and latitude — not a precise
+  map projection. Larger, darker dots are more expensive.
+</p>

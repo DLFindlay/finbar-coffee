@@ -1,0 +1,143 @@
+---
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Stepped vs. stepless grinders: what the click actually buys you';
+const description =
+  'Stepped grinders move in fixed clicks you can repeat; stepless grinders move continuously and need your own notes. What each dataset entry’s adjustment_type and step size mean in practice.';
+
+const stepped = grinders.filter((g) => g.adjustment_type === 'stepped-clicks');
+const stepless = grinders.filter((g) => g.adjustment_type === 'stepless');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestStepped = [...stepped].sort(byPrice).slice(0, 3);
+const cheapestStepless = [...stepless].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Is stepless always more precise than stepped?',
+    a: 'Not automatically. Precision comes from how small each movement is, not from whether the mechanism has a detent. A stepped grinder with 8-micron clicks (like the 1Zpresso J-Ultra, per its own manual) moves in finer increments than many stepless grinders adjusted by feel. What stepless actually buys you is a setting between two clicks, not a guaranteed finer setting.',
+  },
+  {
+    q: 'Can I write down a stepless setting and get back to it reliably?',
+    a: 'Only if the grinder has a reference marking you can read precisely, such as the numbered collar on the DF64 Gen 2 or Niche Zero. Without one, you’re matching a mark by eye, which is harder to repeat exactly than counting clicks on a stepped grinder.',
+  },
+  {
+    q: 'Do hybrid grinders solve this trade-off?',
+    a: 'They’re built to. The Baratza Sette 270 and Mazzer Philos both pair a stepped macro adjustment (to get in the right range fast) with a stepless micro-adjustment ring (to fine-tune within that step) — about 270 combinations on the Sette, versus one or the other alone.',
+  },
+  {
+    q: 'Does click size vary a lot between stepped grinders?',
+    a: 'Yes. In our dataset, click sizes run from the 1Zpresso J-Ultra’s 8.0 microns per click up to the Comandante C40 Mk4’s roughly 30 microns per click (reducible with its optional Red Clix part). A grinder’s click count alone doesn’t tell you the resolution — check the microns-per-click figure.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.steppedVsStepless}
+  eyebrow="Buying advice"
+  author="laura"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    “Stepped” and “stepless” describe how a grinder moves between grind settings, and the dataset
+    behind our <a href="/grinders/">grinder comparison</a> tags every model with one of four values:
+    stepped-clicks, stepless, hybrid or numbered-dial. Here’s what each actually changes for the
+    person turning the dial.
+  </p>
+
+  <h2>Stepped: fixed clicks you can count and repeat</h2>
+  <p>
+    A stepped grinder moves between a fixed number of detents — clicks you can feel and count. Turn
+    four clicks finer today, turn four clicks back tomorrow, and you’re at the same setting. The
+    trade-off is that you can only ever land on one of those fixed points; if the grind you want
+    sits between two clicks, you can’t reach it.
+  </p>
+  <p>
+    What varies a lot between stepped grinders is how fine each individual click is. In our dataset,
+    the <a href={grinderHref('1zpresso-j-ultra')}>1Zpresso J-Ultra</a> moves 8.0 microns per click
+    across 100 clicks per rotation, while the{' '}
+    <a href={grinderHref('comandante-c40-mk4')}>Comandante C40 Mk4</a> moves roughly 30 microns per
+    click (its optional Red Clix part doubles the click count to halve that). A grinder with fewer,
+    coarser clicks and one with many fine clicks are both “stepped,” but one gives you far more
+    control.
+  </p>
+  <p>
+    Some stepped grinders also split their range into a numbered macro adjustment plus a separate
+    fine dial — the <a href={grinderHref('fellow-opus')}>Fellow Opus</a> pairs an outer ring (1–11)
+    with an inner micro-ring (−2 to +2), and the{' '}
+    <a href={grinderHref('baratza-encore-esp')}>Baratza Encore ESP</a> uses 40 steps split into an
+    espresso-focused micro-range (1–20) and a coarser range (21–40) on the same collar.
+  </p>
+
+  <h2>Stepless: continuous adjustment, no detents to hit</h2>
+  <p>
+    A stepless grinder has no fixed clicks — the burr carrier moves continuously, so in theory you
+    can land on any grind size within its range rather than the nearest click. In our dataset this
+    group includes single-dose grinders like the{' '}
+    <a href={grinderHref('niche-zero')}>Niche Zero</a>, the{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a> and the{' '}
+    <a href={grinderHref('timemore-sculptor-078')}>Timemore Sculptor 078</a>, plus one
+    hopper-electric, the <a href={grinderHref('eureka-mignon-specialita')}>Eureka Mignon Specialità</a>.
+  </p>
+  <p>
+    The catch is repeatability. Without a numbered reference, going back to “where you were
+    yesterday” means matching a mark by eye rather than counting clicks — harder to do exactly, and
+    easier to get subtly wrong. Grinders that soften this give the adjustment collar a numbered or
+    marked scale you can read precisely, rather than a bare, unmarked ring.
+  </p>
+
+  <h2>Hybrid: a stepped macro range, a stepless micro range</h2>
+  <p>
+    Three grinders in our dataset use a two-stage mechanism built to take the best of both: a
+    stepped macro adjustment gets you into the right general range fast, and a stepless (or very
+    fine stepped) micro-adjustment fine-tunes within it. The{' '}
+    <a href={grinderHref('baratza-sette-270')}>Baratza Sette 270</a> and its sibling, the{' '}
+    <a href={grinderHref('baratza-sette-270wi')}>Sette 270Wi</a>, pair 31 macro settings with a
+    9-position micro ring (about 270 combinations); the{' '}
+    <a href={grinderHref('mazzer-philos')}>Mazzer Philos</a> does the same with roughly 6-micron
+    steps in its micro mode. The <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a> uses a
+    single numbered dial (1–11) rather than either mechanism, which is why it’s tagged separately as
+    numbered-dial.
+  </p>
+
+  {(cheapestStepped.length > 0 || cheapestStepless.length > 0) && (
+    <>
+      <h2>Named examples at each price point</h2>
+      <p>Cheapest first in each group, pulled live from our dataset.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Adjustment</th><th scope="col">Grinder</th><th scope="col">Price checked</th><th scope="col">Step size, as published</th></tr></thead>
+          <tbody>
+            {cheapestStepped.map((g) => (
+              <tr><th scope="row">Stepped</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+            {cheapestStepless.map((g) => (
+              <tr><th scope="row">Stepless</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Which one to buy</h2>
+  <ul>
+    <li>Switch between two or three set recipes and want to return to them exactly: a stepped grinder with a fine click size.</li>
+    <li>Dial in slowly and want the option of a setting between clicks: stepless, ideally with a numbered reference ring.</li>
+    <li>Want both — fast coarse changes and fine-tuning in one grinder: a hybrid, at the hybrid grinders’ higher price point.</li>
+  </ul>
+
+  <p>
+    See every grinder’s own adjustment type, burr size and price in the{' '}
+    <a href="/grinders/">grinder comparison</a>, or read{' '}
+    <a href="/guides/single-dose-vs-hopper-grinders/">single-dose vs. hopper-fed grinders</a> for the
+    other major split in how grinders are built.
+  </p>
+
+  <Faq items={faq} />
+</Article>
