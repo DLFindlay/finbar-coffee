@@ -36,6 +36,10 @@
     border-radius: 999px;
     padding: 0.35rem 0.9rem;
     cursor: pointer;
+    /* 44px tap target (WCAG 2.5.5 / mobile-usability minimum), without changing the pill's font size. */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
   button:hover {
     border-color: var(--terracotta);

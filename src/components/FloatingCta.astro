@@ -15,17 +15,26 @@
   const KEY = 'finbar:cta-dismissed';
   const el = document.getElementById('fcta');
   const consent = document.getElementById('consent');
+  const footer = document.querySelector('.site-footer');
   let dismissed = false;
+  let footerVisible = false;
   try {
     dismissed = localStorage.getItem(KEY) === '1';
   } catch {}
   function update() {
     if (!el) return;
-    el.hidden = dismissed || window.scrollY < 400 || !!(consent && !consent.hidden);
+    el.hidden = dismissed || window.scrollY < 400 || !!(consent && !consent.hidden) || footerVisible;
   }
   if (el && !dismissed) {
     addEventListener('scroll', update, { passive: true });
     if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+    // Hide once the footer is in view, same as BackToTop: don't sit on top of the footer's own links.
+    if (footer) {
+      new IntersectionObserver(([entry]) => {
+        footerVisible = entry.isIntersecting;
+        update();
+      }).observe(footer);
+    }
     update();
     el.querySelector('[data-fcta]')?.addEventListener('click', () => track('floating_cta_click', { page_path: location.pathname }));
     el.querySelector('[data-fcta-close]')?.addEventListener('click', () => {
