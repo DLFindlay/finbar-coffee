@@ -9,7 +9,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£64.95"
         }
       ]
     },
@@ -21,7 +22,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£89.00"
         }
       ]
     },
@@ -33,7 +35,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£99.00"
         }
       ]
     },
@@ -45,7 +48,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£189.95"
         }
       ]
     },
@@ -57,7 +61,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£199.00"
         }
       ]
     },
@@ -69,7 +74,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£229.00"
         }
       ]
     },
@@ -93,7 +99,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£239.00"
         }
       ]
     },
@@ -105,7 +112,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£209.95"
         }
       ]
     },
@@ -117,7 +125,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£345.00"
         }
       ]
     },
@@ -129,7 +138,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£139.95"
         }
       ]
     },
@@ -141,7 +151,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£159.95"
         }
       ]
     },
@@ -153,7 +164,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£199.95"
         }
       ]
     },
@@ -165,7 +177,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£249.00"
         }
       ]
     },
@@ -177,7 +190,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£379.00"
         }
       ]
     },
@@ -189,7 +203,8 @@
         },
         {
           "region": "uk",
-          "retailer": "amazon"
+          "retailer": "amazon",
+          "price": "£305.00"
         }
       ]
     },
@@ -203,7 +218,8 @@
         {
           "region": "uk",
           "retailer": "amazon",
-          "query": "Sage Smart Grinder Pro"
+          "query": "Sage Smart Grinder Pro",
+          "price": "£209.95"
         }
       ]
     }
