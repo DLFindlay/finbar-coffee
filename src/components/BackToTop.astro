@@ -20,12 +20,22 @@
 <script>
   const el = document.getElementById('back-to-top');
   const THRESHOLD = 800;
+  const footer = document.querySelector('.site-footer');
+  let footerVisible = false;
   function update() {
     if (!el) return;
-    el.hidden = window.scrollY < THRESHOLD;
+    el.hidden = window.scrollY < THRESHOLD || footerVisible;
   }
   if (el) {
     addEventListener('scroll', update, { passive: true });
+    // Hide once the footer is in view: a fixed button sitting on top of the footer's own links and
+    // copy is worse than no button, and the reader has reached the end of the page anyway.
+    if (footer) {
+      new IntersectionObserver(([entry]) => {
+        footerVisible = entry.isIntersecting;
+        update();
+      }).observe(footer);
+    }
     update();
     el.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });

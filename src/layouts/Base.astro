@@ -9,6 +9,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import FloatingCta from '../components/FloatingCta.astro';
 import BackToTop from '../components/BackToTop.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import { SITE, NAV, FOOTER_LINKS } from '../lib/site';
 import { PAGE_BY_PATH, breadcrumbs, ogSlug } from '../lib/pages';
 import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
@@ -136,6 +137,7 @@ const year = new Date().getFullYear();
             ))}
           </ul>
         </nav>
+        <SiteSearch />
       </div>
     </header>
 

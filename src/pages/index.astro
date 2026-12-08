@@ -253,8 +253,11 @@ const fmt = (d?: string) =>
     margin: 0 !important;
   }
   .guides__thumb :global(img) {
-    width: 4.5rem;
-    height: 4.5rem;
+    /* !important: StockImage's own scoped style (width: 100%; height: auto) can win the cascade
+       depending on component load order, so these have to be forced to stay a consistent size. */
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+    aspect-ratio: 1 / 1;
     border-radius: 10px;
     object-fit: cover;
   }

@@ -908,7 +908,13 @@ This is the repeatable workflow for the "I found this interesting article, let's
 
 **Step 7 — Schema and internal linking, same as any other article.** Apply the existing `NewsArticle`/`ScienceExplainer` schema templates (already scoped in the earlier SEO/GEO technical brief), and link the new piece into at least one existing cornerstone guide and one tool page, per the Publishing Schedule's internal-linking rules.
 
-**Summary of the full loop:** find → log (not copy) → find the original angle (usually: verify against the site's own tools/data) → write in-house style → source images from Pexels/AI, never the original → link the source once + healthy outbound links only → originality check → schema + internal links → publish. This is the same discipline already set out for guest/reader submissions in this doc's Content Originality section, applied to the "found an interesting article elsewhere" trigger specifically.
+**Step 8 — Glossary pass (owner decision, 2026-12-08).** Before publishing, re-read the draft for any key term a first-time reader might not know (drink names, brew/grind vocabulary, equipment parts). For each one:
+- If it's already defined on the drinks glossary (or another glossary once more exist), link the first mention in the article to its glossary entry — no new page needed.
+- If it isn't glossary-covered yet, add a short entry to the glossary.
+- If the term carries enough on its own to be worth a search ("what is a cortado", "what is a gasket" on a moka pot) — not every glossary term qualifies, only ones with real standalone search intent — give it its own optimized page instead of (or in addition to) the glossary entry: verified/dated content, a named author, and one image per the site's existing visual standards (Step 4 above: Pexels/Unsplash or AI-generated, never hot-linked from elsewhere). Cross-link it both ways with the glossary and the article that prompted it.
+- This keeps the glossary itself from becoming a long undifferentiated list, and gives genuinely search-worthy terms their own indexable page rather than a few words buried in a shared list.
+
+**Summary of the full loop:** find → log (not copy) → find the original angle (usually: verify against the site's own tools/data) → write in-house style → source images from Pexels/AI, never the original → link the source once + healthy outbound links only → originality check → schema + internal links → glossary pass (link, add, or spin out a standalone page) → publish. This is the same discipline already set out for guest/reader submissions in this doc's Content Originality section, applied to the "found an interesting article elsewhere" trigger specifically.
 
 ## Decision log: launch on finbarcoffee.com (2026-12-07)
 
