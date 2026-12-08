@@ -3,7 +3,6 @@ import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
-import { stockImage } from '../../lib/stock';
 import { faqSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
 
@@ -16,7 +15,9 @@ import { isLive } from '../../lib/pages';
 const title = 'Moka pot sizes: what “3-cup” and “6-cup” actually hold';
 const description =
   'A moka pot “cup” is an espresso-sized shot, not a mug. Bialetti lists its 3-cup Moka Express at 130 ml and its 6-cup at 250 ml. Every size, from the makers’ own pages, and how to choose.';
-const hero = stockImage('brew-methods/moka-pot');
+// Own image only (CLAUDE.md, one image one place): the brew-method moka photo belongs to the grind size chart.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/moka-pot-sizes-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 const CHECKED = '2026-12-08';
 
 const S = {

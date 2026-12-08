@@ -59,6 +59,7 @@ export const STAGE = {
   mokaGaskets: '2027-01-25',
   mokaModels: '2027-01-28',
   grinderQuiz: '2026-12-10', // Day 4
+  tastingTerms: '2027-02-01', // Coffee words, part 1
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
 
@@ -278,6 +279,17 @@ export const PAGES: PageMeta[] = [
     live: STAGE.drinksGlossary,
     blurb: 'What’s in an espresso, a cappuccino, a flat white or a long black, from the Italian Espresso National Institute, UNESCO and named sources.',
     related: ['/guides/espresso-vs-pour-over-grind/', '/caffeine-calculator/', '/guides/how-a-moka-pot-works/'],
+  },
+  {
+    path: '/guides/coffee-tasting-terms/',
+    title: 'Coffee tasting terms: what cuppers mean by aroma, acidity, body and more',
+    short: 'Coffee tasting terms',
+    section: 'guide',
+    published: STAGE.tastingTerms,
+    modified: STAGE.tastingTerms,
+    live: STAGE.tastingTerms,
+    blurb: 'Fragrance, aroma, acidity, mouthfeel and the cupping score, defined from the SCA’s 2024 cupping standards.',
+    related: ['/guides/coffee-drinks-glossary/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',

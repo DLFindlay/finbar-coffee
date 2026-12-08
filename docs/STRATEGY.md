@@ -1230,3 +1230,24 @@ articles, not just new ones.
 cluster (split into several articles, one custom diagram each) and a new "types of coffee" topic
 category (one article + diagram per drink, published sporadically) -- both per David's explicit
 instruction to split rather than batch these as one giant piece.
+
+## Decision log: "Coffee words" cluster, types-of-coffee plan, image dedup (2026-12-08)
+
+- **Coffee words is a series of themed articles, not one A–Z glossary** (David's instruction). Part 1 is `/guides/coffee-tasting-terms/`, live 2027-02-01, with the eyebrow "Coffee words".
+  - It covers 35 terms in four groups: the senses, the cupping sections, cupping process words, and description vs. scoring.
+  - Every definition and number comes from the SCA's three public 2024 Coffee Value Assessment standards (102 preparation, 103 descriptive, 104 affective, linked directly as PDFs) or WCR's Sensory Lexicon page. Definitions are paraphrased with short quotes, because the standards allow reproduction only with SCA consent.
+  - This beats BaristaLife's dictionary on sourcing: each term matches the standard's own wording and numbers, including the reference taste solutions, the score anchors (all 9s = 100, all 5s = 79, −2 per non-uniform cup, −4 per defective cup) and the three permitted defects.
+  - It uses DefinedTermSet and FAQ schema.
+  - Planned next parts: espresso terms (WBC 2026 rules, INEI) and brewing & extraction terms. Bean & roast terms will follow once sources are reachable.
+- **Brewing & extraction terms are on hold.** They need peer-reviewed sources (the brewing control chart papers). PubMed serves a captcha to scripts, and we don't work around captchas. They'll be written once a source can be read directly, with a DOI link per the house rule.
+- **Diagrams: data goes in SVG, AI only for decoration.** A labelled diagram (cupping steps → sections → score) is hand-built SVG in the brand palette (`CuppingDiagram.astro`), so every word and number is exact and readable at 320 px. AI image models garble text and numbers, so AI generation is used for the decorative hero only. Hero prompts use the three brand hexes and say "no text".
+- **AI hero pipeline is blocked from this container:**
+  - vidIQ has 3 credits left (an image costs 12).
+  - The Vercel AI Gateway returns 401 for the team.
+  - Canva generated the tasting-terms hero (media `MAHdJTA6or0`, 2720×1536), but its full-size file is only reachable through Canva hosts that aren't allowlisted.
+  - The fix: pages pick up `src/assets/stock/articles/{slug}-hero.jpg` (and `src/assets/stock/recipes/{slug}.jpg`) through `import.meta.glob` when the file exists, so dropping the file in adds the hero with no code change.
+- **One image, one place, applied to my pages.**
+  - The `brew-methods/*` stock photos belong to the grind size chart carousel.
+  - They are removed as heroes from the three moka guides (how it works, sizes, compared) and from the recipe template, which showed the same V60 photo on four recipes and the moka photo on another.
+  - Each of those pages now shows only its own file, once one exists.
+- **`nespressoguide.com` is not a source.** It's an unofficial review site. The types-of-coffee articles will cite primary sources only: INEI, the WBC rules (the 2026 rules PDF defines espresso as about 30 ml with crema and defines the milk beverage), SCA standards and creators' own guides. Drinks with no primary definition (cortado, macchiato) wait until one is found, and the page will say where sources disagree.

@@ -3,7 +3,6 @@ import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
-import { stockImage } from '../../lib/stock';
 import { faqSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
 
@@ -15,7 +14,9 @@ import { isLive } from '../../lib/pages';
 const title = 'Moka pots compared: Bialetti vs Alessi, spec by spec';
 const description =
   'Six moka pots from Bialetti and Alessi side by side: aluminium or stainless steel, induction or not, every size and published capacity, from the makers’ own pages. A spec comparison, not a hands-on review.';
-const hero = stockImage('brew-methods/moka-pot');
+// Own image only (CLAUDE.md, one image one place): the brew-method moka photo belongs to the grind size chart.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/moka-pots-compared-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 const CHECKED = '2026-12-08';
 
 interface Pot {

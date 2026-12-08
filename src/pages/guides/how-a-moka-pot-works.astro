@@ -3,7 +3,6 @@ import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
-import { stockImage } from '../../lib/stock';
 import { BREW_METHODS } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
@@ -20,7 +19,9 @@ const description =
   'A moka pot uses steam pressure in its base to push hot water up through the coffee. A 2009 lab study measured the water at about 94–98°C and the pressure at roughly 1–2 bar, far below espresso’s 9.';
 
 const moka = BREW_METHODS.find((m) => m.id === 'moka-pot')!;
-const hero = stockImage('brew-methods/moka-pot');
+// Own image only (CLAUDE.md, one image one place): the brew-method moka photo belongs to the grind size chart.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-a-moka-pot-works-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 
 const S = {
   navarini: {

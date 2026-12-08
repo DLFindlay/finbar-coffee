@@ -1,0 +1,115 @@
+---
+/**
+ * The SCA cupping method as a diagram: the three cupping steps, the cupping sections each step
+ * assesses, the sense each one uses, and how the 9-point ratings become a score. Every label and
+ * number is from SCA Standards 102-2024, 103-2024 and 104-2024; nothing here is ours. Drawn as SVG
+ * (not an AI image) so the words and numbers are exact and stay sharp at any size.
+ */
+const E = 'var(--espresso, #2b1b14)';
+const T = 'var(--terracotta, #b5542d)';
+const O = 'var(--oat, #f4ede1)';
+
+const steps = [
+  {
+    n: 1,
+    title: 'Smell the dry grounds',
+    detail: '8.25 g per 150 ml of cup, ground fresh',
+    sections: [{ name: 'Fragrance', sense: 'smell, through the nose' }],
+  },
+  {
+    n: 2,
+    title: 'Pour water at 93 ± 3°C to the rim',
+    detail: 'leave the crust 3–5 min, break it, skim',
+    sections: [{ name: 'Aroma', sense: 'smell, at the crust and the break' }],
+  },
+  {
+    n: 3,
+    title: 'Slurp from a spoon as it cools',
+    detail: 'from about 70°C, at least three rounds',
+    sections: [
+      { name: 'Flavor', sense: 'taste + smell from the mouth' },
+      { name: 'Aftertaste', sense: 'taste + smell, after the sip' },
+      { name: 'Acidity', sense: 'taste (sour)' },
+      { name: 'Sweetness', sense: 'taste or smell' },
+      { name: 'Mouthfeel', sense: 'touch' },
+      { name: 'Overall', sense: 'the whole impression' },
+    ],
+  },
+];
+
+// Layout (viewBox units). One column, so it reads top to bottom on a phone.
+const W = 360;
+const X = 16;
+const BOX = W - 2 * X;
+let y = 12;
+const blocks = steps.map((s) => {
+  const top = y;
+  const head = 46;
+  const rows = s.sections.length * 34;
+  y += head + rows + 18 + 22;
+  return { ...s, top, head, rows, h: head + rows + 18 };
+});
+const scoreTop = y;
+const H = scoreTop + 128;
+---
+<figure class="cupdiag">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cupdiag-t cupdiag-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="cupdiag-t">How an SCA cupping works, step by step</title>
+    <desc id="cupdiag-d">
+      Step 1: smell the dry grounds, which is the fragrance section. Step 2: pour water at 93 plus or minus 3 degrees
+      Celsius to the rim, leave the crust for 3 to 5 minutes, break and skim it; this is the aroma section. Step 3:
+      from about 70 degrees, slurp from a spoon at least three times as it cools, assessing flavor, aftertaste,
+      acidity, sweetness, mouthfeel and overall. Across five cups the cupper also notes uniformity and defects. In the
+      affective assessment each of the eight sections is rated 1 to 9; all 9s give a score of 100 and all 5s give 79,
+      minus 2 points for each non-uniform cup and 4 for each defective cup.
+    </desc>
+    {blocks.map((b, i) => (
+      <g>
+        <rect x={X} y={b.top} width={BOX} height={b.h} rx="12" fill={O} stroke={E} stroke-width="1.5" />
+        <circle cx={X + 24} cy={b.top + 23} r="13" fill={T} />
+        <text x={X + 24} y={b.top + 28} text-anchor="middle" class="n">{b.n}</text>
+        <text x={X + 46} y={b.top + 21} class="h">{b.title}</text>
+        <text x={X + 46} y={b.top + 37} class="s">{b.detail}</text>
+        {b.sections.map((sec, j) => (
+          <g>
+            <rect x={X + 12} y={b.top + b.head + j * 34} width={BOX - 24} height="28" rx="6" fill="#fff" stroke={T} stroke-width="1" />
+            <text x={X + 22} y={b.top + b.head + j * 34 + 18.5} class="sec">{sec.name}</text>
+            <text x={X + BOX - 22} y={b.top + b.head + j * 34 + 18.5} text-anchor="end" class="sense">{sec.sense}</text>
+          </g>
+        ))}
+        <path
+          d={`M ${W / 2} ${b.top + b.h + 3} v 14 m -6 -7 l 6 7 l 6 -7`}
+          fill="none"
+          stroke={T}
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    ))}
+    <rect x={X} y={scoreTop} width={BOX} height="116" rx="12" fill={E} />
+    <text x={X + 16} y={scoreTop + 24} class="sh">Across 5 cups: uniformity and defects</text>
+    <text x={X + 16} y={scoreTop + 48} class="sb">Each of the 8 sections is rated 1 to 9</text>
+    <text x={X + 16} y={scoreTop + 68} class="sb">All 9s = 100 · all 5s = 79</text>
+    <text x={X + 16} y={scoreTop + 88} class="sb">−2 per non-uniform cup, −4 per defective cup</text>
+    <text x={X + 16} y={scoreTop + 106} class="sf">SCA Standards 102, 103 and 104 (2024)</text>
+  </svg>
+  <figcaption>
+    How a cupping runs under the SCA’s 2024 standards, and which term belongs to which step. The scoring box applies to
+    the affective (quality) assessment; the descriptive assessment rates intensity on a 0–15 scale instead.
+  </figcaption>
+</figure>
+
+<style>
+  .cupdiag { margin: 1.5rem auto; max-width: 34rem; }
+  .cupdiag svg { width: 100%; height: auto; display: block; font-family: var(--font-sans, system-ui, sans-serif); }
+  .cupdiag figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  .n { font-size: 15px; font-weight: 700; fill: #fff; }
+  .h { font-size: 14px; font-weight: 700; fill: var(--espresso, #2b1b14); }
+  .s { font-size: 11.5px; fill: var(--espresso, #2b1b14); opacity: 0.8; }
+  .sec { font-size: 13px; font-weight: 700; fill: var(--espresso, #2b1b14); }
+  .sense { font-size: 11px; fill: var(--terracotta, #b5542d); }
+  .sh { font-size: 13.5px; font-weight: 700; fill: var(--oat, #f4ede1); }
+  .sb { font-size: 12.5px; fill: var(--oat, #f4ede1); }
+  .sf { font-size: 10.5px; fill: var(--oat, #f4ede1); opacity: 0.7; }
+</style>

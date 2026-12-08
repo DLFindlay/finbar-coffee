@@ -6,7 +6,6 @@ import Sources from '../../components/Sources.astro';
 import RecipeTimer from '../../components/RecipeTimer.svelte';
 import { RECIPES, ratioOf, calcLink, type Recipe } from '../../lib/recipes';
 import { PAGE_BY_PATH } from '../../lib/pages';
-import { stockImage } from '../../lib/stock';
 import { faqSchema, howToSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -21,15 +20,13 @@ const oz = (g: number) => Math.round((g / 28.3495) * 10) / 10;
 const flOz = (g: number) => Math.round((g / 29.5735) * 10) / 10;
 const CHECKED = r.checked ?? '2026-12-07';
 
-const hero = r.noHero
-  ? { img: undefined, alt: '' }
-  : r.calcMethod === 'aeropress'
-    ? { img: stockImage('brew-methods/aeropress'), alt: 'An AeroPress brewing coffee into a cup' }
-    : r.calcMethod === 'french-press'
-      ? { img: stockImage('brew-methods/french-press'), alt: 'A French press of coffee on a table' }
-      : r.calcMethod === 'moka-pot'
-        ? { img: stockImage('brew-methods/moka-pot'), alt: 'A stovetop moka pot' }
-        : { img: stockImage('brew-methods/v60'), alt: 'A V60 pour-over dripper brewing coffee' };
+/**
+ * One image, one place (CLAUDE.md): the brew-method stock photos belong to the grind size chart, so a
+ * recipe shows a hero only when it has its own file at src/assets/stock/recipes/{slug}.jpg.
+ */
+const RECIPE_HEROES = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/recipes/*.jpg', { eager: true });
+const ownHero = RECIPE_HEROES[`../../assets/stock/recipes/${r.path.split('/').filter(Boolean).at(-1)}.jpg`]?.default;
+const hero = { img: r.noHero ? undefined : ownHero, alt: `${r.brewer.split(' (')[0]} brewing, for ${r.name}` };
 
 /** The brew-along timer only makes sense when the creator published clock times. */
 const timed = r.steps.some((s) => s.at && /\d:\d{2}/.test(s.at));

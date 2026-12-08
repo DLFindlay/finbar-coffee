@@ -46,6 +46,7 @@ const S = {
 };
 
 const mokaLive = isLive('/guides/how-a-moka-pot-works/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
 
 /** Plain-text definitions for the DefinedTermSet schema; the page body expands on each. */
 const TERMS = [
@@ -217,6 +218,13 @@ const faq = [
     Milk drinks get their caffeine from the espresso in them, so count the shots. The
     <a href="/caffeine-calculator/">caffeine calculator</a> adds them up for a day.
   </p>
+
+  {tastingLive && (
+    <p>
+      For the words people use to describe how a coffee tastes, such as aroma, acidity and mouthfeel, see
+      <a href="/guides/coffee-tasting-terms/">coffee tasting terms</a>.
+    </p>
+  )}
 
   <Faq items={faq} />
 
