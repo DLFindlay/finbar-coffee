@@ -45,7 +45,10 @@ export const STAGE = {
   caffeine: '2026-12-07', // Day 1
   costPerCup: '2026-12-09', // Day 3
   coldBrew: '2026-12-12', // Day 6
-  authors: '2026-12-13', // Day 7
+  // Paused 2026-12-08 (David): not content, holding the Dec 13 content-supply slot for no reason.
+  // Pushed out past the current queue; equipmentTerms takes the Dec 13 slot instead.
+  authors: '2027-02-15',
+  equipmentTerms: '2026-12-13', // Coffee words, part 4: grinder/equipment vocabulary (burrs, WDT, Q Grader, bypass shot)
   halfLife: '2026-12-14', // Day 9 (moved from Dec 15 to land on the Mon cron)
   recipes: '2026-12-17', // Day 11: /recipes/ hub + 4:6 method
   hoffmannV60: '2026-12-21',
@@ -67,6 +70,7 @@ export const STAGE = {
   beanRoastTerms: '2027-02-11', // Coffee words, part 3
   statistics: '2026-12-31', // coffee statistics hub
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
+  curiosities1: '2027-02-18', // first "Coffee curiosities" piece (Additional Content Pillars, STRATEGY.md)
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -173,7 +177,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What burr shape does to particle spread, flavour and price.',
-    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/guides/best-coffee-grinders/'],
+    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/guides/best-coffee-grinders/', '/guides/coffee-equipment-terms/'],
   },
   {
     path: '/guides/hand-grinder-vs-electric/',
@@ -291,7 +295,7 @@ export const PAGES: PageMeta[] = [
     title: 'Coffee glossary: every term, from grind to cup',
     short: 'Glossary',
     section: 'guide',
-    // Gated to the LATEST of the four themed pages it links to (beanRoastTerms, Feb 11), not the
+    // Gated to the LATEST of the five themed pages it links to (beanRoastTerms, Feb 11), not the
     // earliest: the hub must not go live/discoverable before every page whose anchors it links to
     // is itself live, or it would leak those pages' existence ahead of their own staged date.
     published: STAGE.beanRoastTerms,
@@ -299,7 +303,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.beanRoastTerms,
     blurb: 'Every coffee term defined on Finbar Coffee, alphabetically, searchable, each linking to its full definition.',
     author: 'finbar',
-    related: ['/guides/coffee-drinks-glossary/', '/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/'],
+    related: ['/guides/coffee-drinks-glossary/', '/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/coffee-bean-and-roast-terms/', '/guides/coffee-equipment-terms/'],
+  },
+  {
+    path: '/guides/coffee-equipment-terms/',
+    title: 'Coffee equipment terms: burrs, WDT, Q Grader and more',
+    short: 'Equipment terms',
+    section: 'guide',
+    published: STAGE.equipmentTerms,
+    modified: STAGE.equipmentTerms,
+    live: STAGE.equipmentTerms,
+    blurb: 'Burrs, WDT, Q Grader, bypass shot, single dosing and retention, defined with named sources.',
+    author: 'finbar',
+    related: ['/guides/conical-vs-flat-burrs/', '/grinders/', '/guides/glossary/', '/guides/coffee-extraction-terms/'],
   },
   {
     path: '/guides/coffee-tasting-terms/',

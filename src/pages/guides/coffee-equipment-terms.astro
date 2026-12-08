@@ -1,0 +1,164 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+
+/**
+ * Coffee words, part 4: grinder and equipment vocabulary. Named next in the glossary proposal
+ * (docs/STRATEGY.md, 2026-12-08 proposal + Additional Content Pillars) and in the queued Dec 13
+ * content-supply slot that used to hold /authors/ (paused 2026-12-08: not content, and nothing was
+ * waiting on it being in the queue). Every term is either a mechanical description that needs no
+ * citation (burrs, single dosing, retention) or a named-source claim (checked 2026-12-08): WDT's
+ * attribution to John Weiss is from Daily Coffee News' interview with him, corroborated by Clive
+ * Coffee and Seattle Coffee Gear; the Q Grader program is described from the SCA's own current page,
+ * since the SCA took over operating the program from the Coffee Quality Institute on 2025-10-01.
+ */
+const PATH = '/guides/coffee-equipment-terms/';
+const title = 'Coffee equipment terms: burrs, WDT, Q Grader and more';
+const description =
+  'Burrs, WDT, Q Grader, bypass shot, single dosing and retention, defined plainly — with Daily Coffee News’ interview with WDT’s creator and the SCA’s own Q Grader page as sources.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  dcn: {
+    label: 'Daily Coffee News, “What Is WDT In Espresso? We Talked To Its Creator, John Weiss” (December 14, 2022)',
+    url: 'https://dailycoffeenews.com/2022/12/14/what-is-wdt-in-espresso-we-talked-to-its-creator-john-weiss',
+  },
+  clive: {
+    label: 'Clive Coffee, “Do You Really Need WDT?”',
+    url: 'https://clivecoffee.com/blogs/learn/do-you-really-need-wdt',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, “Puck Prep & WDT: What They Are and Why They Matter”',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/puck-prep-wdt-distribution',
+  },
+  sca: {
+    label: 'SCA, “Evolved Q Grader Program”',
+    url: 'https://education.sca.coffee/q-grader',
+  },
+  conicalFlat: {
+    label: 'Finbar Coffee, “Conical vs. flat burrs: what the difference does to your cup”',
+    url: '/guides/conical-vs-flat-burrs/',
+  },
+};
+
+const TERMS = [
+  {
+    id: 'burrs',
+    name: 'Burrs',
+    description:
+      'The two cutting surfaces inside a grinder that shear beans into particles as they pass between them, instead of smashing them like a blade grinder. Nearly every grinder worth recommending uses burrs rather than blades, in one of two shapes — conical or flat — which affects particle spread, heat and price; see our full comparison.',
+  },
+  {
+    id: 'wdt',
+    name: 'WDT (Weiss Distribution Technique)',
+    description:
+      'Stirring the dose of ground coffee in the portafilter basket with thin needles before tamping, to break up clumps and even out density so water doesn’t channel through the puck. Named for John Weiss, who first wrote it up on the Home-Barista.com forum in December 2005.',
+  },
+  {
+    id: 'q-grader',
+    name: 'Q Grader',
+    description:
+      'A licensed professional certification in green-coffee grading and cupping. The Q Grader Program was established by the Coffee Quality Institute in 2004; since October 1, 2025 the SCA has operated it as the “Evolved Q Grader Program,” built on its Coffee Value Assessment standards.',
+  },
+  {
+    id: 'bypass-shot',
+    name: 'Bypass shot',
+    description:
+      'An espresso shot diluted with added hot water after extraction, rather than brewed longer — used to bring down strength or volume (an Americano is one common bypass drink) without changing the extraction itself.',
+  },
+  {
+    id: 'single-dosing',
+    name: 'Single dosing',
+    description:
+      'Grinding only the exact amount of coffee needed for one dose each time, rather than keeping a reservoir of beans in the grinder’s hopper — common with espresso grinders to keep every dose fresh and to avoid flavor carryover between different beans.',
+  },
+  {
+    id: 'retention',
+    name: 'Retention',
+    description:
+      'Ground coffee left trapped inside a grinder’s chute, burrs or exit path between doses, which can mix into the next grind. Single-dosing grinders are generally designed to minimize retention; hopper-fed grinders retain more but matter less if the same bean is ground continuously.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Do I need a WDT tool?',
+    a: `No — a thin needle, a cocktail stick or a WDT tool all do the same job of breaking up clumps before tamping. See <a href="${S.clive.url}">Clive Coffee's rundown</a> and <a href="${S.scg.url}">Seattle Coffee Gear's</a> for how and why it works.`,
+  },
+  {
+    q: 'What’s the difference between a Q Grader and a barista?',
+    a: 'A barista makes coffee; a Q Grader is certified to professionally grade and cup green (unroasted) coffee against international standards, mainly used in buying and selling, not in a café.',
+  },
+  {
+    q: 'Does retention matter for a home grinder?',
+    a: 'Mostly if you switch beans often — a few grams of yesterday’s bean mixed into today’s grind matters more when the beans are very different. If you grind the same bag for days, retention barely changes what ends up in the cup.',
+  },
+];
+---
+
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee words"
+  schema={[definedTermSetSchema({ name: 'Coffee equipment terms', path: PATH, terms: TERMS }), faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> the words that come up around grinders and espresso prep —
+      what burrs actually do, what WDT and single dosing mean, what a Q Grader is certified to do,
+      and what a bypass shot is. Part of the same glossary as our drinks, tasting, extraction and
+      bean/roast word pages — see the <a href="/guides/glossary/">full glossary</a> for all of them
+      in one list.
+    </p>
+  </div>
+
+  <dl>
+    {TERMS.map((t) => (
+      <div id={t.id}>
+        <dt><h2>{t.name}</h2></dt>
+        <dd><p>{t.description}</p></dd>
+      </div>
+    ))}
+  </dl>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.dcn, note: 'WDT’s origin and 2005 date' },
+      { ...S.clive, note: 'WDT technique and whether it’s needed' },
+      { ...S.scg, note: 'WDT mechanics' },
+      { ...S.sca, note: 'Q Grader Program, current operator and history' },
+      { ...S.conicalFlat, note: 'Burr shapes, in full' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
+
+<style>
+  .summary {
+    background: var(--oat-deep);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary p {
+    margin: 0;
+  }
+  dl > div {
+    margin-bottom: 1.5rem;
+  }
+  dt h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+    color: var(--terracotta-dark);
+  }
+  dd {
+    margin: 0;
+  }
+  dd p {
+    margin: 0;
+  }
+</style>
