@@ -1,0 +1,143 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Puck prep and WDT: the full process, not just the needle stir';
+const description =
+  'WDT breaks up clumps, but puck prep is the whole sequence — distribution, then a level, even tamp — and skipping the other two steps is why some people still get channeling with a WDT tool in hand.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  dcn: {
+    label: 'Daily Coffee News, "What Is WDT In Espresso? We Talked To Its Creator, John Weiss" (December 14, 2022)',
+    url: 'https://dailycoffeenews.com/2022/12/14/what-is-wdt-in-espresso-we-talked-to-its-creator-john-weiss',
+  },
+  clive: {
+    label: 'Clive Coffee, "Do You Really Need WDT?"',
+    url: 'https://clivecoffee.com/blogs/learn/do-you-really-need-wdt',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, "Puck Prep & WDT: What They Are and Why They Matter"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/puck-prep-wdt-distribution',
+  },
+};
+
+const steps = [
+  {
+    title: 'Dose into the basket as evenly as you can',
+    body: 'Pour or funnel the ground coffee in a slow, centered stream rather than dumping it off to one side. This doesn’t replace distribution, but starting lopsided makes the needle stage take longer and still leave a bias.',
+  },
+  {
+    title: 'Stir with a needle tool (WDT), not just on top',
+    body: `Work thin needles down through the full depth of the grounds, not just across the surface, breaking up clumps and dragging dense pockets out toward the edges. A dedicated WDT tool, a cocktail stick, or a bundle of sewing needles all do the same job — the tool isn’t the part that matters (${S.clive.label}).`,
+  },
+  {
+    title: 'Level before you tamp',
+    body: 'Run a straight edge, a finger, or a leveling tool across the top of the basket to knock down any peaks left by the needle stage. A levelled bed means the tamper meets the same resistance everywhere, instead of pressing harder on one side.',
+  },
+  {
+    title: 'Tamp straight down, once',
+    body: 'One firm, level tamp compacts the puck into a uniform density. Repeated tamping or tamping at an angle re-introduces the unevenness the first three steps were meant to remove.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Do I actually need a dedicated WDT tool?',
+    a: `No — a thin needle, a cocktail stick, an unfolded paperclip or a bundle of fine sewing needles all break up clumps the same way a branded WDT tool does. What matters is working the needles through the full depth of the dose, not the tool itself (${S.clive.label}).`,
+  },
+  {
+    q: 'Who invented WDT, and is it actually that recent?',
+    a: `WDT is named for John Weiss, who wrote it up on the Home-Barista.com forum in December 2005 as a fix for clumping he was seeing with a conical burr grinder. It predates most of the gear marketed around it today by close to two decades (${S.dcn.label}).`,
+  },
+  {
+    q: 'Is WDT the same thing as the Ross Droplet Technique (RDT)?',
+    a: 'No — different problem, same symptom. RDT adds a trace of water to whole beans before grinding to cut the static charge that makes grounds cling and clump in the first place. WDT happens after grinding, breaking up whatever clumps already made it into the basket. They’re not a substitute for each other: RDT reduces how much clumping happens, WDT fixes what’s still there once the dose is in the basket. See our guide to static in grounds for the RDT side.',
+  },
+  {
+    q: 'Can WDT make a shot worse?',
+    a: 'Over-stirring or dragging the needles in a way that compacts the grounds rather than loosening them can work against you, and skipping the level-and-tamp steps after WDT leaves the puck no more even than before — the needle stage is one part of a sequence, not a fix on its own.',
+  },
+  {
+    q: 'Does puck prep matter more for some baskets than others?',
+    a: `A narrower, deeper basket depends more on even distribution through its full depth than a wide, shallow one does, since there’s more vertical room for a dense pocket to form and go unnoticed until water finds the easy path around it (${S.scg.label}).`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.espressoPuckPrepWdt}
+  eyebrow="Espresso"
+  author="jason"
+  schema={[
+    faqSchema(faq),
+    howToSchema({
+      name: title,
+      description,
+      path: '/guides/espresso-puck-prep-wdt/',
+      steps: steps.map((s) => ({ name: s.title, text: s.body })),
+    }),
+  ]}
+>
+  <p>
+    A <a href="/guides/coffee-equipment-terms/#wdt">WDT tool</a> stirring the grounds gets
+    recommended on its own so often that it's easy to assume the needle stir is the whole fix.
+    It's one step in a sequence — dose, stir, level, tamp — and the order matters: distributing
+    the grounds without leveling them afterward, or tamping without distributing first, both leave
+    the same channeling problem the needle stage was supposed to solve.
+  </p>
+
+  <h2>Why distribution alone isn't puck prep</h2>
+  <p>
+    WDT is named for John Weiss, who first described working thin needles through a dose of ground
+    coffee on the Home-Barista.com forum in December 2005, as a fix for clumping he was seeing with
+    a conical burr grinder (<a href={S.dcn.url} target="_blank" rel="noopener noreferrer">{S.dcn.label}</a>).
+    The technique breaks up clumps and drags denser pockets toward the edges of the basket — but a
+    basket that's been stirred and then tamped unevenly, or tamped at an angle, still ends up with
+    water finding the easiest path through the puck rather than flowing evenly across it. Puck prep
+    is the full sequence that actually prevents that, not the needle stage in isolation.
+  </p>
+
+  <h2>The process, step by step</h2>
+  {steps.map((s, i) => (
+    <>
+      <h3>{i + 1}. {s.title}</h3>
+      <p>{s.body}</p>
+    </>
+  ))}
+
+  <h2>What goes wrong, and which step to blame</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Which step to fix</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shot channels (uneven, fast-then-slow flow) despite using a WDT tool</th><td>Stirred the surface without reaching full depth, or skipped leveling before the tamp</td><td>Work the needles deeper; level before tamping</td></tr>
+        <tr><th scope="row">Puck comes out with a visible dry spot or crater after the shot</th><td>A dense pocket that was never broken up, or a tilted tamp</td><td>Redo the needle stage through the full depth; tamp level, straight down</td></tr>
+        <tr><th scope="row">Grounds still clump before they even reach the basket</th><td>Static charge from grinding, not a distribution problem</td><td>Not a puck-prep issue — see <a href="/guides/static-in-grounds/">static in grounds (RDT)</a></td></tr>
+        <tr><th scope="row">Shot is fine some days, channels on others with the same routine</th><td>Grind or dose drifted, or the bean's own density changed with a new bag</td><td>Re-check grind and dose — see <a href="/guides/dial-in-espresso/">dialing in</a> before blaming puck prep</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Puck prep fixes unevenness after the grounds are already in the basket; it doesn't fix a grind
+    or dose that's wrong for the shot you're pulling. If channeling persists after a careful
+    dose-stir-level-tamp sequence, the more likely culprit is the variable covered in{' '}
+    <a href="/guides/dial-in-espresso/">dialing in espresso</a> — grind size, dose and ratio —
+    rather than anything puck prep alone can solve.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.dcn, note: 'WDT’s origin, creator and 2005 date' },
+      { ...S.clive, note: 'whether a dedicated WDT tool is necessary' },
+      { ...S.scg, note: 'puck prep as a full sequence, not just the needle stage' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

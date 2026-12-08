@@ -97,8 +97,10 @@ export const STAGE = {
   // Google AI-Overview/PAA research (DataForSEO and Firecrawl both credit-exhausted that night, so this
   // round used the free live-SERP fallback instead). Reserved ahead of each page's own build, same
   // pattern as the first batch above.
-  rossDropletTechnique: '2027-01-13', // keyword-gap: RDT, cross-links static-in-grounds + burr-replacement-timing
-  espressoPuckPrepWdt: '2027-01-15', // keyword-gap: WDT/puck prep, deeper companion to dial-in-espresso
+  // rossDropletTechnique reservation dropped 2026-12-08 (second look): static-in-grounds.astro already
+  // has a full "(RDT)" section — same mechanism, same Matter/Sci.News sources, same FAQ question almost
+  // verbatim — so a standalone RDT page would be near-duplicate content, not a real gap. See STRATEGY.md.
+  espressoPuckPrepWdt: '2027-01-13', // keyword-gap: WDT/puck prep, deeper companion to dial-in-espresso
   grinderRetentionExplained: '2027-01-19', // keyword-gap: total vs exchange retention, definitional
   coffeeFreshness151515Rule: '2027-01-21', // keyword-gap: zero new research, synthesis of already-public figures
   descaleByWaterHardness: '2027-01-23', // keyword-gap: reuses water-hardness.ts dataset, strongest differentiator of this batch
@@ -346,7 +348,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.equipmentTerms,
     blurb: 'Burrs, WDT, Q Grader, bypass shot, single dosing and retention, defined with named sources.',
     author: 'finbar',
-    related: ['/guides/conical-vs-flat-burrs/', '/grinders/', '/guides/glossary/', '/guides/coffee-extraction-terms/'],
+    related: ['/guides/conical-vs-flat-burrs/', '/grinders/', '/guides/glossary/', '/guides/coffee-extraction-terms/', '/guides/espresso-puck-prep-wdt/'],
   },
   {
     path: '/guides/coffee-tasting-terms/',
@@ -617,7 +619,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.dialInEspresso,
     author: 'jason',
     blurb: 'Adjust one variable at a time — grind, dose, then time — until the shot lands in a target ratio and tastes right.',
-    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/guides/what-is-espresso/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/guides/what-is-espresso/', '/guides/espresso-puck-prep-wdt/'],
   },
   {
     path: '/guides/burr-replacement-timing/',
@@ -641,7 +643,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.staticInGrounds,
     author: 'caitriona',
     blurb: 'A 2023 peer-reviewed study in Matter found grinder static depends mainly on bean moisture — which is why the Ross Droplet Technique works.',
-    related: ['/guides/burr-replacement-timing/', '/guides/espresso-troubleshooting/'],
+    related: ['/guides/burr-replacement-timing/', '/guides/espresso-troubleshooting/', '/guides/espresso-puck-prep-wdt/'],
   },
   {
     path: '/guides/grind-without-a-grinder/',
@@ -689,7 +691,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.diagnosticEspresso,
     author: 'caitriona',
     blurb: 'Symptom-first fixes for sour, bitter, missing crema and channeling, plus telling static apart from an extraction problem.',
-    related: ['/guides/dial-in-espresso/', '/guides/coffee-extraction-terms/', '/guides/static-in-grounds/', '/guides/pour-over-troubleshooting/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/dial-in-espresso/', '/guides/coffee-extraction-terms/', '/guides/static-in-grounds/', '/guides/pour-over-troubleshooting/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/espresso-puck-prep-wdt/'],
+  },
+  {
+    path: '/guides/espresso-puck-prep-wdt/',
+    title: 'Puck prep and WDT: the full process, not just the needle stir',
+    short: 'Puck prep & WDT',
+    section: 'guide',
+    published: STAGE.espressoPuckPrepWdt,
+    modified: STAGE.espressoPuckPrepWdt,
+    live: STAGE.espressoPuckPrepWdt,
+    author: 'jason',
+    blurb: 'WDT alone doesn’t prevent channeling — dose, stir, level, then tamp is the full sequence, and skipping a step is why some people still get an uneven shot.',
+    related: ['/guides/dial-in-espresso/', '/guides/coffee-equipment-terms/', '/guides/static-in-grounds/', '/guides/espresso-troubleshooting/'],
   },
   { path: '/how-we-test/', title: 'How we test and where our numbers come from', short: 'How we test', section: 'about', published: D, modified: '2026-12-08' },
   { path: '/about/', title: 'About Finbar Coffee', short: 'About', section: 'about', published: D, modified: D },
