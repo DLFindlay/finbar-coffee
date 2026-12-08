@@ -1,0 +1,120 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Espresso troubleshooting: sour, bitter, no crema, channeling, fast or slow shots';
+const description =
+  'Symptom-first espresso fixes — what a fast or stalled shot, thin or missing crema, and uneven taste each point to, grounded in dose, ratio, time and the Golden Cup Standard.';
+
+const esp = METHOD_BY_ID.espresso;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const staticLive = isLive('/guides/static-in-grounds/');
+
+const rows = [
+  {
+    symptom: `Shot finishes well under ${esp.time}, tastes sour or thin`,
+    cause: 'Under-extraction — grind too coarse for the dose/basket',
+    fix: 'Grind finer, keeping dose and target yield fixed',
+  },
+  {
+    symptom: `Shot runs past ${esp.time} or stalls before reaching target weight`,
+    cause: 'Over-extraction — grind too fine',
+    fix: 'Grind coarser, keeping dose and target yield fixed',
+  },
+  {
+    symptom: 'Thin, pale or absent crema',
+    cause: 'Stale beans (off-gassed CO2), too-coarse grind, or old/low-pressure machine',
+    fix: 'Check roast date first; if beans are fresh, grind finer and check machine pressure',
+  },
+  {
+    symptom: 'Shot sprays, spurts or the stream splits unevenly from the portafilter',
+    cause: 'Channeling — water cutting a path through the puck instead of flowing evenly',
+    fix: 'Check tamp level and distribution before changing grind',
+  },
+  {
+    symptom: 'Tastes different shot to shot at the identical setting',
+    cause: 'Inconsistent dose, tamp, or distribution — not the grind setting itself',
+    fix: 'Weigh dose precisely; standardize distribution and tamp technique',
+  },
+  {
+    symptom: 'Grounds clump or stick to the portafilter/funnel before tamping',
+    cause: 'Static electricity from grinding, not an extraction problem',
+    fix: staticLive ? 'See our static-in-grounds guide — a trace of water on the beans (RDT) fixes this' : 'A trace of water on the beans before grinding (the Ross Droplet Technique) neutralizes the static',
+  },
+];
+
+const faq = [
+  {
+    q: 'My espresso tastes sour — what do I change first?',
+    a: 'Grind finer, keeping dose and target ratio fixed, then re-pull. A sour or thin shot that finished notably fast is under-extraction from too coarse a grind — the same diagnostic logic as a sour pour-over, just on a faster timescale.',
+  },
+  {
+    q: 'My espresso tastes bitter — what do I change first?',
+    a: 'Grind coarser. A bitter, harsh or dry shot that ran long or stalled before reaching target weight points to over-extraction from too fine a grind.',
+  },
+  {
+    q: 'Why does my espresso have no crema?',
+    a: 'Check roast date before touching the grinder — beans past their peak off-gas less CO2, which is a major source of crema, and no grind adjustment fixes stale beans. If the beans are fresh and crema is still thin, a too-coarse grind or a machine not reaching full pressure are the next things to check.',
+  },
+  {
+    q: 'What does channeling look like in practice?',
+    a: extractionLive
+      ? 'A stream from the portafilter that sprays, splits or runs unevenly rather than flowing as one or two steady streams, often paired with a shot that tastes both sour and bitter at once — some parts of the puck over-extracted, others under. See our brewing and extraction terms guide for the full mechanism.'
+      : 'A stream from the portafilter that sprays, splits or runs unevenly rather than flowing as one or two steady streams, often paired with a shot that tastes both sour and bitter at once — some parts of the puck over-extracted, others under.',
+  },
+  {
+    q: 'Is clumped or static-y ground coffee an extraction problem?',
+    a: 'No — grounds sticking to the portafilter or funnel before tamping is electrostatic, caused by the grinding process itself, and doesn’t indicate anything about your grind setting or extraction. It’s a separate (and separately fixable) issue from the sour/bitter diagnostics above.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticEspresso}
+  eyebrow="Troubleshooting"
+  author="caitriona"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Espresso compresses the same under/over-extraction logic as any other brew method into a much
+    narrower window of grind, time and weight, which is part of why small changes have bigger
+    effects than with pour-over or French press. Most symptoms still sort into the same two
+    buckets: too fast and under-extracted, or too slow and over-extracted — plus a few mechanical
+    issues (channeling, static) that aren't about extraction at all.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">What to try</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Rule out mechanical issues before changing grind</h2>
+  <p>
+    Channeling and static both produce symptoms that look like a grind problem but aren't fixed by
+    changing the grind setting. Channeling comes from how the puck was prepared — tamp level,
+    distribution, any gaps against the basket wall — not from how fine or coarse the coffee is.
+    Static is a side effect of grinding itself, unrelated to extraction. Check both before assuming
+    a bad shot means the grind setting is wrong.
+  </p>
+
+  <p>
+    For the full step-by-step process of finding the right grind setting for a new bag of beans,
+    see{' '}
+    {dialInLive ? <a href="/guides/dial-in-espresso/">how to dial in espresso</a> : 'our dial-in-espresso guide'}, and{' '}
+    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> for the Golden Cup
+    Standard and what extraction yield actually measures.
+  </p>
+
+  <Faq items={faq} />
+</Article>

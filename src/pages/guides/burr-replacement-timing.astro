@@ -1,0 +1,120 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'When to replace your grinder’s burrs';
+const description =
+  'A named manufacturer figure for one grinder, plus the general steel/ceramic ranges from independent sourcing, and the actual signs worth watching for instead of counting pounds of coffee.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  moccamaster: {
+    label: 'Moccamaster support, “How often do I need to replace my burrs?”',
+    url: 'https://support.moccamaster.com/hc/en-us/articles/13953530579731-How-often-do-I-need-to-replace-my-burrs',
+  },
+  pourco: {
+    label: 'The Daily Pour Co, “How Often to Replace Your Coffee Gear”',
+    url: 'https://thedailypourco.com/posts/how-often-to-replace-your-coffee-gear',
+  },
+  caffenado: {
+    label: 'Caffenado, “How Often Should You Replace Coffee Grinder Burrs”',
+    url: 'https://www.caffenado.com/how-often-should-you-replace-coffee-grinder-burrs/',
+  },
+};
+
+const faq = [
+  {
+    q: 'How many pounds of coffee do steel burrs last?',
+    a: `Independent write-ups on home grinders put flat and conical steel burrs at roughly 500–1,000 lbs (about 225–450 kg) before performance noticeably drops (${S.pourco.label}). One manufacturer, Moccamaster, states its KM5’s hardened-steel burrs directly: rated for about 550 lbs before replacement may be needed (${S.moccamaster.label}).`,
+  },
+  {
+    q: 'Do ceramic burrs last longer than steel?',
+    a: `By most independent accounts, yes: one source puts ceramic burrs at roughly 750–800 lbs against steel’s 500–600 lbs in the same write-up (${S.caffenado.label}). Ceramic is more brittle, though, so it tends to chip rather than gradually dull if it hits a hard foreign object.`,
+  },
+  {
+    q: 'How many years is that for a typical home user?',
+    a: `At a single ~20 g brew a day, 500 lbs works out to roughly 10–12 years (${S.pourco.label}) — which is why most home users never replace burrs at all before the grinder itself is retired for an unrelated reason. Moccamaster’s own figure for the KM5 lands in the same range: about 10 years at a stated 69 g/day of typical home use.`,
+  },
+  {
+    q: 'Does espresso wear burrs faster than filter grinding?',
+    a: 'A finer grind setting means more burr-to-bean contact per gram ground, which independent write-ups describe as faster wear than a coarser filter grind at the same weight of coffee — relevant if a grinder splits time between espresso and filter duty rather than running at one setting only.',
+  },
+  {
+    q: 'Is a grinder worth keeping once the burrs wear out?',
+    a: 'For most home grinders, yes — a replacement burr set is a fraction of the price of a new grinder, and nothing else in a well-built grinder wears out on a comparable timescale. Check whether the manufacturer still sells a replacement set for your specific model before assuming it’s available.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.burrReplacementTiming}
+  eyebrow="Maintenance"
+  author="kevin"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Burrs wear gradually, not suddenly, so there’s no single countdown that fits every grinder —
+    it depends on burr material, how fine you grind, and how much coffee passes through. The
+    numbers below are starting points from manufacturer and independent sourcing, not a maintenance
+    schedule to follow blindly.
+  </p>
+
+  <h2>One named manufacturer figure</h2>
+  <p>
+    Moccamaster’s own support documentation states that the KM5 grinder’s hardened-steel burrs are
+    rated for about 550 lbs of coffee before replacement may be needed, and translates that into a
+    roughly 10-year lifespan at a stated typical home-use rate of about 69 g a day ({S.moccamaster.label}).
+    That’s a useful anchor precisely because it’s a manufacturer committing to a number for one
+    specific grinder, rather than a general rule applied across every model.
+  </p>
+
+  <h2>General ranges from independent sourcing</h2>
+  <p>
+    Outside that one named figure, independent write-ups on home-grinder maintenance put flat and
+    conical steel burrs at roughly 500–1,000 lbs (about 225–450 kg) of coffee before performance
+    noticeably drops ({S.pourco.label}), with ceramic burrs running somewhat longer, into the
+    750–800 lb range in at least one account ({S.caffenado.label}). At typical single-household
+    brewing volumes, both land in the same multi-year territory as the Moccamaster figure above —
+    which is why burr replacement rarely comes up for a home grinder before some other part fails
+    first.
+  </p>
+
+  <h2>Signs worth watching instead of counting pounds</h2>
+  <p>
+    Few home users track cumulative weight ground, so the more practical approach is watching for
+    the symptoms worn burrs actually produce, rather than estimating a pound count:
+  </p>
+  <ul>
+    <li>Grind time creeping up at the same setting, for the same dose.</li>
+    <li>A dialed-in grind setting that used to taste right now needing to move noticeably finer to hit the same extraction.</li>
+    <li>More fines or a visibly less uniform grind at a setting that used to look consistent.</li>
+    <li>A grinding sound that’s changed — a duller or more metallic note than when the grinder was new.</li>
+  </ul>
+  <p>
+    Any one of these in isolation can have another cause — stale beans, a different roast, a
+    partially clogged chute — so treat a combination of several, persisting across more than one
+    bag of coffee, as the stronger signal.
+  </p>
+
+  <h2>Espresso wears burrs faster than filter</h2>
+  <p>
+    A finer grind setting means more burr-to-bean contact for the same weight of coffee, which
+    independent sourcing describes as meaningfully faster wear than coarser filter grinding at an
+    equivalent volume. A grinder that splits time between espresso and filter duty will reach its
+    burrs’ wear point sooner, by weight, than one used for filter only.
+  </p>
+
+  <p>
+    Once replacement is due, check whether the manufacturer still stocks a burr set for your exact
+    model before assuming it’s available — see our{' '}
+    <a href="/guides/static-in-grounds/">static in your grounds</a> guide for a different, more
+    common grind-quality complaint that isn’t about burr wear at all.
+  </p>
+
+  <Faq items={faq} />
+  <Sources items={[{ ...S.moccamaster, note: 'KM5 burr lifespan, ~550 lbs / ~10 years at stated home-use rate' }, { ...S.pourco, note: 'general steel burr lifespan, 500–1,000 lbs' }, { ...S.caffenado, note: 'ceramic vs. steel burr lifespan comparison' }]} checked={CHECKED} />
+</Article>

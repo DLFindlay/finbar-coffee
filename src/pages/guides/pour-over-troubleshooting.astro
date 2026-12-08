@@ -1,0 +1,120 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Pour-over troubleshooting: sour, bitter, slow draw-down and channeling';
+const description =
+  'Symptom-first pour-over fixes, grounded in the Golden Cup Standard, extraction yield and channeling — what to check before you change the grind.';
+
+const pourOver = METHOD_BY_ID['pour-over'];
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+
+const rows = [
+  {
+    symptom: 'Sour, thin, tastes watery',
+    cause: 'Under-extraction — grind too coarse, water too cool, or draw-down finished too fast',
+    fix: 'Grind finer in small steps and re-brew; check water temperature is in range',
+  },
+  {
+    symptom: 'Bitter, harsh, dry aftertaste',
+    cause: 'Over-extraction — grind too fine, water too hot, or draw-down ran long',
+    fix: 'Grind coarser in small steps and re-brew; confirm water isn’t over-temperature',
+  },
+  {
+    symptom: 'Draw-down much faster than usual with the same grind',
+    cause: 'Bed disturbed mid-pour, or grind drifted coarser (burr issue, inconsistent bean)',
+    fix: 'Pour more gently and centrally; check grind setting hasn’t shifted',
+  },
+  {
+    symptom: 'Draw-down stalls or takes much longer than usual',
+    cause: 'Too many fines clogging the bed, or grind drifted finer',
+    fix: 'Check grind setting; consider a coarser setting if fines are visibly high',
+  },
+  {
+    symptom: 'Uneven color in the bed after brewing, or a visible crater/hole',
+    cause: 'Channeling — water found an easy path through the bed instead of flowing evenly',
+    fix: 'Pour in slower, more deliberate circles; break up any dry clumps before brewing',
+  },
+  {
+    symptom: 'Inconsistent results cup to cup with the same recipe',
+    cause: 'Pour technique or bed preparation varying, not the recipe itself',
+    fix: 'Standardize pour pattern and rate before changing grind or ratio again',
+  },
+];
+
+const faq = [
+  {
+    q: 'My pour-over tastes sour — what’s the first thing to change?',
+    a: 'Grind finer, one step at a time, keeping your ratio and water temperature the same, then re-brew and taste. A sour, thin cup with a draw-down that finished notably fast is the classic sign of under-extraction from too coarse a grind.',
+  },
+  {
+    q: 'My pour-over tastes bitter — what’s the first thing to change?',
+    a: 'Grind coarser. A bitter, harsh or dry cup, especially paired with a draw-down that ran long or stalled, points to over-extraction from too fine a grind — the opposite direction from a sour cup.',
+  },
+  {
+    q: 'What is channeling, and how do I know it happened?',
+    a: extractionLive
+      ? 'Channeling is water moving unevenly through the coffee bed rather than flowing through it uniformly — some parts of the bed get over-extracted while others stay under-extracted. See our brewing and extraction terms guide for the full definition. A visible crater or hole in the spent grounds after brewing, or a cup that tastes both sour and bitter at once, are common signs.'
+      : 'Channeling is water moving unevenly through the coffee bed rather than flowing through it uniformly — some parts of the bed get over-extracted while others stay under-extracted. A visible crater or hole in the spent grounds after brewing, or a cup that tastes both sour and bitter at once, are common signs.',
+  },
+  {
+    q: 'Should I change grind or ratio first when a pour-over tastes off?',
+    a: 'Change one variable at a time, and grind is usually the first lever to reach for, since ratio and dose set the target rather than controlling extraction directly. If grind adjustments alone don’t fix it across a couple of brews, look at pour technique and bed preparation next.',
+  },
+  {
+    q: 'Does the filter type (paper vs. metal) change these fixes?',
+    a: `A paper filter removes more oils and fines than a metal filter, which can mean a slightly different starting point, but the same sour/bitter and fast/slow diagnostic logic applies either way — it's still extraction yield driving the taste, just filtered through a different medium. Our ${pourOver.name.toLowerCase()} target of ${pourOver.grindLabel.toLowerCase()} (roughly ${pourOver.micron.min}–${pourOver.micron.max} microns) is a starting point regardless of filter type, to adjust from.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticPourOver}
+  eyebrow="Troubleshooting"
+  author="caitriona"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Pour-over gives you more variables to get wrong than full-immersion brewing — pour rate,
+    pattern and bed preparation on top of grind, ratio and temperature — but most problems still
+    reduce to the same two questions: is the brew under- or over-extracted, and is the water moving
+    through the bed evenly or not.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">What to try</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Work through it in order</h2>
+  <ol>
+    <li>Taste and classify: sour/thin, bitter/harsh, or something else (muddy, flat, inconsistent cup to cup).</li>
+    <li>Check draw-down time against your usual — notably faster points toward under-extraction, slower toward over-extraction or clogging.</li>
+    <li>Adjust grind one step at a time in the indicated direction, keeping dose, ratio and water temperature fixed.</li>
+    <li>If grind adjustments alone don't fix it, look at pour technique — rate, pattern and whether the bed stayed level — before changing ratio.</li>
+  </ol>
+
+  <p>
+    A single symptom can have more than one cause, so change one variable, re-brew, and taste before
+    changing a second. See{' '}
+    <a href="/guides/dial-in-espresso/">how to dial in espresso</a> for the equivalent process on
+    an espresso machine,{' '}
+    {ratioLive && <>the <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> for working out dose and yield,</>}{' '}
+    and our{' '}
+    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide for what
+    extraction yield and channeling mean in more depth.
+  </p>
+
+  <Faq items={faq} />
+</Article>

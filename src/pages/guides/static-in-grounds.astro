@@ -1,0 +1,107 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Why coffee grounds cling to everything — and the fix (RDT)';
+const description =
+  'Grinding charges coffee particles electrostatically, and a 2023 peer-reviewed study in Matter found the charge depends mainly on bean moisture — which is why a tiny bit of added water neutralises it.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  matter: {
+    label: 'Méndez Harper et al., Matter 7(1):266–283 (2023)',
+    url: 'https://doi.org/10.1016/j.matt.2023.11.005',
+  },
+  sciNews: {
+    label: 'Sci.News, “Grinding Coffee with Addition of Water Reduces Static Electricity, Researchers Say”',
+    url: 'https://www.sci.news/othersciences/materials/coffee-water-grinding-12512.html',
+  },
+};
+
+const faq = [
+  {
+    q: 'What actually causes static in ground coffee?',
+    a: `Grinding fractures and rubs coffee particles against the burrs and each other, and that friction and fracturing charges the particles electrostatically — a 2023 Matter study found the charging is controlled mainly by the moisture already inside the whole beans, more than by roast level or grind size alone (${S.matter.label}).`,
+  },
+  {
+    q: 'Does the Ross Droplet Technique actually work, or is it just a forum myth?',
+    a: `It works, and it has since been measured directly: the Matter study found that adding external water to whole beans before grinding reduces the electrostatic charge and cuts how much ground coffee stays retained inside the grinder (${S.matter.label}). The technique predates the study by close to two decades as community folk wisdom, but the 2023 paper is the first peer-reviewed measurement of it.`,
+  },
+  {
+    q: 'How much water should I add?',
+    a: 'Enough to dampen the bean surface without soaking it — most practical guides describe this as a spray, a drop, or a few drops across a dose, not a measured pour. Too much water risks caking inside the grinder or, over repeated use, corrosion of metal parts, so treat it as a trace amount rather than something to be generous with.',
+  },
+  {
+    q: 'Does static change my coffee’s taste, or is it just a mess problem?',
+    a: 'Both, potentially. Beyond grounds clinging to the hopper, chute and portafilter, the Matter researchers found that adding water changed flow dynamics during espresso brewing in ways likely to affect taste and extraction, not purely the mess static otherwise causes.',
+  },
+  {
+    q: 'Is static worse with some beans than others?',
+    a: 'The Matter study ties charging primarily to a bean’s own moisture content rather than to a single roast level across the board, so expect it to vary bean to bean and bag to bag rather than being a simple light-roast-versus-dark-roast split.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.staticInGrounds}
+  eyebrow="Troubleshooting"
+  author="caitriona"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Grounds clinging to the inside of the hopper, dusting the counter around the chute, or clumping
+    together instead of falling cleanly into the portafilter isn’t a fault in your grinder — it's
+    electrostatic charge, and it's close to unavoidable with a dry burr grinder. What's changed
+    recently is that the mechanism behind it, and the long-standing home fix for it, have both been
+    measured directly in a peer-reviewed study rather than just described anecdotally.
+  </p>
+
+  <h2>What's actually happening</h2>
+  <p>
+    Coffee particles pick up an electrostatic charge as they're fractured and dragged past the
+    burrs and each other during grinding. A 2023 study in{' '}
+    <em>Matter</em>, led by Joshua Méndez Harper and Christopher Hendon, measured this directly and
+    found the charging depends primarily on the moisture already present inside the whole beans,
+    rather than being a fixed property of a given roast level or grinder (
+    <a href={S.matter.url} target="_blank" rel="noopener noreferrer">Méndez Harper et al.</a>
+    ). Charged particles repel each other and the grinder's own surfaces, which is why grounds end
+    up scattered or clumped rather than falling cleanly.
+  </p>
+
+  <h2>The fix: the Ross Droplet Technique (RDT)</h2>
+  <p>
+    RDT means adding a trace amount of water to whole beans immediately before grinding — a spray
+    or a drop or two, not a measured pour. The technique has circulated in home-espresso communities
+    since the mid-2000s as forum folk wisdom, and the Matter study is the first peer-reviewed
+    measurement confirming it: adding external water reduces the charge on the ground particles and
+    cuts how much coffee stays retained inside the grinder's chamber ({S.matter.label};{' '}
+    <a href={S.sciNews.url} target="_blank" rel="noopener noreferrer">Sci.News coverage</a>
+    ).
+  </p>
+  <p>
+    Water added this way does more than reduce mess: the researchers found it also changed flow
+    dynamics during espresso brewing, which points toward differences in extraction and taste, not
+    purely a cleanliness fix.
+  </p>
+
+  <h2>How to apply it without overdoing it</h2>
+  <ul>
+    <li>A fine mist from a small spray bottle, or a drop or two from a dropper, directly onto the whole beans before they go into the hopper or single-dose chute.</li>
+    <li>Treat it as a trace amount — enough to dampen the bean surface, not enough to see visible moisture pooling.</li>
+    <li>Too much water risks caking inside the grinder or, with repeated heavy use, corrosion of metal internals over time.</li>
+    <li>Apply it fresh each grind; it isn't something you pre-treat a whole bag with in advance.</li>
+  </ul>
+
+  <p>
+    Static is a separate issue from how worn burrs behave — see{' '}
+    <a href="/guides/burr-replacement-timing/">when to replace your grinder's burrs</a> if clumping
+    or inconsistent grinds persist even after trying RDT.
+  </p>
+
+  <Faq items={faq} />
+  <Sources items={[{ ...S.matter, note: 'peer-reviewed measurement of RDT and its mechanism' }, S.sciNews]} checked={CHECKED} />
+</Article>

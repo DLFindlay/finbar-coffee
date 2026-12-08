@@ -1,0 +1,108 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Does decaf need a different grind size than regular coffee?';
+const description =
+  'Decaffeination changes a bean’s cell structure regardless of method, making it more porous — most sources say grind slightly coarser to compensate, though the advice splits by brew method and roast level.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  wikipedia: {
+    label: 'Wikipedia, “Decaffeination”',
+    url: 'https://en.wikipedia.org/wiki/Decaffeination',
+  },
+  coffeeOrigins: {
+    label: 'Coffee Origins, “Swiss Water Process Decaf: A Taste Comparison Guide”',
+    url: 'https://coffeeorigins.com/blog/swiss-water-process-decaf-a-taste-comparison-guide/',
+  },
+  decaffeinateCoUk: {
+    label: 'decaffeinate.co.uk, “Which coffee maker is best for decaf?”',
+    url: 'https://decaffeinate.co.uk/brewing/coffee-makers/',
+  },
+};
+
+const chartLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: 'Why would decaf need a different grind at all?',
+    a: `Decaffeination, whatever method is used, alters the cell structure of the green bean before roasting (${S.wikipedia.label}). Several brewing guides describe the practical result as increased porosity: water moves through the grounds faster than with the same bean in caffeinated form, which can push a brew toward over-extraction if the grind isn’t adjusted (${S.coffeeOrigins.label}).`,
+  },
+  {
+    q: 'Does the decaffeination method (Swiss Water vs. CO2 vs. solvent) matter for grind size?',
+    a: `All three are structurally invasive to the green bean in a similar way — Swiss Water uses a water-and-solubles solution, the CO2 method uses supercritical carbon dioxide, and solvent methods use a direct or indirect organic solvent (${S.wikipedia.label}) — and the porosity effect is generally attributed to decaffeination itself rather than to one specific method. Roast level reportedly matters more than decaffeination method for which direction to adjust.`,
+  },
+  {
+    q: 'So should I grind finer or coarser for decaf?',
+    a: `Sources disagree, and the disagreement tracks two different real effects rather than being a flat contradiction: porosity favours grinding coarser, to slow down an already-faster extraction, while brittleness in some darker-roast decaf favours the same direction for a different reason — brittle beans shatter into more fine particles at a given setting than the equivalent caffeinated bean would (${S.decaffeinateCoUk.label}). The one case some sources make for finer is light-to-medium Swiss Water decaf specifically, where the extra porosity is framed as needing a touch more contact time at a slightly tighter setting rather than a slower one.`,
+  },
+  {
+    q: 'Does brew temperature need to change too?',
+    a: `Some guides pair the coarser grind recommendation with a slightly lower brew temperature — one example cites roughly 195–198°F versus the usual ~200°F — on the reasoning that a more porous bean extracts harsher compounds more readily at full temperature (${S.coffeeOrigins.label}).`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.decafGrindSize}
+  eyebrow="Beans & roasting"
+  author="mark"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    Decaffeination doesn't just remove caffeine — it changes the green bean's cell structure before
+    it's ever roasted, and that structural change is what shows up at the grinder, not a difference
+    between decaf and regular coffee that's specific to any one brand or process.
+  </p>
+
+  <h2>What decaffeination actually does to the bean</h2>
+  <p>
+    The main methods — Swiss Water, the CO2 (supercritical carbon dioxide) process, and
+    solvent-based methods, whether direct or indirect — all work on the green bean before roasting,
+    using water, carbon dioxide or an organic solvent to pull caffeine out ({S.wikipedia.label}).
+    Several brewing guides describe the common downstream effect as increased porosity in the
+    roasted bean: the cell structure that held the caffeine is altered, and the resulting bean lets
+    water move through it faster than an equivalent caffeinated bean at the same grind setting.
+  </p>
+
+  <h2>Why that calls for a grind adjustment</h2>
+  <p>
+    Faster water movement through the grounds means faster extraction at a given grind setting,
+    which raises the risk of over-extraction — a harsher, more bitter cup — if nothing else
+    changes. The common adjustment described across brewing guides is to grind slightly coarser
+    than you would for the same bean in caffeinated form, which slows extraction back down to
+    compensate for the faster-moving water ({S.coffeeOrigins.label}).
+  </p>
+
+  <h2>Where sources disagree: it depends on roast level and brew method</h2>
+  <p>
+    Not every account agrees on direction. One method-by-method brewing guide lays out both sides
+    explicitly: porosity is the case for grinding finer, on the reasoning that water moving through
+    faster can mean less contact time and a weaker cup unless you tighten the grind to compensate;
+    brittleness, especially at darker roast levels, is a separate case for grinding coarser, because
+    a more brittle bean throws more fine particles at a given setting than the same bean in
+    caffeinated form would ({S.decaffeinateCoUk.label}). The same source lands on grinding light-
+    to-medium Swiss Water decaf a touch finer and darker-roast decaf a touch coarser, rather than
+    one rule for all decaf.
+  </p>
+  <p>
+    In practice, that means: start from your normal grind setting for whatever bean and brew method
+    you're using, change one step at a time, and taste — the same dial-in process any new bag of
+    coffee calls for, just with a wider starting guess than usual because decaf's porosity and
+    brittleness pull in different directions depending on the specific roast.
+  </p>
+
+  <p>
+    See our <a href="/guides/dial-in-espresso/">how to dial in espresso</a> guide for the general
+    process of adjusting grind against taste,{' '}
+    {chartLive && <>and the <a href="/grind-size-chart/">grind size chart</a> for starting-point micron ranges by brew method.</>}
+  </p>
+
+  <Faq items={faq} />
+  <Sources items={[S.wikipedia, { ...S.coffeeOrigins, note: 'porosity mechanism, coarser grind + lower temperature' }, { ...S.decaffeinateCoUk, note: 'disagreement framing by roast level' }]} checked={CHECKED} />
+</Article>

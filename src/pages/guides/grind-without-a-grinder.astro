@@ -1,0 +1,89 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'How to grind coffee beans without a grinder';
+const description =
+  'None of these are a substitute for a burr grinder, but a mortar and pestle, a rolling pin or a blender will get whole beans into a brewable state when that’s what you have.';
+
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+
+const methods = [
+  {
+    title: 'Mortar and pestle',
+    body: 'The most controllable option. Grind a small amount at a time — a few tablespoons, not a whole dose — using a rotating, grinding motion rather than straight-down pounding, which crushes unevenly. Slower than any other method here, but gives the most control over how fine or coarse you end up.',
+  },
+  {
+    title: 'Rolling pin (or a heavy bottle)',
+    body: 'Seal whole beans inside a sturdy zip-top bag, squeeze out the air, and roll firmly over them on a cutting board, re-bagging and repeating until they break down. Produces an uneven mix of coarse and fine particles rather than a consistent grind — best paired with a brew method that tolerates that.',
+  },
+  {
+    title: 'Hammer or meat mallet',
+    body: 'Same bagged-beans approach as the rolling pin, but with sharper, less controlled strikes. Works in a pinch and is faster, but is the least consistent of the manual methods — expect a wide range of particle sizes in the same batch.',
+  },
+  {
+    title: 'Blender or food processor',
+    body: 'Pulse in short bursts rather than running continuously, checking consistency between pulses — a continuous run turns beans into a fine, uneven powder fast, and the motor can heat the grounds enough to affect flavor. Works, but a blender blade cuts and shears rather than crushing the way a burr does, so expect more fine dust mixed in with coarser chunks than a grinder would produce.',
+  },
+  {
+    title: 'Knife (chopping on a board)',
+    body: 'The least practical option here — slow, inconsistent, and the beans tend to skid away from the blade rather than split cleanly. Only worth it if nothing else listed is available.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Which brew method is most forgiving of an uneven, no-grinder grind?',
+    a: extractionLive
+      ? 'Full-immersion methods — French press and cold brew — tolerate an uneven particle-size mix better than percolation methods like pour-over or espresso, because the grounds steep together in the same water rather than water flowing through a bed where fine and coarse particles extract at very different rates. See our brewing and extraction terms guide for what immersion vs. percolation actually means for extraction.'
+      : 'Full-immersion methods — French press and cold brew — tolerate an uneven particle-size mix better than percolation methods like pour-over or espresso, because the grounds steep together in the same water rather than water flowing unevenly through a bed of mixed particle sizes.',
+  },
+  {
+    q: 'Can I make espresso with a hand-crushed grind?',
+    a: 'Not realistically. Espresso needs a fine, narrow, consistent particle size to build the pressure resistance a machine relies on, and none of these manual methods get close to that consistency. Stick to a full-immersion or coarse percolation brew with a hand-crushed grind.',
+  },
+  {
+    q: 'Will the coffee taste noticeably worse than from a burr grinder?',
+    a: 'Expect a less clean, potentially more bitter or more sour cup, because an uneven mix of fine and coarse particles extracts unevenly — some parts of the grounds will be over-extracted by the time the rest are properly extracted. It will still be drinkable coffee; it just won’t match what a consistent burr grind produces.',
+  },
+  {
+    q: 'Is this safe to do regularly, or just for emergencies?',
+    a: 'Fine for occasional use — a dead grinder, travel without one, a backup when the usual grinder is being serviced — but none of these replace a burr grinder for everyday brewing. The unevenness compounds every cup, and a few methods here (the blender especially) risk heat transfer that a slower burr grind doesn’t.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.grindWithoutGrinder}
+  eyebrow="Troubleshooting"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    None of the methods below match what a burr grinder does — they all produce a much less
+    consistent particle size, which matters because uneven particles extract at different rates in
+    the same brew. But if a grinder isn't available and whole beans are what you have, each of these
+    will get you brewable coffee.
+  </p>
+
+  {methods.map((m) => (
+    <>
+      <h2>{m.title}</h2>
+      <p>{m.body}</p>
+    </>
+  ))}
+
+  <h2>Pick your brew method around the result</h2>
+  <p>
+    Because all of these produce a wider, less consistent particle-size spread than a burr grinder,
+    lean toward a full-immersion brew — French press or cold brew — rather than pour-over or
+    espresso. Full immersion lets fine and coarse particles steep together in the same pool of
+    water, which is more forgiving of a mixed grind than a method where water has to flow evenly
+    through a bed of particles that are extracting at very different rates.
+  </p>
+
+  <Faq items={faq} />
+</Article>

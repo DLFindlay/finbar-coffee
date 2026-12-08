@@ -1,0 +1,145 @@
+---
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'The best grinder for AeroPress, from our own dataset';
+const description =
+  'AeroPress covers a wide 400–800 micron range, so most grinders in our comparison can do it. Here’s which ones we tag for it directly, which fully span that range, and good picks by budget.';
+
+const aero = METHOD_BY_ID.aeropress;
+const [lo, hi] = [aero.micron.min, aero.micron.max];
+
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const tagged = grinders.filter((g) => g.best_for.includes('aeropress'));
+const fullySpans = grinders.filter((g) => g.filter_um && g.filter_um.min <= lo && g.filter_um.max >= hi);
+const overlaps = grinders.filter((g) => g.filter_um && g.filter_um.min <= hi && g.filter_um.max >= lo);
+
+const byCategory = (cat: string) =>
+  overlaps.filter((g) => g.category === cat).sort((a, b) => a.price_usd - b.price_usd);
+const cheapestHand = byCategory('hand')[0];
+const cheapestSingleDose = byCategory('single-dose')[0];
+const cheapestHopper = byCategory('hopper-electric')[0];
+
+const faq = [
+  {
+    q: 'Do I need a specific grind setting for AeroPress?',
+    a: `AeroPress’s own instructions (${aero.grindLabel.toLowerCase()}, roughly ${lo}–${hi} microns in our brew-methods reference) sit between pour-over and espresso, and the method is forgiving enough that a finer grind with a shorter steep and a coarser grind with a longer steep both work — see our ${aero.grindLabel.toLowerCase()} note on grind vs. steep time.`,
+  },
+  {
+    q: 'Does the inverted method need a different grind?',
+    a: 'Not according to our dataset’s single micron range for the method — inversion changes when water contacts the grounds and how long they steep before pressing, not the grind size itself. If you steep longer with inversion, that’s the same fine-grind-shorter-steep / coarse-grind-longer-steep trade-off as the standard method.',
+  },
+  {
+    q: 'Is a hand grinder fast enough for AeroPress’s small dose?',
+    a: `AeroPress typically uses a smaller dose than pour-over (our reference lists ${aero.defaultDoseG} g as a starting point), which is quick to grind by hand even on a basic grinder — this is part of why several hand grinders in our dataset carry an aeropress tag alongside pour-over and espresso.`,
+  },
+  {
+    q: 'Can an espresso-focused grinder also do AeroPress?',
+    a: `Only if its range reaches up into AeroPress territory. Check the grinder’s filter_um range in our <a href="/grinders/">comparison table</a> against the ${lo}–${hi} micron band above — an espresso grinder whose filter range tops out well below ${lo} microns won’t comfortably reach AeroPress’s coarser end.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.bestGrinderAeropress}
+  eyebrow="Buying advice"
+  author="laura"
+  schema={[faqSchema(faq)]}
+>
+  <p>
+    AeroPress sits in an unusually wide spot on the grind-size spectrum. Our{' '}
+    <a href="/grind-size-chart/">grind size reference</a> lists it as {aero.grindLabel.toLowerCase()},
+    running roughly {lo}–{hi} microns — wider than most single-method ranges, because the steep time
+    is adjustable: {aero.note.toLowerCase()} That width is why most grinders in our{' '}
+    <a href="/grinders/">comparison table</a> can do a reasonable AeroPress grind. The more useful
+    question isn’t “can this grinder do AeroPress” so much as which ones are actually built or tagged
+    for it, and which comfortably span the whole range rather than just clipping one edge of it.
+  </p>
+
+  {tagged.length > 0 && (
+    <>
+      <h2>Grinders tagged for AeroPress directly</h2>
+      <p>
+        {tagged.length} grinders in our dataset carry an <code>aeropress</code> entry in their own{' '}
+        <code>best_for</code> field, meaning we’ve flagged them as a good match for the method
+        specifically, not just as grinders whose range happens to overlap it.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Grinder</th><th scope="col">Category</th><th scope="col">Price checked</th><th scope="col">Filter range (µm)</th><th scope="col">Also tagged for</th></tr></thead>
+          <tbody>
+            {tagged.map((g) => (
+              <tr>
+                <th scope="row"><a href={grinderHref(g.id)}>{displayName(g)}</a></th>
+                <td>{g.category}</td>
+                <td>{money(g.price_usd)}</td>
+                <td>{g.filter_um ? `${g.filter_um.min}–${g.filter_um.max}` : '—'}</td>
+                <td>{g.best_for.filter((t) => t !== 'aeropress').join(', ') || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  {fullySpans.length > 0 && (
+    <>
+      <h2>The one grinder whose range fully covers {lo}–{hi} microns</h2>
+      <p>
+        Checking every grinder’s <code>filter_um</code> range against the full {lo}–{hi} micron band
+        (not just an overlap at one end), only the{' '}
+        <a href={grinderHref(fullySpans[0].id)}>{displayName(fullySpans[0])}</a>{' '}
+        ({money(fullySpans[0].price_usd)}) spans the entire thing in our current dataset — its
+        {' '}{fullySpans[0].filter_um!.min}–{fullySpans[0].filter_um!.max} micron filter range sits
+        comfortably either side of AeroPress’s range. That matters if you want to swing between a
+        short, fine-ground inverted shot and a long, coarse-ground steep on the same burr set without
+        running near either end of its adjustment.
+      </p>
+    </>
+  )}
+
+  <h2>Good picks by budget, if you want AeroPress to be one of several methods</h2>
+  <p>
+    Most people buying a grinder for AeroPress aren’t buying only for AeroPress — they want it to
+    also cover pour-over, and sometimes espresso. These are the cheapest grinder in each category
+    whose filter range reaches into the {lo}–{hi} micron band:
+  </p>
+  <ul>
+    {cheapestHand && (
+      <li>
+        <strong>Hand:</strong> <a href={grinderHref(cheapestHand.id)}>{displayName(cheapestHand)}</a>{' '}
+        ({money(cheapestHand.price_usd)}) — tagged for {cheapestHand.best_for.join(', ')}.
+      </li>
+    )}
+    {cheapestSingleDose && (
+      <li>
+        <strong>Single-dose:</strong>{' '}
+        <a href={grinderHref(cheapestSingleDose.id)}>{displayName(cheapestSingleDose)}</a>{' '}
+        ({money(cheapestSingleDose.price_usd)}) — tagged for {cheapestSingleDose.best_for.join(', ')}.
+      </li>
+    )}
+    {cheapestHopper && (
+      <li>
+        <strong>Hopper-electric:</strong>{' '}
+        <a href={grinderHref(cheapestHopper.id)}>{displayName(cheapestHopper)}</a>{' '}
+        ({money(cheapestHopper.price_usd)}) — tagged for {cheapestHopper.best_for.join(', ')}.
+      </li>
+    )}
+  </ul>
+  <p>
+    See <a href="/guides/hand-grinder-vs-electric/">hand grinder or electric?</a> and{' '}
+    <a href="/guides/single-dose-vs-hopper-grinders/">single-dose vs. hopper</a> for the trade-offs
+    behind each category, and{' '}
+    <a href="/recipes/james-hoffmann-aeropress/">James Hoffmann’s AeroPress recipe</a> for a full
+    brew walkthrough once you’ve settled on a grinder.
+  </p>
+
+  <Faq items={faq} />
+</Article>
