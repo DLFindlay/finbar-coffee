@@ -35,6 +35,43 @@ saved/forwarded the way a photo can. See `GrindSpectrum.astro` (`/grind-size-cha
 `CuppingDiagram.astro` (`/guides/coffee-tasting-terms/`) for the pattern. Apply this to every new
 diagram, including the "coffee words" and "types of coffee" article diagrams.
 
+## AI image generation — fallback order, never wait
+
+For any AI-illustration hero/diagram-decoration image (abstract, on-brand, palette #2B1B14 /
+#B5542D / #F4EDE1, "no text"), try tools in this order and move to the next one immediately on
+failure — never stop and wait for credits/auth to come back:
+1. `mcp__vidIQ__vidiq_image_generate` + `vidiq_job_poll` (12 credits/image).
+2. `mcp__Vercel__generate_ai_gateway_image` (needs a working `teamId` + credential).
+3. `mcp__Canva__generate-image` + `get-generate-image-job` — already connected, no credit/auth
+   issues seen so far (2026-12-08), so treat this as the default working fallback until proven
+   otherwise. Canva's tool returns an "Open generated image" link; download that image the same
+   way a Pexels/Pixabay download is handled (see below) rather than trying to read it inline.
+If all three are blocked, say so plainly and move on to the rest of the task rather than stalling
+on the image.
+
+## Amazon — do not attempt to automate price-checking
+
+Fetching or navigating amazon.* domains is blocked at multiple layers in this environment on
+purpose (Claude-in-Chrome navigate, desktop computer-use's read-only browser tier, and WebFetch,
+which Auto Mode's classifier explicitly refuses as "Undermining Oversight" when used as a
+workaround for the Chrome block). Do not try another tool as a workaround when one of these is
+refused — that pattern is what trips the classifier. Firecrawl's scrape/search tools are not
+blocked this way but may hit their own daily credit cap; a credit failure there is a capacity
+limit, not permission to retry via Chrome/WebFetch instead.
+Legitimate paths forward, none of them a code workaround: David checks prices by hand and gives
+figures to wire into `data/affiliate-links.json`; the official Amazon Product Advertising API
+(needs an active Associates account + qualifying sales history); or a dedicated paid price-data
+connector (e.g. Keepa, or a browser-automation vendor like TinyFish) that David opts into.
+
+## Review data — refresh every ~3 months
+
+For any grinder or product with a review summary on the site, re-check its average rating on
+Amazon/retailer pages and write a short, honestly-sourced summary of what reviewers actually said
+(not fabricated), on a ~3-month cadence — same "omit rather than guess" discipline as pricing.
+Since this needs the price-checking workaround above, it's gated the same way: this is a job for
+whichever source David picks for price data, not something to attempt by scraping/navigating
+Amazon directly.
+
 ## Strategy and competitive position
 
 `docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home

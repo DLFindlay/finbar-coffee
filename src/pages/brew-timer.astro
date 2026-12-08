@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/brew-timer-hero.jpg';
 import BrewTimer from '../components/BrewTimer.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -77,6 +79,7 @@ const faq = [
       Pick a recipe and press Start as you begin the first pour. The timer calls out each step at the time its creator
       published, or you can set your own steps.
     </p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of an hourglass merging into a pour-over dripper cone, representing a brewing timer" />
 
     <BrewTimer client:load presets={presets} />
 

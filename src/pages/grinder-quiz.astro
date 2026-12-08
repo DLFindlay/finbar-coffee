@@ -1,6 +1,8 @@
 ---
 import { LIVE_GRINDER_IDS } from '../lib/pages';
 import Base from '../layouts/Base.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/grinder-quiz-hero.jpg';
 import GrinderQuiz from '../components/GrinderQuiz.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -70,6 +72,7 @@ const faq = [
     <h1>{title}</h1>
     <ToolMeta path={path} dataModified={datasetModified} />
     <p class="lede">Four quick questions. Your matches appear below as you answer.</p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of a branching decision tree merging into a conical burr grinder, representing a grinder-matching quiz" />
 
     <GrinderQuiz client:load grinders={data} liveIds={LIVE_GRINDER_IDS} />
 

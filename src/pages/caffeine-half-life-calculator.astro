@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
 import SaveSetup from '../components/SaveSetup.svelte';
 import EmailCapture from '../components/EmailCapture.svelte';
 import { CAPTURE_FORM_ID } from '../lib/email-capture';
@@ -86,6 +88,7 @@ const faq = [
     <h1>{title}</h1>
     <ToolMeta path={path} />
     <p class="lede">Add each drink and the time you had it, set your bedtime, and the estimate updates as you go.</p>
+    <ArticleHero src={heroImage} alt="Abstract illustration of a decaying exponential curve with coffee cup silhouettes at decreasing size, representing caffeine half-life" />
 
     <CaffeineHalfLife client:load />
 

@@ -15,6 +15,9 @@ import costPerCupCalculatorHero from '../assets/stock/articles/cost-per-cup-calc
 import grindersIndexHero from '../assets/stock/articles/grinders-index-hero.jpg';
 import howWeTestHero from '../assets/stock/articles/how-we-test-hero.jpg';
 import submitHero from '../assets/stock/articles/submit-hero.jpg';
+import brewTimerHero from '../assets/stock/articles/brew-timer-hero.jpg';
+import grinderQuizHero from '../assets/stock/articles/grinder-quiz-hero.jpg';
+import caffeineHalfLifeCalculatorHero from '../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -25,9 +28,7 @@ import submitHero from '../assets/stock/articles/submit-hero.jpg';
  * Every page below reuses its own article hero (never another page's) -- the site rule is one
  * image, one place: no stock photo appears under two different guides/articles/cards. GUIDE_PHOTO
  * is a fallback for a page with no dedicated hero of its own -- currently empty: every guide/tool
- * page with a hero has one of its own. A few tool pages (brew-timer, grinder-quiz,
- * caffeine-half-life-calculator) have no hero yet at all (not a fallback gap, a not-yet-made-one
- * gap) -- their RelatedLinks cards simply render without an image until one is made for them.
+ * page with a hero has one of its own.
  * Add a GUIDE_HERO entry once a page gets its own hero photo, rather than pointing two pages at
  * the same stock slot.
  */
@@ -47,6 +48,9 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/grinders/': grindersIndexHero,
   '/how-we-test/': howWeTestHero,
   '/submit/': submitHero,
+  '/brew-timer/': brewTimerHero,
+  '/grinder-quiz/': grinderQuizHero,
+  '/caffeine-half-life-calculator/': caffeineHalfLifeCalculatorHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
