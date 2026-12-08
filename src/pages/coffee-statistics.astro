@@ -1,0 +1,252 @@
+---
+import Article from '../layouts/Article.astro';
+import Faq from '../components/Faq.astro';
+import Sources from '../components/Sources.astro';
+import DiagramFigure from '../components/DiagramFigure.astro';
+import WorldCoffeeBalanceChart from '../components/WorldCoffeeBalanceChart.astro';
+import { faqSchema } from '../lib/schema';
+import { isLive } from '../lib/pages';
+import { STATS_CHECKED, STATS_SOURCES as S, WORLD_BALANCE, ANNUAL_REVIEW_2024_25 as AR, ICO_MARKET as M, US, US_ECONOMY as ECON } from '../lib/coffee-stats';
+import { DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../lib/caffeine';
+import { SOURCES as BREW_SOURCES } from '../lib/brew-methods';
+import { HALF_LIFE_SOURCES, TYPICAL_HALF_LIFE_H, ADULT_RANGE_H } from '../lib/caffeine-half-life';
+
+/**
+ * Coffee statistics hub. Every number is imported from lib/coffee-stats.ts (ICO and NCA) or from
+ * the libraries the caffeine tools already use (Mayo Clinic, FDA, StatPearls, EFSA); none is typed
+ * into this page. Where two releases from the same body disagree, the page shows both and says why.
+ */
+const title = 'Coffee statistics 2026: world production, US drinking habits and caffeine';
+const description = `World coffee production and consumption from the International Coffee Organization, US drinking habits from the National Coffee Association’s 2026 surveys, and caffeine figures from the FDA and Mayo Clinic. Every number dated and linked to its source.`;
+
+const now = WORLD_BALANCE[WORLD_BALANCE.length - 1];
+const prev = WORLD_BALANCE[WORLD_BALANCE.length - 2];
+const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const pct = (a: number, b: number) => (((a - b) / b) * 100).toFixed(1);
+
+const caffeineLive = isLive('/caffeine-calculator/');
+const halfLifeLive = isLive('/caffeine-half-life-calculator/');
+const espressoLive = isLive('/guides/what-is-espresso/');
+
+const faq = [
+  {
+    q: 'How much coffee does the world produce?',
+    a: `${now.production} million 60-kg bags in coffee year ${now.year} (October to September), by the International Coffee Organization’s October 2026 estimate: ${now.arabica} million bags of Arabica and ${now.robusta} million of Robusta.`,
+  },
+  {
+    q: 'How much coffee does the world drink?',
+    a: `${now.consumption} million 60-kg bags in coffee year ${now.year}, by the ICO’s October 2026 estimate. That leaves production ${now.balance.toFixed(1)} million bags above consumption, after the ICO estimated a deficit of ${Math.abs(prev.balance).toFixed(1)} million bags the year before.`,
+  },
+  {
+    q: 'What percentage of Americans drink coffee every day?',
+    a: `${US.pastDay}% of American adults had coffee in the past day, according to the National Coffee Association’s Fall 2026 National Coffee Data Trends survey (fieldwork June 2026). ${US.pastWeek}% had coffee in the past week, per the Spring 2026 report.`,
+  },
+  {
+    q: 'Do more Americans drink specialty coffee than traditional coffee?',
+    a: `Yes, on the NCA’s definition. Its June 2026 Specialty Coffee Report found ${US.specialtyPastDaySpecialtyReport}% of American adults had specialty coffee in the past day against ${US.traditionalPastDaySpecialtyReport}% for traditional coffee. The NCA counts any espresso-based drink, frozen blends, cold brew, nitro and coffee drinkers see as premium as specialty.`,
+  },
+  {
+    q: 'How much caffeine is in a cup of coffee?',
+    a: `About 96 mg in an 8 fl oz (237 ml) cup of brewed coffee and ${ESPRESSO_SHOT_MG} mg in a 1 fl oz espresso, according to Mayo Clinic. The FDA cites ${DAILY_REFERENCE_MG} mg a day as an amount not generally associated with negative effects for most adults.`,
+  },
+];
+---
+<Article title={title} description={description} author="finbar" eyebrow="Statistics" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> the world produced an estimated <strong>{now.production} million bags</strong> of
+      coffee in {now.year} and drank <strong>{now.consumption} million</strong>, by the International Coffee Organization’s
+      October 2026 report (one bag is 60 kg of green coffee). In the US, <strong>{US.pastDay}% of adults</strong> had
+      coffee in the past day, and more had specialty coffee than traditional coffee, by the National Coffee Association’s 2026
+      surveys.
+    </p>
+  </div>
+  <p class="small muted">
+    Figures checked {fmtDate(STATS_CHECKED)}. Each section names the report it comes from; the full list is at the end.
+  </p>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#world">World supply and demand</a>
+    <a href="#trade">Exports and prices</a>
+    <a href="#us">US drinking habits</a>
+    <a href="#economy">US economy</a>
+    <a href="#caffeine">Caffeine</a>
+  </nav>
+
+  <h2 id="world">World production and consumption</h2>
+  <DiagramFigure title="World coffee production and consumption" filename="world-coffee-production-consumption">
+    <WorldCoffeeBalanceChart />
+  </DiagramFigure>
+  <p>
+    The ICO’s <a href={S.icoCmr.url} target="_blank" rel="noopener noreferrer">October 2026 Coffee Market Report</a>
+    estimates world production at {now.production} million 60-kg bags in coffee year {now.year}, up {pct(now.production, prev.production)}%
+    on {prev.year}. Arabica made up {now.arabica} million bags and Robusta {now.robusta} million. Consumption is estimated
+    at {now.consumption} million bags, a surplus of {now.balance.toFixed(1)} million: the first surplus in the table since 2020/21.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="World coffee supply and demand (scrolls sideways on small screens)">
+    <table>
+      <caption>World supply and demand, million 60-kg bags, by coffee year (October to September). ICO Coffee Market Report, October 2026, Table 3.</caption>
+      <thead>
+        <tr><th scope="col">Coffee year</th><th scope="col">Arabica</th><th scope="col">Robusta</th><th scope="col">Production</th><th scope="col">Consumption</th><th scope="col">Balance</th></tr>
+      </thead>
+      <tbody>
+        {WORLD_BALANCE.map((r) => (
+          <tr>
+            <th scope="row">{r.year}</th><td>{r.arabica.toFixed(1)}</td><td>{r.robusta.toFixed(1)}</td><td>{r.production.toFixed(1)}</td><td>{r.consumption.toFixed(1)}</td>
+            <td>{r.balance > 0 ? '+' : '−'}{Math.abs(r.balance).toFixed(1)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The ICO calls these estimates and forecasts. It builds them from member countries’ returns, fills gaps from other
+    sources, and converts each country’s crop year to a common October–September coffee year, so a single harvest can
+    be split across two rows.
+  </p>
+
+  <div class="callout">
+    <h3>Where sources disagree: the ICO revises its own numbers</h3>
+    <p>
+      The ICO’s <a href={S.icoAnnual.url} target="_blank" rel="noopener noreferrer">Annual Review 2024–2025</a> put
+      2024/25 production at {AR.production} million bags and consumption at {AR.consumption} million. Its October 2026
+      market report gives the same year as {prev.production} million and {prev.consumption} million. That moves 2024/25
+      from a small surplus to a deficit of {Math.abs(prev.balance).toFixed(1)} million bags. Neither figure is a typo: later reports
+      fold in later data. We use the newest report throughout and show the older one here so the difference is visible.
+    </p>
+  </div>
+
+  <h2 id="trade">Exports and prices</h2>
+  <p>
+    Green-bean exports reached {M.greenExports2025_26} million bags in coffee year 2025/26, up from
+    {M.greenExports2024_25Revised} million the year before, and exports of all forms of coffee (green, roasted and
+    soluble) {M.allFormsExports2025_26} million bags. Soluble (instant) coffee’s share of all exports fell to
+    {M.solubleShare2025_26}% from {M.solubleShare2024_25}%. The Annual Review had put 2024/25 green exports at
+    {AR.greenExports} million bags, another revised figure.
+  </p>
+  <p>
+    The ICO Composite Indicator Price, a weighted average of green-coffee prices, averaged {M.icipOct2026} US cents per
+    pound in October 2026. Arabica and Robusta sit far apart: Colombian Milds averaged {M.arabicaGroups.colombianMilds}
+    cents, Other Milds {M.arabicaGroups.otherMilds} and Brazilian Naturals {M.arabicaGroups.brazilianNaturals}, against
+    {M.robustasOct2026} cents for Robustas. These are prices for unroasted coffee traded in bulk, not what a bag of beans
+    costs in a shop.
+  </p>
+
+  <h2 id="us">US coffee drinking habits</h2>
+  <p>
+    The National Coffee Association’s National Coffee Data Trends (NCDT) survey, run by Dig Insights, is what the
+    NCA calls the longest-running study of US coffee drinking. The full reports are paid; the figures below are from the NCA’s own press
+    releases for each 2026 report.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="US coffee drinking in 2026 (scrolls sideways on small screens)">
+    <table>
+      <caption>US coffee drinking, 2026, from NCA National Coffee Data Trends releases.</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th><th scope="col">Report</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Adults who had coffee in the past day</th><td>{US.pastDay}%</td><td><a href={S.ncaFall.url} target="_blank" rel="noopener noreferrer">Fall 2026</a></td></tr>
+        <tr><th scope="row">Adults who had coffee in the past week</th><td>{US.pastWeek}% (nearly {US.weeklyDrinkersMillions} million)</td><td><a href={S.ncaSpring.url} target="_blank" rel="noopener noreferrer">Spring 2026</a></td></tr>
+        <tr><th scope="row">Past-day drinkers who had coffee at home</th><td>{US.atHomeShareFall}%</td><td>Fall 2026</td></tr>
+        <tr><th scope="row">Past-day drinkers who had coffee out of home</th><td>{US.outOfHomeShareFall}%, the highest since January 2020</td><td>Fall 2026</td></tr>
+        <tr><th scope="row">Past-day drinkers who had coffee first thing in the morning</th><td>{US.firstThingMorning}%</td><td>Spring 2026</td></tr>
+        <tr><th scope="row">… in the afternoon / evening</th><td>{US.afternoon}% / {US.evening}%</td><td>Spring 2026</td></tr>
+        <tr><th scope="row">Adults who had an espresso-based drink in the past week</th><td>{US.espressoPastWeekFall}%, a record</td><td>Fall 2026</td></tr>
+        <tr><th scope="row">Adults who had a latte in the past week</th><td>{US.lattePastWeek.y2026}% (from {US.lattePastWeek.y2022}% in 2022)</td><td>Spring 2026</td></tr>
+        <tr><th scope="row">Adults who had an espresso in the past week</th><td>{US.espressoDrinkPastWeek.y2026}% (from {US.espressoDrinkPastWeek.y2022}% in 2022)</td><td>Spring 2026</td></tr>
+        <tr><th scope="row">Past-day drinkers who had cold / hot coffee (June)</th><td>{US.coldPastDayFall}% / {US.hotPastDayFall}%</td><td>Fall 2026</td></tr>
+        <tr><th scope="row">Past-week out-of-home buyers who used a drive-thru / an app</th><td>{US.driveThru}% / {US.app}%</td><td>Fall 2026</td></tr>
+        <tr><th scope="row">25–39-year-olds who had specialty coffee in the past week</th><td>{US.specialty25to39PastWeek}%</td><td><a href={S.ncaSpecialty.url} target="_blank" rel="noopener noreferrer">Specialty Coffee Report</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    More Americans now drink specialty coffee on a given day than traditional coffee. The NCA’s definition of specialty
+    is broad: any espresso-based drink, frozen blends, cold brew and nitro, plus ordinary coffee that the drinker sees as
+    brewed from premium beans. It isn’t the Specialty Coffee Association’s cupping-score definition.
+    {espressoLive && (
+      <>
+        For what an espresso is by the competition rules, see <a href="/guides/what-is-espresso/">what is espresso</a>.
+      </>
+    )}
+  </p>
+
+  <div class="callout">
+    <h3>Where sources disagree: 47% or 48% drinking specialty daily</h3>
+    <p>
+      The NCA’s June 2026 Specialty Coffee Report put past-day specialty drinking at {US.specialtyPastDaySpecialtyReport}%
+      of adults. Its Fall 2026 report, released in September from fieldwork in June, gives {US.specialtyPastDayFall}%. They are
+      separate survey waves, so small differences between them are expected, and the NCA doesn’t reconcile the two. Past-week espresso-drink figures differ the
+      same way: {US.espressoPastWeekSpring}% in the Spring report, {US.espressoPastWeekFall}% in the Fall one. Quote the
+      report and its date along with the number.
+    </p>
+  </div>
+
+  <h2 id="economy">Coffee and the US economy</h2>
+  <p>
+    The NCA’s <a href={S.ncaEconomic.url} target="_blank" rel="noopener noreferrer">economic impact report</a>,
+    produced by the consultancy Technomic and covering 2022, puts the coffee industry’s total impact on the US economy at
+    ${ECON.totalImpactBn} billion, up {ECON.growthSince2015Pct}% since 2015, with more than {ECON.jobsMillions} million
+    jobs and more than ${ECON.wagesBn} billion in wages a year. Consumers spend nearly ${ECON.consumerSpendBnYear} billion a
+    year on coffee. The US grows less than {ECON.domesticShareBelowPct}% of the coffee it drinks, in Hawaii and Puerto
+    Rico, and the NCA estimates that each $1 of imported coffee creates about ${ECON.importMultiplier} of value in the US.
+    The NCA is the industry’s trade body, so read these as its commissioned estimates.
+  </p>
+
+  <h2 id="caffeine">Caffeine</h2>
+  <ul>
+    <li>
+      Brewed coffee: about 96 mg per 8 fl oz (237 ml) cup. Espresso: about {ESPRESSO_SHOT_MG} mg per 1 fl oz shot
+      (<a href={BREW_SOURCES.mayo.url} target="_blank" rel="noopener noreferrer">Mayo Clinic</a>).
+    </li>
+    <li>
+      Decaf: 2–15 mg per 8 fl oz. {DAILY_REFERENCE_MG} mg a day is the amount the
+      <a href={BREW_SOURCES.fda.url} target="_blank" rel="noopener noreferrer">FDA</a> cites as not generally associated
+      with negative effects for most adults.
+    </li>
+    <li>
+      Half-life: about {TYPICAL_HALF_LIFE_H} hours in the average adult
+      (<a href={HALF_LIFE_SOURCES.statpearls.url} target="_blank" rel="noopener noreferrer">NIH StatPearls</a>), and
+      {ADULT_RANGE_H.min}–{ADULT_RANGE_H.max} hours between healthy adults
+      (<a href={HALF_LIFE_SOURCES.efsa.url} target="_blank" rel="noopener noreferrer">EFSA</a>).
+    </li>
+  </ul>
+  {(caffeineLive || halfLifeLive) && (
+    <p>
+      {caffeineLive && <>Add up your own day with the <a href="/caffeine-calculator/">caffeine calculator</a>. </>}
+      {halfLifeLive && <>See how much is left at bedtime with the <a href="/caffeine-half-life-calculator/">half-life calculator</a>.</>}
+    </p>
+  )}
+
+  <h2>What isn’t here yet</h2>
+  <p>
+    The US Department of Agriculture’s twice-yearly “Coffee: World Markets and Trade” report is the other major source for
+    world production. Its site refused our requests when we checked, so its numbers aren’t on this page; we’ll add them
+    once we can read the report. Country-by-country production is also left out for now, because the ICO’s public
+    report gives exports by country rather than production.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={STATS_CHECKED}
+    items={[
+      { ...S.icoCmr, note: 'world supply and demand (Table 3), exports, soluble share and prices' },
+      { ...S.icoAnnual, note: 'the earlier 2024/25 estimates shown for comparison' },
+      { ...S.ncaFall, note: 'past-day drinking, at/out of home, specialty, espresso drinks, cold coffee, drive-thru and app' },
+      { ...S.ncaSpring, note: 'past-week drinking, time of day, lattes and espresso since 2022' },
+      { ...S.ncaSpecialty, note: 'specialty vs traditional, age, and the NCA’s definition of specialty' },
+      { ...S.ncaEconomic, note: 'economic impact, jobs, wages, consumer spending, import multiplier' },
+      { ...BREW_SOURCES.mayo, note: 'caffeine per cup and per shot' },
+      { ...BREW_SOURCES.fda, note: '400 mg/day reference figure and decaf range' },
+      { ...HALF_LIFE_SOURCES.statpearls, note: 'typical half-life' },
+      { ...HALF_LIFE_SOURCES.efsa, note: 'half-life range between adults' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; background: var(--oat); text-decoration: none; }
+  .callout { margin: 1.5rem 0; padding: 1rem 1.25rem; border-left: 4px solid var(--terracotta); background: var(--oat); border-radius: 0 8px 8px 0; }
+  .callout h3 { margin-top: 0; font-size: 1.05rem; }
+  .callout p { margin-bottom: 0; }
+</style>

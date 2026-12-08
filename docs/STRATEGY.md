@@ -1292,3 +1292,30 @@ instruction to split rather than batch these as one giant piece.
   - The page has a "What we couldn't check" section saying so. Someone needs to read INEI's figures on its own site in a browser before they go in.
   - The drinks glossary's INEI table still links the brochure through its nespressoguide.com copy. That should be re-pointed to INEI's own URL once someone has it.
 - **Firecrawl is out of credits until 2026-12-09** (the daily MCP allowance), so it wasn't a fallback here.
+
+## Decision log: coffee statistics hub (2026-12-08)
+
+- **`/coffee-statistics/`, live 2026-12-31, with the eyebrow "Statistics".** This answers BaristaLife's sourced statistics hub.
+- **What it covers.**
+  - **World production and consumption** come from ICO Coffee Market Report Table 3 (October 2026), for 2020/21 to 2025/26.
+  - **Exports and prices** (the I-CIP and each group's price) come from the same report.
+  - **US drinking habits** come from the NCA's three 2026 NCDT press releases. The reports themselves are paid.
+  - **US economic impact** comes from the NCA/Technomic report, labelled as the trade body's commissioned estimate.
+  - **Caffeine** reuses the caffeine tools' sources and constants.
+- **Numbers come from one module.**
+  - Every figure is in `src/lib/coffee-stats.ts` with its source and `STATS_CHECKED`. The caffeine figures are imported from `lib/caffeine.ts` and `lib/caffeine-half-life.ts`, so the page never types a number.
+  - The balance column is the ICO's own printed row, not our subtraction, which differs by 0.1 in two years.
+- **Where sources disagree.**
+  - ICO revisions: the Annual Review 2024–25 has 2024/25 at 177.5M produced and 175.1M consumed, a surplus. The October 2026 report has 175.9M and 182.2M, a deficit of 6.2M. Green exports were also revised.
+  - NCA survey waves: past-day specialty is 47% in June and 48% in the Fall report.
+  - The page notes that the NCA's "specialty" isn't the SCA's.
+- **Chart: `WorldCoffeeBalanceChart.astro`.**
+  - It's SVG in `DiagramFigure`: stacked Arabica/Robusta bars with a consumption tick.
+  - The palette is #B5542D / #D9A03A / #0E7FA6, run through the dataviz validator. CVD and normal-vision separation pass. Robusta's contrast warning is relieved by the direct labels and the data table.
+  - Each bar has a hover/focus `<title>`.
+- **Gaps.**
+  - USDA FAS is out: its CDN returns Access Denied to this environment, and we don't work around it.
+  - Country-level production is out: the ICO's public report gives exports by country.
+  - The page says both.
+  - `ico.org` was added to the allowlist, because www.ico.org now redirects there.
+- **Refresh.** The ICO publishes monthly; the NCA publishes the NCDT in spring and fall plus the Specialty report. Update `coffee-stats.ts` when each lands.

@@ -63,6 +63,7 @@ export const STAGE = {
   tastingTerms: '2027-02-01', // Coffee words, part 1
   extractionTerms: '2027-02-04', // Coffee words, part 2
   whatIsEspresso: '2027-02-08', // Types of coffee, part 1
+  statistics: '2026-12-31', // coffee statistics hub
   brewTimer: '2026-12-17', // with the recipes hub, so it opens with the 4:6 method as its first preset
 } as const;
 
@@ -305,6 +306,18 @@ export const PAGES: PageMeta[] = [
     blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
     author: 'finbar',
     related: ['/guides/coffee-tasting-terms/', '/coffee-ratio-calculator/', '/grind-size-chart/'],
+  },
+  {
+    path: '/coffee-statistics/',
+    title: 'Coffee statistics 2026: world production, US drinking habits and caffeine',
+    short: 'Coffee statistics',
+    section: 'guide',
+    published: STAGE.statistics,
+    modified: STAGE.statistics,
+    live: STAGE.statistics,
+    blurb: 'World production and consumption from the ICO, US drinking habits from the NCA’s 2026 surveys, and caffeine figures, each dated and linked to its source.',
+    author: 'finbar',
+    related: ['/caffeine-calculator/', '/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/'],
   },
   {
     path: '/guides/what-is-espresso/',
