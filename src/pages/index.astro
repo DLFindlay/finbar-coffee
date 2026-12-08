@@ -248,13 +248,18 @@ const fmt = (d?: string) =>
     text-decoration: none;
     padding-block: 0.25rem;
   }
-  .guides__thumb {
+  /* :global() on BOTH parts: .guides__thumb is a class passed as a prop into StockImage.astro,
+     which renders it onto a <figure> that belongs to StockImage's own component scope, not this
+     page's. Astro's scoped CSS compiles ".guides__thumb" as ".guides__thumb[data-astro-cid-X]"
+     (X = this file's scope hash) unless wrapped in :global() — and that attribute is never present
+     on an element rendered by a different component, so the rule silently matched nothing at all
+     (not a losing cascade fight: a complete non-match, which is why even plain browser defaults
+     like object-fit were showing through). Fully global selectors sidestep that scoping entirely. */
+  :global(.guides__thumb) {
     flex-shrink: 0;
     margin: 0 !important;
   }
-  .guides__thumb :global(img) {
-    /* !important: StockImage's own scoped style (width: 100%; height: auto) can win the cascade
-       depending on component load order, so these have to be forced to stay a consistent size. */
+  :global(.guides__thumb img) {
     width: 4.5rem !important;
     height: 4.5rem !important;
     aspect-ratio: 1 / 1;
