@@ -7,9 +7,12 @@ import { SITE } from '../lib/site';
 import { Image } from 'astro:assets';
 import StockImage from '../components/StockImage.astro';
 import { stockImage } from '../lib/stock';
+import { stockVideo } from '../lib/stock-video';
 import { GUIDE_HERO, GUIDE_PHOTO } from '../lib/guide-photos';
 
-const heroPhoto = !!stockImage('home/pour-over-hero');
+const heroPhotoMeta = stockImage('home/pour-over-hero');
+const heroPhoto = !!heroPhotoMeta;
+const heroVideo = stockVideo('home/hero-grinder');
 
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
@@ -33,7 +36,27 @@ const fmt = (d?: string) =>
         <a class="btn" href="/grind-size-chart/">Grind size chart</a>
       </div>
       </div>
-      <StockImage photo="home/pour-over-hero" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
+      {heroVideo ? (
+        <figure
+          class="hero__photo hero__video-wrap"
+          style={heroPhotoMeta ? `--hero-poster: url(${JSON.stringify(heroPhotoMeta.src)})` : undefined}
+        >
+          <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={heroPhotoMeta?.src}
+            aria-hidden="true"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+        </figure>
+      ) : (
+        <StockImage photo="home/pour-over-hero" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
+      )}
     </div>
   </section>
 
@@ -175,6 +198,37 @@ const fmt = (d?: string) =>
   @media (max-width: 63.99rem) {
     .hero :global(.hero__photo img) {
       aspect-ratio: 16 / 9;
+    }
+  }
+  .hero__video-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-height: 32rem;
+  }
+  .hero__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 32rem;
+  }
+  @media (max-width: 63.99rem) {
+    .hero__video-wrap,
+    .hero__video {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__video {
+      display: none;
+    }
+    .hero__video-wrap {
+      background: var(--oat);
+      background-image: var(--hero-poster, none);
+      background-size: cover;
+      background-position: center;
     }
   }
   .hero__cta {
