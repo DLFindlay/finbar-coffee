@@ -1001,3 +1001,22 @@ Owner decisions: start the items that need no research now, on a PR separate fro
   - Site search, once the site reaches about 40 pages.
 
 - **Change (owner, 2026-12-07): the grinder quiz asks for no email.** The result is shown at the end of the quiz, and that's all. The "email me this result" step and the quiz-result list are removed. Email capture is now only the optional updates sign-up below the calculators, still switched off. The Privacy Policy sentence is narrowed to match (it no longer mentions quiz answers or results).
+
+## Netlify credit budget (2026-12-08)
+
+The Netlify account moved to the credit-based **Personal plan ($9/month, 1,000 credits/month)** on 2026-12-08. Credits are a single pooled currency across every metered feature, so it's worth understanding what actually spends them before pushing more automated deploys or triggers.
+
+**What costs credits, per Netlify's own pricing:**
+- **Production deploy: 15 credits each** — flat per deploy, regardless of how many commits it bundles. This is the one that matters most for how we work day to day.
+- **Deploy previews / branch deploys: free** — a PR build costs nothing, only merging/pushing to the production branch and actually deploying does.
+- **Bandwidth: 20 credits/GB** served to visitors — the dominant cost once the site has real traffic, not a day-one concern.
+- **Web requests: 2 credits per 10,000** — negligible at this traffic level.
+- **Compute (functions/edge/Agent Runs): 10 credits/GB-hour** — not relevant yet; this site has no functions.
+- **Form submissions: 1 credit each** (spam auto-filtered submissions are free) — not yet enabled on this project.
+- AI inference credits don't apply here.
+
+**The one concrete finding worth acting on:** `scheduled-rebuild.yml` was firing *daily* at 15 credits a time — about 450 credits/month, nearly half the entire monthly budget, whether or not anything actually needed republishing that day. Its real job (letting a future-dated staged page in `src/lib/pages.ts` go live automatically) doesn't need daily precision, so it's now set to **twice a week (Monday + Thursday)** instead, cutting that fixed cost by roughly 70% while keeping staged content's worst-case delay to a few days.
+
+**What this does *not* mean:** pushing commits to the production branch itself doesn't appear to cost anything directly — deploys on this project are triggered via the build hook (cron or a manual "Trigger deploy"), not automatically on every git push (confirmed: the live deploy as of this writing is still running an older commit than several that have been pushed since, with no new deploy having fired in between). So there's no need to hold back individual commits for fear of each one triggering a build — the actual lever is how often *deploys* (the cron, or a manual trigger) fire, not how often we push.
+
+**Practical rule going forward:** let routine work (price updates, content, strategy docs) just get pushed as it's done — it's free until something actually deploys. Don't manually trigger an extra "Trigger deploy" in the Netlify dashboard or re-run the GitHub Action between the twice-weekly cron runs unless something is actually time-sensitive (e.g. AdSense verification waiting on a live `ads.txt`); batching several days' or multiple sessions' commits into one deploy is exactly right and already how the twice-weekly cron behaves. Once there's real traffic, revisit bandwidth (image sizes/compression) as the next thing likely to matter — not deploy frequency.

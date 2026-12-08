@@ -1,6 +1,13 @@
-# Daily production rebuild. Pages with a future `live` date in src/lib/pages.ts only enter the
-# sitemap, llms.txt and internal links in a build made on or after that date, so without this the
-# staged pages stay hidden until someone happens to deploy. Also refreshes "updated" dates.
+# Production rebuild, twice a week (not daily — see docs/STRATEGY.md "Netlify credit budget").
+# Pages with a future `live` date in src/lib/pages.ts only enter the sitemap, llms.txt and internal
+# links in a build made on or after that date, so without this the staged pages stay hidden until
+# someone happens to deploy. Also refreshes "updated" dates.
+#
+# Cost note (2026-12-08): on Netlify's credit-based Personal plan (1,000 credits/month), each
+# production deploy costs 15 credits flat, however many commits it bundles. Daily firing was ~450
+# credits/month (nearly half the budget) even on days nothing needed republishing. Twice-weekly
+# keeps the "staged page goes live automatically" guarantee (at most a few days' delay, fine for
+# planned content) at a fraction of that cost.
 #
 # Needs one repository secret, NETLIFY_BUILD_HOOK: Netlify → Project configuration → Build & deploy →
 # Build hooks → Add build hook (branch: main), then copy the URL into GitHub → Settings → Secrets and
@@ -8,7 +15,7 @@
 name: Scheduled rebuild
 on:
   schedule:
-    - cron: '17 5 * * *' # 05:17 UTC daily, after the UTC date has rolled over
+    - cron: '17 5 * * 1,4' # 05:17 UTC, Monday and Thursday only
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,4 +31,4 @@ jobs:
           if [ -z "$HOOK" ]; then
             echo "::warning::NETLIFY_BUILD_HOOK secret is not set; skipping rebuild"; exit 0
           fi
-          curl -fsS -X POST -d '{}' "$HOOK?trigger_title=Scheduled+daily+rebuild"
+          curl -fsS -X POST -d '{}' "$HOOK?trigger_title=Scheduled+rebuild"
