@@ -3,13 +3,35 @@ import Page from '../layouts/Page.astro';
 import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/how-we-test-hero.jpg';
 import { grinders, datasetModified } from '../lib/grinders';
+import { articleSchema } from '../lib/schema';
+import { DEFAULT_AUTHOR } from '../lib/authors';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../lib/pages';
+
+const title = 'How we test and where our numbers come from';
+const description =
+  "How Finbar Coffee builds and checks its grinder dataset, what our micron ranges do and don't mean, how we handle corrections, and how we use AI.";
+const meta = PAGE_BY_PATH['/how-we-test/'];
+const published = meta?.published ?? '2026-12-07';
+const modified = meta?.modified ?? published;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const image = new URL(`/og/${ogSlug('/how-we-test/')}.png`, Astro.site).href;
+/* This page was previously WebPage-only, which Ahrefs' AI Discoverability check flagged
+   (2026-12-08) as "Article page missing Article schema" -- its length and structure read as
+   an article to Ahrefs' classifier. It's genuinely editorial/methodology content with a named,
+   dated author, so Article schema is accurate here; the byline below is added so the visible
+   page matches what the schema claims, rather than the two disagreeing. */
+const article = articleSchema({ path: '/how-we-test/', title, description, published, modified, author: DEFAULT_AUTHOR, image, section: 'Methodology' });
 ---
-<Page
-  title="How we test and where our numbers come from"
-  description="How Finbar Coffee builds and checks its grinder dataset, what our micron ranges do and don't mean, how we handle corrections, and how we use AI."
-  eyebrow="Methodology"
->
+<Page title={title} description={description} eyebrow="Methodology" schema={[article]}>
   <ArticleHero src={heroImage} alt="Abstract illustration of a coffee grinder beside a magnifying glass and a checklist, representing product testing" />
+  <p class="byline">
+    By <a href={authorPath(DEFAULT_AUTHOR.id)}>{DEFAULT_AUTHOR.name}</a>, {DEFAULT_AUTHOR.role.toLowerCase()} ·
+    {modified !== published ? (
+      <>Updated <time datetime={modified}>{fmt(modified)}</time></>
+    ) : (
+      <>Published <time datetime={published}>{fmt(published)}</time></>
+    )}
+  </p>
   <p class="lede">
     Every number on this site should be traceable: where it came from, when it was last checked and how sure we are of
     it. This page explains how that works, including the limits.
@@ -83,3 +105,11 @@ import { grinders, datasetModified } from '../lib/grinders';
     <a href="/affiliate-disclosure/">affiliate disclosure</a> has the details.
   </p>
 </Page>
+
+<style>
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+</style>
