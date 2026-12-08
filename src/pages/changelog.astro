@@ -1,0 +1,71 @@
+---
+import Page from '../layouts/Page.astro';
+import { CHANGELOG, tagLabel } from '../lib/changelog';
+
+const byDate = new Map<string, typeof CHANGELOG>();
+for (const entry of CHANGELOG) {
+  const list = byDate.get(entry.date) ?? [];
+  list.push(entry);
+  byDate.set(entry.date, list);
+}
+---
+<Page
+  title="Changelog"
+  description="What changed on Finbar Coffee and when — new tools, guides, data updates and fixes."
+  eyebrow="About"
+>
+  <p class="lede">A running log of what's new on the site. We keep this short and reader-relevant — not every internal change, just what you'd actually notice.</p>
+
+  {[...byDate.entries()].map(([date, entries]) => (
+    <section class="changelog-day">
+      <h2>{date}</h2>
+      <ul class="changelog-list">
+        {entries.map((entry) => (
+          <li>
+            <span class={`changelog-tag changelog-tag-${entry.tag}`}>{tagLabel(entry.tag)}</span>
+            <span>{entry.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {CHANGELOG.length === 0 && <p>No entries yet.</p>}
+</Page>
+
+<style>
+  .changelog-day {
+    margin-block: 1.75rem;
+  }
+  .changelog-day h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted, #6b7280);
+    margin-bottom: 0.5rem;
+  }
+  .changelog-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .changelog-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .changelog-tag {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+  }
+</style>

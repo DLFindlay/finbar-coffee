@@ -21,6 +21,7 @@ export const FOOTER_LINKS = [
   { href: '/about/', label: 'About & masthead' },
   { href: '/how-we-test/', label: 'How we test' },
   { href: '/submit/', label: 'Write for us / send a correction' },
+  { href: '/changelog/', label: 'Changelog' },
   { href: '/affiliate-disclosure/', label: 'Affiliate disclosure' },
   { href: '/privacy/', label: 'Privacy policy' },
   { href: '/terms/', label: 'Terms of service' },

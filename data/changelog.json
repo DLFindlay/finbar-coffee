@@ -1,0 +1,30 @@
+{
+  "$comment": "Public changelog entries, newest first within each date. Each entry: date (YYYY-MM-DD), summary (one line, reader-facing, no internal jargon/ticket numbers), and an optional tag for light visual grouping. Keep entries short and genuinely reader-relevant (new data, new tools, corrections) — not every internal commit belongs here, only things a returning reader would care about.",
+  "entries": [
+    {
+      "date": "2026-12-08",
+      "tag": "data",
+      "summary": "Added current UK retail prices to all 17 tracked grinders, so the comparison table and guides show a real price alongside the US figure."
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "fix",
+      "summary": "Simplified the grinder quiz: your result now shows on the page immediately, with no email step required to see it."
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "tool",
+      "summary": "Added the caffeine half-life calculator, showing how much caffeine is likely still in your system by bedtime."
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "guide",
+      "summary": "Published named brew recipes (James Hoffmann's V60, AeroPress and French press; Scott Rao's pour-over; the Tetsu Kasuya 4:6 method), each sourced from the creator's own published method."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "launch",
+      "summary": "Finbar Coffee launched: grinder comparison tool, grind size chart, coffee-to-water ratio calculator, and the first set of guides."
+    }
+  ]
+}
