@@ -1,0 +1,141 @@
+---
+/**
+ * Programmatic Grinder × Brew Method pages (/grinders/{id}/{method}/), per docs/STRATEGY.md's
+ * "Traffic architecture upgrade" item: one statically-generated page per grinder-per-reached-method,
+ * built directly from data/grinders.json and lib/brew-methods.ts at build time. A correction to either
+ * dataset propagates to every page here automatically -- no new editorial work per page.
+ *
+ * Every number on this page is either a grinder dataset field, plain arithmetic on it (reaches(),
+ * already used on the grinder's own page), or a brew-method reference value from brew-methods.ts
+ * (itself sourced per that file's own header). Nothing is invented: no reviews, no "users say"
+ * claims, no specific grinder-dial click number (the dataset has no per-grinder click-to-micron
+ * mapping), only the grinder's published range plus the method's target.
+ *
+ * Staged like every other page via isLive()/PAGES in lib/pages.ts. See the decision-log note on
+ * COMBO_LIVE_DATE below: this whole batch is placeholder-staged pending David's publish decision
+ * ("begin building out things to be pushed when you advise") -- built and reachable by URL, kept out
+ * of the sitemap/feeds/related-links until a real date replaces the placeholder.
+ */
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+import { grinders, displayName } from '../../../lib/grinders';
+import type { Grinder } from '../../../lib/grinder-schema';
+import { BREW_METHODS, type BrewMethod } from '../../../lib/brew-methods';
+import { reaches } from '../../../lib/grinder-ranges';
+import { grinderHref } from '../../../lib/pages';
+import { offersFor } from '../../../lib/affiliate';
+import { faqSchema, howToSchema, breadcrumbSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return grinders.flatMap((g) =>
+    BREW_METHODS.filter((m) => reaches(g, m)).map((m) => ({ params: { id: g.id, method: m.id }, props: { g, m } })),
+  );
+}
+
+const { g, m } = Astro.props as { g: Grinder; m: BrewMethod };
+const name = displayName(g);
+const methodName = m.name.replace(/ \(.*\)/, '');
+// Mid-sentence form: "pour-over", "french press" lowercase, but AeroPress keeps its capital.
+const methodMid = methodName === 'AeroPress' ? methodName : methodName.charAt(0).toLowerCase() + methodName.slice(1);
+
+const BAND_FIELD = { espresso: 'espresso_um', filter: 'filter_um', coarse: 'coarse_um' } as const;
+const range = g[BAND_FIELD[m.band]];
+const rangeText = (r: NonNullable<Grinder['espresso_um']>) => `${r.min}–${r.max} µm`;
+
+const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
+
+const doseG = m.defaultDoseG;
+const waterG = Math.round(doseG * m.ratio.default * 10) / 10;
+const ratioLabel = `1:${m.ratio.default}`;
+const calcHref = `/coffee-ratio-calculator/?method=${m.id}&dose=${doseG}&ratio=${m.ratio.default}`;
+
+const offers = offersFor(g.id);
+const path = `/grinders/${g.id}/${m.id}/`;
+
+const title = `${name} for ${methodMid}: grind setting, ratio and dose`;
+const summary = `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${range ? rangeText(range) : 'no published range'} – ${
+  range ? `overlapping ${methodMid}'s ${rangeText(m.micron)} target` : `which is why it's listed here`
+}. A typical ${methodMid} starting point is ${doseG} g of coffee to ${waterG} g of water (${ratioLabel})${m.tempF ? `, water at ${m.tempF.min}–${m.tempF.max}°F` : ''}, for about ${m.time}.`;
+
+const faq = [
+  {
+    q: `What grind setting should I use on the ${name} for ${methodMid}?`,
+    a: range
+      ? `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${rangeText(range)}, which overlaps ${methodMid}'s target range of ${rangeText(m.micron)} on our grind size chart. Start in the middle of that overlap and adjust by taste – the exact dial position varies by unit and isn't something our dataset maps to a micron number.`
+      : `Our dataset doesn't give the ${name} a published range for ${methodMid}; it reaches this method through one of its other ranges instead. See the grinder's own page for all three of its ranges.`,
+  },
+  {
+    q: `What ratio and dose should I start with for ${methodMid}?`,
+    a: `${doseG} g of coffee to ${waterG} g of water, a ${ratioLabel} ratio – ${methodMid}'s typical starting point, not specific to this grinder. Open it pre-filled in the <a href="${calcHref}">ratio calculator</a> to adjust the dose or ratio.`,
+  },
+  {
+    q: `How much does the ${name} cost?`,
+    a: `${price} when we last checked, on ${fmtDate(g.price_checked)}.${offers.uk?.price ? ` In the UK we found it at ${offers.uk.price}.` : ''} Prices change; the retailer's page is the current one.`,
+  },
+];
+
+const howTo = howToSchema({
+  name: title,
+  description: summary,
+  path,
+  totalTime: m.time.match(/\d+/) ? `PT${m.time.match(/\d+/)![0]}M` : undefined,
+  supply: [`${doseG} g coffee`, `${waterG} g water`],
+  tool: [name],
+  steps: [
+    { name: 'Set the grind', text: range ? `Set the ${name} within its ${m.band} range (${rangeText(range)}), toward the middle of where it overlaps ${methodMid}'s target.` : `Set the ${name} to a ${m.grindLabel.toLowerCase()} grind.` },
+    { name: 'Dose', text: `Weigh out ${doseG} g of coffee.` },
+    { name: 'Add water', text: `Add ${waterG} g of water${m.tempF ? ` at ${m.tempF.min}–${m.tempF.max}°F` : ''} (a ${ratioLabel} ratio).` },
+    { name: 'Brew', text: `Brew for about ${m.time}, then taste and adjust the grind finer or coarser next time.` },
+  ],
+});
+---
+
+<Article
+  title={title}
+  description={summary}
+  author="finbar"
+  eyebrow="Grinder"
+  schema={[howTo, faqSchema(faq), breadcrumbSchema([
+    { name: 'Grinders', path: '/grinders/' },
+    { name, path: grinderHref(g.id) },
+    { name: methodName, path },
+  ])]}
+>
+  <p class="gp-head"><strong>Short version:</strong> {summary}</p>
+
+  <h2>Starting point for {methodMid}</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} ${methodMid} starting point (scrolls sideways on small screens)`}>
+    <table>
+      <caption>A {methodMid} starting point, not specific to the {name}. Adjust by taste.</caption>
+      <tbody>
+        <tr><th scope="row">Coffee</th><td>{doseG} g</td></tr>
+        <tr><th scope="row">Water</th><td>{waterG} g</td></tr>
+        <tr><th scope="row">Ratio</th><td>{ratioLabel}</td></tr>
+        {m.tempF && <tr><th scope="row">Water temperature</th><td>{m.tempF.min}–{m.tempF.max}°F</td></tr>}
+        <tr><th scope="row">Time</th><td>{m.time}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href={calcHref}>Open this in the ratio calculator →</a></p>
+
+  <h2>Grind range</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} ${m.band} range (scrolls sideways on small screens)`}>
+    <table>
+      <caption>From our grinder dataset. Approximate, in microns (µm).</caption>
+      <thead><tr><th scope="col">{m.band.charAt(0).toUpperCase() + m.band.slice(1)} range</th><th scope="col">{methodName} target</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>{range ? rangeText(range) : 'Not published'}</td>
+          <td>{rangeText(m.micron)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Ranges are estimates for sorting grinders against brew methods, not lab measurements. {m.note}</p>
+
+  <Faq items={faq} />
+
+  <p><a href={grinderHref(g.id)}>← Full {name} page (all three ranges, burrs, adjustment, price)</a></p>
+  <p><a href="/grind-size-chart/">See every brew method on the grind size chart →</a></p>
+</Article>

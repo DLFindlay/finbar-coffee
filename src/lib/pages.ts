@@ -5,6 +5,7 @@
  */
 import { AUTHORS } from './authors';
 import grinderData from '../../data/grinders.json';
+import { BREW_METHODS } from './brew-methods';
 
 export type Section = 'home' | 'tool' | 'guide' | 'grinder' | 'about' | 'legal';
 
@@ -507,6 +508,50 @@ const GRINDER_PAGES: PageMeta[] = RAW_GRINDERS.map((g) => ({
 }));
 
 PAGES.push(...GRINDER_PAGES);
+
+/**
+ * Programmatic Grinder × Brew Method pages (/grinders/{id}/{method}/) — see the page template's own
+ * header comment in src/pages/grinders/[id]/[method].astro for the full rationale. Registered here
+ * only so they get sitemap/related-links/RSS treatment once live; the reaches() check below is a
+ * lightweight re-implementation over raw JSON tuples (not lib/grinder-ranges.ts's reaches(), which
+ * needs the Zod-validated {min,max} shape from lib/grinders.ts — importing that here would pull
+ * astro:assets into a module every page/layout imports, for a registry-only check that doesn't need
+ * it). The page template itself uses the validated dataset for its actual content.
+ *
+ * COMBO_LIVE_DATE is a placeholder, not a real schedule: David asked to "begin building out things
+ * to be pushed when you advise" rather than pick a date himself, so this whole ~100+ page batch is
+ * built, staged and reachable by URL now, but held out of the sitemap/feeds/related-links behind a
+ * date far in the future until he decides the real publish timing (see STRATEGY.md's decision log,
+ * 2026-12-08: "programmatic grinder × brew method pages built, staged behind a placeholder date").
+ */
+const COMBO_LIVE_DATE = '2099-01-01';
+type RawGrinderRanges = RawGrinder & { espresso_um: [number, number] | null; filter_um: [number, number] | null; coarse_um: [number, number] | null };
+function reachesRaw(g: RawGrinderRanges, m: (typeof BREW_METHODS)[number]): boolean {
+  return (['espresso_um', 'filter_um', 'coarse_um'] as const).some((k) => {
+    const r = g[k];
+    return r != null && r[0] <= m.micron.max && r[1] >= m.micron.min;
+  });
+}
+const methodMidName = (m: (typeof BREW_METHODS)[number]) => {
+  const n = m.name.replace(/ \(.*\)/, '');
+  return n === 'AeroPress' ? n : n.charAt(0).toLowerCase() + n.slice(1);
+};
+const COMBO_PAGES: PageMeta[] = (RAW_GRINDERS as RawGrinderRanges[]).flatMap((g) =>
+  BREW_METHODS.filter((m) => reachesRaw(g, m)).map(
+    (m): PageMeta => ({
+      path: `/grinders/${g.id}/${m.id}/`,
+      title: `${rawName(g)} for ${methodMidName(m)}: grind setting, ratio and dose`,
+      short: `${rawName(g)} × ${m.name}`,
+      section: 'grinder',
+      published: COMBO_LIVE_DATE,
+      modified: COMBO_LIVE_DATE,
+      live: COMBO_LIVE_DATE,
+      blurb: `Grind setting, ratio and dose starting point for the ${rawName(g)} brewing ${methodMidName(m)}.`,
+      related: ['/grinders/', `/grinders/${g.id}/`, '/coffee-ratio-calculator/'],
+    }),
+  ),
+);
+PAGES.push(...COMBO_PAGES);
 
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map((p) => [p.path, p])) as Record<string, PageMeta>;
 
