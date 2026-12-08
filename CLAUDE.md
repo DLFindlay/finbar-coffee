@@ -153,6 +153,11 @@ browser at 320px and fails on the two bugs below; run it before pushing any layo
   on another component's markup.
 - Run `npm run build`, `npm run check-links`, `npm run check-copy` and `npx astro check` before
   every push, plus `npm run check-mobile` after any layout, CSS or table change.
+- A page staged for a future date (`STAGE` / `isLive()` in `src/lib/pages.ts`) is built but carries
+  `noindex` and stays out of the sitemap and internal links until a build on or after its date
+  (`Base.astro` does this automatically). Don't "Request indexing" in Search Console for it before
+  then. When a set of pages goes live, add its internal links in the same change: a sitemap entry
+  alone isn't discovery (the 204 grinder × method pages launched orphaned on 2026-12-08).
 - Page content goes inside `<main>`, and page chrome uses the existing classes (`eyebrow`,
   `byline`, `toolmeta`, `<nav>`). `scripts/build-search-index.mjs` strips those so search
   snippets show the article text, not breadcrumbs and bylines.

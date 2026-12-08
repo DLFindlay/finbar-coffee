@@ -11,7 +11,7 @@ import FloatingCta from '../components/FloatingCta.astro';
 import BackToTop from '../components/BackToTop.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 import { SITE, NAV, FOOTER_LINKS } from '../lib/site';
-import { PAGE_BY_PATH, breadcrumbs, ogSlug } from '../lib/pages';
+import { PAGE_BY_PATH, breadcrumbs, ogSlug, isLive } from '../lib/pages';
 import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
 
 interface Props {
@@ -29,7 +29,11 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, seoTitle, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex = false, mainEntity } = Astro.props;
+const { title, seoTitle, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex: noindexProp = false, mainEntity } = Astro.props;
+/* A page staged for a future date is built (reachable by direct URL) but kept out of links and the
+   sitemap until then. Mark it noindex too, so a leaked or guessed URL can't get it indexed early;
+   the build on or after its live date drops the tag. */
+const noindex = noindexProp || !isLive(Astro.url.pathname);
 const gtmId = import.meta.env.PUBLIC_GTM_ID || 'GTM-P5CHJVKX';
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
