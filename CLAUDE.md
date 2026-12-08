@@ -1,0 +1,43 @@
+# Finbar Coffee — working notes for Claude sessions
+
+This repo is worked on concurrently by more than one Claude session on the same branch
+(`claude/eager-ritchie-7ml0nu`, which is also the Netlify production deploy branch — not `main`).
+Always `git fetch origin claude/eager-ritchie-7ml0nu` and rebase onto it before pushing; conflicts
+are rare if you do this every time, common if you don't.
+
+## Before writing any outward-facing copy
+
+Read `docs/STYLE.md` first. Every guide, glossary entry, product blurb, and page of prose is
+checked against it before it ships — it's the project's house style for avoiding writing that
+reads as AI-generated (per Wikipedia's WikiProject AI Cleanup "Signs of AI writing" guide), because
+that costs reader trust and actively hurts this site's chances of being cited by AI answer engines,
+which is a named strategic goal (see `docs/STRATEGY.md`'s AEO sections). This applies to every
+session and every writer on this project, not just one pass.
+
+## Strategy and competitive position
+
+`docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home
+Grounds, Coffee Chronicler, Miss Vickie, The Coffee Ratio, BaristaLife.co and others), the AEO/SEO
+plan, tool roadmap, and decision log. Read it before any content or tool-roadmap decision, and
+append decisions to it rather than letting them live only in chat/commit history.
+
+**Standing goal:** match or beat what named competitors already have — BaristaLife.co in particular
+runs ~30 tools, a glossary, a sourced statistics hub, and a quiz/community layer, which is the bar
+on breadth. Don't just match a competitor's tool or page; make the Finbar Coffee version more
+specific, better sourced, and more directly answerable by an AI engine (named sources, exact
+numbers, explicit "sources disagree here" callouts where they do) than theirs is.
+
+## House conventions
+
+- Grinder data lives in one file (`src/lib/grinders.ts` + the dataset it reads); never hand-type a
+  spec on a page.
+- New guides/articles use the `Article` layout (byline, dated, Article schema) unless there's a
+  specific reason not to (see the `how-we-test.astro` page for an example of adding schema +
+  byline to a page that was previously schema-light).
+- Astro scoped CSS: a class passed as a prop into a child component does **not** carry the parent
+  page's own scope attribute. A selector like `.foo { ... }` compiles to
+  `.foo[data-astro-cid-X]` where X is the *defining* file's scope hash — if that class ends up on
+  an element a different component rendered, the rule matches nothing at all (not a losing cascade
+  fight, a non-match). Wrap both sides in `:global()` when styling a prop-passed class that lands
+  on another component's markup.
+- Run `npm run build`, `npm run check-links`, and `npx astro check` before every push.
