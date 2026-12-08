@@ -100,7 +100,9 @@
       title.textContent = e.title;
       const snippet = document.createElement('span');
       snippet.className = 'search-dialog__snippet';
-      snippet.textContent = e.description && query.trim().length < 2 ? e.description : snippetAround(e.text || e.description, query);
+      const q = query.trim().toLowerCase();
+      const inHead = e.title.toLowerCase().includes(q) || e.description.toLowerCase().includes(q);
+      snippet.textContent = e.description && (inHead || !e.text) ? e.description : snippetAround(e.text, query);
       a.append(title, snippet);
       li.append(a);
       results.append(li);
@@ -202,13 +204,21 @@
     border-bottom: 1px solid rgb(43 27 20 / 0.12);
     flex: none;
   }
+  .search-dialog__bar svg {
+    flex: none;
+  }
   .search-dialog__bar input {
+    min-width: 0;
     flex: 1;
     border: 0;
     background: transparent;
     font: inherit;
     font-size: 1.05rem;
     outline: none;
+  }
+  .search-dialog__bar input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
   }
   .search-dialog__close {
     border: 0;
@@ -217,15 +227,19 @@
     line-height: 1;
     cursor: pointer;
     color: inherit;
-    padding: 0.2rem 0.4rem;
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
   }
+  /* Result rows are created in the script below, so they never carry this component's scope
+     attribute: every selector that reaches inside a result has to be :global() (see CLAUDE.md). */
   .search-dialog__results {
     list-style: none;
     margin: 0;
     padding: 0.5rem;
     overflow-y: auto;
   }
-  .search-dialog__results li a {
+  :global(.search-dialog__results li a) {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
@@ -234,17 +248,26 @@
     text-decoration: none;
     color: inherit;
   }
-  .search-dialog__results li a:hover,
-  .search-dialog__results li a:focus-visible {
+  :global(.search-dialog__results li a:hover),
+  :global(.search-dialog__results li a:focus-visible) {
     background: rgb(43 27 20 / 0.06);
   }
-  .search-dialog__title {
+  :global(.search-dialog__title) {
     font: 600 1rem var(--font-serif);
     color: var(--espresso, #2b1b14);
+    line-height: 1.3;
   }
-  .search-dialog__snippet {
+  :global(.search-dialog__snippet) {
     font-size: 0.85rem;
+    line-height: 1.45;
     color: var(--muted, #6b6159);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  :global(.search-dialog__results li + li) {
+    border-top: 1px solid rgb(43 27 20 / 0.08);
   }
   .search-dialog__empty {
     padding: 1rem;

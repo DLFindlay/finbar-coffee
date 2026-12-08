@@ -31,6 +31,22 @@ function stripHtml(html) {
     .trim();
 }
 
+/**
+ * Page furniture that isn't the page's content, so a snippet never opens with "Home Ratio calculator
+ * Tool … Maintained by Finbar · Updated …": breadcrumbs and other <nav>s, the eyebrow, the <h1>
+ * (the title is shown separately), the byline/maintainer line, buttons (diagram zoom/share, feedback),
+ * inline SVG text, and the feedback / related-links / sources blocks.
+ */
+function bodyOnly(html) {
+  return html
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<h1[\s\S]*?<\/h1>/gi, ' ')
+    .replace(/<p class="(?:eyebrow|byline|toolmeta)"[^>]*>[\s\S]*?<\/p>/gi, ' ')
+    .replace(/<button[\s\S]*?<\/button>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<(aside|section)[^>]*class="[^"]*(?:feedback|related|sources)[^"]*"[\s\S]*?<\/\1>/gi, ' ');
+}
+
 function urlPathFor(filePath) {
   let p = '/' + path.relative(DIST, filePath).split(path.sep).join('/');
   p = p.replace(/index\.html$/, '');
@@ -70,7 +86,7 @@ for (const f of files) {
 
   const title = stripHtml(titleMatch[1]).replace(/\s*\|\s*Finbar Coffee\s*$/, '');
   const description = descMatch ? stripHtml(descMatch[1]) : '';
-  const text = stripHtml(mainMatch[1]).slice(0, MAX_TEXT_CHARS);
+  const text = stripHtml(bodyOnly(mainMatch[1])).slice(0, MAX_TEXT_CHARS);
   entries.push({ path: url, title, description, text });
 }
 
