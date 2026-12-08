@@ -1,0 +1,173 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * Every set, part code and "compatible with" line is copied from Bialetti's own spare-parts pages
+ * (US store unless noted), checked 2026-12-08. Bialetti publishes no gasket diameters, so this page
+ * gives none: it matches by pot size and model, which is how Bialetti sells them.
+ */
+const title = 'Moka pot gaskets: which Bialetti replacement fits your pot';
+const description =
+  'Bialetti sells moka pot gaskets by pot size and model, not by diameter. Every Bialetti gasket set, its part code and the pots it fits, plus Bialetti’s own advice on cleaning the seal and valve.';
+const CHECKED = '2026-12-08';
+const US = 'https://www.bialetti.com/us_en/';
+
+const ALUMINIUM = [
+  { size: '1-cup', name: '3 rubber gaskets and 1 filter plate', sku: '0800031/NP', fits: 'not listed beyond “1-cup Moka”', url: `${US}set-of-1-gasket-and-1-filter-holder-for-mokina-2.html` },
+  { size: '2-cup', name: '3 gaskets and 1 filter plate', sku: '0800002', fits: 'Moka Express, Moka Elettrika, Dama, Mini Express', url: `${US}bialetti-2-cup-gasket-filter-plate-set-0800002.html` },
+  { size: '3- and 4-cup', name: '3 rubber gaskets and 1 filter plate', sku: '0800033/NP', fits: 'not listed beyond “Bialetti coffee maker”', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-3-4-cup-moka-pots.html` },
+  { size: '6-cup', name: '3 rubber gaskets and 1 filter plate', sku: '0800034/NP', fits: 'not listed beyond “6-cup moka pot”', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-6-cup-moka-pots.html` },
+  { size: '9-cup', name: '3 rubber gaskets and 1 filter', sku: '0800035/NP', fits: 'Moka Express, Dama (the Italian store adds Junior and Morenita)', url: `${US}3-rubber-gaskets-1-filter-for-9-cup-moka-pots.html` },
+  { size: '12-cup', name: '3 gaskets and 1 filter plate', sku: '0800036/NP', fits: 'Moka Express', url: `${US}12-cup-moka-express-gasket-filter-set-0800036-bialetti.html` },
+  { size: '18-cup', name: 'Rubber gasket (the filter plate is sold separately, 0800008)', sku: '0800007', fits: 'Moka Express', url: `${US}set-of-3-gaskets-and-1-filter-holder-for-18-cup.html` },
+];
+const STEEL = [
+  { size: '4-cup', sku: '0800411/CN', url: `${US}bialetti-4-cup-gasket-filter-plate-0800411-cn.html` },
+  { size: '6-cup', sku: '0800412/CN', url: `${US}bialetti-6-cup-gasket-filter-plate-0800412-cn.html` },
+  { size: '10-cup', sku: '0800413/CN', url: `${US}bialetti-10-cup-gasket-filter-plate-0800413-cn.html` },
+];
+
+const sizesLive = isLive('/guides/moka-pot-sizes/');
+const comparedLive = isLive('/guides/moka-pots-compared/');
+
+const faq = [
+  {
+    q: 'How do I know which gasket fits my moka pot?',
+    a: 'Go by the maker, model and cup size. Bialetti sells its gaskets per cup size and lists the models each set fits: for example its 2-cup set fits the Moka Express, Moka Elettrika, Dama and Mini Express. Aluminium pots and stainless steel pots use different sets.',
+  },
+  {
+    q: 'Are Bialetti gaskets rubber or silicone?',
+    a: 'Both, depending on the pot. Bialetti lists rubber gaskets for its aluminium pots such as the Moka Express (the Italian store gives the material as natural rubber) and silicone gaskets for its stainless steel pots, the Venus, Kitty, Musa and Class.',
+  },
+  {
+    q: 'Why do Bialetti gasket sets come with a filter plate?',
+    a: 'The gasket holds the filter plate in the top of the pot, and Bialetti sells them together. It says replacing worn gaskets and the filter plate helps keep a proper seal between the upper and lower chambers.',
+  },
+  {
+    q: 'How do I clean a moka pot gasket?',
+    a: 'Bialetti says to take the gasket out and wipe its whole surface with a cloth soaked in water. It also says to wash the pot with water only, never soap or the dishwasher, and to check that the holes in the filter plate aren’t blocked.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Moka pot" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> buy the gasket for your pot’s maker, model and cup size. Bialetti sells its
+      replacements that way, usually as three gaskets with a new filter plate, and lists which pots each set fits. It
+      doesn’t publish gasket diameters, so neither do we. Aluminium pots like the Moka Express use rubber gaskets;
+      Bialetti’s stainless steel pots use a separate silicone set.
+    </p>
+  </div>
+
+  <h2>What the gasket does</h2>
+  <p>
+    The gasket is the ring that sits in the top half of the pot, holding the filter plate in place and sealing the
+    joint when you screw the two halves together. Bialetti describes its replacement sets as helping “maintain a proper
+    seal between the upper and lower chambers and support consistent brewing performance.” That seal is what lets
+    pressure build in the base. Its own guide to how the moka works names the gasket and the valve as the important
+    components beyond the basic chambers.
+  </p>
+
+  <h2>Bialetti aluminium pots (Moka Express and others)</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bialetti gasket sets for aluminium pots (scrolls sideways on small screens)">
+    <table>
+      <caption>From Bialetti’s spare-parts pages, checked December 8, 2026. “Fits” is Bialetti’s own wording.</caption>
+      <thead>
+        <tr><th scope="col">Pot size</th><th scope="col">What’s in the set</th><th scope="col">Bialetti code</th><th scope="col">Fits</th></tr>
+      </thead>
+      <tbody>
+        {ALUMINIUM.map((g) => (
+          <tr>
+            <th scope="row">{g.size}</th>
+            <td><a href={g.url} rel="noopener">{g.name}</a></td>
+            <td>{g.sku}</td>
+            <td>{g.fits}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Bialetti stainless steel pots (Venus, Kitty, Musa, Class)</h2>
+  <p>
+    Bialetti’s steel pots take a different set: one silicone gasket and a stainless steel filter plate. Bialetti lists
+    each of these as compatible with the Venus, Kitty, Musa and Class.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bialetti gasket sets for stainless steel pots (scrolls sideways on small screens)">
+    <table>
+      <caption>From Bialetti’s US store, checked December 8, 2026.</caption>
+      <thead>
+        <tr><th scope="col">Pot size</th><th scope="col">Bialetti code</th></tr>
+      </thead>
+      <tbody>
+        {STEEL.map((g) => (
+          <tr><th scope="row">{g.size}</th><td><a href={g.url} rel="noopener">{g.sku}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Bialetti’s Australian store also lists a separate filter-and-gasket set for the 4-cup Brikka Induction, and for
+    2- and 4-cup stainless steel pots. Other makers, such as Alessi, use their own parts; check with them for the right fit.
+  </p>
+
+  <h2>Looking after the gasket and the valve</h2>
+  <p>Bialetti’s own care guide covers both:</p>
+  <ul>
+    <li>
+      <strong>Water only.</strong> Rinse the pot with water after each use. Bialetti says never to use soap or the
+      dishwasher, which it says could leave an unpleasant taste or alter the surface of the metal.
+    </li>
+    <li>
+      <strong>Wipe the gasket.</strong> To clean it, take it out of the pot and wipe its whole surface with a cloth
+      soaked in water.
+    </li>
+    <li>
+      <strong>Dry before reassembling.</strong> Bialetti says not to put the pot back together until every part is
+      completely dry, to avoid oxidation.
+    </li>
+    <li>
+      <strong>Check the filter plate.</strong> Make sure its holes aren’t clogged; Bialetti suggests a soft toothbrush
+      or the tip of a needle.
+    </li>
+    <li>
+      <strong>Keep the valve moving.</strong> Clean the safety valve with hot water and, while washing, move the little
+      piston that sticks out of it along its axis, so limescale doesn’t block it. Bialetti recommends filtered or
+      bottled water to slow limescale down.
+    </li>
+    <li>
+      <strong>Descale now and then.</strong> Fill the base with water and two teaspoons of citric acid or vinegar,
+      run it through without coffee, throw that away, then rinse.
+    </li>
+  </ul>
+  <p>
+    For a new pot, Bialetti suggests rinsing it, running it once with water only, and then making at least three
+    pots of coffee to throw away before you drink one, so the coffee oils can coat the inside.
+  </p>
+
+  <h2>Signs it’s time for a new one</h2>
+  <p>
+    Bialetti doesn’t give a replacement schedule. Its sets are sold for “replacing worn or damaged gaskets”, so replace
+    the gasket when it looks worn or damaged, or when the pot no longer seals properly between the two halves. Always
+    match the size{sizesLive && (<> (our <a href="/guides/moka-pot-sizes/">size guide</a> lists what each Bialetti size holds)</>)}.
+    {comparedLive && (<> If you’re buying a new pot instead, see <a href="/guides/moka-pots-compared/">moka pots compared</a>.</>)}
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { label: 'Bialetti US store, spare parts', url: `${US}shop/spare-parts.html`, note: 'every gasket set, its code and compatibility (individual set pages linked in the tables)' },
+      { label: 'Bialetti, set of 3 gaskets and 1 filter holder for 9-cup model (Italian store)', url: 'https://www.bialetti.com/it_en/set-of-3-gaskets-and-1-filter-holder-for-9-cup-model.html', note: 'natural rubber; Junior and Morenita compatibility' },
+      { label: 'Bialetti Australia, filter & gasket replacement', url: 'https://www.bialetti.com/au_en/shop/accessories/spare-parts/filter-gasket.html', note: 'Brikka and stainless steel sets' },
+      { label: 'Bialetti, “How to clean the coffee pot at home: natural and effective remedies”', url: 'https://www.bialetti.com/it_en/inspiration/post/how-to-clean-the-coffee-pot-at-home-natural-and-effective-remedies', note: 'cleaning the pot, gasket and filter plate; descaling; seasoning a new pot' },
+      { label: 'Bialetti, “The Moka valve: a tiny component of remarkable importance”', url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance', note: 'valve cleaning and limescale' },
+      { label: 'Bialetti, “How the Moka works: lift the lid and discover all its secrets”', url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works', note: 'the gasket and valve as key components' },
+    ]}
+  />
+</Article>

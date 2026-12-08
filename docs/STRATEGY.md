@@ -1036,3 +1036,22 @@ Research access on 2026-12-08: the container reaches no outside host (every requ
 - **The “checked” note no longer names an author.** It said Anya checked every number; she reviews after publication, so it now says when the numbers were checked against the original. Each recipe can carry its own `checked` date.
 - **Not built, and why:** Hoffmann’s Chemex video only describes changes from his V60 method rather than a full recipe, so filling it in would mean writing steps he didn’t give. Chemex’s own brew guide is on chemexcoffeemaker.com (blocked). His “Making Cappuccino/Latte/Flat White at Home” video explicitly declines to define the drinks, so it can’t source the glossary.
 - **Still blocked:** the moka size guide, gasket guide and model comparison (they need bialetti.com, alessi.com, legnoart.com and Pezzetti’s site) and the drinks glossary (it needs britannica.com, ich.unesco.org, theguardian.com, wcc.coffee and the INEI document). Web search summaries disagree on basic figures (for example the 6-cup Moka Express boiler is given as both 250 ml and 270 ml across Bialetti’s own regional pages), so we don’t publish from them.
+
+## Decision log: moka cluster and drinks glossary (2026-12-08, after the allowlist change)
+
+The owner allowlisted the manufacturer and reference domains, so these were built from primary pages fetched directly (checked 2026-12-08):
+
+| Live | URL | Author | Sources |
+|---|---|---|---|
+| 2027-01-18 | `/guides/moka-pot-sizes/` | Chris | Bialetti AU + IT product pages, Bialetti valve guide, Alessi 9090 and Pulcina pages, Hoffmann video |
+| 2027-01-21 | `/guides/coffee-drinks-glossary/` | Finbar | INEI brochure (espresso, cappuccino), UNESCO (Turkish coffee), two named Guardian pieces (flat white, latte, long black), Hoffmann video, Bialetti |
+| 2027-01-25 | `/guides/moka-pot-gaskets/` | Chris | Bialetti spare-parts pages (US, IT, AU), Bialetti cleaning, valve and how-it-works guides |
+| 2027-01-28 | `/guides/moka-pots-compared/` | Chris | Bialetti Moka Express, Venus, Brikka pages; Alessi 9090, Pulcina, Pulcina induction, Moka pages |
+
+- **Pezzetti and Legnoart are left out of the comparison.** pezzetti.com is a parked domain for sale and we found no official Pezzetti site (only retailer listings, which we don’t use for specs). Legnoart’s site sells woodwork and no moka pots. The comparison covers Bialetti and Alessi instead.
+- **No gasket diameters.** Bialetti sells gaskets by pot size and model and publishes no diameters (its old inch chart now 404s), so the gasket page matches by size and model and quotes Bialetti’s own “compatible with” lists.
+- **Where sources disagree, the page says so.** Bialetti says to start with room-temperature water; Hoffmann says boiling. Alessi lists the 9090’s first production year as 1979 for some sizes and 1980 for others.
+- **Glossary only includes drinks with a named source.** Macchiato, cortado, ristretto, mocha and americano (as its own entry) are left out until we have a source we trust; the page says so. It uses `definedTermSetSchema`.
+- **Still unreachable:** britannica.com and theguardian.com return 403 to plain requests (bot protection at the site, not our proxy); the Guardian pages loaded in a real browser, Britannica didn’t, so Britannica isn’t used. The WBC rules PDFs are hosted on `static1.squarespace.com`, which isn’t allowlisted.
+- **Capacities are the maker’s, not measured.** Bialetti’s AU page lists the 6-cup Moka Express at 250 ml; Hoffmann says his 6-cup holds just under 300 g to the valve. The size guide shows both.
+

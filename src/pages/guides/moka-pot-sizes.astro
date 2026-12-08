@@ -1,0 +1,213 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { stockImage } from '../../lib/stock';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * Every capacity on this page is copied from the maker's own product page (checked 2026-12-08).
+ * Bialetti's table is from its Australian store, the only Bialetti page we found that lists every size in
+ * ml; its other regional pages list some sizes differently, which the page says. Alessi figures are
+ * converted from centilitres (1 cl = 10 ml) and nothing else.
+ */
+const title = 'Moka pot sizes: what “3-cup” and “6-cup” actually hold';
+const description =
+  'A moka pot “cup” is an espresso-sized shot, not a mug. Bialetti lists its 3-cup Moka Express at 130 ml and its 6-cup at 250 ml. Every size, from the makers’ own pages, and how to choose.';
+const hero = stockImage('brew-methods/moka-pot');
+const CHECKED = '2026-12-08';
+
+const S = {
+  bialettiAu: {
+    label: 'Bialetti Australia, Moka Express product page (Size & Serving)',
+    url: 'https://www.bialetti.com/au_en/moka-pot-italian-coffee-maker-1.html',
+  },
+  bialettiIt: {
+    label: 'Bialetti, Moka Express product page (How to use)',
+    url: 'https://www.bialetti.com/it_en/moka-express.html',
+  },
+  valve: {
+    label: 'Bialetti, “The Moka valve: a tiny component of remarkable importance”',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance',
+  },
+  alessi9090: { label: 'Alessi, 9090 espresso coffee maker product page', url: 'https://alessi.com/products/9090-espresso-coffee-maker' },
+  pulcina: { label: 'Alessi, Pulcina espresso coffee maker product page', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker' },
+  hoffmann: { label: 'James Hoffmann, “The Ultimate Moka Pot Technique (Episode #3)” (video, January 28, 2022)', url: 'https://www.youtube.com/watch?v=BfDLoIvb0w4' },
+};
+
+/** Bialetti Moka Express, as listed on the Australian product page. */
+const BIALETTI = [
+  { cups: 1, ml: 60 },
+  { cups: 2, ml: 90 },
+  { cups: 3, ml: 130 },
+  { cups: 4, ml: 185 },
+  { cups: 6, ml: 250 },
+  { cups: 9, ml: 410 },
+  { cups: 12, ml: 595 },
+  { cups: 18, ml: 800 },
+];
+/** Alessi, capacity in cl on alessi.com, shown here in ml. */
+const ALESSI = [
+  { model: '9090', cups: 1, ml: 70, code: '9090/1' },
+  { model: '9090', cups: 3, ml: 150, code: '9090/3' },
+  { model: '9090', cups: 6, ml: 300, code: '9090/6' },
+  { model: '9090', cups: 10, ml: 500, code: '9090/M' },
+  { model: 'Pulcina', cups: 1, ml: 70, code: 'MDL02/1' },
+  { model: 'Pulcina', cups: 3, ml: 150, code: 'MDL02/3' },
+  { model: 'Pulcina', cups: 6, ml: 300, code: 'MDL02/6' },
+];
+const flOz = (ml: number) => Math.round((ml / 29.5735) * 10) / 10;
+const perCup = (ml: number, cups: number) => Math.round(ml / cups);
+
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const comparedLive = isLive('/guides/moka-pots-compared/');
+const recipeLive = isLive('/recipes/james-hoffmann-moka-pot/');
+
+const faq = [
+  {
+    q: 'How much is one cup in a moka pot?',
+    a: 'An espresso-sized shot, not a mug. Bialetti says a Bialetti “cup” is an espresso-sized shot, and its own capacity list works out at roughly 40–60 ml per cup depending on the size. Alessi’s pots work out at 50–70 ml per cup.',
+  },
+  {
+    q: 'How many ml is a 6-cup Moka Express?',
+    a: 'Bialetti’s Australian product page lists the 6-cup Moka Express at 250 ml. Bialetti adds that what you get depends on the volume of water and the grind of coffee used.',
+  },
+  {
+    q: 'Can I make less coffee in a bigger moka pot?',
+    a: 'Bialetti says to fill the base up to the safety valve, and the basket generously. James Hoffmann fills a 6-cup base only two-thirds to three-quarters full for darker roasts, but still with a full basket of coffee. Neither suggests a half-filled basket, so if you usually want less coffee, buy the smaller pot.',
+  },
+  {
+    q: 'What size moka pot should I buy for one person?',
+    a: 'Count the espresso-sized servings you want at once. Bialetti lists the 1-cup Moka Express at 60 ml, the 2-cup at 90 ml and the 3-cup at 130 ml. If you like to dilute moka coffee with hot water or milk, size up.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Moka pot" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A stovetop moka pot" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> a moka pot’s “cup” is a small espresso-sized serving, not a mug. Bialetti says so
+      on its own product page, and lists its classic Moka Express at 130 ml for the 3-cup and 250 ml for the 6-cup.
+      Alessi’s pots are a little bigger per cup: 150 ml for a 3-cup and 300 ml for a 6-cup. Pick the size for the
+      amount you make every time, because a moka pot is designed to be filled.
+    </p>
+  </div>
+
+  <h2>What a “cup” means</h2>
+  <p>
+    Bialetti’s Australian store puts it plainly: “A Bialetti ‘cup’ is an espresso-sized shot, not a mug.” That’s why a
+    6-cup pot surprises people who expected six mugs of coffee. Divide each published capacity by its cup count and
+    you get roughly 40 to 60 ml a cup for the Moka Express, and 50 to 70 ml for Alessi’s pots.
+  </p>
+
+  <h2>Bialetti Moka Express sizes</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Moka Express capacities (scrolls sideways on small screens)">
+    <table>
+      <caption>Capacities as listed by Bialetti, checked December 8, 2026.</caption>
+      <thead>
+        <tr><th scope="col">Size</th><th scope="col">Capacity</th><th scope="col">US fl oz</th><th scope="col">Per cup</th></tr>
+      </thead>
+      <tbody>
+        {BIALETTI.map((b) => (
+          <tr>
+            <th scope="row">{b.cups}-cup</th>
+            <td>{b.ml} ml</td>
+            <td>{flOz(b.ml)}</td>
+            <td>about {perCup(b.ml, b.cups)} ml</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Bialetti adds that the result is “dependent on volume of water and grind of coffee used.” We use its Australian
+    store’s page because it’s the one we found that lists every size in millilitres. For a sense of how this compares with a real fill, James Hoffmann says his 6-cup aluminium
+    Bialetti holds “just under 300 grams” of water up to the valve.
+  </p>
+
+  <h2>Alessi sizes</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Alessi moka pot capacities (scrolls sideways on small screens)">
+    <table>
+      <caption>Capacities as listed by Alessi (in centilitres; 1 cl = 10 ml), checked December 8, 2026.</caption>
+      <thead>
+        <tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Capacity</th><th scope="col">Per cup</th><th scope="col">Alessi code</th></tr>
+      </thead>
+      <tbody>
+        {ALESSI.map((a) => (
+          <tr>
+            <th scope="row">{a.model}</th>
+            <td>{a.cups}-cup</td>
+            <td>{a.ml} ml</td>
+            <td>about {perCup(a.ml, a.cups)} ml</td>
+            <td>{a.code}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {comparedLive && (
+    <p>
+      For materials, induction compatibility and the other models, see our <a href="/guides/moka-pots-compared/">moka
+      pot comparison</a>.
+    </p>
+  )}
+
+  <h2>Why you can’t really half-fill one</h2>
+  <p>
+    A moka pot is built around a fixed basket. Bialetti’s instructions are to fill the base with water up to the
+    safety valve and to fill the funnel “generously, without pressing the coffee”, and its guide to the valve calls
+    the valve a measuring mark: the water “should reach just below the safety valve”. Bialetti also warns that
+    filling past the valve makes the coffee too watery.
+  </p>
+  <p>
+    James Hoffmann does vary the water: for darker roasts he fills the base only two-thirds to three-quarters full,
+    for a shorter, stronger brew. But he keeps the basket full; a full basket is one of the constants of his
+    method{recipeLive && (<>, which we cover in <a href="/recipes/james-hoffmann-moka-pot/">his moka pot technique</a></>)}.
+    Neither source suggests a half-empty basket. So if you regularly want less coffee, the smaller pot is the
+    answer.
+  </p>
+
+  <h2>How to choose a size</h2>
+  <ul>
+    <li>
+      <strong>Count servings, not mugs.</strong> Work out how many espresso-sized servings you want at once, and
+      match that to the cup number.
+    </li>
+    <li>
+      <strong>Size up if you add water or milk.</strong> Hoffmann suggests diluting moka coffee with hot water or using
+      it as the base of a milk drink, so a pot that makes two to three shots can be one generous mug.
+    </li>
+    <li>
+      <strong>Check your hob.</strong> Aluminium pots like the Moka Express need Bialetti’s adapter plate on
+      induction. Alessi warns that on its induction pots your hob has to switch on for a base of at least 90 mm,
+      which matters for the smallest sizes.
+    </li>
+    <li>
+      <strong>Spares go by size.</strong> Gaskets and filter plates are sold per cup size
+      {gasketsLive ? <>(see <a href="/guides/moka-pot-gaskets/">which gasket fits</a>)</> : null}, so note the size
+      when you buy.
+    </li>
+  </ul>
+  <p>
+    To work out how much coffee to grind for a given amount of water, the
+    <a href="/coffee-ratio-calculator/?method=moka-pot">ratio calculator’s moka pot setting</a> does the sums, and
+    <a href="/guides/how-a-moka-pot-works/">how a moka pot works</a> explains what the valve and basket are doing.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.bialettiAu, note: 'the “espresso-sized shot” definition and every Moka Express capacity' },
+      { ...S.bialettiIt, note: 'filling to the valve, filling the funnel without pressing' },
+      { ...S.valve, note: 'the valve as the water-level mark' },
+      { ...S.alessi9090, note: '9090 capacities, codes and the 90 mm induction note' },
+      { ...S.pulcina, note: 'Pulcina capacities and codes' },
+      { ...S.hoffmann, note: 'his 6-cup fill, partial filling for dark roasts and dilution' },
+    ]}
+  />
+</Article>

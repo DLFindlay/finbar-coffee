@@ -1,0 +1,243 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+import Faq from '../../components/Faq.astro';
+import { isLive } from '../../lib/pages';
+
+/**
+ * Drinks glossary. Only drinks we could source from a named, primary or authoritative source are
+ * included (checked 2026-12-08): the Italian Espresso National Institute (INEI) for espresso and
+ * cappuccino, UNESCO for Turkish coffee, named Guardian reporting for the Australian/NZ drinks, and
+ * James Hoffmann for the modern specialty espresso. Drinks we couldn't source (macchiato, cortado,
+ * ristretto, mocha...) are left out rather than defined from memory.
+ */
+const PATH = '/guides/coffee-drinks-glossary/';
+const title = 'Coffee drinks explained: espresso, cappuccino, flat white and more';
+const description =
+  'What is an espresso, a cappuccino, a flat white, a latte or a long black? Definitions from the Italian Espresso National Institute, UNESCO and named sources, with the actual measures where they exist.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  inei: {
+    label: 'Istituto Nazionale Espresso Italiano (Italian Espresso National Institute), “Espresso Italiano / Cappuccino Italiano” brochure (PDF)',
+    url: 'https://www.nespressoguide.com/files/File/istituzionale_inei_hq_en.pdf',
+  },
+  unesco: {
+    label: 'UNESCO Intangible Cultural Heritage, “Turkish coffee culture and tradition”',
+    url: 'https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645',
+  },
+  unescoDecision: {
+    label: 'UNESCO, Decision 8.COM 8.28 (Baku, 2013)',
+    url: 'https://ich.unesco.org/en/decisions/8.COM/8.28',
+  },
+  guardian2014: {
+    label: 'The Guardian, “Hey hipsters, hands off my flat white” (June 25, 2014)',
+    url: 'https://www.theguardian.com/lifeandstyle/australia-food-blog/2014/jun/25/hey-hipsters-hands-off-my-flat-white',
+  },
+  guardian2025: {
+    label: 'The Guardian, “Flat whites or long blacks? What our changing coffee tastes say about us” (February 9, 2025)',
+    url: 'https://www.theguardian.com/food/2025/feb/09/flat-whites-or-long-blacks-what-our-changing-coffee-tastes-say-about-us',
+  },
+  hoffmann: {
+    label: 'James Hoffmann, “Making Cappuccino/Latte/Flat White at Home (without an Espresso Machine)” (video, April 22, 2020)',
+    url: 'https://www.youtube.com/watch?v=ZgIVfU0xBjA',
+  },
+};
+
+const mokaLive = isLive('/guides/how-a-moka-pot-works/');
+
+/** Plain-text definitions for the DefinedTermSet schema; the page body expands on each. */
+const TERMS = [
+  {
+    id: 'espresso',
+    name: 'Espresso',
+    description:
+      'A small, concentrated coffee made by forcing hot water through finely ground coffee under pressure. The Italian Espresso National Institute’s certified espresso uses 7 g of coffee, water at 88°C and 9 bar, for 25 seconds, giving 25 ml in the cup.',
+  },
+  {
+    id: 'cappuccino',
+    name: 'Cappuccino',
+    description:
+      'An espresso topped with steam-foamed milk. The Italian Espresso National Institute’s certified cappuccino is 25 ml of espresso and 100 ml of cold milk steamed to about 125 ml, in a 150–160 ml cup.',
+  },
+  {
+    id: 'flat-white',
+    name: 'Flat white',
+    description:
+      'An espresso-based milk drink from Australia or New Zealand with a higher proportion of espresso than a latte and less froth than a cappuccino. One Sydney roaster puts it at one or two shots of espresso and about 180 ml of milk.',
+  },
+  {
+    id: 'latte',
+    name: 'Latte (caffè latte)',
+    description: 'An espresso with more steamed milk than a flat white. The same Sydney roaster puts a latte at more than 220 ml of milk.',
+  },
+  {
+    id: 'long-black',
+    name: 'Long black',
+    description:
+      'An espresso poured into hot water, to fill a cup of about 120 ml, with the coffee added last to keep its crema. It comes from Australia or New Zealand and is shorter than an americano.',
+  },
+  {
+    id: 'turkish-coffee',
+    name: 'Turkish coffee',
+    description:
+      'Coffee ground to a fine powder and brewed slowly on a stove with cold water and sugar in a coffee pot to produce a foam, served in small cups with a glass of water. UNESCO added Turkish coffee culture and tradition to its intangible heritage list in 2013.',
+  },
+  {
+    id: 'moka-pot-coffee',
+    name: 'Moka pot coffee',
+    description:
+      'Strong coffee made in a stovetop moka pot, where steam pressure in the base pushes hot water up through the coffee. Bialetti puts the pressure at about 1.5 bar, far below an espresso machine.',
+  },
+];
+
+const faq = [
+  {
+    q: 'What is the difference between a flat white and a latte?',
+    a: 'Mostly the amount of milk. Sydney roaster Edward Cutcliffe told the Guardian a flat white has one or two shots of espresso and about 180 ml of milk, while a latte has more than 220 ml, and that a flat white shouldn’t be frothed.',
+  },
+  {
+    q: 'What is the difference between a cappuccino and a flat white?',
+    a: 'Froth. The Guardian describes a flat white as having less froth than a cappuccino and a higher proportion of espresso than a latte. A traditional Italian cappuccino, by the Italian Espresso National Institute’s standard, is 25 ml of espresso under milk steamed from 100 ml to about 125 ml, so it’s mostly foam-topped milk in a small cup.',
+  },
+  {
+    q: 'What is a long black?',
+    a: 'An espresso poured on top of hot water, filling a cup of about 120 ml. The Guardian says the coffee goes in last to keep the crema, and that it’s shorter than an americano.',
+  },
+  {
+    q: 'How much coffee is in an espresso?',
+    a: 'The Italian Espresso National Institute’s certified espresso uses 7 g of ground coffee for 25 ml in the cup. Specialty cafés often use more: James Hoffmann describes an 18 g dose producing 36 to 40 g of espresso.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Guide"
+  schema={[definedTermSetSchema({ name: 'Coffee drinks', path: PATH, terms: TERMS }), faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> almost every café drink starts with espresso. A cappuccino adds a small amount of
+      foamed milk; a flat white adds more milk with less froth; a latte adds more still; a long black adds hot water
+      instead. Where an official standard exists, we give its numbers: the Italian Espresso National Institute defines
+      a traditional espresso as 25 ml from 7 g of coffee, and a cappuccino as that espresso plus 100 ml of milk.
+    </p>
+  </div>
+
+  <p>
+    We’ve only included drinks we could define from a named source. You won’t find a macchiato or a cortado here yet,
+    because we haven’t found a standard for them that we trust; we’ll add them when we do.
+  </p>
+
+  <nav aria-label="Drinks on this page">
+    <ul class="jump">
+      {TERMS.map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}
+    </ul>
+  </nav>
+
+  <h2 id="espresso">Espresso</h2>
+  <p>
+    Espresso is coffee brewed fast and strong by pushing hot water through a bed of fine coffee under pressure. The
+    Italian Espresso National Institute (INEI), founded in 1998 to protect the Italian espresso, certifies a
+    traditional espresso to these numbers:
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="INEI certified espresso (scrolls sideways on small screens)">
+    <table>
+      <caption>The Certified Italian Espresso, per the INEI.</caption>
+      <tbody>
+        <tr><th scope="row">Ground coffee</th><td>7 g ± 0.5</td></tr>
+        <tr><th scope="row">Water temperature leaving the machine</th><td>88°C ± 2°C</td></tr>
+        <tr><th scope="row">Water pressure</th><td>9 bar ± 1</td></tr>
+        <tr><th scope="row">Brewing time</th><td>25 seconds ± 5</td></tr>
+        <tr><th scope="row">In the cup, including the froth</th><td>25 ml ± 2.5</td></tr>
+        <tr><th scope="row">Temperature in the cup</th><td>67°C ± 3°C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The INEI describes the result as having a hazelnut-coloured froth with a very fine texture, and a round, smooth
+    taste where sour and bitter are balanced. Specialty cafés often use bigger doses: James Hoffmann describes an 18 g
+    dose that would produce “maybe 36 to 40 grams of liquid” as espresso. He also points out that an AeroPress can’t
+    make true espresso, because it can’t produce the pressure or the concentration.
+  </p>
+
+  <h2 id="cappuccino">Cappuccino</h2>
+  <p>
+    The INEI’s Certified Italian Cappuccino is <strong>25 ml of espresso and 100 ml of steam-foamed milk</strong>.
+    The milk goes in cold (3–5°C) and is steamed until it reaches about 125 ml and about 55°C, then poured onto the
+    espresso in a cup holding 150–160 ml, full to the brim with a dome on top. The INEI specifies fresh cow’s milk
+    with at least 3.2% protein and 3.5% fat. It describes a white surface with a brown ring around the edge in the
+    classic version.
+  </p>
+
+  <h2 id="flat-white">Flat white</h2>
+  <p>
+    The flat white comes from Australia or New Zealand; which one is still argued over. The Guardian, writing in 2025,
+    describes it as having “a higher proportion of espresso than a latte and less froth than a cappuccino”, and says
+    it reached Britain around 2005. In a 2014 Guardian piece, Edward Cutcliffe, owner of the Little Marionette
+    roastery and cafés in Sydney, puts the average flat white at <strong>one or two shots of espresso and about 180 ml
+    of milk</strong>, and says a flat white shouldn’t be frothed.
+  </p>
+
+  <h2 id="latte">Latte (caffè latte)</h2>
+  <p>
+    A latte is an espresso with more steamed milk again. In the same Guardian piece, Cutcliffe puts a latte at
+    <strong>more than 220 ml of milk</strong>, against about 180 ml for a flat white, and says the two also differ in
+    the glass they’re served in and how the milk is heated.
+  </p>
+
+  <h2 id="long-black">Long black</h2>
+  <p>
+    Another drink from Australia or New Zealand. According to the Guardian, baristas make a long black by pouring an
+    espresso into hot water, filling a cup that would usually hold a flat white, about 120 ml. The coffee goes in last
+    to keep the crema on top. It’s shorter than an americano, and the Guardian reports it was London’s fifth most
+    popular coffee order in 2023.
+  </p>
+
+  <h2 id="turkish-coffee">Turkish coffee</h2>
+  <p>
+    UNESCO describes it like this: freshly roasted beans are ground to a fine powder, then the coffee, cold water and
+    sugar go into a coffee pot and are brewed slowly on a stove to produce the foam. It’s served in small cups with a
+    glass of water, and the grounds left in the cup are often used to tell fortunes. UNESCO inscribed “Turkish coffee
+    culture and tradition” on its Representative List of the Intangible Cultural Heritage of Humanity in 2013.
+  </p>
+
+  <h2 id="moka-pot-coffee">Moka pot coffee</h2>
+  <p>
+    Made at home in a stovetop moka pot: steam pressure in the base pushes hot water up through the coffee into the top
+    chamber. Bialetti puts the pressure at about 1.5 bar, against at least 9 for an espresso machine, which is why moka
+    coffee is strong but isn’t espresso.
+    {mokaLive && (<> Our guide to <a href="/guides/how-a-moka-pot-works/">how a moka pot works</a> goes into the physics.</>)}
+  </p>
+
+  <p>
+    Milk drinks get their caffeine from the espresso in them, so count the shots. The
+    <a href="/caffeine-calculator/">caffeine calculator</a> adds them up for a day.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.inei, note: 'the espresso and cappuccino standards, milk spec and descriptions' },
+      { ...S.unesco, note: 'how Turkish coffee is made and served' },
+      { ...S.unescoDecision, note: 'the 2013 inscription' },
+      { ...S.guardian2014, note: 'Edward Cutcliffe on flat white and latte milk volumes' },
+      { ...S.guardian2025, note: 'flat white and long black: proportions, origin, arrival in Britain' },
+      { ...S.hoffmann, note: 'the 18 g espresso dose and the AeroPress point' },
+      { label: 'Bialetti, “How the Moka works: lift the lid and discover all its secrets”', url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works', note: 'moka pressure of about 1.5 bar' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jump a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--white); text-decoration: none; font-weight: 600;
+  }
+</style>

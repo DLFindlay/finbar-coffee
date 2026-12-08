@@ -1,0 +1,258 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { stockImage } from '../../lib/stock';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * A spec comparison, not a review: we haven't tested these pots. Every figure is from the maker's own
+ * product page, checked 2026-12-08. Where a maker doesn't publish a figure (Bialetti gives no capacities
+ * for the Venus or Brikka), the table says "not published". No prices: they change and vary by country.
+ */
+const title = 'Moka pots compared: Bialetti vs Alessi, spec by spec';
+const description =
+  'Six moka pots from Bialetti and Alessi side by side: aluminium or stainless steel, induction or not, every size and published capacity, from the makers’ own pages. A spec comparison, not a hands-on review.';
+const hero = stockImage('brew-methods/moka-pot');
+const CHECKED = '2026-12-08';
+
+interface Pot {
+  id: string;
+  name: string;
+  maker: string;
+  designer: string;
+  material: string;
+  induction: string;
+  sizes: string;
+  capacity: string;
+  madeIn: string;
+  url: string;
+}
+
+const POTS: Pot[] = [
+  {
+    id: 'moka-express',
+    name: 'Moka Express',
+    maker: 'Bialetti',
+    designer: 'Alfonso Bialetti, 1933 (per Bialetti)',
+    material: 'Aluminium',
+    induction: 'Only with Bialetti’s induction plate',
+    sizes: '1, 2, 3, 4, 6, 9, 12, 18 cups',
+    capacity: '60 ml (1-cup) to 800 ml (18-cup); 130 ml for the 3-cup, 250 ml for the 6-cup',
+    madeIn: 'Italy',
+    url: 'https://www.bialetti.com/it_en/moka-express.html',
+  },
+  {
+    id: 'venus',
+    name: 'Venus',
+    maker: 'Bialetti',
+    designer: 'not stated',
+    material: '18/10 stainless steel',
+    induction: 'Yes, except the 2-cup',
+    sizes: '2, 4, 6, 10 cups',
+    capacity: 'not published',
+    madeIn: 'not stated',
+    url: 'https://www.bialetti.com/it_en/venus.html',
+  },
+  {
+    id: 'brikka',
+    name: 'Brikka',
+    maker: 'Bialetti',
+    designer: 'not stated',
+    material: 'Aluminium',
+    induction: 'No',
+    sizes: '2, 4 cups',
+    capacity: 'not published; filled with the measuring cup supplied',
+    madeIn: 'not stated',
+    url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html',
+  },
+  {
+    id: '9090',
+    name: '9090',
+    maker: 'Alessi',
+    designer: 'Richard Sapper; production started 1979 (Alessi lists 1980 for some sizes)',
+    material: '18/10 stainless steel, magnetic steel base',
+    induction: 'Yes (hob must detect a 90 mm base)',
+    sizes: '1, 3, 6, 10 cups',
+    capacity: '70 ml, 150 ml, 300 ml, 500 ml',
+    madeIn: 'Italy',
+    url: 'https://alessi.com/products/9090-espresso-coffee-maker',
+  },
+  {
+    id: 'pulcina',
+    name: 'Pulcina',
+    maker: 'Alessi',
+    designer: 'Michele De Lucchi, with illycaffè; presented 2015',
+    material: 'Cast aluminium',
+    induction: 'Induction version (3 and 6 cups) has a magnetic steel base',
+    sizes: '1, 3, 6 cups',
+    capacity: '70 ml, 150 ml, 300 ml',
+    madeIn: 'Vietnam',
+    url: 'https://alessi.com/products/pulcina-espresso-coffee-maker',
+  },
+  {
+    id: 'alessi-moka',
+    name: 'Moka',
+    maker: 'Alessi',
+    designer: 'David Chipperfield; production started 2019',
+    material: 'Cast aluminium, magnetic steel base',
+    induction: 'Yes (the version we checked)',
+    sizes: '9 cups (the version we checked)',
+    capacity: '450 ml',
+    madeIn: 'China',
+    url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction',
+  },
+];
+
+const ROWS: { key: keyof Pot; label: string }[] = [
+  { key: 'material', label: 'Material' },
+  { key: 'induction', label: 'Induction' },
+  { key: 'sizes', label: 'Sizes' },
+  { key: 'capacity', label: 'Capacity' },
+  { key: 'designer', label: 'Designer' },
+  { key: 'madeIn', label: 'Made in' },
+];
+
+const sizesLive = isLive('/guides/moka-pot-sizes/');
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+
+const faq = [
+  {
+    q: 'Which moka pots work on induction?',
+    a: 'Of the six here: Bialetti’s stainless steel Venus (except the 2-cup), Alessi’s stainless steel 9090, and Alessi’s Moka and Pulcina in their induction versions, which have a magnetic steel base. Bialetti’s aluminium Moka Express needs its separate induction plate, and the Brikka isn’t suitable for induction.',
+  },
+  {
+    q: 'What is different about the Bialetti Brikka?',
+    a: 'Bialetti says it adds a silicone membrane to the usual moka design to give results “similar to the espresso coffee at the bar”, with lasting froth on top. You fill it using a measuring cup that comes with it rather than up to the safety valve.',
+  },
+  {
+    q: 'Is a stainless steel moka pot better than aluminium?',
+    a: 'Makers mainly pitch steel for durability and induction. Bialetti says the Venus keeps its shine after prolonged use and has a 20% thicker boiler wall. James Hoffmann’s “Understanding the Moka Pot” video includes an aluminium-versus-stainless experiment; for taste, we’d rather point you to that than claim a winner from pots we haven’t tested.',
+  },
+  {
+    q: 'Why is the Alessi 9090 so expensive?',
+    a: 'Alessi says it is made in Italy through more than 120 steps in its workshop, in 18/10 stainless steel. It was Alessi’s first espresso maker and, according to Alessi, its first product exhibited at MoMA in New York.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Moka pot" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A stovetop moka pot" />}
+
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> the Bialetti Moka Express is the aluminium original, in the widest range of
+      sizes, but needs an adapter plate on induction. For induction without an adapter, the stainless steel Bialetti
+      Venus and Alessi 9090 work directly, as do Alessi’s Moka and Pulcina in their induction versions. The Bialetti
+      Brikka is the odd one out: it’s built to give a crema-like froth. These are specs from the makers’ own pages; we
+      haven’t tested the pots.
+    </p>
+  </div>
+
+  <h2>Side by side</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Moka pot specifications (scrolls sideways on small screens)">
+    <table class="compare">
+      <caption>From each maker’s product page, checked December 8, 2026. “Not published” means we couldn’t find it on the maker’s site.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Spec</th>
+          {POTS.map((p) => <th scope="col">{p.maker} {p.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {ROWS.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            {POTS.map((p) => <td>{p[r.key]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="moka-express">Bialetti Moka Express</h2>
+  <p>
+    The eight-sided aluminium pot most people picture. Bialetti says it has been made in Italy since 1933 and lists it
+    in eight sizes, from 1 to 18 cups. It works on gas and electric hobs; on induction it needs Bialetti’s adapter
+    plate, sold separately. Bialetti’s own method is to fill the base with room-temperature water up to the safety
+    valve, fill the funnel generously without pressing, and heat it gently until it gurgles. Rinse with water only:
+    no detergent, no dishwasher.
+  </p>
+
+  <h2 id="venus">Bialetti Venus</h2>
+  <p>
+    Bialetti’s stainless steel moka, in 18/10 steel, which it says keeps its shine after prolonged use. It works on
+    induction in every size except the 2-cup, and Bialetti says its boiler wall is 20% thicker. Bialetti doesn’t list
+    capacities for it, so check the box or retailer for those.
+  </p>
+
+  <h2 id="brikka">Bialetti Brikka</h2>
+  <p>
+    The Brikka adds what Bialetti calls a silicone membrane to the moka design, aiming for “results similar to the
+    espresso coffee at the bar: full-bodied, intense and with lasting creaminess.” It’s brewed differently: you fill
+    it with cold water using the measuring cup supplied, and listen for the “typical puff” that Bialetti says signals
+    the froth forming. It’s aluminium, comes in 2 and 4 cups, and isn’t suitable for induction.
+  </p>
+
+  <h2 id="9090">Alessi 9090</h2>
+  <p>
+    Richard Sapper’s 9090 was Alessi’s first espresso maker. Alessi says it won the first of the company’s Compasso
+    d’Oro awards and was the first Alessi item shown at MoMA in New York. Instead of the usual screw joint it opens
+    with a lever lock, and Alessi points to its wide base, which it says maximises heat, and an anti-drip spout. It’s
+    18/10 stainless steel with a magnetic base for induction, made in Italy, in 1, 3, 6 and 10 cups.
+  </p>
+
+  <h2 id="pulcina">Alessi Pulcina</h2>
+  <p>
+    Designed by Michele De Lucchi with technology from illycaffè, the Pulcina is built to stop pouring at the right
+    moment. Alessi says it “stops dispensing the drink at the right time before the coffee gets a bitter aftertaste”,
+    and the beak-like spout that gives it its name (<em>pulcina</em> is a chick) is meant to stop the drip. It’s cast
+    aluminium in 1, 3 and 6 cups, with an induction version in 3 and 6 cups.
+  </p>
+
+  <h2 id="alessi-moka">Alessi Moka</h2>
+  <p>
+    Architect David Chipperfield’s take on the classic shape, with a flat lid that Alessi says is for warming cups on.
+    The version we checked is a 9-cup, 450 ml cast aluminium pot with a magnetic steel base for induction, made in
+    China, and it comes with a filter for American coffee.
+  </p>
+
+  <h2>Which to choose</h2>
+  <ul>
+    <li><strong>Gas or electric, any size:</strong> the Moka Express has the widest size range and spare parts sold for every size{gasketsLive && (<> (see <a href="/guides/moka-pot-gaskets/">which gasket fits</a>)</>)}.</li>
+    <li><strong>Induction hob:</strong> the Venus or 9090 in steel, or Alessi’s induction versions of the Moka and Pulcina. Check your hob detects a small base: Alessi warns it must switch on for a 90 mm one.</li>
+    <li><strong>You want something closer to espresso foam:</strong> the Brikka is the one designed for it.</li>
+    <li><strong>Size:</strong> a moka “cup” is an espresso-sized serving{sizesLive && (<>; our <a href="/guides/moka-pot-sizes/">size guide</a> shows what each size holds</>)}.</li>
+  </ul>
+  <p>
+    Whichever pot you choose, it works the same way: see <a href="/guides/how-a-moka-pot-works/">how a moka pot
+    works</a>.
+  </p>
+
+  <p class="note small">
+    We haven’t tested these pots, and Finbar Coffee isn’t affiliated with Bialetti or Alessi. Everything here comes from
+    the makers’ own product pages, linked below. If a spec has changed, please <a href="/submit/">tell us</a>.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { label: 'Bialetti, Moka Express product page', url: 'https://www.bialetti.com/it_en/moka-express.html', note: 'sizes, materials, hobs, method and care' },
+      { label: 'Bialetti Australia, Moka Express product page', url: 'https://www.bialetti.com/au_en/moka-pot-italian-coffee-maker-1.html', note: 'capacities, induction plate, made in Italy since 1933' },
+      { label: 'Bialetti, Venus product page', url: 'https://www.bialetti.com/it_en/venus.html', note: 'material, induction, sizes, boiler wall' },
+      { label: 'Bialetti, Brikka product page', url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html', note: 'membrane, method, sizes, induction' },
+      { label: 'Alessi, 9090 espresso coffee maker', url: 'https://alessi.com/products/9090-espresso-coffee-maker', note: 'specs per size, history and design features' },
+      { label: 'Alessi, Pulcina espresso coffee maker', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker', note: 'specs per size and designer' },
+      { label: 'Alessi, Pulcina espresso coffee maker – induction', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker-induction', note: 'the stop-the-drop design and illycaffè' },
+      { label: 'Alessi, Moka espresso coffee maker – induction', url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction', note: 'specs and design' },
+      { label: 'James Hoffmann, “Understanding the Moka Pot (Episode #2)” (video, January 22, 2022)', url: 'https://www.youtube.com/watch?v=zK0F5PqJ1Gk', note: 'the aluminium vs stainless experiment (chapter list)' },
+    ]}
+  />
+</Article>
+
+<style>
+  .compare td, .compare th { min-width: 9rem; vertical-align: top; }
+</style>

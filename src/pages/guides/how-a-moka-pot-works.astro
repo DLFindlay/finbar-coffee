@@ -9,6 +9,11 @@ import { faqSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
 
 const hoffmannLive = isLive('/recipes/james-hoffmann-moka-pot/');
+const more = [
+  { path: '/guides/moka-pot-sizes/', text: 'Moka pot sizes: what each cup size holds' },
+  { path: '/guides/moka-pot-gaskets/', text: 'Which replacement gasket fits your pot' },
+  { path: '/guides/moka-pots-compared/', text: 'Bialetti and Alessi moka pots compared' },
+].filter((m) => isLive(m.path));
 
 const title = 'How a moka pot works, and why it isn’t espresso';
 const description =
@@ -162,6 +167,15 @@ const faq = [
     design first; some credit an earlier stovetop pot by another inventor. We’ve stuck to what Bialetti and MoMA
     say.
   </p>
+
+  {more.length > 0 && (
+    <>
+      <h2>More on moka pots</h2>
+      <ul>
+        {more.map((m) => <li><a href={m.path}>{m.text}</a></li>)}
+      </ul>
+    </>
+  )}
 
   <Faq items={faq} />
 
