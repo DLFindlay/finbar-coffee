@@ -1198,3 +1198,35 @@ contradiction sweep and a per-photo quality re-check are both real audits, not a
 contradiction is semantic, not a string match), and this pass already ran long. Logged as the next
 audit task; the `anthropic-skills:big-if-true` skill (claim-by-claim fact-checking) is the right tool
 for the contradiction sweep once picked up.
+
+## Decision log: EUR offers scope, grind-size-chart AI hero, science-link house rule (2026-12-08)
+
+**EUR prices for "all 32 grinders" -- scope conflict found and resolved by narrowing to query links,
+not prices.** `data/grinders.json` has 32 grinders, but `data/affiliate-links.json` only has offers
+(any region) for 17 of them; the other 15 have no US or UK offer either -- that's a pre-existing,
+bigger gap (no retailer link at all, not an EUR-specific one), unchanged by this pass. For the 17
+that do have offers, added an `eu` entry (amazon.de, query-based, same pattern as the existing
+no-asin US entries) to each -- no price entered, since none has been manually checked yet and the
+project's standing policy (already documented in `affiliate.ts`'s schema comment) is omit rather
+than guess. Real EUR prices still need a manual amazon.de check per grinder, same as the UK prices
+were done -- that's a live-pricing pass via Chrome, not a data-entry task, and hasn't been run yet.
+Next step, if wanted: a Chrome pass across the 17 (and ideally sourcing offers for the other 15 too).
+
+**Content pipeline: answered directly, not re-litigated here** -- per the entry above, no standing
+weekly/live-news pipeline exists yet; it's assigned to the other session as a Phase 2 task.
+
+**grind-size-chart's card image fixed.** It was the one guide/tool card on `/guides/` and the
+homepage still showing a real stock photo (`brew-methods/v60`) instead of an AI-illustration hero
+like every other card, which stood out visually once the rest were fixed. Generated a new one
+(`mcp__vidIQ__vidiq_image_generate`, on-brand palette: #2B1B14 / #B5542D / #F4EDE1, abstract fine-to-
+coarse grind spectrum + burr motif) and wired it into `GUIDE_HERO` + the page's own `ArticleHero`,
+same as the other guides. `GUIDE_PHOTO` (the real-photo fallback map) is now empty.
+
+**New house rule: outbound links for science-backed articles**, generalizing the espresso-pressure
+article's fix -- added to `CLAUDE.md`, applies to both sessions and to a future pass over existing
+articles, not just new ones.
+
+**Handed to the other session (paste-ready prompt sent):** the "coffee words" glossary article
+cluster (split into several articles, one custom diagram each) and a new "types of coffee" topic
+category (one article + diagram per drink, published sporadically) -- both per David's explicit
+instruction to split rather than batch these as one giant piece.
