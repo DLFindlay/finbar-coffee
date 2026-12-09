@@ -8,6 +8,6 @@
  * the data-ad-slot number it gives you, paste it here.
  */
 export const AD_SLOT_IDS: Record<string, string> = {
-  // 'guide-rail': '1234567890',
-  // 'guide-end': '1234567890',
+  'guide-rail': '5931704598',
+  'guide-end': '2085180110',
 };
