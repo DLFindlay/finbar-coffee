@@ -51,6 +51,7 @@ const esp = METHOD_BY_ID.espresso;
 const pressureLive = isLive('/guides/espresso-pressure-why-lower-can-taste-better/');
 const mokaLive = isLive('/guides/how-a-moka-pot-works/');
 const drinksLive = isLive('/guides/coffee-drinks-glossary/');
+const milkDrinkDifferenceLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
 const tastingLive = isLive('/guides/coffee-tasting-terms/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const chartLive = isLive('/grind-size-chart/');
@@ -219,6 +220,12 @@ const faq = [
     {drinksLive && (
       <>
         For named drinks and their measures, see <a href="/guides/coffee-drinks-glossary/">coffee drinks explained</a>.
+      </>
+    )}
+    {milkDrinkDifferenceLive && (
+      <>
+        {' '}For specifically cappuccino vs. macchiato vs. latte, see our{' '}
+        <a href="/guides/cappuccino-vs-macchiato-vs-latte/">side-by-side guide</a>.
       </>
     )}
   </p>

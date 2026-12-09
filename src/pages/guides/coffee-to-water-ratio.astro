@@ -140,6 +140,12 @@ const faq = [
   <p>
     Next, match the grind to your method on the <a href="/grind-size-chart/">grind size chart</a>.
   </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      Roast level can shift this too, usually by a smaller amount than grind or temperature; see our{' '}
+      <a href="/guides/brewing-by-roast-level/">brewing by roast level guide</a> for the direction to move in.
+    </p>
+  )}
 
   <Faq items={faq} />
 </Article>

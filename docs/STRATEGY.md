@@ -1968,3 +1968,41 @@ Verification after reserving the 3 new STAGE dates: `astro check` (0 errors), `a
 `FINBAR_BUILD_DATE=2099-01-01` (still 327 pages — nothing built yet, reservation only), `check-copy`
 (323 pages pass), `check-mobile` (326 pages fit 320px) — all clean, confirming the reservation
 didn't regress anything already shipped.
+
+## Built: all 3 Coffee Chronicler gap-check pages from the pass above (2026-12-09, later the same day)
+
+David confirmed "proceed" on all 3 reservations from the pass above. Built and shipped:
+
+1. **`/guides/best-water-for-coffee/`** — SCA water-quality standard (TDS ~150ppm target,
+   75-250ppm range; calcium hardness 50-175ppm CaCO3; alkalinity ~40ppm; pH 6-8; no chlorine),
+   cross-checked against a Barista Magazine water-chemistry writeup, plus comparative bottled-water
+   TDS figures (Perrier ~475ppm, San Pellegrino 1,000+ppm) from Fine Waters. Covers why distilled/RO
+   water isn't a shortcut (under-extracts, tastes flat) and why some bottled water is worse than tap
+   for brewing. Cross-linked both ways with `water-hardness-by-state`, `descale-by-water-hardness`,
+   and `descale-schedule-generator`.
+2. **`/guides/cappuccino-vs-macchiato-vs-latte/`** — comparison table (milk volume, foam, flavor
+   balance) sourced from the INEI official espresso/cappuccino brochure plus Lavazza's own published
+   glossary for the macchiato definition. Note: `coffee-drinks-glossary` had deliberately omitted
+   macchiato because no authoritative/certifying source existed for it at the time that page was
+   written (same INEI standard covers only espresso and cappuccino) — Lavazza's own glossary is a
+   legitimate named commercial source, so this unblocks a macchiato entry without breaking the
+   site's "no source, no entry" rule. Cross-linked both ways with `coffee-drinks-glossary` and
+   `what-is-espresso`.
+3. **`/guides/brewing-by-roast-level/`** — grind/temperature/ratio adjustment table by roast level,
+   built from the existing `brew-methods.ts` data (espresso temp range referenced directly rather
+   than restated) plus 3 converging industry sources: Perfect Daily Grind, Clive Coffee, and Seattle
+   Coffee Gear (already an established citation source elsewhere on the site, in
+   `descale-by-water-hardness`). Cross-linked both ways with `grind-size-chart`,
+   `coffee-to-water-ratio`, and `why-is-my-coffee-sour-or-bitter`.
+
+**Creatives:** all 3 heroes are real photos (per the heroes-are-never-AI policy), sourced via
+Pexels/Claude in Chrome per house convention, scrolled 2-3 screens each to avoid grabbing the same
+top-ranked photo as everyone else searching the same terms. None reused from elsewhere on the site
+(`grep` confirmed each new filename appears in exactly one page before copying the file in).
+
+**Verification:** `astro check` (0 errors/0 warnings/0 hints across 166 files), `astro build` with
+`FINBAR_BUILD_DATE=2099-01-01` (330 pages, all 3 new ones build clean with their heroes resolved),
+`check-copy` against that staged build (326 pages pass), normal `npm run build` (330 pages — these
+3 stay `noindex`/out of the sitemap until their STAGE dates, as expected), `check-links` (21,035
+internal links across 330 pages all resolve), `check-mobile` (329 pages fit 320px, all tables keep
+their frozen first column).

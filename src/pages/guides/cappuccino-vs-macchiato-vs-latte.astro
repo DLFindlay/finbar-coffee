@@ -1,0 +1,128 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/cappuccino-vs-macchiato-vs-latte-hero.jpg';
+
+const title = 'Cappuccino vs. macchiato vs. latte: the actual difference';
+const description =
+  'All three start as espresso with milk, so the difference is entirely in how much milk and how much foam. The certified Italian measures for cappuccino, Lavazza’s own definition of macchiato, and where latte fits between them.';
+const CHECKED = '2026-12-09';
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+const whatIsEspressoLive = isLive('/guides/what-is-espresso/');
+
+const S = {
+  inei: {
+    label: 'Istituto Nazionale Espresso Italiano (Italian Espresso National Institute), “Espresso Italiano / Cappuccino Italiano” brochure (PDF)',
+    url: 'https://www.nespressoguide.com/files/File/istituzionale_inei_hq_en.pdf',
+  },
+  lavazza: {
+    label: 'Lavazza, “Macchiato: Definition, Meaning, Curiosities”',
+    url: 'https://www.lavazzausa.com/en/recipes-and-coffee-hacks/macchiato-definition-meaning-curiosities',
+  },
+};
+
+const faq = [
+  {
+    q: 'Which has the least milk?',
+    a: `The macchiato, by a wide margin. ${S.lavazza.label.split(',')[0]}'s own definition describes it as espresso "topped up with a very small amount of steamed milk," just enough to mark or "stain" the espresso, not a milk drink in the way a cappuccino or latte is.`,
+  },
+  {
+    q: "What's the actual cappuccino measurement?",
+    a: `${S.inei.label.split(',')[0]}'s certified Cappuccino Italiano is 25 ml of espresso with 100 to 125 ml of milk, steamed to about 125 ml, served in a 150 to 160 ml cup. That's a roughly 1:4 to 1:5 ratio of espresso to milk, about a quarter of it foam.`,
+  },
+  {
+    q: 'Is a latte just a cappuccino with less foam?',
+    a: 'Mostly, yes: both are espresso with steamed milk, and the practical difference is proportion and foam depth rather than a different drink entirely. A latte uses noticeably more milk relative to the espresso and only a thin layer of foam on top, where a cappuccino keeps a thick foam cap and a smaller overall volume of milk.',
+  },
+  {
+    q: "What's a latte macchiato, then?",
+    a: `A different, reversed drink, and the source of most of the confusion around the word. ${S.lavazza.label.split(',')[0]} describes it as a large amount of steamed milk, "topped off or marked with a shot of espresso on top", so the milk is the base and the espresso is what marks it. A plain caffè latte is built the other way around: espresso first, milk added to it.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.milkDrinkDifference}
+  eyebrow="Coffee drinks"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Latte art being poured into a cup of steamed milk and espresso" />
+
+  <div class="summary">
+    <p>
+      Cappuccino, macchiato and latte are all espresso plus milk; nothing in any of the three adds a
+      different base. What separates them is simply how much milk goes in and how much of that milk is
+      turned to foam. Ordered from least milk to most: macchiato, cappuccino, latte.
+    </p>
+  </div>
+
+  <h2>Macchiato: barely any milk</h2>
+  <p>
+    {S.lavazza.label.split(',')[0]}'s own glossary defines a caffè macchiato as a shot of espresso "topped
+    up with a very small amount of steamed milk"
+    (<a href={S.lavazza.url} target="_blank" rel="noopener noreferrer">{S.lavazza.label}</a>). "Macchiato"
+    is Italian for "stained" or "marked", and that's the point of the drink: the milk marks the espresso
+    rather than diluting it. There's no single certified measurement the way there is for cappuccino, but
+    every common description agrees it's mostly espresso with a dash of milk and foam on top, nothing close
+    to the milk volume of a cappuccino or latte.
+  </p>
+
+  <h2>Cappuccino: a certified Italian measurement</h2>
+  <p>
+    Cappuccino is the one drink here with an actual certified specification.
+    {S.inei.label.split(',').slice(0, 2).join(',')} defines Cappuccino Italiano as 25 ml of espresso topped
+    with 100 to 125 ml of milk steamed to about 125 ml, served in a 150 to 160 ml cup
+    (<a href={S.inei.url} target="_blank" rel="noopener noreferrer">{S.inei.label}</a>). That works out to
+    roughly four to five parts milk for every part espresso, with a substantial foam cap, which is why a
+    cappuccino tastes noticeably stronger and more textured than a latte despite using comparable milk
+    volume to a smaller latte.
+  </p>
+
+  <h2>Latte: the most milk, the least foam</h2>
+  <p>
+    A caffè latte is built the same way as a cappuccino, espresso with steamed milk added, but with
+    substantially more milk and only a thin layer of foam rather than a thick cap. It's the drink most
+    people picture by default for "coffee with milk", and the one with the most room for flavored syrups
+    without the espresso getting lost entirely.
+  </p>
+
+  <h2>Side by side</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Cappuccino, macchiato and latte compared">
+    <table>
+      <thead>
+        <tr><th>Drink</th><th>Milk amount</th><th>Foam</th><th>Flavor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Macchiato</td><td>A dash, just enough to mark the espresso</td><td>A small dollop</td><td>Essentially straight espresso with a hint of milk</td></tr>
+        <tr><td>Cappuccino</td><td>100&ndash;125 ml per 25 ml espresso (INEI)</td><td>A thick, substantial cap</td><td>Strong espresso character, balanced by foam texture</td></tr>
+        <tr><td>Latte</td><td>More than a cappuccino, for the same espresso</td><td>A thin layer</td><td>Milk-forward, espresso present but softened</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    {glossaryLive ? (
+      <>For flat white, long black and the rest of the espresso-and-milk family, see our{' '}
+      <a href="/guides/coffee-drinks-glossary/">full coffee drinks glossary</a>.</>
+    ) : (
+      <>For flat white, long black and the rest of the espresso-and-milk family, see our full coffee drinks glossary.</>
+    )}
+    {whatIsEspressoLive && (
+      <>{' '}If you're starting further back, our <a href="/guides/what-is-espresso/">what is espresso</a> guide covers the base all three of these drinks share.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.inei, note: 'the certified Cappuccino Italiano specification: 25 ml espresso, 100–125 ml milk, 150–160 ml cup' },
+      { ...S.lavazza, note: 'Lavazza’s own definitions of caffè macchiato and latte macchiato' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

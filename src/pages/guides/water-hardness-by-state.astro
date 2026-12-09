@@ -16,6 +16,7 @@ const hardest = sorted.slice(0, 5);
 const softest = [...sorted].reverse().slice(0, 5);
 const descaleLive = isLive('/guides/descale-by-water-hardness/');
 const generatorLive = isLive('/descale-schedule-generator/');
+const bestWaterLive = isLive('/guides/best-water-for-coffee/');
 
 const faq = [
   {
@@ -104,6 +105,12 @@ const faq = [
           <> or go straight to the <a href="/descale-schedule-generator/">descale schedule generator</a> for
           your next date</>
         )}.
+      </>
+    )}
+    {bestWaterLive && (
+      <>
+        {' '}For the taste side of water chemistry, not just scale buildup, see our{' '}
+        <a href="/guides/best-water-for-coffee/">best water for coffee guide</a>.
       </>
     )}
   </p>

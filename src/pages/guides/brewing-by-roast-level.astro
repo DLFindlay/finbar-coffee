@@ -1,0 +1,142 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/brewing-by-roast-level-hero.jpg';
+
+const title = 'Brewing by roast level: adjusting grind and temperature for light, medium and dark roast';
+const description =
+  'The same grind and water temperature that works for a medium roast will under-extract a light roast and over-extract a dark one. Which way to move each dial, and why, with the numbers from our own grind size chart and ratio calculator.';
+const CHECKED = '2026-12-09';
+const grindChartLive = isLive('/grind-size-chart/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const sourOrBitterLive = isLive('/guides/why-is-my-coffee-sour-or-bitter/');
+
+const espresso = BREW_METHODS.find((m) => m.id === 'espresso');
+
+const S = {
+  pdg: {
+    label: 'Perfect Daily Grind, "Adjusting A Brewing Recipe To Your Coffee Roast Level"',
+    url: 'https://perfectdailygrind.com/2019/10/how-to-adjust-your-brewing-recipe-for-coffee-roast-level/',
+  },
+  clive: {
+    label: 'Clive Coffee, "How To Brew Dark, Medium and Light Roast Coffees"',
+    url: 'https://clivecoffee.com/blogs/learn/how-to-brew-dark-medium-and-light-roast-coffees',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, "Coffee Grind Size Guide by Brew Method"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/coffee-grind-size-guide',
+  },
+};
+
+const faq = [
+  {
+    q: 'Why does a dark roast need a coarser grind than a light roast of the same bean?',
+    a: `Because the roasting itself already did some of the work extraction normally does. ${S.clive.label.split(',')[0]} puts it plainly: "dark roasted beans are more porous and extract more easily, so they need gentler brewing parameters than lighter roasts." A grind fine enough for a light roast will pull too much out of a dark roast, fast, which reads as bitter and astringent.`,
+  },
+  {
+    q: 'Should I change water temperature or grind size first?',
+    a: `Either moves extraction in the same direction, so most guides treat them as a pair rather than picking one. ${S.pdg.label.split(',')[0]} frames it directly: with a dark roast "you may want to lower the temperature of the water to avoid over-extraction," while a lighter roast benefits from hotter water "to help speed up extraction a little." Grind size is usually the bigger lever; treat temperature as the finer adjustment once grind is close.`,
+  },
+  {
+    q: 'My light roast pour-over tastes sour. What should I change?',
+    a: `Sour is the classic sign of under-extraction, and with a light roast that's more often a grind or temperature problem than a bad bean. Try a finer grind and confirm your water is close to the top of your brew method's range${grindChartLive ? ' (see our <a href="/grind-size-chart/">grind size chart</a> for the target for your method)' : ''}. ${sourOrBitterLive ? 'Our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour vs. bitter guide</a> covers the rest of that diagnosis.' : ''}`,
+  },
+  {
+    q: 'Does the ratio (coffee to water) change by roast level too?',
+    a: `Less directly than grind and temperature, but some brewers do nudge it. A slightly stronger ratio can compensate for a light roast's lower soluble yield, and a slightly weaker one can tone down a dark roast's more intense, bitter-leaning flavor. ${ratioLive ? 'Start from the default on our <a href="/coffee-ratio-calculator/">ratio calculator</a> and adjust from there once grind and temperature are already dialed in.' : "Start from your brew method's usual default ratio and adjust from there once grind and temperature are already dialed in."}`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.brewingByRoastLevel}
+  eyebrow="Coffee science"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Light, medium and dark roasted coffee beans side by side" />
+
+  <div class="summary">
+    <p>
+      Roast level changes how easily a bean gives up its coffee solids during brewing, not just how it
+      tastes once roasted. Darker roasts are more porous and extract faster, so they generally want a
+      coarser grind and slightly cooler water than a lighter roast of the same origin brewed the same way.
+      Get the direction wrong and the same recipe that suits one roast will taste sour on a light roast or
+      bitter on a dark one.
+    </p>
+  </div>
+
+  <h2>Why roast level changes extraction</h2>
+  <p>
+    A longer, darker roast breaks down more of a bean's cell structure and leaves it more porous, which is
+    exactly why {S.clive.label.split(',')[0]} describes dark roasted beans as extracting more easily and
+    needing gentler brewing parameters as a result
+    (<a href={S.clive.url} target="_blank" rel="noopener noreferrer">{S.clive.label}</a>). A light roast
+    keeps more of the bean's original density, so it resists extraction more and tends to need the brewing
+    parameters pushed the other way to pull out a comparable amount of coffee solids in the same time.
+  </p>
+
+  <h2>Grind size: the bigger lever</h2>
+  <p>
+    {S.scg.label.split(',')[0]} puts grind size ahead of ratio and water temperature for how much it
+    changes a cup: "none of them move the needle as far as quickly"
+    (<a href={S.scg.url} target="_blank" rel="noopener noreferrer">{S.scg.label}</a>), and roast level is
+    one of the main reasons to adjust it in the first place. As a starting point against whichever brew
+    method{grindChartLive ? ' you’re using on our ' : ' you’re using (see our '}
+    {grindChartLive ? <a href="/grind-size-chart/">grind size chart</a> : 'grind size chart'}:
+  </p>
+  <ul>
+    <li><strong>Light roast:</strong> a touch finer than your method's usual default, to compensate for the bean's extra density.</li>
+    <li><strong>Medium roast:</strong> your method's usual default grind is the right starting point; this is what most published grind-size guidance (including ours) is written around.</li>
+    <li><strong>Dark roast:</strong> a touch coarser than default, since the bean is already giving up its solids more readily.</li>
+  </ul>
+
+  <h2>Water temperature: the finer adjustment</h2>
+  <p>
+    {S.pdg.label.split(',')[0]} frames the temperature adjustment the same direction as grind: hotter water
+    for a light roast to help extraction along, cooler water for a dark roast to avoid pulling out too much
+    too fast
+    (<a href={S.pdg.url} target="_blank" rel="noopener noreferrer">{S.pdg.label}</a>). For a method like
+    {espresso ? ` ${espresso.name.toLowerCase()}, where our own target range is ${espresso.tempF?.min}–${espresso.tempF?.max}°F` : ' espresso'},
+    that generally means sitting toward the top of the range for a light roast and the bottom for a dark
+    one, rather than treating the whole range as interchangeable.
+  </p>
+
+  <h2>Putting it together</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Brewing adjustments by roast level">
+    <table>
+      <thead>
+        <tr><th>Roast level</th><th>Grind</th><th>Water temperature</th><th>If it still tastes wrong</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Light</td><td>Finer than your method's default</td><td>Top of your method's range</td><td>Still sour: go finer again before changing anything else</td></tr>
+        <tr><td>Medium</td><td>Your method's usual default</td><td>Middle of your method's range</td><td>Use this as the baseline to adjust away from</td></tr>
+        <tr><td>Dark</td><td>Coarser than your method's default</td><td>Bottom of your method's range</td><td>Still bitter: go coarser again before dropping temperature further</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These are starting adjustments, not fixed settings: origin, freshness and your specific grinder all
+    shift things too.
+    {sourOrBitterLive && (
+      <> If you've already tried the direction above and the cup still isn't right, our{' '}
+      <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour vs. bitter guide</a> walks through the rest of
+      the diagnosis.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.clive, note: 'why dark roasts extract more easily and need gentler brewing parameters' },
+      { ...S.pdg, note: 'the temperature adjustment direction for light vs. dark roast' },
+      { ...S.scg, note: 'grind size as the largest lever on extraction, ahead of ratio and temperature' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

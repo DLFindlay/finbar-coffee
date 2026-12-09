@@ -1,0 +1,147 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/best-water-for-coffee-hero.jpg';
+
+const title = 'The best water for coffee: what the SCA standard actually says';
+const description =
+  'A coffee is 98% water, and most of what runs out of a tap or a bottle misses the Specialty Coffee Association’s target range in one direction or the other. Here’s the standard, how common bottled waters compare, and what to actually use.';
+const CHECKED = '2026-12-09';
+const hardnessLive = isLive('/guides/water-hardness-by-state/');
+const descaleLive = isLive('/guides/descale-by-water-hardness/');
+const generatorLive = isLive('/descale-schedule-generator/');
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, "Heritage Coffee Standards: Water for Brewing Specialty Coffee"',
+    url: 'https://www.sca.coffee/heritage-coffee-standards',
+  },
+  baristaMag: {
+    label: 'Barista Magazine, "Something in the Water: How Water Chemistry Impacts the Taste of Coffee"',
+    url: 'https://www.baristamagazine.com/something-in-the-water-how-water-chemistry-affects-the-taste-of-coffee/',
+  },
+  fineWaters: {
+    label: 'Fine Waters, "Minerality & TDS"',
+    url: 'https://finewaters.com/the-story-of-fine-water/key-concepts/minerality-tds',
+  },
+};
+
+const faq = [
+  {
+    q: 'Can I just use distilled or reverse-osmosis water?',
+    a: `Not on its own. ${S.sca.label.split(',')[0]}'s water standard puts the target at about 150 ppm total dissolved solids, with an acceptable range of 75 to 250 ppm, specifically because some mineral content is what lets coffee solids dissolve into the water in the first place. Distilled and most RO water sit close to 0 ppm, below even the acceptable floor, which is why water filtered this far is usually remineralized before it's used for coffee rather than used straight.`,
+  },
+  {
+    q: 'Is bottled water automatically better than tap?',
+    a: `No, and it can be worse. ${S.fineWaters.label.split(',')[0]} lists several popular bottled mineral waters well above the SCA's 250 ppm ceiling (Perrier at roughly 475 ppm, San Pellegrino at over 1,000 ppm), which the standard associates with a chalky texture and dulled flavor, not an upgrade. The deciding factor is where a specific water's TDS and hardness actually land, not whether it came from a bottle.`,
+  },
+  {
+    q: "What's wrong with just using tap water?",
+    a: `Often nothing, but it depends entirely on your local supply. We cover that side of the question, by US state${hardnessLive ? ' with the exact ppm figures' : ''}, in our ${hardnessLive ? '<a href="/guides/water-hardness-by-state/">water hardness by state guide</a>' : 'water hardness guide'}: hard-water areas commonly run well above the SCA's range, which is also what drives descale frequency.`,
+  },
+  {
+    q: 'Does water hardness only affect descaling, or does it change the taste too?',
+    a: `Both, from the same minerals. Calcium and magnesium are exactly what descaling removes from a machine's internal parts, and they're also the minerals the SCA standard is targeting for extraction${descaleLive ? ' (see our <a href="/guides/descale-by-water-hardness/">descale-by-hardness guide</a> for the maintenance side)' : ''}. Very hard water scales up a machine faster and can also push TDS and hardness past the SCA's upper bound for taste; very soft water protects the machine but can extract flat, under-mineralized coffee.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.bestWaterForCoffee}
+  eyebrow="Coffee science"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Pouring water from a kettle into a coffee dripper" />
+
+  <div class="summary">
+    <p>
+      Coffee is mostly water by weight, roughly 98% in a brewed cup, so the water itself sets a ceiling on
+      how good the coffee can taste before a single bean gets involved. The Specialty Coffee Association
+      (SCA) publishes a specific target for brewing water: about 150 ppm total dissolved solids, in an
+      acceptable range of 75 to 250 ppm, with a pH close to neutral. Distilled water and many "premium"
+      bottled mineral waters both miss that range, in opposite directions.
+    </p>
+  </div>
+
+  <h2>The SCA's actual numbers</h2>
+  <p>
+    {S.sca.label.split(',')[0]} publishes a water standard built for a single purpose: letting the right
+    amount of coffee solids dissolve into the water during brewing
+    (<a href={S.sca.url} target="_blank" rel="noopener noreferrer">{S.sca.label}</a>). The headline figures:
+  </p>
+  <ul>
+    <li><strong>Total dissolved solids:</strong> target ~150 ppm, acceptable range 75&ndash;250 ppm</li>
+    <li><strong>Calcium hardness:</strong> acceptable range 50&ndash;175 ppm as CaCO&#8323;</li>
+    <li><strong>Alkalinity:</strong> target ~40 ppm, acceptable range at or near 40&ndash;70 ppm as CaCO&#8323;</li>
+    <li><strong>pH:</strong> target 7.0, acceptable range 6 to 8</li>
+    <li><strong>Chlorine:</strong> none, in target and acceptable range alike</li>
+  </ul>
+  <p>
+    As {S.baristaMag.label.split(',')[0]} puts it, water makes up more than 90% of espresso and nearly 99%
+    of filter coffee by volume
+    (<a href={S.baristaMag.url} target="_blank" rel="noopener noreferrer">{S.baristaMag.label}</a>), so these
+    aren't a fussy technicality: they're closer to an ingredient spec than a maintenance tip. Too little
+    mineral content (below roughly 75 ppm TDS) and the water has little capacity left to dissolve coffee
+    solids, leaving the cup flat and underwhelming regardless of how well the rest of the brew is dialed in.
+    Too much, and the cup can turn chalky or muted, on top of accelerating scale buildup in a machine.
+  </p>
+
+  <h2>Why distilled and reverse-osmosis water aren't a shortcut</h2>
+  <p>
+    Distilled water and water run through a reverse-osmosis filter both strip dissolved minerals down close
+    to zero, which sounds like "pure" until you apply the SCA numbers above: at that point there's too little
+    mineral content left for the water to extract coffee solids well, and the cup tends to taste thin and
+    one-dimensional. Both are a reasonable starting point for building your own brewing water from scratch
+    with a mineral concentrate, but neither is a good finished water on its own.
+  </p>
+
+  <h2>Why some bottled water is actually worse</h2>
+  <p>
+    The opposite mistake is assuming a pricier bottled water is automatically an upgrade.
+    {S.fineWaters.label.split(',')[0]} lists several well-known bottled mineral waters well past the SCA's
+    250 ppm ceiling (<a href={S.fineWaters.url} target="_blank" rel="noopener noreferrer">{S.fineWaters.label}</a>):
+    Perrier at roughly 475 ppm and San Pellegrino above 1,000 ppm, both sold as premium waters for drinking,
+    not formulated with coffee extraction in mind. Lighter mineral waters such as Volvic sit much closer to
+    the SCA's target band, which is one reason some baristas reach for a specific bottled brand when they
+    can't bring their own filtered water, while a heavier mineral water from the same supermarket shelf would
+    work against them.
+  </p>
+  <p>
+    The practical takeaway isn't a single brand to buy. It's that TDS and hardness are what to check,
+    whether the water in question comes from a tap or a bottle, rather than assuming either source is
+    automatically right.
+  </p>
+
+  <h2>What this means for your own tap water</h2>
+  <p>
+    {hardnessLive ? (
+      <>Our <a href="/guides/water-hardness-by-state/">water hardness by state guide</a> covers the US side of this in ppm, so you can see roughly where your own supply sits against the SCA's range before buying a filter or a specific bottled water.</>
+    ) : (
+      <>Tap water hardness varies enormously by region, so the only way to know where your own supply sits against the SCA's range is to check your local water report or test it directly.</>
+    )}
+    {' '}The same calcium and magnesium that push TDS and hardness too high for extraction are what builds up
+    as limescale inside a machine
+    {descaleLive ? (
+      <>, which is the other half of this question: see our <a href="/guides/descale-by-water-hardness/">descale-by-hardness guide</a>{generatorLive ? <>{' '}and our <a href="/descale-schedule-generator/">descale schedule generator</a></> : ''} for the maintenance side.</>
+    ) : (
+      <>, so very hard water affects both the taste of your coffee and how often a machine needs descaling.</>
+    )}
+    {' '}A simple pitcher filter or an inline filter sized for your hardness band is usually enough to bring tap
+    water into range, without the cost or waste of buying bottled water for daily brewing.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.sca, note: 'the published SCA water standard: TDS, hardness, alkalinity, pH and chlorine targets' },
+      { ...S.baristaMag, note: "water's share of a finished cup by volume, SCA's TDS/pH recommendation" },
+      { ...S.fineWaters, note: 'TDS figures for named bottled mineral waters, for comparison against the SCA range' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

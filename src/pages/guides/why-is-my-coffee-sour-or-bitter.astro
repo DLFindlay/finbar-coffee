@@ -5,6 +5,7 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import StockImage from '../../components/StockImage.astro';
 import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
 import { faqSchema, howToSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
 
 const title = 'Why is my coffee sour or bitter? A fix-it checklist';
 const description =
@@ -137,6 +138,13 @@ const faq = [
     <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over grind</a> explains why espresso is so much
     pickier.
   </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      Already checked grind and ratio and still sour or bitter? Roast level changes which grind and
+      temperature a bean actually needs; see our <a href="/guides/brewing-by-roast-level/">brewing by roast
+      level guide</a> for the direction to adjust in.
+    </p>
+  )}
 
   <StockImage
     photo="guides/ground-coffee-texture"

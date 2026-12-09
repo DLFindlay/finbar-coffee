@@ -48,6 +48,7 @@ const S = {
 const mokaLive = isLive('/guides/how-a-moka-pot-works/');
 const tastingLive = isLive('/guides/coffee-tasting-terms/');
 const espressoLive = isLive('/guides/what-is-espresso/');
+const milkDrinkDifferenceLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
 
 /** Plain-text definitions for the DefinedTermSet schema; the page body expands on each. */
 const TERMS = [
@@ -230,6 +231,13 @@ const faq = [
     <p>
       For the words people use to describe how a coffee tastes, such as aroma, acidity and mouthfeel, see
       <a href="/guides/coffee-tasting-terms/">coffee tasting terms</a>.
+    </p>
+  )}
+
+  {milkDrinkDifferenceLive && (
+    <p>
+      Cappuccino, macchiato and latte side by side, with the exact milk amounts for each: see our{' '}
+      <a href="/guides/cappuccino-vs-macchiato-vs-latte/">cappuccino vs. macchiato vs. latte guide</a>.
     </p>
   )}
 

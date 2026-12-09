@@ -1,5 +1,5 @@
 ---
-import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../lib/pages';
+import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS, isLive } from '../lib/pages';
 import StockImage from '../components/StockImage.astro';
 import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/grind-size-chart-hero.jpg';
@@ -151,6 +151,12 @@ const methodPhotos = BREW_METHODS.map((m) => ({
     <a href="/guides/espresso-vs-pour-over-grind/">espresso vs. pour-over grind</a>. If you are choosing a grinder,
     <a href="/grinders/">compare every grinder we track</a> by burr type, price and brew method.
   </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      These grind targets assume a medium roast. For how to adjust them for a lighter or darker roast, see our{' '}
+      <a href="/guides/brewing-by-roast-level/">brewing by roast level guide</a>.
+    </p>
+  )}
 
   <Faq items={faq} />
   <SupportLink />
