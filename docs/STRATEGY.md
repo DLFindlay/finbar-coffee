@@ -1720,3 +1720,53 @@ First logged run (no earlier "Wikipedia citation" entries found in this doc). Re
 **Noted:** Burr mill cites a 2026 Reddit thread for Turkish grinders. Not ours, no action.
 
 **Next check:** no article touched, so none is on cooldown.
+
+## Honest Coffee Guide page-parity pass (2026-12-09)
+
+David asked to make sure every page on honestcoffeeguide.com has a Finbar equivalent scheduled, "but
+with improvements and some kind of originality" — not a copy pass. Mapped the full HCG sitemap
+(236 URLs) against the current Finbar inventory (live pages + everything already in `STAGE`). The
+tool-gap list at line 104 and the decision log at "competitor-gap tools, first pass" (2026-12-08)
+had already done much of this; this pass fills in what was still open and reserves it.
+
+**Already matched, no action:** the ~230 per-grinder grind-settings pages are HCG's single biggest
+page count, but Finbar's grinder × method programmatic pages (204 live, one per grinder-method pair)
+are the same page type at comparable scale — a dataset-growth item (add more grinders to
+`grinders.json`), not a new page type. The brew-recipes cluster (Hoffmann/Winton/Kasuya named
+recipes) is already the shape of Finbar's `/recipes/` hub and its own named-creator recipes
+(several staged: `hoffmannV60`, `hoffmannAeroPress`, `wintonV60`, etc.). `coffee-to-water-ratio-calculator`,
+`coffee-grind-size-chart`, `coffee-brew-timer`, `conical-burrs-vs-flat-burrs` and `/about/` all have
+direct Finbar equivalents already live.
+
+**Newly reserved into `STAGE`, with the originality angle each one needs (not a copy):**
+
+| STAGE key | Live | HCG page(s) it answers | Original angle |
+|---|---|---|---|
+| `beanWeightToVolume` | 2027-02-22 | `ground-coffee-weight-to-volume-calculator` | HCG's own blocker note (2026-12-08) said density figures weren't sourced yet — find a named source (NCA/SCA or a published density study) before building; never estimate a figure |
+| `burrFinderTool` | 2027-02-25 | `coffee-grinder-burr-finder` | Previously logged as blocked ("neither exists yet") — `burr_type`/`burr_size_mm` are now in `grinder-schema.ts`, so a size/type cross-reference is buildable today. State the real limit plainly: this matches grinders sharing a burr spec, it does not confirm physical mount compatibility, which HCG doesn't clearly source either |
+| `whatIsBurrGrinder` | 2027-03-01 | `what-is-a-burr-grinder` | A standalone page for the head query itself, distinct from its entry in `coffee-equipment-terms` and from the `best-coffee-grinders` roundup |
+| `mokaGrindTempTamp` | 2027-03-04 | `moka-pot-grind-size`, `what-temperature-to-brew-a-moka-pot`, `should-you-tamp-a-moka-pot`, `how-to-use-a-moka-pot-on-an-induction-stove` | HCG splits these into 4 thin pages; one deeper guide covering all four avoids the thin-content multiplication that's part of HCG's own weakness (per the positioning table). Sourced from Bialetti/Alessi, the same allowlisted sources the rest of the moka cluster used |
+| `burrMicronMyth` | 2027-03-08 | `why-conical-burr-microns-per-step-are-always-wrong` | A sourced rebuttal piece (burr geometry science, not just restating HCG's claim) — fits the "sources disagree here" AEO positioning directly |
+| `wholeBeanToGroundRatio` | 2027-03-11 | `whole-bean-to-ground-coffee-ratio` | Quick guide, built from data already in the ratio calculator |
+| `curiosities2` | 2027-03-15 | `japanese-vending-machine-coffee` | Already-planned "Coffee curiosities" pillar, not a copy of HCG's framing — its own sourced version |
+| `curiosities3` | 2027-03-18 | `is-coffee-a-fruit` | Same pillar, second topic |
+| `coffeeDrinkVariants` | 2027-03-22 | `what-is-a-cafe-cubano`, `-kaffeost`, `-canadiano`, `-mazagran`, `-shakerato`, `-a-red/black/dead-eye-coffee`, `-a-breve` | One sourced cluster page, not 8 thin standalone ones — same discipline the drinks glossary already set (macchiato/cortado/ristretto/mocha were left out for lack of a named source; any of these variants without one gets the same treatment, and the page says so) |
+
+**Genuinely skip (not scheduled):**
+- Individual moka-pot and grinder product reviews (Bialetti Venus/Kitty/Musa/induction, Alessi 9090,
+  Pezzetti Italexpress, AeroPress Go) — these need real review data (ratings, what reviewers said),
+  which is gated behind David's price/review-data source decision (`CLAUDE.md`, "Review data"),
+  not a content-supply item.
+- `1zpresso-comparison-guide` — single-brand, thin differentiation versus the general `/grinders/`
+  comparison tool, which already filters by brand.
+- `coffee-tasting-cards-for-dialling-in`, `the-periodic-table-of-coffee-drinks-posters`,
+  `the-ultimate-guide-to-espresso-drinks-poster` — product pages for physical merch Finbar doesn't
+  sell.
+- `our-favourite-coffee-kit` — a broad non-grinder gear roundup; revisit once `affiliate-links.json`
+  has non-grinder gear in it.
+- `what-is-coffee-crema` — already covered inside the Espresso rules glossary entry and the espresso
+  diagram's crema layer (`EspressoDiagram.astro`); a standalone page would duplicate it.
+
+Staggered per the anti-batch-publishing principle and the variety rule (no 3 of the same page type
+in a row): tools, guides and curiosities pieces are interleaved across the run, same pattern as
+every prior batch in this doc.

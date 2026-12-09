@@ -104,6 +104,19 @@ export const STAGE = {
   grinderRetentionExplained: '2027-01-19', // keyword-gap: total vs exchange retention, definitional
   coffeeFreshness151515Rule: '2027-01-21', // keyword-gap: zero new research, synthesis of already-public figures
   descaleByWaterHardness: '2027-01-23', // keyword-gap: reuses water-hardness.ts dataset, strongest differentiator of this batch
+
+  // Honest Coffee Guide page-parity pass (2026-12-09, see STRATEGY.md decision log of the same date):
+  // every HCG page type mapped to an action (build with an original angle / needs research first /
+  // genuinely skip), reserved ahead of each page's own build, same pattern as curiosities1.
+  beanWeightToVolume: '2027-02-22', // HCG parity: sourced coffee-density figures, new tool
+  burrFinderTool: '2027-02-25', // HCG parity: burr_type/burr_size_mm now in grinders.json, unblocks a size/type matcher
+  whatIsBurrGrinder: '2027-03-01', // HCG parity: standalone beginner explainer, distinct from equipment-terms glossary entry
+  mokaGrindTempTamp: '2027-03-04', // HCG parity: grind size + brew temp + tamping + induction-stove, one deeper guide not four thin ones
+  burrMicronMyth: '2027-03-08', // HCG parity: mythbusting piece on "microns per step" claims, sourced burr-geometry science
+  wholeBeanToGroundRatio: '2027-03-11', // HCG parity: quick conversion guide, built from existing ratio data
+  curiosities2: '2027-03-15', // Coffee curiosities, part 2: Japanese vending machine coffee
+  curiosities3: '2027-03-18', // Coffee curiosities, part 3: is coffee a fruit?
+  coffeeDrinkVariants: '2027-03-22', // HCG parity: ONE sourced cluster page for cafe cubano/kaffeost/canadiano/mazagran/shakerato/eye variants — research-gated, same rule as the main glossary: no source, no entry
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
