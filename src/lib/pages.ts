@@ -130,6 +130,13 @@ export const STAGE = {
   freezingCoffee: '2027-04-05', // gap-check: freezing/staling companion to coffee-freshness-15-15-15-rule, needs a real source check first
   espressoTroubleshooterTool: '2027-04-08', // gap-check: UI pass turning the existing espresso-troubleshooting guide into a symptom-picker
   coffeeGiftFinder: '2027-04-12', // gap-check: novel, seasonal-traffic angle, cheap decision tree over grinders.json price bands
+
+  // Coffee Chronicler page-gap pass (2026-12-09, later the same day; see STRATEGY.md decision log):
+  // homepage nav + Coffee 101/Buying Guides/Features sections mapped against our own PAGES list.
+  // Reserved ahead of each page's own build, same pattern as the passes above.
+  bestWaterForCoffee: '2027-04-16', // CC gap: mineral/TDS water guide, distinct angle from our water-hardness/descale content — needs a real source check first
+  milkDrinkDifference: '2027-04-19', // CC gap: cappuccino vs macchiato vs latte, high-volume query, extends existing coffee-drinks-glossary entries
+  brewingByRoastLevel: '2027-04-23', // CC gap: grind/temp/ratio adjustment by roast level, built from grind-size-chart + ratio data already on site
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({

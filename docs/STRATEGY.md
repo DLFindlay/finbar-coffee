@@ -1930,3 +1930,41 @@ excluded from sitemap/discovery until their date), `check-copy` (323 pages pass)
 Also fixed a pre-existing house-style violation unrelated to this batch, caught by the same
 `check-copy` run: an em dash in the shared `coffeeDrinkVariants` blurb (`pages.ts`), reworded to a
 comma.
+
+## Coffee Chronicler page-gap pass (2026-12-09, later the same day)
+
+David asked for a dedicated gap check against coffeechronicler.com specifically (previously only
+swept in with the "beyond HCG" multi-competitor pass above, which didn't crawl its nav in depth).
+Fetched the homepage's nav, Coffee 101, Brew Guides, Buying Guides and Features sections and
+cross-checked every listed title/slug against our own `PAGES` list.
+
+**New gaps, reserved into STAGE (not yet built):**
+1. **Best water for coffee** (`bestWaterForCoffee`, 2027-04-16) — their `/best-water-for-coffee/`
+   covers mineral content/TDS for taste, a genuinely different angle from our existing
+   `water-hardness-by-state`/`descale-by-water-hardness` pair (those are about scale buildup, not
+   extraction chemistry). Needs a real source check before writing — SCA's water standard and
+   TDS/mineral-ppm figures for common bottled waters — same "no source, no claim" discipline as
+   `freezing-coffee`.
+2. **Cappuccino vs macchiato vs latte** (`milkDrinkDifference`, 2027-04-19) — their
+   `/cappuccino-vs-macchiato-vs-latte-difference/` is a high-volume query we don't have a dedicated
+   page for; we already have the sourced drink definitions in `coffee-drinks-glossary`, so this is
+   a synthesis/comparison page built from data already on site, not new research.
+3. **Brewing by roast level** (`brewingByRoastLevel`, 2027-04-23) — their
+   `/brewing-techniques-for-different-roast-levels/` maps cleanly onto our own grind-size and
+   ratio data (light roasts generally want a finer grind/higher temp, dark roasts the reverse);
+   buildable from `grind-size-chart`'s existing dataset plus the ratio/temp fields already in
+   `brew-methods.ts`, no new research needed.
+
+**Looked at and deliberately not pursuing:** their `/espresso-machines/` buying guide (out of
+scope — Finbar is a grinder-review site, same "different business" call as skipping Home Grounds'
+bean-buying-guide vertical and BaristaLife's Machine Match Quiz); Hario Switch guide, the Kalita
+Wave consistency experiment, Italian coffee culture history, "the Golden Cup is dead" editorial,
+and the Scandinavian coffee culture piece — all editorial/brand-voice content rather than
+data-driven buying/brewing guidance, which isn't this site's lane (same call as the bean-guide
+skip logged in the HCG pass). Their bean-buying content (`/best-coffee-beans/`) was already looked
+at and skipped in the first competitor pass.
+
+Verification after reserving the 3 new STAGE dates: `astro check` (0 errors), `astro build` with
+`FINBAR_BUILD_DATE=2099-01-01` (still 327 pages — nothing built yet, reservation only), `check-copy`
+(323 pages pass), `check-mobile` (326 pages fit 320px) — all clean, confirming the reservation
+didn't regress anything already shipped.
