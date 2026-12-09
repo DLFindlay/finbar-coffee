@@ -1701,3 +1701,22 @@ Mapped every live page (the 256 in the sitemap) by click depth from the homepage
 - **Already healthy:** every other live page is within 2 clicks; every live guide/tool has in-content inbound links; breadcrumb schema on every page except the homepage; no duplicate titles or descriptions; sitemap carries lastmod; only changelog, privacy and terms rely on footer links alone, which is normal.
 - **Rule going forward:** a page set that goes live needs its internal links in the same change. A sitemap entry alone isn't discovery.
 - **Follow-up, same day:** staged pages now also carry `noindex` until their live date (`Base.astro`, via `isLive()`), so a leaked or guessed URL can't get one indexed early. Verified: the 256 sitemap pages are exactly the indexable ones; the other 55 built pages (staged pages and the 404) are noindex. A weekly scheduled task, "Finbar Coffee: Google indexing watch for grinder × method pages", now tracks how Google indexes the 204 method pages through early February 2027 and logs each run here.
+
+## Wikipedia citation check, 2026-12-09
+
+First logged run (no earlier "Wikipedia citation" entries found in this doc). Read-only review via Claude in Chrome, anonymous. No edits made.
+
+**Articles reviewed (5):** Burr mill (covers burr/coffee grinders), Espresso, Moka pot, Hard water, plus a search for new or recently created coffee-grinder articles.
+
+**Edits made:** none.
+
+**Considered but skipped:**
+- Burr mill: the stepped vs stepless adjustment sentence is uncited, but the grind-size chart does not support it, and the article already relies on book sources (Davids, Kingston). Citing a commercial site there would look like promotion.
+- Espresso: grind and ratio claims are already backed by peer-reviewed sources (e.g. the particle size and flow rate study) and the INEI standard. A better source exists, so skipped.
+- Moka pot: gasket replacement sentence is uncited, but no finbarcoffee.com page is a distinctive data source for it, and the article already cites Bialetti and physics papers. Skipped.
+- Hard water: no coffee-specific section. Hardness data is already sourced to USGS and WHO. A state-level resource adds nothing the government sources do not cover.
+- New articles: the search for "coffee grinder" showed no new or substantially edited coffee-grinder articles (hits were incidental mentions).
+
+**Noted:** Burr mill cites a 2026 Reddit thread for Turkish grinders. Not ours, no action.
+
+**Next check:** no article touched, so none is on cooldown.
