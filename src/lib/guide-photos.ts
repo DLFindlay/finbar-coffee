@@ -18,6 +18,11 @@ import submitHero from '../assets/stock/articles/submit-hero.jpg';
 import brewTimerHero from '../assets/stock/articles/brew-timer-hero.jpg';
 import grinderQuizHero from '../assets/stock/articles/grinder-quiz-hero.jpg';
 import caffeineHalfLifeCalculatorHero from '../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
+import mokaRatioCalculatorHero from '../assets/stock/articles/moka-pot-ratio-calculator-hero.jpg';
+import freezingCoffeeHero from '../assets/stock/articles/freezing-coffee-hero.jpg';
+import espressoTroubleshooterToolHero from '../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
+import descaleGeneratorHero from '../assets/stock/articles/descale-generator-hero.jpg';
+import coffeeGiftFinderHero from '../assets/stock/articles/coffee-gift-finder-hero.jpg';
 import coffeeTastingTermsHero from '../assets/stock/articles/coffee-tasting-terms-hero.jpg';
 import whatIsEspressoHero from '../assets/stock/articles/what-is-espresso-hero.jpg';
 
@@ -56,6 +61,11 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/caffeine-half-life-calculator/': caffeineHalfLifeCalculatorHero,
   '/guides/coffee-tasting-terms/': coffeeTastingTermsHero,
   '/guides/what-is-espresso/': whatIsEspressoHero,
+  '/moka-pot-ratio-calculator/': mokaRatioCalculatorHero,
+  '/guides/freezing-coffee/': freezingCoffeeHero,
+  '/espresso-troubleshooter/': espressoTroubleshooterToolHero,
+  '/descale-schedule-generator/': descaleGeneratorHero,
+  '/coffee-gift-finder/': coffeeGiftFinderHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

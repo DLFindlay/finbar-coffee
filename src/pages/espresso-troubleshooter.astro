@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import EspressoTroubleshooter from '../components/EspressoTroubleshooter.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
+import { ESPRESSO_SYMPTOMS } from '../lib/espresso-symptoms';
+import { isLive } from '../lib/pages';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Espresso troubleshooter';
+const description =
+  "Pick what your shot is doing, sour, bitter, no crema, a spraying stream, inconsistent results or clumping grounds, and get the likely cause and what to try first.";
+
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+
+const faq = [
+  {
+    q: 'Why does this tool only ask for one symptom at a time?',
+    a: 'Most espresso problems sort cleanly into a small number of known patterns: too fast and sour, too slow and bitter, missing crema, channeling, inconsistency, or static. Picking the symptom that matches what you’re seeing gets you to the right first fix faster than a multi-step questionnaire, for the same reason a single clear photo beats a long description.',
+  },
+  {
+    q: 'What if two symptoms apply at once, like sour and channeling?',
+    a: "Fix the mechanical issue first. Channeling and static both produce symptoms that look like a grind or extraction problem but aren't caused by one, so check puck prep and grinding technique before touching the grind setting. If the taste issue persists once those are ruled out, come back and pick the taste-based symptom.",
+  },
+  {
+    q: 'Does this replace dialing in a new bag of beans from scratch?',
+    a: `No. This tool is for fixing a shot that's gone wrong against settings you've already dialed in.${dialInLive ? ' For the full step-by-step process of finding a starting point with a new bag, see how to dial in espresso.' : ''}`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee espresso troubleshooter', '/espresso-troubleshooter/', description, [
+      `${ESPRESSO_SYMPTOMS.length} common espresso symptoms, each with a likely cause and a first fix`,
+      'Flags mechanical issues (channeling, static) separately from extraction issues',
+      'Shareable link to a specific diagnosis',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/espresso-troubleshooter/" />
+    <p class="lede">
+      Pick what your shot is doing and get the likely cause and what to try first, no scrolling through a table
+      required.
+    </p>
+    <ArticleHero src={heroImage} alt="Espresso pouring into a glass from a portafilter" />
+
+    <EspressoTroubleshooter client:load />
+
+    <div class="prose">
+      <h2>Two buckets, plus two mechanical issues</h2>
+      <p>
+        Most tasting problems come down to extraction speed: a shot that runs too fast tastes sour and thin
+        (under-extracted), one that runs too slow or stalls tastes bitter and harsh (over-extracted). Missing
+        crema is usually about bean freshness rather than grind at all. Channeling and static grounds aren't
+        extraction problems in the first place, they're puck-prep and grinding-technique issues that happen to
+        produce symptoms that look like one.
+      </p>
+      <p>
+        {extractionLive && (
+          <>
+            For what "extraction" actually measures and the Golden Cup Standard it's judged against, see our{' '}
+            <a href="/guides/coffee-extraction-terms/">brewing and extraction terms guide</a>.
+          </>
+        )}
+        {' '}For the full symptom-to-fix table in one scrollable page instead of a picker, see our{' '}
+        <a href="/guides/espresso-troubleshooting/">espresso troubleshooting guide</a>, which this tool is built
+        from.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/espresso-troubleshooter/" />
+  </div>
+</Base>

@@ -1,6 +1,6 @@
 ---
 import SupportLink from '../components/SupportLink.astro';
-import { LIVE_GRINDER_IDS } from '../lib/pages';
+import { LIVE_GRINDER_IDS, isLive } from '../lib/pages';
 import Base from '../layouts/Base.astro';
 import ArticleHero from '../components/ArticleHero.astro';
 import heroImage from '../assets/stock/articles/grinder-quiz-hero.jpg';
@@ -89,6 +89,12 @@ const faq = [
         Your answers are saved in the page address, so you can bookmark the result or send it to someone. Nothing you
         enter is sent to us.
       </p>
+      {isLive('/coffee-gift-finder/') && (
+        <p>
+          Buying for someone else instead of yourself? The <a href="/coffee-gift-finder/">coffee gift finder</a>
+          starts from budget and recipient instead of brew method, and includes non-grinder ideas too.
+        </p>
+      )}
       <Faq items={faq} />
       <PageFeedback />
       <SupportLink />

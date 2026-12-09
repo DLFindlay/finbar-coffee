@@ -1889,3 +1889,44 @@ freezingCoffee: '2027-04-05',          // gap-check: needs a real source check b
 espressoTroubleshooterTool: '2027-04-08', // gap-check: UI pass on existing guide content
 coffeeGiftFinder: '2027-04-12',        // gap-check: novel, seasonal-traffic angle
 ```
+
+## Built: all 6 gap-check pages from the pass above (2026-12-09, later the same day)
+
+All 6 pages reserved into `STAGE` above are now built and registered in `PAGES` (327 pages total,
+up from 322). Each has its real-photo hero sourced via Pexels/Chrome per house convention (the
+caffeine curfew calculator ships without one, same no-suitable-photo-for-an-abstract-concept call
+as a few existing tools), and reciprocal `isLive`-gated cross-links were added from every relevant
+existing guide/tool so the new pages aren't launch-orphaned the way the 204 grinder x method pages
+were on 2026-12-08.
+
+- **Moka pot ratio calculator** (`/moka-pot-ratio-calculator/`) — basket-size picker off a shared
+  `moka-sizes.ts` (now also used by `moka-pot-sizes.astro`, replacing its old duplicated literal
+  array) plus the existing moka ratio/grind/temp data. Linked from `moka-pot-sizes` and
+  `how-a-moka-pot-works`.
+- **Descale schedule generator** (`/descale-schedule-generator/`) — state + last-descaled date in,
+  next-descale estimate out, with a one-tap Google Calendar reminder link. Linked from
+  `descale-by-water-hardness` and `water-hardness-by-state`.
+- **Caffeine curfew calculator** (`/caffeine-curfew-calculator/`) — the half-life math run in
+  reverse: drink + bedtime in, latest safe time to have it out. No hero (abstract concept, same
+  call as `caffeine-half-life-calculator`). Linked from `caffeine-half-life-calculator`.
+- **Freezing coffee guide** (`/guides/freezing-coffee/`) — the real source check flagged as needed:
+  a peer-reviewed Beverages study (Cotter et al., DOI 10.3390/beverages4030068, via a Penn State
+  writeup) and home-barista.com's long-running blind taste test, both linked inline per the
+  DOI-plus-writeup rule, plus a related grind-texture finding (Uman et al., Scientific Reports).
+  Linked from `coffee-freshness-15-15-15-rule`.
+- **Espresso troubleshooter tool** (`/espresso-troubleshooter/`) — symptom-picker UI over a new
+  shared `espresso-symptoms.ts` (now also consumed by `espresso-troubleshooting.astro`'s table, so
+  the guide and tool can't drift on the same facts). Linked from `espresso-troubleshooting`.
+- **Coffee gift finder** (`/coffee-gift-finder/`) — budget + recipient-type decision tree over
+  `grinders.ts` category/price data, plus a small hand-written non-grinder gift list across all 4
+  budget bands. Linked from `grinder-quiz`.
+
+Verification: `astro check` (0 errors, 2 warnings caught and fixed — an unused `BUDGETS`/
+`RECIPIENTS` import on the gift finder page, and two stray unused `isLive` placeholders on the
+freezing-coffee guide), `astro build` both with `FINBAR_BUILD_DATE=2099-01-01` and with today's real
+date (327 pages either way — staged pages build either way, per `isLive`'s documented behavior, just
+excluded from sitemap/discovery until their date), `check-copy` (323 pages pass), `check-links`
+(20,922+ internal links resolve), `check-mobile` (326 pages fit 320px, frozen first column intact).
+Also fixed a pre-existing house-style violation unrelated to this batch, caught by the same
+`check-copy` run: an em dash in the shared `coffeeDrinkVariants` blurb (`pages.ts`), reworded to a
+comma.

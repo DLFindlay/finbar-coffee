@@ -2,50 +2,23 @@
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
-import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
 import { faqSchema } from '../../lib/schema';
 
 const title = 'Espresso troubleshooting: sour, bitter, no crema, channeling, fast or slow shots';
 const description =
   'Symptom-first espresso fixes: what a fast or stalled shot, thin or missing crema, and uneven taste each point to, grounded in dose, ratio, time and the Golden Cup Standard.';
 
-const esp = METHOD_BY_ID.espresso;
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const dialInLive = isLive('/guides/dial-in-espresso/');
 const staticLive = isLive('/guides/static-in-grounds/');
+const toolLive = isLive('/espresso-troubleshooter/');
 
-const rows = [
-  {
-    symptom: `Shot finishes well under ${esp.time}, tastes sour or thin`,
-    cause: 'Under-extraction: grind too coarse for the dose/basket',
-    fix: 'Grind finer, keeping dose and target yield fixed',
-  },
-  {
-    symptom: `Shot runs past ${esp.time} or stalls before reaching target weight`,
-    cause: 'Over-extraction: grind too fine',
-    fix: 'Grind coarser, keeping dose and target yield fixed',
-  },
-  {
-    symptom: 'Thin, pale or absent crema',
-    cause: 'Stale beans (off-gassed CO2), too-coarse grind, or old/low-pressure machine',
-    fix: 'Check roast date first; if beans are fresh, grind finer and check machine pressure',
-  },
-  {
-    symptom: 'Shot sprays, spurts or the stream splits unevenly from the portafilter',
-    cause: 'Channeling: water cutting a path through the puck instead of flowing evenly',
-    fix: 'Check tamp level and distribution before changing grind',
-  },
-  {
-    symptom: 'Tastes different shot to shot at the identical setting',
-    cause: 'Inconsistent dose, tamp, or distribution, not the grind setting itself',
-    fix: 'Weigh dose precisely; standardize distribution and tamp technique',
-  },
-  {
-    symptom: 'Grounds clump or stick to the portafilter/funnel before tamping',
-    cause: 'Static electricity from grinding, not an extraction problem',
-    fix: staticLive ? 'See our static-in-grounds guide; a trace of water on the beans (RDT) fixes this' : 'A trace of water on the beans before grinding (the Ross Droplet Technique) neutralizes the static',
-  },
-];
+const rows = ESPRESSO_SYMPTOMS.map((s) => ({
+  symptom: s.symptom,
+  cause: s.cause,
+  fix: s.id === 'static' && staticLive ? 'See our static-in-grounds guide; a trace of water on the beans (RDT) fixes this' : s.fix,
+}));
 
 const faq = [
   {
@@ -98,6 +71,13 @@ const faq = [
       </tbody>
     </table>
   </div>
+  {toolLive && (
+    <p>
+      Prefer picking your symptom from a list instead of scanning a table? The{' '}
+      <a href="/espresso-troubleshooter/">espresso troubleshooter tool</a> walks through the same diagnoses
+      interactively.
+    </p>
+  )}
 
   <h2>Rule out mechanical issues before changing grind</h2>
   <p>

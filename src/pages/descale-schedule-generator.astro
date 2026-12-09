@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import DescaleGenerator from '../components/DescaleGenerator.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/descale-generator-hero.jpg';
+import { HARDNESS_SOURCE } from '../lib/water-hardness';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Descale schedule generator';
+const description =
+  "Pick your state and your last descale date, and get a next-descale estimate built from your state's median water hardness, with a one-tap Google Calendar reminder.";
+
+const faq = [
+  {
+    q: 'How is the next descale date worked out?',
+    a: 'From your state’s median water hardness classification (soft, moderately hard, hard or very hard), using the midpoint of the manufacturer-sourced interval for that band: roughly 4.5 months for soft water, 2.5 for moderately hard, 1.5 for hard, and monthly for very hard. See our descale-by-water-hardness guide for exactly where those ranges come from.',
+  },
+  {
+    q: 'My city is much harder or softer than my state’s median. Should I still use this?',
+    a: "It's a reasonable starting point, not a precise reading of your own tap. If you know your actual local hardness (from a water utility report or a test strip), use the hardness band it falls into and the descale-by-water-hardness guide's table directly, rather than your state's statewide median.",
+  },
+  {
+    q: 'Does this replace my machine’s built-in descale alert?',
+    a: 'No. A built-in alert that’s correctly set to your actual water hardness is more accurate than any state-level estimate, because it counts your machine’s actual use. This generator is for machines without that alert, or as a calendar backstop alongside one.',
+  },
+  {
+    q: 'What if I notice scale symptoms before the generated date?',
+    a: 'Descale right away. Slower flow, a machine that’s slow to reach temperature, unusual pump noise or flat-tasting coffee all mean descale now, regardless of what any calendar says.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee descale schedule generator', '/descale-schedule-generator/', description, [
+      'Next-descale date estimate from state water hardness',
+      'One-tap Google Calendar reminder',
+      'Shareable link with your state and last-descaled date',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/descale-schedule-generator/" />
+    <p class="lede">
+      Pick your state and when you last descaled. We'll estimate your next date from your state's typical water
+      hardness, and let you add a one-tap calendar reminder.
+    </p>
+    <ArticleHero src={heroImage} alt="Hot water running from an espresso machine's group head" />
+
+    <DescaleGenerator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> manufacturers tie descale frequency to water hardness, not a flat
+          number of months: roughly every 3–6 months on soft water, down to monthly on very hard water. This
+          tool works out where your state sits and gives you an actual next date.
+        </p>
+      </div>
+
+      <h2>Why hardness, not a flat schedule</h2>
+      <p>
+        Scale is dissolved calcium and magnesium coming out of solution inside your machine's boiler and lines.
+        The harder your water, the faster it builds up, which is why a single "every 3 months" rule either
+        wastes descaler on soft water or lets scale accumulate on hard water. Our
+        <a href="/guides/descale-by-water-hardness/">descale by water hardness guide</a> has the full breakdown
+        of manufacturer-sourced intervals by hardness band, with citations.
+      </p>
+      <p>
+        The hardness figures behind both pages come from {HARDNESS_SOURCE.publisher}'s{' '}
+        <a href={HARDNESS_SOURCE.url} rel="noopener">{HARDNESS_SOURCE.name}</a> dataset, state medians built
+        from thousands of measured US cities. See the full breakdown, including a map, on our
+        <a href="/guides/water-hardness-by-state/">water hardness by state</a> page.
+      </p>
+
+      <h2>Keeping the reminder</h2>
+      <p>
+        "Add reminder to Google Calendar" opens a pre-filled event on the generated date so you don't have to
+        remember the maths each time; it needs no sign-in to preview, only to actually save it to your
+        calendar. The "Copy link" button saves your state and last-descaled date in the page's own URL, so you
+        can bookmark or share the exact recipe.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/descale-schedule-generator/" />
+  </div>
+</Base>

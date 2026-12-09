@@ -1,9 +1,11 @@
 ---
-import { STAGE } from '../../lib/pages';
+import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
+
+const freezingLive = isLive('/guides/freezing-coffee/');
 
 const title = 'The 15-15-15 coffee rule, explained';
 const description =
@@ -116,6 +118,13 @@ const faq = [
     <a href="/grind-size-chart/">grind size chart</a> for how much coarser grounds (slower to
     oxidize per gram) compare with fine espresso grounds.
   </p>
+  {freezingLive && (
+    <p>
+      One storage change that's actually been tested: see <a href="/guides/freezing-coffee/">does freezing
+      coffee actually work</a> for what a 9-week peer-reviewed study and a long-running blind-taste test both
+      found about freezing roasted beans to slow this clock down.
+    </p>
+  )}
 
   <Faq items={faq} />
   <Sources

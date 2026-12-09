@@ -1,5 +1,5 @@
 ---
-import { STAGE } from '../../lib/pages';
+import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import DiagramFigure from '../../components/DiagramFigure.astro';
@@ -14,6 +14,8 @@ const description =
 const sorted = [...STATE_HARDNESS].sort((a, b) => b.mgL - a.mgL);
 const hardest = sorted.slice(0, 5);
 const softest = [...sorted].reverse().slice(0, 5);
+const descaleLive = isLive('/guides/descale-by-water-hardness/');
+const generatorLive = isLive('/descale-schedule-generator/');
 
 const faq = [
   {
@@ -94,6 +96,16 @@ const faq = [
     See how your own water affects extraction alongside grind size on the{' '}
     <a href="/grind-size-chart/">grind size chart</a>, or check what your state’s hardness means for
     your ratio with the <a href="/coffee-ratio-calculator/">coffee-to-water ratio calculator</a>.
+    {descaleLive && (
+      <>
+        {' '}Hardness also drives how often to descale; see <a href="/guides/descale-by-water-hardness/">how
+        often to descale, based on your water hardness</a>
+        {generatorLive && (
+          <> or go straight to the <a href="/descale-schedule-generator/">descale schedule generator</a> for
+          your next date</>
+        )}.
+      </>
+    )}
   </p>
 
   <Faq items={faq} />

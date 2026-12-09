@@ -9,6 +9,7 @@ import CaffeineHalfLife from '../components/CaffeineHalfLife.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import { isLive } from '../lib/pages';
 import PageFeedback from '../components/PageFeedback.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { SOURCES } from '../lib/brew-methods';
@@ -164,6 +165,13 @@ const faq = [
         This is an estimate from published averages, not medical advice. If you are pregnant, take medication or have a
         health condition, ask your health care provider about caffeine. See <a href="/how-we-test/">how we test</a>.
       </p>
+      {isLive('/caffeine-curfew-calculator/') && (
+        <p>
+          Just want a single answer for one drink? The <a href="/caffeine-curfew-calculator/">caffeine curfew
+          calculator</a> runs the same maths in reverse: pick a drink and a bedtime, and it gives you the latest
+          time to have it.
+        </p>
+      )}
 
       <Faq items={faq} />
       <PageFeedback />

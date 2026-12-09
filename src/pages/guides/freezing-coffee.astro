@@ -1,0 +1,159 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/freezing-coffee-hero.jpg';
+
+const title = 'Does freezing coffee actually work? What the research says';
+const description =
+  'A 9-week Penn State study and a long-running home-barista.com blind test both say freezing roasted beans is a reasonable way to slow staling, with one big caveat: thaw once, in the sealed bag, and don’t repeat it.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  cotter: {
+    label: 'Cotter, A.R. & Hopfer, H., "The Effects of Storage Temperature on the Aroma of Whole Bean Arabica Coffee Evaluated by Coffee Consumers and HS-SPME-GC-MS," Beverages 4(3):68',
+    url: 'https://doi.org/10.3390/beverages4030068',
+  },
+  psu: {
+    label: 'Penn State News, "Wake up and smell the coffee: Research shows freezing beans can preserve aroma"',
+    url: 'https://www.psu.edu/news/research/story/wake-and-smell-coffee-research-shows-freezing-beans-can-preserve-aroma',
+  },
+  homeBarista: {
+    label: 'Home-Barista.com, "Coffee: To Freeze or Not to Freeze" (conclusions)',
+    url: 'https://www.home-barista.com/store-coffee-in-freezer-conclusions.html',
+  },
+  uman: {
+    label: 'Uman, E. et al., "The Effect of Bean Origin and Temperature on Grinding Roasted Coffee," Scientific Reports 6:24483',
+    url: 'https://doi.org/10.1038/srep24483',
+  },
+  bathRelease: {
+    label: 'University of Bath via ScienceDaily, "Scientists say brewing more flavorsome coffee could be as simple as chilling the beans before grinding"',
+    url: 'https://www.sciencedaily.com/releases/2016/06/160614100258.htm',
+  },
+};
+
+const faq = [
+  {
+    q: 'Does freezing coffee ruin the flavor?',
+    a: `The best evidence says no, and for dark roast it may help. ${S.cotter.label.split(',')[0]}'s 9-week study found consumers rated frozen dark-roast coffee as closer to a freshly roasted control than room-temperature coffee of the same age; light "City" roast showed less difference either way.`,
+  },
+  {
+    q: "Won't condensation damage frozen beans?",
+    a: `${S.homeBarista.label.split(',')[0]}'s study avoids this by thawing the coffee once, while it's still sealed in its original packaging, before opening it to room air. The risk is specifically in repeatedly opening a container straight from the freezer and letting moist room air condense on cold beans, not in freezing itself.`,
+  },
+  {
+    q: 'Should I grind coffee straight from frozen?',
+    a: `There's a real reason to try it. ${S.uman.label.split(',')[0]}'s particle-size study found that grinding roasted coffee cold, rather than at room temperature, produces a narrower, finer particle size distribution, which can mean more even extraction. It wasn't a freezer-specific test, but the physical mechanism (colder beans fracture differently) applies to beans ground straight from the freezer too.`,
+  },
+  {
+    q: 'How long can I actually keep coffee in the freezer?',
+    a: `${S.homeBarista.label.split(',')[0]} tested out to 2 months with no obvious quality loss versus fresh, and separately found no sign that freezing then thawing makes coffee stale faster afterward, through the roughly 8 days post-thaw window it measured. Neither study claims an indefinite shelf life; both describe freezing as slowing decline, not stopping it.`,
+  },
+  {
+    q: 'Does this apply to already-stale or pre-ground coffee?',
+    a: "No, and neither study tested it. Both experiments froze whole beans immediately after roasting. Freezing coffee that's already a few days old, or coffee that's pre-ground, is a different and far less tested scenario; the home-barista.com author notes freezing helps least when you don't know how fresh the coffee already was.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.freezingCoffee}
+  eyebrow="Coffee science"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Barista packing roasted coffee beans into sealed bags" />
+
+  <div class="summary">
+    <p>
+      Two independent tests, one peer-reviewed and one a long-running enthusiast blind-taste study, both come
+      down on the same side: freezing roasted whole beans is a reasonable way to slow staling, not a myth to
+      avoid. The real risk isn't the cold, it's condensation from opening a container straight from the freezer
+      more than once. Freeze soon after roasting, in an airtight container, portioned so each one gets thawed
+      exactly once.
+    </p>
+  </div>
+
+  <h2>What the peer-reviewed study found</h2>
+  <p>
+    {S.cotter.label.split(',').slice(0, 2).join(',')} compared roasted coffee stored in a freezer against coffee
+    stored at room temperature for 9 weeks, each measured against a control roasted one day earlier
+    (<a href={S.cotter.url} target="_blank" rel="noopener noreferrer">{S.cotter.label}</a>; see also{' '}
+    <a href={S.psu.url} target="_blank" rel="noopener noreferrer">Penn State's own writeup</a>). Using gas
+    chromatography–mass spectrometry alongside 48 consumer tasters smelling the coffees blind, the researchers
+    found the effect was uneven across roast levels: room-temperature dark "Vienna" roast samples were clearly
+    separated from both the fresh control and the frozen samples, while light "City" roast samples showed much
+    more overlap, meaning storage condition made less difference to a lighter roast either way. On the chemistry
+    side, several aroma compounds (including furfural and diacetyl) fell to undetectable levels after 9 weeks at
+    room temperature; methanethiol held at roughly half its original level in the frozen samples but wasn't
+    detected at all in the room-temperature ones.
+  </p>
+  <p>
+    The study's own caveat matters: it used one green coffee lot (a washed Zambian Kasama) and judged aroma by
+    smell alone, not taste, so the size of the effect may not transfer exactly to every origin or roast level.
+    The direction of the result, freezer storage preserving more of the original aroma profile than room
+    temperature, was consistent enough that the authors recommended it, particularly for darker roasts.
+  </p>
+
+  <h2>What the long-running blind-taste test found</h2>
+  <p>
+    {S.homeBarista.label.split(',')[0]}'s home-barista.com study took a more applied angle: fresh coffee was
+    frozen within about an hour of roasting, in a very cold freezer (about -15°F / -26°C), then compared against
+    never-frozen coffee as espresso, blind, across two machines, two grinders and multiple tasters
+    (<a href={S.homeBarista.url} target="_blank" rel="noopener noreferrer">{S.homeBarista.label}</a>). Frozen
+    coffee kept for at least 2 months produced espresso that wasn't obviously worse than fresh, and through
+    about 8 days after roasting there was no evidence that freezing made coffee stale faster once thawed, versus
+    coffee that had never been frozen.
+  </p>
+  <p>
+    Crucially, the coffee was thawed once, while still sealed in its original packaging, before being exposed to
+    room air at all. That single detail is what keeps condensation off the beans: moisture from room air
+    condenses on anything colder than the surrounding air, so a container that goes from freezer to counter to
+    freezer repeatedly gets more chances for that to happen, not the freezing itself.
+  </p>
+
+  <h2>A related finding: cold beans grind differently</h2>
+  <p>
+    A separate line of research, not about freezing for storage but about bean temperature at the moment of
+    grinding, adds a practical reason to grind straight from frozen rather than waiting for beans to warm up.
+    {' '}{S.uman.label.split(',').slice(0, 2).join(',')} found that grinding roasted coffee cold produces a
+    narrower range of particle sizes and a finer average particle, compared with grinding the same beans at room
+    temperature
+    (<a href={S.uman.url} target="_blank" rel="noopener noreferrer">{S.uman.label}</a>; see also{' '}
+    <a href={S.bathRelease.url} target="_blank" rel="noopener noreferrer">the University of Bath's own release</a>).
+    A narrower particle size distribution generally means less of the very fine "fines" that cause over-extracted,
+    bitter notes alongside larger, under-extracted particles in the same grind. The study didn't test coffee
+    pulled straight from a home freezer specifically, so treat this as a plausible bonus from the same cold
+    temperature, not a separately proven freezer benefit.
+  </p>
+
+  <h2>How to actually do it</h2>
+  <ul>
+    <li><strong>Freeze soon after roasting.</strong> Both studies started from freshly roasted beans; freezing coffee of unknown or advanced age has much less evidence behind it.</li>
+    <li><strong>Use an airtight container,</strong> filled as full as practical to minimize trapped air, rather than a half-empty bag with lots of headspace.</li>
+    <li><strong>Portion it.</strong> Split beans into amounts you'll use within about a week, so each portion only gets thawed once rather than being opened, re-sealed and refrozen repeatedly.</li>
+    <li><strong>Thaw sealed, then open.</strong> Let a portion come to room temperature inside its closed container before opening it, so condensation forms on the outside of the container instead of on the beans.</li>
+    <li><strong>Grind straight from cold</strong> once a portion is out, rather than letting it sit out first, for the finer, more even grind the temperature research above points to.</li>
+  </ul>
+  <p>
+    For the other side of the same freshness question, the fast part rather than the slow part, see our{' '}
+    <a href="/guides/coffee-freshness-15-15-15-rule/">15-15-15 coffee rule guide</a>: green beans, roasted
+    beans and grounds each stale on very different timelines, and freezing only really helps the middle one.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.cotter, note: '9-week freezer vs. room-temperature comparison, dark vs. light roast, volatile compound measurements' },
+      { ...S.psu, note: "Penn State's own summary of the Cotter & Hopfer study" },
+      { ...S.homeBarista, note: 'applied espresso blind-taste test, condensation avoidance, portioning advice' },
+      { ...S.uman, note: 'cold vs. room-temperature grinding, particle size distribution' },
+      { ...S.bathRelease, note: "University of Bath's own release on the grinding-temperature study" },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

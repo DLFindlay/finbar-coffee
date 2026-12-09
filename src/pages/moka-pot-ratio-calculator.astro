@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import MokaRatioCalculator from '../components/MokaRatioCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/moka-pot-ratio-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../lib/brew-methods';
+import { BIALETTI_MOKA_SIZES, MOKA_SIZES_SOURCE } from '../lib/moka-sizes';
+import { faqSchema, webAppSchema, howToSchema } from '../lib/schema';
+
+const method = METHOD_BY_ID['moka-pot'];
+const title = 'Moka pot ratio calculator';
+const description =
+  'Pick your Bialetti basket size and get the coffee dose, grind and water temperature for it, with a ratio slider for a stronger or weaker brew.';
+
+const faq = [
+  {
+    q: 'What ratio should I use for a moka pot?',
+    a: `Moka pots run stronger than drip coffee because the basket holds a fixed amount of water: about 1:${method.ratio.min}–1:${method.ratio.max} by weight, with roughly 1:${method.ratio.default} a reasonable middle ground. That's close to Bialetti's own instructions, which fill the basket level and fill the base to the valve.`,
+  },
+  {
+    q: "Why does the calculator change the coffee amount, not the water?",
+    a: "A moka pot's base is a fixed reservoir, filled to its safety valve every time, so the water side of the ratio never changes for a given pot. Moving the ratio slider changes how finely you grind and how much coffee you use to fill the basket, not how much water goes in.",
+  },
+  {
+    q: 'Do I need to tamp the basket like espresso?',
+    a: "No. Fill the funnel basket level with ground coffee and brush off the excess; don't press or tamp it. Tamping a moka basket can choke the flow and stall the brew, since the pump pressure (around 1–1.5 bar) is much lower than an espresso machine's.",
+  },
+  {
+    q: 'What grind size works best?',
+    a: `Fine-medium, finer than drip but coarser than espresso: roughly ${method.micron.min}–${method.micron.max} microns. Our grind size chart has the full range and a grinder-to-grinder converter.`,
+  },
+  {
+    q: 'Where do the basket sizes come from?',
+    a: `From Bialetti's own product listing. The "cup" naming is Bialetti's own small espresso-style serving, not a mug: a 6-cup pot holds ${BIALETTI_MOKA_SIZES.find((s) => s.cups === 6)?.ml} ml of water in the base, enough for two to three regular coffee cups once diluted or paired with milk.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee moka pot ratio calculator', '/moka-pot-ratio-calculator/', description, [
+      'Dose, grind and water temperature for every Bialetti basket size',
+      'Ratio slider for a stronger or weaker brew',
+      'US customary and metric units',
+      'Shareable recipe links',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to work out the coffee dose for a moka pot',
+      description: 'Use your basket size and a ratio to work out how much coffee to grind for a moka pot.',
+      path: '/moka-pot-ratio-calculator/',
+      totalTime: 'PT1M',
+      supply: ['Whole-bean coffee', 'Water'],
+      tool: ['Moka pot', 'Burr grinder', 'Kitchen scale (optional)'],
+      steps: [
+        { name: 'Fill the base', text: 'Fill the moka pot base with hot water up to (not above) the safety valve.' },
+        { name: 'Pick your basket size', text: 'Choose your pot’s cup size; this fixes how much water you’re working with.' },
+        { name: 'Grind and fill the basket', text: 'Grind fine-medium and fill the funnel basket level, without tamping.' },
+        { name: 'Adjust by taste', text: 'If it tastes weak, grind slightly finer or pack the basket a touch fuller; if it’s bitter, grind slightly coarser.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/moka-pot-ratio-calculator/" />
+    <p class="lede">
+      Pick your basket size and the dose, grind and water temperature follow. Drag the ratio slider for a
+      stronger or weaker cup.
+    </p>
+    <ArticleHero src={heroImage} alt="Moka pot brewing on a gas stove burner" />
+
+    <MokaRatioCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> fill the base to the valve, then grind fine-medium coffee to fill the
+          funnel basket level, without tamping. That works out to roughly 1:{method.ratio.default} coffee to
+          water by weight, stronger than drip because the basket holds a fixed amount.
+        </p>
+      </div>
+
+      <h2>Why a moka pot's ratio calculator works backwards</h2>
+      <p>
+        Most ratio calculators let you change coffee or water and solve for the other. A moka pot's base is a
+        fixed reservoir that you fill to the same safety-valve line every time, so the water side never really
+        changes for a given pot. What changes is how much coffee you need to fill the funnel basket to match it,
+        which is really a question of grind size and pack, not a scale reading.
+      </p>
+      <p>
+        That's why this calculator leads with basket size rather than a coffee or water field: pick the pot
+        you own, and the dose, grind and temperature are worked out for it. The ratio slider lets you nudge the
+        result stronger or weaker without changing the pot's fixed water fill.
+      </p>
+
+      <h2>Basket sizes at a glance</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Size</th><th scope="col">Water in base</th><th scope="col">Coffee at 1:{method.ratio.default}</th></tr></thead>
+          <tbody>
+            {BIALETTI_MOKA_SIZES.map((s) => (
+              <tr>
+                <th scope="row"><a href={`?cups=${s.cups}`}>{s.cups === 1 ? '1 cup' : `${s.cups} cups`}</a></th>
+                <td>{s.ml} ml</td>
+                <td>{Math.round((s.ml / method.ratio.default) * 10) / 10} g</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Basket capacities from <a href={MOKA_SIZES_SOURCE.url} rel="noopener">{MOKA_SIZES_SOURCE.label}</a>, the
+        same dataset used on our <a href="/guides/moka-pot-sizes/">moka pot sizes guide</a>.
+      </p>
+
+      <h2>Getting the grind and brew right</h2>
+      <p>
+        Grind fine-medium, between drip and espresso: our <a href="/grind-size-chart/">grind size chart</a> has
+        the full range for every grinder, and a setting-to-setting converter if you're switching machines.
+        Brew over medium-low heat with the lid open so you can watch and pull it off the heat as soon as the
+        flow turns pale and sputters, which stops bitter, over-extracted coffee at the end of the pour.
+      </p>
+      <p>
+        For the fuller picture of how the three chambers work together, including why a moka pot isn't espresso
+        despite the look, see <a href="/guides/how-a-moka-pot-works/">how a moka pot works</a>. For the
+        across-the-board coffee ratio background, read
+        <a href="/guides/coffee-to-water-ratio/">the coffee-to-water ratio explained</a>.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/moka-pot-ratio-calculator/" />
+  </div>
+</Base>

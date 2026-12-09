@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import CoffeeGiftFinder from '../components/CoffeeGiftFinder.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/coffee-gift-finder-hero.jpg';
+import { grinders, datasetModified, displayName } from '../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../lib/pages';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Coffee gift finder';
+const description = `Pick a budget and who it's for, and get grinder picks from our dataset of ${grinders.length} plus non-grinder ideas, from a scale to an espresso machine.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  price_usd: g.price_usd,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+
+const faq = [
+  {
+    q: 'What if the person I’m buying for already has a great grinder?',
+    a: 'Pick "already has a grinder they love" as the recipient; the finder leans toward single-dose grinders and accessories (puck prep tools, a better scale, a subscription) rather than suggesting a grinder that would compete with one they already like.',
+  },
+  {
+    q: 'Is a grinder always a better gift than a machine or accessory?',
+    a: "No, and the tool doesn't assume that. At lower budgets, a scale or storage canister often does more for someone's coffee than a bargain-bin grinder would. At higher budgets, for someone already serious about espresso, the machine itself can matter more than another grinder upgrade.",
+  },
+  {
+    q: 'How are the grinder prices kept current?',
+    a: `Grinder prices here come from the same dataset used across the whole site, each with its own last-checked date${datasetModified ? ` (most recently updated ${fmt(datasetModified)})` : ''}. See <a href="/how-we-test/">how we test</a> for the full methodology.`,
+  },
+  {
+    q: 'What if nothing fits exactly the budget I picked?',
+    a: "Our dataset doesn't cover every price point for every category, so a narrow budget band can come up empty for grinders specifically. The non-grinder ideas at the same budget are picked to still give you something concrete to buy, and widening the budget by one band usually surfaces a grinder too.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee gift finder', '/coffee-gift-finder/', description, [
+      'Grinder picks from our dated dataset, filtered by budget and recipient',
+      'Non-grinder ideas at every budget band',
+      'Shareable link to a specific result',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/coffee-gift-finder/" dataModified={datasetModified} />
+    <p class="lede">
+      Pick a budget and who it's for. We'll suggest grinders from our dataset that fit, plus a few ideas that
+      aren't a grinder at all.
+    </p>
+    <ArticleHero src={heroImage} alt="A wrapped coffee gift parcel" />
+
+    <CoffeeGiftFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} />
+
+    <div class="prose">
+      <h2>How the matching works</h2>
+      <p>
+        Budget sets a price ceiling (and a loose floor, so "$350 and up" doesn't surface a $40 hand grinder).
+        Who it's for sets which grinder categories get priority: someone just getting into good coffee leans
+        toward an easy electric or capable hand grinder, someone who already has a grinder they love leans
+        toward single-dose models and accessories instead of a grinder that would compete with what they
+        already own, and a minimalist or traveler leans toward hand grinders specifically.
+      </p>
+      <p>
+        Every grinder result links through to its own page or row on our{' '}
+        <a href="/grinders/">full grinder comparison</a>, where you can check the exact specs and burr type
+        before buying. If you'd rather answer a few more questions and get matched by brew method too, the
+        <a href="/grinder-quiz/">grinder quiz</a> is built for that.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/coffee-gift-finder/" />
+  </div>
+</Base>

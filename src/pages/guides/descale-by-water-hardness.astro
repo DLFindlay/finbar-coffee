@@ -1,10 +1,12 @@
 ---
-import { STAGE } from '../../lib/pages';
+import { STAGE, isLive } from '../../lib/pages';
 import { HARDNESS_BANDS, HARDNESS_SOURCE } from '../../lib/water-hardness';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
+
+const generatorLive = isLive('/descale-schedule-generator/');
 
 const title = 'How often to descale, based on your water hardness';
 const description =
@@ -128,6 +130,13 @@ const faq = [
     compares, and recheck your machine's configured value against it before assuming the machine is
     faulty.
   </p>
+  {generatorLive && (
+    <p>
+      Want an actual date rather than a range? The <a href="/descale-schedule-generator/">descale schedule
+      generator</a> takes your state and last descale date and works out when you're next due, with a
+      one-tap calendar reminder.
+    </p>
+  )}
 
   <Faq items={faq} />
   <Sources

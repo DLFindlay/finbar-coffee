@@ -5,6 +5,7 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
+import { BIALETTI_MOKA_SIZES } from '../../lib/moka-sizes';
 
 /**
  * Every capacity on this page is copied from the maker's own product page (checked 2026-12-08).
@@ -38,17 +39,8 @@ const S = {
   hoffmann: { label: 'James Hoffmann, “The Ultimate Moka Pot Technique (Episode #3)” (video, January 28, 2022)', url: 'https://www.youtube.com/watch?v=BfDLoIvb0w4' },
 };
 
-/** Bialetti Moka Express, as listed on the Australian product page. */
-const BIALETTI = [
-  { cups: 1, ml: 60 },
-  { cups: 2, ml: 90 },
-  { cups: 3, ml: 130 },
-  { cups: 4, ml: 185 },
-  { cups: 6, ml: 250 },
-  { cups: 9, ml: 410 },
-  { cups: 12, ml: 595 },
-  { cups: 18, ml: 800 },
-];
+/** Bialetti Moka Express, as listed on the Australian product page (shared with the moka ratio calculator). */
+const BIALETTI = BIALETTI_MOKA_SIZES;
 /** Alessi, capacity in cl on alessi.com, shown here in ml. */
 const ALESSI = [
   { model: '9090', cups: 1, ml: 70, code: '9090/1' },
@@ -65,6 +57,7 @@ const perCup = (ml: number, cups: number) => Math.round(ml / cups);
 const gasketsLive = isLive('/guides/moka-pot-gaskets/');
 const comparedLive = isLive('/guides/moka-pots-compared/');
 const recipeLive = isLive('/recipes/james-hoffmann-moka-pot/');
+const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
 
 const faq = [
   {
@@ -153,6 +146,12 @@ const faq = [
     <p>
       For materials, induction compatibility and the other models, see our <a href="/guides/moka-pots-compared/">moka
       pot comparison</a>.
+    </p>
+  )}
+  {ratioCalcLive && (
+    <p>
+      Know your size? The <a href="/moka-pot-ratio-calculator/">moka pot ratio calculator</a> turns it straight
+      into a coffee dose, grind size and water temperature.
     </p>
   )}
 

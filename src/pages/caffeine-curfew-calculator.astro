@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import CaffeineCurfewCalculator from '../components/CaffeineCurfewCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import { HALF_LIFE_SOURCES, SLEEP_MARKER_MG, SLEEP_GAP_H, TYPICAL_HALF_LIFE_H } from '../lib/caffeine-half-life';
+import { isLive } from '../lib/pages';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Caffeine curfew calculator';
+const description =
+  'Pick a drink and a bedtime, and find the latest time you can have it and still be under a sleep-affecting dose by then, built on a first-order caffeine half-life model.';
+
+const halfLifeLive = isLive('/caffeine-half-life-calculator/');
+
+const faq = [
+  {
+    q: 'What counts as a "sleep-affecting" dose?',
+    a: `This tool uses ${SLEEP_MARKER_MG} mg as a rough marker, based on EFSA's 2015 safety opinion, which found that single doses of about 100 mg close to bedtime increase sleep latency and reduce sleep duration, while doses under 100 mg generally didn't show that effect. It's a marker, not a hard medical cutoff, and sensitivity varies by person.`,
+  },
+  {
+    q: 'Why does my curfew change if I change the half-life slider?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} puts the average adult half-life at about 5 hours, but the normal range runs 2 to 8 hours, and certain factors (late pregnancy, some medications, smoking status) shift it further. A shorter half-life clears caffeine faster, which pushes your curfew later; a longer one pushes it earlier.`,
+  },
+  {
+    q: "Isn't there just a flat rule, like \"no caffeine after 2pm\"?",
+    a: `${HALF_LIFE_SOURCES.statpearls.label} recommends avoiding substantial caffeine intake at least ${SLEEP_GAP_H} hours before bedtime, which is the flat rule this tool shows alongside its own dose-based estimate. The two usually land close together for a typical half-life and a typical coffee, but a flat rule can't tell you that a single espresso shot is safer later than a large energy drink.`,
+  },
+  {
+    q: 'I have more than one drink during the day. Does this account for all of them?',
+    a: `No, this tool is built around one drink at a time, to answer "what's my curfew for this cup" directly. For stacking several drinks across a day and seeing a running total at bedtime,${
+      halfLifeLive ? ' use the <a href="/caffeine-half-life-calculator/">full caffeine half-life calculator</a>, which does exactly that.' : ' a full multi-drink half-life calculator does exactly that.'
+    }`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee caffeine curfew calculator', '/caffeine-curfew-calculator/', description, [
+      'Latest safe drink time for a target bedtime',
+      'Half-life slider with sourced presets',
+      'US customary and metric units',
+      'Shareable recipe links',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/caffeine-curfew-calculator/" />
+    <p class="lede">
+      Pick a drink and your bedtime. We'll work out the latest time to have it and still fall under a
+      sleep-affecting dose by then.
+    </p>
+
+    <CaffeineCurfewCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> on a typical {TYPICAL_HALF_LIFE_H}-hour half-life, a single 8 fl oz cup
+          of brewed coffee (about 96 mg) needs roughly 5–6 hours to clear to under {SLEEP_MARKER_MG} mg, close to
+          the flat {SLEEP_GAP_H}-hour rule of thumb. A large energy drink or several shots of espresso needs
+          noticeably longer.
+        </p>
+      </div>
+
+      <h2>Why a curfew depends on the drink, not just the clock</h2>
+      <p>
+        A flat "no caffeine after 2pm" rule treats every drink the same, but a single espresso shot (about
+        63 mg) and a large energy drink (often 200 mg or more) don't clear on the same timeline. This
+        calculator runs the same first-order elimination model as our full caffeine half-life math, in reverse:
+        instead of asking "how much is left at bedtime", it solves for the latest time that leaves you under
+        {SLEEP_MARKER_MG} mg by then.
+        {halfLifeLive && (
+          <> See the <a href="/caffeine-half-life-calculator/">full caffeine half-life calculator</a> to stack
+          several drinks across a day instead of one.</>
+        )}
+      </p>
+      <p>
+        That marker comes from {HALF_LIFE_SOURCES.efsa.label.split('.')[0]}, which found single doses around
+        100 mg close to bedtime measurably increased sleep latency and reduced sleep duration. It's a reasonable
+        line to plan around, not a guarantee that anything under it is harmless for every sleeper.
+      </p>
+
+      <h2>Half-life varies more than most people expect</h2>
+      <p>
+        {HALF_LIFE_SOURCES.statpearls.label} puts the typical adult half-life at about 5 hours, with a normal
+        range of roughly 2 to 8 hours depending on the person, and up to 15 hours in the final trimester of
+        pregnancy. Moving the slider shows how much that range alone shifts your personal curfew, often by
+        several hours either way, well before factoring in the specific drink.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/caffeine-curfew-calculator/" />
+  </div>
+</Base>
