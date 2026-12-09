@@ -2006,3 +2006,16 @@ top-ranked photo as everyone else searching the same terms. None reused from els
 3 stay `noindex`/out of the sitemap until their STAGE dates, as expected), `check-links` (21,035
 internal links across 330 pages all resolve), `check-mobile` (329 pages fit 320px, all tables keep
 their frozen first column).
+
+## 2026-12-09 — AdSense turned on
+
+`PUBLIC_ADSENSE_CLIENT` (ca-pub-3153095485352345) was already set on Netlify from 2026-12-07; the
+missing piece was `PUBLIC_ADS_ENABLED`, now set to `true`. This flips on the consent-gated AdSense
+script in `Base.astro` and makes `ads.txt.ts` emit the real `google.com, pub-…, DIRECT,
+f08c47fec0942fa0` line instead of the placeholder. Left "Auto ads" off in the AdSense dashboard —
+the site already has a deliberate manual `AdSlot` component (rail/inline, reserved space, never
+beside a calculator's input card) and Auto ads would place blanket units that ignore that layout
+discipline. Still open, once Google reviews/approves the site: create the actual Display ad units
+(`By ad unit → Display ads`) named `guide-rail` and `guide-end` to match the slot names already
+referenced in `src/lib/ad-slots.ts`, and paste their numeric unit IDs in there — no ads will
+actually render until that mapping exists, even with the script now loading.
