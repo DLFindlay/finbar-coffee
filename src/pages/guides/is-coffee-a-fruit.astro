@@ -1,0 +1,108 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Coffee curiosities, part 3 (see docs/STRATEGY.md "Additional Content Pillars" and the
+ * 2026-12-09 Honest Coffee Guide page-parity pass). Botanical, not gear-related: sourced from
+ * Britannica and the Specialty Coffee Association's own botany guide rather than from memory.
+ */
+const title = 'Is coffee a fruit? What a coffee bean actually is';
+const description =
+  'The coffee bean is a seed, but it grows inside a real fruit called a coffee cherry. What botanists call it, why there are usually two beans per cherry, and what a peaberry is.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, “Coffea”',
+    url: 'https://www.britannica.com/plant/Coffea',
+  },
+  sca: {
+    label: 'Specialty Coffee Association, “A Botanists’ Guide to Specialty Coffee”',
+    url: 'https://sca.coffee/research/botany',
+  },
+};
+
+const faq = [
+  {
+    q: 'Is a coffee bean a seed or a bean?',
+    a: 'A seed. The Specialty Coffee Association’s botany guide describes the coffee fruit as a two-seeded “drupe” (technically a stone fruit, like a peach or a cherry), and the “beans” are those seeds, not a true bean from the legume family.',
+  },
+  {
+    q: 'What is a coffee cherry?',
+    a: 'The fruit of the Coffea plant. Britannica describes it as a one- or two-seeded drupe that ripens to red, purple, yellow, orange, blue or black depending on the species, with the rounded seeds (the coffee beans) inside.',
+  },
+  {
+    q: 'What is a peaberry?',
+    a: 'A coffee cherry that develops only one seed instead of the usual two. It happens in a minority of cherries on any plant and is sold as its own grade by some roasters, though the common claim that peaberries taste better is not something either of our sources weighs in on, so we’re not repeating it as fact.',
+  },
+  {
+    q: 'Could you eat a coffee cherry as fruit?',
+    a: 'The flesh around the beans is edible and is dried into cascara, sold as a tea. We haven’t found an authoritative source describing its taste in detail, so we’re leaving that out rather than guessing.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee curiosities"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> yes, botanically. <a href={S.sca.url}>The Specialty Coffee Association’s own botany guide</a> describes the coffee plant’s fruit as a two-seeded drupe (the same fruit category as a peach or a cherry), commonly called a coffee cherry. The coffee “bean” is the seed inside it, not the fruit itself.
+    </p>
+  </div>
+
+  <h2>What kind of fruit is a coffee cherry?</h2>
+  <p>
+    <a href={S.britannica.url}>Encyclopaedia Britannica’s entry on <em>Coffea</em></a> describes the fruit as “a one- or
+    two-seeded drupe” that can ripen to red, purple, yellow, orange, blue or black depending on the species. A drupe
+    is a fruit with a fleshy outer layer around a hard stone that protects the seed: stone fruit, in other words,
+    the same family as a peach, a plum or a cherry. The coffee beans are the “rounded oblong seeds” inside that stone,
+    each with the lengthwise groove that makes a coffee bean recognisable.
+  </p>
+
+  <h2>Why there’s hardly any “fruit” when you open one</h2>
+  <p>
+    The Specialty Coffee Association’s botany guide makes the point that if you squeeze open a ripe coffee cherry,
+    there’s almost no flesh at all: most of the drupe is taken up by the two slippery seeds. That’s the opposite of a
+    peach, where the stone is small and the flesh is most of what you eat. It’s also why coffee is usually sold as a
+    seed (roasted, ground, brewed) rather than eaten as a fruit.
+  </p>
+
+  <h2>Two seeds, usually, sometimes one</h2>
+  <p>
+    Most coffee cherries contain two seeds, flattened against each other on one side, which is where the bean’s
+    characteristic groove comes from. In a minority of cherries, only one seed develops, rounder and smaller than
+    normal; it’s called a peaberry. Some roasters sort and sell peaberries separately. We can’t point to a source for
+    the popular claim that peaberries taste meaningfully better than ordinary beans, so we’re leaving that claim out
+    rather than repeating it as settled.
+  </p>
+
+  <h2>So is it a fruit or a vegetable?</h2>
+  <p>
+    Neither “vegetable” nor “bean” is the botanically accurate word. The plant, genus <em>Coffea</em>, produces a
+    fruit; the part we drink comes from the seed inside that fruit. Coffee is a fruit in the same sense a cherry or
+    an olive is a fruit: it’s just that almost nobody eats the fruit part, and everybody processes, roasts and
+    grinds the seed.
+  </p>
+
+  <p>
+    For the number on the other side of the cup, how much of that roasted seed goes into a dose, see the
+    <a href="/coffee-ratio-calculator/">coffee ratio calculator</a>.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.britannica, note: 'drupe classification, seed description, cherry colours by species' },
+      { ...S.sca, note: 'two-seeded drupe, how little flesh a cherry actually has' },
+    ]}
+  />
+</Article>

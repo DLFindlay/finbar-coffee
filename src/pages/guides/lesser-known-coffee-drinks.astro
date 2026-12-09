@@ -1,0 +1,194 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+
+/**
+ * HCG parity (2026-12-09 pass): a second drinks cluster page for less common/regional variants,
+ * companion to /guides/coffee-drinks-glossary/ (which covers the core espresso-milk family). Same
+ * sourcing rule as that page: only drinks we could trace to a named, checked source are included.
+ * Canadiano is deliberately left out -- we couldn't find an independent, reliable source for its
+ * origin or recipe, only unsourced blog repetition, so it's omitted rather than guessed at.
+ */
+const PATH = '/guides/lesser-known-coffee-drinks/';
+const title = 'Lesser-known coffee drinks: café cubano, kaffeost, mazagran, shakerato and more';
+const description =
+  'Café cubano, Swedish/Finnish kaffeost, Portuguese mazagran, Italian shakerato, American breve and the "eye" family of espresso-in-drip drinks, defined from named sources rather than guessed at.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, “Café Cubano”',
+    url: 'https://www.britannica.com/topic/Cafe-Cubano',
+  },
+  gastroObscura: {
+    label: 'Gastro Obscura (Atlas Obscura), “Kaffeost”',
+    url: 'https://www.atlasobscura.com/foods/kaffeost',
+  },
+  baristaMazagran: {
+    label: 'Barista Magazine, “Three Unique Drinks: Mazagran, Café de Olla and Einspänner”',
+    url: 'https://baristamagazine.com/three-unique-drinks-mazagran-cafe-de-olla-and-einspanner',
+  },
+  shakeratoWiki: {
+    label: 'Wikipedia, “Caffè shakerato”',
+    url: 'https://en.wikipedia.org/wiki/Caff%C3%A8_shakerato',
+  },
+  baristaShakerato: {
+    label: 'Barista Magazine, “Misunderstood Coffee Drinks: The Shakerato”',
+    url: 'https://baristamagazine.com/misunderstood-coffee-drinks-the-shakerato',
+  },
+  breveBreville: {
+    label: 'Breville, “Breve vs. Latte”',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/breve-vs-latte',
+  },
+  sprudgeRedEye: {
+    label: 'Sprudge, “What is a Red Eye Coffee?”',
+    url: 'https://sprudge.com/what-is-a-red-eye-coffee-233161.html',
+  },
+};
+
+const TERMS = [
+  { id: 'cafe-cubano', name: 'Café cubano', description: 'A strong, dark-roast espresso-style coffee from Cuba, sweetened with sugar whipped into a foam (espumita), traditionally made with no milk.' },
+  { id: 'kaffeost', name: 'Kaffeost', description: 'A Sami tradition from northern Scandinavia and Russia of pouring hot coffee over cubes of cheese (traditionally leipäjuusto, a reindeer- or cow-milk cheese) and eating the softened cheese from the cup.' },
+  { id: 'mazagran', name: 'Mazagran', description: 'A cold coffee drink, traditionally coffee, cold water and lemon juice, with roots in a 19th-century French military outpost, later adopted in Portugal.' },
+  { id: 'shakerato', name: 'Caffè shakerato', description: 'An Italian drink made by shaking espresso with ice and simple syrup in a cocktail shaker until it forms a frothy head, then straining it into a glass.' },
+  { id: 'breve', name: 'Breve (café breve)', description: 'An American espresso drink made with steamed half-and-half instead of milk, giving a richer, creamier texture than a standard latte.' },
+  { id: 'eye-coffees', name: 'Red eye, black eye and dead eye', description: 'Drip coffee with added espresso shots: one shot for a red eye, two for a black eye, three for a dead eye (also called a green eye at some chains).' },
+];
+
+const faq = [
+  {
+    q: 'What is a café cubano made of?',
+    a: 'Britannica describes café cubano as a strong, dark-roast coffee sweetened with sugar that’s whipped into a foam, called espumita, as it brews, traditionally with no milk added, which Britannica notes may be part of why the drink endures in households where milk was historically scarce.',
+  },
+  {
+    q: 'What is kaffeost and where does it come from?',
+    a: 'Coffee poured over cubes of cheese, traditionally leipäjuusto (a mild, semi-firm cheese). Gastro Obscura traces the tradition to the Sami people across northern Finland, Norway, Sweden and Russia, where it remains a shared, welcoming ritual.',
+  },
+  {
+    q: 'What is a mazagran?',
+    a: 'A cold coffee drink. Barista Magazine traces its roots to French soldiers at the Mazagran outpost in Algeria mixing coffee with cold water and lemon juice, a practice that travelled back to France and later took hold in Portugal.',
+  },
+  {
+    q: 'What is a caffè shakerato?',
+    a: 'Espresso shaken with ice and simple syrup until it forms a frothy head, then strained into a glass. Wikipedia’s sourced entry dates the term in Italian print to 1966, and Barista Magazine notes the drink’s precise origin story is otherwise unknown, despite several competing local claims.',
+  },
+  {
+    q: 'What is a breve, and is it an Italian drink?',
+    a: 'No. Breville’s own explainer is clear that despite the Italian-sounding name, breve originated in the United States: it’s a latte-style drink made with steamed half-and-half instead of milk, for a richer, creamier texture.',
+  },
+  {
+    q: 'What’s the difference between a red eye, black eye and dead eye coffee?',
+    a: 'The number of espresso shots added to a cup of drip coffee. Sprudge defines a red eye as drip coffee with one added shot; additional shots produce a black eye (two shots) or a dead eye (three shots), sometimes called a green eye at chains that use their own name for it.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Guide"
+  schema={[definedTermSetSchema({ name: 'Lesser-known coffee drinks', path: PATH, terms: TERMS }), faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> this is a companion to our <a href="/guides/coffee-drinks-glossary/">main
+      drinks glossary</a> for drinks that don’t fit the core espresso-and-milk family: a Cuban sugar-whipped
+      espresso, a Scandinavian coffee-and-cheese tradition, a French-Algerian cold drink, an Italian shaken espresso,
+      an American cream drink, and the “eye” family that adds espresso shots to drip coffee.
+    </p>
+  </div>
+
+  <p>
+    As with the main glossary, we’ve only included drinks we could trace to a source we trust. One regional variant,
+    the Canadiano, doesn’t have an independent, checkable source behind the version of the story that circulates
+    online, so we’ve left it out rather than repeat an unsourced claim.
+  </p>
+
+  <nav aria-label="Drinks on this page">
+    <ul class="jump">
+      {TERMS.map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}
+    </ul>
+  </nav>
+
+  <h2 id="cafe-cubano">Café cubano</h2>
+  <p>
+    <a href={S.britannica.url}>Encyclopaedia Britannica’s entry on café cubano</a> describes a strong, Italian-style
+    dark roast coffee, sweetened with sugar whipped into a foam called espumita as the espresso brews, traditionally
+    served without milk. Britannica notes a larger-batch version served in several shot-sized servings is called a
+    colada, common at Cuban-American walk-up windows (ventanitas) in Miami.
+  </p>
+
+  <h2 id="kaffeost">Kaffeost</h2>
+  <p>
+    <a href={S.gastroObscura.url}>Gastro Obscura’s entry on kaffeost</a> (“coffee cheese”) describes hot coffee
+    poured over cubes of cheese (traditionally leipäjuusto, made from reindeer or cow’s milk) among the Sami
+    people and other communities across northern Finland, Norway, Sweden and Russia. The softened cheese is eaten
+    from the bottom of the cup once the coffee is drunk.
+  </p>
+
+  <h2 id="mazagran">Mazagran</h2>
+  <p>
+    <a href={S.baristaMazagran.url}>Barista Magazine’s account of mazagran</a> traces the drink to French soldiers at
+    the Mazagran outpost in Algeria, who mixed coffee with cold water and lemon juice as a substitute when hot coffee
+    wasn’t practical. Soldiers brought the drink back to France after the 1837 Treaty of Tafna, where it was briefly
+    fashionable in Parisian cafés before largely disappearing there, only to later take hold in Portugal, where it
+    remains a known cold-coffee order today.
+  </p>
+
+  <h2 id="shakerato">Caffè shakerato</h2>
+  <p>
+    Espresso, shaken hard with ice and simple syrup in a cocktail shaker until it builds a frothy head, then strained
+    into a chilled glass. <a href={S.shakeratoWiki.url}>Wikipedia’s sourced entry</a> notes the Italian term
+    “shakerato” first appeared in print in 1966. <a href={S.baristaShakerato.url}>Barista Magazine</a> reports that
+    the drink’s precise origin is genuinely unknown: several people in Italy claim credit for inventing it, but
+    there’s no single verified account, and that it’s especially popular through the Italian summer.
+  </p>
+
+  <h2 id="breve">Breve (café breve)</h2>
+  <p>
+    <a href={S.breveBreville.url}>Breville’s own explainer</a> is direct about something the Italian-sounding name
+    obscures: a breve is an American drink, not an Italian one. It’s made like a latte but with steamed half-and-half
+    in place of milk, giving a noticeably richer, creamier texture and a slightly sweeter result. In modern café
+    usage, “breve” is also used as a modifier: asking for any milk drink “breve” swaps its milk for half-and-half.
+  </p>
+
+  <h2 id="eye-coffees">Red eye, black eye and dead eye</h2>
+  <p>
+    <a href={S.sprudgeRedEye.url}>Sprudge’s definition</a> of a red eye is simple: a full serving of drip coffee with
+    one espresso shot added directly into the cup. Add a second shot and it becomes a black eye; a third shot makes
+    it a dead eye (some chains, including Starbucks, use the name “green eye” for the three-shot version instead).
+    These are straightforward additions rather than named standards with fixed measures, so treat the shot counts as
+    the defining feature and the exact coffee volume as whatever cup you’re using.
+  </p>
+
+  <p>
+    For the core espresso-and-milk drinks (cappuccino, flat white, latte, long black, Turkish coffee and moka pot
+    coffee), see the <a href="/guides/coffee-drinks-glossary/">main drinks glossary</a>. For how much caffeine any
+    of these add up to, the <a href="/caffeine-calculator/">caffeine calculator</a> does the counting.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.britannica, note: 'café cubano ingredients, espumita, the colada' },
+      { ...S.gastroObscura, note: 'kaffeost tradition and the Sami people' },
+      { ...S.baristaMazagran, note: 'mazagran’s origin in French Algeria and its path to Portugal' },
+      { ...S.shakeratoWiki, note: 'the 1966 first print use of “shakerato”' },
+      { ...S.baristaShakerato, note: 'shakerato’s unverified origin story' },
+      { ...S.breveBreville, note: 'breve’s American (not Italian) origin and half-and-half definition' },
+      { ...S.sprudgeRedEye, note: 'red eye/black eye/dead eye shot counts' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jump a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--white); text-decoration: none; font-weight: 600;
+  }
+</style>

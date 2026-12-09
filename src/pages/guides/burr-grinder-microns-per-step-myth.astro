@@ -1,0 +1,132 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * HCG parity (2026-12-09 pass): a sourced mythbusting piece on manufacturer "microns per step/click"
+ * specs. Deliberately doesn't claim a specific grinder's marketing number is wrong by name -- we
+ * haven't independently measured any grinder's particle size distribution ourselves (see
+ * how-we-test), so the claim here is the general, sourced one: a single micron-per-step figure
+ * can't describe what a burr actually produces, not "brand X lied."
+ */
+const title = 'Why "microns per step" numbers on a grinder spec sheet don’t tell the whole story';
+const description =
+  'A single "microns per step" figure describes one average gap change, not what comes out of the grinder. Burrs produce a spread of particle sizes, not one size, and that spread is the part a spec sheet can’t show.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  mahlkoenig: {
+    label: 'Mahlkönig, “Microns & Grind Consistency: The Science Behind Better Coffee”',
+    url: 'https://www.mahlkoenig.com/blogs/news/microns-grind-consistency',
+  },
+  clive: {
+    label: 'Clive Coffee, “What is Particle Size?”',
+    url: 'https://clivecoffee.com/blogs/learn/what-is-particle-size',
+  },
+  nature: {
+    label: 'Uman et al., “The effect of bean origin and temperature on grinding roasted coffee”, Scientific Reports 6, 24483 (2016)',
+    url: 'https://doi.org/10.1038/srep24483',
+  },
+  coffeereview: {
+    label: 'Coffee Review, “Minding the Grinds: Our Approach to Sampling and Judging Grind Consistency”',
+    url: 'https://www.coffeereview.com/minding-the-grinds-our-approach-to-sampling-and-judging-grind-consistency/',
+  },
+};
+
+const faq = [
+  {
+    q: 'What does "microns per step" mean on a grinder?',
+    a: 'It’s a manufacturer’s stated change in burr gap between one adjustment step and the next, in microns (µm). It describes the mechanism, not the coffee: it doesn’t say what range of particle sizes that step actually produces.',
+  },
+  {
+    q: 'Why can’t one micron figure describe a grind setting?',
+    a: 'Because a burr doesn’t produce particles of one uniform size: it produces a spread, or distribution, of sizes around a target. Clive Coffee’s explainer notes that flat burrs tend toward a single clustered peak (monomodal) while conical burrs typically produce two peaks (bimodal), so even the same setting looks like a different shape of distribution depending on burr geometry.',
+  },
+  {
+    q: 'Is grind size affected by anything other than the burr gap?',
+    a: 'Yes. A 2016 peer-reviewed study in Scientific Reports found that bean temperature changes particle size distribution at a fixed grinder setting: grinding cold beans produced a narrower distribution and smaller mean particle size than grinding at room temperature.',
+  },
+  {
+    q: 'How do professional reviewers actually measure grind consistency?',
+    a: 'With lab equipment, not a spec sheet. Coffee Review has sent ground samples out for laser diffraction particle size analysis at an independent instrument lab, specifically because manufacturer-suggested settings are, in its words, "too vague and often specific to the performance of one machine."',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="caitriona"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> a “microns per step” figure on a spec sheet is a measurement of the burr
+      mechanism, specifically how much the gap between the burrs changes per click, not a measurement of the coffee
+      that comes out. What a grinder actually produces at any setting is a spread of particle sizes, and that spread is shaped
+      by burr geometry, material and even the beans’ own temperature, none of which a single micron figure captures.
+    </p>
+  </div>
+
+  <h2>A grinder doesn’t produce one particle size</h2>
+  <p>
+    <a href={S.mahlkoenig.url}>Mahlkönig’s own explainer on microns and grind consistency</a>, published by a burr
+    grinder manufacturer rather than an outside critic, makes the underlying point plainly: even with everything
+    else right, it warns that “inconsistent particle distribution can throw everything off.” The word doing the work
+    there is <em>distribution</em>. No grinder outputs particles of a single exact
+    size; it outputs a range clustered around a target, and how tight or spread out that range is matters as much as
+    where its centre sits.
+  </p>
+
+  <h2>Flat and conical burrs don’t even produce the same shape of spread</h2>
+  <p>
+    <a href={S.clive.url}>Clive Coffee’s explainer on particle size</a> describes a structural difference between burr
+    types: flat burrs tend to cluster particles around a single size, while conical burrs typically produce
+    “a bi-modal distribution with two distinct particle size peaks.” If two grinders with different burr shapes both
+    advertise, say, “15 µm per step,” that number describes the same mechanical gap change in both, but it says
+    nothing about whether the actual grounds cluster tightly around one size or split across two, which is the
+    difference that shows up in the cup.
+  </p>
+
+  <h2>Even bean temperature moves the distribution</h2>
+  <p>
+    A 2016 study published in <em>Scientific Reports</em>, <a href={S.nature.url}>“The effect of bean origin and
+    temperature on grinding roasted coffee”</a> (Uman, Colonna-Dashwood, Colonna-Dashwood, Perger & Klatt), ground
+    beans from several countries at different temperatures and measured the resulting particle sizes directly. It
+    found particle size distribution was consistent across bean origins and processing methods, but that grinding
+    colder beans produced a narrower distribution and a smaller mean particle size than grinding at room temperature,
+    with the largest shift between room temperature and about −19°C. Same grinder, same setting, same burrs: a
+    different bean temperature still moved the result. That’s a variable no micron-per-step spec can account for,
+    because it isn’t about the grinder at all.
+  </p>
+
+  <h2>How this actually gets measured properly</h2>
+  <p>
+    <a href={S.coffeereview.url}>Coffee Review’s own methodology write-up</a> explains why it sends ground samples to
+    an outside lab for laser diffraction analysis rather than relying on manufacturer specs: as it puts it, those
+    specs are “too vague and often specific to the performance of one machine.” That’s the honest state of the
+    evidence. A spec-sheet number is a rough mechanical description, and an actual particle-size distribution curve
+    is the only way to see what a grinder produces.
+  </p>
+
+  <p>
+    We haven’t run our own laser-diffraction testing on the grinders in our <a href="/grinders/">comparison</a>, so
+    we don’t publish per-grinder micron-per-step claims of our own; our <a href="/grind-size-chart/">grind size
+    chart</a> works from published brew-method ranges instead. See <a href="/how-we-test/">how we test</a> for what
+    we do and don’t independently verify.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.mahlkoenig, note: 'manufacturer framing of particle distribution, not a single micron figure' },
+      { ...S.clive, note: 'monomodal vs bimodal distributions by burr shape' },
+      { ...S.nature, note: 'bean temperature changing particle size distribution at a fixed setting' },
+      { ...S.coffeereview, note: 'why manufacturer settings/specs are an unreliable proxy for measured particle size' },
+    ]}
+  />
+</Article>

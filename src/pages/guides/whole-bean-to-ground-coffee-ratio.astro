@@ -1,0 +1,129 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+
+/**
+ * HCG parity (2026-12-09 pass): a quick weight-first guide built from the site's own existing
+ * ratio data (brew-methods.ts), not new research. The one outside claim (SCA's cupping ratio) is
+ * sourced directly; everything else weighs by grams, the house convention since the coffee ratio
+ * calculator shipped.
+ */
+const title = 'Whole bean to ground coffee ratio: how much to grind per cup';
+const description =
+  'Weigh whole beans before you grind, not ground coffee after: grinding changes volume but not weight. Doses by brew method, from 18 g for espresso to about 60 g per litre for filter.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, Heritage Cupping Standards',
+    url: 'https://www.sca.coffee/heritage-coffee-standards',
+  },
+};
+
+const rows = BREW_METHODS.map((m) => ({ name: m.name, doseG: doseForOneServingG(m), ratio: m.ratio }));
+
+const faq = [
+  {
+    q: 'Should I weigh coffee as whole beans or after grinding?',
+    a: 'Weigh the whole beans before grinding. Weight doesn’t change when you grind (nothing is added or removed), so weighing first and grinding to order gives the same dose as weighing afterward, with none of the mess of weighing fine grounds.',
+  },
+  {
+    q: 'Does grind size change how much a scoop of coffee weighs?',
+    a: 'Yes. Volume measures like scoops and tablespoons are unreliable for this reason. A coarser grind packs more air between particles than a fine grind, so the same scoop holds less coffee by weight when it’s ground coarse than when it’s ground fine, even from the same beans.',
+  },
+  {
+    q: 'What’s a standard coffee-to-water ratio?',
+    a: 'It depends on the brew method (see the table below), but for reference, the Specialty Coffee Association’s cupping standard uses 8.25 g of whole-bean coffee per 150 ml of water, which works out to about 55 g per litre.',
+  },
+  {
+    q: 'How much coffee do I need for a dose, by method?',
+    a: 'From about 18 g for a single espresso shot to roughly 60 g per litre of water for filter brewing. The table on this page gives a typical single-serving dose for each method we cover.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="anya"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> weigh whole beans on a scale before you grind, in grams. Grinding changes a
+      bean’s volume (it takes up more space once it’s in pieces) but not its weight, so there’s no conversion to do
+      between “whole bean weight” and “ground weight”: they’re the same number. The only real question is how much
+      coffee to weigh out per cup, which depends on the brew method.
+    </p>
+  </div>
+
+  <h2>Why weight and not volume</h2>
+  <p>
+    A tablespoon of coarsely ground coffee and a tablespoon of finely ground coffee from the same bag don’t weigh the
+    same: the fine grind packs more particles, and less air, into the same scoop. That’s true whether you’re
+    comparing a tablespoon, a scoop or a whole bag: volume is a moving target because grind size changes how tightly
+    the coffee packs, while weight doesn’t move at all. This is also why pre-ground “scoop” measures on bags of
+    coffee are only ever a rough guide: they assume one specific grind size that your own grinder may not match.
+  </p>
+  <p>
+    Weighing the whole beans before grinding sidesteps all of this. Put the beans on a scale, zero it, grind to your
+    target, and you already know the dose, with no need to weigh sticky, static-prone grounds afterward. For the physics
+    of why grounds cling to the grinder and how to stop it, see
+    <a href="/guides/static-in-grounds/">static in grounds</a>.
+  </p>
+
+  <h2>Doses by brew method</h2>
+  <p>
+    These are the same per-serving figures behind our <a href="/coffee-ratio-calculator/">coffee ratio calculator</a>,
+    laid out here as a quick reference.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Coffee dose by brew method (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Typical single-serving dose</th><th scope="col">Ratio range (water : coffee)</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{Math.round(r.doseG * 10) / 10} g</td>
+            <td>1 : {r.ratio.min}–{r.ratio.max} (typically 1 : {r.ratio.default})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For a full breakdown including water temperature and brew time, see the
+    <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> and the <a href="/grind-size-chart/">grind size
+    chart</a>.
+  </p>
+
+  <h2>A published reference point</h2>
+  <p>
+    Where a published standard exists, it’s worth knowing: the <a href={S.sca.url}>Specialty Coffee Association’s
+    Heritage Cupping Standards</a> set cupping coffee at 8.25 g of whole-bean coffee (± 0.25 g) per 5.07 fl oz (150 ml)
+    of water, about 55 g per litre, or roughly 1.63 g per fluid ounce. Cupping is a standardised tasting method
+    rather than a brewing recommendation for a cup at home, but it’s a useful, independently published anchor point
+    if you want to sanity-check your own ratio.
+  </p>
+
+  <h2>If you don’t own a scale yet</h2>
+  <p>
+    A kitchen or coffee scale accurate to 0.1 g removes the single biggest source of inconsistency between cups.
+    Until you have one, a loose rule of thumb is roughly 6.5 g of ground coffee per level tablespoon, but that figure
+    shifts with grind size and bean density exactly as described above, so treat it as a starting point, not a
+    substitute for weighing. Our <a href="/bean-weight-to-volume-calculator/">bean weight to volume calculator</a>
+    breaks this down further by roast level.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.sca, note: 'the 8.25 g per 150 ml cupping ratio' },
+    ]}
+  />
+</Article>

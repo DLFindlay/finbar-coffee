@@ -1,0 +1,133 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+/**
+ * HCG parity (2026-12-09 pass): one deeper guide covering grind, water temperature, tamping and
+ * induction compatibility together, rather than four thin pages. Sourced to Bialetti's and
+ * Alessi's own sites, the same allowlisted manufacturers as the rest of the moka cluster
+ * (docs/STRATEGY.md, "moka cluster and drinks glossary" decision log).
+ */
+const title = 'Moka pot grind size, water temperature, tamping and induction stoves';
+const description =
+  'What Bialetti’s and Alessi’s own instructions actually say: grind coarser than espresso, start with room-temperature water, never tamp, and check before you put an aluminium moka pot on an induction hob.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  bialettiHow: {
+    label: 'Bialetti, “How the Moka works: lift the lid and discover all its secrets”',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works',
+  },
+  alessi: {
+    label: 'Alessi, “Design icons for your coffee ritual”',
+    url: 'https://alessi.com/blogs/news/design-icons-for-your-coffee-ritual',
+  },
+};
+
+const sizesLive = isLive('/guides/moka-pot-sizes/');
+const mokaHowLive = isLive('/guides/how-a-moka-pot-works/');
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const comparedLive = isLive('/guides/moka-pots-compared/');
+
+const faq = [
+  {
+    q: 'What grind size should I use for a moka pot?',
+    a: 'Coarser than espresso. Bialetti’s own guide to how the moka works says coffee for the moka is "a coarser grind" than for an espresso machine, and that a grind made specifically for the moka gives a fuller-bodied, creamier result.',
+  },
+  {
+    q: 'Should the water in a moka pot be hot or cold when you start?',
+    a: 'Room temperature, per Bialetti’s own instructions, which link that starting temperature to a "regular, gradual and optimal extraction" as the pot heats on the stove.',
+  },
+  {
+    q: 'Should you tamp (press down) the coffee in a moka pot?',
+    a: 'No. Alessi’s own guide is direct: "Never press it. Just fill the filter gently and level the grounds with a light shake if needed." It adds that pressing compacts the grounds, slows extraction and can cause bitter flavours.',
+  },
+  {
+    q: 'Can you use a moka pot on an induction hob?',
+    a: 'Only a moka pot made for it. A classic aluminium Moka Express isn’t induction-compatible because aluminium isn’t magnetic; Bialetti sells a dedicated "Moka Induction" line with a stainless-steel base for that, and Alessi offers induction-compatible designs alongside pots explicitly listed as not suitable for induction. Check the specific model, not the brand.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="chris"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> grind coarser than espresso, start with room-temperature water, never press
+      the grounds down, and only put a moka pot on induction if it’s specifically built for it. All four points come
+      straight from Bialetti’s and Alessi’s own instructions, not from general internet consensus.
+    </p>
+  </div>
+
+  <h2>Grind size</h2>
+  <p>
+    <a href={S.bialettiHow.url}>Bialetti’s own explainer of how the moka works</a> is specific on this point:
+    “Unlike for espresso machines, coffee for the Moka is a coarser grind.” It also notes that coffee ground
+    specifically for the moka, rather than reused espresso grind, yields a fuller-bodied, creamier cup. In
+    practice that lands between a fine espresso grind and a medium filter grind: fine enough to resist water easily,
+    coarse enough that it doesn’t choke the basket and over-extract.
+    {mokaHowLive && (
+      <> Our <a href="/guides/how-a-moka-pot-works/">how a moka pot works</a> guide covers the pressure and physics
+      behind why that matters.</>
+    )}
+  </p>
+
+  <h2>Water temperature</h2>
+  <p>
+    Bialetti’s instructions also specify the water you put in the bottom chamber: it “must be at room temperature,”
+    which the company links directly to “a regular, gradual and optimal extraction” as the pot heats on the stove.
+    Starting with boiling water is a common shortcut some people use to cut brew time, but it’s a deviation from the
+    manufacturer’s own guidance, not confirmation from Bialetti that it works as well.
+  </p>
+
+  <h2>Tamping: don’t</h2>
+  <p>
+    <a href={S.alessi.url}>Alessi’s own guide to the moka ritual</a> answers this one plainly: “Never press it. Just
+    fill the filter gently and level the grounds with a light shake if needed. Pressing compacts the coffee, slows
+    extraction, and can cause bitter flavours.” That’s consistent with Bialetti’s general advice elsewhere not to
+    press the grounds: both manufacturers of the two best-known moka brands agree on this specific point, which is
+    rarer than it sounds for two competing companies.
+  </p>
+
+  <h2>Induction hobs: check the specific pot</h2>
+  <p>
+    A classic aluminium Moka Express isn’t induction-compatible, because aluminium isn’t ferromagnetic and doesn’t
+    respond to an induction field. That’s why induction-specific moka pots exist as their own product line:
+    Bialetti’s “Moka Induction” range uses a stainless-steel base bonded to an aluminium interior specifically so it
+    works on induction, and Alessi sells some moka designs built for induction and others explicitly marked as not
+    suitable for it. The deciding factor is the individual pot’s own spec, not the brand name, so check before buying
+    if your hob is induction.
+    {sizesLive && (
+      <> See <a href="/guides/moka-pot-sizes/">moka pot sizes</a> for how “4-cup” and “6-cup” translate to actual
+      volume once you’ve picked a compatible pot.</>
+    )}
+    {comparedLive && (
+      <> <a href="/guides/moka-pots-compared/">Moka pots compared</a> lines up Bialetti and Alessi models spec by
+      spec.</>
+    )}
+  </p>
+
+  {gasketsLive && (
+    <p>
+      None of this fixes a worn gasket or a sputtering, hissing brew: for that, see
+      <a href="/guides/moka-pot-gaskets/">moka pot gaskets</a>.
+    </p>
+  )}
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.bialettiHow, note: 'grind coarser than espresso, room-temperature starting water' },
+      { ...S.alessi, note: 'never press/tamp the grounds' },
+    ]}
+  />
+</Article>

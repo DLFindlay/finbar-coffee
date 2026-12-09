@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import SaveSetup from '../components/SaveSetup.svelte';
+import EmailCapture from '../components/EmailCapture.svelte';
+import { CAPTURE_FORM_ID } from '../lib/email-capture';
+import BeanWeightToVolume from '../components/BeanWeightToVolume.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import Sources from '../components/Sources.astro';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const path = '/bean-weight-to-volume-calculator/';
+const title = 'Bean weight to volume calculator';
+const description =
+  'Convert a weight of whole-bean or ground coffee into the volume it takes up (cups, tablespoons, mL), from published bulk-density figures rather than a guess.';
+const CHECKED = '2026-12-09';
+
+const faq = [
+  {
+    q: 'How many cups of coffee beans is 340 g?',
+    a: 'It depends on whether the beans are whole or ground, and on the roast if ground. At a medium-roast ground density of about 0.33 g/mL, 340 g of ground coffee is roughly 1.4 US cups. Whole beans pack denser, so the same 340 g takes up a bit less volume: our calculator shows a range rather than one exact figure, because we could not find a single isolated whole-bean density figure in the research.',
+  },
+  {
+    q: 'Does a cup of whole beans weigh the same as a cup of ground coffee?',
+    a: 'No. A peer-reviewed study of roasted coffee (Corrêa et al. 2016) found whole beans pack denser than ground coffee of any grind size, so a cup of whole beans generally weighs a bit more than a cup of the same coffee ground.',
+  },
+  {
+    q: 'Does roast level change how much space coffee takes up?',
+    a: 'Yes, for ground coffee. A 2019 study (Nakilcioğlu-Taş & Ötleş) measured ground roasted Arabica at about 0.39 g/mL for a light roast, 0.33 g/mL for medium and 0.28 g/mL for dark, so a dark roast takes up noticeably more volume per gram than a light roast.',
+  },
+  {
+    q: 'Why does the whole-bean result show a range instead of one number?',
+    a: 'Because that is what the evidence supports. The one peer-reviewed source we found that measured whole-bean bulk density did so alongside ground coffee, reporting a combined 300–410 kg/m³ span rather than an isolated whole-bean figure. We would rather show a sourced range than invent a precise number nobody has actually measured.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee bean weight to volume calculator', path, description, [
+      'Converts weight to volume for whole-bean or ground coffee',
+      'Ground-coffee density adjusts by roast level',
+      'Whole-bean result shown as a sourced range, not false precision',
+      'US customary and metric units',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} />
+    <p class="lede">Enter a weight of beans and see the volume it takes up, or the other way around.</p>
+
+    <BeanWeightToVolume client:load />
+
+    <SaveSetup client:idle tool="bean-weight-to-volume" />
+    {CAPTURE_FORM_ID && (
+      <EmailCapture
+        client:visible
+        formId={CAPTURE_FORM_ID}
+        list="updates"
+        source="bean-weight-to-volume"
+        heading="Get new guides and grinder reviews"
+        blurb="An occasional email when we publish something new. No spam, and nothing about you is shared."
+      />
+    )}
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> volume = weight ÷ density. Ground coffee runs about 0.28–0.39 g per mL
+          depending on roast, and whole beans pack a bit denser than ground coffee of any grind size.
+        </p>
+      </div>
+
+      <h2>Why this isn't a single fixed number</h2>
+      <p>
+        Volume measurements of coffee are notoriously inexact, because how tightly beans or grounds pack depends on
+        roast level, bean size and how the container was filled. Rather than publish one all-purpose "1 cup = X grams"
+        figure the way a lot of coffee sites do, this tool uses the actual measured densities from two peer-reviewed
+        studies and is explicit about where the data runs out.
+      </p>
+      <p>
+        For ground coffee, density is driven mainly by roast level: a longer roast drives off more moisture and
+        expands the bean's internal structure, so darker-roasted grounds are less dense and take up more volume per
+        gram. That's the figure this calculator uses when you switch to "Ground" and pick a roast.
+      </p>
+      <p>
+        For whole beans, the honest answer is that we haven't found a study that isolates a precise whole-bean density
+        on its own: the one that measured it did so alongside ground coffee and reported a combined range. We show
+        that range rather than make up a single number.
+      </p>
+
+      <h2>Converting without a scale</h2>
+      <p>
+        If you don't own a scale, a level US tablespoon of ground coffee holds roughly 6.5 g, a figure that traces
+        back to the scoop size coffee makers were historically calibrated to (<a
+          href="https://coffeegeek.com/techniques/one-to-fourteen/"
+        >CoffeeGeek, "One to Fourteen"</a
+        >). That's one measure you can check against a kitchen scale yourself; our <a
+          href="/guides/whole-bean-to-ground-coffee-ratio/">whole bean to ground coffee ratio guide</a
+        > has dose-by-brew-method figures that build on it.
+      </p>
+
+      <Faq items={faq} />
+      <Sources
+        items={[
+          {
+            label: 'Nakilcioğlu-Taş, E. & Ötleş, S., "Influence of roasting temperature and time on the content of bioactive compounds and physical properties of coffee", An. Acad. Bras. Ciênc. 91(2), 2019',
+            url: 'https://doi.org/10.1590/0001-3765201920180191',
+            note: 'Ground roasted Arabica bulk density by roast level: light ≈0.39 g/mL, medium ≈0.33 g/mL, dark ≈0.28 g/mL.',
+          },
+          {
+            label: 'Corrêa, P.C. et al., "Physical-mechanical properties of coffee during the roasting process", Rev. Bras. Eng. Agríc. Ambient. 20(7), 2016',
+            url: 'https://doi.org/10.1590/1807-1929/agriambi.v20n7p666-671',
+            note: 'Found whole roasted beans pack denser than ground coffee of any tested grind size; combined whole-and-ground range 300–410 kg/m³.',
+          },
+          {
+            label: 'CoffeeGeek, "One to Fourteen"',
+            url: 'https://coffeegeek.com/techniques/one-to-fourteen/',
+            note: 'A level tablespoon of ground coffee holds about 6.5 g (±5%), based on the historical Braun scoop standard.',
+          },
+        ]}
+        checked={CHECKED}
+      />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path={path} />
+  </div>
+</Base>

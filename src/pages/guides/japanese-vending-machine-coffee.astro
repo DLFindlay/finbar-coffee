@@ -1,0 +1,111 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Coffee curiosities, part 2 (see docs/STRATEGY.md "Additional Content Pillars" and the
+ * 2026-12-09 Honest Coffee Guide page-parity pass). Sourced to UCC's own company history, a
+ * Nippon.com feature and Guinness World Records' listing, rather than to a competitor's framing.
+ */
+const title = 'Why Japan has hot and cold coffee in vending machines';
+const description =
+  'UCC Ueshima Coffee launched the world’s first canned coffee in 1969, solving one coffee-loving founder’s problem. Fifty-plus years on it’s sold more than 15 billion cans.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  ucc: {
+    label: 'UCC Ueshima Coffee Co., “History / Company information”',
+    url: 'https://www.ucc.co.jp/eng/company/history/',
+  },
+  nippon: {
+    label: 'Nippon.com, “Canned Coffee”',
+    url: 'https://www.nippon.com/en/articles/-/19504',
+  },
+  pdg: {
+    label: 'Perfect Daily Grind, “Where Did Canned Coffee Come From?”',
+    url: 'https://perfectdailygrind.com/2023/02/where-did-canned-coffee-come-from/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Who invented canned coffee?',
+    a: 'UCC Ueshima Coffee, a Kobe-based coffee company. Its founder, Tadao Ueshima, developed and launched UCC Coffee with Milk in April 1969, the first mass-produced canned coffee, according to the company’s own history page.',
+  },
+  {
+    q: 'Why did UCC make canned coffee?',
+    a: 'Nippon.com’s feature on canned coffee credits the idea to Ueshima wanting coffee he could drink anywhere, without a cup or a café: the same convenience problem vending machines later solved at scale.',
+  },
+  {
+    q: 'Can Japanese vending machines serve both hot and cold coffee?',
+    a: 'Yes. Vending machines built to dispense canned drinks either heated or chilled are common in Japan, which is part of why canned coffee sells year-round there rather than only as a summer drink.',
+  },
+  {
+    q: 'How successful has canned coffee been in Japan?',
+    a: 'UCC Coffee with Milk alone has sold more than 15 billion cans since its 1969 launch, per a Guinness World Records title (longest-selling ready-to-drink canned coffee brand) reported by trade site Perfect Daily Grind.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee curiosities"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> UCC Ueshima Coffee, a Kobe coffee company, launched the world’s first canned
+      coffee (UCC Coffee with Milk) in April 1969. It sold through Japan’s vending-machine network, which (unlike
+      most other countries’) is built to dispense drinks hot or cold from the same machine, and that pairing is why
+      canned coffee became a year-round, nationwide habit rather than a summer novelty.
+    </p>
+  </div>
+
+  <h2>One coffee-loving founder’s problem</h2>
+  <p>
+    According to <a href={S.ucc.url}>UCC Ueshima Coffee’s own company history</a>, the business started in 1933 as a
+    Kobe shop importing goods like butter and jam, run by Tadao Ueshima, who later moved into coffee roasting and
+    wholesale. By the late 1960s he wanted a way to drink coffee away from a cup or a café, and <a href={S.nippon.url}>Nippon.com’s
+    feature on canned coffee</a> frames the result as exactly that: coffee that could be “easily enjoyed anywhere.”
+    UCC launched UCC Coffee with Milk in April 1969, the first commercially mass-produced canned coffee.
+  </p>
+
+  <h2>Hot <em>and</em> cold, from the same machine</h2>
+  <p>
+    Canned drinks and vending machines were already established separately, but Japan built machines that can hold
+    and dispense cans heated as well as chilled, often from the same unit, switching with the seasons. That matters
+    for a drink like coffee, which most markets treat as either a hot café order or a cold bottled one: in Japan,
+    canned coffee moved between both without the product itself changing, which helped it become a year-round
+    purchase rather than a summer-only one.
+  </p>
+
+  <h2>How big did it get?</h2>
+  <p>
+    According to <a href={S.pdg.url}>coffee trade site Perfect Daily Grind</a>, Guinness World Records recognised
+    UCC Coffee with Milk as the longest-selling ready-to-drink canned coffee brand in 2018, with more than 15 billion
+    cans sold since that 1969 launch. Other Japanese
+    brands followed and expanded the category further (Pokka, Boss, Georgia and others are now familiar names on
+    vending-machine rows across the country), but UCC’s 1969 can is the one both the company’s own history and
+    outside coverage point to as the start of it.
+  </p>
+
+  <p>
+    None of this changes how to actually brew a cup at home: for that, our
+    <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> and <a href="/grind-size-chart/">grind size
+    chart</a> are the practical starting points.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.ucc, note: 'company founding, Tadao Ueshima, the 1969 launch of UCC Coffee with Milk' },
+      { ...S.nippon, note: 'the motivation behind canned coffee, and canned coffee sold hot or cold' },
+      { ...S.pdg, note: 'the 15 billion+ cans sold and 2018 Guinness World Records title' },
+    ]}
+  />
+</Article>

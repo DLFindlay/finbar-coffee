@@ -1770,3 +1770,50 @@ direct Finbar equivalents already live.
 Staggered per the anti-batch-publishing principle and the variety rule (no 3 of the same page type
 in a row): tools, guides and curiosities pieces are interleaved across the run, same pattern as
 every prior batch in this doc.
+
+## Built: all 9 page-parity pages from the pass above (2026-12-09, later the same day)
+
+Built and scheduled every page reserved in the pass above. All nine carry their `STAGE` date as
+`published`/`modified`/`live` and a `PAGES` entry with `related` cross-links; `npm run build`,
+`npx astro check`, `check-links`, `check-copy` and `check-mobile` all pass clean.
+
+- **`/bean-weight-to-volume-calculator/`** (tool, no hero per the AI-image policy) — converts a
+  weight of whole-bean or ground coffee to volume. Ground-coffee density by roast level is sourced
+  to Nakilcioğlu-Taş & Ötleş 2019 (*An. Acad. Bras. Ciênc.*, DOI 10.1590/0001-3765201920180191:
+  light ≈0.39, medium ≈0.33, dark ≈0.28 g/mL). Whole-bean density is deliberately shown as a range,
+  not a false-precision single figure, because the one peer-reviewed source found that measured it
+  (Corrêa et al. 2016, DOI 10.1590/1807-1929/agriambi.v20n7p666-671) reported whole beans denser
+  than ground but only as a combined 300–410 kg/m³ span, not an isolated whole-bean number. This is
+  the originality angle HCG's own blocker note called for: a sourced figure instead of a guess.
+- **`/burr-finder/`** (tool, no hero) — filters `grinders.json` by `burr_type`/`burr_size_mm` with a
+  tolerance control, grouping grinders that share a burr spec. States plainly, in the UI and the
+  prose, that size/type matching doesn't confirm physical mount compatibility (bolt pattern, drive
+  shaft, carrier shape) — none of which the dataset tracks.
+- **`/guides/what-is-a-burr-grinder/`** — standalone beginner explainer, sourced to Seattle Coffee
+  Gear and America's Test Kitchen.
+- **`/guides/burr-grinder-microns-per-step-myth/`** — sourced mythbusting piece (Mahlkönig's own
+  explainer, Clive Coffee, a 2016 Scientific Reports study on bean temperature and particle size,
+  Coffee Review's lab methodology). Names no specific grinder's marketing number as wrong; makes the
+  general, sourced case that one micron figure can't describe a distribution.
+- **`/guides/moka-pot-grind-temperature-tamping/`** — one deeper guide replacing HCG's four thin
+  pages (grind, temperature, tamping, induction), sourced to Bialetti's and Alessi's own
+  instructions.
+- **`/guides/whole-bean-to-ground-coffee-ratio/`** — quick guide built from `brew-methods.ts`'s own
+  dose data plus the SCA's published cupping ratio; cross-links the new bean weight to volume
+  calculator.
+- **`/guides/japanese-vending-machine-coffee/`** and **`/guides/is-coffee-a-fruit/`** — Coffee
+  curiosities parts 2 and 3, sourced to UCC's own company history / Nippon.com / Perfect Daily Grind,
+  and Britannica / the SCA's botany guide respectively.
+- **`/guides/lesser-known-coffee-drinks/`** — companion cluster page to the main drinks glossary
+  (café cubano, kaffeost, mazagran, shakerato, breve, the red/black/dead eye family), each sourced
+  individually. Canadiano researched and explicitly left out for lack of an independent source, same
+  discipline as the main glossary.
+
+**Fixed along the way:** an initial draft of all 9 pages used em dashes throughout prose, caught by
+`check-copy` after the first build — all replaced with commas, colons or parentheses per
+`STYLE.md`. The myth article's Mahlkönig/Clive Coffee/Coffee Review quotes were also cut down to
+one quote per source, 15 words or under, after a second pass caught they'd drifted over the
+copyright quote limits during drafting. Also caught and fixed a copy-paste self-reference in
+`whole-bean-to-ground-coffee-ratio`'s own `related` array, and a reversed density claim in
+`BeanWeightToVolume.svelte`'s UI copy (said grounds get "denser" as roast darkens; the sourced
+figures show the opposite, darker roast is *less* dense, which is why it takes up more volume).

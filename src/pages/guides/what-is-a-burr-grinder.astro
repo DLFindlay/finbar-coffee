@@ -1,0 +1,112 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * HCG parity (2026-12-09 pass): a standalone beginner explainer. Distinct from
+ * /guides/coffee-extraction-terms/ (glossary entry) and /guides/best-coffee-grinders/ (buying
+ * roundup) -- this is the "what is one and why does it matter" page those two assume you've read.
+ */
+const title = 'What is a burr grinder?';
+const description =
+  'A burr grinder crushes coffee between two abrasive surfaces set a fixed distance apart, instead of chopping it with a spinning blade. That fixed gap is what makes the grind size repeatable.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, “Burr Grinder vs. Blade Grinder: Why It Matters”',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/burr-grinder-vs-blade-grinder',
+  },
+  atk: {
+    label: 'America’s Test Kitchen, burr coffee grinder reviews',
+    url: 'https://www.americastestkitchen.com/equipment-reviews/1926-burr-grinders',
+  },
+};
+
+const faq = [
+  {
+    q: 'What is a burr grinder, simply?',
+    a: 'A coffee grinder that crushes beans between two burrs (ridged or serrated discs or cones) set a fixed distance apart. Coffee only passes through once it’s small enough to fit the gap, so every particle that comes out is close to the same size.',
+  },
+  {
+    q: 'What’s the difference between a burr grinder and a blade grinder?',
+    a: 'A blade grinder has a single spinning blade that chops beans for as long as it runs, with no fixed gap controlling the result: some pieces end up fine, some coarse, however long you run it. A burr grinder’s fixed gap means the particle size is set by the gap itself, not by timing, which is what makes it repeatable.',
+  },
+  {
+    q: 'Why does grind consistency actually matter?',
+    a: 'Uneven particle sizes extract at different rates in the same brew time: fine particles over-extract and taste bitter while coarse ones under-extract and taste sour or weak, in the same cup at the same time. A burr grinder’s narrower size range means more of the grounds extract at roughly the same rate.',
+  },
+  {
+    q: 'Are all burr grinders the same?',
+    a: 'No. Burr shape (conical or flat), burr size, material and adjustment mechanism all vary. See conical vs flat burrs and stepped vs stepless grinders for how those differences play out.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="kevin"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> a burr grinder crushes coffee between two abrasive surfaces, called burrs, set
+      a fixed distance apart, rather than chopping it with a spinning blade. Coffee only exits once a particle is
+      small enough to pass through that gap, so every particle that comes out is roughly the same size. Change the
+      gap, and you change the grind size: that’s the whole idea.
+    </p>
+  </div>
+
+  <h2>How a burr grinder actually works</h2>
+  <p>
+    Inside a burr grinder, beans drop between two burrs, either a cone inside a ring (conical burrs) or two flat
+    discs facing each other (flat burrs), both covered in small ridges or teeth. The burrs sit a set distance apart,
+    and that distance is the grind setting: wider for coarse grinds like French press, narrower for fine grinds like
+    espresso. As the burrs turn, beans get caught, cut down and pushed toward the gap, and only particles small
+    enough to pass through the gap make it out the other side.
+  </p>
+  <p>
+    That’s the mechanical difference from a blade grinder, which uses a single fast-spinning blade with no gap at
+    all: it just keeps chopping whatever’s still large enough to be hit. Seattle Coffee Gear describes the result as
+    “adjusting a moving target”: run it a bit longer and the grind gets finer on average, but with no control over
+    how evenly sized the pieces are.
+  </p>
+
+  <h2>Why the fixed gap matters for taste</h2>
+  <p>
+    Coffee extracts by surface area and time: smaller particles have more surface area and extract faster, larger
+    particles extract slower. If a brew has both very fine and very coarse particles sitting in the water at the same
+    time, the fine ones can already be over-extracted (tasting bitter) while the coarse ones are still
+    under-extracted (tasting sour or thin), in the same cup. <a href={S.atk.url}>America’s Test Kitchen’s burr
+    grinder reviews</a> make grind consistency itself the headline test, precisely because a narrower particle-size
+    range is what lets everything in the cup extract at closer to the same rate.
+  </p>
+
+  <h2>What a burr grinder won’t tell you</h2>
+  <p>
+    A burr grinder gets you a repeatable, adjustable grind setting. It doesn’t by itself guarantee two different
+    grinders produce the exact same particle size at “setting 12,” and manufacturer-stated micron figures per click
+    or step are often optimistic. See <a href="/guides/burr-grinder-microns-per-step-myth/">why “microns per step”
+    numbers are usually wrong</a> for why, and <a href="/guides/conical-vs-flat-burrs/">conical vs flat burrs</a> and
+    <a href="/guides/stepped-vs-stepless-grinders/">stepped vs stepless grinders</a> for how burr shape and
+    adjustment type change what you actually get.
+  </p>
+
+  <p>
+    To match a grind setting to a brew method once you have a burr grinder, start with the
+    <a href="/grind-size-chart/">grind size chart</a>.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'the fixed-gap mechanism and the blade-grinder comparison' },
+      { ...S.atk, note: 'grind consistency as the determining factor in grinder quality' },
+    ]}
+  />
+</Article>

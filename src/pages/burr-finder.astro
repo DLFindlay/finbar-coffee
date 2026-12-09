@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import BurrFinder from '../components/BurrFinder.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import { grinders, datasetModified, displayName } from '../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../lib/pages';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const path = '/burr-finder/';
+const title = 'Burr finder: match a burr type and size across our grinder comparison';
+const description = `Filter our dataset of ${grinders.length} grinders by burr type and size to see which models share a burr spec: useful when a burr set is worn out and you're pricing a replacement.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  price_usd: g.price_usd,
+}));
+
+const faq = [
+  {
+    q: 'Does matching burr size mean a burr set will fit my grinder?',
+    a: 'Not on its own. Burr diameter and type (conical or flat) are a starting point, but the bolt pattern, drive shaft shape and burr carrier also have to match, and none of those are in our dataset. Always check against the manufacturer’s own listed replacement part before buying.',
+  },
+  {
+    q: 'What’s the difference between conical and flat burrs?',
+    a: 'Conical burrs are cone-shaped and nest one inside the other; flat burrs are two parallel discs facing each other. Our conical vs flat burrs guide covers how that affects grind, retention and cost.',
+  },
+  {
+    q: 'Why are some sizes more common than others?',
+    a: 'Burr manufacturers supply a limited set of standard diameters, and grinder makers design around whichever one fits their price point and gearing, so models cluster around a handful of common sizes rather than spreading evenly.',
+  },
+  {
+    q: 'How often do burrs need replacing?',
+    a: 'It depends heavily on burr material and how much you grind: see our burr replacement timing guide for the ranges manufacturers publish.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee burr finder', path, description, [
+      'Filter grinders by burr type and size, with a size tolerance',
+      'Groups matching grinders together',
+      'Links through to each grinder’s own page',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} />
+    <p class="lede">Pick a burr type and size to see which grinders in our comparison share it.</p>
+
+    <BurrFinder grinders={data} liveIds={LIVE_GRINDER_IDS} />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> this tool only checks burr type and diameter against our dataset. A shared
+          size doesn’t guarantee a burr set physically fits another grinder: always confirm against the
+          maker’s own replacement part.
+        </p>
+      </div>
+
+      <h2>Why burr size alone isn't enough</h2>
+      <p>
+        Two grinders can use an identically sized burr and still not share a compatible replacement part. The burr
+        has to seat on the right carrier, line up with the right bolt pattern, and turn on a drive shaft of the right
+        shape, and manufacturers don't publish all of that in a form this dataset can check automatically. Treat a
+        match here as a reason to go check the manufacturer's part number, not as a confirmed fit.
+      </p>
+      <p>
+        For background on what burr type and size actually change about your grind, see <a
+          href="/guides/what-is-a-burr-grinder/">what is a burr grinder</a
+        > and <a href="/guides/conical-vs-flat-burrs/">conical vs flat burrs</a>. If you're trying to work out whether
+        it's time to replace burrs at all, our <a href="/guides/burr-replacement-timing/">burr replacement timing guide</a>
+        covers the ranges manufacturers publish.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path={path} />
+  </div>
+</Base>
