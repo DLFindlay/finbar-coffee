@@ -1817,3 +1817,75 @@ copyright quote limits during drafting. Also caught and fixed a copy-paste self-
 `whole-bean-to-ground-coffee-ratio`'s own `related` array, and a reversed density claim in
 `BeanWeightToVolume.svelte`'s UI copy (said grounds get "denser" as roast darkens; the sourced
 figures show the opposite, darker roast is *less* dense, which is why it takes up more volume).
+
+## Gap check against competitors beyond HCG (2026-12-09)
+
+The page-parity pass above only checked Honest Coffee Guide. Went back through the rest of the
+Tier 1 set from Competitor Landscape (above) — Home Grounds, Coffee Chronicler, Miss Vickie,
+Beeancoffee, BaristaLife.co, plus a quick pass on CoffeeGeek/Whole Latte Love/Seattle Coffee Gear —
+specifically hunting for a tool or page *type* none of our own pages already cover. Live-researched
+(web search/fetch, Dec 2026), not from memory.
+
+**Checked first and already covered, so not a gap:** Beeancoffee's whole product is a "convert a
+setting from Grinder A to Grinder B" tool (and a paid mobile app built around exactly that, with
+hundreds of programmatic `{grinder}-to-{grinder}-converter` pages). Home Grounds has its own
+"grinder settings converter" nav item too. Both looked like the headline finding until a check of
+our own `/grind-size-chart/` showed we already ship this — `GrindConverter.svelte` picks a grinder
+and a position in its range, converts to microns, and matches every other grinder in the dataset at
+the equivalent position, which covers the same job as a pairwise A-to-B picker without needing one
+page per grinder pair. Home Grounds' "grinder burr finder" is likewise already our `/burr-finder/`.
+Logging both here so a future pass doesn't re-propose them having forgotten this check happened.
+
+**Real gaps found, prioritized cheap-from-existing-data first:**
+
+1. **Moka pot ratio calculator** (Miss Vickie has a dedicated one: dose/water/yield/cup-count/grind
+   correction from a basket-size preset). We have the moka guides cluster and a general ratio
+   calculator, but no moka-specific interactive tool. Cheap: `brew-methods.ts` already has a moka
+   entry; needs basket-size presets (1/3/6/9/12-cup) added as data, not new research.
+2. **Descale schedule generator** (BaristaLife: "your water + your machine = your dates"). We
+   already have `water-hardness-by-state.ts` and `descale-by-water-hardness.astro` as a guide —
+   this is the same dataset turned interactive: pick a state/hardness band + a last-descaled date,
+   get a recommended next date. Zero new research.
+3. **Caffeine curfew calculator** (BaristaLife: "your personal last-call time"). Same half-life math
+   as `/caffeine-half-life-calculator/`, just run in reverse (target bedtime → latest safe cup) —
+   a new framing/UI on data we already have, not new research.
+4. **Freezing coffee** guide (Coffee Chronicler has a dedicated page; we only have the 15-15-15
+   freshness rule, which doesn't cover freezing specifically). Needs real sourcing — there's
+   published research on freezing and bean/ground staling (worth checking for a peer-reviewed or
+   SCA-adjacent source before writing, same discipline as the rest of the freshness content) — but
+   it's a natural, citable companion to `coffee-freshness-15-15-15-rule`.
+5. **Espresso troubleshooter as an interactive tool**, not just the existing guide (BaristaLife's
+   version: pick a symptom — sour, bitter, weak, channeling, no crema — get a diagnosis in seconds).
+   We already have the sourced content in `/guides/espresso-troubleshooting/`; this is a UI pass
+   turning that content into a symptom-picker, not new research.
+6. **Coffee gift finder** (BaristaLife: four questions, one gift recommendation). Novel, no direct
+   HCG/Finbar equivalent, cheap to build (a short decision tree over `grinders.json` price bands
+   plus a small hand-written set of non-grinder gift ideas), good shareability angle for Nov/Dec
+   seasonal traffic next year.
+7. **Repair-or-replace calculator** (BaristaLife: honest math on a broken machine). Workable from
+   `grinders.json`'s own `price_usd` field (replacement cost) plus a small table of typical repair
+   costs by fault type; lower priority than 1-6, no existing dataset for the repair-cost side yet.
+8. **Dial-in shot logbook** (BaristaLife's "daily driver," browser-local shot log with per-shot
+   advice). Matches the site's own "bookmark and return to" goal from Site Intention above, but it's
+   a genuinely bigger build (persistent local storage, a log UI, trend view) — flagging as a
+   larger future project, not a quick page.
+
+**Looked at and deliberately not pursuing (scope/cost don't justify it yet):** Home Grounds' bean
+buying-guide vertical (light/dark/decaf/low-acid/organic roast guides, subscription roundups) — a
+different business (bean retailer content), not the tool-first wedge this site is built around.
+BaristaLife's "Machine Match Quiz" (full espresso-machine buying advisor) — would need its own
+machine dataset alongside `grinders.json`, a bigger scope call than a page addition. CoffeeGeek,
+Whole Latte Love and Seattle Coffee Gear turned up nothing beyond what the original Competitor
+Landscape pass already logged (newsletter, site search, "How We Test" page — all already on the
+pre-launch checklist above); they're review/retailer sites, not tool-format competitors.
+
+**Staged, not yet built** (same "reserve the date, build later" pattern as the HCG pass):
+
+```
+mokaRatioCalculator: '2027-03-25',     // gap-check: moka-specific ratio tool, zero new research
+descaleGenerator: '2027-03-29',        // gap-check: interactive version of existing water-hardness data
+caffeineCurfewCalculator: '2027-04-01',// gap-check: half-life math run in reverse, zero new research
+freezingCoffee: '2027-04-05',          // gap-check: needs a real source check before writing
+espressoTroubleshooterTool: '2027-04-08', // gap-check: UI pass on existing guide content
+coffeeGiftFinder: '2027-04-12',        // gap-check: novel, seasonal-traffic angle
+```

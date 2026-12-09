@@ -117,6 +117,19 @@ export const STAGE = {
   curiosities2: '2027-03-15', // Coffee curiosities, part 2: Japanese vending machine coffee
   curiosities3: '2027-03-18', // Coffee curiosities, part 3: is coffee a fruit?
   coffeeDrinkVariants: '2027-03-22', // HCG parity: ONE sourced cluster page for cafe cubano/kaffeost/canadiano/mazagran/shakerato/eye variants — research-gated, same rule as the main glossary: no source, no entry
+
+  // Gap check against competitors beyond HCG (2026-12-09, see STRATEGY.md decision log of the same date):
+  // Home Grounds, Coffee Chronicler, Miss Vickie, Beeancoffee, BaristaLife.co and a quick CoffeeGeek/
+  // Whole Latte Love/Seattle Coffee Gear pass. Reserved ahead of each page's own build, same pattern as
+  // curiosities1/the HCG parity batch above. (Beeancoffee/Home Grounds' "grinder setting converter" and
+  // Home Grounds' "burr finder" are NOT reserved here — already shipped as GrindConverter.svelte on
+  // /grind-size-chart/ and /burr-finder/ respectively; see STRATEGY.md for why they don't recur as gaps.)
+  mokaRatioCalculator: '2027-03-25', // gap-check: moka-specific ratio tool, zero new research (brew-methods.ts already has a moka entry)
+  descaleGenerator: '2027-03-29', // gap-check: interactive version of existing water-hardness.ts dataset
+  caffeineCurfewCalculator: '2027-04-01', // gap-check: half-life math run in reverse, zero new research
+  freezingCoffee: '2027-04-05', // gap-check: freezing/staling companion to coffee-freshness-15-15-15-rule, needs a real source check first
+  espressoTroubleshooterTool: '2027-04-08', // gap-check: UI pass turning the existing espresso-troubleshooting guide into a symptom-picker
+  coffeeGiftFinder: '2027-04-12', // gap-check: novel, seasonal-traffic angle, cheap decision tree over grinders.json price bands
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
