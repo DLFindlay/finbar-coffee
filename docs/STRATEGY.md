@@ -2019,3 +2019,87 @@ discipline. Still open, once Google reviews/approves the site: create the actual
 (`By ad unit → Display ads`) named `guide-rail` and `guide-end` to match the slot names already
 referenced in `src/lib/ad-slots.ts`, and paste their numeric unit IDs in there — no ads will
 actually render until that mapping exists, even with the script now loading.
+
+## Weekly content-publishing run (2026-12-10) — queue restock, "Why Finland drinks the most coffee" built, no computer this run
+
+Ran the finalized end-to-end pipeline (this doc's "Content Publishing Pipeline" section above).
+This run had no device bridge/Claude-in-Chrome at all (a cloud-only scheduled firing), which matters
+for two steps below.
+
+**Step 0 — queue check.** Only one unwritten STAGE reservation remained (`curiosities1`,
+2027-02-18), below the ~3 floor, so a restock pass ran before picking this week's piece.
+DataForSEO via Firecrawl's Alexandria catalogue (`keywords/ideas`) returned `provider_unavailable`
+(HTTP 503) on two tries, back to back, not the documented `insufficient_credits` (402) — treated
+the same way regardless: stopped retrying and fell back. The documented zero-cost fallback
+(live Google SERP reading via Claude in Chrome) wasn't reachable either, since this run had no
+device bridge. Used plain `WebSearch` plus a direct read of the site's own `coffee-drinks-glossary`,
+`brew-methods.ts` and `coffee-statistics` content instead, to confirm which common drink-comparison
+queries are genuinely undefined on site. Picks below are "worth building," not independently
+search-volume-scored — a real DataForSEO/Chrome-SERP pass should still happen once either is
+available again.
+
+**New gaps, reserved into `STAGE` (not yet built):**
+1. **Americano vs long black vs red-eye** (`americanoVsLongBlackVsRedEye`, 2027-04-27) — Americano
+   isn't defined anywhere on site yet, even though Long black, Turkish coffee, Cappuccino, Latte
+   and Flat white already are in `coffee-drinks-glossary`. Needs a real source check (the INEI
+   standard already cited elsewhere only covers espresso/cappuccino, so this needs the same kind
+   of named commercial-glossary unblock used for macchiato, per the 2026-12-09 decision log).
+2. **Nitro vs regular cold brew** (`nitroVsRegularColdBrew`, 2027-05-01) — nitrogen-infusion
+   mechanism vs plain cold brew, extends `cold-brew-dilution-calculator`'s content, needs a real
+   source check before writing.
+3. **Ristretto vs lungo vs espresso** (`ristrettoVsLungoVsEspresso`, 2027-05-05) — shot-volume/time
+   variants of the same drink, zero new research: builds directly on the INEI espresso standard
+   already cited in `what-is-espresso` and `dial-in-espresso`.
+
+**Excluded:** generic grinder buying/usage questions turned up by the plain `WebSearch` pass
+(e.g. "how to use a coffee grinder," "types of coffee grinders") were commercial-intent/how-to-buy
+noise already well covered by `/grinders/`, `/burr-finder/` and `best-coffee-grinders` — same
+discipline as the "coffee bean storage" exclusion logged 2026-12-08. Single-origin-vs-blend was
+looked at and dropped too: no sourced dataset to build it from without new research, and it reads
+as roundup/editorial rather than the data-driven lane this site stays in.
+
+**Step 1-2 — picked and wrote `curiosities1`.** The queue's one existing unwritten reservation
+(first "Coffee curiosities" piece, per Additional Content Pillars) cleared the bar on its own, so
+no second new piece was built this week, per the cadence rule. Published as
+`/guides/why-finland-drinks-the-most-coffee/`: Finland's roughly 12 kg/person/year coffee
+consumption, sourced to finland.fi (Finland's own official country site, run by the Ministry for
+Foreign Affairs, which itself credits the figure to the International Coffee Organization and is
+honest that Luxembourg ranks higher by the same measure), and the paid-coffee-break detail, sourced
+to PAM, the Finnish service-sector trade union — precisely scoped as "the law guarantees a meal
+break, collective agreements guarantee the coffee break," not oversimplified into "it's the law."
+Both sources are named, linked, and quoted only in short attributed phrases; no rewrite of either
+page's structure or wording. Cross-linked both ways with the other two curiosities pieces
+(`japanese-vending-machine-coffee`, `is-coffee-a-fruit`) and into `/coffee-statistics/` (cornerstone
+guide) and `/caffeine-half-life-calculator/` (tool page), per the internal-linking rule.
+
+**Step 3 — Images.** No hero: this run had no device bridge, so Pexels/Pixabay sourcing via Claude
+in Chrome wasn't possible, and the two existing "Coffee curiosities" pieces (`curiosities2`,
+`curiosities3`) already ship with no hero at all, so this isn't a regression from precedent, just
+the same house format. No AI image used for a hero or card image, per policy.
+
+**Step 4 — Originality.** No Copyscape-style tool is wired into this environment; checked by hand
+instead — the piece combines two named sources into its own new claim (consumption habit + legal
+coffee-break culture, explicitly not asserted as causally linked, since neither source makes that
+claim), in original sentences, with only short quoted phrases attributed in quotation marks. No
+close paraphrase of either source's structure or wording.
+
+**Step 5 — Verification.** `npx astro check` (0 errors/0 warnings/0 hints, 167 files); `astro build`
+with `FINBAR_BUILD_DATE=2099-01-01` into a scratch dir (331 pages, new page builds clean; this and
+the 3 newest reservations above stay reservation-only, nothing else built yet) and
+`node scripts/check-copy.mjs` against that scratch build (327 pages pass); normal `npm run build`
+(331 pages — the new page stays `noindex`/out of the sitemap until 2027-02-18, as expected);
+`npm run check-links` (21,117 internal links across 331 pages all resolve); `npm run check-mobile`
+(330 pages fit 320px, frozen first column intact).
+
+**Step 6/6b — Indexing.** Nothing to submit this run: the new page isn't live until 2027-02-18, and
+Bing Webmaster Tools / Google Search Console both need a browser (this run had no device bridge
+either, so neither was reachable regardless). `grinderQuiz` (STAGE 2026-12-10) crossed its live
+date today, but indexing requests for already-live pages are the daily/weekly indexing-watch
+scheduled tasks' job, not this one's, so left untouched here.
+
+**Netlify-credit batching check:** working tree was clean before this run started (no other
+unpushed changes to fold in).
+
+**Queue health after this run:** 3 unwritten STAGE reservations (the three new drink-comparison
+gaps above), plus whatever the next full DataForSEO/Chrome-SERP pass adds once either tool is
+reachable again.

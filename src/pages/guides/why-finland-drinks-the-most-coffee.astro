@@ -1,0 +1,127 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Coffee curiosities, part 1 (see docs/STRATEGY.md "Additional Content Pillars"). First piece in
+ * the pillar: offbeat, unrelated to gear or brewing technique. Sourced to Finland's own official
+ * country site (finland.fi, run by the Ministry for Foreign Affairs) for the consumption figure
+ * and PAM, the Finnish service-sector trade union, for the legal/collective-agreement detail on
+ * paid coffee breaks.
+ */
+const title = 'Why Finland drinks more coffee than almost anywhere else';
+const description =
+  'Finns drink about 12 kg of coffee a head a year, and most Finnish workplaces owe their employees a paid coffee break by collective agreement. The actual sources behind both claims.';
+const CHECKED = '2026-12-10';
+
+const S = {
+  finlandFi: {
+    label: 'finland.fi (Finland’s official country site), “Exploring the Finnish affinity for coffee”',
+    url: 'https://finland.fi/?p=21750',
+  },
+  pam: {
+    label: 'PAM, the Finnish Service Union United, “Breaks at work”',
+    url: 'https://www.pam.fi/en/pam_info_page/guide-to-working-life-2/employment/working-time/breaks-at-work/',
+  },
+};
+
+const faq = [
+  {
+    q: 'How much coffee does the average Finn drink a year?',
+    a: 'About 12 kilograms of coffee per person a year, according to Finland’s official country site, finland.fi, which credits the figure to the International Coffee Organization.',
+  },
+  {
+    q: 'Is Finland the single biggest coffee-drinking country per person?',
+    a: 'By that same figure, no: finland.fi puts Luxembourg ahead of Finland, but says that is “because of cross-border trade with its neighbours” rather than Luxembourg residents actually drinking more, and adds that Finland “might even take first place” counted a different way. We’re repeating that uncertainty rather than picking a winner the source itself won’t pick.',
+  },
+  {
+    q: 'Is a coffee break a legal right in Finland?',
+    a: 'Not quite, and it is worth being precise here. PAM, the Finnish service-sector union, says Finnish law guarantees a meal break, while a coffee break specifically comes from collective agreements, which cover most Finnish workplaces. Where one applies, the coffee break counts as paid working time.',
+  },
+  {
+    q: 'How long is a Finnish coffee break, and who gets one?',
+    a: 'PAM says the length isn’t fixed by law either: it has to be agreed at the workplace, and is usually 10 to 15 minutes. A worker on a shift of four hours or longer usually qualifies, and the number of breaks allowed depends on the collective agreement for that sector.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Coffee curiosities"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> Finns drink around 12 kg of coffee a head each year, by a
+      figure <a href={S.finlandFi.url}>Finland’s own official country site</a> credits to the
+      International Coffee Organization, and puts near the top of the world. Much of that coffee
+      gets drunk on a coffee break that, at most Finnish workplaces, is set by a collective
+      agreement rather than by individual choice, and counts as paid time on the clock.
+    </p>
+  </div>
+
+  <h2>12 kilograms a year, and a country that argues about who's really first</h2>
+  <p>
+    <a href={S.finlandFi.url}>finland.fi</a>, run by Finland’s Ministry for Foreign Affairs, gives
+    Finnish coffee consumption as 12 kg per person a year, a figure it attributes to the
+    International Coffee Organization, and says that puts Finland “at the top of the world.” Read
+    the page closely, though, and it hedges its own headline: Luxembourg actually ranks higher on
+    the same measure, which finland.fi puts down to cross-border shopping by neighbouring
+    residents rather than Luxembourgers themselves out-drinking Finns. The same page goes on to
+    say Finland “might even take first place” if the figure were worked out a different way. We’re
+    leaving that exactly as unresolved as the source leaves it, rather than rounding it up to a
+    clean “world's number one” claim.
+  </p>
+
+  <h2>A coffee break that isn't quite a legal right, but is close to one</h2>
+  <p>
+    <a href={S.pam.url}>PAM, the Finnish Service Union United</a>, is specific about what Finnish
+    law actually covers: a meal break. A coffee break is a different thing, and it comes from
+    collective agreements rather than the Working Hours Act itself. PAM’s own phrasing is that
+    “most collective agreements have rules about meal and coffee breaks,” and in Finland,
+    collective agreements cover the large majority of the workforce, which is why a paid coffee
+    break reads, in practice, like a national habit built into the working day rather than a
+    perk any one employer grants.
+  </p>
+  <p>
+    Where an agreement applies, PAM says the coffee break “counts as working time,” so it is paid,
+    not an unpaid pause bolted onto the shift. Neither the length nor the number of breaks is fixed
+    nationally: it has to be settled at the workplace, usually landing at 10 to 15 minutes, and a
+    worker generally qualifies once a shift runs four hours or longer. The exact number of breaks
+    allowed depends on which sector's collective agreement applies, so it isn't one rule for the
+    whole country, just a widely shared one.
+  </p>
+
+  <h2>What the two facts have to do with each other</h2>
+  <p>
+    Neither source claims the coffee-break culture explains the consumption figure on its own.
+    finland.fi quotes a Helsinki barista, Lasse Vidman, offering the cold climate and childhood
+    memories (ice-fishing with a thermos is his example) as possible reasons Finns reach for
+    coffee, and a second interviewee, Erja Korhonen, describing the coffee break's social function
+    plainly: it “breaks the ice” between colleagues. Both are framed in the source as personal
+    views, not a settled explanation, and the page itself ends on exactly that note: “Every Finn
+    has his or her own reasons for loving coffee.” That is a more honest place to leave it than
+    inventing a tidier cause and effect.
+  </p>
+
+  <p>
+    If a Finnish-strength habit sounds appealing, the practical next question is how much caffeine
+    that actually works out to: see our <a href="/caffeine-half-life-calculator/">caffeine half-life
+    calculator</a> and the wider <a href="/coffee-statistics/">coffee statistics</a> page for
+    production and consumption figures from the same International Coffee Organization data this
+    piece draws on.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.finlandFi, note: 'the 12 kg/year per-capita figure, the Luxembourg caveat, and the interview quotes on why Finns drink so much coffee' },
+      { ...S.pam, note: 'the legal basis for breaks, coffee breaks as paid working time, typical length and eligibility' },
+    ]}
+  />
+</Article>

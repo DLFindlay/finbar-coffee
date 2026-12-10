@@ -137,6 +137,17 @@ export const STAGE = {
   bestWaterForCoffee: '2027-04-16', // CC gap: mineral/TDS water guide, distinct angle from our water-hardness/descale content — needs a real source check first
   milkDrinkDifference: '2027-04-19', // CC gap: cappuccino vs macchiato vs latte, high-volume query, extends existing coffee-drinks-glossary entries
   brewingByRoastLevel: '2027-04-23', // CC gap: grind/temp/ratio adjustment by roast level, built from grind-size-chart + ratio data already on site
+
+  // Third keyword-gap research pass (2026-12-10, see STRATEGY.md decision log of the same day): queue
+  // was down to 1 unwritten reservation (curiosities1), below the ~3 floor, so this pass restocks it.
+  // DataForSEO (via Firecrawl's Alexandria catalogue) returned provider_unavailable (503) on both tries;
+  // Claude in Chrome wasn't reachable either (this run had no device bridge), so this round used plain
+  // WebSearch plus a direct read of the site's own glossary/brew-methods/caffeine data to confirm which
+  // common drink-comparison queries are genuinely undefined on site, rather than the documented live-SERP
+  // method. Treat these picks as "worth building," not independently search-volume-scored.
+  americanoVsLongBlackVsRedEye: '2027-04-27', // keyword-gap: Americano isn't defined anywhere on site yet (Long black/Turkish/Cappuccino/Latte/Flat white already are); extends coffee-drinks-glossary, needs a real source check (INEI/SCA + a named commercial glossary, same Lavazza-precedent as the macchiato unblock)
+  nitroVsRegularColdBrew: '2027-05-01', // keyword-gap: nitrogen-infusion mechanism vs plain cold brew, extends cold-brew-dilution-calculator content, needs a real source check
+  ristrettoVsLungoVsEspresso: '2027-05-05', // keyword-gap: espresso shot-volume/time variants, zero new research — builds on the existing INEI espresso standard already cited in what-is-espresso and dial-in-espresso
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -968,6 +979,18 @@ export const PAGES: PageMeta[] = [
     related: ['/coffee-ratio-calculator/', '/bean-weight-to-volume-calculator/', '/guides/static-in-grounds/'],
   },
   {
+    path: '/guides/why-finland-drinks-the-most-coffee/',
+    title: 'Why Finland drinks more coffee than almost anywhere else',
+    short: 'Why Finland drinks so much coffee',
+    section: 'guide',
+    published: STAGE.curiosities1,
+    modified: STAGE.curiosities1,
+    live: STAGE.curiosities1,
+    author: 'finbar',
+    blurb: 'About 12 kg of coffee a head a year, and a paid coffee break most Finnish workplaces owe their staff by collective agreement, not by law.',
+    related: ['/coffee-statistics/', '/guides/japanese-vending-machine-coffee/', '/guides/is-coffee-a-fruit/'],
+  },
+  {
     path: '/guides/japanese-vending-machine-coffee/',
     title: 'Why Japan has hot and cold coffee in vending machines',
     short: 'Japanese vending machine coffee',
@@ -977,7 +1000,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.curiosities2,
     author: 'finbar',
     blurb: 'UCC Ueshima Coffee launched the world’s first canned coffee in 1969, and Japan’s vending machines are built to serve it hot or cold from the same machine.',
-    related: ['/guides/coffee-drinks-glossary/', '/guides/is-coffee-a-fruit/'],
+    related: ['/guides/coffee-drinks-glossary/', '/guides/is-coffee-a-fruit/', '/guides/why-finland-drinks-the-most-coffee/'],
   },
   {
     path: '/guides/is-coffee-a-fruit/',
@@ -989,7 +1012,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.curiosities3,
     author: 'finbar',
     blurb: 'The coffee bean is a seed inside a real fruit, a drupe called a coffee cherry, per Britannica and the Specialty Coffee Association’s own botany guide.',
-    related: ['/guides/japanese-vending-machine-coffee/', '/coffee-ratio-calculator/'],
+    related: ['/guides/japanese-vending-machine-coffee/', '/guides/why-finland-drinks-the-most-coffee/', '/coffee-ratio-calculator/'],
   },
   {
     path: '/guides/lesser-known-coffee-drinks/',
