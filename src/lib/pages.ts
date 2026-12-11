@@ -153,7 +153,8 @@ export const STAGE = {
   // same date). Every date from 12-11 through 12-24 was already claimed by other sessions' work by
   // the time this landed, so these share an existing date rather than displacing a reservation.
   giftGuide: '2026-12-18', // seasonal, a week ahead of Christmas; shares costOfCoffeeUS's date
-  zeroGrinderDial: '2027-01-10', // not time-sensitive; free gap between diagnosticPourOver and wintonV60
+  zeroGrinderDial: '2026-12-11', // moved up from 2027-01-10 so it's live for the u/TimeMany422 Reddit
+  // reply linking to it today; shares waterHardnessUS's date (shared-date precedent: recipes/brewTimer on 12-17)
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
