@@ -7,6 +7,7 @@ import GrinderZeroDiagram from '../../components/GrinderZeroDiagram.astro';
 import heroImage from '../../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
 import { faqSchema, howToSchema } from '../../lib/schema';
 import { grinders } from '../../lib/grinders';
+import { STAGE } from '../../lib/pages';
 
 const title = 'How to zero a grinder with no end stop on the dial';
 const description =
@@ -38,7 +39,7 @@ const faq = [
   },
 ];
 ---
-<Article title={title} description={description} published="2027-01-10" eyebrow="How-to" author="kevin" schema={[
+<Article title={title} description={description} published={STAGE.zeroGrinderDial} eyebrow="How-to" author="kevin" schema={[
   faqSchema(faq),
   howToSchema({
     name: 'How to zero a stepless or numbered-dial grinder',

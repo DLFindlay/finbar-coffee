@@ -1,5 +1,5 @@
 ---
-import { isLive } from '../../lib/pages';
+import { isLive, STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import GrinderTable from '../../components/GrinderTable.astro';
 import RegionSwitch from '../../components/RegionSwitch.astro';
@@ -40,8 +40,8 @@ const faq = [
 <Article
   title={title}
   description={description}
-  published="2026-12-18"
-  updated={datasetModified && datasetModified > '2026-12-18' ? datasetModified : undefined}
+  published={STAGE.giftGuide}
+  updated={datasetModified && datasetModified > STAGE.giftGuide ? datasetModified : undefined}
   eyebrow="Buying guide"
   author="laura"
   wide
