@@ -2103,3 +2103,41 @@ unpushed changes to fold in).
 **Queue health after this run:** 3 unwritten STAGE reservations (the three new drink-comparison
 gaps above), plus whatever the next full DataForSEO/Chrome-SERP pass adds once either tool is
 reachable again.
+## Decision log: Reddit "coffee grinder" keyword-alert triage — exclusions and two new articles (2026-12-11)
+
+F5Bot's "coffee grinder" keyword alert surfaced 11 Reddit mentions in one batch. Triage:
+
+**Excluded entirely from engagement and the content pipeline:** three mentions describing using a
+coffee grinder to process cannabis (weed/AVB) or cocaine. Writing content that facilitates
+preparing illicit drugs for consumption isn't something to build into this site's content supply,
+whatever the genuine demand signal. No reply drafted, no article angle taken from these.
+
+**Not worth a reply or a content angle:** a nostalgic r/Gifts anecdote (not a question — a reply
+would read as unsolicited self-promotion), an r/espresso bellows-accessory mention (just a product
+reference), an automated-looking price-comparison post, a subreddit-moderation meta-question we
+have no insight into, and a buy/sell "WTB" post.
+
+**Worth a reply:** u/TimeMany422's post about a Eureka Mignon Zero 55's stepped dial with no
+end-stop, asking whether to return it for a simpler first grinder — a genuine, specific, answerable
+question. Reddit itself is not reachable from this session (direct navigation and a Google
+click-through both got refused, same as the documented Amazon pattern) — drafted reply text only,
+left for David to post himself.
+
+**Two new articles, built and staged this session** from the two legitimate content-gap signals in
+the batch:
+- `/guides/how-to-zero-a-grinder-dial/` (author: kevin, live 2027-01-10) — a how-to on finding the
+  "kissing point" on a stepless/numbered-dial grinder with no fixed end stop, prompted directly by
+  the TimeMany422 post. Cites our own dataset (`eureka-mignon-zero-65`'s step_note notes the
+  original 55mm Mignon Zero is stepless and being phased out) rather than an outside source.
+- `/guides/coffee-grinder-gift-guide/` (author: laura, live 2026-12-18, a week ahead of Christmas) — a
+  three-budget-tier gift guide built from `GrinderTable` against the existing grinder dataset,
+  prompted by the r/Gifts anecdote. Honest about what the dataset doesn't cover (no blade grinders
+  tracked, nothing under the one $45 hand grinder we have) rather than padding the under-$50 tier.
+
+(Dates picked after a rebase onto concurrent sessions' work: every date from 12-11 through 12-24
+was already claimed, so the gift guide shares costOfCoffeeUS's 12-18 — still a week ahead of
+Christmas — and the not-time-sensitive zeroing how-to moved to the free 01-10 gap instead of
+displacing an existing reservation.)
+
+Both: real (non-AI) Pexels hero photos via Chrome + device bridge, `DiagramFigure`-wrapped SVG on
+the zeroing article, `npm run build` / `check-links` clean.

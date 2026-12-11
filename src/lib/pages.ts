@@ -148,6 +148,12 @@ export const STAGE = {
   americanoVsLongBlackVsRedEye: '2027-04-27', // keyword-gap: Americano isn't defined anywhere on site yet (Long black/Turkish/Cappuccino/Latte/Flat white already are); extends coffee-drinks-glossary, needs a real source check (INEI/SCA + a named commercial glossary, same Lavazza-precedent as the macchiato unblock)
   nitroVsRegularColdBrew: '2027-05-01', // keyword-gap: nitrogen-infusion mechanism vs plain cold brew, extends cold-brew-dilution-calculator content, needs a real source check
   ristrettoVsLungoVsEspresso: '2027-05-05', // keyword-gap: espresso shot-volume/time variants, zero new research — builds on the existing INEI espresso standard already cited in what-is-espresso and dial-in-espresso
+
+  // Reddit "coffee grinder" keyword-alert triage (2026-12-11, see STRATEGY.md decision log of the
+  // same date). Every date from 12-11 through 12-24 was already claimed by other sessions' work by
+  // the time this landed, so these share an existing date rather than displacing a reservation.
+  giftGuide: '2026-12-18', // seasonal, a week ahead of Christmas; shares costOfCoffeeUS's date
+  zeroGrinderDial: '2027-01-10', // not time-sensitive; free gap between diagnosticPourOver and wintonV60
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -276,6 +282,30 @@ export const PAGES: PageMeta[] = [
     modified: D,
     blurb: 'Better burrs for less money, or time back every morning.',
     related: ['/grinder-quiz/', '/grinders/', '/coffee-ratio-calculator/', '/guides/best-coffee-grinders/', '/guides/single-dose-vs-hopper-grinders/'],
+  },
+  {
+    path: '/guides/coffee-grinder-gift-guide/',
+    title: 'Coffee grinder gifts: what to buy, by budget',
+    short: 'Coffee grinder gift guide',
+    section: 'guide',
+    published: STAGE.giftGuide,
+    modified: STAGE.giftGuide,
+    live: STAGE.giftGuide,
+    blurb: 'What actually holds up as a gift at three budgets, pulled from our dated grinder dataset.',
+    author: 'laura',
+    related: ['/grinder-quiz/', '/grinders/', '/guides/best-coffee-grinders/', '/guides/hand-grinder-vs-electric/'],
+  },
+  {
+    path: '/guides/how-to-zero-a-grinder-dial/',
+    title: 'How to zero a grinder with no end stop on the dial',
+    short: 'Zeroing a grinder dial',
+    section: 'guide',
+    published: STAGE.zeroGrinderDial,
+    modified: STAGE.zeroGrinderDial,
+    live: STAGE.zeroGrinderDial,
+    blurb: 'Find the "kissing point" where the burrs touch, mark it as zero, then dial out from there.',
+    author: 'kevin',
+    related: ['/grind-size-chart/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/hand-grinder-vs-electric/', '/guides/best-coffee-grinders/'],
   },
   {
     path: '/caffeine-calculator/',

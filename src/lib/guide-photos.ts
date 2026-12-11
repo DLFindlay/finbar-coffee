@@ -25,6 +25,8 @@ import descaleGeneratorHero from '../assets/stock/articles/descale-generator-her
 import coffeeGiftFinderHero from '../assets/stock/articles/coffee-gift-finder-hero.jpg';
 import coffeeTastingTermsHero from '../assets/stock/articles/coffee-tasting-terms-hero.jpg';
 import whatIsEspressoHero from '../assets/stock/articles/what-is-espresso-hero.jpg';
+import coffeeGrinderGiftGuideHero from '../assets/stock/articles/coffee-grinder-gift-guide-hero.jpg';
+import howToZeroAGrinderDialHero from '../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -66,6 +68,8 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/espresso-troubleshooter/': espressoTroubleshooterToolHero,
   '/descale-schedule-generator/': descaleGeneratorHero,
   '/coffee-gift-finder/': coffeeGiftFinderHero,
+  '/guides/coffee-grinder-gift-guide/': coffeeGrinderGiftGuideHero,
+  '/guides/how-to-zero-a-grinder-dial/': howToZeroAGrinderDialHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

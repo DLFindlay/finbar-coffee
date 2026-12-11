@@ -1,0 +1,31 @@
+---
+/**
+ * Diagram: the "kissing point" zeroing process for a stepless/numbered-dial grinder. Shows the
+ * burrs closing to contact (0), then backing off to a working range. Wrap in DiagramFigure per
+ * CLAUDE.md's "every inline-SVG diagram gets wrapped" rule.
+ */
+---
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of zeroing a stepless grinder: turn to the kissing point where burrs touch, mark it as zero, then back off to a working range">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2B1B14" />
+    </marker>
+  </defs>
+
+  <line x1="40" y1="120" x2="600" y2="120" stroke="#2B1B14" stroke-width="2" marker-end="url(#arrow)" />
+
+  <circle cx="120" cy="120" r="8" fill="#B5542D" />
+  <text x="120" y="160" text-anchor="middle" font-size="16" fill="#2B1B14" font-family="sans-serif">Kissing point</text>
+  <text x="120" y="180" text-anchor="middle" font-size="13" fill="#2B1B14" font-family="sans-serif">(burrs touch) = 0</text>
+
+  <circle cx="280" cy="120" r="7" fill="#2B1B14" />
+  <text x="280" y="90" text-anchor="middle" font-size="15" fill="#2B1B14" font-family="sans-serif">Back off</text>
+  <text x="280" y="108" text-anchor="middle" font-size="13" fill="#2B1B14" font-family="sans-serif">~1 full turn</text>
+
+  <circle cx="460" cy="120" r="7" fill="#2B1B14" />
+  <text x="460" y="90" text-anchor="middle" font-size="15" fill="#2B1B14" font-family="sans-serif">Working range</text>
+  <text x="460" y="108" text-anchor="middle" font-size="13" fill="#2B1B14" font-family="sans-serif">fine ↔ coarse</text>
+
+  <text x="40" y="200" font-size="13" fill="#2B1B14" font-family="sans-serif">Finer</text>
+  <text x="560" y="200" text-anchor="end" font-size="13" fill="#2B1B14" font-family="sans-serif">Coarser</text>
+</svg>
