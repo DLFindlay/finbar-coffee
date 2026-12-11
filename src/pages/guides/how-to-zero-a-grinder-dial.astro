@@ -18,7 +18,7 @@ const steplessCount = grinders.filter((g) => g.adjustment_type === 'stepless' ||
 const faq = [
   {
     q: 'My grinder dial keeps spinning and never stops. Is it broken?',
-    a: 'Probably not. Stepless grinders (most single-dose and many hopper-electric models) use a continuous micrometric ring with no mechanical end stop, so it can keep turning past zero in both directions. That is normal design, not a fault — the burrs themselves will stop you before anything breaks (see the next question).',
+    a: 'Probably not. Stepless grinders (most single-dose and many hopper-electric models) use a continuous micrometric ring with no mechanical end stop, so it can keep turning past zero in both directions. That is normal design, not a fault: the burrs themselves will stop you before anything breaks (see the next question).',
   },
   {
     q: 'Can I damage the burrs by turning the dial too far?',
@@ -29,12 +29,12 @@ const faq = [
     a: 'No. You only need to find the kissing point once (or again after cleaning, a burr swap, or if the burr carrier has shifted). After that, every grind setting is a known number of turns or clicks from that reference, the same way you would use it day to day.',
   },
   {
-    q: 'What about stepped grinders — do they need this too?',
+    q: 'What about stepped grinders? Do they need this too?',
     a: 'Less often. A stepped grinder clicks between fixed positions and usually has a labelled or felt end point near its finest setting, so most owners never need to find it manually. If clicks seem to run out or skip near one end, the same kissing-point check (grind down slowly, listen for contact) confirms whether the end stop has slipped.',
   },
   {
     q: 'Is a stepless dial better or worse than a stepped one?',
-    a: 'Neither — they trade off differently. Stepless gives finer control (useful for espresso, where a tiny change matters) at the cost of this one-time zeroing step and no memorable click positions. Stepped is quicker to return to a known setting but can only move in whatever increment the mechanism is built around.',
+    a: 'Neither. They trade off differently. Stepless gives finer control (useful for espresso, where a tiny change matters) at the cost of this one-time zeroing step and no memorable click positions. Stepped is quicker to return to a known setting but can only move in whatever increment the mechanism is built around.',
   },
 ];
 ---
@@ -60,7 +60,7 @@ const faq = [
   <div class="summary">
     <p>
       If your grinder's dial turns and turns with no click, no stop, and no obvious "this is zero" position, that's
-      normal — it's a stepless or numbered-dial grinder, not a fault. Turn toward fine until the burrs just touch (the
+      normal: it's a stepless or numbered-dial grinder, not a fault. Turn toward fine until the burrs just touch (the
       <strong>kissing point</strong>), back off slightly, and treat that as your reference zero. Every other setting
       is then a known distance from it.
     </p>
@@ -70,10 +70,10 @@ const faq = [
   <p>
     A stepped grinder moves between fixed positions a click at a time, the way a car radio's volume knob used to.
     A stepless grinder instead turns a continuous threaded ring, the way focusing an old manual-focus camera lens
-    does — there's no mechanical limit built in beyond the burrs eventually touching each other. Of the
+    does: there's no mechanical limit built in beyond the burrs eventually touching each other. Of the
     {grinders.length} grinders in our <a href="/grinders/">dataset</a>, {steppedCount} use stepped clicks and{' '}
     {steplessCount} are stepless or use a numbered dial with no fixed stop. A numbered dial that keeps turning past
-    its lowest printed number is still stepless underneath — the numbers are a reference you set yourself, not a
+    its lowest printed number is still stepless underneath; the numbers are a reference you set yourself, not a
     built-in start.
   </p>
 
@@ -87,7 +87,7 @@ const faq = [
     <li><strong>Turn toward fine, slowly, a little at a time.</strong> Don't spin it in one fast motion.</li>
     <li>
       <strong>Listen and feel for the burrs touching.</strong> You'll hear a faint grinding or ticking sound, or feel
-      new resistance in the dial. That contact point is the kissing point — the closest the burrs can get.
+      new resistance in the dial. That contact point is the kissing point, the closest the burrs can get.
     </li>
     <li><strong>Back off slightly.</strong> Turn a small amount toward coarse until the sound and resistance stop.</li>
     <li>
@@ -106,21 +106,21 @@ const faq = [
     chart</a> gives a starting range for each brew method in microns; count out roughly that many turns or clicks
     coarser than your kissing point, brew, and adjust by taste from there using the usual rule: sour and fast means
     finer, bitter and slow means coarser (the full <a href="/guides/why-is-my-coffee-sour-or-bitter/">troubleshooting
-    checklist</a> covers the rest of that process). Write your working settings down once you find them — "two full
+    checklist</a> covers the rest of that process). Write your working settings down once you find them: "two full
     turns out from zero for my V60" is more useful day to day than the raw kissing point itself.
   </p>
 
   <h2>When to re-zero</h2>
   <p>
     The kissing point can shift slightly after deep cleaning, a burr swap, or if the burr carrier works loose over
-    time — rare, but worth checking if your usual setting suddenly tastes off at both ends of your normal range. If a
+    time (rare, but worth checking if your usual setting suddenly tastes off at both ends of your normal range). If a
     familiar number starts producing a noticeably different grind than it used to, re-running the steps above takes
     under a minute and rules it in or out.
   </p>
 
   <h2>If you're deciding between a stepped and a stepless grinder</h2>
   <p>
-    This isn't a reason to avoid stepless grinders — the trade-off is finer control for a bit more setup, not a
+    This isn't a reason to avoid stepless grinders: the trade-off is finer control for a bit more setup, not a
     design flaw. If you'd rather skip zeroing altogether and don't need espresso-grade precision,
     <a href="/guides/hand-grinder-vs-electric/">hand grinder or electric</a> and
     <a href="/guides/best-coffee-grinders/">the best coffee grinders, sorted by how you brew</a> both flag which

@@ -25,15 +25,15 @@ const faq = [
   },
   {
     q: 'What if I don\'t know what grinder they already own, or if they own one at all?',
-    a: 'A gift receipt or an easy return/exchange policy matters more here than almost any other coffee gift, precisely because burr size, hopper type and adjustment style are all genuinely personal choices. If you can find out one thing, find out how they brew most often (espresso, pour-over, French press) — that alone rules out or in most of the options below.',
+    a: 'A gift receipt or an easy return/exchange policy matters more here than almost any other coffee gift, precisely because burr size, hopper type and adjustment style are all genuinely personal choices. If you can find out one thing, find out how they brew most often (espresso, pour-over, French press): that alone rules out or in most of the options below.',
   },
   {
     q: 'Is a cheap blade grinder a reasonable stocking-stuffer, even if it is not "good"?',
-    a: 'As a low-stakes, under-$30 introduction to grinding fresh, yes — it is a real step up from pre-ground coffee even though it chops unevenly rather than cutting to a consistent size. We do not track blade grinders in our dataset (every grinder here is a burr grinder), so we cannot name a specific model, but the gap between no grinder and a basic blade grinder is bigger than the gap between a basic blade grinder and a good one.',
+    a: 'As a low-stakes, under-$30 introduction to grinding fresh, yes: it is a real step up from pre-ground coffee even though it chops unevenly rather than cutting to a consistent size. We do not track blade grinders in our dataset (every grinder here is a burr grinder), so we cannot name a specific model, but the gap between no grinder and a basic blade grinder is bigger than the gap between a basic blade grinder and a good one.',
   },
   {
     q: 'Should I just get a gift card to a coffee shop instead?',
-    a: 'If you are not confident about any of the above, yes — a gift card to a local roaster, or a bag of beans with a note, is a safer bet than a grinder bought on a guess. A grinder works best as a gift when you already know the person wants to grind their own beans, not as a way to introduce the idea.',
+    a: 'If you are not confident about any of the above, yes: a gift card to a local roaster, or a bag of beans with a note, is a safer bet than a grinder bought on a guess. A grinder works best as a gift when you already know the person wants to grind their own beans, not as a way to introduce the idea.',
   },
 ];
 ---
@@ -41,16 +41,17 @@ const faq = [
   title={title}
   description={description}
   published="2026-12-18"
-  updated={datasetModified && datasetModified > '2026-12-15' ? datasetModified : undefined}
+  updated={datasetModified && datasetModified > '2026-12-18' ? datasetModified : undefined}
   eyebrow="Buying guide"
   author="laura"
   wide
+  schema={[faqSchema(faq)]}
 >
   <ArticleHero src={heroImage} alt="A coffee grinder on a counter, wrapped with a ribbon as a gift" />
 
   <div class="summary">
     <p>
-      A coffee grinder is a genuinely common "I didn't know I needed that" gift — it shows up often enough in
+      A coffee grinder is a genuinely common "I didn't know I needed that" gift. It shows up often enough in
       recommendation threads that it's worth doing properly rather than grabbing whatever is first in a search. The
       three tiers below are pulled straight from our <a href="/grinders/">grinder dataset</a>, cheapest first in each,
       so the prices and specs stay current with it.
@@ -60,14 +61,14 @@ const faq = [
   {isLive('/grinder-quiz/') && (
     <p class="note">
       <strong>Not sure what they'd actually use?</strong> Run the <a href="/grinder-quiz/">30-second grinder quiz</a>{' '}
-      yourself with what you know about their brewing habits — it matches budget and brew method against the same
+      yourself with what you know about their brewing habits: it matches budget and brew method against the same
       dataset this guide uses.
     </p>
   )}
 
   <h2>Under $30: the stocking-stuffer tier</h2>
   <p>
-    A basic blade grinder — the kind that chops beans with a spinning blade rather than crushing them between burrs —
+    A basic blade grinder (the kind that chops beans with a spinning blade rather than crushing them between burrs)
     sits in this range, but we don't carry one in our dataset: every grinder we track is a burr grinder, because burr
     consistency is what the rest of this site's advice assumes. A blade grinder is a real upgrade over pre-ground
     coffee for someone who has never ground their own beans, but it produces an uneven mix of dust and chunks that
@@ -77,8 +78,8 @@ const faq = [
 
   <h2>Under $150: a genuine upgrade</h2>
   <p>
-    This is where a real burr grinder starts. All three options here are hand grinders — nothing electric shows up in
-    our dataset under $150 — so the gift includes a bit of manual effort every morning, which some people enjoy and
+    This is where a real burr grinder starts. All three options here are hand grinders, and nothing electric shows up in
+    our dataset under $150, so the gift includes a bit of manual effort every morning, which some people enjoy and
     others find tiresome. Worth confirming you know which type the recipient is before buying at this tier.
   </p>
   <RegionSwitch />
@@ -87,7 +88,7 @@ const faq = [
   <h2>$150–$300: the main gifting range</h2>
   <p>
     Most of our dataset's electric grinders live here, alongside higher-end hand grinders. This is the range where a
-    grinder stops being a compromise and starts being equipment someone would have bought for themselves eventually —
+    grinder stops being a compromise and starts being equipment someone would have bought for themselves eventually,
     which is exactly what makes it land well as a gift. Filter by how the recipient actually brews: an espresso range
     narrows this list fast, since not every grinder here reaches it.
   </p>
@@ -95,7 +96,7 @@ const faq = [
 
   <h2>$300 and up: the splurge</h2>
   <p>
-    Past $300 you're buying for someone who already knows they're serious about this — a second grinder, an upgrade
+    Past $300 you're buying for someone who already knows they're serious about this: a second grinder, an upgrade
     from a model they've outgrown, or a first grinder for someone who has said so directly. Confirm brew method and
     any existing gear before spending here; a grinder at this price that doesn't match how they actually brew is a
     harder gift to use than a cheaper one that does.
