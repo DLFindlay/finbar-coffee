@@ -262,7 +262,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What 1:16 means, where the standard numbers come from and how to convert tablespoons.',
-    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/brew-ratio-maths-without-the-guesswork/'],
   },
   {
     path: '/guides/conical-vs-flat-burrs/',
@@ -1056,6 +1056,17 @@ export const PAGES: PageMeta[] = [
     author: 'finbar',
     blurb: 'Café cubano, kaffeost, mazagran, shakerato, breve and the red/black/dead eye family, defined from Britannica, Barista Magazine and other named sources, with unsourced variants like the Canadiano left out.',
     related: ['/guides/coffee-drinks-glossary/', '/caffeine-calculator/'],
+  },
+  {
+    path: '/guides/brew-ratio-maths-without-the-guesswork/',
+    title: 'Brew ratio maths without the guesswork',
+    short: 'Brew ratio maths',
+    section: 'guide',
+    published: '2026-12-11',
+    modified: '2026-12-11',
+    author: 'ali-gohar',
+    blurb: 'Turning a brew ratio into a percentage of the water weight, so a recipe scales from one mug to a full pot without changing strength. A guest article.',
+    related: ['/guides/coffee-to-water-ratio/', '/coffee-ratio-calculator/', '/moka-pot-ratio-calculator/'],
   },
   { path: '/submit/', title: 'Write for us, or send a correction', short: 'Contribute', section: 'about', published: D, modified: D },
   {

@@ -64,6 +64,12 @@ export const AUTHORS: Record<string, Author> = {
     role: 'Contributing writer',
     bio: 'Mark writes comparison pieces (grinder to grinder, method to method) and keeps the site\'s grind-size chart entries up to date as new grinders come in.',
   },
+  'ali-gohar': {
+    id: 'ali-gohar',
+    name: 'Ali Gohar',
+    role: 'Guest contributor',
+    bio: 'Ali Gohar is a software developer and the founder of ToolifyHub, a library of free browser-based tools. He contributed a guest article on turning brew recipes into repeatable percentages.',
+  },
 };
 
 export const DEFAULT_AUTHOR = AUTHORS.finbar;

@@ -27,6 +27,7 @@ import coffeeTastingTermsHero from '../assets/stock/articles/coffee-tasting-term
 import whatIsEspressoHero from '../assets/stock/articles/what-is-espresso-hero.jpg';
 import coffeeGrinderGiftGuideHero from '../assets/stock/articles/coffee-grinder-gift-guide-hero.jpg';
 import howToZeroAGrinderDialHero from '../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
+import brewRatioMathsHero from '../assets/stock/articles/brew-ratio-maths-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -70,6 +71,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/coffee-gift-finder/': coffeeGiftFinderHero,
   '/guides/coffee-grinder-gift-guide/': coffeeGrinderGiftGuideHero,
   '/guides/how-to-zero-a-grinder-dial/': howToZeroAGrinderDialHero,
+  '/guides/brew-ratio-maths-without-the-guesswork/': brewRatioMathsHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

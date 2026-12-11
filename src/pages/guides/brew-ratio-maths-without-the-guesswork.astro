@@ -1,0 +1,96 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/brew-ratio-maths-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+
+const title = 'Brew ratio maths without the guesswork';
+const description =
+  'Turning a coffee recipe into a percentage of the water weight, so scaling a brew up or down keeps the same strength instead of a guess.';
+---
+<Article title={title} description={description} published="2026-12-11" eyebrow="Brewing basics" author="ali-gohar">
+  <ArticleHero src={heroImage} alt="A barista pouring water from a gooseneck kettle over a pour-over brewer" />
+
+  <p>
+    If you can weigh your coffee and your water, you already have everything you need to repeat a good brew. A
+    brew ratio such as 1:16 says the same thing as a percentage: coffee makes up 6.25% of the total water weight.
+    Writing a recipe as a percentage instead of a fixed gram count is what lets it scale from a single mug to a full
+    pot without changing the strength.
+  </p>
+
+  <h2>What a brew ratio actually means</h2>
+  <p>
+    A ratio of 1:16 means one part coffee to sixteen parts water, by weight. Finbar Coffee's own
+    <a href="/guides/coffee-to-water-ratio/">coffee-to-water ratio guide</a> covers where that number comes from and
+    how it differs by brew method. The part this article adds is the conversion most recipes skip: turning that
+    ratio into a percentage, so the coffee is always a fixed share of the water, whatever size the batch.
+  </p>
+  <p>
+    To convert a ratio to a percentage, divide 1 by the second number. 1:16 becomes 1 ÷ 16, or 6.25%. 1:15 becomes
+    6.67%. Once you have that percentage, the coffee weight for any batch is just the water weight multiplied by it,
+    which is the same calculation a <a href="https://toolifyhub.tools/tools/percentage-calculator">percentage calculator</a>
+    runs: enter the water weight and the percentage, and it gives you the coffee weight directly, with the working
+    shown.
+  </p>
+
+  <h2>Where to start: 1:15, 1:16 or 1:18?</h2>
+  <p>
+    The <a href={SOURCES.sca.url}>Specialty Coffee Association's Golden Cup Standard</a> centres on 55 grams of
+    coffee per litre of water, which works out to 5.5%, or roughly 1:18. Most home filter recipes run a little
+    stronger than that, closer to 1:15 or 1:16 (6.25%–6.67%), and the right starting point is a matter of
+    taste rather than a fixed rule. The table below lines up the most common starting ratios as percentages, so you
+    can see how close they actually are to each other.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ratio</th>
+          <th scope="col">As a percentage</th>
+          <th scope="col">Coffee for a 250 ml mug</th>
+          <th scope="col">Coffee for a 1 litre batch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1:15</td><td>6.67%</td><td>16.7 g</td><td>66.7 g</td></tr>
+        <tr><td>1:16</td><td>6.25%</td><td>15.6 g</td><td>62.5 g</td></tr>
+        <tr><td>1:16.7</td><td>6.0%</td><td>15.0 g</td><td>60.0 g</td></tr>
+        <tr><td>1:17</td><td>5.88%</td><td>14.7 g</td><td>58.8 g</td></tr>
+        <tr><td>1:18</td><td>5.56%</td><td>13.9 g</td><td>55.6 g</td></tr>
+        <tr><td>SCA Golden Cup (55 g/L)</td><td>5.5%</td><td>13.8 g</td><td>55.0 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Scaling a recipe without changing its strength</h2>
+  <p>
+    Once a recipe is a percentage, scaling it is one multiplication. A 6.25% recipe for a 300 g pour-over and the
+    same 6.25% recipe for a 1,500 g batch are the same brew, just different sizes: 300 × 0.0625 = 18.75 g of coffee
+    for the small pour, 1,500 × 0.0625 = 93.75 g for the large one. Written in grams for one batch size only, as
+    most recipes are, that relationship is easy to lose; written as a percentage, it stays visible.
+  </p>
+
+  <h2>Adjusting strength on purpose</h2>
+  <p>
+    The same approach makes a deliberate strength change easy to repeat. Moving from 6.25% to 6.67% is not "a bit
+    more coffee"; it is a specific, nameable change you can write down and come back to, rather than a guess at the
+    next brew. Over several brews, a percentage log shows whether you have actually been drifting stronger or
+    weaker, which a page of gram counts for different-sized batches does not show at a glance.
+  </p>
+
+  <h2>A sticky-note recipe</h2>
+  <p>
+    The whole method fits on a sticky note: pick a percentage (start at 6.25% if you are not sure), weigh your
+    water, multiply by the percentage, and that is your coffee dose. Everything else, the grind, the pour, the
+    brew time, is still down to the method and the equipment. The percentage only answers one question, how much
+    coffee for how much water, but it answers it the same way at any size.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>About the author:</strong> Ali Gohar is the founder and lead developer of
+    <a href="https://toolifyhub.tools">ToolifyHub</a>, a library of free browser-based tools, and built the
+    percentage calculator linked above.
+  </p>
+</Article>
