@@ -1260,9 +1260,13 @@ antithesis" construction ("X, not Y") that reads as AI-written.
   hero as-is would have been letterboxed/cropped on both, so this crops-to-fill instead of
   stretching. `card-template.html` (the old Playwright reference) retired as redundant.
 - **Instagram article posts ship as a plain photo crop, no text baked in** (David's call) — the
-  headline lives in the caption instead. Pinterest keeps a title bar overlay, since Pinterest's own
-  best practice is that a pin should make sense out of context; an Instagram feed post already has
-  its caption alongside it, so the same reasoning doesn't carry over.
+  headline lives in the caption instead. First tried a title-bar overlay on Pinterest instead, on
+  the reasoning that Pinterest's own best practice is for a pin to make sense out of context, where
+  an Instagram feed post already has its caption alongside it. **David overrode that too, same
+  day:** no text baked into any social image, Pinterest included. `generate_article_card.py`
+  updated so the plain photo crop is the default on every platform (`--with-text` opts back into
+  the old title-bar version if ever wanted); the Pinterest pin below was swapped to the text-free
+  render before publishing.
 - **Caption/title style:** retired the "X, not Y" construction site-wide in social copy (the specific
   flagged example was reusing the live article's own title, "why 9 bar is a ceiling, not a target",
   verbatim in a caption — replaced with a plain declarative, "More pressure won't pull a better
@@ -1272,7 +1276,18 @@ antithesis" construction ("X, not Y") that reads as AI-written.
 - **First live post:** 2026-12-12, Instagram image post for `/guides/espresso-pressure-why-lower-can
   -taste-better/`, posted via Claude in Chrome in the logged-in `finbarcoffeeco` account, with
   location ("Warsaw, Poland", tying to the cited study) and alt text added. Logged in
-  `data/social-post-log.json`. Pinterest pin for the same article is next in the queue.
+  `data/social-post-log.json`.
+- **Second live post, same day:** the Pinterest pin for the same article, posted to a new public
+  board ("Espresso & Brewing Guides") via Claude in Chrome on the Finbar Pinterest account — title
+  "More pressure won't pull a better shot.", the same description used for the Instagram caption's
+  longer form, plain photo crop (no baked-in text, per the override above). **Published with no
+  destination link**: Pinterest's own spam filter blocked `finbarcoffee.com` outright (tested the
+  bare domain, the `/guides/...` path, and a `www.` variant — all three got "we blocked this link
+  because it may lead to spam"), which reads as a new/unclaimed-domain trust issue rather than
+  anything wrong with the URL itself. **Open follow-up: claim/verify finbarcoffee.com as a business
+  website on Pinterest** (Settings → Claim), then re-add the link to this pin and to future ones —
+  until then, Pinterest pins drive brand awareness only, not click-through to the site. Logged in
+  `data/social-post-log.json`.
 
 **Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
 process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
