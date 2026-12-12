@@ -2,6 +2,8 @@
 import { STAGE, isLive } from '../../lib/pages';
 import { HARDNESS_BANDS, HARDNESS_SOURCE } from '../../lib/water-hardness';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-by-water-hardness-hero.jpg';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
@@ -64,6 +66,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Cleaning and maintaining an espresso machine's drip tray and components" />
   <p>
     Every manufacturer's descaling guidance comes back to the same variable: how hard your water
     is. Nespresso states the three tiers directly: "Hard water: every 1–2 months. Medium hardness:

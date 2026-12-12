@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/is-coffee-a-fruit-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema } from '../../lib/schema';
@@ -51,6 +53,7 @@ const faq = [
   eyebrow="Coffee curiosities"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Ripe red coffee cherries growing on the branch" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> yes, botanically. <a href={S.sca.url}>The Specialty Coffee Association’s own botany guide</a> describes the coffee plant’s fruit as a two-seeded drupe (the same fruit category as a peach or a cherry), commonly called a coffee cherry. The coffee “bean” is the seed inside it, not the fruit itself.

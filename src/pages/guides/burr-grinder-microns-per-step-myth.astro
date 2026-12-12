@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-grinder-microns-per-step-myth-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema } from '../../lib/schema';
@@ -61,6 +63,7 @@ const faq = [
   eyebrow="Guide"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A grinder's digital display showing its burr-gap setting in millimeters" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> a “microns per step” figure on a spec sheet is a measurement of the burr

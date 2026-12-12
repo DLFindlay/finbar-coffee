@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-grind-temperature-tamping-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema } from '../../lib/schema';
@@ -58,6 +60,7 @@ const faq = [
   eyebrow="Guide"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A moka pot brewing on an induction stovetop, its chamber open to show the grounds" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> grind coarser than espresso, start with room-temperature water, never press

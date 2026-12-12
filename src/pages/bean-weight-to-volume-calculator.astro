@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/bean-weight-to-volume-calculator-hero.jpg';
 import SaveSetup from '../components/SaveSetup.svelte';
 import EmailCapture from '../components/EmailCapture.svelte';
 import { CAPTURE_FORM_ID } from '../lib/email-capture';
@@ -55,6 +57,7 @@ const faq = [
     <h1>{title}</h1>
     <ToolMeta path={path} />
     <p class="lede">Enter a weight of beans and see the volume it takes up, or the other way around.</p>
+    <ArticleHero src={heroImage} alt="Whole coffee beans being measured on a kitchen scale" />
 
     <BeanWeightToVolume client:load />
 

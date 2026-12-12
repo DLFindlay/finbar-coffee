@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/japanese-vending-machine-coffee-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema } from '../../lib/schema';
@@ -55,6 +57,7 @@ const faq = [
   eyebrow="Coffee curiosities"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A row of Japanese vending machines selling canned hot and cold drinks" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> UCC Ueshima Coffee, a Kobe coffee company, launched the world’s first canned

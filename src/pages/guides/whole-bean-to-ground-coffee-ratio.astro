@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema } from '../../lib/schema';
@@ -51,6 +53,7 @@ const faq = [
   eyebrow="Guide"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Whole coffee beans being weighed on a digital kitchen scale" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> weigh whole beans on a scale before you grind, in grams. Grinding changes a

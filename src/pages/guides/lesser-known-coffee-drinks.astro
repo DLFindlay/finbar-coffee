@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/lesser-known-coffee-drinks-hero.jpg';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
 import { definedTermSetSchema, faqSchema } from '../../lib/schema';
@@ -91,6 +93,7 @@ const faq = [
   eyebrow="Guide"
   schema={[definedTermSetSchema({ name: 'Lesser-known coffee drinks', path: PATH, terms: TERMS }), faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="An unusual coffee drink in a glass, garnished and ready to serve" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> this is a companion to our <a href="/guides/coffee-drinks-glossary/">main

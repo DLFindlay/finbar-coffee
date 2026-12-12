@@ -1,6 +1,8 @@
 ---
 import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-freshness-15-15-15-rule-hero.jpg';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
@@ -62,6 +64,7 @@ const faq = [
   author="anya"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Freshly roasted coffee beans cooling, with visible oil sheen and steam" />
   <p>
     The 15-15-15 rule packages three separate freshness windows (for green beans, roasted beans,
     and ground coffee) into one phrase roasters use when they only get a few seconds to explain

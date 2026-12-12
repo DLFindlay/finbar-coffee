@@ -1,5 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-gaskets-hero.jpg';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
@@ -54,6 +56,7 @@ const faq = [
 ];
 ---
 <Article title={title} description={description} author="chris" eyebrow="Moka pot" schema={[faqSchema(faq)]}>
+  <ArticleHero src={heroImage} alt="A disassembled moka pot showing its rubber gasket and filter plate" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> buy the gasket for your pot’s maker, model and cup size. Bialetti sells its

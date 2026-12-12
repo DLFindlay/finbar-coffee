@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/caffeine-curfew-calculator-hero.jpg';
 import CaffeineCurfewCalculator from '../components/CaffeineCurfewCalculator.svelte';
 import Faq from '../components/Faq.astro';
 import ToolMeta from '../components/ToolMeta.astro';
@@ -59,6 +61,7 @@ const faq = [
       Pick a drink and your bedtime. We'll work out the latest time to have it and still fall under a
       sleep-affecting dose by then.
     </p>
+    <ArticleHero src={heroImage} alt="A cup of coffee beside a clock, representing a late-evening caffeine cutoff" />
 
     <CaffeineCurfewCalculator client:load />
 
