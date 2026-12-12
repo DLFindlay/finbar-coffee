@@ -1248,6 +1248,32 @@ time) and sends a short clicks/impressions/CTR/position + latest-deploy summary.
   the card, driving Chrome, updating the dedup state, committing). Not yet run for the first time as
   of this entry.
 
+**Image specs corrected + first post live (2026-12-12, same day):** David flagged two problems with
+the above before anything actually posted: (1) the shared 1080x1080 square doesn't match either
+platform's real 2026 recommendation, and (2) the drafted captions/titles leaned on a "neat
+antithesis" construction ("X, not Y") that reads as AI-written.
+- **Aspect ratios fixed:** `generate_card.py` (quote/stat cards) now renders at Instagram's actual
+  default, 1080x1350 (4:5), with text kept inside a centered safe zone since the profile grid still
+  crops everything to 3:4. New `generate_article_card.py` handles per-article posts: Instagram gets
+  1080x1350, Pinterest gets 1000x1500 (2:3) — Pinterest's own guidance warns other ratios "may
+  negatively impact performance" and risk truncation in-feed. Posting the landscape (3:2) article
+  hero as-is would have been letterboxed/cropped on both, so this crops-to-fill instead of
+  stretching. `card-template.html` (the old Playwright reference) retired as redundant.
+- **Instagram article posts ship as a plain photo crop, no text baked in** (David's call) — the
+  headline lives in the caption instead. Pinterest keeps a title bar overlay, since Pinterest's own
+  best practice is that a pin should make sense out of context; an Instagram feed post already has
+  its caption alongside it, so the same reasoning doesn't carry over.
+- **Caption/title style:** retired the "X, not Y" construction site-wide in social copy (the specific
+  flagged example was reusing the live article's own title, "why 9 bar is a ceiling, not a target",
+  verbatim in a caption — replaced with a plain declarative, "More pressure won't pull a better
+  shot."). General Instagram caption research (Shopify, Brandwatch, Loomly, Metricool, craverapp)
+  converged on: lead with a one-line hook, keep it short and punchy rather than story-length for a
+  stat/fact post, 3-5 relevant hashtags rather than stuffing — applied to the Dec 2026 captions.
+- **First live post:** 2026-12-12, Instagram image post for `/guides/espresso-pressure-why-lower-can
+  -taste-better/`, posted via Claude in Chrome in the logged-in `finbarcoffeeco` account, with
+  location ("Warsaw, Poland", tying to the cited study) and alt text added. Logged in
+  `data/social-post-log.json`. Pinterest pin for the same article is next in the queue.
+
 **Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
 process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
 cadence in the decision logs is staged publishing of already-written content, not live news-jacking).

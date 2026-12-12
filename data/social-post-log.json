@@ -1,4 +1,10 @@
 {
   "_comment": "Tracks which published articles have had their Instagram image-post and Pinterest pin, so the social-posting scheduled task knows what's still due. One entry per article path. 'heroPostedInstagram'/'heroPostedPinterest' are ISO dates (null = not posted yet).",
-  "articles": []
+  "articles": [
+    {
+      "path": "/guides/espresso-pressure-why-lower-can-taste-better/",
+      "heroPostedInstagram": "2026-12-12",
+      "heroPostedPinterest": null
+    }
+  ]
 }

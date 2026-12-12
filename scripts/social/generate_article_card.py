@@ -13,6 +13,12 @@ Platform sizes (2026 current recommendations - see STRATEGY.md):
                              top/bottom edge since the profile grid further crops to 3:4)
   pinterest  -> 1000x1500  (2:3, Pinterest's standard pin size - other ratios can get truncated)
 
+Instagram feed posts ship as the cropped photo alone, no text baked into the image (the title
+lives in the caption instead) - per David's call, 2026-12-12. Pinterest keeps the title bar:
+Pinterest's own best practice is to add a text overlay so a pin makes sense out of context, which
+doesn't apply the same way to an Instagram feed post that already carries a caption beside it.
+Pass --no-text to force the plain-photo crop on any platform; it's the instagram default.
+
 Usage:
   python3 scripts/social/generate_article_card.py <photo-path> <title> <output.png> --platform instagram
   python3 scripts/social/generate_article_card.py <photo-path> <title> <output.png> --platform pinterest
@@ -74,13 +80,25 @@ def main():
     parser.add_argument("title")
     parser.add_argument("out_path")
     parser.add_argument("--platform", choices=sorted(SIZES), required=True)
+    parser.add_argument(
+        "--no-text", action="store_true",
+        help="Plain photo crop, no title bar baked in (Instagram's default; see module docstring)",
+    )
     args = parser.parse_args()
 
     w, h = SIZES[args.platform]
-    bar_h = int(h * 0.24)
-    photo_h = h - bar_h
+    plain = args.no_text or args.platform == "instagram"
 
     photo = Image.open(args.photo_path).convert("RGB")
+
+    if plain:
+        canvas = fit_cover(photo, w, h)
+        canvas.save(args.out_path)
+        print(f'Wrote {args.out_path} ({w}x{h}, {args.platform}, plain photo crop)')
+        return
+
+    bar_h = int(h * 0.24)
+    photo_h = h - bar_h
     photo = fit_cover(photo, w, photo_h)
 
     canvas = Image.new("RGB", (w, h), ESPRESSO)
