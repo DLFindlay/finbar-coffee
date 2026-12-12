@@ -1288,6 +1288,23 @@ antithesis" construction ("X, not Y") that reads as AI-written.
   website on Pinterest** (Settings → Claim), then re-add the link to this pin and to future ones —
   until then, Pinterest pins drive brand awareness only, not click-through to the site. Logged in
   `data/social-post-log.json`.
+- **Domain claim completed, link-add still blocked (2026-12-12, same day):** added Pinterest's
+  domain-verification meta tag (`<meta name="p:domain_verify" content="b3cf7e9537f5286e4ee5dc8ecb6c8c5c">`)
+  to `src/layouts/Base.astro` alongside the existing Google verification tag, confirmed it live on
+  production via the Netlify deploy and a direct DOM check in Chrome (WebFetch misread the page and
+  can't be trusted for this), then completed Pinterest's "Claim your website" flow at
+  `https://es.pinterest.com/settings/claim/` — **Pinterest confirmed "Connected — You're all set!
+  finbarcoffee.com"**, so the domain itself is now claimed/verified. However, re-adding the link to
+  the already-published pin (via its Edit Pin panel → Link field → Save) still does not persist:
+  tried multiple times, including a plain retry, a Tab-forced blur, and a throwaway-keystroke
+  live-revalidation, and one attempt did fire a real `ApiResource/update` POST that returned 200 —
+  but reopening the pin fresh each time still shows the Link field reverted to empty ("Add a link").
+  Root cause not confirmed — may be a newly-claimed domain needing longer to propagate through
+  Pinterest's spam/trust system than the claim UI itself does, or something pin-specific. **Next
+  step, not yet attempted: wait a day or more and retry the Edit Pin → Link flow once, rather than
+  continuing to hammer it same-day** — if it still silently fails, treat it as a known Pinterest
+  platform limitation for this pin and make sure the *next* pin (posted after the domain has had
+  time to settle as claimed) gets its link at publish time instead of needing a retrofit.
 
 **Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
 process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
