@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE } from '../../lib/pages';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/burr-replacement-timing-hero.jpg';
 
 const title = 'When to replace your grinder’s burrs';
 const description =
@@ -56,6 +58,7 @@ const faq = [
   author="kevin"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A coffee grinder's gear-driven burr adjustment mechanism among whole beans" />
   <p>
     Burrs wear gradually, not suddenly, so there’s no single countdown that fits every grinder.
     It depends on burr material, how fine you grind, and how much coffee passes through. The
