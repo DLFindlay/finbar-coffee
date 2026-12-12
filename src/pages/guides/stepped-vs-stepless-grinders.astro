@@ -2,8 +2,14 @@
 import { grinderHref, STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
 import { grinders, displayName } from '../../lib/grinders';
 import { faqSchema } from '../../lib/schema';
+
+// Hero is a real photo (Pexels, CLAUDE.md: never AI, never reused elsewhere), sourced 2026-12-12.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 
 const title = 'Stepped vs. stepless grinders: what the click actually buys you';
 const description =
@@ -43,6 +49,8 @@ const faq = [
   author="laura"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="A hand turning the dial of an espresso grinder, dosing ground coffee into a portafilter" />}
+
   <p>
     “Stepped” and “stepless” describe how a grinder moves between grind settings, and the dataset
     behind our <a href="/grinders/">grinder comparison</a> tags every model with one of four values:

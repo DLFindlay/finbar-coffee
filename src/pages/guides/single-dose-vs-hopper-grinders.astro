@@ -2,8 +2,14 @@
 import { grinderHref, STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
 import { grinders, displayName } from '../../lib/grinders';
 import { faqSchema } from '../../lib/schema';
+
+// Hero is a real photo (Pexels, CLAUDE.md: never AI, never reused elsewhere), sourced 2026-12-12.
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 
 const title = 'Single-dose vs. hopper-fed grinders: what you’re actually trading off';
 const description =
@@ -46,6 +52,8 @@ const faq = [
   author="laura"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="Coffee beans measured on a digital scale beside a single-dose cup, weighed out before grinding" />}
+
   <p>
     The two labels describe how beans get to the burrs. A hopper grinder has a bean container
     mounted on top that feeds the burrs by gravity, so beans sit loaded and ready. A single-dose

@@ -2,6 +2,8 @@
 import Article from '../../layouts/Article.astro';
 import Sources from '../../components/Sources.astro';
 import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
 import { definedTermSetSchema, faqSchema } from '../../lib/schema';
 
 /**
@@ -13,7 +15,12 @@ import { definedTermSetSchema, faqSchema } from '../../lib/schema';
  * attribution to John Weiss is from Daily Coffee News' interview with him, corroborated by Clive
  * Coffee and Seattle Coffee Gear; the Q Grader program is described from the SCA's own current page,
  * since the SCA took over operating the program from the Coffee Quality Institute on 2025-10-01.
+ *
+ * Hero is a real photo (Pexels, CLAUDE.md: never AI, never reused elsewhere), sourced 2026-12-12.
  */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-equipment-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
 const PATH = '/guides/coffee-equipment-terms/';
 const title = 'Coffee equipment terms: burrs, WDT, Q Grader and more';
 const description =
@@ -105,6 +112,8 @@ const faq = [
   eyebrow="Coffee words"
   schema={[definedTermSetSchema({ name: 'Coffee equipment terms', path: PATH, terms: TERMS }), faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="Two espresso grinders with their bean hoppers and burr housings, bean dispensers filled, side by side on a café counter" />}
+
   <div class="summary">
     <p>
       <strong>Short version:</strong> the words that come up around grinders and espresso prep:
