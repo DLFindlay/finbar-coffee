@@ -169,7 +169,15 @@ browser at 320px and fails on the two bugs below; run it before pushing any layo
   fight, a non-match). Wrap both sides in `:global()` when styling a prop-passed class that lands
   on another component's markup.
 - Run `npm run build`, `npm run check-links`, `npm run check-copy` and `npx astro check` before
-  every push, plus `npm run check-mobile` after any layout, CSS or table change.
+  every push, plus `npm run check-mobile` after any layout, CSS or table change, and
+  `npm run check-creatives` (takes an optional lead-days argument, default 60) whenever a new page
+  is reserved into `STAGE` or written. It catches a gap the other checks can't: the hero-import
+  pattern (`{hero && <ArticleHero .../>}`) renders nothing, with no build or lint error, if the
+  referenced photo file doesn't exist — so a guide or tool page can have full written content and
+  zero visuals indefinitely without anything failing. This happened to several near-term pages
+  unnoticed (see `docs/STRATEGY.md`'s 2026-12-12 creative-audit entries) before the script existed.
+  Run it, source a real photo for anything it flags (never AI, per the stock-photography section
+  below), or wrap a `DiagramFigure` if the page is better served by a data diagram, then re-run.
 - A page staged for a future date (`STAGE` / `isLive()` in `src/lib/pages.ts`) is built but carries
   `noindex` and stays out of the sitemap and internal links until a build on or after its date
   (`Base.astro` does this automatically). Don't "Request indexing" in Search Console for it before

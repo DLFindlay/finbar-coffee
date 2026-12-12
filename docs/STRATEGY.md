@@ -2364,3 +2364,63 @@ covers the topic; chasing the bare head term itself isn't worth a dedicated page
 `best moka pot` / `italian stovetop coffee machine` (buying-guide angle, ~6.5k combined vol) look like
 they'll be substantially covered once `mokaModels` is actually written — confirm scope then rather
 than reserving a duplicate slot now.
+
+## Decision log: creative-completeness audit, round 2 — automated checker built (2026-12-12)
+
+Round 1 (same day, see the entry above this one) fixed 3 near-term guides by hand (`coffee-equipment-terms`, `stepped-vs-stepless-grinders`, `single-dose-vs-hopper-grinders`) and judged the rest of the pipeline through `hoffmannAeroPress` (2026-12-24) to be covered by a manual `grep` for the literal string `ArticleHero`/`DiagramFigure` in each page's source.
+
+That manual method was wrong. It only confirms the component is *imported and conditionally rendered*, not that the photo file it depends on actually exists — the pattern is `{hero && <ArticleHero src={hero} .../>}`, which silently renders nothing (no build error, no `astro check` warning, no `check-copy` failure) when the glob-imported file is missing. `moka-pot-sizes`, `moka-pots-compared`, `how-a-moka-pot-works`, `coffee-drinks-glossary` and others were all wrongly marked "has a visual" in round 1's manual pass on exactly this basis.
+
+Fixed properly this round: built `scripts/check-creatives.mjs` (wired into `npm run check-creatives`, documented in `CLAUDE.md`'s house-conventions section). It parses `STAGE`/`PAGES`/`recipes.ts` directly, resolves every `guide`/`tool` page (recipes included) due live within a lead window (default 60 days, configurable) against the two accepted patterns — a real `ArticleHero` photo file that actually exists on disk, or a `DiagramFigure` — and flags anything with neither. Two known hub/index pages (`/recipes/`, `/guides/glossary/`) are exempted since they link out rather than carrying their own content.
+
+Run with a 400-day window to see the whole current backlog, this is what it found (36 pages, every one previously unflagged):
+
+```
+
+  2026-12-17  /recipes/tetsu-kasuya-4-6-method/  —  no src/assets/stock/recipes/tetsu-kasuya-4-6-method.jpg
+  2026-12-21  /recipes/james-hoffmann-v60/  —  no src/assets/stock/recipes/james-hoffmann-v60.jpg
+  2026-12-23  /guides/cost-of-a-cup-of-coffee-in-ireland/  —  no ArticleHero and no DiagramFigure
+  2026-12-24  /recipes/james-hoffmann-aeropress/  —  no src/assets/stock/recipes/james-hoffmann-aeropress.jpg
+  2026-12-26  /guides/burr-replacement-timing/  —  no ArticleHero and no DiagramFigure
+  2026-12-27  /guides/static-in-grounds/  —  no ArticleHero and no DiagramFigure
+  2026-12-28  /recipes/james-hoffmann-french-press/  —  no src/assets/stock/recipes/james-hoffmann-french-press.jpg
+  2026-12-29  /guides/grind-without-a-grinder/  —  no ArticleHero and no DiagramFigure
+  2026-12-30  /guides/decaf-grind-size/  —  no ArticleHero and no DiagramFigure
+  2026-12-31  /recipes/scott-rao-pour-over/  —  no src/assets/stock/recipes/scott-rao-pour-over.jpg
+  2027-01-04  /guides/how-a-moka-pot-works/  —  no ArticleHero and no DiagramFigure
+  2027-01-05  /guides/dial-in-espresso/  —  no ArticleHero and no DiagramFigure
+  2027-01-06  /guides/best-grinder-for-aeropress/  —  no ArticleHero and no DiagramFigure
+  2027-01-07  /recipes/james-hoffmann-moka-pot/  —  no src/assets/stock/recipes/james-hoffmann-moka-pot.jpg
+  2027-01-08  /guides/pour-over-troubleshooting/  —  no ArticleHero and no DiagramFigure
+  2027-01-09  /guides/espresso-troubleshooting/  —  no ArticleHero and no DiagramFigure
+  2027-01-11  /recipes/matt-winton-five-pour-v60/  —  no src/assets/stock/recipes/matt-winton-five-pour-v60.jpg
+  2027-01-13  /guides/espresso-puck-prep-wdt/  —  no ArticleHero and no DiagramFigure
+  2027-01-18  /guides/moka-pot-sizes/  —  no ArticleHero and no DiagramFigure
+  2027-01-19  /guides/grinder-retention-explained/  —  no ArticleHero and no DiagramFigure
+  2027-01-21  /guides/coffee-drinks-glossary/  —  no ArticleHero and no DiagramFigure
+  2027-01-21  /guides/coffee-freshness-15-15-15-rule/  —  no ArticleHero and no DiagramFigure
+  2027-01-23  /guides/descale-by-water-hardness/  —  no ArticleHero and no DiagramFigure
+  2027-01-25  /guides/moka-pot-gaskets/  —  no ArticleHero and no DiagramFigure
+  2027-01-28  /guides/moka-pots-compared/  —  no ArticleHero and no DiagramFigure
+  2027-02-18  /guides/why-finland-drinks-the-most-coffee/  —  no ArticleHero and no DiagramFigure
+  2027-02-22  /bean-weight-to-volume-calculator/  —  no ArticleHero and no DiagramFigure
+  2027-02-25  /burr-finder/  —  no ArticleHero and no DiagramFigure
+  2027-03-01  /guides/what-is-a-burr-grinder/  —  no ArticleHero and no DiagramFigure
+  2027-03-04  /guides/moka-pot-grind-temperature-tamping/  —  no ArticleHero and no DiagramFigure
+  2027-03-08  /guides/burr-grinder-microns-per-step-myth/  —  no ArticleHero and no DiagramFigure
+  2027-03-11  /guides/whole-bean-to-ground-coffee-ratio/  —  no ArticleHero and no DiagramFigure
+  2027-03-15  /guides/japanese-vending-machine-coffee/  —  no ArticleHero and no DiagramFigure
+  2027-03-18  /guides/is-coffee-a-fruit/  —  no ArticleHero and no DiagramFigure
+  2027-03-22  /guides/lesser-known-coffee-drinks/  —  no ArticleHero and no DiagramFigure
+  2027-04-01  /caffeine-curfew-calculator/  —  no ArticleHero and no DiagramFigure
+
+```
+
+**Priority tiers for working through this:**
+- **Urgent (live within 30 days, fix before their date):** the 5 recipes (`tetsu-kasuya-4-6-method` 12-17, `james-hoffmann-v60` 12-21, `james-hoffmann-aeropress` 12-24, `james-hoffmann-french-press` 12-28, `scott-rao-pour-over` 12-31), `cost-of-a-cup-of-coffee-in-ireland` (12-23 — see its own note below, this one isn't a plain missing-photo gap), `burr-replacement-timing` (12-26), `static-in-grounds` (12-27), `grind-without-a-grinder` (12-29), `decaf-grind-size` (12-30).
+- **Soon (Jan 2027):** `james-hoffmann-moka-pot`, `dial-in-espresso`, `best-grinder-for-aeropress`, `pour-over-troubleshooting`, `espresso-troubleshooting`, `matt-winton-five-pour-v60`, `espresso-puck-prep-wdt`, `moka-pot-sizes`, `grinder-retention-explained`, `coffee-drinks-glossary`, `coffee-freshness-15-15-15-rule`, `descale-by-water-hardness`, `moka-pot-gaskets`, `moka-pots-compared`.
+- **Later (Feb 2027 on):** everything from `why-finland-drinks-the-most-coffee` (02-18) through `caffeine-curfew-calculator` (04-01) — more runway, revisit this list with `npm run check-creatives` closer to each date rather than re-deriving it by hand.
+
+**`cost-of-a-cup-of-coffee-in-ireland` is a different kind of gap than the rest of this list.** It isn't a missing-photo case like the others: the Deutsche Bank source panel this cluster is built on tracks exactly one Irish city (Dublin — confirmed in `IE_CITIES` in `coffee-prices.ts`), so the page deliberately skipped the `CostOfCoffeeMap` the US/UK/EU/AU siblings use (one dot on a map of Ireland isn't a useful visual) and leans on a second, EUR-based Numbeo small-town table instead — explained in the page's own FAQ copy. It still shipped with zero visual of any kind, though. Simplest fix in keeping with the rest of the site: an `ArticleHero` real photo (Dublin café scene), not a forced map or a new chart component just for this one page.
+
+**Recipes need their own stock folder.** `src/assets/stock/recipes/` doesn't exist yet — none of the 7 non-`noHero` recipes (`james-hoffmann-clever-dripper` is intentionally `noHero: true`) have ever had a photo. The `[slug].astro` template already supports it (`import.meta.glob('../../assets/stock/recipes/*.jpg')`, keyed by the recipe's own URL slug) — just needs the folder populated, one real photo per recipe, same sourcing rule as everywhere else.
