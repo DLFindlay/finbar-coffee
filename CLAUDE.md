@@ -97,6 +97,23 @@ Since this needs the price-checking workaround above, it's gated the same way: t
 whichever source David picks for price data, not something to attempt by scraping/navigating
 Amazon directly.
 
+## Pinterest pin links — known recurring save issue, check and log every time
+
+As of 2026-12-12, `finbarcoffee.com` is claimed/verified on Pinterest (Settings → Claim →
+"Connected"), but the first pin published that day (`espresso-pressure-why-lower-can-taste-better`)
+still would not accept a destination link in its Edit Pin panel even after the claim succeeded —
+the Save button appeared to work (one attempt fired a real `ApiResource/update` POST that returned
+200) but the Link field reverted to empty every time the panel was reopened fresh. Root cause
+unconfirmed — may be a trust/propagation delay after a domain is newly claimed, may be pin-specific.
+
+**Every time a new Pinterest pin is published, verify its link actually persisted** (reopen Edit
+Pin on a fresh page load/navigation, not just trust the Save click) **and log the outcome** — in
+this same section, dated — whether it worked cleanly or needed a retry, and after how long since
+the domain claim. The goal is to build up enough data points to tell whether this is a one-off
+first-pin-after-claiming glitch or a standing Pinterest quirk that needs a workaround (e.g. always
+adding the link at publish time rather than editing it in afterward, or always double-checking
+after a short delay). Do not just retry blindly in the moment and move on without a dated note here.
+
 ## Strategy and competitive position
 
 `docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home
