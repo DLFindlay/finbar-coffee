@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE } from '../../lib/pages';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
 
 const title = 'Why coffee grounds cling to everything, and the fix (RDT)';
 const description =
@@ -52,6 +54,7 @@ const faq = [
   author="caitriona"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Freshly ground coffee in a portafilter basket, clumping together instead of falling cleanly" />
   <p>
     Grounds clinging to the inside of the hopper, dusting the counter around the chute, or clumping
     together instead of falling cleanly into the portafilter isn’t a fault in your grinder. It's
