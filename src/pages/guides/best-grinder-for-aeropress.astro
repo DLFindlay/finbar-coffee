@@ -1,10 +1,12 @@
 ---
 import { grinderHref, STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { grinders, displayName } from '../../lib/grinders';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/best-grinder-for-aeropress-hero.jpg';
 
 const title = 'The best grinder for AeroPress, from our own dataset';
 const description =
@@ -52,6 +54,7 @@ const faq = [
   author="laura"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="An AeroPress coffee maker beside a bag of whole beans and a grinder" />
   <p>
     AeroPress sits in an unusually wide spot on the grind-size spectrum. Our{' '}
     <a href="/grind-size-chart/">grind size reference</a> lists it as {aero.grindLabel.toLowerCase()},

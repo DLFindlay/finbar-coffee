@@ -1,9 +1,11 @@
 ---
 import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
 import { faqSchema, howToSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/dial-in-espresso-hero.jpg';
 
 const title = 'How to dial in espresso: a step-by-step process, not a recipe';
 const description =
@@ -81,6 +83,7 @@ const faq = [
     }),
   ]}
 >
+  <ArticleHero src={heroImage} alt="A barista pulling an espresso shot, watching it stream into the cup" />
   <p>
     "Dialing in" means adjusting a grinder and shot until espresso from a given bag of beans lands
     in a target ratio and tastes the way you want. It isn't a fixed recipe, because the right grind
