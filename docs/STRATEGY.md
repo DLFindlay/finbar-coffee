@@ -2305,3 +2305,22 @@ happens to be cloud-only; flagged to David in this run's closing message rather 
 since that's his setting to flip.
 
 Verification: no code changed this pass, so no build/push.
+
+## Decision log: spam "backlinks" in Semrush — no action needed (2026-12-12)
+
+David flagged Semrush's Backlink Analytics report for finbarcoffee.com showing 27 unrequested
+backlinks and asked where they came from. Checked `backlinks_overview` and the full `backlinks`
+list: every single one is from the same automated link-farm pattern — `.xyz` domains with
+sequential numeric slugs (`23342555.xyz`, `2334259.xyz`, etc.) auto-generating junk "SEO backlink
+service" pitch pages that stuff a real domain's name into their own title and anchor text to look
+legitimate, then crawl/submit themselves to backlink indexes. finbarcoffee.com was swept up as a
+random target, not anything David did.
+
+**Why this needs no cleanup:** all 27 are `nofollow` (zero ranking credit passed), all have a page
+authority score of 0, spread across 27 referring domains and 25 different /24 IP blocks (a
+scattered bot network, not one coordinated attacker), and every link's `first_seen`/`last_seen`
+timestamp is identical per link with no change over time — consistent with one-time mass generation,
+not an ongoing campaign. Google already discounts nofollow + zero-authority links automatically, so
+there's nothing to disavow via Search Console at this volume/quality. Re-check only if the referring-
+domain count grows into the hundreds or any of them show real authority/dofollow status, which would
+change the read from "background spam noise" to "worth a disavow file."
