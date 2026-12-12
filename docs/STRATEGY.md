@@ -2324,3 +2324,43 @@ not an ongoing campaign. Google already discounts nofollow + zero-authority link
 there's nothing to disavow via Search Console at this volume/quality. Re-check only if the referring-
 domain count grows into the hundreds or any of them show real authority/dofollow status, which would
 change the read from "background spam noise" to "worth a disavow file."
+
+## Decision log: Semrush keyword-gap pass vs honestcoffeeguide.com (2026-12-12)
+
+David asked for a free-where-possible keyword-gap pass against Honest Coffee Guide and to queue
+whatever's genuinely new into the content flow. Pulled the first 80 rows of Semrush's Keyword Gap
+report (`domain_domains`, HCG minus finbarcoffee.com, US database, sorted by volume) — no other paid
+tool needed, this one report covers it. Cross-checked every hit against the existing `grinders.json`
+dataset and the `STAGE` schedule in `src/lib/pages.ts` before deciding what's actually new.
+
+**Result: most of what showed up is already queued.** The existing pipeline already reserves
+`americanoVsLongBlackVsRedEye` (covers the Americano cluster), `coffeeDrinkVariants` (covers cafe
+cubano) and `milkDrinkDifference` (covers macchiato vs cappuccino vs latte) — all independently
+surfaced again by this pass, which is a good sign the prior gap-research rounds read the landscape
+correctly. `drinksGlossary` (flat white, espresso, cappuccino, long black) already covers the single
+highest-volume hit (`what is a flat white`, 110k) — no new reservation needed there, though when that
+page is actually written it should explicitly fold in the breve/au-lait cluster below rather than
+stopping at its current four named drinks.
+
+**Genuinely new, reserved into STAGE:**
+
+| Reservation | What it covers | Why it's new |
+|---|---|---|
+| `breveAuLaitGlossary` (2027-05-09) | Breve + café au lait definitions | Not named anywhere on site or in any existing reservation. Combined Semrush volume across variants (breve, what is a breve, breve coffee, whats a breve, what is breve coffee, breve meaning, breve milk, breve vs latte, au lait, café au lait) is roughly 95k, and KD is mostly 13-36 — genuinely low for that volume. HCG itself only ranks position 8-21 for most of these, meaning this isn't dominated by a huge-authority site; it's a realistically beatable gap, not a vanity head term to auto-reject. |
+| `ratioByBrewMethod` (2027-05-13) | Method-specific ratio landing content: pour-over ratio, french press ratio, drip ratio, "how much coffee per cup" variants | ~40k combined volume (pour over coffee ratio 6.6k, how much coffee grounds per cup 6.6k, french press coffee to water ratio 4.4k, how much ground coffee per cup 5.4k, how much coffee for 12 cups 4.4k, coffee to water ratio french press 2.9k, drip coffee ratio 2.4k, coffee brewing ratio drip 2.4k, coffee proportions drip 2.4k), KD22-39. The existing `/guides/coffee-to-water-ratio/` page is generic; none of these method-specific phrasings are individually title-targeted. Zero new research — `brew-methods.ts` already has the per-method data, this is landing-page copy plus pre-filled `coffee-ratio-calculator` links per method. |
+| `zernoZ1Grinder` (2027-05-16) | Zerno Z1 grinder entry | Confirmed absent from `grinders.json` (checked every existing id directly). 2,900 search volume at KD 8 — unusually low difficulty for that volume, worth taking seriously. Unlike the ratio cluster above, this needs real research before it can be added: burr size/type, price and espresso/filter/coarse micron ranges, sourced and verified the same way every other grinder in the dataset was, not estimated. |
+
+**Not a content gap — flag for later, no new page:** `fellow ode gen 2` (3,600 vol), `1zpresso`
+(4,400 vol), `df64 gen 2` (2,400 vol) and `kingrinder k6` (5,400 vol) all showed up as keyword gaps
+against HCG, but all four already have live grinder pages and the full grinder×brew-method combo
+pages (confirmed in `grinders.json` and the `/dist/og/` build output). HCG outranking us here is a
+domain-authority/backlink gap, not a missing-content gap — revisit once there's real traffic/backlink
+data to anchor an on-page-SEO pass, same "revisit once X" discipline as the Semrush-cost note
+elsewhere in this doc, not something to chase by rewriting pages that already exist.
+
+**Deliberately left out:** `moka pot` (90.5k vol) and its misspellings (`mock pot`, `mocha pot`,
+`mokapot`) — KD50-55, and the existing moka cluster (How It Works/Sizes/Gaskets/Models) already
+covers the topic; chasing the bare head term itself isn't worth a dedicated page on a new domain.
+`best moka pot` / `italian stovetop coffee machine` (buying-guide angle, ~6.5k combined vol) look like
+they'll be substantially covered once `mokaModels` is actually written — confirm scope then rather
+than reserving a duplicate slot now.

@@ -149,6 +149,12 @@ export const STAGE = {
   nitroVsRegularColdBrew: '2027-05-01', // keyword-gap: nitrogen-infusion mechanism vs plain cold brew, extends cold-brew-dilution-calculator content, needs a real source check
   ristrettoVsLungoVsEspresso: '2027-05-05', // keyword-gap: espresso shot-volume/time variants, zero new research — builds on the existing INEI espresso standard already cited in what-is-espresso and dial-in-espresso
 
+  // Semrush keyword-gap pass vs honestcoffeeguide.com (2026-12-12, see STRATEGY.md decision log of
+  // the same date). Reserved ahead of each page's own build, same pattern as the passes above.
+  breveAuLaitGlossary: '2027-05-09', // keyword-gap: Breve and café au lait aren't defined anywhere on site yet (combined Semrush volume ~95k across variants, KD mostly 13-36 despite HCG only ranking #8-21 for most of them — a real, beatable gap, not a vanity head term); extends coffee-drinks-glossary, needs a real source check, same sourcing bar as drinksGlossary/americanoVsLongBlackVsRedEye
+  ratioByBrewMethod: '2027-05-13', // keyword-gap: method-specific ratio long-tails (pour-over/french-press/drip ratio + "how much coffee per cup" variants, combined ~40k volume, KD22-39) aren't individually title-targeted by the existing generic coffee-to-water-ratio guide; zero new research, built from brew-methods.ts data already on site plus pre-filled calculator links per method
+  zernoZ1Grinder: '2027-05-16', // keyword-gap: Zerno Z1 (2,900 vol, KD 8 — unusually low for the volume) isn't in grinders.json yet; needs real specs sourced (burr size/type, price, espresso/filter/coarse micron ranges) before adding, same rigor as every other grinders.json entry — NOT zero-research like the ratio/stepped-vs-stepless entries above
+
   // Reddit "coffee grinder" keyword-alert triage (2026-12-11, see STRATEGY.md decision log of the
   // same date). Every date from 12-11 through 12-24 was already claimed by other sessions' work by
   // the time this landed, so these share an existing date rather than displacing a reservation.
