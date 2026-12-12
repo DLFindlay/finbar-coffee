@@ -12,8 +12,11 @@ interface Props {
   alt: string;
   /** Set false for a below-the-fold hero (rare); defaults to eager/high-priority for LCP. */
   priority?: boolean;
+  /** Override the output format's default compression (Astro/sharp default) for one unusually
+   * heavy source photo, visually verified at the lower quality before use. Leave unset elsewhere. */
+  quality?: number;
 }
-const { src, alt, priority = true } = Astro.props;
+const { src, alt, priority = true, quality } = Astro.props;
 ---
 <div class="hero-image">
   <Image
@@ -23,6 +26,7 @@ const { src, alt, priority = true } = Astro.props;
     sizes="(max-width: 768px) 100vw, 1200px"
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}
+    {...quality ? { quality } : {}}
   />
 </div>
 
