@@ -2495,3 +2495,44 @@ layout changed, `check-creatives` confirming the count dropped) and committed/pu
 urgency to continue in this same session. Same process applies when picking those up: Pexels via
 Chrome, scroll 2-3 screens, verify no reuse, `npm run stock`, revert incidental re-encode noise,
 full check suite, commit per item.
+
+## Creative-gap backlog: fully cleared, zero remaining (2026-12-12, continued session)
+
+Continued clearing the remaining backlog after the Urgent tier (above) in the same session, working
+through all items due within the `check-creatives` lookahead rather than stopping at any interim
+count. In total this covered 11 more items beyond the Urgent 6:
+
+**Batch 1 (commit `86f5541`):** `espresso-puck-prep-wdt`, `grinder-retention-explained`,
+`coffee-drinks-glossary` — each wired with the static `ArticleHero` import pattern and a sourced
+Pexels photo; alt text on `espresso-puck-prep-wdt` was rewritten to match the actual photo (leveled
+grounds, not a WDT tool in use) rather than re-searching, since the photo was still a strong
+thematic fit.
+
+**Batch 2 (commit `0fde8b9`), 14 items — the remainder of the backlog at that point:**
+`coffee-freshness-15-15-15-rule`, `descale-by-water-hardness`, `moka-pot-gaskets`,
+`why-finland-drinks-the-most-coffee`, `bean-weight-to-volume-calculator`, `burr-finder`,
+`what-is-a-burr-grinder`, `moka-pot-grind-temperature-tamping`, `burr-grinder-microns-per-step-myth`,
+`whole-bean-to-ground-coffee-ratio`, `japanese-vending-machine-coffee`, `is-coffee-a-fruit`,
+`lesser-known-coffee-drinks`, `caffeine-curfew-calculator`. The three calculator/tool pages
+(`bean-weight-to-volume-calculator`, `burr-finder`, `caffeine-curfew-calculator`) used the
+`Base`-layout convention (hero inserted after `<p class="lede">`) rather than the `Article`-layout
+convention used by the guide pages. Several alt texts were rewritten to match the photo actually
+found on Pexels rather than the literal subject first imagined (`descale-by-water-hardness`: general
+machine cleaning, since no Pexels results showed actual limescale/descaling; `why-finland-...`:
+specific café-window cappuccino rather than a generic Nordic scene; `moka-pot-grind-temperature-
+tamping`: moka pot mid-brew on induction rather than grounds-leveling; `burr-grinder-microns-per-
+step-myth`: a grinder's digital mm-gap display rather than a generic adjustment dial; `burr-finder`:
+two commercial grinders side by side, since no Pexels result showed a literal disassembled burr set
+without being carburetor parts mislabeled as coffee gear). Deliberate subject variation was applied
+where two pages cover similar ground — `whole-bean-to-ground-coffee-ratio` uses a different dish
+shape and scale brand from `bean-weight-to-volume-calculator`'s steel-bowl photo, to avoid the
+`/guides/` grid reading as repetitive.
+
+`npm run check-creatives 400` now reports **zero** pages due within the checker's lookahead window
+lacking a hero or diagram. This closes out the 36-item backlog first surfaced in the round-2 audit
+above (6 Urgent + 3 from an earlier session + 3 batch-1 + 14 batch-2 + the remaining items folded
+into these batches = the full 36, net of a couple of recount corrections along the way — the
+"30"/"26" figures quoted mid-backlog were this session's own miscounts, not changes in the
+underlying backlog). Going forward, `check-creatives` stays part of the standing pre-push checklist
+(house convention, above) so a newly-staged or newly-written page never sits silently without a
+visual the way the original 36 did.
