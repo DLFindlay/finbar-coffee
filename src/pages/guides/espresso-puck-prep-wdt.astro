@@ -1,9 +1,11 @@
 ---
 import { STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema, howToSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/espresso-puck-prep-wdt-hero.jpg';
 
 const title = 'Puck prep and WDT: the full process, not just the needle stir';
 const description =
@@ -83,6 +85,7 @@ const faq = [
     }),
   ]}
 >
+  <ArticleHero src={heroImage} alt="A close-up overhead view of evenly distributed coffee grounds in a portafilter basket" />
   <p>
     A <a href="/guides/coffee-equipment-terms/#wdt">WDT tool</a> stirring the grounds gets
     recommended on its own so often that it's easy to assume the needle stir is the whole fix.

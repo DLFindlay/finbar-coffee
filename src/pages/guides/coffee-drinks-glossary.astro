@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
 import { definedTermSetSchema, faqSchema } from '../../lib/schema';
 import Faq from '../../components/Faq.astro';
 import { isLive } from '../../lib/pages';
+import heroImage from '../../assets/stock/articles/coffee-drinks-glossary-hero.jpg';
 
 /**
  * Drinks glossary. Only drinks we could source from a named, primary or authoritative source are
@@ -121,6 +123,7 @@ const faq = [
   eyebrow="Guide"
   schema={[definedTermSetSchema({ name: 'Coffee drinks', path: PATH, terms: TERMS }), faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A row of different café coffee drinks in glasses and cups" />
   <div class="summary">
     <p>
       <strong>Short version:</strong> almost every café drink starts with espresso. A cappuccino adds a small amount of

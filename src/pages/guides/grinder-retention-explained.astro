@@ -2,9 +2,11 @@
 import { STAGE, grinderHref } from '../../lib/pages';
 import { grinders, displayName } from '../../lib/grinders';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/grinder-retention-explained-hero.jpg';
 
 const title = 'Grinder retention explained: total retention vs. exchange';
 const description =
@@ -59,6 +61,7 @@ const faq = [
   author="chris"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Ground coffee residue left inside a grinder's chute and burr chamber" />
   <p>
     <a href="/guides/coffee-equipment-terms/#retention">Retention</a> gets used as if it's one
     number, but a spec sheet or forum post claiming "low retention" is rarely specific about which
