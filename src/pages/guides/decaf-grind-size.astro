@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE, isLive } from '../../lib/pages';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/decaf-grind-size-hero.jpg';
 
 const title = 'Does decaf need a different grind size than regular coffee?';
 const description =
@@ -54,6 +56,7 @@ const faq = [
   author="mark"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A pile of ground decaf coffee beside whole decaf beans" />
   <p>
     Decaffeination removes caffeine, and it also changes the green bean's cell structure before
     the bean is ever roasted. That structural change is what shows up at the grinder, not a difference
