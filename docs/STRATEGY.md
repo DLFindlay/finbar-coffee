@@ -2572,3 +2572,33 @@ No architectural flags for David: nothing approached "Needs improvement"/"Poor" 
 Vital, so no broader fix (image pipeline, code-splitting, framework-level change) is called for yet.
 Future runs: compare against this baseline, and watch `/cost-per-cup-calculator/`'s CLS in
 particular since it's the one metric not already at the floor.
+
+### Addendum (same day): follow-up fix applied
+
+David asked to actively try to improve these scores, not just flag them, so dug further into the
+one non-100 page above (`/cost-per-cup-calculator/`). Expanded PSI's "Improve image delivery"
+insight: the hero image's 768w WebP (the variant Moto G Power's emulated viewport/DPR requests) was
+109.8 KiB, with PSI citing "increasing the image compression factor" as the fix — this is a
+photographic/textured source image, not an oversized-dimensions problem, so re-encoding at a lower
+quality was the right lever. Added an optional `quality` passthrough prop to the shared
+`ArticleHero.astro` component (defaults to unset, so every other page's hero is byte-for-byte
+unaffected) and set `quality={75}` on just this one page's hero. Verified visually side by side at
+q80 vs q75 before shipping — no perceptible difference on this content. Built 768w variant dropped
+109.8 KiB -> ~83.8 KiB (~24% smaller); the 1200w variant (served to this session's own un-throttled
+browser) dropped similarly. Full check suite passed (`build`, `check-links`, `check-copy`,
+`astro check`, `check-mobile`). Committed and pushed (`a6e49dd`); confirmed live on
+finbarcoffee.com after the Netlify deploy (same asset hash as the local build, new byte size).
+
+The three other already-100 pages and the CLS/font-swap item were re-examined for a similar lever
+and none was found: all other sampled pages have no flagged opportunities at all (nothing to
+compress or defer), and the font-swap CLS fix would mean computing font-metric-override values
+(`size-adjust`/`ascent-override`/etc.) for Inter and Fraunces against their system-font fallbacks —
+doable with `fonttools`, but applies globally to every page's typography and is easy to get subtly
+wrong without a reference tool (unlike Next.js's font pipeline, nothing here computes/verifies those
+values automatically). That's a real site-wide risk for a metric that's already in the "good" band
+(0.094 < 0.1), so it's flagged here rather than attempted blind. If this keeps coming up as the
+long pole, revisit with the actual font metrics pulled via `fonttools` and a visual diff before/after
+on a few pages, rather than copying published values for a different font family.
+
+Going forward, the scheduled task's own prompt has been updated to make "try to improve, not just
+flag" the default step 6, rather than only allowing a fix when one happens to be obvious.
