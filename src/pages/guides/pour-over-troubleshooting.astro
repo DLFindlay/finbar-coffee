@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
 
 const title = 'Pour-over troubleshooting: sour, bitter, slow draw-down and channeling';
 const description =
@@ -79,6 +81,7 @@ const faq = [
   author="caitriona"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Water pouring over a bed of coffee grounds in a dripper, a common pour-over troubleshooting scene" />
   <p>
     Pour-over gives you more variables to get wrong than full-immersion brewing (pour rate,
     pattern and bed preparation on top of grind, ratio and temperature), but most problems still

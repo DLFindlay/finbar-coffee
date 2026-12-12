@@ -1,9 +1,11 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
 import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/espresso-troubleshooting-hero.jpg';
 
 const title = 'Espresso troubleshooting: sour, bitter, no crema, channeling, fast or slow shots';
 const description =
@@ -53,6 +55,7 @@ const faq = [
   author="caitriona"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A close-up of an espresso shot pouring, with visible crema" />
   <p>
     Espresso compresses the same under/over-extraction logic as any other brew method into a much
     narrower window of grind, time and weight, which is part of why small changes have bigger
