@@ -2477,3 +2477,21 @@ window (through 2027-01-22), then steps itself down to weekly (Mondays, `CRON_TZ
 Thursday slot) rather than disabling. It may step down further (e.g. monthly) later if indexing
 health is shown to be rock-solid for 2+ months straight at the weekly cadence, but the design intent
 going forward is that this check should always be running at *some* cadence, never fully off.
+
+## Creative-gap backlog: Urgent tier cleared (2026-12-12, same day)
+
+Chrome and the device bridge reconnected mid-session after an earlier interruption. Resumed the
+36-item backlog from round 2 (above) and cleared all 6 remaining Urgent-tier items (due by
+2026-12-31): `burr-replacement-timing`, `static-in-grounds`, `grind-without-a-grinder`,
+`decaf-grind-size` got a real Pexels photo wired into their `ArticleHero`; `james-hoffmann-v60` and
+`scott-rao-pour-over` are recipe pages, so a correctly-named file at
+`src/assets/stock/recipes/{slug}.jpg` was enough — no code edit, since `[slug].astro` wires recipe
+heroes by a glob import keyed on the URL slug rather than a static per-page import. Each fix was
+verified individually (dated build, `astro check`, `check-copy`, `check-links`, `check-mobile` where
+layout changed, `check-creatives` confirming the count dropped) and committed/pushed one at a time:
+`0fb0fbc`, `48bfa04`, `7604d6e`, `e324b05`, `e6f77c1`, `f764697`.
+
+30 items remain (Soon: Jan 2027, Later: Feb–Apr 2027) — none due for another ~3 weeks, so no
+urgency to continue in this same session. Same process applies when picking those up: Pexels via
+Chrome, scroll 2-3 screens, verify no reuse, `npm run stock`, revert incidental re-encode noise,
+full check suite, commit per item.
