@@ -2454,3 +2454,26 @@ reuse an image, verify the URL slug matches the subject before downloading, `npm
 copying into place, revert the incidental re-encode noise `npm run stock` leaves on unrelated files
 with `git checkout --` before committing (it touches every file under `src/assets/stock/**` on every
 run, not just new ones — tiny non-deterministic mozjpeg diffs with zero content change).
+
+## Decision log: indexing-check cadence should never fully stop (2026-12-12)
+
+The "Finbar Coffee: general indexing health check" scheduled task (every 3 days, homepage/hubs/
+cornerstone guides/calculators) was originally built to self-terminate (delete/disable itself) on
+its first run on or after 2027-01-22, on the assumption that a brand-new site's indexing bumps are
+a launch-era problem that settles down after ~6 weeks, after which the weekly grinder×method watch,
+the Thursday per-publish submission, and the monthly Semrush/Ahrefs/Bing review would be enough.
+
+David pushed back on this (correctly): the site publishes new content every week indefinitely, so
+an indexing regression (stray `noindex`, broken sitemap entry, template bug dropping pages from
+discovery, a `robots.txt` change) can happen at month 8 as easily as week 2. A monthly review is
+the right cadence for strategic SEO health but too coarse to be the only safety net for "did
+indexing silently break" on cornerstone pages — that would leave a multi-week blind spot once the
+3-day check switched off.
+
+**Resolution:** the task (`trig_01J7Fuef6TBA4AaBbZqufNYd`) now runs indefinitely rather than
+self-terminating. It keeps its current every-3-days cadence through the initial ~6-week launch
+window (through 2027-01-22), then steps itself down to weekly (Mondays, `CRON_TZ=Europe/London 18
+9 * * 1` — distinct from the grinder×method check's Tuesday slot and the content pipeline's
+Thursday slot) rather than disabling. It may step down further (e.g. monthly) later if indexing
+health is shown to be rock-solid for 2+ months straight at the weekly cadence, but the design intent
+going forward is that this check should always be running at *some* cadence, never fully off.
