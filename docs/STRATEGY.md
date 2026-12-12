@@ -2141,3 +2141,75 @@ displacing an existing reservation.)
 
 Both: real (non-AI) Pexels hero photos via Chrome + device bridge, `DiagramFigure`-wrapped SVG on
 the zeroing article, `npm run build` / `check-links` clean.
+
+## Decision log: monthly Semrush/Ahrefs/Bing + progress-vs-targets run — Semrush clean, Ahrefs/Bing/GSC unreachable (no computer this run), first progress readout (2026-12-12)
+
+First run of the newly-combined monthly task (merges the old separate Semrush and Ahrefs & Bing
+tasks per the 2026-12-08 consolidation, above, plus the new progress-vs-targets readout David asked
+for). **This was a cloud-only scheduled firing with no device bridge/Claude-in-Chrome at all**, same
+limitation as the 2026-12-10 content-publishing run logged above — it affects two of the four
+sections below.
+
+**1. Semrush — reviewed via the MCP site-audit toolkit (reachable without a browser), nothing new to action.**
+Latest snapshot (campaign 32295429, crawled 2026-12-12): 75/18/17 errors/warnings/notices against a
+32-page crawl sample (the free-tier page limit, not a new restriction). Checked every non-zero issue
+code against this doc's own decision log before touching anything:
+- **75 "structured data markup errors"** — all `itemListElement` entries on `/guides/best-coffee-grinders/`
+  and `/grinders/` missing `image`, confirmed by reading `schema.ts`'s `grinderProduct()` to be the
+  same documented, accepted Merchant-listing `image` gap (2026-12-08 entries, above) — real per-grinder
+  photos not yet sourced, not a markup bug. No action, per the standing decision.
+- **17 "nofollow attributes in external links"** — `AffiliateLink.astro`'s `rel="sponsored nofollow noopener"`
+  on every affiliate link, which is correct, required practice for Amazon Associates/affiliate
+  disclosure, not a defect; this is a Semrush *notice*, not an error, and was already counted that way.
+- **16 "low text-to-HTML ratio"** — entirely calculator/tool pages (`/coffee-ratio-calculator/` × 6
+  method variants, `/grind-size-chart/`), index/hub pages (`/`, `/guides/`, `/grinders/`), and
+  short-by-design pages (`/submit/`, `/changelog/`, `/affiliate-disclosure/`) — all structurally
+  thin-prose-to-markup by design (interactive widgets, nav-heavy hubs, a legal page and a changelog),
+  not pages that should be read as "lacking content." No action.
+- **1 "title element is too long"** (`/guides/conical-vs-flat-burrs/`, 62 characters including the
+  " | Finbar Coffee" suffix) — checked against the site's own longest `seoTitle`/title values (several
+  guide pages run 80–100+ characters with the same suffix pattern and aren't flagged, because they
+  weren't in this crawl's 32-page sample); 62 characters is within the site's normal range and the
+  house " | Finbar Coffee" suffix convention, not an outlier. No action.
+- **1 "low word count"** (`/changelog/`) — a changelog listing is short by nature. No action.
+- Confirmed, not re-litigated: the `adssettings.google.com` redirect and the `amazon.com/s?k=...` 503
+  false-positives (both 2026-12-08 decisions, above) didn't reappear as new findings in this snapshot.
+No On-Page SEO Checker Idea Tasks review this pass — that page (`on-page-seo-checker/32295429/trend`)
+needs a browser, same as Ahrefs/Bing below; the 9 Idea Tasks from the 2026-12-08 sweep were already
+fully actioned/rejected and nothing in the MCP site-audit data suggests a new one has appeared.
+
+**2. Ahrefs — not reachable this run.** `app.ahrefs.com/site-audit/10847036/issues` needs a signed-in
+browser session; this firing had no device bridge/Claude-in-Chrome tool at all (not a site block, a
+missing capability for this particular run — this scheduled task doesn't currently require the
+computer). Not attempted via any workaround. No new Ahrefs data this pass.
+
+**3. Bing Webmaster Tools — not reachable this run**, same reason as Ahrefs. `bing.com/webmasters/...`
+also needs a signed-in browser session. No new Bing data this pass.
+
+**4. Progress vs. targets — first readout, and the headline finding is that it's too early to say
+anything.** Site launched 2026-12-07 (per the launch decision log, above); today is 2026-12-12 — **5
+days old**, well inside even the generous Month-3 (<1,000 sessions) band in the Site Intention &
+Targets table, let alone Month 12/24. Google Search Console itself also needed a browser this run (no
+device bridge, same as Ahrefs/Bing), so no real sessions/clicks/impressions/indexed-page-count numbers
+are available this pass — tried a proxy via Semrush's `resource_rank_history` (reachable without a
+browser) instead: `finbarcoffee.com`'s US organic-keyword/traffic/rank history shows **0 across every
+monthly snapshot back to the dataset's start**, meaning Semrush's own keyword-position database hasn't
+picked up any ranking keywords for the domain yet. That's a directional non-signal consistent with a
+5-day-old, near-zero-authority domain (Semrush's database itself lags real Google rankings, especially
+for brand-new low-authority sites) — not proof of anything, since it isn't GSC's own impression/click
+data and a query can show real GSC impressions at position 50–100 weeks before Semrush's database would
+ever surface it (this doc's own point, "Publishing Schedule", above). **Verdict: not enough data yet to
+say whether the site is tracking ahead of, on, or behind the Month-3 band** — the honest answer this
+early is "too soon to tell," not a forced read of a non-signal. Revisit next month with either a
+device-bridge-enabled run (so GSC's real Performance report can be read directly) or once the site has
+enough of a track record that the question becomes answerable at all.
+
+**Standing gap, worth fixing rather than re-discovering each month:** this is now the second
+consecutive scheduled firing (after the 2026-12-10 content-publishing run) to land with no computer
+access, and three of this task's four sections depend on a browser (Ahrefs, Bing, GSC). If this task
+doesn't already have "Require this computer" turned on in its scheduled-task settings, turning it on
+would let these sections actually run monthly instead of silently going empty whenever the firing
+happens to be cloud-only; flagged to David in this run's closing message rather than changed here,
+since that's his setting to flip.
+
+Verification: no code changed this pass, so no build/push.
