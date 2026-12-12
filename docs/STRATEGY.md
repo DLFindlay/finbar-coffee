@@ -2536,3 +2536,39 @@ into these batches = the full 36, net of a couple of recount corrections along t
 underlying backlog). Going forward, `check-creatives` stays part of the standing pre-push checklist
 (house convention, above) so a newly-staged or newly-written page never sits silently without a
 visual the way the original 36 did.
+
+## 2026-12-12: Page-speed & Core Web Vitals check
+
+First run of a new recurring monthly check (added to the automation stack this same day, since
+nothing previously tracked page speed, and it matters more now that AdSense ads are going live on
+guide pages — speed affects both ranking and ad viewability). No prior run exists to compare
+against, so this is the baseline.
+
+Mobile PageSpeed Insights, five sampled pages (chosen to stay comparable run to run):
+
+| Page | Performance | LCP | CLS | TBT | Speed Index |
+|---|---|---|---|---|---|
+| `/` (homepage) | 100 | 0.9 s | 0 | 0 ms | 1.6 s |
+| `/guides/` | 100 | 1.2 s | 0 | 0 ms | 1.0 s |
+| `/guides/best-coffee-grinders/` | 100 | 1.6 s | 0 | 0 ms | 1.4 s |
+| `/cost-per-cup-calculator/` | 98 | 1.5 s | 0.094 | 0 ms | — |
+| `/grinders/niche-zero/espresso/` | 100 | 0.9 s | 0 | 0 ms | — |
+
+Accessibility, Best Practices and SEO were 100 on every sampled page. No real-user (CrUX) field data
+yet (expected — low traffic).
+
+All five pages are comfortably in the "good" Core Web Vitals band (LCP well under 2.5s, CLS under
+0.1, TBT at 0ms). The one page below a perfect 100, `/cost-per-cup-calculator/`, flagged:
+- Render-blocking requests, est. 70ms savings, and a network dependency tree note — both minor,
+  not worth a reactive fix.
+- CLS 0.094 (still "good"), with the largest contributor (0.082) attributed to the `<p class="lede">`
+  shifting as the Inter/Fraunces web fonts swap in. Checked `node_modules/@fontsource-variable/
+  {inter,fraunces}/index.css` directly — both already ship `font-display: swap` out of the box, and
+  `src/layouts/Base.astro` already preloads both Latin woff2 subsets. No oversized/missing-lazy-load
+  image or other narrow fix was identifiable, so no code change was made this run — nothing here
+  rises to a regression or a clear low-risk fix.
+
+No architectural flags for David: nothing approached "Needs improvement"/"Poor" on any Core Web
+Vital, so no broader fix (image pipeline, code-splitting, framework-level change) is called for yet.
+Future runs: compare against this baseline, and watch `/cost-per-cup-calculator/`'s CLS in
+particular since it's the one metric not already at the floor.
