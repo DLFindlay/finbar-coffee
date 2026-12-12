@@ -1,0 +1,101 @@
+{
+  "_comment": "Sourced coffee stat/quote cards for Instagram + Pinterest posts (not tied to a specific article). Every entry's figure is pulled from src/lib/coffee-stats.ts, which is already fact-checked against the named source there. 'posted' tracks which platforms have used it, to prevent reposting the same card.",
+  "entries": [
+    {
+      "id": "us-daily-66",
+      "text": "66% of American adults drank coffee yesterday.",
+      "highlight": "66%",
+      "caption": "Coffee is still America's most popular beverage, full stop. ☕️\n\nSource: National Coffee Association, Fall 2026 National Coffee Data Trends survey.",
+      "sourceLabel": "National Coffee Association, Fall 2026",
+      "sourceUrl": "https://www.ncausa.org/newsroom/NCA-Coffee-tops-beverage-charts-again-specialty-coffee-hits-new-high",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "us-weekly-195m",
+      "text": "195 million Americans drink coffee every week.",
+      "highlight": "195 million",
+      "caption": "Nearly 195 million US adults drank coffee in the past week this spring — that's the whole population of about 15 Californias.\n\nSource: National Coffee Association, Spring 2026.",
+      "sourceLabel": "National Coffee Association, Spring 2026",
+      "sourceUrl": "https://www.ncausa.org/Newsroom/Coffee-tops-Americans-beverage-choices",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "specialty-48-record",
+      "text": "48% of daily US coffee drinkers now choose specialty coffee.",
+      "highlight": "48%",
+      "caption": "Specialty coffee just hit a new record high in the US — almost half of daily drinkers are choosing it over traditional coffee.\n\nSource: National Coffee Association, Fall 2026.",
+      "sourceLabel": "National Coffee Association, Fall 2026",
+      "sourceUrl": "https://www.ncausa.org/newsroom/NCA-Coffee-tops-beverage-charts-again-specialty-coffee-hits-new-high",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "espresso-47-record",
+      "text": "Espresso-based drinks reached a record 47% of past-week US coffee drinkers.",
+      "highlight": "47%",
+      "caption": "Espresso drinks are up from 40% in 2022 to a record 47% this year. The home espresso machine boom is real.\n\nSource: National Coffee Association, Fall 2026.",
+      "sourceLabel": "National Coffee Association, Fall 2026",
+      "sourceUrl": "https://www.ncausa.org/newsroom/NCA-Coffee-tops-beverage-charts-again-specialty-coffee-hits-new-high",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "morning-86",
+      "text": "86% of coffee drinkers have their first cup first thing in the morning.",
+      "highlight": "86%",
+      "caption": "No surprise here, but it's striking to see it confirmed: the overwhelming majority of coffee is still a first-thing-in-the-morning ritual.\n\nSource: National Coffee Association, Spring 2026.",
+      "sourceLabel": "National Coffee Association, Spring 2026",
+      "sourceUrl": "https://www.ncausa.org/Newsroom/Coffee-tops-Americans-beverage-choices",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "golden-cup-55g",
+      "text": "The SCA's Golden Cup Standard: 55 grams of coffee per litre of water.",
+      "highlight": "55 grams",
+      "caption": "That works out to a ratio of about 1:18, or 5.5% — the Specialty Coffee Association's benchmark for a balanced brew. Most home recipes run a little stronger.\n\nSource: Specialty Coffee Association, Golden Cup Standard.",
+      "sourceLabel": "Specialty Coffee Association",
+      "sourceUrl": "https://sca.coffee/research/protocols-best-practices",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "at-home-83",
+      "text": "83% of past-day coffee drinkers had their coffee at home.",
+      "highlight": "83%",
+      "caption": "Despite the drive-thru and coffee-shop boom, the vast majority of coffee is still brewed and drunk at home.\n\nSource: National Coffee Association, Fall 2026.",
+      "sourceLabel": "National Coffee Association, Fall 2026",
+      "sourceUrl": "https://www.ncausa.org/newsroom/NCA-Coffee-tops-beverage-charts-again-specialty-coffee-hits-new-high",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    },
+    {
+      "id": "world-production-183m",
+      "text": "The world produced 183.6 million 60-kg bags of coffee in 2025/26.",
+      "highlight": "183.6 million",
+      "caption": "World coffee production hit a new high this coffee year, outpacing consumption for the first time in several years.\n\nSource: International Coffee Organization, Coffee Market Report, October 2026.",
+      "sourceLabel": "International Coffee Organization, October 2026",
+      "sourceUrl": "https://www.ico.org/documents/cy2026-27/cmr-1026-e.pdf",
+      "posted": {
+        "instagram": null,
+        "pinterest": null
+      }
+    }
+  ]
+}

@@ -1214,6 +1214,40 @@ time) and sends a short clicks/impressions/CTR/position + latest-deploy summary.
   draft 10-15 real quote/stat entries and one visual template, then wire up `vidIQ`'s social-post
   tools against the Instagram/Pinterest accounts already open in Chrome.
 
+**Instagram/Pinterest — finalized and built (2026-12-12):**
+- **Tool decision superseded:** vidIQ's social tools (`vidiq_social_account_connect` /
+  `vidiq_social_account_list`) do **not** support Pinterest at all (platforms: X, Facebook Pages,
+  TikTok, Instagram, Threads, Bluesky only) — the note above assuming it covered Pinterest was
+  wrong. Postiz (its own CLI/service, `postiz` skill) does cover both, but needs its own separate
+  account/login. David chose **free + Chrome** over either: posting goes through Claude in Chrome
+  driving instagram.com and pinterest.com directly in the logged-in accounts, no new tool/account.
+  Trade-off: needs David's computer/Chrome reachable at post time (same as the other Chrome-based
+  scheduled tasks on this project).
+- **Quote/stat log built:** `data/social-quotes.json`, 8 entries so far, every figure pulled from
+  the site's own already-verified `src/lib/coffee-stats.ts` (NCA/ICO/SCA) rather than re-researched
+  — same sourcing bar, reused rather than duplicated. Each entry has a `highlight` substring (the
+  number/phrase to render in terracotta) and a `posted: {instagram, pinterest}` dedup field.
+- **Visual template decided:** `scripts/social/generate_card.py` + `scripts/social/card-template
+  .html` reference — 1080x1080, espresso/terracotta/oat palette, bold sans, no eyebrow/heading
+  (removed after David's feedback), renders with cairocffi (no Chromium download needed, so it
+  runs reliably in a fresh scheduled-task session). Picked over a serif option (too close to the
+  "template quote card" look that 2026 best-practice research flags as losing engagement) and a
+  giant-number-lead option, after a side-by-side. Research behind the choice: bold, instantly-
+  legible on-brand graphics still outperform, but ones that read as a generic Canva-style quote
+  template are fading — hence no "eyebrow" label and a punchier weight.
+- **Per-article posts** still use that article's own hero image (not a new photo, per the existing
+  "never reuse" exception reasoning above) with a caption linking to the article; **cadence
+  unchanged** from the first-pass plan (quote cards 2-3x/week; one image post per new article within
+  a few days of publish; the matching Pinterest pin 1-2 days after the Instagram post for the same
+  article).
+- **Dedup/state:** `data/social-quotes.json`'s own `posted` field for quote cards; a new
+  `data/social-post-log.json` tracks which articles have had their Instagram/Pinterest posts (and
+  when), so the scheduled posting task doesn't need to re-derive this from scratch each run.
+- **Posting mechanism:** a recurring scheduled task drives the actual publishing (see the task's own
+  prompt for the full decision logic — quote card vs. per-article image, which platform, generating
+  the card, driving Chrome, updating the dedup state, committing). Not yet run for the first time as
+  of this entry.
+
 **Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
 process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
 cadence in the decision logs is staged publishing of already-written content, not live news-jacking).
