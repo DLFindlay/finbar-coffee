@@ -2,8 +2,14 @@
 import { STAGE } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import { IE_CITIES, DB_REPORT } from '../../lib/coffee-prices';
 import { faqSchema } from '../../lib/schema';
+
+// This page's primary source (Deutsche Bank) tracks only one Irish city, so unlike the US/UK/EU/AU
+// siblings it doesn't use CostOfCoffeeMap (one dot on a map of Ireland isn't a useful visual) --
+// a real photo instead, per the usual rule.
+import heroImage from '../../assets/stock/articles/cost-of-a-cup-of-coffee-in-ireland-hero.jpg';
 
 const title = 'The cost of a cup of coffee in Ireland, by city';
 const description =
@@ -47,6 +53,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="A busy Dublin street in front of Bewley's Oriental Cafés on Grafton Street" />
   <p>
     Deutsche Bank Research Institute’s 2026 cross-city price survey tracks one Irish city, Dublin, at{' '}
     <strong>${dublin.usd.toFixed(2)}</strong> for a regular cappuccino, in the upper-middle of the

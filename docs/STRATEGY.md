@@ -2424,3 +2424,33 @@ Run with a 400-day window to see the whole current backlog, this is what it foun
 **`cost-of-a-cup-of-coffee-in-ireland` is a different kind of gap than the rest of this list.** It isn't a missing-photo case like the others: the Deutsche Bank source panel this cluster is built on tracks exactly one Irish city (Dublin — confirmed in `IE_CITIES` in `coffee-prices.ts`), so the page deliberately skipped the `CostOfCoffeeMap` the US/UK/EU/AU siblings use (one dot on a map of Ireland isn't a useful visual) and leans on a second, EUR-based Numbeo small-town table instead — explained in the page's own FAQ copy. It still shipped with zero visual of any kind, though. Simplest fix in keeping with the rest of the site: an `ArticleHero` real photo (Dublin café scene), not a forced map or a new chart component just for this one page.
 
 **Recipes need their own stock folder.** `src/assets/stock/recipes/` doesn't exist yet — none of the 7 non-`noHero` recipes (`james-hoffmann-clever-dripper` is intentionally `noHero: true`) have ever had a photo. The `[slug].astro` template already supports it (`import.meta.glob('../../assets/stock/recipes/*.jpg')`, keyed by the recipe's own URL slug) — just needs the folder populated, one real photo per recipe, same sourcing rule as everywhere else.
+
+### Round-2 backlog progress — 4 of 36 fixed (2026-12-12)
+
+Sourced and wired real photos for the 4 most urgent items (all Pexels, via Chrome + device bridge,
+scrolled past the top results each time per the sourcing rule, each one verified against its URL
+slug before download to catch a subject mismatch):
+
+- `/recipes/tetsu-kasuya-4-6-method/` (live 12-17) — Gu Ko, gooseneck pour into a V60 with visible
+  bloom (`src/assets/stock/recipes/tetsu-kasuya-4-6-method.jpg`).
+- `/recipes/james-hoffmann-aeropress/` (live 12-24) — Amelia Hallsworth, grounds going into an
+  AeroPress (`src/assets/stock/recipes/james-hoffmann-aeropress.jpg`).
+- `/recipes/james-hoffmann-french-press/` (live 12-28) — Mizuno K, hand plunging a French press
+  (`src/assets/stock/recipes/james-hoffmann-french-press.jpg`).
+- `/guides/cost-of-a-cup-of-coffee-in-ireland/` (live 12-23) — Alyona Nagel, a Dublin street outside
+  Bewley's Oriental Cafés on Grafton Street. This page had none of the `ArticleHero` import/glob
+  scaffolding at all (not just a missing file, per the note above), so that code was added along
+  with the photo.
+
+`npm run check-creatives 400` confirms all 4 now drop off the list (36 → 32 remaining). Full
+verification suite (`npm run build`, `npx astro check`, `check-copy`, `check-links`, `check-mobile`,
+`check-creatives`) ran clean against both a dated build covering these pages and today's build.
+
+Still open, same priority order as above: `james-hoffmann-v60` (12-21), `burr-replacement-timing`
+(12-26), `static-in-grounds` (12-27), `scott-rao-pour-over` (12-31), `grind-without-a-grinder`
+(12-29), `decaf-grind-size` (12-30) — the rest of the Urgent tier — then Soon (Jan 2027) and Later
+(Feb 2027+) as listed above. Work through these the same way: Pexels/Pixabay via Chrome, never
+reuse an image, verify the URL slug matches the subject before downloading, `npm run stock` after
+copying into place, revert the incidental re-encode noise `npm run stock` leaves on unrelated files
+with `git checkout --` before committing (it touches every file under `src/assets/stock/**` on every
+run, not just new ones — tiny non-deterministic mozjpeg diffs with zero content change).
