@@ -1,8 +1,10 @@
 ---
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/grind-without-a-grinder-hero.jpg';
 
 const title = 'How to grind coffee beans without a grinder';
 const description =
@@ -62,6 +64,7 @@ const faq = [
   author="anya"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Whole coffee beans being crushed with a mortar and pestle" />
   <p>
     None of the methods below match what a burr grinder does. They all produce a much less
     consistent particle size, and that matters because uneven particles extract at different rates in
