@@ -3052,3 +3052,53 @@ stale):**
 David deciding once, up front, whether a dedicated Finbar Google account is worth creating for the
 OAuth-only directories (PeerPush, Startup Ranking, and likely several of the untried ones), since that
 single decision would unblock most of what's left, versus skipping OAuth-only sites entirely.
+
+## 2026-12-13 (continued): GSC Merchant-listing drilldown confirmed as the known trade-off; Search Analytics query review
+
+**David asked about the GSC Merchant listings "Missing field 'image'" drilldown directly.** Confirmed
+it is exactly the already-documented, already-decided trade-off in `schema.ts`'s `grinderProduct()`
+comment and the 2026-12-08 decision logs above: 32 affected items = all 32 grinders, because none yet
+have a real photo at `public/images/grinders/{id}.png`, and the markup deliberately omits `image`
+rather than hotlink/placeholder one in. David asked about using a generic coffee image instead —
+declined again, same reasoning as before: Google's Product/Merchant-listing guidelines require the
+image to depict the actual product, so a generic image is factually wrong markup and risks a manual
+action for misleading structured data, which is strictly worse than just not qualifying for the rich
+result. No code change made; this remains a photo-sourcing problem, not a markup bug. One concrete
+lead for closing part of the gap: David's own About-page bio lists the Niche Zero as gear he owns —
+that's one of the 32 he could photograph himself today, at zero further research needed.
+
+**Search Analytics query review (David asked to use this data to improve pages).** The site is very
+young — 3-month totals are only 65 impressions and 2 clicks across 11 distinct tracked queries, so
+this is a small, low-confidence sample, not a statistically solid basis for broad conclusions. Still,
+one real pattern stood out: **6 of the 11 queries are coffee-ratio phrasings** —
+"coffee bean ratio to water" (pos. 58), "espresso to water ratio" (pos. 73), "formula for coffee"
+(pos. 85), "how much coffee to water" (pos. 92), "water coffee ratio" (pos. 98), "how much water to
+coffee" (pos. 100) — all ranking deep, on `/guides/coffee-to-water-ratio/` presumably (not confirmed
+per-query via the Pages tab, given the small sample). The page's content already covers the substance
+of all of these but never used the literal phrases "formula" or "how much water/coffee" verbatim.
+Added two FAQ entries using that exact phrasing (commit `cd0c5b6`) — the formula spelled out
+numerically, and a "how much water for 20g of coffee" answer that covers the reversed-order variants
+too. Low-risk, honest change: the facts were already on the page, just not phrased to match how
+people are literally typing the query.
+
+**Other queries, lower priority (1 impression each, not acted on this pass):**
+- `weber key mk1` (pos. 10) and `finbarcoffee.com` (brand, pos. 10.7) — already ranking reasonably;
+  nothing to fix.
+- `hand ground coffee vs electric` (pos. 67) — matches `/guides/hand-grinder-vs-electric/` thematically
+  but not in the title's exact word order; left alone given the single-impression sample, but worth
+  revisiting if the query recurs with more volume.
+- `grind size converter` (pos. 74) — matches the `/grind-size-chart/#converter` feature; same
+  single-impression caveat.
+- **`baratza vario w vs sette 270wi` (pos. 36) — a real dataset gap, not just a phrasing issue.**
+  Confirmed via web search that the Baratza Vario W+ is a real, current, actively-sold grinder
+  ($599.95, flat ceramic/steel burr, weight-based dosing, 250–1150 micron range, official spec PDFs at
+  `cdn.shopify.com/s/files/1/1055/0836/files/baratza_Vario-wplus_v1.pdf`) — we carry
+  `baratza-sette-270`/`baratza-sette-270wi` but no Vario/Vario W+ entry, so someone searched for a
+  comparison we can't currently serve. Flagging as a candidate new `grinders.json` entry for a future
+  session (needs full spec verification against Baratza's own pages before adding, same rigor as every
+  other entry — not done this pass, just identified).
+
+**Net takeaway:** with a sample this small, chasing every single-impression query would be noise-fitting.
+The ratio-phrasing cluster was the one pattern repeated enough times (6 of 11) to act on confidently;
+everything else is logged as a watch-item for when more data accumulates, except the Vario W+ gap,
+which stands on its own as a real product gap regardless of search volume.
