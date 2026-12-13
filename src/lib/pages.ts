@@ -87,6 +87,7 @@ export const STAGE = {
   burrReplacementTiming: '2026-12-26', // keyword-gap
   staticInGrounds: '2026-12-27', // keyword-gap
   howOftenToCleanAGrinder: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
+  bestWayToStoreCoffeeBeans: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
   grindWithoutGrinder: '2026-12-29', // keyword-gap
   decafGrindSize: '2026-12-30', // keyword-gap
   dialInEspresso: '2027-01-05', // keyword-gap
@@ -883,6 +884,18 @@ export const PAGES: PageMeta[] = [
     related: ['/guides/burr-replacement-timing/', '/guides/grinder-retention-explained/', '/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/'],
   },
   {
+    path: '/guides/best-way-to-store-coffee-beans/',
+    title: 'Best way to store coffee beans (and whether you need a vacuum canister)',
+    short: 'How to store coffee beans',
+    section: 'guide',
+    published: STAGE.bestWayToStoreCoffeeBeans,
+    modified: STAGE.bestWayToStoreCoffeeBeans,
+    live: STAGE.bestWayToStoreCoffeeBeans,
+    author: 'kevin',
+    blurb: 'Seattle Coffee Gear and Clive Coffee agree on an airtight, opaque container, and disagree on whether the freezer is ever worth it.',
+    related: ['/guides/coffee-freshness-15-15-15-rule/', '/guides/freezing-coffee/', '/guides/coffee-grinder-gift-guide/'],
+  },
+  {
     path: '/guides/grind-without-a-grinder/',
     title: 'How to grind coffee beans without a grinder',
     short: 'Grind without a grinder',
@@ -975,7 +988,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.coffeeFreshness151515Rule,
     author: 'anya',
     blurb: 'Green beans within 15 months, roasted beans within 15 days, grounds within 15 minutes: which of the three numbers actually matters most, and which is closer to a guideline than a deadline.',
-    related: ['/grind-size-chart/', '/guides/static-in-grounds/', '/guides/dial-in-espresso/', '/guides/grinder-retention-explained/', '/guides/freezing-coffee/', '/guides/low-acid-coffee/'],
+    related: ['/grind-size-chart/', '/guides/static-in-grounds/', '/guides/dial-in-espresso/', '/guides/grinder-retention-explained/', '/guides/freezing-coffee/', '/guides/low-acid-coffee/', '/guides/best-way-to-store-coffee-beans/'],
   },
   {
     path: '/guides/low-acid-coffee/',
@@ -999,7 +1012,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.freezingCoffee,
     author: 'anya',
     blurb: 'A Penn State study and a long-running home-barista.com blind test both say freezing roasted beans slows staling, with one real catch: thaw once, sealed, and don’t repeat it.',
-    related: ['/guides/coffee-freshness-15-15-15-rule/', '/grind-size-chart/', '/guides/static-in-grounds/'],
+    related: ['/guides/coffee-freshness-15-15-15-rule/', '/grind-size-chart/', '/guides/static-in-grounds/', '/guides/best-way-to-store-coffee-beans/'],
   },
   {
     path: '/guides/best-water-for-coffee/',

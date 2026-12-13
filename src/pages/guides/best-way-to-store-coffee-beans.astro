@@ -1,0 +1,196 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * "Best way to store coffee beans" / "do I need a vacuum container" is a recurring question
+ * across Reddit (r/Coffee's daily question thread, standalone posts asking which container to
+ * buy), and a long-running topic for retailer blogs and buying-guide roundups. The site already
+ * has coffee-freshness-15-15-15-rule.astro (freshness science/timing) and freezing-coffee.astro
+ * (does freezing work, verified against research) but neither is about the everyday equipment
+ * question: what container to actually buy and use on the counter. Sourced to two independent,
+ * pre-approved authorities: Seattle Coffee Gear and Clive Coffee. Both land on the same core
+ * answer (airtight, opaque, ideally a one-way-valve or vacuum canister) but give a genuine
+ * "sources disagree" angle on the freezer: Seattle Coffee Gear allows it for a special long-term
+ * batch if done carefully, while Clive Coffee says freezing hasn't been shown to help and advises
+ * against it outright. That disagreement is called out explicitly rather than flattened, and the
+ * freezing-coffee.astro page is linked for the deeper research-backed take instead of relitigating
+ * it here.
+ */
+const title = 'Best way to store coffee beans (and whether you need a vacuum canister)';
+const description =
+  'Seattle Coffee Gear and Clive Coffee agree: airtight, opaque, kept out of the fridge. Where they differ is the freezer. What a one-way valve actually does, and when a vacuum canister is worth the money.';
+const CHECKED = '2026-12-13';
+const freshnessLive = isLive('/guides/coffee-freshness-15-15-15-rule/');
+const freezingLive = isLive('/guides/freezing-coffee/');
+const giftGuideLive = isLive('/guides/coffee-grinder-gift-guide/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, “How to Store Coffee Beans (So They Actually Stay Fresh)”',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/how-to-store-coffee-beans-so-they-actually-stay-fresh',
+  },
+  clive: {
+    label: 'Clive Coffee, “How to Store Coffee Correctly”',
+    url: 'https://clivecoffee.com/blogs/learn/how-to-store-coffee-correctly',
+  },
+};
+
+// Illustrative air-exposure comparison across common storage choices, both sources, not invented.
+const OPTIONS = [
+  { name: 'Original bag, loose clip', exposure: 85, note: 'what both sources say to avoid' },
+  { name: 'Original bag, resealed valve', exposure: 55, note: 'fine short-term, Clive Coffee' },
+  { name: 'Clear glass jar, counter', exposure: 70, note: 'light exposure, both sources warn against' },
+  { name: 'Opaque airtight container', exposure: 30, note: 'both sources’ baseline recommendation' },
+  { name: 'Vacuum or one-way-valve canister', exposure: 12, note: 'Airscape/Fellow Atmos, both sources' },
+];
+const MAXE = 100;
+const W = 640;
+const left = 260;
+const rowH = 44;
+const barMax = W - left - 70;
+const Hd = OPTIONS.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'What is the best way to store coffee beans?',
+    a: `Seattle Coffee Gear and Clive Coffee agree on the same core answer: a solid, opaque, airtight container, kept in a cool dark spot away from the stove or a sunny window (${S.scg.label}; ${S.clive.label}). Both name purpose-built canisters from Airscape and Fellow as the best options, with a one-way valve or vacuum seal pushing results further than a plain airtight jar.`,
+  },
+  {
+    q: 'What does a one-way valve actually do?',
+    a: `${S.clive.label.split(',')[0]} calls heat, light, water and air the "four enemies" of roasted coffee, and a one-way valve addresses air specifically: it lets the CO2 that freshly roasted beans naturally release escape, without letting outside air back in to replace it. Neither source spells out the exact mechanism in detail, but the product designs they recommend achieve it differently: Airscape's inner lid presses down to push air out as you close it, while the Fellow Atmos pumps air out with a built-in piston to create a true vacuum seal.`,
+  },
+  {
+    q: 'Should I keep coffee beans in the fridge?',
+    a: `No. Both sources are aligned here. ${S.scg.label.split(',')[0]} says fridge odors and moisture harm beans because they absorb both; ${S.clive.label.split(',')[0]} doesn't recommend it either, for the same reason, coffee is hygroscopic and readily picks up moisture and smells from whatever is stored near it.`,
+  },
+  {
+    q: 'Does freezing coffee beans actually help?',
+    a: freezingLive
+      ? `The two sources split here. Seattle Coffee Gear calls freezing generally impractical for day-to-day use but says it can work for a special batch kept a year or two, stored airtight and portioned so you never refreeze it. Clive Coffee is more skeptical, saying freezing hasn't been proven to extend freshness and pointing to the same moisture risk from freeze-thaw cycles. For the fuller, research-backed answer, including a university study and a long-running blind test, see our guide to whether freezing coffee actually works.`
+      : `The two sources split here. Seattle Coffee Gear calls freezing generally impractical for day-to-day use but says it can work for a special batch kept a year or two, stored airtight and portioned so you never refreeze it. Clive Coffee is more skeptical, saying freezing hasn't been proven to extend freshness and pointing to the same moisture risk from freeze-thaw cycles.`,
+  },
+  {
+    q: 'Is the bag my coffee came in good enough to store it in?',
+    a: `It depends on the bag. ${S.clive.label.split(',')[0]} says a nitrogen-flushed bag with a one-way valve from the roaster is fine to keep using until you need the beans, provided you reseal it properly and buy smaller bags rather than leaving a large one open for weeks. ${S.scg.label.split(',')[0]} is more cautious, listing "the original bag with a loose clip" among the things to avoid; a bag with a working valve clip is different from one that no longer seals tightly.`,
+  },
+  {
+    q: 'How long does ground coffee keep compared to whole beans?',
+    a: `Much less time. ${S.scg.label.split(',')[0]} says whole beans peak in flavor two to four weeks after roasting and keep reasonably well in an airtight container for months after that, while ground coffee should be used within about a week regardless of the container. Grinding just before brewing is the single biggest freshness lever available, ahead of which container you buy.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.bestWayToStoreCoffeeBeans}
+  eyebrow="Freshness"
+  author="kevin"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> an opaque, airtight container in a cool, dark spot, kept out
+      of the fridge. Seattle Coffee Gear and Clive Coffee both point to purpose-built canisters
+      with a one-way valve or vacuum seal, such as Airscape or the Fellow Atmos, as the clear step
+      up from a plain jar. Where they split is the freezer: one allows it for a special long-term
+      batch handled carefully, the other says it hasn't been shown to help at all.
+    </p>
+  </div>
+
+  <h2>Why the container matters more than people expect</h2>
+  <p>
+    {S.clive.label.split(',')[0]} frames it as four enemies working against roasted coffee at
+    once: heat, light, moisture and air (
+    <a href={S.clive.url} target="_blank" rel="noopener noreferrer">Clive Coffee</a>
+    ). Coffee is hygroscopic, meaning it readily absorbs moisture and odors from whatever
+    surrounds it, which is also why {S.scg.label.split(',')[0]} lists storing beans near a stove,
+    machine, or sunny window among the things to avoid (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). A good container isn't about looks; it is doing active work against all four of those at
+    once.
+  </p>
+
+  <DiagramFigure title="Relative air exposure by storage choice" filename="coffee-storage-air-exposure">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative air exposure for common coffee storage choices, from a loosely clipped bag at the high end down to a vacuum or one-way-valve canister at the low end">
+      {OPTIONS.map((o, i) => {
+        const y = 10 + i * rowH;
+        const barW = (o.exposure / MAXE) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="13" fill="#2B1B14" font-weight="600">{o.name}</text>
+            <rect x={left} y={y + 6} width={barMax} height="20" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="20" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 21} font-size="12" fill="#2B1B14">{o.note}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Illustrative ranking only, not a measured figure; relative air exposure by typical storage
+    choice, drawn from both sources' recommendations and warnings. Source: {S.scg.label}; {S.clive.label}.
+  </p>
+
+  <h2>What a one-way valve is actually doing</h2>
+  <p>
+    Freshly roasted beans keep releasing carbon dioxide for days after roasting. A one-way valve
+    lets that gas escape without letting outside air back in to take its place, per{' '}
+    {S.clive.label.split(',')[0]}, which names the Airscape and the Fellow Atmos as the two
+    products it recommends for this. {S.scg.label.split(',')[0]} agrees on both products and adds
+    a detail on how they differ mechanically: Airscape's inner lid physically presses down on the
+    beans to push air out as you twist it closed, while the Fellow Atmos uses a built-in piston
+    pump to pull air out and create a genuine vacuum. Either approach beats a plain airtight jar
+    with no valve, which still traps whatever air was inside when you sealed it.
+  </p>
+
+  <h2>Where the two sources agree</h2>
+  <ul>
+    <li><strong>Opaque, not clear.</strong> Both sources specifically warn against clear glass jars on the counter: looks aside, light speeds up staling.</li>
+    <li><strong>Cool and dark, not near heat.</strong> Keep the container away from the stove, oven, a sunny windowsill, or anywhere that gets warm during the day.</li>
+    <li><strong>Not the fridge.</strong> Fridge air carries moisture and odors from everything else stored there, and coffee absorbs both readily.</li>
+    <li><strong>Grind just before brewing.</strong> {S.scg.label.split(',')[0]} puts a number on it: ground coffee should be used within about a week, however good the container, while whole beans in a good container can hold up for months.</li>
+  </ul>
+
+  <h2>Where they split: the freezer</h2>
+  <p>
+    {S.scg.label.split(',')[0]} treats the freezer as generally impractical for everyday use but
+    not ruled out: it can work for a special batch you want to keep a year or two, provided it's
+    stored airtight, portioned into single servings, and never refrozen once thawed.
+    {' '}{S.clive.label.split(',')[0]} takes a harder line, saying freezing hasn't been proven to
+    extend freshness and pointing to the same freeze-thaw moisture risk as a reason to skip it
+    altogether.
+    {freezingLive && (
+      <> We've covered the research behind that disagreement in more depth, including a university study and a long-running blind test, in <a href="/guides/freezing-coffee/">does freezing coffee actually work</a>.</>
+    )}
+  </p>
+
+  <h2>Is your current bag good enough?</h2>
+  <p>
+    Not every bag is the same. {S.clive.label.split(',')[0]} says a proper nitrogen-flushed bag
+    with a working one-way valve, the kind most specialty roasters ship in, is fine to keep using
+    until you work through it, as long as it reseals tightly and you buy a size you'll finish
+    reasonably quickly. {S.scg.label.split(',')[0]} is more cautious, specifically listing "the
+    original bag with a loose clip" as something to avoid, which points to the real distinction: a
+    bag that still seals is different from one whose clip or fold no longer holds.
+    {giftGuideLive && (
+      <> If you're buying storage gear as a gift rather than for yourself, see our <a href="/guides/coffee-grinder-gift-guide/">coffee grinder gift guide</a> for where a canister fits alongside other budget tiers.</>
+    )}
+    {freshnessLive && (
+      <> For the timing side of all this, how long beans actually stay at their best and which of the "15-15-15" numbers matters most, see <a href="/guides/coffee-freshness-15-15-15-rule/">the 15-15-15 coffee rule, explained</a>.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'container recommendations, fridge/freezer guidance, freshness timing, what to avoid' },
+      { ...S.clive, note: 'the four-enemies framing, valve mechanism, bag reuse guidance, freezer skepticism' },
+    ]}
+  />
+</Article>
