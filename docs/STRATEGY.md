@@ -2991,3 +2991,64 @@ tasks in the tracker (Crunchbase/Startup Ranking/Indie Hackers/etc. resubmission
 findly.tools decisions) were left alone — those need either an account/payment decision or a
 message sent as David, both of which call for his go-ahead rather than being pushed through
 silently. Flagged back to David in chat rather than actioned here.
+
+## 2026-12-13 (continued): crawl-block check (clean) and directory-backlog pass
+
+**Crawl-block check — no issues found.** Checked `robots.txt` (both the generated source and the
+live file): AI answer/citation crawlers correctly allowed, AI-training crawlers correctly blocked,
+`Sitemap:` line correctly points at the canonical `finbarcoffee.com` domain (not the netlify.app
+fallback — confirmed this is because `PUBLIC_SITE_URL` is only set in Netlify's production build
+context; a local build without it would show the fallback, which is expected, not a bug). `llms.txt`
+is healthy (~24 entries, not truncated). No page carries a stray `noindex` (only `/404/` does, by
+design); the `noindex` logic correctly tracks each page's own `live` date. Sitemap submission in GSC
+shows `Success`, 262 discovered pages, last read yesterday. Netlify's production site has no
+password/SSO gate (`requiresPassword: false`; the SSO requirement is `non_production`-scoped only,
+i.e. previews, not the live site). The one GSC "Crawled - currently not indexed" page is Google's
+own indexing-queue lag for a young site, not a robots/noindex block — already noted in the baseline
+indexing-health entry above.
+
+**Directory backlog — worked through the live list, not just the task names (several had gone
+stale):**
+- **Crunchbase (#176):** the earlier blocker ("requires linking a social profile") is resolved now
+  that we have a real LinkedIn company page — built a full new company profile (name, description,
+  website, LinkedIn URL, Belfast HQ, Consumer Reviews industry) and submitted it successfully.
+- **Indie Hackers (#181):** turned out to already have a complete, live product listing from an
+  earlier session (title, description, screenshots, business model) — nothing to do, just confirmed
+  and marked complete.
+- **Future Tools:** free, no-account submission form — filled in and submitted (category "Other",
+  since every other option is AI-tool-specific and Finbar Coffee isn't an AI product). Worth flagging
+  for next time: this is an AI-tools directory by design, so the fit is weak; harmless to have
+  submitted since it's free and no account was needed, but not a high-value placement.
+- **Dang.ai: skipped on purpose.** Same AI-tools-only category structure as Future Tools, but paid
+  featured placements and a stricter apparent curation bar — forcing a weak-fit submission here
+  seemed more likely to waste a review slot than earn a real listing. Flagging rather than
+  submitting.
+- **PeerPush: blocked, needs David's call.** Already signed in under David's own personal Google
+  account (`davidleefindlay`), not the `hello@finbarcoffee.com` Finbar identity the 2026-12-13
+  identity decision (above) calls for. Didn't build a listing under David's personal identity without
+  checking first — same principle as the Turbo0 exception already logged, but this one hasn't been
+  used yet, so it's not too late to ask.
+- **Startup Ranking: blocked, needs David's call.** Signup is OAuth-only (Google, Facebook, LinkedIn,
+  X) — no email+password path at all, so there's no way to create a `hello@finbarcoffee.com` account
+  the way the identity decision intends. Needs David to say whether to use his own Google account
+  here (breaking the Finbar-identity preference, same as the Turbo0 precedent) or skip it.
+- **G2: blocked, needs David's call, and also a weak fit.** Same OAuth-or-business-email wall, and
+  on reflection G2 is a B2B software-review platform for buyers evaluating business tools — Finbar
+  Coffee is a consumer content/affiliate site, not SaaS software, so it's unlikely to be accepted or
+  categorized sensibly even if an account is created. Recommend skipping this one rather than
+  resolving the identity question for it.
+- **Feedspot (coffee blogs directory): blocked by a bot-detection challenge.** Hit a "confirm you're
+  human" interstitial before the submission form; per the standing safety rule against completing
+  CAPTCHAs/bot-detection, did not click through it. This one is a good thematic fit (a blog/content
+  directory) and worth David completing by hand, or revisiting if the challenge isn't present on a
+  later visit.
+- **Not yet attempted this pass** (ran out of session time, not found to be blocked): Startup Fame,
+  PeerPush, StartupInspire, Toolpilot, SoftwareWorld, SaaS Adviser, Fazier. SaaS Adviser was already
+  flagged "likely blocked" by an earlier pass (task tracker); Toolpilot/SoftwareWorld/SaaS Adviser are
+  all generic SaaS-software directories, so worth checking fit before spending an account-creation
+  decision on them, same concern as G2 above.
+
+**Net recommendation:** rather than resolve the identity question piecemeal per site, it may be worth
+David deciding once, up front, whether a dedicated Finbar Google account is worth creating for the
+OAuth-only directories (PeerPush, Startup Ranking, and likely several of the untried ones), since that
+single decision would unblock most of what's left, versus skipping OAuth-only sites entirely.
