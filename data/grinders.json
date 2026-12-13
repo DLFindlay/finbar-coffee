@@ -923,5 +923,67 @@
       "hand-grinder",
       "flat-burr-enthusiast"
     ]
+  },
+  {
+    "id": "baratza-vario-w-plus",
+    "brand": "Baratza",
+    "model": "Vario W+",
+    "category": "hopper-electric",
+    "burr_type": "flat",
+    "burr_size_mm": 54,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "Dual macro/micro stepped adjustment (10 macro x 22 micro) gives roughly 220 combinations across the grind range, plus a built-in load cell under the grounds bin for grind-by-weight dosing with up to 3 programmable weight presets, alongside a timed mode. 54mm steel burrs manufactured by Ditting; a calibration tool is included to shift the whole range coarser or finer if the burrs drift out of alignment.",
+    "espresso_um": [
+      230,
+      400
+    ],
+    "filter_um": [
+      500,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1150
+    ],
+    "price_usd": 599.95,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "grind-by-weight",
+      "pour-over",
+      "espresso",
+      "home-barista"
+    ]
+  },
+  {
+    "id": "zerno-z1",
+    "brand": "Zerno",
+    "model": "Z1",
+    "category": "single-dose",
+    "burr_type": "flat",
+    "burr_size_mm": 64,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless, micron-graduated dial rather than numbered clicks, so a setting can be dialed in and returned to directly by its micron value. Hand-assembled in Chicago with swappable 64mm burr sets (ships with an SSP Unimodal Brew burr) and interchangeable augers for different feed rates, aimed at single-dose use with near-zero retention. A premium, modular grinder priced well above most home flat-burr grinders in this micron range.",
+    "espresso_um": [
+      120,
+      370
+    ],
+    "filter_um": [
+      500,
+      900
+    ],
+    "coarse_um": [
+      900,
+      1400
+    ],
+    "price_usd": 1695,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "single-dose",
+      "espresso",
+      "modular",
+      "enthusiast"
+    ]
   }
 ]

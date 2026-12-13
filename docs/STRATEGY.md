@@ -3102,3 +3102,36 @@ people are literally typing the query.
 The ratio-phrasing cluster was the one pattern repeated enough times (6 of 11) to act on confidently;
 everything else is logged as a watch-item for when more data accumulates, except the Vario W+ gap,
 which stands on its own as a real product gap regardless of search volume.
+
+## 2026-12-13 (continued): added Baratza Vario W+ and Zerno Z1 to grinders.json (closing the gap flagged above)
+
+Followed up on the `baratza vario w vs sette 270wi` gap identified in the GSC query-review entry
+above, plus a general sweep for other missing grinders.
+
+**Baratza Vario W+** — verified against Baratza's own spec PDF
+(`cdn.shopify.com/s/files/1/1055/0836/files/baratza_Vario-wplus_v1.pdf`, Oct 2021 v1) and current
+retailer listings (Seattle Coffee Gear, Whole Latte Love, Clive Coffee, Espresso Parts, all showing
+$599.95 as of 2026-12-13). 54mm flat steel burrs (Ditting, Switzerland), dual macro/micro stepped
+adjustment (~220 settings), grind-by-weight dosing via a built-in load cell plus timed mode. Official
+grind range is 230–1150 microns (retailer copy rounds this to "250–1150" in places; went with the
+manufacturer PDF's own figure). Added as `baratza-vario-w-plus`, `adjustment_type: "stepped-clicks"`,
+espresso/filter/coarse split at [230,400]/[500,950]/[950,1150] following the site's existing
+convention for splitting a full grind range into brew bands.
+
+**Zerno Z1** — the long-reserved gap (`STAGE.zernoZ1Grinder` in `src/lib/pages.ts`, flagged
+2,900 monthly volume at KD 8). Researched specs across the SCA entry, Daily Coffee News' original
+coverage, Gear Patrol, Honest Coffee Guide's grind-settings chart, and a current retailer listing
+(ratiocoffee.com, $1,695, both colors currently sold out). 64mm swappable flat burrs (ships with an
+SSP Unimodal Brew burr), stepless micron-graduated adjustment (no numbered clicks — the dial itself
+reads in microns), 0–1400 micron total range confirmed independently by Honest Coffee Guide and a
+second grind-settings site. Added as `zerno-z1`, `adjustment_type: "stepless"`, espresso/filter/coarse
+split at [120,370]/[500,900]/[900,1400] (Beeancoffee's published Zerno-specific grind-settings page
+gave the espresso figure directly: 120–370 microns, notably lower than most grinders in the dataset,
+consistent with Zerno's own single-dose/precision positioning).
+
+Checked for other dataset gaps while in there — no other `STAGE`-reserved-but-unbuilt grinders found,
+and no other repeated GSC query pointed at a missing model. Dataset is now 34 grinders (was 32). Full
+check suite (build, check-links, check-copy, astro check) passed clean; no new hero/icon, so
+check-mobile/check-creatives weren't needed. Both new entries ship without a grinder icon PNG (fall
+back to the category SVG badge, same as several existing entries) and without a Merchant-listing
+`image` field, per the standing `grinderProduct()` policy.
