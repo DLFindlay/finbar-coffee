@@ -1,0 +1,203 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * "How often should I clean my coffee grinder" is a recurring question across coffee-equipment
+ * forums and retailer blogs (home-barista.com threads going back over a decade, Chowhound,
+ * Seattle Coffee Gear, Breville's own support content) but wasn't yet a page on this site --
+ * burr-replacement-timing and grinder-retention-explained cover adjacent ground (when burrs wear
+ * out, how much coffee a grinder holds back) but neither answers "how often, and how" for routine
+ * cleaning. Sourced to two independent brand/retailer sources, both pre-approved or a brand's own
+ * guide: Breville's own cleaning guide and Seattle Coffee Gear (CLAUDE.md's pre-approved list).
+ * They agree on monthly for a home burr grinder; SCG adds weekly for cafe-volume use. They also
+ * disagree, usefully: Breville explicitly warns against running rice through a burr grinder, while
+ * SCG notes some people use raw rice or wheat but says its author hasn't tested whether it's safe
+ * for the burrs -- a genuine "sources disagree" callout rather than a single flattened answer.
+ */
+const title = 'How often to clean a coffee grinder (and how to do it)';
+const description =
+  'Breville and Seattle Coffee Gear both recommend monthly cleaning for a home burr grinder, more often for heavy use. The brush-and-Grindz method, what to skip, and why neither source recommends rice.';
+const CHECKED = '2026-12-13';
+const burrReplacementLive = isLive('/guides/burr-replacement-timing/');
+const retentionLive = isLive('/guides/grinder-retention-explained/');
+const staticLive = isLive('/guides/static-in-grounds/');
+
+const S = {
+  breville: {
+    label: 'Breville, “How to Clean a Coffee Grinder”',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-clean-a-coffee-grinder',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, “Ask The Experts: How Should I Clean My Grinder?”',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/ask-the-experts-how-should-i-clean-my-grinder',
+  },
+};
+
+// Illustrative cadence bands, both sources, not an invented house schedule.
+const CADENCE = [
+  { task: 'Wipe the hopper', freq: 'Every few days', note: 'oily bean residue can turn rancid if left', w: 20 },
+  { task: 'Brush out the chute/chamber', freq: 'Weekly, heavy/cafe use', note: 'Seattle Coffee Gear', w: 45 },
+  { task: 'Full burr clean (brush or Grindz)', freq: 'Monthly, home use', note: 'Breville and Seattle Coffee Gear agree', w: 70 },
+  { task: 'Deep disassembly (clogged/oily burrs)', freq: 'As needed', note: 'Breville', w: 95 },
+];
+const MAXW = 100;
+const W = 640;
+const left = 280;
+const rowH = 46;
+const barMax = W - left - 90;
+const Hd = CADENCE.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'How often should I clean my coffee grinder?',
+    a: `Breville and Seattle Coffee Gear both land on roughly the same answer for a home burr grinder: about once a month, more often if you grind a lot of dark roasts or use it heavily (${S.breville.label}; ${S.scg.label}). Seattle Coffee Gear adds that cafe-volume grinders need weekly attention rather than monthly.`,
+  },
+  {
+    q: 'Can I run rice through my grinder to clean it?',
+    a: `The two sources disagree, carefully. Breville says rice can work for blade grinders but explicitly warns against it in burr grinders, saying it can damage the burrs and may void the warranty (${S.breville.label}). Seattle Coffee Gear notes that some people use raw rice or wheat on burr grinders but says its author hasn't tested whether it's safe or effective (${S.scg.label}). Given that split, treat rice as a blade-grinder trick, not a burr-grinder one.`,
+  },
+  {
+    q: 'What is Grindz and do I need it?',
+    a: `Grindz is a hard, starchy cleaning tablet made to be ground like coffee, lifting oils and lodged particles out of the burr chamber as it passes through. Seattle Coffee Gear suggests it specifically for grinders where you can't easily remove the burrs by hand (${S.scg.label}); if your grinder's burrs come out easily, both sources describe brushing them directly as the simpler option.`,
+  },
+  {
+    q: 'Do blade grinders need cleaning more often than burr grinders?',
+    a: `Yes, per Breville: it recommends weekly cleaning for blade grinders against monthly for burr grinders (${S.breville.label}). Blade grinders also tolerate the rice trick that Breville says to avoid in a burr grinder.`,
+  },
+  {
+    q: 'Does cleaning cadence depend on the grinder itself, not just how much I grind?',
+    a: 'Both sources tie cadence mainly to how much and how often you grind rather than to a single fixed schedule for every grinder. A grinder that traps more grounds in nooks and crannies, or one you feed oily dark-roast beans through daily, needs more frequent attention than a low-retention grinder used occasionally with lighter roasts.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.howOftenToCleanAGrinder}
+  eyebrow="Maintenance"
+  author="kevin"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> about once a month for a home burr grinder, per both Breville's
+      own cleaning guide and Seattle Coffee Gear, more often if you grind heavily or mostly dark
+      roasts. Brush out what you can reach directly; use a product like Grindz if the burrs aren't
+      easily removable. Skip the rice trick on a burr grinder: Breville specifically warns against it,
+      and even the source that mentions it hasn't verified it's safe.
+    </p>
+  </div>
+
+  <h2>A cleaning cadence, not one fixed schedule</h2>
+  <p>
+    Neither source gives a single number that applies to every grinder. Both tie frequency to how
+    much you actually grind: {S.breville.label.split(',')[0]} recommends monthly for burr grinders
+    and weekly for blade grinders, with more frequent cleaning for heavy dark-roast grinding (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ). {S.scg.label.split(',')[0]} lands on the same monthly figure for home grinders but separately
+    flags weekly for cafe-volume machines (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ).
+  </p>
+
+  <DiagramFigure title="Coffee grinder cleaning cadence by task" filename="grinder-cleaning-cadence">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cleaning cadence for a home coffee grinder, from wiping the hopper every few days to a deep disassembly only as needed">
+      {CADENCE.map((c, i) => {
+        const y = 10 + i * rowH;
+        const barW = (c.w / MAXW) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="14" fill="#2B1B14" font-weight="600">{c.task}</text>
+            <rect x={left} y={y + 6} width={barMax} height="22" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="22" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 22} font-size="13" fill="#2B1B14">{c.freq}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Illustrative cadence only, not to scale with any single number; bar length reflects how
+    frequently each task comes up across the two sources, not a precise interval. Source: {S.breville.label}; {S.scg.label}.
+  </p>
+
+  <h2>What the sources agree on</h2>
+  <ul>
+    <li>
+      <strong>Empty the hopper before cleaning.</strong> Run the grinder empty to clear leftover
+      whole beans, then unplug it before taking anything apart ({S.breville.label.split(',')[0]}).
+    </li>
+    <li>
+      <strong>Brush out what you can reach.</strong> A soft brush or an old toothbrush clears loose
+      grounds and dust from the chute and chamber; both sources describe this as the first and
+      easiest step.
+    </li>
+    <li>
+      <strong>Wipe oily residue, then dry fully.</strong> A damp cloth lifts the oily film that
+      builds up on burrs and the hopper; both sources stress letting everything dry completely
+      before reassembling, so trapped moisture doesn't cause clumping or corrosion.
+    </li>
+    <li>
+      <strong>Wipe the hopper more often than you deep-clean.</strong> {S.scg.label.split(',')[0]}
+      specifically calls out wiping the hopper regularly, separate from the monthly burr clean,
+      since bean oils left sitting in the hopper can turn rancid.
+    </li>
+  </ul>
+
+  <h2>Where they split: rice, and what tool to reach for</h2>
+  <p>
+    {S.breville.label.split(',')[0]} is explicit that the uncooked-rice trick, running a small
+    batch of rice through to absorb trapped oils, is fine for blade grinders but should be avoided
+    in burr grinders, where it can damage the burrs and may void a warranty. {S.scg.label.split(',')[0]}
+    takes a softer line: it notes that some people use raw rice or wheat on burr grinders, but its
+    author says they haven't tested it and can't vouch for whether it's safe or effective. Given one
+    source actively warns against it and the other only shrugs, the safer read for a burr grinder is
+    to treat rice as a blade-grinder-only trick and skip it here.
+  </p>
+  <p>
+    For the burrs themselves, {S.scg.label.split(',')[0]} suggests two routes depending on your
+    grinder: if the burrs come out easily, take them out and brush off the built-up grounds
+    directly; if you can't reach them, a hard starchy cleaning tablet such as Grindz is made to be
+    ground through the chamber specifically to lift oils and lodged particles that a brush can't
+    reach.
+  </p>
+
+  <h2>Step by step (burr grinders)</h2>
+  <ol>
+    <li>Empty the hopper and run the grinder until no more beans come through, then unplug it.</li>
+    <li>If it's clogged or due for a deep clean, disassemble the burr mechanism per your grinder's manual.</li>
+    <li>Brush out larger particles and coffee dust with a soft brush or an old toothbrush, or run a Grindz tablet through if the burrs aren't easily removable.</li>
+    <li>Wipe oily residue from the burrs and hopper with a dry or barely damp cloth.</li>
+    <li>Let every part dry completely before reassembling.</li>
+    <li>Reassemble, then run a small batch of beans through and discard it to "season" the burrs before brewing with the next batch.</li>
+  </ol>
+
+  <p>
+    Cleaning is a separate issue from two other grinder questions people often ask alongside it:{' '}
+    {burrReplacementLive && (
+      <>how long the <a href="/guides/burr-replacement-timing/">burrs themselves</a> actually last</>
+    )}
+    {burrReplacementLive && retentionLive && ', and '}
+    {retentionLive && (
+      <>how much ground coffee a given grinder <a href="/guides/grinder-retention-explained/">holds back between doses</a></>
+    )}
+    {(burrReplacementLive || retentionLive) && ", and neither is fixed by a routine clean, though a clean grinder makes both easier to judge."}
+    {staticLive && (
+      <> If grounds are clinging and clumping rather than sitting dirty, see <a href="/guides/static-in-grounds/">why coffee grounds cling to everything</a> instead; that's an electrostatic issue RDT fixes, not a cleaning one.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'cadence by grinder type, step-by-step method, the rice warning for burr grinders' },
+      { ...S.scg, note: 'monthly vs weekly by use, Grindz, hopper wiping, cautious note on rice' },
+    ]}
+  />
+</Article>

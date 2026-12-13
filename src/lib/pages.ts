@@ -86,6 +86,7 @@ export const STAGE = {
   singleDoseVsHopper: '2026-12-16', // keyword-gap: zero new research, built from grinders.json category
   burrReplacementTiming: '2026-12-26', // keyword-gap
   staticInGrounds: '2026-12-27', // keyword-gap
+  howOftenToCleanAGrinder: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
   grindWithoutGrinder: '2026-12-29', // keyword-gap
   decafGrindSize: '2026-12-30', // keyword-gap
   dialInEspresso: '2027-01-05', // keyword-gap
@@ -855,7 +856,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.burrReplacementTiming,
     author: 'kevin',
     blurb: 'A named manufacturer figure (Moccamaster, ~550 lbs), the general steel/ceramic ranges, and the symptoms actually worth watching for.',
-    related: ['/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/', '/grinders/', '/guides/grinder-retention-explained/'],
+    related: ['/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/', '/grinders/', '/guides/grinder-retention-explained/', '/guides/how-often-to-clean-a-coffee-grinder/'],
   },
   {
     path: '/guides/static-in-grounds/',
@@ -867,7 +868,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.staticInGrounds,
     author: 'caitriona',
     blurb: 'A 2023 peer-reviewed study in Matter found grinder static depends mainly on bean moisture, which is why the Ross Droplet Technique works.',
-    related: ['/guides/burr-replacement-timing/', '/guides/espresso-troubleshooting/', '/guides/espresso-puck-prep-wdt/', '/guides/grinder-retention-explained/', '/guides/coffee-freshness-15-15-15-rule/'],
+    related: ['/guides/burr-replacement-timing/', '/guides/espresso-troubleshooting/', '/guides/espresso-puck-prep-wdt/', '/guides/grinder-retention-explained/', '/guides/coffee-freshness-15-15-15-rule/', '/guides/how-often-to-clean-a-coffee-grinder/'],
+  },
+  {
+    path: '/guides/how-often-to-clean-a-coffee-grinder/',
+    title: 'How often to clean a coffee grinder (and how to do it)',
+    short: 'How often to clean a grinder',
+    section: 'guide',
+    published: STAGE.howOftenToCleanAGrinder,
+    modified: STAGE.howOftenToCleanAGrinder,
+    live: STAGE.howOftenToCleanAGrinder,
+    author: 'kevin',
+    blurb: 'Breville and Seattle Coffee Gear both say monthly for a home burr grinder, with the brush-and-Grindz method, and why neither recommends rice.',
+    related: ['/guides/burr-replacement-timing/', '/guides/grinder-retention-explained/', '/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/'],
   },
   {
     path: '/guides/grind-without-a-grinder/',
@@ -950,7 +963,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.grinderRetentionExplained,
     author: 'chris',
     blurb: '"Low retention" on a spec sheet usually means total retention, a single snapshot weight, not exchange, the much smaller slice that actually reaches your next dose.',
-    related: ['/guides/single-dose-vs-hopper-grinders/', '/guides/burr-replacement-timing/', '/guides/static-in-grounds/', '/grinders/', '/guides/coffee-freshness-15-15-15-rule/'],
+    related: ['/guides/single-dose-vs-hopper-grinders/', '/guides/burr-replacement-timing/', '/guides/static-in-grounds/', '/grinders/', '/guides/coffee-freshness-15-15-15-rule/', '/guides/how-often-to-clean-a-coffee-grinder/'],
   },
   {
     path: '/guides/coffee-freshness-15-15-15-rule/',
