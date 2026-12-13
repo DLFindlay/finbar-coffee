@@ -2768,3 +2768,74 @@ a Yandex-side incident, "Working to get everything working again" — not specif
 crawler still reads sitemaps via `robots.txt` as usual, and `robots.txt` already declares
 `Sitemap: https://finbarcoffee.com/sitemap-index.xml`, so nothing further needed there). Nothing
 actionable found on either tool this run beyond the one-time setup above.
+
+## 2026-12-13: Internal/external link audit, Wikipedia removal, and social links (commit `047e904`)
+
+Per David's ask to review internal/external link counts, source external citations more
+carefully, and watch for keyword cannibalization:
+
+**Link-count research (web):** internal links of roughly 5–10 per 2,000 words (2.5–5/1,000) and
+external links of roughly 1–3 per 1,000 words (a couple of SEO-tool guides cap longer posts at
+2–5) are the commonly cited ranges; Google's own stated position is that there's no fixed number
+and relevance matters more than count.
+
+**New external-link policy going forward (and retroactively enforced this pass):** reputable
+sources only; **never Wikipedia**; don't reuse the same external source site-wide unless it's a
+major/government/scientific authority (FDA, NCBI, Mayo Clinic, EFSA, SCA, doi.org, Britannica —
+exempt from the no-repeat rule); **never a competitor domain unless already approved**.
+
+**Site-wide audit:** built `scripts/audit-links.mjs` (parses `dist/`, reads `<main>` only, counts
+words and classifies every link as internal/external) and ran it against the current build — 337
+pages, 251 with zero external links (almost all are the 204 programmatic grinder×method pages and
+the calculator/tool pages, which are data-table pages by design, not citation-bearing prose, so
+this isn't a gap to fix). Narrowed to the 55 `/guides/` prose pages: **13 have zero external
+links**, of which 11 are real articles needing a citation (the other 2 are nav/hub pages). Those 11
+are **not yet sourced — still open**: `best-grinder-for-aeropress`, `conical-vs-flat-burrs`,
+`dial-in-espresso`, `espresso-troubleshooting`, `espresso-vs-pour-over-grind`,
+`grind-without-a-grinder`, `hand-grinder-vs-electric`, `how-to-zero-a-grinder-dial`,
+`pour-over-troubleshooting`, `single-dose-vs-hopper-grinders`, `stepped-vs-stepless-grinders`.
+
+**Wikipedia removal (both instances site-wide, now fixed):**
+- `decaf-grind-size.astro` — swapped the Wikipedia "Decaffeination" citation for Scientific
+  American's "How is caffeine removed to produce decaffeinated coffee?", which covers all three
+  decaf methods in one piece and doesn't duplicate the page's other two sources.
+- `lesser-known-coffee-drinks.astro` — the only non-Wikipedia source making the same specific claim
+  (the 1966 first-print use of "shakerato") was honestcoffeeguide.com, a named Tier-1 competitor, so
+  it was excluded rather than substituted. Removed that one specific claim entirely rather than
+  guess at a replacement, keeping the still-sourced Barista Magazine point that the drink's origin
+  is otherwise unverified — same "omit rather than guess" discipline this file already used for
+  Canadiano.
+
+**Competitor cross-check:** the audit's external-domain list was checked against this doc's own
+competitor table. `coffeegeek.com`, `seattlecoffeegear.com` and `clivecoffee.com` all appear as
+citation sources on the site, but this doc already classifies them as non-competitors (authority
+links / potential affiliate-comparison partners, not rivals) — so these are not violations, no
+action needed. No Tier-1 competitor (Honest Coffee Guide, Home Grounds, Coffee Chronicler, Miss
+Vickie, Beeancoffee, The Coffee Ratio, BaristaLife.co, Whole Latte Love) appears anywhere in the
+site's external-domain list.
+
+**Cannibalization check:** reviewed all 55 guide titles/descriptions by cluster (espresso, moka
+pot, grinder mechanics, cost-of-coffee regions, coffee drinks, troubleshooting). No real
+cannibalization found — the clusters are differentiated by angle. One **watch item, not urgent**:
+`/guides/coffee-to-water-ratio/` (ratio meaning + unit conversions) vs.
+`/guides/brew-ratio-maths-without-the-guesswork/` (baker's-percentage scaling method) both touch
+"ratio math" but from genuinely different angles — monitor for drift, no fix needed now.
+
+**Findly.tools badge re-verification:** re-attempted "Verify badge now" on the dashboard (badge
+placement on `/about/` only was already confirmed sufficient — see the 2026-12-13 entry above).
+Result: "Failed to verify badge. Please try again." — consistent with the known async-lag pattern
+already logged, not retried repeatedly same-session; worth a re-check after some time has passed.
+
+**New: Instagram, LinkedIn and Pinterest links added.** Confirmed all three accounts genuinely
+exist (checked live, logged in as owner where applicable) before adding anything:
+Instagram `instagram.com/finbarcoffeeco`, Pinterest `pinterest.com/FinbarCoffeeCo`, and a
+previously-undocumented LinkedIn Company Page `linkedin.com/company/finbar-coffee` (0 followers —
+a "Premium Company Page" free-trial upsell appeared on load and was closed without activating it).
+Added `SITE.social` (`src/lib/site.ts`), a new "Follow us" icon-link section on `/about/`, and the
+three URLs into `orgSchema()`'s `sameAs` array (`src/lib/schema.ts`) — the latter directly
+addresses the Organization-entity `sameAs` gap Ahrefs' AI Discoverability check flagged on
+2026-12-08.
+
+**Still open from this pass:** source external citations for the 11 guide articles listed above;
+identify by name the 1 page (words>300, <2 internal links) and 14 pages (external density >6/1000
+words) the full site-wide audit flagged but this pass didn't drill into individually.
