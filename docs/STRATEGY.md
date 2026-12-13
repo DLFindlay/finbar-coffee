@@ -3198,3 +3198,11 @@ fallback for its icon until a session with approval to proceed completes it.
 
 Full build/check-links/check-copy/astro check all pass clean with 35 grinders in the dataset
 (365 pages built, up from 357).
+
+## 2026-12-13 (continued, 5): Helor 101 icon generated (Bing, with explicit approval)
+
+David approved the Bing Image Creator action the auto-mode classifier had blocked earlier.
+Generated cleanly on the retry (prompt unchanged from the earlier logged attempt), downloaded,
+staged and converted to `src/assets/grinders/helor-101.png` (1024x1024, matching the icon
+convention). All 35 grinders now have icons; none fall back to the category badge. Full
+build/check-links/check-copy/astro check/check-creatives all pass clean.
