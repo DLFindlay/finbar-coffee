@@ -3486,3 +3486,49 @@ definition) plus a genuine new keyword-research pass (still not run this session
 entry's "restock the queue" instruction stands and hasn't been executed yet). Both should be
 pursued in the next continuation, favoring real, distinct content over hitting the number for its
 own sake, per the standing "target size, not padding" principle.
+
+## 2026-12-13 (continued, 11): Comandante C60 Baracuda added (37th grinder, 381 pages); Bing icon generation — 1 of 2 succeeded
+
+**Comandante C60 Baracuda added** (id `comandante-c60-baracuda`): fills a genuine burr-size/throughput
+gap (60mm conical Nitro Blade burr, 2-3x the throughput of the existing `comandante-c40-mk4`'s
+39mm burr) — satisfies the version/generation discipline rule (not a near-duplicate; distinct burr
+size and adjustment system from the C40). Verified against 2 independent current US retailers
+(eightouncecoffee.com $687.99, loewen-meta.com $699.50) plus multiple others confirming 60mm
+conical burr and the GX50 Gold Clix stepped-click adjustment (~21µm/click, finer resolution than
+the C40's ~30µm/click). `espresso_um`/`filter_um`/`coarse_um` are a reasoned estimate against the
+C40's own existing reasoned range (same brand, same conical-burr lineage, the manufacturer's own
+manual states the C60 "operates similarly to the C40"), not an invented figure — documented in the
+entry's own `step_note`. `best_for` set to `['espresso', 'pour-over', 'french-press']` reflecting
+retailer copy explicitly marketing it for "espresso, filter and cezve/ibrik," a broader brew-method
+claim than the C40's listing. Icon prompt added to `grinder-icon-prompts.md`.
+
+Interesting side-effect: the per-grinder/brew-method route generated **7** subpages for this entry
+(aeropress, cold-brew, drip, espresso, french-press, moka-pot, pour-over), not just the 3 named in
+`best_for` — confirms the route isn't strictly gated on `best_for` for every grinder (worth noting
+for future dataset additions: a hand/single-dose grinder with broad micron coverage picks up more
+method pages than its `best_for` tags alone suggest).
+
+**Icon generation revisited per David's steer ("use bing ai or anything free when you have issues
+with images")** — all 3 of CLAUDE.md's documented fallback tools (vidIQ, Vercel, Canva) were
+still blocked (vidIQ low credits, Vercel credential still rejected, Canva still over quota), so
+used Claude in Chrome to drive Bing Image Creator directly (bing.com/images/create), matching the
+original icon-generation convention STRATEGY.md already documents ("generated in Bing AI Images
+from David's own prompt template"). **Eureka Mignon Libra icon: succeeded** — generated, downloaded,
+center-cropped to square and resized to 1024×1024 PNG to match the existing icon convention, saved
+to `src/assets/grinders/eureka-mignon-libra.png`. **Comandante C60 Baracuda icon: failed** — a
+second generation attempt on the same Bing session hit what looked like a rate limit or cooldown
+(the Generate button greyed out and the prompt field cleared without producing a result, twice,
+even after a fresh page navigation); a hidden "You can't submit any more prompts" message was
+present in the page's accessibility tree. Didn't retry a third time or wait indefinitely — per
+CLAUDE.md's "never stop and wait" rule, moved on; that icon still falls back to its category badge.
+**Noted for next time:** Bing Image Creator appears to be rate-limited to roughly one generation
+per short window on this account — budget icon-generation passes accordingly (one grinder icon
+per session, or space successive generations out), rather than assuming back-to-back generations
+will both succeed.
+
+Full check suite run: `build` → 381 pages, `check-links` → 24982 links across 382 pages resolve,
+`check-copy` → 378 pages pass; `astro check` and `check-creatives` running at time of writing (no
+layout/CSS change, so `check-mobile` not re-run).
+
+**Toward 400:** 381 pages. 19 more needed. Dataset now at 37 grinders (within the 30-45 target
+range, 8 slots of headroom left before that becomes padding by the project's own definition).

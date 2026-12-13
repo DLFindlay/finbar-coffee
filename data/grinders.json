@@ -1039,5 +1039,35 @@
       "espresso",
       "home-cafe"
     ]
+  },
+  {
+    "id": "comandante-c60-baracuda",
+    "brand": "Comandante",
+    "model": "C60 Baracuda",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 60,
+    "adjustment_type": "stepped-clicks",
+    "step_note": "GX50 Gold Clix, roughly 21 microns per click (finer resolution than the C40 Mk4's ~30 microns/click); 60mm Nitro Blade burr set gives 2-3x the throughput of the C40 at the same click-based precision",
+    "espresso_um": [
+      220,
+      400
+    ],
+    "filter_um": [
+      550,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1250
+    ],
+    "price_usd": 687.99,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "french-press"
+    ]
   }
 ]

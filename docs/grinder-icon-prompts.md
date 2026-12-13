@@ -137,3 +137,6 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 
 **eureka-mignon-libra**
 > Minimalist flat vector UI product icon of a slim tall hopper electric espresso grinder, a straight rectangular body topped with a small conical bean hopper, a front stepless micrometric adjustment ring, a small built-in scale display panel at the base, and a short spout over a portafilter fork.
+
+**comandante-c60-baracuda**
+> Minimalist flat vector UI product icon of a tall single-dose hand coffee grinder, a straight cylindrical metal body with a large top bean hopper lid, a side crank handle, a bottom numbered stepped-click adjustment dial, and a narrow catch jar beneath.
