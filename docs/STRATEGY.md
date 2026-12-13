@@ -3730,3 +3730,53 @@ entry 15 (channeling/sour-bitter, buying-guide basics, burr lifespan) remain cor
 all confirmed cannibalizing existing pages. Caffeine content is saturated by the three existing
 calculators. The next genuinely clean free-sourced gap has not yet been identified; worth another
 pass before or alongside the scheduled 2026-12-15 paid DataForSEO/Semrush keyword-research task.
+
+## 2026-12-13 (continued, 17): third free keyword-gap page — french-press-troubleshooting (407 → 408 pages)
+
+Third page in today's free-keyword-gap run. Mined WebSearch for French press / AeroPress beginner
+pain points (Reddit, home-barista.com, several food/coffee editorial sites) and found a clear,
+heavily-asked, uncovered gap: "why is my French press coffee muddy/gritty/bitter."
+
+**Why this is a genuine gap, not padding:** the site already has symptom-first troubleshooting
+pages for espresso (`espresso-troubleshooting.astro`) and pour-over (`pour-over-troubleshooting.astro`)
+but nothing for French press — confirmed via `grep -rli "french press" src/pages` returning only
+passing mentions in 14 other files (ratio guides, grinder guides, glossary entries), none a
+dedicated troubleshooting page. This completes the site's three-method troubleshooting set.
+
+**Sources:**
+- Seattle Coffee Gear, "Why Are There Grounds in My Coffee?" (pre-approved authority, already used
+  8 times site-wide before this page) — normal-vs-heavy-sludge framing, and a mechanical detail
+  most grind-focused advice skips: heavy sludge can also mean the mesh filter isn't sealing (bent
+  screen, edge gap, misassembled parts), not just a grind issue.
+- Complete Home Barista, "Why Does My French Press Taste Bitter and Muddy?" (new domain for this
+  site, not a named Tier-1 competitor, checked against the competitor list first) — separates
+  muddiness (filtration: fines, grind, blade grinder, plunge speed, pour technique) from
+  bitterness (extraction: exact 4-minute steep, 195-200F water, coffee left sitting after
+  plunging) as two distinct problems with two distinct fixes.
+
+No real "sources disagree" angle here, but a genuine complementary-detail angle: each source
+covers something the other doesn't (SCG's filter-seal mechanical check; Complete Home Barista's
+exact numbers and plunge/pour technique), so the page draws on both rather than picking one.
+
+**Build note:** first attempt at the FAQ ternary (`grinderLive ? <>...</> : <>...</>`) used JSX
+inside a template literal, which isn't valid Astro/TS — caught by `npm run build` (30 errors),
+fixed by converting to a plain string with an inline HTML conditional instead of JSX. Lesson for
+future FAQ entries with conditional cross-links: build the string in plain JS, never JSX, inside a
+template literal.
+
+Page: `/guides/french-press-troubleshooting/` (STAGE key `frenchPressTroubleshooting: '2026-12-13'`,
+live same day), diagram-based (a muddy-vs-bitter two-column comparison SVG, wrapped in
+`DiagramFigure`, plus the usual symptom/cause/fix reference table matching the pour-over and
+espresso troubleshooting pages' pattern), author `caitriona` (matching the site's existing
+troubleshooting-page byline convention). Cross-linked to/from `pour-over-troubleshooting` and
+`coffee-to-water-ratio`.
+
+Full check suite clean after the one JSX fix: `build` → 408 pages, `check-links` → 27733 links
+across 409 pages, `check-copy` → 405 pass, `astro check` → 0/0/0 across 186 files, `check-creatives`
+→ clean. Committed as `18f5ef2`, pushed in the same command, deploy verified via
+`netlify-open-deployments` — all four prior deploys today confirmed `ready` with no errors across
+the 5-deploy history before this one was pushed.
+
+**Running total, today's free-keyword-gap run: 405 → 408 pages across three new guides** (grinder
+cleaning cadence, coffee storage/container choice, French press troubleshooting), zero paid
+Semrush credits spent, each checked against the existing site for cannibalization before building.
