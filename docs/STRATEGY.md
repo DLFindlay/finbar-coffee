@@ -2970,3 +2970,24 @@ so it's live immediately, not staged into the future like the content-supply que
 **Full check suite passed** (build, check-links, check-copy, astro check, check-mobile,
 check-creatives) and the Netlify deploy was confirmed `ready` against the pushed commit before this
 entry was written.
+
+## 2026-12-13 (continued): the 4-article batch shipped, task tracker cleaned up (commit `b6287e3`)
+
+David asked to "continue and resolve all" and to get every outstanding page built and pushed. Before
+building anything, checked the task tracker's long pending list against the actual repo file
+listing — most of the "pending" build tasks (the HCG-parity calculators/tools, the Coffee Chronicler
+gap-check guides, the `lesser-known-coffee-drinks` cluster page) turned out to already exist on disk
+from earlier sessions and were just never marked complete; those got marked complete rather than
+rebuilt. The one genuinely unbuilt content item was the 4-article batch flagged in this doc's
+cinderandcup.shop content-gap entry above. Built and shipped all four same-session:
+`/guides/low-acid-coffee/`, `/guides/affogato/`, `/guides/best-coffee-for-moka-pot/` and
+`/guides/froth-milk-without-a-frother/`, each with its own sourced non-AI photo, named external
+citations (no Wikipedia, no competitor domains, no reused domain outside the authority exemption),
+and cross-links added from the pages identified as related. Staggered live dates Dec 13–16 per the
+anti-batch rule. Full check suite passed before pushing.
+
+**Not touched, and why:** the large batch of pending directory-submission, LinkedIn, and Gmail-reply
+tasks in the tracker (Crunchbase/Startup Ranking/Indie Hackers/etc. resubmissions, Juan's reply,
+findly.tools decisions) were left alone — those need either an account/payment decision or a
+message sent as David, both of which call for his go-ahead rather than being pushed through
+silently. Flagged back to David in chat rather than actioned here.
