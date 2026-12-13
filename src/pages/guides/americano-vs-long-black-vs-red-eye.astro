@@ -52,8 +52,12 @@ const faq = [
     a: `${S.nescafe.label.split(',')[0]} notes the long black is the term more widely used in New Zealand and Australia, where the americano is less commonly the default name on menus.`,
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/americano-vs-long-black-vs-red-eye-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article title={title} description={description} published={STAGE.americanoVsLongBlackVsRedEye} eyebrow="Coffee drinks" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A cup of black Americano coffee on a wooden café table" />}
   <div class="summary">
     <p>
       An americano and a long black are both espresso and hot water, nothing else, and the two names get confused

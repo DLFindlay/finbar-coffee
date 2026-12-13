@@ -102,6 +102,9 @@ const faq = [
     }`,
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/french-press-troubleshooting-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -111,6 +114,7 @@ const faq = [
   author="caitriona"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="A French press with coffee grounds being plunged" />}
   <div class="summary">
     <p>
       <strong>Short version:</strong> muddiness and bitterness are two different problems.

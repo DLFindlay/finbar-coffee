@@ -21,6 +21,9 @@ const byLetter = letters.map((letter) => ({
   letter,
   terms: terms.filter((t) => t.name[0].toUpperCase() === letter),
 }));
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/glossary-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 
 <Article
@@ -30,6 +33,7 @@ const byLetter = letters.map((letter) => ({
   eyebrow="Coffee words"
   schema={[definedTermSetSchema({ name: 'Finbar Coffee glossary', path: '/guides/glossary/', terms })]}
 >
+  {hero && <ArticleHero src={hero} alt="Coffee beans and a notebook, representing coffee terminology" />}
   <div class="summary">
     <p>
       <strong>{terms.length} terms</strong>, pulled together from our four themed glossary pages: coffee

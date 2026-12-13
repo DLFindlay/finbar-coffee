@@ -74,6 +74,9 @@ const faq = [
     a: 'Both sources tie cadence mainly to how much and how often you grind rather than to a single fixed schedule for every grinder. A grinder that traps more grounds in nooks and crannies, or one you feed oily dark-roast beans through daily, needs more frequent attention than a low-retention grinder used occasionally with lighter roasts.',
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-often-to-clean-a-coffee-grinder-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -83,6 +86,7 @@ const faq = [
   author="kevin"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="Brushing out a coffee grinder's burr chamber" />}
   <div class="summary">
     <p>
       <strong>Short version:</strong> about once a month for a home burr grinder, per both Breville's

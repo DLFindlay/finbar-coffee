@@ -51,8 +51,12 @@ const faq = [
     a: 'Yes, with a handheld cream whipper charged with nitrogen (N2) cartridges rather than the nitrous oxide (N2O) cartridges used for whipped cream; dispense it over your usual cold brew concentrate and dilution.',
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/nitro-vs-regular-cold-brew-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article title={title} description={description} published={STAGE.nitroVsRegularColdBrew} eyebrow="Cold brew" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A glass of nitro cold brew coffee with a cascading foam head" />}
   <div class="summary">
     <p>
       Nitro cold brew isn't a different coffee recipe. It's the same cold brew concentrate as a regular glass, with

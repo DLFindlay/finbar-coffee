@@ -78,6 +78,9 @@ const faq = [
     a: `No. Deutsche Bank’s 69-city panel covers 16 of the EU’s 27 member states. Countries it doesn’t track (such as Ireland’s neighbours in the Baltics, or most of southeastern Europe) aren’t estimated here; see our separate <a href="/guides/cost-of-a-cup-of-coffee-in-ireland/">Ireland page</a> for Dublin specifically.`,
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/cost-of-a-cup-of-coffee-in-the-eu-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -87,6 +90,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="A coffee served at a European café terrace" />}
   <p>
     Across the {countries.length} EU member states in Deutsche Bank Research Institute’s 2026
     cross-city price survey, a regular cappuccino averages <strong>${avg}</strong>. Denmark is the

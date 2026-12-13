@@ -28,6 +28,9 @@ const faq = [
     a: `This map uses Deutsche Bank Research Institute’s “${DB_REPORT.figure}” series from their ${DB_REPORT.date.slice(0, 4)} “${DB_REPORT.name}” report: a regular cappuccino at a standard cafe, cross-referenced against Numbeo, built for city-to-city comparison rather than one chain’s menu.`,
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/cost-of-a-cup-of-coffee-in-australia-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -37,6 +40,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="A flat white coffee served at an Australian café" />}
   <p>
     Deutsche Bank Research Institute’s 2026 cross-city price survey tracks two Australian cities, and a
     regular cappuccino averages <strong>${avg}</strong> between them, with Melbourne at{' '}

@@ -28,6 +28,9 @@ const faq = [
     a: 'No. This is the menu price for a cappuccino, before any tip. US cafe tipping norms vary by region and by whether you order at a counter or get table service, and aren’t part of this dataset.',
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/cost-of-a-cup-of-coffee-in-the-us-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -37,6 +40,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="A coffee cup at a US coffee shop counter" />}
   <p>
     Across the five US cities in Deutsche Bank Research Institute’s 2026 cross-city price survey, a
     regular cappuccino averages <strong>${avg}</strong>. New York is the most expensive of the five at{' '}

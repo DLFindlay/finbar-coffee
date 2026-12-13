@@ -83,6 +83,9 @@ const faq = [
     a: `Much less time. ${S.scg.label.split(',')[0]} says whole beans peak in flavor two to four weeks after roasting and keep reasonably well in an airtight container for months after that, while ground coffee should be used within about a week regardless of the container. Grinding just before brewing is the single biggest freshness lever available, ahead of which container you buy.`,
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/best-way-to-store-coffee-beans-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -92,6 +95,7 @@ const faq = [
   author="kevin"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="Coffee beans in an airtight storage canister" />}
   <div class="summary">
     <p>
       <strong>Short version:</strong> an opaque, airtight container in a cool, dark spot, kept out

@@ -55,6 +55,9 @@ const faq = [
     a: 'No. Every method on this page has a range rather than one fixed number, because the "right" ratio is a taste call, not a law of physics; different brewer manufacturers and sources publish numbers that overlap but rarely match exactly. The figures here are starting points to adjust from, the same discipline the full ratio explainer linked above goes into.',
   },
 ];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-ratio-by-brew-method-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 ---
 <Article
   title={title}
@@ -64,6 +67,7 @@ const faq = [
   author="anya"
   schema={[faqSchema(faq)]}
 >
+  {hero && <ArticleHero src={hero} alt="Coffee beans being weighed on a digital scale beside a brewing dripper" />}
   <DiagramFigure title="Coffee to water ratio range by brew method" filename="coffee-ratio-by-method-spectrum">
     <RatioSpectrum />
   </DiagramFigure>

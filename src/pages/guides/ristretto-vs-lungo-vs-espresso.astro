@@ -4,7 +4,11 @@ import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import DiagramFigure from '../../components/DiagramFigure.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/ristretto-vs-lungo-vs-espresso-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
 
 /**
  * Ristretto, espresso and lungo are shot-volume variants, not separate drinks. We don't invent a
@@ -67,6 +71,7 @@ const faq = [
 ];
 ---
 <Article title={title} description={description} published={STAGE.ristrettoVsLungoVsEspresso} eyebrow="Espresso" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="Three espresso shots of different volumes, ristretto, espresso and lungo, side by side" />}
   <div class="summary">
     <p>
       Ristretto, espresso and lungo aren't three different drinks: they're the same dose of coffee, pulled with less,
