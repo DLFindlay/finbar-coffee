@@ -181,6 +181,9 @@ const year = new Date().getFullYear();
           <a href="/affiliate-disclosure/">read the full disclosure</a>.
         </p>
         <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>Cookie settings</a></p>
+        <a class="site-footer__badge" href="https://findly.tools/finbar-coffee?utm_source=finbar-coffee" target="_blank" rel="noopener noreferrer">
+          <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="120" height="38" loading="lazy" />
+        </a>
       </div>
     </footer>
 
@@ -308,5 +311,13 @@ const year = new Date().getFullYear();
   }
   .site-footer__legal p {
     margin-bottom: 0.4rem;
+  }
+  .site-footer__badge {
+    display: inline-block;
+    margin-top: 0.5rem;
+    opacity: 0.85;
+  }
+  .site-footer__badge:hover {
+    opacity: 1;
   }
 </style>
