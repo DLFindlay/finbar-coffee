@@ -146,3 +146,6 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 
 **mahlkonig-x54**
 > Minimalist flat vector UI product icon of a compact hopper electric coffee grinder with a boxy rounded body, a small top bean hopper, a front circular dial-in display, a side stepless adjustment collar, and an interchangeable front spout adapter over a portafilter fork.
+
+**kinu-m47-phoenix**
+> Minimalist flat vector UI product icon of a slim single-dose hand coffee grinder, a tall narrow cylindrical body with a silicone grip band around its middle, a small top bean funnel, a side fold-out crank handle, and a bottom stepless micrometric dial with a round catch cup beneath.

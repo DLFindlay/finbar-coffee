@@ -3587,3 +3587,35 @@ turn's commands — caught and corrected before this entry (pushed cleanly, conf
 Netlify with no errors across the 5-deploy history before continuing). Worth double-checking that
 `git push` is actually in the executed command, not just the commit, on every future push in this
 session.
+
+## 2026-12-13 (continued, 14): Kinu M47 Phoenix added (40th grinder, 405 pages) — 400-page target reached
+
+Third and final pick of this session's run, from the same re-audit shortlist. Chosen specifically
+because it fills a genuine mechanism gap rather than padding: every other 47-48mm conical hand
+grinder already in the dataset (1Zpresso JX-Pro/K-Ultra/J-Ultra/ZP6 Special, KingRinder K6, Kinu
+M47 Classic) uses stepped-click adjustment; the Phoenix is the same 47mm Black Fusion burr set as
+the existing Kinu M47 Classic entry but with a stepless micrometric dial (50 divisions/revolution,
+0.01mm each, true zero point) and a lighter ABS-plastic build at roughly half the Classic's price.
+Verified \$213.99 USD at eightouncecoffee.com and \$199 (sale, was \$218.99) at reach.dog/gearcoffee
+— two independent US-dollar retailers; homegrounds.co also carries a review of this grinder but,
+being a named Tier-1 competitor, was not used as a source per the standing exclusion rule, even
+though it surfaced in search results. Micron ranges reused directly from the existing M47 Classic
+entry rather than re-invented, since both models share the identical burr set.
+
+Build: 405 pages — **the 400-page target is now reached.** Full check suite clean: `check-links` →
+27610 links across 406 pages resolve, `check-copy` → 402 pass, `astro check` → 0/0/0 across 183
+files, `check-creatives` → clean.
+
+**Session summary, dataset growth (2026-12-13, this run):** 35 → 40 grinders (Eureka Mignon Libra,
+Comandante C60 Baracuda, Fiorenzato AllGround Sense, Mahlkönig X54, Kinu M47 Phoenix), 371 → 405
+pages, each addition checked against ≥2 independent sources and reasoned (not invented) on micron
+ranges, per the standing grinder-addition checklist. Dataset is now at 40 of the stated 30-45
+target range — 5 slots of headroom remain before this becomes padding rather than genuine growth,
+so the next session should default back to content/keyword-research growth (the still-unexecuted
+DataForSEO/Semrush keyword-gap pass flagged in earlier entries) rather than mechanically filling
+the remaining grinder slots. A real icon-generation pass is also still owed: Comandante C60
+Baracuda, Fiorenzato AllGround Sense, Mahlkönig X54 and Kinu M47 Phoenix all have prompts recorded
+in `docs/grinder-icon-prompts.md` but no generated icon file yet (all fall back to category
+badges, non-breaking but incomplete); only the Eureka Mignon Libra got a Bing-generated icon this
+run before the rate limit hit. Worth a dedicated image-generation session once a tool is reliably
+available (Bing appeared to allow only about one generation per session this run).

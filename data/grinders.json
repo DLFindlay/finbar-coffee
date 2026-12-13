@@ -1130,5 +1130,35 @@
       "home-cafe",
       "all-purpose"
     ]
+  },
+  {
+    "id": "kinu-m47-phoenix",
+    "brand": "Kinu",
+    "model": "M47 Phoenix",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 47,
+    "adjustment_type": "stepless",
+    "step_note": "Same 47mm Black Fusion-treated conical burr set as the Kinu M47 Classic, but a stepless micrometric dial (50 divisions per revolution, each 0.01mm, with a true zero point) in place of the Classic's stepped clicks, plus lighter ABS-plastic bean hopper and grinds catcher in place of the Classic's all-metal build to reach a noticeably lower price. A genuine mechanism gap in the dataset: every other 47-48mm conical hand grinder listed here uses stepped clicks.",
+    "espresso_um": [
+      220,
+      390
+    ],
+    "filter_um": [
+      520,
+      920
+    ],
+    "coarse_um": [
+      920,
+      1250
+    ],
+    "price_usd": 213.99,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "espresso",
+      "travel",
+      "budget-enthusiast"
+    ]
   }
 ]
