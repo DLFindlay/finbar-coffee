@@ -3676,3 +3676,57 @@ dropped pushes, deploy verified via `netlify-open-deployments` building the corr
 deciding whether a dedicated page is additive or duplicative); the two scheduled one-shot tasks
 (icon-generation retry, 2026-12-14 10:00; DataForSEO/Semrush keyword pass via `seo-strategy`
 skill, 2026-12-15 10:00) remain pending and will fire on their own.
+
+## 2026-12-13 (continued, 16): second free keyword-gap page — best-way-to-store-coffee-beans (406 → 407 pages)
+
+User asked for more from free sources. Continued the same methodology as entry 15: WebSearch
+mining of Reddit (`r/Coffee` daily-question-thread posts asking which container to buy) and
+several independent retailer/buying-guide round-ups (Yahoo/AOL/Food & Wine syndication, Home's &
+Gardens, Apartment Therapy, PopSci, Eat This), which repeatedly surface "best way/container to
+store coffee beans" and "do I need a vacuum canister" as a recurring real-world question.
+
+**Cannibalization checks run before building, all cleared:**
+- "How much caffeine is in espresso vs drip" — already served functionally by the existing
+  `caffeine-calculator.astro`, `caffeine-curfew-calculator.astro` and `caffeine-half-life-calculator.astro`
+  tools; a prose article would compete with the site's own calculators for the same intent. Not built.
+- "How long do grinder burrs last" — already owned by `burr-replacement-timing.astro`. Not built.
+- Storage itself: confirmed via `grep -rli "store\|storage"` across `src/pages/guides/*.astro` that
+  `coffee-freshness-15-15-15-rule.astro` (freshness timing/science) and `freezing-coffee.astro`
+  (freezer research specifically) both touch storage but neither addresses the everyday
+  container/equipment question — genuine gap confirmed.
+- Noted in passing: homegrounds.co surfaced in search results for this topic and was **not used**
+  as a source — it's "Home Grounds," a named Tier-1 competitor.
+
+**Page shipped:** `/guides/best-way-to-store-coffee-beans/` (STAGE key
+`bestWayToStoreCoffeeBeans: '2026-12-13'`, live same day). Sourced to:
+- Seattle Coffee Gear, "How to Store Coffee Beans (So They Actually Stay Fresh)" (pre-approved
+  authority, 7 prior site uses) — container recommendations (Airscape, Fellow Atmos), fridge/
+  freezer guidance, freshness timing (beans peak 2-4 weeks post-roast, grounds good ~1 week),
+  explicit list of what to avoid.
+- Clive Coffee, "How to Store Coffee Correctly" (pre-approved authority, 5 prior site uses) — the
+  "four enemies" framing (heat, light, moisture, air), valve mechanism description, original-bag
+  reuse guidance, and a harder line against freezing.
+
+**Genuine sources-disagree angle found and called out explicitly:** both sources agree closely on
+container type (opaque, airtight, ideally one-way-valve/vacuum) and on avoiding the fridge, but
+split on the freezer — Seattle Coffee Gear allows it for a carefully-handled special batch,
+Clive Coffee says it's unproven and advises against it outright. Rather than re-litigating that
+disagreement (which the site's existing `freezing-coffee.astro` already covers in research depth
+with a university study and a home-barista.com blind test), this page states the split briefly and
+cross-links to the deeper page.
+
+Diagram-only layout again (relative air-exposure bar chart across storage choices, wrapped in
+`DiagramFigure`), no stock photo, avoiding the Chrome+Pexels sourcing step. Added bidirectional
+cross-links to/from `coffee-freshness-15-15-15-rule`, `freezing-coffee`, and one-way to
+`coffee-grinder-gift-guide` (storage gear as a gift angle).
+
+Full check suite clean on first pass (no em-dash fixes needed this time): `build` → 407 pages,
+`check-links` → 27689 links across 408 pages, `check-copy` → 404 pass, `astro check` → 0/0/0 across
+185 files, `check-creatives` → clean. Committed as `cd15863`, pushed in the same command, deploy
+verified via `netlify-open-deployments`.
+
+**Free-keyword-gap backlog after two pages shipped today:** the three near-miss candidates from
+entry 15 (channeling/sour-bitter, buying-guide basics, burr lifespan) remain correctly unbuilt —
+all confirmed cannibalizing existing pages. Caffeine content is saturated by the three existing
+calculators. The next genuinely clean free-sourced gap has not yet been identified; worth another
+pass before or alongside the scheduled 2026-12-15 paid DataForSEO/Semrush keyword-research task.
