@@ -39,6 +39,36 @@ import affogatoHero from '../assets/stock/articles/affogato-hero.jpg';
 import bestCoffeeForMokaPotHero from '../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
 import frothMilkWithoutAFrotherHero from '../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
 import cafeAuLaitHero from '../assets/stock/articles/cafe-au-lait-hero.jpg';
+import bestGrinderForAeropressHero from '../assets/stock/articles/best-grinder-for-aeropress-hero.jpg';
+import bestWaterForCoffeeHero from '../assets/stock/articles/best-water-for-coffee-hero.jpg';
+import brewingByRoastLevelHero from '../assets/stock/articles/brewing-by-roast-level-hero.jpg';
+import burrGrinderMicronsPerStepMythHero from '../assets/stock/articles/burr-grinder-microns-per-step-myth-hero.jpg';
+import burrReplacementTimingHero from '../assets/stock/articles/burr-replacement-timing-hero.jpg';
+import cappuccinoVsMacchiatoVsLatteHero from '../assets/stock/articles/cappuccino-vs-macchiato-vs-latte-hero.jpg';
+import coffeeDrinksGlossaryHero from '../assets/stock/articles/coffee-drinks-glossary-hero.jpg';
+import coffeeExtractionTermsHero from '../assets/stock/articles/coffee-extraction-terms-hero.jpg';
+import coffeeFreshness151515RuleHero from '../assets/stock/articles/coffee-freshness-15-15-15-rule-hero.jpg';
+import costOfACupOfCoffeeInIrelandHero from '../assets/stock/articles/cost-of-a-cup-of-coffee-in-ireland-hero.jpg';
+import decafGrindSizeHero from '../assets/stock/articles/decaf-grind-size-hero.jpg';
+import descaleByWaterHardnessHero from '../assets/stock/articles/descale-by-water-hardness-hero.jpg';
+import dialInEspressoHero from '../assets/stock/articles/dial-in-espresso-hero.jpg';
+import espressoPuckPrepWdtHero from '../assets/stock/articles/espresso-puck-prep-wdt-hero.jpg';
+import espressoTroubleshootingHero from '../assets/stock/articles/espresso-troubleshooting-hero.jpg';
+import grindWithoutAGrinderHero from '../assets/stock/articles/grind-without-a-grinder-hero.jpg';
+import grinderRetentionExplainedHero from '../assets/stock/articles/grinder-retention-explained-hero.jpg';
+import howAMokaPotWorksHero from '../assets/stock/articles/how-a-moka-pot-works-hero.jpg';
+import isCoffeeAFruitHero from '../assets/stock/articles/is-coffee-a-fruit-hero.jpg';
+import japaneseVendingMachineCoffeeHero from '../assets/stock/articles/japanese-vending-machine-coffee-hero.jpg';
+import lesserKnownCoffeeDrinksHero from '../assets/stock/articles/lesser-known-coffee-drinks-hero.jpg';
+import mokaPotGasketsHero from '../assets/stock/articles/moka-pot-gaskets-hero.jpg';
+import mokaPotGrindTemperatureTampingHero from '../assets/stock/articles/moka-pot-grind-temperature-tamping-hero.jpg';
+import mokaPotSizesHero from '../assets/stock/articles/moka-pot-sizes-hero.jpg';
+import mokaPotsComparedHero from '../assets/stock/articles/moka-pots-compared-hero.jpg';
+import pourOverTroubleshootingHero from '../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
+import staticInGroundsHero from '../assets/stock/articles/static-in-grounds-hero.jpg';
+import whatIsABurrGrinderHero from '../assets/stock/articles/what-is-a-burr-grinder-hero.jpg';
+import wholeBeanToGroundCoffeeRatioHero from '../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
+import whyFinlandDrinksTheMostCoffeeHero from '../assets/stock/articles/why-finland-drinks-the-most-coffee-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -94,6 +124,36 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/best-coffee-for-moka-pot/': bestCoffeeForMokaPotHero,
   '/guides/froth-milk-without-a-frother/': frothMilkWithoutAFrotherHero,
   '/guides/cafe-au-lait/': cafeAuLaitHero,
+  '/guides/best-grinder-for-aeropress/': bestGrinderForAeropressHero,
+  '/guides/best-water-for-coffee/': bestWaterForCoffeeHero,
+  '/guides/brewing-by-roast-level/': brewingByRoastLevelHero,
+  '/guides/burr-grinder-microns-per-step-myth/': burrGrinderMicronsPerStepMythHero,
+  '/guides/burr-replacement-timing/': burrReplacementTimingHero,
+  '/guides/cappuccino-vs-macchiato-vs-latte/': cappuccinoVsMacchiatoVsLatteHero,
+  '/guides/coffee-drinks-glossary/': coffeeDrinksGlossaryHero,
+  '/guides/coffee-extraction-terms/': coffeeExtractionTermsHero,
+  '/guides/coffee-freshness-15-15-15-rule/': coffeeFreshness151515RuleHero,
+  '/guides/cost-of-a-cup-of-coffee-in-ireland/': costOfACupOfCoffeeInIrelandHero,
+  '/guides/decaf-grind-size/': decafGrindSizeHero,
+  '/guides/descale-by-water-hardness/': descaleByWaterHardnessHero,
+  '/guides/dial-in-espresso/': dialInEspressoHero,
+  '/guides/espresso-puck-prep-wdt/': espressoPuckPrepWdtHero,
+  '/guides/espresso-troubleshooting/': espressoTroubleshootingHero,
+  '/guides/grind-without-a-grinder/': grindWithoutAGrinderHero,
+  '/guides/grinder-retention-explained/': grinderRetentionExplainedHero,
+  '/guides/how-a-moka-pot-works/': howAMokaPotWorksHero,
+  '/guides/is-coffee-a-fruit/': isCoffeeAFruitHero,
+  '/guides/japanese-vending-machine-coffee/': japaneseVendingMachineCoffeeHero,
+  '/guides/lesser-known-coffee-drinks/': lesserKnownCoffeeDrinksHero,
+  '/guides/moka-pot-gaskets/': mokaPotGasketsHero,
+  '/guides/moka-pot-grind-temperature-tamping/': mokaPotGrindTemperatureTampingHero,
+  '/guides/moka-pot-sizes/': mokaPotSizesHero,
+  '/guides/moka-pots-compared/': mokaPotsComparedHero,
+  '/guides/pour-over-troubleshooting/': pourOverTroubleshootingHero,
+  '/guides/static-in-grounds/': staticInGroundsHero,
+  '/guides/what-is-a-burr-grinder/': whatIsABurrGrinderHero,
+  '/guides/whole-bean-to-ground-coffee-ratio/': wholeBeanToGroundCoffeeRatioHero,
+  '/guides/why-finland-drinks-the-most-coffee/': whyFinlandDrinksTheMostCoffeeHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
