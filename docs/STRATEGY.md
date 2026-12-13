@@ -2647,3 +2647,73 @@ guest-post/write-for-us process:
 
 Recommendation: pitch 2–3 of these alongside perfectdailygrind.com rather than waiting on the big
 one alone — spreads the bet and gets a live backlink sooner.
+
+## 2026-12-13: Indexing & traffic health check (run 1)
+
+First run of the merged indexing + traffic check (combines the former "general indexing health
+check" and "daily traffic & metrics check" scheduled tasks into one GSC session, per the 2026-12-12
+merge decision — see the scheduled task's own prompt for why). No prior "Indexing & traffic health
+check" or "General indexing health check" log entry exists, so this is the baseline; future runs
+should report deltas against it.
+
+**Indexing — aggregate report:** Page indexing shows **Indexed 0 / Not indexed 1** (reason:
+"Crawled - currently not indexed," 1 page). As the background on this task already notes, the
+aggregate report lags live state by a few days — live URL Inspection below tells a different story.
+
+**Sitemap:** `/sitemap-index.xml` — 262 discovered URLs (up from 257 at task creation), last read
+12 Dec 2026 (1 day stale, well under the ~7-day resubmit threshold) — no resubmission needed.
+
+**Netlify:** latest production deploy (`6b1e8db5e812111e940af4ba`, branch
+`claude/eager-ritchie-7ml0nu`) is `ready`/current, created 2026-12-13T12:21 UTC, commit "Log
+realistic lower-traffic guest-post tier." No build-credit figure was shown in this check.
+
+**URL Inspection spot-check (7 pages — homepage, /guides/, /guides/best-coffee-grinders/, plus 4
+more chosen by related-link count from `src/lib/pages.ts`: /coffee-ratio-calculator/ (26 related
+links), /grind-size-chart/ (26), /grinders/ (19), /grinder-quiz/ (11)):**
+
+| URL | Live status |
+|---|---|
+| `/` | Indexed, clean |
+| `/guides/` | Indexed, clean |
+| `/guides/best-coffee-grinders/` | Indexed, but flagged "has issues" |
+| `/coffee-ratio-calculator/` | Indexed, but flagged "has issues" |
+| `/grind-size-chart/` | Indexed, clean |
+| `/grinders/` | **Not indexed** — "Discovered – currently not indexed" |
+| `/grinder-quiz/` | **Not indexed** — "Discovered – currently not indexed" |
+
+So live inspection already shows the homepage (and 3 others) indexed despite the aggregate tile
+reading 0 indexed — confirms the known reporting lag, nothing to action there.
+
+**"Has issues" dig-in, no code change needed:** both flagged pages showed a stale/mismatched
+"User-declared canonical" in GSC from the last crawl (11 Dec 2026) —
+`/guides/best-coffee-grinders/`'s inspection reported its canonical as `/guides/`, and
+`/coffee-ratio-calculator/`'s reported its canonical as `/guides/best-coffee-grinders/`. Checked the
+live page source directly (`document.querySelector('link[rel=canonical]')`) for both and the
+*live* canonical tag on each is correctly self-referencing — `Base.astro`'s
+`new URL(Astro.url.pathname, Astro.site)` is unconditional and has no per-page override, so there's
+no code path that could produce a cross-page canonical today. Read as the same "GSC crawl data lags
+live state" pattern as the aggregate-report note above, not a live bug — no fix applied. If this
+same mismatched-canonical pattern still shows up against a *fresh* crawl in a future run, that would
+mean it's real and worth a deeper look; one stale post-launch crawl snapshot is not evidence of that
+yet. (The "Merchant listings — 32 invalid items" and "Product snippets — non-critical issues" also
+shown on these two pages are structured-data/shopping-feed items, not indexing blockers, and outside
+this run's narrow scope.)
+
+**Requested indexing (2 of the 6-per-run budget, both confirmed live and "Discovered – currently
+not indexed" via their own URL Inspection, neither previously requested):** `/grinders/` (19 related
+links — the grinder-dataset hub) and `/grinder-quiz/` (11 related links, live since 2026-12-10).
+Both are within the task's scope (neither is a `/grinders/{id}/{method}/` page, which the Tuesday
+grinder×method task owns exclusively) and neither was published in the last 7 days (so not already
+covered by Thursday's per-publish submission).
+
+**Traffic pulse (7-day, GSC Performance):** **2 clicks**, **65 impressions**, **3.1% CTR**, average
+position **32**. Previous 7 days: 0 clicks / 0 impressions across the board — this is the site's
+first real search-visibility signal, not a decline or a plateau. Top surfaced queries (GSC hides
+most as anonymized below its low-volume threshold, so this is a partial list): `weber key mk1`,
+`baratza vario w vs sette 270wi` (grinder-comparison searches — a good early sign, since these map
+directly onto the `/grinders/` dataset's comparison use case), `coffee bean ratio to water`, `hand
+ground coffee vs electric`, `espresso to water ratio`, `grind size converter`, plus a `finbarcoffee.com`
+brand query (already on Google, as expected for a verified property).
+
+**No 3+ consecutive flat-zero runs yet** (this is run 1), so the step-6 "likely needs backlinks, not
+more requests" flag doesn't apply yet — noting for future runs to track.
