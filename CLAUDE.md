@@ -2,8 +2,39 @@
 
 This repo is worked on concurrently by more than one Claude session on the same branch
 (`claude/eager-ritchie-7ml0nu`, which is also the Netlify production deploy branch — not `main`).
-Always `git fetch origin claude/eager-ritchie-7ml0nu` and rebase onto it before pushing; conflicts
-are rare if you do this every time, common if you don't.
+Always `git fetch origin claude/eager-ritchie-7ml0nu` and rebase onto `FETCH_HEAD` (not
+`origin/claude/eager-ritchie-7ml0nu`, which can be a stale cached ref on this repo right after
+another concurrent session's push) before pushing; conflicts are rare if you do this every time,
+common if you don't.
+
+## Verifying a Netlify deploy is actually "ready/current"
+
+Because several sessions push to this branch concurrently, a Netlify deploy status check is only
+trustworthy the moment it's read — it goes stale the instant another session's push triggers a new
+build. The MCP tools available here (`netlify-project-services-reader` / `netlify-deploy-services-reader`)
+only expose a single current-deploy snapshot, not deploy history, so there's no way to see a failed
+build that was quietly superseded by a later successful one. Don't report "latest deploy is
+ready/current" from that snapshot alone — cross-check it against the branch itself:
+
+1. `git fetch origin claude/eager-ritchie-7ml0nu` first (per the workflow above) and note
+   `FETCH_HEAD`'s commit SHA — this is the real current tip of the branch, including anything
+   another concurrent session pushed moments ago.
+2. Call `netlify-project-services-reader` (`get-projects`, searching `finbar-coffee`) or
+   `netlify-deploy-services-reader` (`get-deploy-for-site`) for the site's current deploy, and read
+   its `commit_ref` and `state`.
+3. Compare `commit_ref` against `FETCH_HEAD`'s SHA:
+   - **Match, `state: ready`** → genuinely current; safe to report "ready/current."
+   - **Mismatch** → a newer commit hasn't deployed yet (still building, queued behind another
+     push, or it errored and Netlify is still serving the last good deploy). Don't say
+     "ready/current" — say plainly that the live deploy is behind (name both SHAs) and, if there's
+     time, re-check once after a short wait (Netlify deploys on this project typically finish in
+     under a minute) rather than assuming it will resolve on its own.
+   - **`state: error`/`building`/anything but `ready`** → report that state and the error message if
+     one is shown, don't paper over it as "deploying as expected."
+4. This matters most for any task whose own push lands right before its Netlify check (the deploy
+   it triggers needs a few seconds to go `ready`) and for any task that runs back-to-back with
+   another session on this branch — in both cases the "current" deploy a moment ago may not be the
+   one answering for the branch's actual `HEAD` right now.
 
 ## Before writing any outward-facing copy
 
