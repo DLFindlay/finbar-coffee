@@ -3532,3 +3532,33 @@ layout/CSS change, so `check-mobile` not re-run).
 
 **Toward 400:** 381 pages. 19 more needed. Dataset now at 37 grinders (within the 30-45 target
 range, 8 slots of headroom left before that becomes padding by the project's own definition).
+
+## 2026-12-13 (continued, 12): Fiorenzato AllGround Sense added (38th grinder, 389 pages) — from the 2026-12-07 re-audit shortlist
+
+Picked this one specifically from the standing "unverified shortlist" named in the Seed Dataset
+section (Mahlkonig X54, Option-O Lagom Mini 2, **Fiorenzato AllGround Sense**, Eureka Mignon Libra
+[now added], Baratza Vario+ [now added as Vario W Plus], Kinu M47 Phoenix, Comandante C40 MK5,
+Lagom P64) rather than researching a fresh candidate from scratch — this is exactly what that
+shortlist was for.
+
+Verified against 5 independent current US retailers all agreeing on $1,315 (Seattle Coffee Gear,
+Sur La Table, Artizan Coffee, Espresso Outlet, Majesty Coffee) and the 64mm flat Dark-T-coated
+burr spec (confirmed by the manufacturer's own spec PDF via Shopify CDN plus KaTom's foodservice
+listing). **Adjustment-type ambiguity found and handled transparently rather than guessed away:**
+Seattle Coffee Gear's own page lists the mechanism as "Stepless" on its spec sheet but "Stepped" in
+its quick-specs; other retailers call it a "micrometric revolving ring nut for continuous grinding
+adjustment" (implying stepless). Classified as `hybrid`, the same category already used for the
+similarly 64mm-flat, macro-plus-micro Mazzer Philos, and said so explicitly in the entry's
+`step_note` rather than silently picking one side of the conflicting retailer copy. Micron ranges
+reasoned against the Philos entry (same burr size, same general positioning) as the nearest
+existing comparator, not invented. `best_for` reflects the "espresso, Moka pot and filter brews"
+scope multiple retailers describe for the "AllGround" (all-purpose) line.
+
+Build: 389 pages. Full check suite clean: `check-links` → 25844 links across 390 pages resolve,
+`check-copy` → 386 pass, `astro check` → 0/0/0 across 183 files, `check-creatives` → clean.
+
+**Toward 400: 11 pages left.** Dataset now at 38 grinders — 7 slots of headroom remain before the
+30-45 target range's own ceiling (per the "target size, not padding" principle logged earlier
+today). The next addition(s) should likely draw from the same re-audit shortlist (Mahlkonig X54,
+Option-O Lagom Mini 2, Kinu M47 Phoenix, Comandante C40 MK5, Lagom P64 remain unverified there)
+rather than open-ended searching, since that list already represents vetted, flagged gaps.

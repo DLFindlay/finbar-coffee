@@ -140,3 +140,6 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 
 **comandante-c60-baracuda**
 > Minimalist flat vector UI product icon of a tall single-dose hand coffee grinder, a straight cylindrical metal body with a large top bean hopper lid, a side crank handle, a bottom numbered stepped-click adjustment dial, and a narrow catch jar beneath.
+
+**fiorenzato-allground-sense**
+> Minimalist flat vector UI product icon of a sturdy full-size hopper electric coffee grinder, a tall rounded-rectangular body topped with a removable half-pound bean hopper, a front touchscreen display panel, a side micrometric adjustment ring, and a short spout over a portafilter fork with an integrated scale base.
