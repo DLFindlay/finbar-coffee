@@ -2631,3 +2631,19 @@ Checked via Semrush Domain Overview (US db), organic traffic as of today:
 | how to froth milk without a frother | 480 | 66 | `/how-to-froth-milk-without-a-machine-5-methods` | Generic 5-methods listicle, no named technique sourcing or troubleshooting. Finbar angle: pair with our existing content style (named technique names — French press pump method, jar-shake method, whisk method — with milk-fat % notes, since that's what actually governs foam stability, a specific/sourced detail they don't have). |
 
 **Next step:** stage 4 new articles into `STAGE` in `src/lib/pages.ts`, staggered per the anti-batch-publishing rule, built from the angles above with real hero photos (not AI, per policy) and, where a claim cites a study, direct `<a>` links per the science-article convention. Not yet drafted — flagged here as the agreed content-gap list; drafting is the next working session's task.
+
+### Addendum (same day): realistic lower-traffic guest-post tier
+
+David asked for sites more likely to actually accept a pitch from an unknown brand, as a fallback
+tier beneath perfectdailygrind.com/freshcup.com. Ranked by traffic, all confirmed to have an active
+guest-post/write-for-us process:
+
+| Site | Organic traffic/mo | Why realistic |
+|---|---|---|
+| coffeemasterhub.com | 1,645 | Guest-post-focused site by design (dedicated "Write for Us Coffee" page, free + paid tiers) — low bar to acceptance. |
+| thosecoffeepeople.com | 720 | Independent coffee blog that has already run at least one outside guest post (from TheAppBarista) — confirmed they do accept them, not just a theoretical "write for us" page. |
+| brewedcoffee.net | 559 | Small independent coffee blog, dedicated guest-post submission page. |
+| thegreenpods.co.nz | 346 | NZ-based coffee machine/sustainability blog, explicit "Write For Us" page seeking passionate contributors — low competition for a slot. |
+
+Recommendation: pitch 2–3 of these alongside perfectdailygrind.com rather than waiting on the big
+one alone — spreads the bet and gets a live backlink sooner.
