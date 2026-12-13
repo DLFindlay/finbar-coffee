@@ -161,6 +161,13 @@ export const STAGE = {
   giftGuide: '2026-12-18', // seasonal, a week ahead of Christmas; shares costOfCoffeeUS's date
   zeroGrinderDial: '2026-12-11', // moved up from 2027-01-10 so it's live for the u/TimeMany422 Reddit
   // reply linking to it today; shares waterHardnessUS's date (shared-date precedent: recipes/brewTimer on 12-17)
+
+  // Calculator-stack gap check vs BaristaLife.co/Barista Hustle (2026-12-13, see STRATEGY.md decision
+  // log of the same date): both run a refractometer-based extraction yield / TDS calculator and we had
+  // none, despite already citing the SCA Golden Cup Standard's 18-22% EY / 1.15-1.35% TDS numbers
+  // across three articles this same session. Zero new research (pure arithmetic over the SCA figures
+  // already sourced), built and shipped same-day.
+  extractionYieldCalculator: '2026-12-13',
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -207,6 +214,17 @@ export const PAGES: PageMeta[] = [
     modified: D,
     blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
     related: ['/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/', '/grinders/'],
+  },
+  {
+    path: '/extraction-yield-calculator/',
+    title: 'Extraction yield and TDS calculator',
+    short: 'Extraction yield calculator',
+    section: 'tool',
+    published: STAGE.extractionYieldCalculator,
+    modified: STAGE.extractionYieldCalculator,
+    live: STAGE.extractionYieldCalculator,
+    blurb: 'Enter dose, beverage weight and a refractometer TDS reading to get extraction yield and strength against the SCA Golden Cup Standard.',
+    related: ['/guides/dial-in-espresso/', '/guides/espresso-troubleshooting/', '/guides/pour-over-troubleshooting/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
   },
   {
     path: '/moka-pot-ratio-calculator/',
@@ -756,7 +774,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.dialInEspresso,
     author: 'jason',
     blurb: 'Adjust one variable at a time (grind, dose, then time) until the shot lands in a target ratio and tastes right.',
-    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/guides/what-is-espresso/', '/guides/espresso-puck-prep-wdt/', '/guides/coffee-freshness-15-15-15-rule/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/extraction-yield-calculator/', '/guides/what-is-espresso/', '/guides/espresso-puck-prep-wdt/', '/guides/coffee-freshness-15-15-15-rule/'],
   },
   {
     path: '/guides/burr-replacement-timing/',
@@ -816,7 +834,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.diagnosticPourOver,
     author: 'caitriona',
     blurb: 'Symptom-first fixes for sour, bitter, fast or stalled draw-down and channeling, grounded in extraction yield.',
-    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/extraction-yield-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
   },
   {
     path: '/guides/espresso-troubleshooting/',
@@ -828,7 +846,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.diagnosticEspresso,
     author: 'caitriona',
     blurb: 'Symptom-first fixes for sour, bitter, missing crema and channeling, plus telling static apart from an extraction problem.',
-    related: ['/espresso-troubleshooter/', '/guides/dial-in-espresso/', '/guides/coffee-extraction-terms/', '/guides/static-in-grounds/', '/guides/pour-over-troubleshooting/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/espresso-puck-prep-wdt/'],
+    related: ['/espresso-troubleshooter/', '/guides/dial-in-espresso/', '/guides/coffee-extraction-terms/', '/extraction-yield-calculator/', '/guides/static-in-grounds/', '/guides/pour-over-troubleshooting/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/espresso-puck-prep-wdt/'],
   },
   {
     path: '/espresso-troubleshooter/',

@@ -33,6 +33,7 @@ import steppedVsSteplessGrindersHero from '../assets/stock/articles/stepped-vs-s
 import singleDoseVsHopperGrindersHero from '../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg';
 import grindSizeIsTheRecipeHero from '../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
 import waterHardnessByStateHero from '../assets/stock/articles/water-hardness-by-state-hero.jpg';
+import extractionYieldCalculatorHero from '../assets/stock/articles/extraction-yield-calculator-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -82,6 +83,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/stepped-vs-stepless-grinders/': steppedVsSteplessGrindersHero,
   '/guides/single-dose-vs-hopper-grinders/': singleDoseVsHopperGrindersHero,
   '/guides/water-hardness-by-state/': waterHardnessByStateHero,
+  '/extraction-yield-calculator/': extractionYieldCalculatorHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

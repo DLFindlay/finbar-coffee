@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import ExtractionYieldCalculator from '../components/ExtractionYieldCalculator.svelte';
+import Faq from '../components/Faq.astro';
+import Sources from '../components/Sources.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/extraction-yield-calculator-hero.jpg';
+import { SOURCES } from '../lib/brew-methods';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const title = 'Extraction yield and TDS calculator';
+const description =
+  'Enter dose, beverage weight and a refractometer TDS reading to get extraction yield and strength against the SCA Golden Cup Standard.';
+const CHECKED = '2026-12-13';
+
+const faq = [
+  {
+    q: 'What is extraction yield?',
+    a: 'The share of the dry coffee dose that ended up dissolved in your cup, by weight. It is calculated as (TDS% × beverage weight) ÷ dose weight, and it is the number the Golden Cup Standard’s 18–22% target actually refers to, not brew time.',
+  },
+  {
+    q: 'Do I need a refractometer to use this?',
+    a: 'Yes, for the TDS field. A refractometer (such as a VST or Atago device) reads the percentage of dissolved solids in a coffee sample. Without one, you can still use the extraction-yield figure as a rough check if you already know your TDS from a cupping session or a cafe’s own numbers, but there is no reliable way to estimate TDS by eye or taste alone.',
+  },
+  {
+    q: 'Why does the calculator skip a strength verdict for my espresso numbers?',
+    a: 'The 1.15–1.35% TDS strength band is the Golden Cup Standard’s target for brewed (filter) coffee, not espresso, which runs far more concentrated at a much tighter ratio. The calculator only grades strength against that band once your ratio looks like filter coffee (1:8 or leaner); espresso still gets its own extraction-yield reading.',
+  },
+  {
+    q: 'My shot measures 20% extraction yield but tastes bad. What’s wrong?',
+    a: 'Extraction yield is an average across the whole shot or brew; it says nothing about how evenly the water passed through the grounds. Channeling can produce a correctly-timed, correctly-extracted average reading that still tastes uneven, because some parts of the puck were under-extracted and others over-extracted at the same time. Check distribution and tamp before assuming the recipe itself is wrong.',
+  },
+  {
+    q: 'Does beverage weight mean the same as water weight?',
+    a: 'No. Beverage weight is the liquid that actually ended up in the cup after brewing, which is less than the water you poured in because spent grounds retain some of it. For espresso, beverage weight is the shot’s own weight on the scale (dose to yield), not the water that went into the machine.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee extraction yield and TDS calculator', '/extraction-yield-calculator/', description, [
+      'Extraction yield from dose, beverage weight and TDS',
+      'Brew ratio',
+      'Verdict against the SCA Golden Cup Standard',
+      'Strength verdict for filter-coffee ratios',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/extraction-yield-calculator/" />
+    <p class="lede">
+      Enter your dose, beverage weight and a refractometer TDS reading; extraction yield, ratio and a
+      verdict against the Golden Cup Standard update as you type.
+    </p>
+    <ArticleHero src={heroImage} alt="Coffee beans weighed on a digital scale next to a measuring scoop" />
+
+    <ExtractionYieldCalculator client:load />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Quick answer:</strong> extraction yield = (TDS% × beverage weight) ÷ dose weight. The{' '}
+          <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> puts a well-extracted brew at
+          18–22% extraction yield and, for filter coffee specifically, 1.15–1.35% TDS.
+        </p>
+      </div>
+
+      <h2>Why TDS alone doesn’t tell you extraction yield</h2>
+      <p>
+        TDS (Total Dissolved Solids) measures concentration: how much coffee is dissolved in the cup, as a
+        percentage of the liquid. Extraction yield measures something different: how much of the dry coffee
+        you started with ended up in the cup, as a percentage of the dose. Two cups can share the same TDS
+        but very different extraction yields, because yield also depends on how much beverage that
+        concentration was spread across relative to the dose. A short, strong shot and a long, weaker one can
+        land at the same TDS while extracting completely differently from the grounds.
+      </p>
+
+      <h2>Reading the verdict</h2>
+      <ul>
+        <li><strong>Under 18% extraction yield:</strong> under-extracted. Water moved through too fast relative to the dose, typically tasting sour, thin or salty. Grind finer, raise the dose, or extend contact time.</li>
+        <li><strong>18–22% extraction yield:</strong> inside the Golden Cup Standard’s range for brewed coffee.</li>
+        <li><strong>Over 22% extraction yield:</strong> over-extracted. Too much of the coffee's solubles have dissolved, typically tasting bitter, dry or harsh. Grind coarser, lower the dose, or shorten contact time.</li>
+      </ul>
+      <p>
+        Our <a href="/guides/dial-in-espresso/">how to dial in espresso</a> guide and the{' '}
+        <a href="/guides/espresso-troubleshooting/">espresso</a> and{' '}
+        <a href="/guides/pour-over-troubleshooting/">pour-over</a> troubleshooting guides cover the same
+        under/over-extraction symptoms without needing a refractometer, if you don’t have one to hand. The{' '}
+        <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> works out dose and yield before you
+        brew; this tool checks the result afterwards.
+      </p>
+
+      <Faq items={faq} />
+      <Sources
+        items={[{ ...SOURCES.scaGoldenCup, note: 'the 18–22% extraction-yield and 1.15–1.35% TDS Golden Cup Standard figures used throughout this calculator' }]}
+        checked={CHECKED}
+      />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path="/extraction-yield-calculator/" />
+  </div>
+</Base>
