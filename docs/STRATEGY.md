@@ -3135,3 +3135,32 @@ check suite (build, check-links, check-copy, astro check) passed clean; no new h
 check-mobile/check-creatives weren't needed. Both new entries ship without a grinder icon PNG (fall
 back to the category SVG badge, same as several existing entries) and without a Merchant-listing
 `image` field, per the standing `grinderProduct()` policy.
+
+## 2026-12-13 (continued, 2): resumed broad "site optimisation / anything outstanding" pass
+
+Re-verified state after a pause: git clean and in sync with remote at `e15f80b`; Netlify's prior
+"still building" deploy resolved to `ready`, matching commit, no errors in the last 5 deploys.
+
+Triaged the open task backlog against this repo's actual scope. Closed out several stale/duplicate
+entries that no longer reflect current state (TLD decision, launch-day setup, PR-based workflow,
+Buy-Me-a-Coffee buttons, Phase 2 confirmation, AEO/GEO transcript actioning, initial repo setup,
+and the Merchant-listing missing-image item — all previously resolved or superseded earlier in this
+log and left open in the tracker only by oversight).
+
+**Icon-generation attempt for the two new grinders (Baratza Vario W+, Zerno Z1):** added both to
+`grinder-icon-prompts.md` following the existing per-category templates (hopper-electric for the
+Vario W+, matching the Sette 270Wi's dual-dial/integrated-scale framing; single-dose for the Z1,
+matching the category's funnel/stepless-dial framing). Attempted generation through the full
+fallback chain per CLAUDE.md: vidIQ (`vidiq_image_generate`) reported only 3 of the required 12
+credits available; Vercel AI Gateway rejected the team credential with a 401 (same auth issue
+already logged earlier); Canva reported "exceeded your credit quota." All three blocked — per the
+documented fallback rule, shipping without rather than stalling. Both grinders continue to render
+via the category SVG badge fallback (`grinders.ts`'s existing behavior) until credits/auth free up;
+re-attempt in a future session rather than blocking other work on it.
+
+Checked the flagged "1zpresso-j-ultra background" item from an earlier task note: pixel-sampled the
+current file's corners/edges (253,253,253 range, consistent with the documented pure-white spec and
+with other sampled icons in the set) — found no actual background defect in the file as it stands
+today. Treating this as already resolved (the file may have been regenerated since the note was
+logged, or the note described a transient render) rather than reopening it without a reproducible
+issue.

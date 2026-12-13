@@ -115,6 +115,16 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 **baratza-sette-270wi**
 > Minimalist flat vector UI product icon of a compact hopper electric espresso grinder, a short wide body topped with an angled bean hopper, a front dual adjustment system with an outer numbered macro ring and an inner lettered micro ring, a small integrated scale panel at the base, and a short spout over a portafilter fork.
 
+**baratza-vario-w-plus**
+> Minimalist flat vector UI product icon of a tall hopper electric coffee grinder, a rectangular body topped with a conical bean hopper, a front dual adjustment system with an outer numbered macro dial and an inner micro ring, a small integrated scale display panel at the base, and a short spout over a dosing cup.
+
+---
+
+### Single-dose grinders, continued
+
+**zerno-z1**
+> Minimalist flat vector UI product icon of a sleek single-dose electric coffee grinder, a short cylindrical body with a wide top dosing funnel, a front stepless micron-graduated adjustment dial, and a narrow catch cup beneath a short grounds chute.
+
 ---
 
 ## Notes on consistency
