@@ -2648,6 +2648,32 @@ guest-post/write-for-us process:
 Recommendation: pitch 2–3 of these alongside perfectdailygrind.com rather than waiting on the big
 one alone — spreads the bet and gets a live backlink sooner.
 
+## Decision log: "Finbar profile" identity for third-party directory/account signups (2026-12-13)
+
+David: do not sign in anywhere as David's own identity for third-party directory submissions going
+forward — create accounts under a separate "Finbar" identity instead. Asked which: reuse
+`hello@finbarcoffee.com` everywhere (email+password signup, matching how Findly.tools is already
+set up) vs. a dedicated Finbar Google account. **Decision: `hello@finbarcoffee.com` everywhere.**
+Applies to every future directory/tool submission (Crunchbase, G2, Toolpilot, SoftwareWorld, etc.)
+— no more Google-OAuth-as-David account creation for these. Note: Turbo0.com's account was already
+created under David's own Google OAuth login before this instruction arrived (session already
+mid-flow when the user stopped it) — left as-is rather than recreated, but no further sign-ins
+there or elsewhere use David's identity.
+
+## Decision log: badge-only placement confirmed sufficient by Findly.tools and AiIndex.tools (2026-12-13)
+
+Both directories confirmed directly to David (he contacted them) that a badge visible solely on the
+About Us page satisfies their free-tier backlink/verification requirement — it does not need to run
+sitewide in the footer. Both badges were moved from `Base.astro`'s footer to a new "Featured on"
+section on `/about/`, confirmed live via a direct fetch of the page source. Findly's listing turned
+out to need a full profile (description, audience, pricing, platform) beyond just the badge to reach
+"publishable" — filled in and saved (6/6 required answers); badge verification itself is still
+pending their async real-browser recheck (same lag pattern seen before; not a rejection). AiIndex's
+free listing is scheduled to go live 2026-12-14 (already verified/scheduled, no action needed).
+Turbo0's free listing was completed the same way (already filled in, submitted — awaiting review,
+no payment involved). Standing rule going forward: assume **about-page-only** placement is accepted
+for any similar directory, unless David says otherwise for a specific one.
+
 ## 2026-12-13: Indexing & traffic health check (run 1)
 
 First run of the merged indexing + traffic check (combines the former "general indexing health
