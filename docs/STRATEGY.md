@@ -2839,3 +2839,90 @@ addresses the Organization-entity `sameAs` gap Ahrefs' AI Discoverability check 
 **Still open from this pass:** source external citations for the 11 guide articles listed above;
 identify by name the 1 page (words>300, <2 internal links) and 14 pages (external density >6/1000
 words) the full site-wide audit flagged but this pass didn't drill into individually.
+
+## 2026-12-13 (continued): standing link rules, the 11 citations, and the flagged-page review (commits `c4a4a8c`, `9846e7d`)
+
+**Standing rules codified in `CLAUDE.md`** (new "Internal/external link counts, source reuse, and
+keyword targeting" section): ~5–10 internal links per 2,000 words, ~1–3 external per 1,000 words
+(cap 2–5 on long articles) for citation-bearing prose, with data-table/calculator/programmatic
+pages exempt; never Wikipedia; don't reuse a non-authority domain site-wide; never a competitor
+unless pre-approved; omit a claim rather than cite weakly; check keyword/longtail targeting and
+cannibalization before publishing; rerun `audit-links.mjs` periodically. David asked directly how
+many internal/external links is best — answered in chat from this same research (the figures
+above) and now also permanent in `CLAUDE.md` so future sessions don't re-derive them.
+
+**All 11 zero-external guide articles now cited**, each a real `<a href>` to a reputable,
+non-Wikipedia, non-competitor, non-reused-unless-authority source:
+- `best-grinder-for-aeropress` → AeroPress's own brewing instructions (`aeropress.com/pages/how-to-use`)
+- `conical-vs-flat-burrs` → Mahlkönig's flat-vs-conical burr explainer (manufacturer, first use of this domain)
+- `dial-in-espresso`, `espresso-troubleshooting`, `pour-over-troubleshooting` → SCA's own Golden Cup
+  Standard PDF (`sca.coffee/s/Coffee-Standards-1.pdf`, new `SOURCES.scaGoldenCup` in `brew-methods.ts`
+  — reuse across these three is fine, SCA is an authority exempt from the no-repeat rule)
+- `espresso-vs-pour-over-grind` → the existing unlinked Mayo Clinic caffeine mention turned into a
+  real hyperlink (source was already named in prose, just not linked)
+- `grind-without-a-grinder` → Scott Rao's immersion-vs-percolation extraction breakdown (first use
+  of this domain; deliberately not perfectdailygrind.com, which is already used elsewhere on the site)
+- `hand-grinder-vs-electric` → NHS on repetitive strain injury (first use of nhs.uk)
+- `how-to-zero-a-grinder-dial` → Acaia's own Orbit grinder glossary, defining "burr touch point"
+  (first use of help.acaia.co; picked over a third-party manual mirror for being first-party)
+- `single-dose-vs-hopper-grinders` → SCA's own 2012 literature review on coffee staling
+- `stepped-vs-stepless-grinders` → 1Zpresso's own official J-Ultra spec page (8.0 microns/click);
+  deliberately did **not** add a Comandante link after a fabricated-URL near-miss (see below) — the
+  30-micron figure stays unlinked rather than cited to a guessed or weak source, per the "omit
+  rather than guess" rule.
+
+**Bug caught and fixed while verifying `dial-in-espresso`:** its step paragraphs render via
+`<p>{s.body}</p>`, which escapes HTML — the new citation anchor would have shown as literal
+`<a href=...>` text on the page instead of a link. Switched that one line to `<p set:html={s.body} />`.
+The step text also feeds `howToSchema()`'s structured data, which already runs it through `strip()`,
+so the fix doesn't leak markup into the JSON-LD. Worth remembering for any future edit to a `body`/`text`
+string that's rendered with plain `{}` interpolation elsewhere on the site — check how it's rendered
+before assuming an inline `<a>` will work.
+
+**Self-correction logged on purpose:** while researching the Comandante click-size citation, a
+`comandantegermany.com` URL was invented without checking it first (confused with a Comandante
+press mention) and briefly committed to a draft edit. Caught before pushing by actually searching
+for Comandante's real domain (`comandantegrinder.com`) and confirming it had no clean, specific page
+stating the 30-micron figure — so the citation was dropped rather than guessed, and the real domain
+was never used for anything. No invented URL reached a push. Flagging this so a future session
+double-checks any manufacturer domain before citing it, rather than assuming a plausible-looking
+domain is right.
+
+**The flagged-page review (closing the two "still open" items above):** reran `audit-links.mjs`
+against the rebuilt site. Still exactly 1 low-internal-link page and 15 high-external-density pages
+(14 → 15: `/about/` now also flags, from this session's own Instagram/LinkedIn/Pinterest additions —
+expected, not a regression). Checked each by name rather than leaving them as raw counts:
+- `/privacy/` (1 internal link) — boilerplate legal page, not a content page the internal-link
+  guidance is meant for. No fix needed.
+- `/guides/best-coffee-grinders/` (41 external, 18.3/1000w) and `/guides/coffee-grinder-gift-guide/`
+  (17 external, 10.1/1000w) — every external link is a distinct `amazon.com/s?k=...` search link, one
+  per listed grinder/gift. This is a buying-guide's core function (one buy-link per item), not
+  citation reuse, and the per-item count scales with how many products are listed — same exemption
+  class as a data-table page, just not literally a `<table>`. No fix needed.
+- `/guides/moka-pot-gaskets/` (16 external, all `bialetti.com`) — looked the most like a same-domain
+  violation at a glance, but every link is a different Bialetti spare-parts SKU page (the article is
+  explicitly "every part code copied from Bialetti's own spare-parts pages, checked 2026-12-08" and
+  already uses the `Sources` component). Bialetti is the primary/only source for its own part
+  catalog, so 16 distinct first-party product pages is correct sourcing, not reuse of one weak
+  source for many different claims. No fix needed.
+- `/caffeine-calculator/`, `/caffeine-half-life-calculator/`, `/coffee-statistics/` — tool/stats-hub
+  pages citing several distinct authoritative sources (FDA, Mayo Clinic, NCBI) for different data
+  points each; exactly the "named sources, exact numbers" AEO positioning this site is going for.
+  No fix needed.
+- `/guides/coffee-equipment-terms/`, `/guides/burr-grinder-microns-per-step-myth/`,
+  `/guides/coffee-freshness-15-15-15-rule/`, `/guides/japanese-vending-machine-coffee/`,
+  `/guides/lesser-known-coffee-drinks/`, `/guides/moka-pots-compared/`, `/about/`,
+  `/recipes/james-hoffmann-v60/` — checked per-page domain reuse on each; at most 2–4 uses of any
+  one domain within a page, spread across genuinely distinct facts/terms, no Wikipedia, no
+  unapproved competitor. `clivecoffee.com`/`seattlecoffeegear.com` repeat here and site-wide (5 uses
+  each) but both are the pre-approved non-competitor authority sources named above. No fix needed.
+
+**Net conclusion:** the raw "external links per 1,000 words" number the audit script flags is a
+blunt instrument — every one of the 15 flagged pages turned out to be a legitimate buying guide,
+data/spec page, or multi-source citation page once checked individually, not a real violation of
+the source-reuse or Wikipedia/competitor policy. Both "still open" items from the earlier entry are
+now closed with no further action required. Any future session rerunning `audit-links.mjs` and
+seeing similar flags on these same pages (or ones like them) can treat that as expected, not a
+regression to chase — the check is still worth running for genuinely new pages, where a density
+spike is more likely to mean real citation-stacking or domain reuse rather than one buy-link per
+item.
