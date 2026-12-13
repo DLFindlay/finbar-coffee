@@ -41,6 +41,9 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 **fiorenzato-pietro**
 > Minimalist flat vector UI product icon of an unconventional hand coffee grinder with a vertical burr orientation, a squat rounded body standing on a small base, a side-mounted folding crank handle (rather than a top-mounted one), an external precision adjustment dial near the base, and a front catch cup.
 
+**helor-101**
+> Minimalist flat vector UI product icon of a manual hand coffee grinder with a smooth rounded cylindrical metal body, a horizontal locking collar near the top for the stepless grind adjustment, a straight crank handle with a round wooden knob, and a wide lower catch cup.
+
 ---
 
 ### Single-dose grinders (short wide electric body, top dosing funnel, no hopper)

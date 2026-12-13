@@ -985,5 +985,36 @@
       "modular",
       "enthusiast"
     ]
+  },
+  {
+    "id": "helor-101",
+    "brand": "Helor",
+    "model": "101",
+    "category": "hand",
+    "burr_type": "conical",
+    "burr_size_mm": 38,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless adjustment with a locking mechanism that holds the set grind size in place during grinding. Comes with twin 38mm conical burr sets (an Italian-made 'contemporary' burr for finer espresso grinds and a 'conventional' burr better suited to coarser home brewing), which are user-swappable. Unibody aluminium construction, roughly 30-40g bean capacity.",
+    "espresso_um": [
+      220,
+      390
+    ],
+    "filter_um": [
+      500,
+      950
+    ],
+    "coarse_um": [
+      950,
+      1400
+    ],
+    "price_usd": 259,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "espresso",
+      "pour-over",
+      "dual-burr",
+      "home-barista"
+    ]
   }
 ]
