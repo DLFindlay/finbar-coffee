@@ -60,6 +60,16 @@ const people = Object.values(AUTHORS);
     Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For data corrections, the <a href="/submit/">submission form</a>
     is fastest because it goes straight into our review queue.
   </p>
+
+  <h2>Featured on</h2>
+  <div class="badges">
+    <a class="badge-link" href="https://findly.tools/finbar-coffee?utm_source=finbar-coffee" target="_blank" rel="noopener noreferrer">
+      <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="120" height="38" loading="lazy" />
+    </a>
+    <a class="badge-link" href="https://aiindex.tools" target="_blank" rel="noopener noreferrer">
+      <img src="https://aiindex.tools/badge-featured-light.svg" alt="Featured on AiIndex.tools" style="height: 54px; width: auto;" loading="lazy" />
+    </a>
+  </div>
 </Page>
 <style>
   .person {
@@ -67,5 +77,19 @@ const people = Object.values(AUTHORS);
   }
   .person h3 {
     margin: 0;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .badge-link {
+    display: inline-block;
+    opacity: 0.85;
+  }
+  .badge-link:hover {
+    opacity: 1;
   }
 </style>
