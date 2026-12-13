@@ -3619,3 +3619,60 @@ in `docs/grinder-icon-prompts.md` but no generated icon file yet (all fall back 
 badges, non-breaking but incomplete); only the Eureka Mignon Libra got a Bing-generated icon this
 run before the rate limit hit. Worth a dedicated image-generation session once a tool is reliably
 available (Bing appeared to allow only about one generation per session this run).
+
+## 2026-12-13 (continued, 15): free keyword-gap pass — how-often-to-clean-a-coffee-grinder shipped same day (405 → 406 pages)
+
+Following the user's instruction to keep building and specifically to mine **free** keyword
+sources (not paid Semrush credits) for new content ideas, ran a free-tool keyword-gap pass before
+the scheduled DataForSEO/Semrush pass (booked for 2026-12-15 10:00 Europe/London) fires.
+
+**Method:** WebSearch mining of Reddit threads (`site:reddit.com r/espresso`), home-barista.com
+forum FAQ patterns, and recurring "how often should I..." framing already used by brand/retailer
+blogs, as a free proxy for demonstrated search demand — no Semrush API credits spent.
+
+**Candidates surfaced, ranked by build-readiness:**
+1. **"How often to clean a coffee grinder"** — clear, uncovered gap (confirmed via
+   `grep -in "clean" src/lib/pages.ts` across all 65 existing guide slugs: no page addresses
+   cleaning cadence/method specifically). Two independent, pre-approved, non-Wikipedia,
+   non-competitor sources available (Breville's own cleaning guide, Seattle Coffee Gear), with a
+   genuine sources-disagree angle (Breville: never use rice in a burr grinder; SCG: untested/
+   agnostic on rice) fitting the site's "sources disagree here" AEO positioning. **Shipped this
+   session** — see below.
+2. Espresso channeling / sour-vs-bitter troubleshooting — strong demonstrated demand but **likely
+   cannibalizes** existing `espresso-troubleshooting.astro` and `espresso-puck-prep-wdt.astro`;
+   not re-verified by reading those files' actual scope this session — flagged as an open
+   cannibalization check for next pass, not built.
+3. "4 questions to ask before buying a coffee grinder" / "difference between good and average
+   grinder" — likely already covered by `best-coffee-grinders`, `coffee-grinder-gift-guide`,
+   `conical-vs-flat-burrs`, `single-dose-vs-hopper-grinders`, `hand-grinder-vs-electric` — not
+   built, flagged as probable overlap.
+
+**Page shipped:** `/guides/how-often-to-clean-a-coffee-grinder/` (STAGE key
+`howOftenToCleanAGrinder: '2026-12-13'`, live same day). Sourced to:
+- Breville, "How to Clean a Coffee Grinder" (`breville.com`, 1 prior site use before this page —
+  fine, not a reuse violation) — monthly (burr) vs weekly (blade) cadence, step-by-step method,
+  explicit warning against rice in burr grinders.
+- Seattle Coffee Gear (CLAUDE.md pre-approved authority, 6 prior uses) — monthly (home) vs weekly
+  (cafe), Grindz recommendation for non-removable burrs, hopper-wiping tip, agnostic/untested
+  stance on rice — the deliberate "sources disagree" data point against Breville's explicit
+  warning.
+
+Diagram-only layout (no stock-photo hero): confirmed via reading
+`ristretto-vs-lungo-vs-espresso.astro` that a `DiagramFigure`-wrapped inline SVG fully satisfies
+`check-creatives`'s "every page needs a visual" rule without the Chrome+Pexels sourcing workflow.
+Built a simple cadence bar chart (wipe hopper / brush chute / monthly burr clean / deep
+disassembly as-needed) wrapped in `DiagramFigure`. Added bidirectional cross-links to/from
+`burr-replacement-timing`, `grinder-retention-explained`, `static-in-grounds`.
+
+Full check suite clean: `npm run build` → 406 pages, `check-links` → 27650 links across 407 pages
+resolve, `check-copy` → 403 pass (one round of em-dash fixes needed — house style caught 11
+instances on first pass, all resolved), `astro check` → 0/0/0 across 184 files, `check-creatives`
+→ clean (no `check-mobile` run — no layout/CSS/table change). Committed as `dbdafd8` (pages.ts +
+new .astro file), pushed in the same command as the commit per the earlier-logged lesson about
+dropped pushes, deploy verified via `netlify-open-deployments` building the correct commit ref.
+
+**Outstanding for next session:** the cannibalization check on channeling/sour-bitter content
+(read `espresso-troubleshooting.astro` and `espresso-puck-prep-wdt.astro` to confirm scope before
+deciding whether a dedicated page is additive or duplicative); the two scheduled one-shot tasks
+(icon-generation retry, 2026-12-14 10:00; DataForSEO/Semrush keyword pass via `seo-strategy`
+skill, 2026-12-15 10:00) remain pending and will fire on their own.
