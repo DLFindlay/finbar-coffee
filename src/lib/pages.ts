@@ -88,6 +88,7 @@ export const STAGE = {
   staticInGrounds: '2026-12-27', // keyword-gap
   howOftenToCleanAGrinder: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
   bestWayToStoreCoffeeBeans: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
+  frenchPressTroubleshooting: '2026-12-13', // keyword-gap: free-source research pass, shipped same day
   grindWithoutGrinder: '2026-12-29', // keyword-gap
   decafGrindSize: '2026-12-30', // keyword-gap
   dialInEspresso: '2027-01-05', // keyword-gap
@@ -300,7 +301,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'What 1:16 means, where the standard numbers come from and how to convert tablespoons.',
-    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/brew-ratio-maths-without-the-guesswork/'],
+    related: ['/coffee-ratio-calculator/', '/caffeine-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/brew-ratio-maths-without-the-guesswork/', '/guides/french-press-troubleshooting/'],
   },
   {
     path: '/guides/conical-vs-flat-burrs/',
@@ -929,7 +930,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.diagnosticPourOver,
     author: 'caitriona',
     blurb: 'Symptom-first fixes for sour, bitter, fast or stalled draw-down and channeling, grounded in extraction yield.',
-    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/extraction-yield-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/'],
+    related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/extraction-yield-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/french-press-troubleshooting/'],
+  },
+  {
+    path: '/guides/french-press-troubleshooting/',
+    title: 'French press troubleshooting: muddy, bitter, weak or hard to plunge',
+    short: 'French press troubleshooting',
+    section: 'guide',
+    published: STAGE.frenchPressTroubleshooting,
+    modified: STAGE.frenchPressTroubleshooting,
+    live: STAGE.frenchPressTroubleshooting,
+    author: 'caitriona',
+    blurb: 'Seattle Coffee Gear and Complete Home Barista agree: muddiness and bitterness are two different problems with two different fixes.',
+    related: ['/guides/pour-over-troubleshooting/', '/guides/coffee-extraction-terms/', '/guides/coffee-to-water-ratio/', '/guides/best-coffee-grinders/'],
   },
   {
     path: '/guides/espresso-troubleshooting/',

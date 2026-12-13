@@ -1,0 +1,217 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * "Why is my French press coffee muddy / gritty / bitter" is a long-running, heavily asked
+ * question across Reddit, home-barista.com and a long list of food and coffee sites. The site
+ * already has symptom-first troubleshooting pages for espresso (espresso-troubleshooting.astro)
+ * and pour-over (pour-over-troubleshooting.astro) but nothing for French press, confirmed via
+ * `grep -rli "french press" src/pages` turning up only passing mentions across other guides, none
+ * a dedicated troubleshooting page. Sourced to two independent, non-competitor sources: Seattle
+ * Coffee Gear (pre-approved authority, already used elsewhere on the site) and Complete Home
+ * Barista (new domain for this site, not a named Tier-1 competitor). The two sources complement
+ * rather than contradict each other: Complete Home Barista gives exact numbers (195-200F, 4
+ * minutes, 30+ second plunge) while Seattle Coffee Gear adds a mechanical detail the other
+ * doesn't cover, that heavy sludge can also mean the mesh filter isn't sealing (a bent screen, a
+ * gap, or parts reassembled out of order), not just a grind that's too fine.
+ */
+const title = 'French press troubleshooting: muddy, bitter, weak or hard to plunge';
+const description =
+  'Muddy and bitter are two separate problems with two different fixes. Seattle Coffee Gear and Complete Home Barista on grind, water temperature, steep time and the filter-seal check most guides skip.';
+const CHECKED = '2026-12-13';
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const ratioLive = isLive('/guides/coffee-to-water-ratio/');
+const grinderLive = isLive('/guides/best-coffee-grinders/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, “Why Are There Grounds in My Coffee?”',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/grounds-in-coffee-or-espresso-cup',
+  },
+  chb: {
+    label: 'Complete Home Barista, “Why Does My French Press Taste Bitter and Muddy?”',
+    url: 'https://completehomebarista.com/faqs/brewing-methods/french-press/french-press-bitter-and-muddy/',
+  },
+};
+
+const rows = [
+  {
+    symptom: 'Muddy, gritty, silty texture',
+    cause: `Fines slipping through the mesh filter, usually from too fine a grind or a blade grinder (${S.chb.label.split(',')[0]})`,
+    fix: 'Grind one step coarser; switch off a blade grinder if you still use one',
+  },
+  {
+    symptom: 'Heavy sludge, far more than a light layer of silt',
+    cause: `Could still be grind, but also check the filter isn't sealing: a bent screen, a gap at the edge, or parts reassembled out of order (${S.scg.label.split(',')[0]})`,
+    fix: 'Take the plunger apart and check the mesh assembly before adjusting grind again',
+  },
+  {
+    symptom: 'Bitter, harsh aftertaste',
+    cause: `Over-extraction: steeped longer than 4 minutes, water too hot, or coffee left sitting in the press after plunging (${S.chb.label.split(',')[0]})`,
+    fix: 'Steep exactly 4 minutes, keep water at 195-200F, and pour out fully right after plunging',
+  },
+  {
+    symptom: 'Weak or sour',
+    cause: 'Too coarse a grind, too little coffee for the ratio, or water that cooled before brewing',
+    fix: 'Grind one step finer or increase dose slightly; check your ratio against our coffee-to-water ratio guide',
+  },
+  {
+    symptom: 'Hard to press, strong resistance on the plunger',
+    cause: `Grind too fine, clogging the mesh (${S.scg.label.split(',')[0]})`,
+    fix: 'Grind coarser; a plunger that slides down with no resistance at all means the opposite problem, too coarse',
+  },
+  {
+    symptom: 'Fine, consistent silt that doesn’t bother you',
+    cause: `Normal. A French press "always leaves some sediment" by design (${S.scg.label.split(',')[0]})`,
+    fix: 'Nothing to fix; stop pouring the last inch if you want to minimize it further',
+  },
+];
+
+const faq = [
+  {
+    q: 'Why is my French press coffee muddy or gritty?',
+    a: `Muddiness is fines, the smallest particles produced by grinding, slipping through the French press's metal mesh filter instead of being held back. ${S.chb.label.split(',')[0]} lists the main causes as a blade grinder (which produces far more fines than a burr grinder), grinding too fine for a burr grinder, plunging too fast, and pouring from the bottom of the press, which stirs sediment back up.`,
+  },
+  {
+    q: 'Is some sediment in French press coffee normal?',
+    a: `Yes. ${S.scg.label.split(',')[0]} is explicit that a French press "always leaves some sediment" because its mesh filter is designed to let fines through, unlike a paper filter. A light layer of silt at the bottom of the cup is part of the method's fuller body, not a fault. Heavy sludge, well beyond that light layer, is the sign something is actually wrong.`,
+  },
+  {
+    q: 'My French press coffee is bitter. What should I change first?',
+    a: `Check your steep time and water temperature before touching the grind. ${S.chb.label.split(',')[0]} gives exact numbers: steep for 4 minutes, timed, and keep water at 195-200F, not boiling. It also flags a habit that is easy to miss, leaving brewed coffee sitting in the press after plunging keeps extracting it, so pour everything out into a separate carafe right away.`,
+  },
+  {
+    q: 'I have heavy sludge, not just light sediment. What else could it be?',
+    a: `${S.scg.label.split(',')[0]} points to a cause most grind-focused advice skips: the filter itself not sealing properly. It recommends taking the plunger apart and checking the mesh assembly for a bent screen, a gap at the edge, or parts reassembled in the wrong order, any of which lets grounds past that a correct grind size wouldn't otherwise let through.`,
+  },
+  {
+    q: 'Should I plunge fast or slow?',
+    a: `Slow. ${S.chb.label.split(',')[0]} recommends plunging over 30 seconds or more with gentle, steady pressure, since pushing hard stirs settled grounds back into the liquid rather than leaving them at the bottom. ${S.scg.label.split(',')[0]} agrees in principle, naming "plunging too fast" among the habits that make muddiness worse.`,
+  },
+  {
+    q: 'What grind size should I use for a French press?',
+    a: `A coarse grind, roughly the texture of coarse sea salt or breadcrumbs, is the standard starting point across both sources. If you're still dialing in a burr grinder for this, ${
+      grinderLive
+        ? 'see our <a href="/guides/best-coffee-grinders/">best coffee grinders</a> guide for options sorted by brew method.'
+        : 'a consistent burr grind matters more here than for almost any other method, since inconsistent particle sizes are what cause muddiness in the first place.'
+    }`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.frenchPressTroubleshooting}
+  eyebrow="Troubleshooting"
+  author="caitriona"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> muddiness and bitterness are two different problems.
+      Muddiness means fines are slipping past the mesh filter, almost always from too fine a grind
+      or a blade grinder; bitterness means over-extraction, from steeping too long, water too hot,
+      or leaving coffee sitting in the press after plunging. Seattle Coffee Gear and Complete Home
+      Barista agree on both causes, and Seattle Coffee Gear adds one check most guides skip: a
+      filter that isn't sealing properly can cause heavy sludge even with the right grind.
+    </p>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">What to try</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <DiagramFigure title="Two different problems, two different fixes" filename="french-press-muddy-vs-bitter">
+    <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="French press muddy, a filtration problem from fines, grind or blade grinder or a bad filter seal, versus bitter, an extraction problem from steep time, water temperature or coffee left sitting after plunging">
+      <rect x="10" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="160" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Muddy / gritty</text>
+      <text x="160" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">A filtration problem</text>
+      <text x="30" y="95" font-size="13" fill="#2B1B14">• Grind too fine</text>
+      <text x="30" y="120" font-size="13" fill="#2B1B14">• Blade grinder in use</text>
+      <text x="30" y="145" font-size="13" fill="#2B1B14">• Plunged too fast</text>
+      <text x="30" y="170" font-size="13" fill="#2B1B14">• Poured from the bottom</text>
+      <text x="30" y="195" font-size="13" fill="#2B1B14">• Mesh filter not sealing</text>
+      <rect x="20" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="160" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Fix: grind coarser, check the mesh</text>
+
+      <rect x="330" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="480" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Bitter / harsh</text>
+      <text x="480" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">An extraction problem</text>
+      <text x="350" y="95" font-size="13" fill="#2B1B14">• Steeped past 4 minutes</text>
+      <text x="350" y="120" font-size="13" fill="#2B1B14">• Water hotter than 195-200F</text>
+      <text x="350" y="145" font-size="13" fill="#2B1B14">• Left sitting after plunging</text>
+      <text x="350" y="170" font-size="13" fill="#2B1B14">• Stale or low-quality beans</text>
+      <text x="350" y="195" font-size="13" fill="#2B1B14"> </text>
+      <rect x="340" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="480" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Fix: time it, cool the water, pour out</text>
+    </svg>
+  </DiagramFigure>
+
+  <h2>Muddy and bitter are not the same problem</h2>
+  <p>
+    {S.chb.label.split(',')[0]} treats these as two separate failure modes that often show up
+    together but have different causes (
+    <a href={S.chb.url} target="_blank" rel="noopener noreferrer">Complete Home Barista</a>
+    ). Bitterness is over-extraction: steeping past 4 minutes, water hotter than 195-200F, or
+    letting brewed coffee sit in the press after plunging instead of pouring it straight into a
+    carafe. Muddiness is a filtration problem: fine particles passing through the metal mesh,
+    whether from a blade grinder, too fine a burr setting, plunging too fast, or pouring from the
+    bottom of the press and stirring sediment back up. Treating the two as one problem, and just
+    grinding coarser for everything, fixes muddiness but can leave a weak or sour cup if the real
+    issue was steep time or temperature.
+  </p>
+
+  <h2>When it's not the grind: checking the filter itself</h2>
+  <p>
+    {S.scg.label.split(',')[0]} makes a point that's easy to miss if every troubleshooting guide
+    you've read points straight at grind size (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ): a French press "always leaves some sediment" by design, since its mesh filter lets fine
+    particles through on purpose, unlike a paper filter. A light layer of silt at the bottom of
+    the cup is normal and part of the method's fuller body. Heavy sludge, well beyond that, points
+    to one of two things: a grind that's genuinely too fine, or a filter that isn't sealing
+    correctly. For the second case, take the plunger apart and check the mesh assembly for a bent
+    screen, a gap at the edge, or parts reassembled in the wrong order.
+  </p>
+
+  <h2>Work through it in order</h2>
+  <ol>
+    <li>Taste and classify: muddy/gritty texture, bitter/harsh aftertaste, or weak/sour, since each points a different direction.</li>
+    <li>For bitterness, check steep time (4 minutes) and water temperature (195-200F) before touching the grind.</li>
+    <li>For muddiness, grind one step coarser and check you're not still using a blade grinder.</li>
+    <li>If muddiness persists at a correctly coarse grind, disassemble the plunger and check the mesh filter for damage or misassembly.</li>
+    <li>Plunge slowly, over 30 seconds or more, and pour out fully right after plunging rather than letting coffee sit in the press.</li>
+  </ol>
+
+  <p>
+    Change one variable at a time and re-brew before changing a second.{' '}
+    {ratioLive && (
+      <>See <a href="/guides/coffee-to-water-ratio/">the coffee-to-water ratio, explained</a> if a weak or sour cup turns out to be a dose problem rather than a grind problem.</>
+    )}
+    {' '}For the equivalent symptom-first process on other brew methods, see our{' '}
+    <a href="/guides/pour-over-troubleshooting/">pour-over troubleshooting</a> guide, and{' '}
+    {extractionLive && <>our <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide</>}
+    {!extractionLive && <>our extraction terms guide</>} for what under- and over-extraction mean in more depth.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.chb, note: 'bitterness vs muddiness causes, exact temperature and steep time, plunging/pouring technique' },
+      { ...S.scg, note: 'normal vs heavy sediment, filter-seal mechanical check, blade grinder note' },
+    ]}
+  />
+</Article>
