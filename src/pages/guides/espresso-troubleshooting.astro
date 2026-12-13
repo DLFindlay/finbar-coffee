@@ -4,6 +4,7 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
 import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
+import { SOURCES } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/espresso-troubleshooting-hero.jpg';
 
@@ -95,8 +96,9 @@ const faq = [
     For the full step-by-step process of finding the right grind setting for a new bag of beans,
     see{' '}
     {dialInLive ? <a href="/guides/dial-in-espresso/">how to dial in espresso</a> : 'our dial-in-espresso guide'}, and{' '}
-    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> for the Golden Cup
-    Standard and what extraction yield actually measures.
+    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> for the{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> and what extraction yield
+    actually measures.
   </p>
 
   <Faq items={faq} />

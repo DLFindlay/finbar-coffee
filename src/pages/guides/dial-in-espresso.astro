@@ -3,7 +3,7 @@ import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
-import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
 import { faqSchema, howToSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/dial-in-espresso-hero.jpg';
 
@@ -39,8 +39,8 @@ const steps = [
   {
     title: 'Taste against the extraction fundamentals, not just the clock',
     body: extractionLive
-      ? 'A shot that hits your time window can still taste wrong because time is a proxy, not the thing itself: extraction yield and strength are the actual targets. Our brewing and extraction terms guide covers the Golden Cup Standard (18–22% extraction yield) and how channeling can make even a correctly-timed shot taste uneven.'
-      : 'A shot that hits your time window can still taste wrong, because time is a proxy for extraction yield, not the thing itself. Channeling and uneven tamping can make a correctly-timed shot taste uneven regardless of the clock.',
+      ? `A shot that hits your time window can still taste wrong because time is a proxy, not the thing itself: extraction yield and strength are the actual targets. Our brewing and extraction terms guide covers the <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> (18–22% extraction yield) and how channeling can make even a correctly-timed shot taste uneven.`
+      : `A shot that hits your time window can still taste wrong, because time is a proxy for extraction yield, not the thing itself. The <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> puts a well-extracted shot at 18–22% extraction yield, and channeling or uneven tamping can make a correctly-timed shot taste uneven regardless of the clock.`,
   },
 ];
 
@@ -95,7 +95,7 @@ const faq = [
   {steps.map((s, i) => (
     <>
       <h2>{i + 1}. {s.title}</h2>
-      <p>{s.body}</p>
+      <p set:html={s.body} />
     </>
   ))}
 

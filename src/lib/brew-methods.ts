@@ -144,6 +144,10 @@ export const SOURCES = {
     label: 'Specialty Coffee Association, Coffee Standards',
     url: 'https://sca.coffee/research/coffee-standards',
   },
+  scaGoldenCup: {
+    label: 'Specialty Coffee Association, Golden Cup Standard',
+    url: 'https://sca.coffee/s/Coffee-Standards-1.pdf',
+  },
   aeropress: {
     label: 'AeroPress, brewing instructions',
     url: 'https://aeropress.com/pages/how-to-use',

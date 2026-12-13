@@ -25,7 +25,7 @@ const cheapestStepless = [...stepless].sort(byPrice).slice(0, 3);
 const faq = [
   {
     q: 'Is stepless always more precise than stepped?',
-    a: 'Not automatically. Precision comes from how small each movement is, not from whether the mechanism has a detent. A stepped grinder with 8-micron clicks (like the 1Zpresso J-Ultra, per its own manual) moves in finer increments than many stepless grinders adjusted by feel. What stepless actually buys you is a setting between two clicks, not a guaranteed finer setting.',
+    a: 'Not automatically. Precision comes from how small each movement is, not from whether the mechanism has a detent. A stepped grinder with 8-micron clicks (like the <a href="https://1zpresso.coffee/j-ultra/">1Zpresso J-Ultra</a>, per its own spec) moves in finer increments than many stepless grinders adjusted by feel. What stepless actually buys you is a setting between two clicks, not a guaranteed finer setting.',
   },
   {
     q: 'Can I write down a stepless setting and get back to it reliably?',
@@ -67,12 +67,12 @@ const faq = [
   </p>
   <p>
     What varies a lot between stepped grinders is how fine each individual click is. In our dataset,
-    the <a href={grinderHref('1zpresso-j-ultra')}>1Zpresso J-Ultra</a> moves 8.0 microns per click
-    across 100 clicks per rotation, while the{' '}
-    <a href={grinderHref('comandante-c40-mk4')}>Comandante C40 Mk4</a> moves roughly 30 microns per
-    click (its optional Red Clix part doubles the click count to halve that). A grinder with fewer,
-    coarser clicks and one with many fine clicks are both “stepped,” but one gives you far more
-    control.
+    the <a href={grinderHref('1zpresso-j-ultra')}>1Zpresso J-Ultra</a> moves{' '}
+    <a href="https://1zpresso.coffee/j-ultra/">8.0 microns per click</a> across 100 clicks per
+    rotation, while the <a href={grinderHref('comandante-c40-mk4')}>Comandante C40 Mk4</a> moves
+    roughly 30 microns per click (its optional Red Clix part doubles the click count to halve that).
+    A grinder with fewer, coarser clicks and one with many fine clicks are both “stepped,” but one
+    gives you far more control.
   </p>
   <p>
     Some stepped grinders also split their range into a numbered macro adjustment plus a separate

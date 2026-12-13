@@ -3,7 +3,7 @@ import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { STAGE, isLive } from '../../lib/pages';
-import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
 
@@ -115,8 +115,9 @@ const faq = [
     an espresso machine,{' '}
     {ratioLive && <>the <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> for working out dose and yield,</>}{' '}
     and our{' '}
-    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide for what
-    extraction yield and channeling mean in more depth.
+    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide, which covers
+    the <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a>, for what extraction
+    yield and channeling mean in more depth.
   </p>
 
   <Faq items={faq} />

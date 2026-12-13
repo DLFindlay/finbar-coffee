@@ -4,7 +4,7 @@ import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import { grinders, displayName } from '../../lib/grinders';
-import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/best-grinder-for-aeropress-hero.jpg';
 
@@ -30,7 +30,7 @@ const cheapestHopper = byCategory('hopper-electric')[0];
 const faq = [
   {
     q: 'Do I need a specific grind setting for AeroPress?',
-    a: `AeroPress’s own instructions (${aero.grindLabel.toLowerCase()}, roughly ${lo}–${hi} microns in our brew-methods reference) sit between pour-over and espresso, and the method is forgiving enough that a finer grind with a shorter steep and a coarser grind with a longer steep both work. See our ${aero.grindLabel.toLowerCase()} note on grind vs. steep time.`,
+    a: `<a href="${SOURCES.aeropress.url}">${SOURCES.aeropress.label}</a> recommend a medium-fine grind (roughly ${lo}–${hi} microns in our brew-methods reference) that sits between pour-over and espresso, and the method is forgiving enough that a finer grind with a shorter steep and a coarser grind with a longer steep both work.`,
   },
   {
     q: 'Does the inverted method need a different grind?',
