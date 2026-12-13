@@ -1100,5 +1100,35 @@
       "moka-pot",
       "premium"
     ]
+  },
+  {
+    "id": "mahlkonig-x54",
+    "brand": "Mahlkönig",
+    "model": "X54 Allround Home",
+    "category": "hopper-electric",
+    "burr_type": "flat",
+    "burr_size_mm": 54,
+    "adjustment_type": "stepless",
+    "step_note": "Mahlkönig's first home-market grinder, bringing the brand's commercial-grinder flat-burr geometry down to a 54mm size; a built-in dial-in assistant walks through grind-size adjustment step by step for each brew method. Reviewers note a mostly-plastic body versus Mahlkönig's metal commercial line, and espresso results that outperform its drip/filter results.",
+    "espresso_um": [
+      200,
+      380
+    ],
+    "filter_um": [
+      400,
+      850
+    ],
+    "coarse_um": [
+      850,
+      1150
+    ],
+    "price_usd": 599,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "espresso",
+      "home-cafe",
+      "all-purpose"
+    ]
   }
 ]

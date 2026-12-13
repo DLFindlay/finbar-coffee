@@ -143,3 +143,6 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 
 **fiorenzato-allground-sense**
 > Minimalist flat vector UI product icon of a sturdy full-size hopper electric coffee grinder, a tall rounded-rectangular body topped with a removable half-pound bean hopper, a front touchscreen display panel, a side micrometric adjustment ring, and a short spout over a portafilter fork with an integrated scale base.
+
+**mahlkonig-x54**
+> Minimalist flat vector UI product icon of a compact hopper electric coffee grinder with a boxy rounded body, a small top bean hopper, a front circular dial-in display, a side stepless adjustment collar, and an interchangeable front spout adapter over a portafilter fork.

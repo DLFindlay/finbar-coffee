@@ -3562,3 +3562,28 @@ Build: 389 pages. Full check suite clean: `check-links` → 25844 links across 3
 today). The next addition(s) should likely draw from the same re-audit shortlist (Mahlkonig X54,
 Option-O Lagom Mini 2, Kinu M47 Phoenix, Comandante C40 MK5, Lagom P64 remain unverified there)
 rather than open-ended searching, since that list already represents vetted, flagged gaps.
+
+## 2026-12-13 (continued, 13): Mahlkönig X54 added (39th grinder, 397 pages) — 3 pages left to 400
+
+Second pick from the standing re-audit shortlist (after the AllGround Sense). The X54 is
+Mahlkönig's first home-market grinder — 54mm flat special-steel burrs, stepless adjustment,
+all-purpose (espresso through cold brew) per the manufacturer's own product copy. Verified \$599
+USD across 3 independent US retailers (Whole Latte Love, Espresso Parts, Pro Coffee Gear), all in
+agreement; noted but not used as a price source that Mahlkönig's own EU site lists €499-549 (a
+different market/VAT basis, not a USD equivalence). Micron ranges reasoned against the existing
+Eureka Mignon Specialita entry (55mm flat, same stepless mechanism, closest burr-size comparator in
+the dataset) for espresso, extended to filter/coarse since multiple sources confirm the X54
+explicitly spans "espresso to cold brew," unlike the Specialita which is espresso-only.
+`step_note` honestly carries forward a mixed signal from a professional review (Home Grounds):
+espresso performance outperforming filter/drip despite the "all-purpose" positioning, and a mostly
+plastic body versus Mahlkönig's commercial metal line — logged rather than smoothed over.
+
+Build: 397 pages. Full check suite clean: `check-links` → 26720 links across 398 pages resolve,
+`check-copy` → 394 pass, `astro check` → 0/0/0 across 183 files, `check-creatives` → clean.
+
+**Toward 400: 3 pages left.** Also note and fix for next time: the previous commit (Fiorenzato
+AllGround Sense, `f33024b`) was committed but the push step was accidentally dropped from that
+turn's commands — caught and corrected before this entry (pushed cleanly, confirmed `ready` in
+Netlify with no errors across the 5-deploy history before continuing). Worth double-checking that
+`git push` is actually in the executed command, not just the commit, on every future push in this
+session.
