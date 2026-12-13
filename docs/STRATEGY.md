@@ -3780,3 +3780,49 @@ the 5-deploy history before this one was pushed.
 **Running total, today's free-keyword-gap run: 405 → 408 pages across three new guides** (grinder
 cleaning cadence, coffee storage/container choice, French press troubleshooting), zero paid
 Semrush credits spent, each checked against the existing site for cannibalization before building.
+
+## 2026-12-13 — Fourth candidate ruled out (cold brew how-to/ratio), and the five ruled-out
+candidates re-verified for genuine coverage
+
+Checked a fourth free-sourced candidate from this run, "how to make cold brew at home" — ruled
+out as cannibalized: `coffee-ratio-by-brew-method.astro` (lines 120–125) already has a dedicated
+`## How much coffee for cold brew concentrate?` section giving the 1:ratio range and a link to the
+calculator pre-set to cold brew. No genuine gap here distinct from that existing section, so no
+page was built for it. This closes out the free-source candidate list for this run at four checked,
+three built, one ruled out.
+
+David asked for the five candidates ruled out as cannibalized this session (channeling/sour-bitter,
+grinder-buying-basics, burr lifespan, espresso-vs-drip caffeine, and the cold-brew one above) to
+actually be re-verified against the pages they were credited to, not just assumed from a title
+match. Re-checked each directly in the source files:
+
+- **Espresso channeling / sour-bitter** — `espresso-troubleshooting.astro` has dedicated FAQ
+  entries for sour taste, bitter taste, weak crema, *and* a specific "what does channeling look
+  like in practice" entry describing the uneven-stream symptom and linking to the brewing/extraction
+  terms guide for the mechanism. Genuinely covered, not just titled.
+- **Grinder-buying basics** — confirmed `best-coffee-grinders.astro`, `conical-vs-flat-burrs.astro`,
+  `single-dose-vs-hopper-grinders.astro`, `hand-grinder-vs-electric.astro` and
+  `coffee-grinder-gift-guide.astro` all exist and between them cover burr type, dosing style,
+  manual-vs-electric, and budget/gift framing — the buying-decision angles a single new "basics"
+  page would have duplicated piecemeal.
+- **Burr lifespan** — `burr-replacement-timing.astro` has a direct FAQ ("How many years is that for
+  a typical home user?") with sourced figures (Moccamaster's own ~10-year/550 lb spec, Pourco's
+  500–1,000 lb general range) and a dedicated Sources block citing both. Genuinely covered.
+- **Espresso-vs-drip caffeine** — `caffeine-calculator.astro` has a direct FAQ ("How much caffeine
+  is in a shot of espresso?") stating espresso has far more caffeine per ounce than drip but less
+  per shot in total, sourced to Mayo Clinic, plus a second FAQ on French press vs. drip. Genuinely
+  covered, not just adjacent.
+- **Cold brew ratio** — see above, re-confirmed this session.
+
+All five hold up as genuinely covered elsewhere, not just topically adjacent — no gap pages needed
+to be added as a result of this re-check.
+
+**Scheduled free-source pass rescheduled and reworked (budget constraint).** The 2026-12-15
+scheduled keyword-gap research pass (`trig_01SpBxohvGAdyDJYicUTYSLM`) was written assuming Semrush
+would be used. David has since clarified there is no paid-tool budget yet — Semrush (or similar)
+only gets turned on once the site has decent traffic levels, which he estimates at roughly a month
+out from today. Rescheduled that task to **2027-01-13** and rewrote its prompt to run the same
+free-source WebSearch/Reddit/forum-mining methodology this session used instead of Semrush, with an
+explicit instruction not to call any Semrush tool and to ask David at the end whether traffic now
+justifies turning it back on. The icon-generation retry task (`trig_01NvMHaFXmQFDdB4W49R36wS`,
+2026-12-14) is unaffected — it doesn't touch Semrush.
