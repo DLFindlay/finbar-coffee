@@ -1,0 +1,185 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
+import grindPilesImage from '../../assets/stock/articles/grind-size-is-the-recipe-grind-piles.jpg';
+import brewedCupsImage from '../../assets/stock/articles/grind-size-is-the-recipe-brewed-cups.jpg';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Grind size is the recipe: what changing one setting does to the same coffee';
+const description =
+  'Same beans, same dose, same water, three grind settings: why one cup tastes sour, one balanced and one bitter, and how to read the difference.';
+
+const faq = [
+  {
+    q: 'What grind size should I start with for pour-over?',
+    a: 'Start with a medium grind, roughly the texture of coarse sand, and aim for a total brew time of about three to four minutes. If the cup is sour and the brew ran fast, go finer. If it is bitter and the brew stalled, go coarser.',
+  },
+  {
+    q: 'Can I fix a bitter cup without changing the grind?',
+    a: 'Shortening contact time or using slightly cooler water can reduce bitterness, but grind is the most direct fix because it changes both surface area and flow. Adjust grind first, then fine-tune temperature if needed.',
+  },
+  {
+    q: 'Is finer always stronger?',
+    a: 'Finer usually extracts more, which can taste stronger, but past the balanced point it tastes bitter rather than rich. Strength also depends on dose (how much coffee you use relative to water), which is a separate variable from grind size.',
+  },
+  {
+    q: 'How often should I change my grinder setting?',
+    a: 'Only when the taste tells you to: a new bag, a new brew method, or a cup that has drifted sour or bitter. Once a setting tastes balanced, leave it and record it.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-16" eyebrow="Brewing basics" author="abdul-raziq" schema={[faqSchema(faq)]}>
+  <ArticleHero src={heroImage} alt="A burr grinder with whole beans in the hopper and fresh grounds collected below, beside a cup of brewed coffee" />
+
+  <p>
+    Grind size changes how fast water can extract flavour from coffee, so the same beans, same dose and same
+    water can taste sour, balanced or bitter depending only on how fine or coarse you grind. Finer grounds expose
+    more surface area and slow water down, extracting more; coarser grounds expose less surface area and let
+    water pass faster, extracting less. If a cup tastes sharp and thin, grind a little finer. If it tastes harsh
+    and drying, grind a little coarser. That one adjustment fixes more home coffee than buying a new brewer.
+  </p>
+
+  <p>
+    Most home brewers change beans, ratios and gadgets before they touch the grinder dial. That is backwards: the
+    grinder is not a prep step before the recipe, it is the recipe, because it controls extraction speed in
+    every brew method, from pour-over to French press to espresso.
+  </p>
+
+  <h2>What does grind size actually change in the cup?</h2>
+  <p>
+    Extraction is water dissolving flavour compounds out of ground coffee, and those compounds do not come out
+    all at once. Acids and bright, fruity notes extract early. Sugars and body come in the middle. Bitter, woody
+    compounds extract late. A balanced cup is one where you stop extraction in the middle window.
+  </p>
+  <p>
+    Grind size controls how quickly you move through that window. Fine grounds have far more total surface area
+    for the same weight of coffee, so water pulls flavour out faster. Fine grounds also pack together and resist
+    water flow, which increases contact time. Both effects push extraction higher. Coarse grounds do the
+    opposite: less surface area, faster flow, lower extraction.
+  </p>
+  <p>
+    That is why grind advice is always method-specific. Espresso forces water through coffee under pressure in
+    about 25 to 30 seconds, so it needs a very fine grind to extract enough in that short time. French press
+    steeps for around four minutes with no pressure, so it needs a coarse grind to avoid over-extracting.
+    Pour-over and drip sit in the middle, with a medium grind and a total brew time of roughly three to four
+    minutes. Cinder &amp; Cup's
+    <a href="https://cinderandcup.shop/blogs/coffee-journal/coffee-grind-size-guide-drip-pour-over-french-press">coffee grind size guide for drip, pour-over and French press</a>
+    maps each method to a starting setting and a visual reference, which is the fastest way to check whether your
+    "medium" looks like everyone else's medium.
+  </p>
+
+  <h2>What happens when the same coffee is ground three ways?</h2>
+  <figure class="inline-figure">
+    <Image src={grindPilesImage} alt="Three piles of the same coffee ground coarse, medium and fine, side by side" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Coarse, medium and fine grounds from the same bag of beans.</figcaption>
+  </figure>
+  <p>
+    The clearest way to learn this is a side-by-side test with one bag of beans. Brew the same coffee three
+    times, changing nothing except the grinder setting: one clearly too coarse, one in the normal range for your
+    method, and one clearly too fine. Keep dose, water weight, water temperature and pour pattern identical, and
+    taste them in order.
+  </p>
+  <p>
+    The coarse cup usually tastes sour, salty or thin, with a short finish. That is under-extraction: water left
+    before the sugars dissolved, so acidity dominates without sweetness to balance it. The brew also tends to run
+    fast: a pour-over that should take three minutes may drain in two.
+  </p>
+  <p>
+    The middle cup tastes sweeter and rounder, with the acidity present but integrated. This is the target most
+    recipes are aiming for; note the exact grinder setting that produced it, because that setting becomes your
+    starting point for the next bag.
+  </p>
+  <p>
+    The fine cup usually tastes bitter, dry or ashy, sometimes with a heavy, muddy body. That is
+    over-extraction: water stayed in contact too long and pulled out the late, bitter compounds. A pour-over at
+    this setting often stalls, with water pooling on top of the bed, and a French press cup can taste harsh even
+    though nothing else changed.
+  </p>
+  <p>
+    None of these cups required different beans. The flavour difference came from surface area and flow alone,
+    which is why two people can follow the same recipe with the same coffee and get opposite results: their
+    grinders were simply set differently.
+  </p>
+
+  <h2>How do you know whether to grind finer or coarser?</h2>
+  <p>
+    Taste first, then adjust one step at a time. Sour, sharp, thin or salty usually means under-extracted, so
+    grind finer. Bitter, harsh, dry or hollow usually means over-extracted, so grind coarser. Sweet, balanced and
+    clear means leave the setting alone and write it down.
+  </p>
+  <p>
+    Brew time is your second signal. If a pour-over drains far faster than the recipe suggests, the grind is
+    probably too coarse or the bed is channelling. If it stalls and drips slowly well past the target time, the
+    grind is probably too fine. Time alone does not prove extraction, but time plus taste is a reliable pair of
+    clues.
+  </p>
+  <p>
+    Make small changes. One or two steps on most home grinders is enough to taste a difference; jumping five
+    steps usually overshoots the balanced zone and makes the next cup harder to interpret. Change only the grind
+    between brews, otherwise you will not know which change fixed or broke the cup.
+  </p>
+
+  <h2>Does the right grind change with different beans?</h2>
+  <p>
+    Yes, and this is where many home brewers get confused. A setting that was perfect for last month's bag may be
+    wrong for a new one. Lighter roasts are denser and generally need a slightly finer grind or hotter water to
+    extract fully. Darker roasts are more brittle and soluble, so they often taste better a step or two coarser.
+    Fresh beans, still releasing gas in the first days after roasting, also behave differently from beans that
+    have rested for two weeks.
+  </p>
+  <p>
+    That does not mean starting from zero with every bag. Start at your last good setting for that brew method,
+    taste the first cup, and adjust one step based on sour versus bitter. Most bags dial in within two or three
+    brews once you treat grind as the main variable.
+  </p>
+  <p>
+    Consistency matters as much as the setting itself. A grinder that produces a mix of dust and boulders in the
+    same dose extracts unevenly: the dust over-extracts and tastes bitter while the boulders under-extract and
+    taste sour, in the same cup. That is why burr grinders, which cut beans to a more uniform size, generally
+    produce clearer coffee than blade grinders, which chop unevenly. You do not need the most expensive grinder
+    available, but uniform grounds make every other adjustment easier to read.
+  </p>
+
+  <figure class="inline-figure">
+    <Image src={brewedCupsImage} alt="Three cups of brewed coffee from the same bag, side by side, at different grind settings" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Same beans, same dose, same water: coarse, medium and fine brewed side by side.</figcaption>
+  </figure>
+
+  <Faq items={faq} heading="Frequently asked questions" />
+
+  <h2>The bottom line</h2>
+  <p>
+    Before changing beans, brewers or recipes, change one grinder setting and taste again. Grind size controls
+    extraction speed, extraction controls the balance between sour, sweet and bitter, and that balance is most of
+    what people mean by "good coffee" at home. Learn to read those three tastes, adjust in small steps, and the
+    same bag of beans will start tasting like the coffee you meant to buy.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>About the author:</strong> Abdul Raziq is with Cinder &amp; Cup Coffee Co, a US online coffee store
+    for home brewers, where he writes practical brewing guides on grind, water and extraction for everyday
+    coffee drinkers.
+  </p>
+</Article>
+
+<style>
+  .inline-figure {
+    margin: 1.75rem 0;
+    max-width: min(var(--prose, 42rem), 100%);
+  }
+  .inline-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+  .inline-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted, #6b5f57);
+  }
+</style>

@@ -1074,6 +1074,17 @@ export const PAGES: PageMeta[] = [
     blurb: 'Turning a brew ratio into a percentage of the water weight, so a recipe scales from one mug to a full pot without changing strength. A guest article.',
     related: ['/guides/coffee-to-water-ratio/', '/coffee-ratio-calculator/', '/moka-pot-ratio-calculator/'],
   },
+  {
+    path: '/guides/grind-size-is-the-recipe/',
+    title: 'Grind size is the recipe: what changing one setting does to the same coffee',
+    short: 'Grind size is the recipe',
+    section: 'guide',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    author: 'abdul-raziq',
+    blurb: 'Same beans, same dose, same water, three grind settings: why one cup tastes sour, one balanced and one bitter. A guest article.',
+    related: ['/grind-size-chart/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/best-coffee-grinders/'],
+  },
   { path: '/submit/', title: 'Write for us, or send a correction', short: 'Contribute', section: 'about', published: D, modified: D },
   {
     path: '/changelog/',

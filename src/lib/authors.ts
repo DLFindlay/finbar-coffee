@@ -70,6 +70,12 @@ export const AUTHORS: Record<string, Author> = {
     role: 'Guest contributor',
     bio: 'Ali Gohar is a software developer and the founder of ToolifyHub, a library of free browser-based tools. He contributed a guest article on turning brew recipes into repeatable percentages.',
   },
+  'abdul-raziq': {
+    id: 'abdul-raziq',
+    name: 'Abdul Raziq',
+    role: 'Guest contributor',
+    bio: 'Abdul Raziq is with Cinder & Cup Coffee Co, a US online coffee store for home brewers. He contributed a guest article on what changing grind size does to the same bag of coffee.',
+  },
 };
 
 export const DEFAULT_AUTHOR = AUTHORS.finbar;

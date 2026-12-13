@@ -31,6 +31,7 @@ import brewRatioMathsHero from '../assets/stock/articles/brew-ratio-maths-hero.j
 import coffeeEquipmentTermsHero from '../assets/stock/articles/coffee-equipment-terms-hero.jpg';
 import steppedVsSteplessGrindersHero from '../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg';
 import singleDoseVsHopperGrindersHero from '../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg';
+import grindSizeIsTheRecipeHero from '../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -75,6 +76,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/coffee-grinder-gift-guide/': coffeeGrinderGiftGuideHero,
   '/guides/how-to-zero-a-grinder-dial/': howToZeroAGrinderDialHero,
   '/guides/brew-ratio-maths-without-the-guesswork/': brewRatioMathsHero,
+  '/guides/grind-size-is-the-recipe/': grindSizeIsTheRecipeHero,
   '/guides/coffee-equipment-terms/': coffeeEquipmentTermsHero,
   '/guides/stepped-vs-stepless-grinders/': steppedVsSteplessGrindersHero,
   '/guides/single-dose-vs-hopper-grinders/': singleDoseVsHopperGrindersHero,
