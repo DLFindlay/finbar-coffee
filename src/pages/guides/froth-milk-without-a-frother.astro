@@ -1,0 +1,115 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
+import { STAGE, isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'How to froth milk without a frother';
+const description =
+  'The jar-shake, French press pump and whisk methods, named, plus why milk fat percentage, not the tool, is what actually governs whether the foam holds.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  difford: {
+    label: 'Difford’s Guide, “The science of milk in coffee”',
+    url: 'https://www.diffordsguide.com/g/1113/coffee/science-of-milk',
+  },
+  springer: {
+    label: 'Food Engineering Reviews, milk-protein and fat foaming study',
+    url: 'https://link.springer.com/article/10.1007/s11947-024-03407-y',
+  },
+};
+
+const latteArtLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
+
+const faq = [
+  {
+    q: 'Why does my frothed milk collapse within a few minutes?',
+    a: 'All milk foam collapses eventually, with or without a machine: gravity drains the liquid out of the bubbles over time regardless of how the air was introduced. A home method typically holds a usable foam for a few minutes, less than a steam wand’s finer microfoam, which is enough time to pour but not to walk away.',
+  },
+  {
+    q: 'Can I froth plant milk without a frother?',
+    a: 'Some plant milks foam reasonably well by hand, particularly ones formulated with added stabilisers or higher protein content (check the carton), but results vary a lot by brand and are generally less consistent than dairy milk, which behaves predictably across brands because its protein and fat levels are well characterised.',
+  },
+  {
+    q: 'Does the milk need to be cold or hot before frothing?',
+    a: 'Cold milk traps air more easily when shaken or whisked, so start cold for the jar-shake or whisk method, then heat afterwards. The French press pump method works on milk that is already hot, since the pumping motion is what introduces the air.',
+  },
+  {
+    q: 'Is a handheld battery frother the same as “no frother”?',
+    a: 'No. A handheld whisk-style frother is still a frother, just a cheap one, and it froths milk more reliably than the three tool-free methods below. This guide covers methods that use kitchen items you already own, for when no frother of any kind is available.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.frothMilkWithoutFrother}
+  eyebrow="Technique"
+  author="jason"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Milk being whisked by hand in a glass jug" />
+  <p>
+    A steam wand or an electric frother makes the finest, longest-lasting foam, but three
+    kitchen-item methods get usable foam without either: a jar you can seal and shake, a French
+    press plunger, or a whisk. Which one works best depends less on the tool than on the milk
+    itself.
+  </p>
+
+  <h2>Why milk fat fights against foam, whatever method you use</h2>
+  <p>
+    Milk foam forms because protein molecules unwind and wrap around air bubbles, trapping them and
+    bonding to neighbouring bubbles for stability. <a href={S.difford.url}>{S.difford.label}</a> explains
+    that fat works against this: it destabilises the foam the protein would otherwise hold. A food-science study in{' '}
+    <a href={S.springer.url}>{S.springer.label}</a> measured this directly and found milk with a
+    higher fat content has measurably poorer foamability and less stable foam than lower-fat milk,
+    whatever method introduces the air. In practice, skim or semi-skimmed milk froths higher and
+    holds longer than whole milk by hand, the same pattern seen with a steam wand.
+  </p>
+
+  <h2>Three methods, named</h2>
+  <p>
+    <strong>Jar-shake method:</strong> fill a jar no more than a third full with cold milk, seal it
+    tightly, and shake hard for 30 to 60 seconds until the volume roughly doubles and the milk looks
+    foamy throughout. Microwave the sealed-off jar for 30 seconds (lid removed first) to heat it, or
+    heat on the stove before shaking.
+  </p>
+  <p>
+    <strong>French press pump method:</strong> heat milk in a saucepan or microwave, pour it into a
+    French press (filled no more than halfway), and pump the plunger up and down rapidly for 30 to 60
+    seconds. The mesh filter breaks the milk into bubbles with each pump.
+  </p>
+  <p>
+    <strong>Whisk method:</strong> heat milk in a wide, shallow pan, then whisk vigorously (a milk
+    frother whisk attachment or a regular balloon whisk both work) for a minute or so until foam
+    builds on the surface. This gives the least foam volume of the three but needs no sealed
+    container.
+  </p>
+
+  <h2>Getting the foam into the cup</h2>
+  <p>
+    All three methods separate liquid milk from foam as they rest, so spoon the foam on top of
+    poured milk rather than pouring everything in one motion. None of these methods produce the fine,
+    pourable microfoam a steam wand makes, so{' '}
+    {latteArtLive ? (
+      <>free-pour <a href="/guides/cappuccino-vs-macchiato-vs-latte/">latte art</a> is not realistic with any of them</>
+    ) : (
+      'free-pour latte art is not realistic with any of them'
+    )}
+    ; spoon dollops of foam on top instead, which is how a traditional cappuccino is finished in any
+    case.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.difford, note: 'protein and fat mechanism behind milk foam formation and stability' },
+      { ...S.springer, note: 'measured effect of fat content on foamability and foam stability' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

@@ -1,0 +1,111 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
+import { STAGE, isLive } from '../../lib/pages';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Best coffee for a moka pot: roast and grind';
+const description =
+  'A medium to medium-dark roast and a medium-fine grind, finer than drip and coarser than espresso, is the starting point most sources and our own grind-size data agree on.';
+const CHECKED = '2026-12-13';
+const moka = METHOD_BY_ID['moka-pot'];
+const esp = METHOD_BY_ID.espresso;
+const drip = METHOD_BY_ID.drip;
+
+const S = {
+  tastingTable: {
+    label: 'Tasting Table, expert grind-size guidance for moka pots',
+    url: 'https://www.tastingtable.com/1574059/expert-tips-extract-perfect-coffee-moka-pot/',
+  },
+};
+
+const gaskets = isLive('/guides/moka-pot-gaskets/');
+const compared = isLive('/guides/moka-pots-compared/');
+const tempTamp = isLive('/guides/moka-pot-grind-temperature-tamping/');
+const chartLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: 'Does a dark roast make the best moka pot coffee?',
+    a: 'Not necessarily. A moka pot concentrates whatever flavour is already in the bean, since it brews hot and under light pressure at a fairly strong ratio. A medium or medium-dark roast is the usual recommendation because it holds up to that concentration without tasting one-note, while a very dark roast can push toward bitter and a light roast can taste thin and sour at moka strength.',
+  },
+  {
+    q: 'What grind size should I use for a moka pot?',
+    a: `Medium-fine, finer than drip and pour-over but coarser than espresso, roughly ${moka.micron.min}–${moka.micron.max} microns by our own reference. Grind too fine and water struggles to pass through the basket, building excess pressure and often tasting bitter and over-extracted; too coarse, and water races through, tasting thin and sour.`,
+  },
+  {
+    q: 'Should I use an espresso-labelled bag for a moka pot?',
+    a: 'Only loosely as a guide. “Espresso roast” on packaging usually signals a roast style suited to concentrated brewing generally, which does overlap with moka, but the grind on a pre-ground espresso bag is almost always too fine for a moka basket. Buy whole bean and grind to the moka range specifically, or ask for a moka/stovetop grind if buying pre-ground from a roaster.',
+  },
+  {
+    q: 'Does the coffee need to be fresh?',
+    a: 'Freshness affects a moka brew the same way it affects any method: very stale beans taste flat regardless of roast or grind choice. There is nothing moka-specific that makes freshness matter more or less than it does for other brew methods.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.bestCoffeeForMokaPot}
+  eyebrow="Moka pot"
+  author="mark"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Dark roasted coffee beans on a wooden surface" />
+  <p>
+    A moka pot forces hot water up through a bed of grounds under light steam pressure, producing a
+    strong, concentrated coffee somewhere between drip and espresso. Two choices matter more than
+    which bag you buy: roast level and grind size. Get those two right and most reasonably fresh
+    coffee will taste good in a moka pot; get them wrong and even a well-regarded bag will taste
+    off.
+  </p>
+
+  <h2>Roast level: medium to medium-dark is the safer default</h2>
+  <p>
+    <a href={S.tastingTable.url}>{S.tastingTable.label}</a> and most other coffee sources converge on
+    the same recommendation: a medium to medium-dark roast suits the moka pot's intensity better than
+    either extreme. A very light roast tends to taste sour and thin at moka strength, since the
+    method's heat and pressure outpace what a light roast's more delicate acids can balance. A very
+    dark roast can push into straightforwardly bitter, since the moka pot is already concentrating
+    whatever is in the bean. Medium and medium-dark roasts sit in between, holding up to the
+    concentration without one-noting toward either side.
+  </p>
+
+  <h2>Grind size: finer than drip, coarser than espresso</h2>
+  <p>
+    Our own grind-size reference puts the moka pot at {moka.grindLabel.toLowerCase()}, roughly{' '}
+    {moka.micron.min}–{moka.micron.max} microns, sitting between pour-over/drip (
+    {drip.micron.min}–{drip.micron.max} microns) and espresso ({esp.micron.min}–{esp.micron.max}{' '}
+    microns).{' '}
+    {chartLive && <>See the <a href="/grind-size-chart/">grind size chart</a> for where that sits on your own grinder.</>}
+    {' '}Too fine a grind packs the basket tightly enough that steam pressure struggles to push water
+    through at all, which can stall the brew or force it through unevenly and taste bitter. Too
+    coarse, and water passes too quickly, under-extracting and tasting sour or weak.
+  </p>
+  <p>
+    {tempTamp ? (
+      <>Never tamp the grounds, start with hot water in the base rather than cold, and fill the basket level rather than packed; our <a href="/guides/moka-pot-grind-temperature-tamping/">moka pot grind, temperature and tamping guide</a> covers the full brewing process.</>
+    ) : (
+      'Never tamp the grounds, start with hot water in the base rather than cold, and fill the basket level rather than packed.'
+    )}
+  </p>
+
+  <h2>Picking a specific pot and bean</h2>
+  <p>
+    {compared && <>Our <a href="/guides/moka-pots-compared/">moka pots compared</a> guide covers the specific models we've checked specs for</>}
+    {gaskets && compared && ', and '}
+    {gaskets && <>our <a href="/guides/moka-pot-gaskets/">gasket guide</a> covers keeping an older pot sealing properly</>}
+    {(compared || gaskets) && '. '}
+    Beyond that, the roast and grind choices above apply regardless of pot size or material.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[{ ...S.tastingTable, note: 'medium-fine grind recommendation and the effect of grinding too fine or too coarse' }]}
+    checked={CHECKED}
+  />
+</Article>

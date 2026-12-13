@@ -168,6 +168,14 @@ export const STAGE = {
   // across three articles this same session. Zero new research (pure arithmetic over the SCA figures
   // already sourced), built and shipped same-day.
   extractionYieldCalculator: '2026-12-13',
+
+  // Four-article batch from the cinderandcup.shop content-gap analysis (see STRATEGY.md's
+  // 2026-12-13 "Guest-post outreach shortlist + cinderandcup.shop content-gap analysis" entry).
+  // Staggered a day apart (anti-batch-publishing rule) rather than all landing the same day.
+  lowAcidCoffee: '2026-12-13',
+  affogato: '2026-12-14',
+  bestCoffeeForMokaPot: '2026-12-15',
+  frothMilkWithoutFrother: '2026-12-16',
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -566,6 +574,18 @@ export const PAGES: PageMeta[] = [
     related: ['/guides/moka-pot-sizes/', '/guides/moka-pot-gaskets/', '/guides/how-a-moka-pot-works/'],
   },
   {
+    path: '/guides/best-coffee-for-moka-pot/',
+    title: 'Best coffee for a moka pot: roast and grind',
+    short: 'Best coffee for moka pot',
+    section: 'guide',
+    published: STAGE.bestCoffeeForMokaPot,
+    modified: STAGE.bestCoffeeForMokaPot,
+    live: STAGE.bestCoffeeForMokaPot,
+    author: 'mark',
+    blurb: 'A medium to medium-dark roast and a medium-fine grind, finer than drip and coarser than espresso, is the starting point most sources and our own grind-size data agree on.',
+    related: ['/guides/moka-pot-grind-temperature-tamping/', '/grind-size-chart/', '/guides/how-a-moka-pot-works/', '/guides/moka-pots-compared/', '/moka-pot-ratio-calculator/'],
+  },
+  {
     path: '/guides/stepped-vs-stepless-grinders/',
     title: 'Stepped vs. stepless grinders: what the click actually buys you',
     short: 'Stepped vs. stepless',
@@ -893,7 +913,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.coffeeFreshness151515Rule,
     author: 'anya',
     blurb: 'Green beans within 15 months, roasted beans within 15 days, grounds within 15 minutes: which of the three numbers actually matters most, and which is closer to a guideline than a deadline.',
-    related: ['/grind-size-chart/', '/guides/static-in-grounds/', '/guides/dial-in-espresso/', '/guides/grinder-retention-explained/', '/guides/freezing-coffee/'],
+    related: ['/grind-size-chart/', '/guides/static-in-grounds/', '/guides/dial-in-espresso/', '/guides/grinder-retention-explained/', '/guides/freezing-coffee/', '/guides/low-acid-coffee/'],
+  },
+  {
+    path: '/guides/low-acid-coffee/',
+    title: 'Low-acid coffee: what actually lowers it',
+    short: 'Low-acid coffee',
+    section: 'guide',
+    published: STAGE.lowAcidCoffee,
+    modified: STAGE.lowAcidCoffee,
+    live: STAGE.lowAcidCoffee,
+    author: 'anya',
+    blurb: 'Roast level does most of the work (chlorogenic acid falls as roasting goes on), origin and processing do some of the rest, and “low acid” on a label is not independently verified.',
+    related: ['/guides/coffee-freshness-15-15-15-rule/', '/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/extraction-yield-calculator/'],
   },
   {
     path: '/guides/freezing-coffee/',
@@ -927,7 +959,19 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.milkDrinkDifference,
     live: STAGE.milkDrinkDifference,
     blurb: 'The certified Italian cappuccino measurements, Lavazza’s own macchiato definition, and where latte fits between them.',
-    related: ['/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/'],
+    related: ['/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/', '/guides/froth-milk-without-a-frother/'],
+  },
+  {
+    path: '/guides/froth-milk-without-a-frother/',
+    title: 'How to froth milk without a frother',
+    short: 'Froth milk without a frother',
+    section: 'guide',
+    published: STAGE.frothMilkWithoutFrother,
+    modified: STAGE.frothMilkWithoutFrother,
+    live: STAGE.frothMilkWithoutFrother,
+    author: 'jason',
+    blurb: 'The jar-shake, French press pump and whisk methods, named, plus why milk fat percentage (not the tool) is what actually governs whether the foam holds.',
+    related: ['/guides/cappuccino-vs-macchiato-vs-latte/', '/guides/what-is-espresso/', '/coffee-ratio-calculator/'],
   },
   {
     path: '/guides/brewing-by-roast-level/',
@@ -1019,7 +1063,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.mokaGrindTempTamp,
     author: 'chris',
     blurb: 'Bialetti’s and Alessi’s own instructions: grind coarser than espresso, start with room-temperature water, never tamp, and check before using an aluminium pot on induction.',
-    related: ['/guides/how-a-moka-pot-works/', '/guides/moka-pot-sizes/', '/guides/moka-pots-compared/', '/guides/moka-pot-gaskets/'],
+    related: ['/guides/how-a-moka-pot-works/', '/guides/moka-pot-sizes/', '/guides/moka-pots-compared/', '/guides/moka-pot-gaskets/', '/guides/best-coffee-for-moka-pot/'],
   },
   {
     path: '/guides/whole-bean-to-ground-coffee-ratio/',
@@ -1079,7 +1123,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.coffeeDrinkVariants,
     author: 'finbar',
     blurb: 'Café cubano, kaffeost, mazagran, shakerato, breve and the red/black/dead eye family, defined from Britannica, Barista Magazine and other named sources, with unsourced variants like the Canadiano left out.',
-    related: ['/guides/coffee-drinks-glossary/', '/caffeine-calculator/'],
+    related: ['/guides/coffee-drinks-glossary/', '/caffeine-calculator/', '/guides/affogato/'],
+  },
+  {
+    path: '/guides/affogato/',
+    title: 'Affogato: what it is and how to make one',
+    short: 'Affogato',
+    section: 'guide',
+    published: STAGE.affogato,
+    modified: STAGE.affogato,
+    live: STAGE.affogato,
+    author: 'finbar',
+    blurb: 'A scoop of gelato drowned in hot espresso: the ratio, the variations (affogato corretto included) and why the dessert’s exact origin is still disputed.',
+    related: ['/guides/coffee-drinks-glossary/', '/caffeine-calculator/', '/coffee-ratio-calculator/', '/guides/what-is-espresso/'],
   },
   {
     path: '/guides/brew-ratio-maths-without-the-guesswork/',

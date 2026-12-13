@@ -34,6 +34,10 @@ import singleDoseVsHopperGrindersHero from '../assets/stock/articles/single-dose
 import grindSizeIsTheRecipeHero from '../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
 import waterHardnessByStateHero from '../assets/stock/articles/water-hardness-by-state-hero.jpg';
 import extractionYieldCalculatorHero from '../assets/stock/articles/extraction-yield-calculator-hero.jpg';
+import lowAcidCoffeeHero from '../assets/stock/articles/low-acid-coffee-hero.jpg';
+import affogatoHero from '../assets/stock/articles/affogato-hero.jpg';
+import bestCoffeeForMokaPotHero from '../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
+import frothMilkWithoutAFrotherHero from '../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -84,6 +88,10 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/single-dose-vs-hopper-grinders/': singleDoseVsHopperGrindersHero,
   '/guides/water-hardness-by-state/': waterHardnessByStateHero,
   '/extraction-yield-calculator/': extractionYieldCalculatorHero,
+  '/guides/low-acid-coffee/': lowAcidCoffeeHero,
+  '/guides/affogato/': affogatoHero,
+  '/guides/best-coffee-for-moka-pot/': bestCoffeeForMokaPotHero,
+  '/guides/froth-milk-without-a-frother/': frothMilkWithoutAFrotherHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

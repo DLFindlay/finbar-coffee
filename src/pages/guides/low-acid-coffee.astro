@@ -1,0 +1,120 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/low-acid-coffee-hero.jpg';
+import { STAGE, isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Low-acid coffee: what actually lowers it';
+const description =
+  'Roast level does most of the work on acidity, with origin and processing doing the rest. A guide to what the research actually shows, not what a “low acid” label claims.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  natureRoast: {
+    label: 'Scientific Reports, “The effect of roast profiles on the dynamics of titratable acidity during coffee roasting” (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-57256-y',
+  },
+  ncbiAcids: {
+    label: 'NCBI, roast-level acid concentration study',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10074501',
+  },
+};
+
+const sourOrBitterLive = isLive('/guides/why-is-my-coffee-sour-or-bitter/');
+
+const faq = [
+  {
+    q: 'Does a dark roast always mean lower acid?',
+    a: 'Usually, but not reliably enough to trust blindly. Roasting breaks down chlorogenic acid, coffee’s main acid compound, as it goes on, so a darker roast of the same bean measures lower on titratable acidity than a lighter roast of it. Origin and processing still set the starting point, so a very bright, high-grown origin roasted medium-dark can still measure more acidic than a naturally low-acid origin roasted medium.',
+  },
+  {
+    q: 'Does “low acid” on a bag mean anything specific?',
+    a: 'Not on its own. It is not a regulated term, and brands use it to describe beans picked for naturally lower acidity, beans roasted longer to drive acid down, or occasionally beans treated with an additive. None of those are the same claim, and a bag rarely says which one applies without reading the product description closely.',
+  },
+  {
+    q: 'Does cold brew reduce acidity?',
+    a: 'Brewing method changes some things but is not a substitute for bean and roast choice. Cold extraction pulls fewer total acids than hot brewing over the same contact time, which is part of why cold brew is often described as smoother, but it will not turn a naturally bright, light-roast origin into a low-acid cup on its own.',
+  },
+  {
+    q: 'Is low-acid coffee better for acid reflux or a sensitive stomach?',
+    a: 'This is a question for a doctor, not a coffee guide: coffee’s effect on reflux involves more than its measured acidity, and individual tolerance varies. If acidity bothers you specifically, a darker roast from a naturally lower-acid origin is a reasonable place to start experimenting, but treat persistent symptoms as a reason to see a doctor rather than a labelling problem to shop around.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.lowAcidCoffee}
+  eyebrow="Coffee science"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Close-up of roasted coffee beans" />
+  <p>
+    “Low acid coffee” gets sold as a single thing, but the research behind it points to three
+    separate variables: roast level, origin and processing. Roast level is the one most within a
+    buyer’s control and the one with the clearest evidence behind it. The others matter, but they
+    are properties of the specific lot you bought, not something a brand can promise across every
+    bag with that label.
+  </p>
+
+  <h2>What the roasting research actually shows</h2>
+  <p>
+    A 2024 study in <a href={S.natureRoast.url}>{S.natureRoast.label}</a> tracked titratable acidity,
+    the measurement that correlates best with perceived sourness, through the roasting process
+    itself, and found it falls as roasting continues: chlorogenic acid, the main acidic compound in
+    green coffee, breaks down steadily as beans darken. A separate study,{' '}
+    <a href={S.ncbiAcids.url}>{S.ncbiAcids.label}</a>, measured individual organic acids across roast
+    levels and found the pattern is not uniform: citric, malic and chlorogenic acid all decrease with
+    a darker roast, while acetic, lactic, phosphoric, quinic and glycolic acid actually increase.
+    Total measured acidity still falls overall, but it is a genuine trade-off between acid types, not
+    a clean, single-direction effect.
+  </p>
+
+  <h2>Origin and processing set the starting point</h2>
+  <p>
+    Before roasting ever happens, where and how a coffee was grown and processed sets a baseline.
+    Lower-elevation growing tends to produce beans with less developed acidity than high-elevation
+    origins, which is part of why Brazils and Sumatras are commonly cited as naturally milder, while
+    high-grown East African origins such as Ethiopia and Kenya are cited as brighter. Processing
+    method matters too: wet-hulled coffee, common across parts of Indonesia, physically reduces acid
+    content before the beans are even roasted. None of this is guaranteed by origin alone, since
+    growing conditions and lot-to-lot variation mean a given country can still produce a brighter or
+    milder cup than its reputation suggests.
+  </p>
+
+  <h2>Reading a “low acid” label</h2>
+  <p>
+    A product described as low acid is doing one of three things, and the description rarely says
+    which: using beans from a naturally lower-acid origin, roasting a normal bean darker and longer
+    to drive the acid down, or, less commonly, treating the coffee with an additive. The first two
+    are legitimate and roughly match the roast-level and origin effects covered above. Since there is
+    no independent, regulated test behind the claim, treat a “low acid” label as a starting point for
+    your own tasting rather than a guaranteed number.
+  </p>
+
+  <h2>Brewing changes the feel of acidity too, even on the same beans</h2>
+  <p>
+    Grind size, water temperature and contact time all shift how bright or sour a cup tastes,
+    separately from the bean’s own chemistry. A grind that is too fine for the brew method can
+    under-extract and read as sharp and sour even on a genuinely low-acid bean; too coarse, and the
+    same bean can taste flat.{' '}
+    {sourOrBitterLive ? (
+      <>Our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour or bitter guide</a> covers how to tell a grind problem apart from the bean itself.</>
+    ) : (
+      'A sourness that changes a lot with grind and dose, rather than staying constant across brews, usually points to the brewing variables rather than the coffee itself.'
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.natureRoast, note: 'titratable acidity falling through the roasting process' },
+      { ...S.ncbiAcids, note: 'individual organic acid concentrations by roast level' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

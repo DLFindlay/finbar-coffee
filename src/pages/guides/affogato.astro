@@ -1,0 +1,119 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/affogato-hero.jpg';
+import { STAGE, isLive } from '../../lib/pages';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+
+const title = 'Affogato: what it is and how to make one';
+const description =
+  'A scoop of gelato drowned in hot espresso: the ratio, the variations, and why the dessert’s exact origin is still disputed.';
+const CHECKED = '2026-12-13';
+const esp = METHOD_BY_ID.espresso;
+
+const S = {
+  merriamWebster: {
+    label: 'Merriam-Webster, “affogato”',
+    url: 'https://www.merriam-webster.com/dictionary/affogato',
+  },
+  sprudge: {
+    label: 'Sprudge, “What Is An Affogato?”',
+    url: 'https://sprudge.com/what-is-an-affogato-177023.html',
+  },
+};
+
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const caffeineLive = isLive('/caffeine-calculator/');
+
+const faq = [
+  {
+    q: 'How much espresso goes on an affogato?',
+    a: `A single shot (roughly 1–1.5 fl oz, a 1:${esp.ratio.default} espresso by our own numbers) over one scoop of gelato is the standard serving; a double shot over two scoops scales the same ratio up rather than changing it.`,
+  },
+  {
+    q: 'Does affogato have to use gelato specifically?',
+    a: 'Traditionally yes, and specifically a plain vanilla or fior di latte (“flower of milk”) base, since the point is a flavour that complements espresso rather than competing with it. Good-quality vanilla ice cream works as a substitute if gelato is not available; the texture is slightly different, since gelato is churned with less air and served less cold, but the drink is still recognisably an affogato.',
+  },
+  {
+    q: 'What is an affogato corretto?',
+    a: 'A “corrected” affogato with a shot of liqueur added alongside the espresso, traditionally grappa or amaretto, though Baileys and other coffee-friendly liqueurs are common substitutes outside Italy.',
+  },
+  {
+    q: 'Can I make an affogato with decaf?',
+    a: 'Yes. Decaf espresso drowns the gelato exactly the same way; the only difference is the caffeine content of the finished dessert, not the method or ratio.',
+  },
+  {
+    q: 'Is affogato a drink or a dessert?',
+    a: 'Both, depending on where it is served. Italian cafés and restaurants generally treat it as a dessert, served in a bowl or glass with a spoon; some cafés outside Italy list it among coffee drinks instead. The preparation does not change either way.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.affogato}
+  eyebrow="Coffee drinks"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="A scoop of gelato in a glass with espresso poured over it" />
+  <p>
+    Affogato al caffè, usually shortened to affogato, is a two-ingredient Italian dessert: a scoop of
+    gelato or ice cream with hot espresso poured directly over it. The name means “drowned” in
+    Italian, describing what happens to the gelato when the espresso hits it.
+  </p>
+
+  <h2>The classic recipe</h2>
+  <p>
+    One scoop of plain vanilla gelato or fior di latte, in a small glass or bowl. One shot of hot
+    espresso, poured directly over the gelato just before serving.{' '}
+    {ratioLive ? (
+      <>Our <a href="/coffee-ratio-calculator/?method=espresso">ratio calculator’s espresso setting</a> works out dose and yield if you want to pull a specific shot size.</>
+    ) : (
+      `A standard single shot is 1–1.5 fl oz, roughly a 1:${esp.ratio.default} ratio by dose.`
+    )}{' '}
+    Serve immediately: the whole point is the contrast between the hot espresso and the cold,
+    melting gelato, which starts fading within a minute or two.
+  </p>
+
+  <h2>Where the name comes from, and what’s actually known about its history</h2>
+  <p>
+    The word itself is settled: <a href={S.merriamWebster.url}>{S.merriamWebster.label}</a> dates the
+    term’s entry into English dictionaries to 1992, well after it had already spread through Italian
+    cafés. What is not settled is when and where the dessert itself was first made.{' '}
+    <a href={S.sprudge.url}>{S.sprudge.label}</a> and most other coffee trade sources describe the
+    affogato’s exact origin as unknown, generally placing its rise in popularity in Italy sometime in
+    the mid-20th century, alongside the industrialisation of ice cream production that made gelato
+    more widely available in cafés. Beyond that, sources do not agree on a specific city, café or
+    decade, and most coffee writers treat the dessert's precise origin as genuinely unrecorded rather
+    than quietly settled.
+  </p>
+
+  <h2>Variations worth knowing</h2>
+  <p>
+    <strong>Affogato corretto</strong> adds a shot of liqueur, traditionally grappa, alongside the
+    espresso. <strong>Flavour swaps</strong> use hazelnut, chocolate or coffee gelato in place of
+    vanilla, though this moves further from the classic contrast the dessert is built on. A{' '}
+    <strong>double affogato</strong> simply scales the ratio up: two scoops, a double shot.
+  </p>
+
+  {caffeineLive && (
+    <p>
+      A single-shot affogato carries roughly the caffeine of one espresso shot, somewhat lower than a
+      full cup of brewed coffee by volume; our <a href="/caffeine-calculator/">caffeine calculator</a> works
+      out an exact figure for your own shot size and gelato brand if it includes any coffee flavouring.
+    </p>
+  )}
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.merriamWebster, note: 'the word’s 1992 entry into English dictionaries' },
+      { ...S.sprudge, note: 'the dessert’s disputed, undocumented origin' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
