@@ -134,3 +134,6 @@ Save each generated image as `{id}.png` (e.g. `1zpresso-jx-pro.png`) into `src/a
 - Keep the camera angle, line weight and stroke color identical across every render (reuse your original JX-Pro image's settings/seed in Bing if it supports that, or just keep the prompt suffix byte-identical).
 - Generate a few at a time and spot-check they read at small size (the site will likely show these around 32–48px as list thumbnails before a detail-page larger version) — simplify any icon that gets muddy that small (drop secondary details like the digital display dot or portafilter fork first).
 - If/when new grinders are added under the standing addition rule in the doc, add their prompt here using the matching category template above, then generate + drop the PNG in using the same `{id}.png` convention — no code change needed.
+
+**eureka-mignon-libra**
+> Minimalist flat vector UI product icon of a slim tall hopper electric espresso grinder, a straight rectangular body topped with a small conical bean hopper, a front stepless micrometric adjustment ring, a small built-in scale display panel at the base, and a short spout over a portafilter fork.

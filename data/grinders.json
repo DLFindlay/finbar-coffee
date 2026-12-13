@@ -1016,5 +1016,28 @@
       "dual-burr",
       "home-barista"
     ]
+  },
+  {
+    "id": "eureka-mignon-libra",
+    "brand": "Eureka",
+    "model": "Mignon Libra",
+    "category": "hopper-electric",
+    "burr_type": "flat",
+    "burr_size_mm": 55,
+    "adjustment_type": "stepless",
+    "step_note": "Stepless micrometric adjustment ring, same mechanism as the Mignon Specialita, plus a hands-free adjustable fork and a built-in gravimetric scale that stops the grind at a target weight",
+    "espresso_um": [
+      200,
+      380
+    ],
+    "filter_um": null,
+    "coarse_um": null,
+    "price_usd": 799,
+    "price_currency": "USD",
+    "price_checked": "2026-12-13",
+    "best_for": [
+      "espresso",
+      "home-cafe"
+    ]
   }
 ]

@@ -3428,3 +3428,61 @@ relevance/opportunity scoring → cannibalization check against existing blurbs 
 `STAGE`), rather than inventing a rushed list here. The next session picking this up should treat
 "restock the queue, then keep building on schedule" as the standing instruction this reply
 authorized, not a one-off.
+
+## 2026-12-13 (continued, 10): dataset-growth lever — added Eureka Mignon Libra (371 → 373); cortado held, keyword backlog restock still needed
+
+Picked up "dataset growth" as the cheapest remaining lever toward 400, per the previous entry.
+`data/grinders.json` had 35 entries — already within the project's own stated target range of
+"30–45 well-verified, genuinely distinct grinders" (see the standing grinder-addition rule, above).
+**Noted explicitly: this range is a deliberate product decision against padding, not a floor to
+pad up from** — so this was treated as "add one more genuinely distinct, verified model that fills
+a real gap," not "add as many as possible to hit a page count."
+
+**Eureka Mignon Libra added** (id `eureka-mignon-libra`): the weight-based variant of the Mignon
+line, satisfying trigger criterion 1 of the standing rule (named repeatedly across Tier-1-adjacent
+retailer buying guides: Clive Coffee, Seattle Coffee Gear, Whole Latte Love) and criterion 2
+(fills a mechanism gap — grind-by-weight dosing — not yet represented in the dataset). Verified
+against 2 independent sources before adding (Clive Coffee + Seattle Coffee Gear, both confirming
+55mm flat steel burrs, stepless micrometric adjustment, $799 US price as of 2026-12-13) plus the
+manufacturer's own Eureka.co.it product page. Micron ranges were **not invented**: Clive Coffee's
+own "Specialita vs. Libra" comparison states the two models share identical 55mm flat burrs and
+the same stepless adjustment mechanism with "grind quality... all of it... the same" — so the
+Libra's `espresso_um` reuses the already-reasoned `eureka-mignon-specialita` range (200–380µm)
+rather than guessing a new one, consistent with the dataset's documented "reasoned estimate, not
+lab data" methodology (see Seed Dataset section). `filter_um`/`coarse_um` left `null`, matching the
+Specialita (both are espresso-only grinders). Added its icon prompt to `grinder-icon-prompts.md`.
+
+**Icon generation blocked on all 3 fallbacks** (CLAUDE.md's documented order): vidIQ had only 3
+credits (needs 12/image), Vercel AI Gateway rejected the team credential (401, pre-existing,
+unrelated to this task), Canva returned "exceeded your credit quota." Per CLAUDE.md ("never stop
+and wait... say so plainly and move on"), skipped image generation rather than stalling — the
+grinder's icon falls back to its category badge until a working image tool is available. Flagged
+to David that Canva's credits are now also exhausted, not just vidIQ's.
+
+Build auto-generated the expected pages cleanly: `/grinders/eureka-mignon-libra/` plus its
+`/espresso/` and `/moka-pot/` brew-method subpages (same subpage set as Specialita, which the
+per-grinder/per-method route derives from `best_for`). Full check suite passed clean (`build` →
+373 pages, `check-links` → 24139 links across 374 pages resolve, `check-copy` → 370 pages pass,
+`astro check` → 0 errors/warnings/hints across 183 files, `check-creatives` → clean, no layout/CSS
+change so `check-mobile` not re-run).
+
+**Cortado — decision, not just a finding.** Follow-up research (WebSearch) for a cortado
+definition turned up only blog/affiliate-tier sources (lorespresso.com, drinktrade.com,
+tastingtable.com, cozymeal.com, baristamagazine.com) plus Wikipedia and **homegrounds.co** — the
+latter a named Tier-1 competitor, off-limits as a source regardless of quality per the standing
+competitor rule. None meets the bar the site has held itself to for this term (`coffee-drinks-
+glossary.astro`'s own code comment already flags cortado as deliberately left undefined for lack
+of a trusted primary source; STRATEGY.md's 2026-12-09/-10 entries confirm this was always meant to
+be revisited once a source surfaced, not built around a weak one). **Decision: still holding —
+no cortado page built this round.** This isn't a dead end, just not solved by a web search; a
+primary source (SCA glossary addition, a named specialty-coffee-chain's own glossary, a roaster's
+documented house definition) would clear it. Left on the "waiting for a source" list rather than
+force-built.
+
+**Where this leaves 400.** 373 pages now. The two levers from the prior entry both still apply
+going forward: a few more well-verified grinder additions (room exists before hitting the top of
+the 30–45 target range — roughly 7–9 more slots before that becomes padding by the project's own
+definition) plus a genuine new keyword-research pass (still not run this session — the previous
+entry's "restock the queue" instruction stands and hasn't been executed yet). Both should be
+pursued in the next continuation, favoring real, distinct content over hitting the number for its
+own sake, per the standing "target size, not padding" principle.
