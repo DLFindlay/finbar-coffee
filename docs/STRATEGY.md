@@ -2717,3 +2717,28 @@ brand query (already on Google, as expected for a verified property).
 
 **No 3+ consecutive flat-zero runs yet** (this is run 1), so the step-6 "likely needs backlinks, not
 more requests" flag doesn't apply yet — noting for future runs to track.
+
+## 2026-12-13: Bing URL Submission tool + Yandex Webmaster added to monthly review
+
+Per David's ask, the "Finbar Coffee: monthly Semrush, Ahrefs & Bing review" scheduled task was
+widened to also cover Bing's direct URL-submission tool
+(`bing.com/webmasters/submiturl?siteUrl=https://finbarcoffee.com/`) and Yandex Webmaster each
+month, and both were actioned once immediately rather than waiting for next month's run:
+
+**Bing URL Submission:** quota was 100/100 for the day; submitted the homepage
+(`https://finbarcoffee.com/`) to confirm the flow still works. Checked the Home dashboard's "Top
+Recommendations" — empty, nothing currently flagged. Full backlog-vs-sitemap submission sweep
+stays a monthly-run job (see the existing URL Submission section above).
+
+**Yandex Webmaster — new account and site verification:** no Yandex account existed for this site.
+Created one under **hello@finbarcoffee.com** (never David's personal name or email, per his
+explicit instruction — this applies to every future run of this check too). Verified site
+ownership via the HTML-file method: added `public/yandex_73256c0448c4a88a.html`
+(commit `64be052`), confirmed it live on the deployed site, then clicked Verify in Yandex —
+`hello@finbarcoffee.com` now shows as **Owner**, verified 2026-12-13. Checked Site diagnostics
+("No issues found"), Indexing → Searchable pages (nothing yet — expected for a same-day
+verification, no crawl history), and the Sitemap-files tool (currently read-only site-wide due to
+a Yandex-side incident, "Working to get everything working again" — not specific to this site; the
+crawler still reads sitemaps via `robots.txt` as usual, and `robots.txt` already declares
+`Sitemap: https://finbarcoffee.com/sitemap-index.xml`, so nothing further needed there). Nothing
+actionable found on either tool this run beyond the one-time setup above.
