@@ -90,6 +90,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'drip',
+    icon: '/images/icons/brew-methods/drip-machine.svg',
     name: 'Automatic drip machine',
     band: 'filter',
     grindLabel: 'Medium',
@@ -116,6 +117,7 @@ export const BREW_METHODS: BrewMethod[] = [
   },
   {
     id: 'cold-brew',
+    icon: '/images/icons/brew-methods/cold-brew.svg',
     name: 'Cold brew (concentrate)',
     band: 'coarse',
     grindLabel: 'Extra coarse',

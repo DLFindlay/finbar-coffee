@@ -1,11 +1,13 @@
 ---
 import { STAGE, isLive } from '../../lib/pages';
 import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import DiagramFigure from '../../components/DiagramFigure.astro';
 import WaterHardnessMap from '../../components/WaterHardnessMap.astro';
 import { STATE_HARDNESS, HARDNESS_BANDS, HARDNESS_SOURCE } from '../../lib/water-hardness';
 import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/water-hardness-by-state-hero.jpg';
 
 const title = 'Water hardness by US state, and what it does to your coffee';
 const description =
@@ -41,6 +43,7 @@ const faq = [
   author="finbar"
   schema={[faqSchema(faq)]}
 >
+  <ArticleHero src={heroImage} alt="Water being poured into a clear glass" />
   <p>
     Water hardness, the amount of dissolved calcium and magnesium in your tap water, affects both
     how coffee extracts and how much scale builds up inside a kettle or espresso machine over time.

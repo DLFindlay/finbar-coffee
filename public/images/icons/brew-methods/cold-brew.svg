@@ -1,0 +1,12 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="58" fill="#F4EDE1"/>
+  <g fill="none" stroke="#2B1B14" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- mason jar body -->
+    <path d="M42 36 L78 36 L74 96 Q74 102 68 102 L52 102 Q46 102 46 96 Z"/>
+    <!-- lid -->
+    <rect x="44" y="24" width="32" height="12" rx="2"/>
+    <!-- ice cubes -->
+    <rect x="52" y="58" width="12" height="12" rx="1"/>
+    <rect x="58" y="76" width="12" height="12" rx="1"/>
+  </g>
+</svg>

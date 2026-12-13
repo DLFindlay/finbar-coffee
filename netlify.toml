@@ -74,3 +74,9 @@
   from = "/grinder-comparison"
   to = "/grinders/"
   status = 301
+
+# Page removed 2026-12-13 (David's ask); redirect any existing links/indexed URLs home.
+[[redirects]]
+  from = "/changelog/"
+  to = "/"
+  status = 301

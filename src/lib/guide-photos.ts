@@ -32,6 +32,7 @@ import coffeeEquipmentTermsHero from '../assets/stock/articles/coffee-equipment-
 import steppedVsSteplessGrindersHero from '../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg';
 import singleDoseVsHopperGrindersHero from '../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg';
 import grindSizeIsTheRecipeHero from '../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
+import waterHardnessByStateHero from '../assets/stock/articles/water-hardness-by-state-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -80,6 +81,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/coffee-equipment-terms/': coffeeEquipmentTermsHero,
   '/guides/stepped-vs-stepless-grinders/': steppedVsSteplessGrindersHero,
   '/guides/single-dose-vs-hopper-grinders/': singleDoseVsHopperGrindersHero,
+  '/guides/water-hardness-by-state/': waterHardnessByStateHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
