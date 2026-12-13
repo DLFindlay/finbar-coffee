@@ -61,6 +61,36 @@ const people = Object.values(AUTHORS);
     is fastest because it goes straight into our review queue.
   </p>
 
+  <h2>Follow us</h2>
+  <p>New grinder data, calculators and guides, plus the odd behind-the-scenes post on how we test.</p>
+  <div class="social-links">
+    <a class="social-link" href={SITE.social.instagram} target="_blank" rel="noopener noreferrer me" aria-label="Finbar Coffee on Instagram">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle>
+      </svg>
+      <span>Instagram</span>
+    </a>
+    <a class="social-link" href={SITE.social.pinterest} target="_blank" rel="noopener noreferrer me" aria-label="Finbar Coffee on Pinterest">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"></circle>
+        <path d="M9.5 19c.8-3 1.6-6.3 2.1-8.6a2.4 2.4 0 1 1 2.6 2c-1 0-1.8-.5-2-1.4M13.9 11.3c.3 1.5-.6 3-2.1 3" stroke-linecap="round"></path>
+      </svg>
+      <span>Pinterest</span>
+    </a>
+    <a class="social-link" href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer me" aria-label="Finbar Coffee on LinkedIn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <line x1="7.5" y1="10" x2="7.5" y2="17"></line>
+        <circle cx="7.5" cy="6.8" r="0.9" fill="currentColor" stroke="none"></circle>
+        <path d="M11.5 17v-4.2c0-1.6 1-2.5 2.3-2.5 1.2 0 2 .8 2 2.4V17" stroke-linecap="round"></path>
+        <line x1="11.5" y1="10" x2="11.5" y2="17"></line>
+      </svg>
+      <span>LinkedIn</span>
+    </a>
+  </div>
+
   <h2>Featured on</h2>
   <div class="badges">
     <a class="badge-link" href="https://findly.tools/finbar-coffee?utm_source=finbar-coffee" target="_blank" rel="noopener noreferrer">
@@ -91,5 +121,29 @@ const people = Object.values(AUTHORS);
   }
   .badge-link:hover {
     opacity: 1;
+  }
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--espresso);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .social-link:hover {
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+  }
+  .social-link svg {
+    flex-shrink: 0;
   }
 </style>

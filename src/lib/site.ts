@@ -6,6 +6,11 @@ export const SITE = {
   url: resolveSiteUrl(import.meta.env.PUBLIC_SITE_URL),
   email: 'hello@finbarcoffee.com',
   buyMeACoffee: 'https://buymeacoffee.com/finbarcoffee',
+  social: {
+    instagram: 'https://www.instagram.com/finbarcoffeeco/',
+    linkedin: 'https://www.linkedin.com/company/finbar-coffee/',
+    pinterest: 'https://www.pinterest.com/FinbarCoffeeCo/',
+  },
   description:
     'Grinder reviews and comparisons, a grind size chart and a coffee-to-water ratio calculator built on a dated, audited dataset.',
 };

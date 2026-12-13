@@ -32,10 +32,6 @@ const S = {
     label: 'Barista Magazine, “Three Unique Drinks: Mazagran, Café de Olla and Einspänner”',
     url: 'https://baristamagazine.com/three-unique-drinks-mazagran-cafe-de-olla-and-einspanner',
   },
-  shakeratoWiki: {
-    label: 'Wikipedia, “Caffè shakerato”',
-    url: 'https://en.wikipedia.org/wiki/Caff%C3%A8_shakerato',
-  },
   baristaShakerato: {
     label: 'Barista Magazine, “Misunderstood Coffee Drinks: The Shakerato”',
     url: 'https://baristamagazine.com/misunderstood-coffee-drinks-the-shakerato',
@@ -74,7 +70,7 @@ const faq = [
   },
   {
     q: 'What is a caffè shakerato?',
-    a: 'Espresso shaken with ice and simple syrup until it forms a frothy head, then strained into a glass. Wikipedia’s sourced entry dates the term in Italian print to 1966, and Barista Magazine notes the drink’s precise origin story is otherwise unknown, despite several competing local claims.',
+    a: 'Espresso shaken with ice and simple syrup until it forms a frothy head, then strained into a glass. Barista Magazine notes the drink’s precise origin story is otherwise unknown, despite several competing local claims.',
   },
   {
     q: 'What is a breve, and is it an Italian drink?',
@@ -143,10 +139,9 @@ const faq = [
   <h2 id="shakerato">Caffè shakerato</h2>
   <p>
     Espresso, shaken hard with ice and simple syrup in a cocktail shaker until it builds a frothy head, then strained
-    into a chilled glass. <a href={S.shakeratoWiki.url}>Wikipedia’s sourced entry</a> notes the Italian term
-    “shakerato” first appeared in print in 1966. <a href={S.baristaShakerato.url}>Barista Magazine</a> reports that
-    the drink’s precise origin is genuinely unknown: several people in Italy claim credit for inventing it, but
-    there’s no single verified account, and that it’s especially popular through the Italian summer.
+    into a chilled glass. <a href={S.baristaShakerato.url}>Barista Magazine</a> reports that the drink’s precise
+    origin is genuinely unknown: several people in Italy claim credit for inventing it, but there’s no single
+    verified account, and that it’s especially popular through the Italian summer.
   </p>
 
   <h2 id="breve">Breve (café breve)</h2>
@@ -180,7 +175,6 @@ const faq = [
       { ...S.britannica, note: 'café cubano ingredients, espumita, the colada' },
       { ...S.gastroObscura, note: 'kaffeost tradition and the Sami people' },
       { ...S.baristaMazagran, note: 'mazagran’s origin in French Algeria and its path to Portugal' },
-      { ...S.shakeratoWiki, note: 'the 1966 first print use of “shakerato”' },
       { ...S.baristaShakerato, note: 'shakerato’s unverified origin story' },
       { ...S.breveBreville, note: 'breve’s American (not Italian) origin and half-and-half definition' },
       { ...S.sprudgeRedEye, note: 'red eye/black eye/dead eye shot counts' },
