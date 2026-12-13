@@ -2926,3 +2926,47 @@ seeing similar flags on these same pages (or ones like them) can treat that as e
 regression to chase — the check is still worth running for genuinely new pages, where a density
 spike is more likely to mean real citation-stacking or domain reuse rather than one buy-link per
 item.
+
+## 2026-12-13 (continued): calculator-stack gap check, extraction yield / TDS calculator shipped (commit `1126bb9`)
+
+**David's ask:** review other sites for calculators missing from our stack and build any gaps now.
+
+**Checked against:** BaristaLife.co's own tools page (`baristalife.co/pages/tools`), Barista Hustle's
+strength/dilution and extraction calculators, and a few smaller sites (completehomebarista.com,
+a dev.to "10 free coffee tools" roundup) surfaced in the same search. Cross-checked the findings
+against this doc's own prior gap-check passes (2026-12-09 HCG parity pass, the same-day "gap check
+against competitors beyond HCG" pass, and the 2026-12-09 Coffee Chronicler pass) before concluding
+anything was new, since several calculator ideas were already reserved or already shipped:
+- A hard-water/mineral calculator is **already covered** — `descaleGenerator` (shipped as
+  `/descale-schedule-generator/`) is explicitly "an interactive version of existing water-hardness.ts
+  dataset," the same thing BaristaLife's hard-water calculator does.
+- Machine-match quizzes, gift finders, moka ratio tools, caffeine-curfew math and an espresso
+  symptom-picker are all **already shipped** (`grinder-quiz`, `coffee-gift-finder`,
+  `moka-pot-ratio-calculator`, `caffeine-curfew-calculator`, `espresso-troubleshooter`) from earlier
+  gap-check passes.
+- A coffee-calorie calculator (seen on the dev.to roundup) is a genuinely different gap
+  (nutrition/diet angle) but lower priority than the pick below and not something we have a sourced
+  dataset for yet — **not built this pass**, worth a future look once a real source (USDA
+  FoodData Central or similar) is checked.
+
+**The one clear, high-value gap: an extraction yield / TDS calculator.** Both BaristaLife.co and
+Barista Hustle run one (refractometer TDS → extraction yield, graded against a target range), and we
+had nothing equivalent, despite this same session citing the SCA Golden Cup Standard's 18–22%
+extraction-yield / 1.15–1.35% TDS figures across three articles (`dial-in-espresso`,
+`espresso-troubleshooting`, `pour-over-troubleshooting`) just beforehand. Zero new research needed —
+pure arithmetic over numbers already sourced this session.
+
+**Built and shipped same-day:** `/extraction-yield-calculator/` — `ExtractionYieldCalculator.svelte`
+takes dose, beverage weight and a TDS reading and returns extraction yield, brew ratio, and a verdict
+against the Golden Cup Standard (strength is only graded against the 1.15–1.35% band when the ratio
+looks like filter coffee, i.e. 1:8 or leaner, since espresso's own TDS targets run much higher and
+grading it against the filter-coffee band would be misleading). Four recipe presets (espresso,
+pour-over, batch drip, French press), state kept in the URL like the site's other calculators, a
+sourced Pexels hero (coffee weighed on a digital scale), and cross-links added from the three
+extraction-yield articles named above, since they already explain the concept in prose and now have
+somewhere to send a reader who owns a refractometer. Registered in `STAGE`/`PAGES` with today's date
+so it's live immediately, not staged into the future like the content-supply queue.
+
+**Full check suite passed** (build, check-links, check-copy, astro check, check-mobile,
+check-creatives) and the Netlify deploy was confirmed `ready` against the pushed commit before this
+entry was written.
