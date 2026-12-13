@@ -38,6 +38,7 @@ import lowAcidCoffeeHero from '../assets/stock/articles/low-acid-coffee-hero.jpg
 import affogatoHero from '../assets/stock/articles/affogato-hero.jpg';
 import bestCoffeeForMokaPotHero from '../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
 import frothMilkWithoutAFrotherHero from '../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
+import cafeAuLaitHero from '../assets/stock/articles/cafe-au-lait-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -92,6 +93,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/affogato/': affogatoHero,
   '/guides/best-coffee-for-moka-pot/': bestCoffeeForMokaPotHero,
   '/guides/froth-milk-without-a-frother/': frothMilkWithoutAFrotherHero,
+  '/guides/cafe-au-lait/': cafeAuLaitHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */

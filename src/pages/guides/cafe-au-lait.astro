@@ -1,0 +1,137 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/cafe-au-lait-hero.jpg';
+
+const title = 'Café au lait: what it actually is';
+const description =
+  'Café au lait is brewed coffee and steamed milk in roughly equal parts, no espresso and no foam cap. Merriam-Webster’s definition, NESCAFÉ’s own glossary, and the New Orleans chicory tradition, from named sources.';
+const CHECKED = '2026-12-13';
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+const lesserKnownLive = isLive('/guides/lesser-known-coffee-drinks/');
+
+const S = {
+  merriam: {
+    label: 'Merriam-Webster, "café au lait"',
+    url: 'https://www.merriam-webster.com/dictionary/caf%C3%A9%20au%20lait',
+  },
+  nescafe: {
+    label: 'NESCAFÉ, "What Is Café Au Lait?"',
+    url: 'https://www.nescafe.com/coffee-culture/knowledge/cafe-au-lait',
+  },
+  cafeDuMonde: {
+    label: 'Café Du Monde, "Our Coffee"',
+    url: 'https://www.cafedumonde.com/coffee',
+  },
+  smithsonian: {
+    label: 'Smithsonian Magazine, "Why a Chicory Coffee Mix Became a New Orleans Signature"',
+    url: 'https://www.smithsonianmag.com/arts-culture/chicory-coffee-mix-new-orleans-made-own-comes-180949950/',
+  },
+};
+
+const faq = [
+  {
+    q: 'What is café au lait?',
+    a: `${S.merriam.label.split(',')[0]} defines it simply as "coffee with usually hot milk in about equal parts," a sense recorded in English since 1763. ${S.nescafe.label.split(',')[0]}'s own description matches: brewed coffee and steamed milk, close to 1:1, with little or no foam.`,
+  },
+  {
+    q: 'Is café au lait the same as a latte?',
+    a: "No. A latte starts from espresso with a much higher share of milk and a thin foam cap on top. Café au lait starts from drip or French-press coffee, not espresso, and keeps the coffee and milk closer to even with no foam deliberately added.",
+  },
+  {
+    q: 'What kind of coffee is used for café au lait?',
+    a: "Brewed coffee, not espresso. NESCAFÉ's own glossary describes it as built from drip or French-press coffee, then combined with steamed milk, which is also what separates it from an espresso-based drink like a latte or flat white.",
+  },
+  {
+    q: 'Why is café au lait associated with New Orleans?',
+    a: `Partly tradition, partly history. ${S.smithsonian.label.split(',')[0]} reports that Union naval blockades cut off the city's coffee supply during the Civil War, so residents stretched it with chicory root. ${S.cafeDuMonde.label.split(',')[0]} describes its own coffee as served "au lait, mixed half and half with hot milk," chicory included.`,
+  },
+  {
+    q: 'Does café au lait always have chicory in it?',
+    a: "Not inherently; chicory is a New Orleans-specific tradition layered onto the drink, not part of the base definition. Plenty of café au lait elsewhere is just brewed coffee and steamed milk, no chicory involved.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.cafeAuLaitGlossary}
+  eyebrow="Coffee drinks"
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Milk being poured into a cup of light, creamy coffee" />
+
+  <div class="summary">
+    <p>
+      Café au lait doesn't have an official certifying body the way cappuccino does, since it's a
+      French term for an everyday preparation rather than a protected standard, so here's what the
+      named sources we could actually find say it is, plus where its New Orleans association
+      comes from.
+    </p>
+  </div>
+
+  <h2>Coffee and milk, roughly equal parts</h2>
+  <p>
+    {S.merriam.label.split(',')[0]} defines café au lait as "coffee with usually hot milk in about
+    equal parts"
+    (<a href={S.merriam.url} target="_blank" rel="noopener noreferrer">{S.merriam.label}</a>), a
+    sense recorded in English since 1763. {S.nescafe.label.split(',')[0]}'s own description
+    matches: brewed coffee, traditionally French press or drip rather than espresso, combined with
+    steamed milk in close to a 1:1 ratio, with little or no foam deliberately added on top
+    (<a href={S.nescafe.url} target="_blank" rel="noopener noreferrer">{S.nescafe.label}</a>). The
+    name is simply French for "coffee with milk."
+  </p>
+  <p>
+    That even split, the brewed-coffee base, and the absence of foam are what separate it from a
+    latte: a latte starts from espresso and uses a much higher proportion of milk with a thin foam
+    cap, where café au lait keeps the coffee and milk closer to even, skips the foam, and never
+    starts from espresso in the first place.
+  </p>
+
+  <h2>Why New Orleans and chicory come up</h2>
+  <p>
+    Café au lait is closely associated with New Orleans, traditionally served with chicory root
+    blended into the coffee itself. {S.smithsonian.label.split(',')[0]} traces one well-known
+    explanation to the Civil War: Union naval blockades cut off the city's coffee supply, so
+    residents stretched what they had with chicory, which was already in use as a coffee additive
+    in parts of Europe decades earlier
+    (<a href={S.smithsonian.url} target="_blank" rel="noopener noreferrer">{S.smithsonian.label}</a>).
+    {S.cafeDuMonde.label.split(',')[0]}, the New Orleans institution most associated with the
+    drink, describes its own coffee as "traditionally served Au Lait, mixed half and half with hot
+    milk"
+    (<a href={S.cafeDuMonde.url} target="_blank" rel="noopener noreferrer">{S.cafeDuMonde.label}</a>),
+    chicory included. The chicory is a New Orleans tradition layered on top of the drink, though,
+    not part of café au lait's base definition; plenty of café au lait made elsewhere has none.
+  </p>
+
+  <p>
+    {glossaryLive ? (
+      <>For espresso, cappuccino, flat white and the rest of the drinks we've found certified or
+      named definitions for, see our{' '}
+      <a href="/guides/coffee-drinks-glossary/">full coffee drinks glossary</a>.</>
+    ) : (
+      <>For espresso, cappuccino, flat white and the rest of the drinks we've found certified or
+      named definitions for, see our full coffee drinks glossary.</>
+    )}
+    {lesserKnownLive && (
+      <>{' '}If it's a breve you're after, our{' '}
+      <a href="/guides/lesser-known-coffee-drinks/">lesser-known coffee drinks guide</a> covers it,
+      sourced from Breville's own explainer.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.merriam, note: 'the dictionary definition of café au lait, "about equal parts" coffee and hot milk' },
+      { ...S.nescafe, note: 'a named commercial brand’s own description of how café au lait is made' },
+      { ...S.cafeDuMonde, note: 'the New Orleans institution’s own description of its signature coffee and chicory preparation' },
+      { ...S.smithsonian, note: 'the Civil War blockade account of why New Orleans coffee was cut with chicory' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

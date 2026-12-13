@@ -151,9 +151,13 @@ export const STAGE = {
 
   // Semrush keyword-gap pass vs honestcoffeeguide.com (2026-12-12, see STRATEGY.md decision log of
   // the same date). Reserved ahead of each page's own build, same pattern as the passes above.
-  breveAuLaitGlossary: '2027-05-09', // keyword-gap: Breve and café au lait aren't defined anywhere on site yet (combined Semrush volume ~95k across variants, KD mostly 13-36 despite HCG only ranking #8-21 for most of them — a real, beatable gap, not a vanity head term); extends coffee-drinks-glossary, needs a real source check, same sourcing bar as drinksGlossary/americanoVsLongBlackVsRedEye
+  cafeAuLaitGlossary: '2027-01-12', // keyword-gap, narrowed 2026-12-13 from the original "breveAuLaitGlossary" reservation: that pass assumed breve wasn't defined anywhere on site, but it already is (see coffeeDrinkVariants/lesser-known-coffee-drinks.astro, sourced to Breville's own blog, built in an earlier session) — publishing a second breve definition would have been pure cannibalization against a page already in the codebase. Café au lait itself is genuinely uncovered (not in that page, not in coffee-drinks-glossary), so this reservation now covers café au lait alone. Built 2026-12-13 as its own standalone page (/guides/cafe-au-lait/, same pattern milkDrinkDifference turned out to follow despite its own "extends" wording), not an edit to coffee-drinks-glossary.astro itself, and moved up from its 2027-05-09 placeholder since the content was ready. Sourced via Merriam-Webster/NESCAFÉ/Café Du Monde/Smithsonian Magazine.
   ratioByBrewMethod: '2027-01-16', // keyword-gap: method-specific ratio long-tails (pour-over/french-press/drip ratio + "how much coffee per cup" variants, combined ~40k volume, KD22-39) aren't individually title-targeted by the existing generic coffee-to-water-ratio guide; zero new research, built from brew-methods.ts data already on site plus pre-filled calculator links per method. Built 2026-12-13, moved up from its 2027-05-13 placeholder reservation since the content was ready.
-  zernoZ1Grinder: '2027-05-16', // keyword-gap: Zerno Z1 (2,900 vol, KD 8 — unusually low for the volume) isn't in grinders.json yet; needs real specs sourced (burr size/type, price, espresso/filter/coarse micron ranges) before adding, same rigor as every other grinders.json entry — NOT zero-research like the ratio/stepped-vs-stepless entries above
+  // zernoZ1Grinder reservation removed 2026-12-13: the Zerno Z1 was added to grinders.json earlier
+  // the same day (see STRATEGY.md's "continued, 3" and "continued, 7" entries) with fully sourced
+  // specs, and /grinders/zerno-z1/ builds automatically and unconditionally from getStaticPaths()
+  // in src/pages/grinders/[id].astro — grinder pages have no STAGE gate, so there was never a page
+  // for this key to reserve a slot for. Nothing else referenced it (grepped src/ and docs/).
 
   // Reddit "coffee grinder" keyword-alert triage (2026-12-11, see STRATEGY.md decision log of the
   // same date). Every date from 12-11 through 12-24 was already claimed by other sessions' work by
@@ -974,6 +978,17 @@ export const PAGES: PageMeta[] = [
     related: ['/guides/coffee-drinks-glossary/', '/guides/what-is-espresso/', '/guides/froth-milk-without-a-frother/'],
   },
   {
+    path: '/guides/cafe-au-lait/',
+    title: 'Café au lait: what it actually is',
+    short: 'Café au lait',
+    section: 'guide',
+    published: STAGE.cafeAuLaitGlossary,
+    modified: STAGE.cafeAuLaitGlossary,
+    live: STAGE.cafeAuLaitGlossary,
+    blurb: 'Brewed coffee and steamed milk in about equal parts, no espresso and no foam. Merriam-Webster’s definition, NESCAFÉ’s own glossary, and the New Orleans chicory tradition.',
+    related: ['/guides/coffee-drinks-glossary/', '/guides/lesser-known-coffee-drinks/', '/guides/cappuccino-vs-macchiato-vs-latte/'],
+  },
+  {
     path: '/guides/froth-milk-without-a-frother/',
     title: 'How to froth milk without a frother',
     short: 'Froth milk without a frother',
@@ -1135,7 +1150,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.coffeeDrinkVariants,
     author: 'finbar',
     blurb: 'Café cubano, kaffeost, mazagran, shakerato, breve and the red/black/dead eye family, defined from Britannica, Barista Magazine and other named sources, with unsourced variants like the Canadiano left out.',
-    related: ['/guides/coffee-drinks-glossary/', '/caffeine-calculator/', '/guides/affogato/'],
+    related: ['/guides/coffee-drinks-glossary/', '/guides/cafe-au-lait/', '/caffeine-calculator/', '/guides/affogato/'],
   },
   {
     path: '/guides/affogato/',

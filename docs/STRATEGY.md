@@ -3299,3 +3299,67 @@ before they can be written, unlike this one.
 
 Full check suite passed clean (`build`, `check-links`, `check-copy`, `astro check`,
 `check-creatives`) before push.
+
+## 2026-12-13 (continued, 8): "Yes to all. Go." — `zernoZ1Grinder` retired, `breveAuLaitGlossary` narrowed and shipped as `cafeAuLaitGlossary`
+
+Two follow-ups from the 2026-12-12 Semrush gap pass, both authorized in one go.
+
+**`zernoZ1Grinder` STAGE key retired.** Its comment said the Zerno Z1 "isn't in `grinders.json`
+yet," which was stale: the grinder was added earlier the same day (continued-3/continued-7
+entries above) with full specs and `price_checked: "2026-12-13"`. Checked `getStaticPaths()` in
+`src/pages/grinders/[id].astro` and confirmed grinder pages have no STAGE gate at all — they build
+unconditionally from the dataset — so this wasn't just a stale comment, the whole reservation was
+dead weight. `ls dist/grinders/zerno-z1/` confirmed the page and every brew-method subpage were
+already built and live. Removed the key, replaced with an explanatory comment. Nothing else in
+`src/` or `docs/` referenced the key by name outside `pages.ts` itself.
+
+**`breveAuLaitGlossary` research surfaced a real cannibalization risk before anything shipped.**
+The original reservation's premise — "breve and café au lait aren't defined anywhere on site yet"
+— was only half true. Café au lait genuinely isn't covered anywhere. Breve already is: a full,
+sourced section in `lesser-known-coffee-drinks.astro` (the `coffeeDrinkVariants` page, built in an
+earlier session, STAGE `2027-03-22`), citing Breville's own blog ("Breve vs. Latte") for the
+American-not-Italian origin and the half-and-half definition — a better, more directly-on-topic
+commercial source than anything found in this pass's own research (TheNibble.com's espresso
+glossary, used as a fallback before this was caught). Publishing a second breve definition on a
+different page would have meant two pages competing for the same long-tail queries on this site,
+exactly the cannibalization risk CLAUDE.md's keyword-targeting rule exists to catch — caught here
+only because a `grep -n "blurb:" src/lib/pages.ts | grep -i breve` sanity check was run before
+writing the final page, not during the original 2026-12-12 Semrush pass itself. Worth flagging for
+next time: that pass should have grepped existing blurbs/content for each candidate keyword before
+reserving a STAGE key, not just checked Semrush volume and KD.
+
+Fix: renamed the reservation `breveAuLaitGlossary` → `cafeAuLaitGlossary`, narrowed to café au lait
+alone, and moved its date up from the `2027-05-09` placeholder to `2027-01-12` (an open slot, since
+the content was ready — same move as `ratioByBrewMethod` last entry). Shipped as a new standalone
+page, `/guides/cafe-au-lait/`, following the same "extends coffee-drinks-glossary" pattern that
+`milkDrinkDifference` turned out to follow (its own STAGE comment says "extends existing
+coffee-drinks-glossary entries" but it gates a fully separate page,
+`/guides/cappuccino-vs-macchiato-vs-latte/`) rather than editing the already-shipped, schema-locked
+`coffee-drinks-glossary.astro` file in place.
+
+Sourced from: Merriam-Webster's dictionary definition ("coffee with usually hot milk in about
+equal parts," recorded since 1763); NESCAFÉ's own glossary page (brewed coffee + steamed milk,
+~1:1, no foam, drip/French-press base rather than espresso — the same "a major named brand's own
+glossary page counts as a primary source" precedent as the Lavazza macchiato unblock); Café Du
+Monde's own site ("traditionally served Au Lait, mixed half and half with hot milk"); and
+Smithsonian Magazine's chicory-and-Civil-War-blockade account, which is presented plainly as fact
+by that source rather than independently re-verified here. None of these five domains
+(`merriam-webster.com` reused once already on `affogato.astro`, judged reusable as a major-authority
+reference dictionary; `nescafe.com`, `cafedumonde.com` and `smithsonianmag.com` all fresh) were
+otherwise in use or on the competitor-domain blocklist. Added reciprocal cross-links: the new page
+links to `lesser-known-coffee-drinks` for breve, and that page now links back for café au lait
+(unguarded, since its own STAGE date is well after `cafeAuLaitGlossary`'s), plus added it to that
+page's `related` array.
+
+Hero photo sourced via the standard Chrome + Pexels workflow: searched, scrolled several screens
+past the top results, downloaded a milk-pouring-into-coffee shot (Pexels, Muphulusi Nefale),
+staged it via the device bridge, and registered it in `guide-photos.ts`'s `GUIDE_HERO` map (a step
+`cappuccino-vs-macchiato-vs-latte.astro` appears to have skipped when it was built — added this
+one at creation time per that file's own stated rule). Running `npm run stock` re-encodes every
+existing stock photo in the repo (same bytes-out, different JPEG encoder pass — confirmed via
+`git diff`/md5sum that only file sizes shifted by a few KB each, no visible content change), so it
+was run once as a standalone Node/sharp snippet scoped to just the new file instead, to avoid
+committing ~80 unrelated image diffs.
+
+Full check suite passed clean (`build`, `check-links`, `check-copy`, `astro check`,
+`check-creatives`) before push.
