@@ -3206,3 +3206,59 @@ Generated cleanly on the retry (prompt unchanged from the earlier logged attempt
 staged and converted to `src/assets/grinders/helor-101.png` (1024x1024, matching the icon
 convention). All 35 grinders now have icons; none fall back to the category badge. Full
 build/check-links/check-copy/astro check/check-creatives all pass clean.
+
+## 2026-12-13 (continued, 6): 2026 best-practices research pass — site checked against current standards
+
+Researched current (2026) guidance in three areas — Core Web Vitals/page experience, AEO/AI-search
+technical signals, and affiliate-site E-E-A-T — and checked this codebase against each. Net
+result: the site is already compliant with nearly everything found; two small items were fixed,
+and a short list of genuinely new or worth-reconfirming items is below.
+
+**Core Web Vitals.** INP officially replaced FID as the third Core Web Vital in March 2024 and
+a May 2026 CrUX methodology update tightened its measurement further, so a site that passed
+comfortably a year ago can drift without any code changing. Checked against the 2026-12-12
+PageSpeed baseline already in this doc (100/100/0ms TBT on 4 of 5 sampled pages) — that baseline
+already reflects the current INP definition, so no re-run was needed today. Confirmed the
+site's own practices already match the current checklist: consent-gated, async, deferred
+GTM/AdSense loading (nothing blocks the main thread or loads before consent), self-hosted fonts
+with `font-display: swap` and preloaded woff2 subsets, responsive `astro:assets` images with
+explicit widths/sizes and lazy-loading, and reserved-height ad containers. Recommendation: keep
+the existing monthly PageSpeed check cadence; no action needed now.
+
+**AEO / AI-search technical signals.** Current research (Ahrefs' study of 137k domains, Google's
+own statements, several 2026 AEO guides) converges on: llms.txt is low-value — Google has said
+it doesn't use it, OpenAI documents robots.txt instead, and 97% of published llms.txt files are
+never fetched — while the things that actually drive AI citations are crawler access, structured
+data (pages with full schema markup are roughly a third more likely to be cited), direct-answer
+content leads, and question-style H2/H3s. Checked this site against that: it already has
+essentially the full high-value list — FAQPage, HowTo, Article (with author/jobTitle/bio),
+Dataset, BreadcrumbList, Organization/WebSite schema; the answer-bot/training-bot robots.txt
+split; and Q&A-style headings across the guide library. The llms.txt file is already in place
+too (`src/pages/llms.txt.ts`) — low-value per the research above, but essentially free to keep
+now that it exists, so no change there. No gaps found in this category.
+
+**Affiliate-site E-E-A-T.** 2026 guidance (post-Helpful-Content-Update) emphasises: genuine
+first-hand experience signals over generic spec restating, clear author expertise/credentials,
+`rel="sponsored"` on monetised links, and avoiding fabricated reviews/ratings. Checked: author
+bios with `jobTitle` are in the Article schema already; `AffiliateLink.astro` already sets
+`rel="sponsored nofollow noopener"` on every affiliate link; `schema.ts` deliberately omits
+Review/AggregateRating because the site has not collected real reviews (documented in a comment
+there) — exactly the "don't fabricate it" guidance the research calls out. No gaps found here
+either.
+
+**Two small items fixed this pass:**
+1. `src/lib/site-url.mjs`'s comment still said "until finbarcoffee.com is attached to the Netlify
+   site" — checked live and the custom domain has been attached and `PUBLIC_SITE_URL` is correctly
+   set in production for some time (robots.txt, llms.txt and the sitemap all already serve
+   finbarcoffee.com, verified by fetching the live files). Updated the comment so a future session
+   doesn't read it as an open task.
+2. Reddit-mentions research (logged above, continued/5) surfaced the Helor 101 dataset gap, now
+   shipped with its own icon.
+
+**Looked at and deliberately left alone:** the one raw (non-`astro:assets`) `<img>` on
+`/about/` — the AiIndex.tools featured badge — has no explicit width (only a CSS height). It's a
+hotlinked external SVG with an aspect ratio this repo doesn't control, so an exact width can't be
+set reliably; it's a single small badge on one low-traffic page, not worth the risk of a wrong
+guess. The font-swap CLS note from 2026-12-12 (0.094, already "good") is also left as previously
+decided — a site-wide font-metric-override change is a bigger risk than the metric currently
+justifies.
