@@ -2602,3 +2602,32 @@ on a few pages, rather than copying published values for a different font family
 
 Going forward, the scheduled task's own prompt has been updated to make "try to improve, not just
 flag" the default step 6, rather than only allowing a fix when one happens to be obvious.
+
+## 2026-12-13: Guest-post outreach shortlist + cinderandcup.shop content-gap analysis
+
+### Guest-post targets (backlink to drive referral traffic)
+
+Checked via Semrush Domain Overview (US db), organic traffic as of today:
+
+| Site | Organic keywords | Organic traffic/mo | Notes |
+|---|---|---|---|
+| perfectdailygrind.com | 14,384 | 23,361 | Established trade publication ("Perfect Daily Grind"), 24k+ weekly readers claimed on their own write-for-us page. Recruits "Coffee Correspondents." Best target by far — real authority and real traffic. |
+| freshcup.com | 3,262 | 4,897 | Fresh Cup Magazine, long-running US coffee trade title. Has a "Write for Us" link; moderate authority, legitimate. |
+| coffeemasterhub.com | 3,566 | 1,645 | Generic-branded guest-post site; moderate traffic, likely accepts most pitches (lower bar, lower value). |
+| brewedcoffee.net | 649 | 559 | Small, low value. |
+| coffeepodh.com | 640 | 41 | Very low value — skip. |
+| theappbarista.com | 1,305 | 76 | Very low value — skip. |
+| sundaycups.com | 1 | 0 | No real organic footprint — skip. |
+
+**Recommendation:** pitch perfectdailygrind.com first (their "Write For Us" page frames it as seeking regional/industry contributors — a piece like "What our dated-spec dataset shows about [grinder category] burr wear" fits their trade angle), then freshcup.com as a second target. Hold off on the low-authority sites unless the first two don't pan out — a link from them adds negligible referral traffic and SEO signal is secondary to actual visits per David's stated goal.
+
+### cinderandcup.shop — articles ranking for the pasted Semrush keyword set, and the Finbar angle to beat them
+
+| Keyword | Vol | Pos | Their URL | Gap / Finbar angle |
+|---|---|---|---|---|
+| coffee that is low in acid | 210 | 82 | `/best-low-acid-coffee-for-sensitive-stomachs` | Decent breadth (roast level, origin, brew method, who benefits) but zero named sources/citations — just assertions and an AI-illustration hero, and it funnels to their own "acid-free" product. Finbar angle: cite actual chlorogenic-acid/pH research (there's published literature on roast-level vs. titratable acidity), give real pH/TA numbers by roast and origin, and make the piece a guide, not a storefront. |
+| how do you make an affogato | 170 | 89 | `/how-to-make-affogato-at-home` | Low position (89), easy target. Thin recipe content. Finbar angle: tie into our existing ratio/caffeine calculators (affogato as a measured 1-2oz espresso + gelato ratio), named-source note on origin (Italian, "affogato al caffè"), a few serving variations. |
+| coffee for moka | 720 (combined w/ "best coffee for moka" 110 + "coffee beans for moka pot" 90 + others) | 34 (their best) | `/best-coffee-for-moka-pot` | This is their strongest ranking page in the batch and highest-volume keyword here — worth the most effort. We already have a moka pot cluster; gap is likely a dedicated "best coffee/grind for moka pot" page cross-linked from it, using our existing grind-size-chart data (moka needs a grind finer than drip, coarser than espresso) rather than generic bean-buying advice. |
+| how to froth milk without a frother | 480 | 66 | `/how-to-froth-milk-without-a-machine-5-methods` | Generic 5-methods listicle, no named technique sourcing or troubleshooting. Finbar angle: pair with our existing content style (named technique names — French press pump method, jar-shake method, whisk method — with milk-fat % notes, since that's what actually governs foam stability, a specific/sourced detail they don't have). |
+
+**Next step:** stage 4 new articles into `STAGE` in `src/lib/pages.ts`, staggered per the anti-batch-publishing rule, built from the angles above with real hero photos (not AI, per policy) and, where a claim cites a study, direct `<a>` links per the science-article convention. Not yet drafted — flagged here as the agreed content-gap list; drafting is the next working session's task.
