@@ -58,7 +58,10 @@ const faq = [
     <p>
       Most filter coffee lands between 1:15 and 1:17. Lower numbers are stronger. If you want one recipe to start from,
       use 1:16 and adjust by taste. Use the <a href="/coffee-ratio-calculator/">ratio calculator</a> to scale it to any
-      amount.
+      amount{isLive('/guides/coffee-ratio-by-brew-method/') && (
+        <>, or see <a href="/guides/coffee-ratio-by-brew-method/">ratio by brew method</a> for a quick figure and a
+        pre-set calculator link for your specific method</>
+      )}.
     </p>
   </div>
 

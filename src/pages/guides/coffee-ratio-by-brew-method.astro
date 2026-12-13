@@ -1,0 +1,147 @@
+---
+import { isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import RatioSpectrum from '../../components/RatioSpectrum.astro';
+import { METHOD_BY_ID, doseForOneServingG } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { STAGE } from '../../lib/pages';
+
+/**
+ * Keyword-gap page (docs/STRATEGY.md, "Semrush keyword-gap pass vs honestcoffeeguide.com",
+ * 2026-12-12): method-specific ratio long-tails ("pour over coffee ratio", "how much coffee
+ * grounds per cup", "french press coffee to water ratio", "how much coffee for 12 cups") aren't
+ * individually title-targeted anywhere on the site. /guides/coffee-to-water-ratio/ already covers
+ * the concept (what a ratio is, why sources disagree) and stays the page to link to for that; this
+ * page is the quick-reference companion -- one direct answer per method, in the method's own
+ * phrasing, with a pre-filled calculator link. Built from brew-methods.ts data already on site, no
+ * new research needed.
+ */
+
+const pour = METHOD_BY_ID['pour-over'];
+const french = METHOD_BY_ID['french-press'];
+const drip = METHOD_BY_ID['drip'];
+const aero = METHOD_BY_ID['aeropress'];
+const moka = METHOD_BY_ID['moka-pot'];
+const cold = METHOD_BY_ID['cold-brew'];
+const esp = METHOD_BY_ID['espresso'];
+
+const gramsFor12Cups = Math.round(doseForOneServingG(drip) * (drip.servings ?? 1) * (12 / (drip.servings ?? 4)));
+
+const title = 'Coffee to water ratio by brew method: how much per cup';
+const description =
+  'How much coffee per cup for pour-over, French press, drip, AeroPress, moka pot and cold brew, with the usual range for each and a calculator link pre-set to that method.';
+
+const faq = [
+  {
+    q: 'How much coffee do I use for 12 cups of drip coffee?',
+    a: `For a 12-cup drip machine (roughly a 60 fl oz carafe), start around ${gramsFor12Cups} g of coffee at drip's usual 1:${drip.ratio.default} ratio. Weigh it if you can; a “cup” marked on most drip carafes is 5–6 fl oz, not a full 8 fl oz mug, which is the most common reason a recipe copied from elsewhere tastes off.`,
+  },
+  {
+    q: 'What is the ratio for pour-over coffee?',
+    a: `Pour-over (V60, Kalita, Chemex) usually runs 1:${pour.ratio.min} to 1:${pour.ratio.max}, with 1:${pour.ratio.default} a good first try: about ${pour.defaultDoseG} g of coffee to ${pour.defaultDoseG * pour.ratio.default} g of water for one mug.`,
+  },
+  {
+    q: 'What is the coffee to water ratio for a French press?',
+    a: `French press usually runs 1:${french.ratio.min} to 1:${french.ratio.max}, with 1:${french.ratio.default} a reasonable first try: about ${french.defaultDoseG} g of coffee to ${french.defaultDoseG * french.ratio.default} g of water. Because a French press is immersion brewing, the grounds hold back roughly twice their dry weight in water, so the cup itself will be a bit less than the water you poured in.`,
+  },
+  {
+    q: 'How much coffee per cup for a moka pot?',
+    a: `A moka pot doesn't really work by ratio the way other methods do: the basket size fixes your dose, so you fill it level with grounds (no tamping) rather than weighing to a target. As a reference point, a basket that takes about ${moka.defaultDoseG} g of coffee needs its base filled with water to the pot's own fill line, which works out close to 1:${moka.ratio.default}.`,
+  },
+  {
+    q: 'Is there one correct coffee-to-water ratio for every method?',
+    a: 'No. Every method on this page has a range rather than one fixed number, because the "right" ratio is a taste call, not a law of physics; different brewer manufacturers and sources publish numbers that overlap but rarely match exactly. The figures here are starting points to adjust from, the same discipline the full ratio explainer linked above goes into.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.ratioByBrewMethod}
+  eyebrow="Brewing basics"
+  author="anya"
+  schema={[faqSchema(faq)]}
+>
+  <DiagramFigure title="Coffee to water ratio range by brew method" filename="coffee-ratio-by-method-spectrum">
+    <RatioSpectrum />
+  </DiagramFigure>
+
+  <p>
+    Each brew method below has its own usual ratio range. Jump to yours, or see the
+    <a href="/guides/coffee-to-water-ratio/">full ratio explainer</a> for what a ratio actually means and why
+    sources disagree. Every number here also opens pre-set in the <a href="/coffee-ratio-calculator/">ratio calculator</a>,
+    scaled to any amount of coffee or water.
+  </p>
+
+  <h2>How much coffee for pour-over (V60, Kalita, Chemex)?</h2>
+  <p>
+    Pour-over runs 1:{pour.ratio.min} to 1:{pour.ratio.max}, coffee to water by weight. A good first try is
+    1:{pour.ratio.default}: {pour.defaultDoseG} g of coffee to {pour.defaultDoseG * pour.ratio.default} g of water for one mug,
+    scaling up linearly for a bigger pot. {pour.note}
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${pour.id}`}>Open the calculator pre-set to pour-over →</a></p>
+
+  <h2>How much coffee for a French press?</h2>
+  <p>
+    French press runs 1:{french.ratio.min} to 1:{french.ratio.max}. 1:{french.ratio.default} is a reasonable first try:
+    {french.defaultDoseG} g of coffee to {french.defaultDoseG * french.ratio.default} g of water. {french.note} Because it's
+    immersion brewing, the spent grounds hold back roughly twice their dry weight in water, so what lands in the cup is a
+    little less than the water you started with.
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${french.id}`}>Open the calculator pre-set to French press →</a></p>
+
+  <h2>How much coffee for a drip machine, and for 12 cups?</h2>
+  <p>
+    Automatic drip runs 1:{drip.ratio.min} to 1:{drip.ratio.max}, with 1:{drip.ratio.default} typical. {drip.note} For a
+    full 12-cup pot, that works out to roughly {gramsFor12Cups} g of coffee; check your carafe's own fill line first, since
+    a machine's marked "cups" are usually 5–6 fl oz rather than a full mug.
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${drip.id}`}>Open the calculator pre-set to drip →</a></p>
+
+  <h2>How much coffee for an AeroPress?</h2>
+  <p>
+    AeroPress is forgiving on ratio, usually 1:{aero.ratio.min} to 1:{aero.ratio.max}. 1:{aero.ratio.default} is a solid
+    starting point: {aero.defaultDoseG} g of coffee to {aero.defaultDoseG * aero.ratio.default} g of water. {aero.note}
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${aero.id}`}>Open the calculator pre-set to AeroPress →</a></p>
+
+  <h2>How much coffee for a moka pot?</h2>
+  <p>
+    A moka pot is dosed by basket size rather than by weighed ratio: fill the basket level with grounds, no tamping, and
+    fill the base with water to the pot's own line. That works out close to 1:{moka.ratio.default} for most baskets.
+    {isLive('/guides/how-a-moka-pot-works/') && (
+      <> See <a href="/guides/how-a-moka-pot-works/">how a moka pot works</a> for why it doesn't scale the way a pour-over does.</>
+    )}
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${moka.id}`}>Open the calculator pre-set to moka pot →</a></p>
+
+  <h2>How much coffee for cold brew concentrate?</h2>
+  <p>
+    Cold brew concentrate is brewed much stronger than a hot method, usually 1:{cold.ratio.min} to 1:{cold.ratio.max}, since
+    it's diluted before drinking. {cold.note}
+  </p>
+  <p><a href={`/coffee-ratio-calculator/?method=${cold.id}`}>Open the calculator pre-set to cold brew →</a></p>
+
+  <h2>What about espresso?</h2>
+  <p>
+    Espresso ratios work differently from every method above: they describe dose to liquid espresso out (yield), not dose
+    to water in. A typical shot runs 1:{esp.ratio.min} to 1:{esp.ratio.max}, most often around 1:{esp.ratio.default}.
+    {isLive('/guides/dial-in-espresso/') && (
+      <> The <a href="/guides/dial-in-espresso/">dial-in-espresso guide</a> covers adjusting that ratio alongside grind and
+      time.</>
+    )}
+  </p>
+
+  <h2>Why these numbers are ranges, not one figure</h2>
+  <p>
+    Every range above is wide on purpose: a recommended ratio is a taste call from whoever published it, not a fixed
+    physical constant, so different manufacturers and guides land in different spots within (or just outside) these
+    bands. Start at the figure given for your method, then move it toward your own taste. The
+    <a href="/guides/coffee-to-water-ratio/">full ratio explainer</a> goes into why sources disagree this much and how
+    ratio and grind do two different jobs.
+  </p>
+
+  <Faq items={faq} />
+</Article>

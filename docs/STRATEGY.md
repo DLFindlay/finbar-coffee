@@ -3262,3 +3262,40 @@ set reliably; it's a single small badge on one low-traffic page, not worth the r
 guess. The font-swap CLS note from 2026-12-12 (0.094, already "good") is also left as previously
 decided — a site-wide font-metric-override change is a bigger risk than the metric currently
 justifies.
+
+## 2026-12-13 (continued, 7): "More content" — shipped `ratioByBrewMethod`, the one zero-research keyword-gap page
+
+David asked directly whether there were any free growth levers left that didn't need his
+involvement. Checked: the scheduled-task stack (social posting, monthly SEO/CWV/revenue review,
+quarterly link-rot check, weekly link-exchange check) already covers everything that's free and
+automatable, and `scripts/audit-links.mjs` found no real internal-linking gap (`/privacy/` is the
+only page under the 2-internal-link threshold, and it's a legal page not meant to carry link
+equity). The one lever still genuinely open is more content, so when David said "More content"
+next, built the one keyword-gap reservation flagged "zero new research" in the 2026-12-12
+Semrush pass (above): `ratioByBrewMethod`.
+
+**What shipped:** `/guides/coffee-ratio-by-brew-method/` — a quick-reference companion to the
+existing (conceptual) `/guides/coffee-to-water-ratio/` page, answering the method-specific
+long-tail phrasings from the brief directly ("how much coffee for pour-over", "French press
+ratio", "how much for 12 cups of drip", AeroPress, moka pot, cold brew, plus an espresso-ratio
+clarification), each linking to `/coffee-ratio-calculator/?method=<id>` pre-filled for that
+method. Built entirely from `brew-methods.ts` data already on site — no new research, per the
+brief. New component `RatioSpectrum.astro` (modeled on `GrindSpectrum.astro`) renders a ratio-range
+SVG chart, wrapped in `DiagramFigure` — used instead of a stock photo hero, since the page is
+better served by a data diagram per CLAUDE.md's hero-policy exception, and this avoids the
+Chrome+Pexels/Pixabay sourcing workflow for a page that doesn't need a decorative photo.
+
+Added reciprocal cross-links both ways (`coffee-to-water-ratio.astro` now points to the new page,
+gated with `isLive()` since it won't be live until its STAGE date) so the two pages' distinct
+angles are explicit to readers and to search engines — avoids the cannibalization risk the
+2026-12-12 pass flagged by name.
+
+Moved `ratioByBrewMethod`'s STAGE date up from its original `2027-05-13` placeholder to
+`2027-01-16` (an open slot identified by scanning the dense late-Dec–Feb release calendar;
+spaced from neighboring releases on 01-13/01-14 and 01-18/01-19) — no reason to leave a
+ready-to-ship, zero-research page sitting five months out. `breveAuLaitGlossary` and
+`zernoZ1Grinder` (the other two 2026-12-12 reservations) are untouched — both need real sourcing
+before they can be written, unlike this one.
+
+Full check suite passed clean (`build`, `check-links`, `check-copy`, `astro check`,
+`check-creatives`) before push.

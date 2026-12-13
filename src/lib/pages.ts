@@ -152,7 +152,7 @@ export const STAGE = {
   // Semrush keyword-gap pass vs honestcoffeeguide.com (2026-12-12, see STRATEGY.md decision log of
   // the same date). Reserved ahead of each page's own build, same pattern as the passes above.
   breveAuLaitGlossary: '2027-05-09', // keyword-gap: Breve and café au lait aren't defined anywhere on site yet (combined Semrush volume ~95k across variants, KD mostly 13-36 despite HCG only ranking #8-21 for most of them — a real, beatable gap, not a vanity head term); extends coffee-drinks-glossary, needs a real source check, same sourcing bar as drinksGlossary/americanoVsLongBlackVsRedEye
-  ratioByBrewMethod: '2027-05-13', // keyword-gap: method-specific ratio long-tails (pour-over/french-press/drip ratio + "how much coffee per cup" variants, combined ~40k volume, KD22-39) aren't individually title-targeted by the existing generic coffee-to-water-ratio guide; zero new research, built from brew-methods.ts data already on site plus pre-filled calculator links per method
+  ratioByBrewMethod: '2027-01-16', // keyword-gap: method-specific ratio long-tails (pour-over/french-press/drip ratio + "how much coffee per cup" variants, combined ~40k volume, KD22-39) aren't individually title-targeted by the existing generic coffee-to-water-ratio guide; zero new research, built from brew-methods.ts data already on site plus pre-filled calculator links per method. Built 2026-12-13, moved up from its 2027-05-13 placeholder reservation since the content was ready.
   zernoZ1Grinder: '2027-05-16', // keyword-gap: Zerno Z1 (2,900 vol, KD 8 — unusually low for the volume) isn't in grinders.json yet; needs real specs sourced (burr size/type, price, espresso/filter/coarse micron ranges) before adding, same rigor as every other grinders.json entry — NOT zero-research like the ratio/stepped-vs-stepless entries above
 
   // Reddit "coffee grinder" keyword-alert triage (2026-12-11, see STRATEGY.md decision log of the
@@ -795,6 +795,18 @@ export const PAGES: PageMeta[] = [
     author: 'jason',
     blurb: 'Adjust one variable at a time (grind, dose, then time) until the shot lands in a target ratio and tastes right.',
     related: ['/guides/coffee-extraction-terms/', '/guides/espresso-troubleshooting/', '/coffee-ratio-calculator/', '/extraction-yield-calculator/', '/guides/what-is-espresso/', '/guides/espresso-puck-prep-wdt/', '/guides/coffee-freshness-15-15-15-rule/'],
+  },
+  {
+    path: '/guides/coffee-ratio-by-brew-method/',
+    title: 'Coffee to water ratio by brew method: how much per cup',
+    short: 'Ratio by brew method',
+    section: 'guide',
+    published: STAGE.ratioByBrewMethod,
+    modified: STAGE.ratioByBrewMethod,
+    live: STAGE.ratioByBrewMethod,
+    author: 'anya',
+    blurb: 'How much coffee for pour-over, French press, drip, AeroPress, moka pot and cold brew, each with a pre-set calculator link.',
+    related: ['/guides/coffee-to-water-ratio/', '/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/dial-in-espresso/'],
   },
   {
     path: '/guides/burr-replacement-timing/',
