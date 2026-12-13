@@ -3164,3 +3164,17 @@ with other sampled icons in the set) — found no actual background defect in th
 today. Treating this as already resolved (the file may have been regenerated since the note was
 logged, or the note described a transient render) rather than reopening it without a reproducible
 issue.
+
+## 2026-12-13 (continued, 3): grinder icons for Vario W+ and Zerno Z1, via Bing Image Creator
+
+vidIQ, Vercel and Canva were all blocked (logged above). At David's direction, tried Bing Image
+Creator directly through Chrome instead, using the prompts already drafted in
+`grinder-icon-prompts.md`. Both generated cleanly on the first attempt, matching the existing
+icon family's framing, line weight and flat-white background — no retries needed. Downloaded,
+staged from the connected device's Downloads folder, converted to PNG and saved as
+`src/assets/grinders/baratza-vario-w-plus.png` and `src/assets/grinders/zerno-z1.png` (1024×1024,
+matching the existing set). Full build + check-links + check-copy + astro check all pass clean.
+All 34 grinders now have icons; none fall back to the category badge.
+
+Per David's instruction, moving on from directory submissions and image-sourcing for now —
+resuming the general site-optimisation sweep.
