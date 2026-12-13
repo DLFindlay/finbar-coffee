@@ -79,6 +79,50 @@ practice for reader trust. See `espresso-pressure-why-lower-can-taste-better.ast
 pattern — direct `<a>` to the DOI and to the BBC Science Focus writeup, right where each claim
 is made. Applies to new science content and to a pass over existing articles alike.
 
+## Internal/external link counts, source reuse, and keyword targeting (standing, check every new/edited article)
+
+Apply this to every new guide/article and whenever an existing one is substantially edited — not
+just during a dedicated link-audit pass.
+
+**Link quantity targets** (from web research logged in `docs/STRATEGY.md`'s 2026-12-13 link-audit
+entry; there's no hard rule, relevance beats count, but these are the sane range):
+- **Internal links:** ~5–10 per 2,000 words of body copy (roughly 2.5–5 per 1,000 words).
+- **External links:** ~1–3 per 1,000 words, capping around 2–5 even on a long article.
+- A data-table page (a grinder spec page, a calculator/tool page, a programmatic
+  grinder×brew-method page) is not held to the external-link minimum — it's not citation-bearing
+  prose by design. The internal-link target still applies where the page has body copy around the
+  table.
+
+**External-source policy:**
+- Reputable sources only. **Never Wikipedia** — if a claim's only citable source is Wikipedia,
+  either find a non-Wikipedia source for the same fact or omit the claim entirely (never silently
+  reword Wikipedia's phrasing as if it were independently sourced).
+- Don't reuse the same external domain site-wide unless it's a major authority (government,
+  scientific, or a well-known reference — e.g. FDA, NCBI, Mayo Clinic, EFSA, SCA, doi.org,
+  Britannica, Scientific American). For everything else, check whether a domain is already used
+  elsewhere on the site before citing it again (`grep -rn "domain.com" src/` across astro files).
+- **Never link to a competitor domain unless it's already pre-approved.** Before citing any
+  unfamiliar outside domain, cross-check it against the competitor table in `docs/STRATEGY.md`'s
+  Strategy section. `coffeegeek.com`, `seattlecoffeegear.com` and `clivecoffee.com` are explicitly
+  pre-approved there (authority/affiliate-comparison sources, not rivals); the named Tier-1
+  competitors (Honest Coffee Guide, Home Grounds, Coffee Chronicler, Miss Vickie, Beeancoffee, The
+  Coffee Ratio, BaristaLife.co, Whole Latte Love) are never link targets.
+- When no independent, non-Wikipedia, non-competitor source exists for a specific niche claim,
+  **omit the claim rather than guess or cite a weak source** — same discipline the site already
+  applies to unverifiable facts (see the Canadiano note in `lesser-known-coffee-drinks.astro`).
+
+**Keyword/longtail targeting and cannibalization, every time a page is written or retitled:**
+- Before publishing, state (in the PR/commit or a code comment near the top of the file isn't
+  required, but think it through) what primary keyword and longtail variant the page targets.
+- Check the page's title/description/angle against existing guide titles for overlap before
+  publishing — a quick `grep` across `/guides/` descriptions for shared nouns is enough to catch an
+  obvious clash. Two pages may legitimately share a broad topic (e.g. "ratio math") as long as the
+  angle is genuinely distinct (conversion/meaning vs. a specific scaling method) — if in doubt, note
+  it as a watch-item in `docs/STRATEGY.md` rather than blocking publication.
+- `scripts/audit-links.mjs` (parses `dist/`, reports per-page word count, internal/external link
+  counts, and external-domain reuse) exists for a periodic full-site re-check — rerun it every few
+  months or whenever a large batch of new content ships, not only when asked.
+
 ## Diagrams: always wrap in DiagramFigure
 
 Every inline-SVG diagram (a chart built from data or a hand-drawn SVG, as opposed to a decorative
