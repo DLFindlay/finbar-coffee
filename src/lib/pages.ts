@@ -145,9 +145,9 @@ export const STAGE = {
   // WebSearch plus a direct read of the site's own glossary/brew-methods/caffeine data to confirm which
   // common drink-comparison queries are genuinely undefined on site, rather than the documented live-SERP
   // method. Treat these picks as "worth building," not independently search-volume-scored.
-  americanoVsLongBlackVsRedEye: '2027-04-27', // keyword-gap: Americano isn't defined anywhere on site yet (Long black/Turkish/Cappuccino/Latte/Flat white already are); extends coffee-drinks-glossary, needs a real source check (INEI/SCA + a named commercial glossary, same Lavazza-precedent as the macchiato unblock)
-  nitroVsRegularColdBrew: '2027-05-01', // keyword-gap: nitrogen-infusion mechanism vs plain cold brew, extends cold-brew-dilution-calculator content, needs a real source check
-  ristrettoVsLungoVsEspresso: '2027-05-05', // keyword-gap: espresso shot-volume/time variants, zero new research — builds on the existing INEI espresso standard already cited in what-is-espresso and dial-in-espresso
+  americanoVsLongBlackVsRedEye: '2026-12-13', // built 2026-12-13 per "continue uninterrupted" instruction: sourced to NESCAFÉ's own glossary (reused, same precedent as cafe-au-lait) and Whole Latte Love (pre-approved CLAUDE.md source, fresh domain) — not INEI, which doesn't define Americano. Moved up from its 2027-04-27 placeholder since the content was ready.
+  nitroVsRegularColdBrew: '2026-12-13', // built 2026-12-13: sourced to Stumptown's own support page and Healthline (both fresh domains). Moved up from its 2027-05-01 placeholder.
+  ristrettoVsLungoVsEspresso: '2026-12-13', // built 2026-12-13: INEI's own site refuses automated requests (see what-is-espresso.astro's note), so this uses Seattle Coffee Gear (CLAUDE.md pre-approved source) for the illustrative volume ranges instead, and cross-links to what-is-espresso for the WBC-sourced baseline rather than re-citing it. Moved up from its 2027-05-05 placeholder.
 
   // Semrush keyword-gap pass vs honestcoffeeguide.com (2026-12-12, see STRATEGY.md decision log of
   // the same date). Reserved ahead of each page's own build, same pattern as the passes above.
@@ -386,7 +386,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.coldBrew,
     live: STAGE.coldBrew,
     blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/', '/grinders/'],
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/', '/grinders/', '/guides/nitro-vs-regular-cold-brew/'],
   },
   {
     path: '/grinder-quiz/',
@@ -465,7 +465,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.drinksGlossary,
     live: STAGE.drinksGlossary,
     blurb: 'What’s in an espresso, a cappuccino, a flat white or a long black, from the Italian Espresso National Institute, UNESCO and named sources.',
-    related: ['/guides/espresso-vs-pour-over-grind/', '/caffeine-calculator/', '/guides/how-a-moka-pot-works/', '/guides/glossary/'],
+    related: ['/guides/espresso-vs-pour-over-grind/', '/caffeine-calculator/', '/guides/how-a-moka-pot-works/', '/guides/glossary/', '/guides/americano-vs-long-black-vs-red-eye/', '/guides/ristretto-vs-lungo-vs-espresso/'],
   },
   {
     path: '/guides/glossary/',
@@ -539,7 +539,40 @@ export const PAGES: PageMeta[] = [
     live: STAGE.whatIsEspresso,
     blurb: 'About 30 ml, 8.5–9.5 bar, 90.5–96°C and unbroken crema: espresso by the 2026 World Barista Championship rules, and what they leave open.',
     author: 'finbar',
-    related: ['/guides/coffee-drinks-glossary/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/grind-size-chart/', '/guides/dial-in-espresso/', '/guides/espresso-troubleshooting/'],
+    related: ['/guides/coffee-drinks-glossary/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/grind-size-chart/', '/guides/dial-in-espresso/', '/guides/espresso-troubleshooting/', '/guides/ristretto-vs-lungo-vs-espresso/'],
+  },
+  {
+    path: '/guides/ristretto-vs-lungo-vs-espresso/',
+    title: 'Ristretto vs lungo vs espresso: what the names actually mean',
+    short: 'Ristretto vs lungo vs espresso',
+    section: 'guide',
+    published: STAGE.ristrettoVsLungoVsEspresso,
+    modified: STAGE.ristrettoVsLungoVsEspresso,
+    live: STAGE.ristrettoVsLungoVsEspresso,
+    blurb: 'The same dose of coffee, pulled with less, standard, or more water. What separates the three names and how their volumes compare.',
+    related: ['/guides/what-is-espresso/', '/guides/dial-in-espresso/', '/guides/coffee-drinks-glossary/', '/guides/americano-vs-long-black-vs-red-eye/'],
+  },
+  {
+    path: '/guides/americano-vs-long-black-vs-red-eye/',
+    title: 'Americano vs long black vs red eye: what actually goes in each',
+    short: 'Americano vs long black vs red eye',
+    section: 'guide',
+    published: STAGE.americanoVsLongBlackVsRedEye,
+    modified: STAGE.americanoVsLongBlackVsRedEye,
+    live: STAGE.americanoVsLongBlackVsRedEye,
+    blurb: 'Americano and long black are espresso and water in opposite orders; red eye swaps the water for drip coffee. NESCAFÉ and Whole Latte Love, named.',
+    related: ['/guides/coffee-drinks-glossary/', '/guides/ristretto-vs-lungo-vs-espresso/', '/guides/what-is-espresso/'],
+  },
+  {
+    path: '/guides/nitro-vs-regular-cold-brew/',
+    title: 'Nitro vs regular cold brew: what the nitrogen actually changes',
+    short: 'Nitro vs regular cold brew',
+    section: 'guide',
+    published: STAGE.nitroVsRegularColdBrew,
+    modified: STAGE.nitroVsRegularColdBrew,
+    live: STAGE.nitroVsRegularColdBrew,
+    blurb: 'Nitro cold brew is the same concentrate as a regular glass, with nitrogen added at serving. Stumptown and Healthline on what that changes.',
+    related: ['/cold-brew-dilution-calculator/', '/guides/coffee-to-water-ratio/'],
   },
   {
     path: '/guides/coffee-bean-and-roast-terms/',

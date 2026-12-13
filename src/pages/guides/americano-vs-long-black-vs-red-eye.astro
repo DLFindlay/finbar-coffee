@@ -1,0 +1,128 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Americano and long black are the same two ingredients (espresso, hot water) combined in the
+ * opposite order; red eye swaps the water for drip coffee. NESCAFÉ's own glossary (reused per the
+ * cafe-au-lait precedent) and Whole Latte Love's own blog (pre-approved CLAUDE.md affiliate/authority
+ * source) both state the order explicitly and agree with each other, so both are cited rather than
+ * picking one.
+ */
+const title = 'Americano vs long black vs red eye: what actually goes in each';
+const description =
+  'Americano, long black and red eye all pair espresso with hot liquid, but in a different order or with a different liquid. NESCAFÉ and Whole Latte Love on what separates them.';
+const CHECKED = '2026-12-13';
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+
+const S = {
+  nescafe: {
+    label: 'NESCAFÉ, “What is Americano Coffee”',
+    url: 'https://www.nescafe.com/in/coffee-types/what-is-an-americano',
+  },
+  wll: {
+    label: 'Whole Latte Love, “What are the Different Types of Espresso Drinks?”',
+    url: 'https://www.wholelattelove.com/blog/quick-tip-defining-espresso-drinks/',
+  },
+};
+
+const faq = [
+  {
+    q: `What is the actual difference between an americano and a long black?`,
+    a: `The order the two ingredients go in. ${S.nescafe.label.split(',')[0]}'s own glossary explains that with an americano, water is poured over the espresso; a long black reverses that, with espresso poured over hot water instead.`,
+  },
+  {
+    q: `Why does the order matter if it's the same two ingredients?`,
+    a: `${S.wll.label.split(',')[0]} notes that pouring espresso over water, as a long black does, leaves a more pronounced crema layer on top, which changes both the look and the flavour compared with an americano's thinner, diluted crema.`,
+  },
+  {
+    q: 'What is a red eye, and is it the same as an americano?',
+    a: `No. ${S.wll.label.split(',')[0]} describes the red eye as standard drip coffee with a shot of espresso added, an American drink, rather than espresso diluted with hot water.`,
+  },
+  {
+    q: 'Is a long black stronger than an americano?',
+    a: `Taste-wise it's often described as more pronounced, largely because of the preserved crema and because cafés commonly use less water for a long black than for an americano. Neither name has a single fixed ratio, so this varies by café.`,
+  },
+  {
+    q: 'Where is "long black" used instead of "americano"?',
+    a: `${S.nescafe.label.split(',')[0]} notes the long black is the term more widely used in New Zealand and Australia, where the americano is less commonly the default name on menus.`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.americanoVsLongBlackVsRedEye} eyebrow="Coffee drinks" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      An americano and a long black are both espresso and hot water, nothing else, and the two names get confused
+      constantly. The actual difference is the order they're combined in, and it changes the crema and the taste. A
+      red eye is a different drink entirely: drip coffee, not water, with an espresso shot added.
+    </p>
+  </div>
+
+  <h2>Americano: water poured onto espresso</h2>
+  <p>
+    <strong>{S.nescafe.label.split(',')[0]}'s own glossary</strong> describes an americano as hot water poured over
+    one or more espresso shots. Because the water goes in after, it breaks up and dilutes the espresso's crema, giving
+    a thinner-looking, more evenly diluted cup.
+  </p>
+
+  <DiagramFigure title="Pour order: americano vs long black vs red eye" filename="americano-long-black-red-eye-pour-order">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="pour-order-title pour-order-desc">
+      <title id="pour-order-title">Pour order for each drink</title>
+      <desc id="pour-order-desc">
+        Americano: water poured onto espresso. Long black: espresso poured onto water. Red eye: espresso poured onto drip coffee.
+      </desc>
+      {[
+        { name: 'Americano', first: 'Espresso', second: 'Water poured on top' },
+        { name: 'Long black', first: 'Water', second: 'Espresso poured on top' },
+        { name: 'Red eye', first: 'Drip coffee', second: 'Espresso poured on top' },
+      ].map((d, i) => (
+        <g transform={`translate(${20 + i * 210}, 10)`}>
+          <text x="90" y="16" text-anchor="middle" font-size="15" fill="#2B1B14" font-weight="600">{d.name}</text>
+          <rect x="30" y="100" width="120" height="70" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+          <rect x="34" y="140" width="112" height="26" rx="4" fill="#8F4021" />
+          <text x="90" y="157" text-anchor="middle" font-size="11" fill="#F4EDE1">{d.first}</text>
+          <rect x="34" y="108" width="112" height="28" rx="4" fill="#2B1B14" opacity="0.85" />
+          <text x="90" y="126" text-anchor="middle" font-size="10" fill="#F4EDE1">{d.second}</text>
+          <line x1="90" y1="40" x2="90" y2="95" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow)" />
+        </g>
+      ))}
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">What goes into the cup first, bottom layer first.</figcaption>
+  </DiagramFigure>
+
+  <h2>Long black: espresso poured onto water</h2>
+  <p>
+    A long black reverses the pour: hot water goes into the cup first, and the espresso shot is poured on top of it.
+    <strong>{S.wll.label.split(',')[0]}</strong> notes this preserves more of the crema layer on top of the drink,
+    which is both a visual difference and part of why a long black is often described as tasting stronger or more
+    defined than an americano made with the same amount of water.
+  </p>
+
+  <h2>Red eye: drip coffee, not water</h2>
+  <p>
+    A red eye isn't a water-and-espresso drink at all. {S.wll.label.split(',')[0]} describes it as a cup of standard
+    drip (filter) coffee with a shot of espresso added on top, aimed squarely at people who want more caffeine than
+    either an americano or a long black delivers. It's sometimes called a "shot in the dark."
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.nescafe, note: 'Americano definition and the regional long-black naming note' },
+      { ...S.wll, note: 'Crema/pour-order explanation and the red eye definition' },
+    ]}
+    checked={CHECKED}
+  />
+  <p class="small muted">
+    {glossaryLive ? <>For the milk-based drinks built the same way (cappuccino, latte, flat white), see our <a href="/guides/coffee-drinks-glossary/">coffee drinks glossary</a>.</> : null}
+  </p>
+</Article>

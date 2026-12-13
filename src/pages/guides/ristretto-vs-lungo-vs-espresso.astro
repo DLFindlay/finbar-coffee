@@ -1,0 +1,125 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Ristretto, espresso and lungo are shot-volume variants, not separate drinks. We don't invent a
+ * house set of numbers: INEI's own site refuses automated requests (what-is-espresso.astro's note),
+ * so this page names a range from a pre-approved affiliate/authority source (Seattle Coffee Gear,
+ * CLAUDE.md's named pre-approved list) instead of a single invented figure, and cross-links to
+ * what-is-espresso for the WBC-sourced espresso baseline rather than re-citing it here.
+ */
+const title = 'Ristretto vs lungo vs espresso: what the names actually mean';
+const description =
+  'Ristretto, espresso and lungo are the same shot pulled with less, standard, or more water through the same dose, not three different drinks. What each name means and how the volumes compare.';
+const CHECKED = '2026-12-13';
+const whatIsEspressoLive = isLive('/guides/what-is-espresso/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, “Ristretto vs Lungo: How Yield Changes an Espresso Shot”',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/ristretto-vs-lungo',
+  },
+};
+
+// Illustrative bands only (a range, not a single invented number), from S.scg.
+const SHOTS = [
+  { name: 'Ristretto', min: 15, max: 25, note: 'same dose, less water' },
+  { name: 'Espresso', min: 25, max: 40, note: 'the standard shot' },
+  { name: 'Lungo', min: 45, max: 70, note: 'same dose, more water' },
+];
+const MAXV = 75;
+const W = 640;
+const left = 110;
+const rowH = 44;
+const x = (v: number) => left + (v / MAXV) * (W - left - 20);
+const Hd = SHOTS.length * rowH + 30;
+
+const faq = [
+  {
+    q: 'Is a ristretto stronger than an espresso?',
+    a: `By concentration, yes: ${S.scg.label.split(',')[0]} explains a ristretto uses the same dose of coffee as a standard shot but ${`less water passes through it`}, so it's more concentrated per millilitre. It isn't more caffeinated overall, since caffeine dissolves early in the shot and the dose is the same.`,
+  },
+  {
+    q: 'Is a lungo the same as a double espresso?',
+    a: `No. ${S.scg.label.split(',')[0]} is explicit that a double uses about twice the coffee to make about twice the espresso, while a lungo keeps a normal single dose and simply runs more water through it, giving a larger but weaker shot.`,
+  },
+  {
+    q: 'Does a lungo have more caffeine than an espresso?',
+    a: 'A little more, not twice as much. Caffeine extracts early in a shot, so stretching the water mostly adds volume and bitterness rather than a proportional amount of caffeine.',
+  },
+  {
+    q: 'Can any espresso machine pull a ristretto or a lungo?',
+    a: 'Any machine that pulls a normal shot can pull either by changing the grind, dose or shot time; some machines also have a dedicated ristretto or lungo button pre-set to a shorter or longer pour.',
+  },
+  {
+    q: 'Which one should I order or brew?',
+    a: whatIsEspressoLive
+      ? 'Ristretto for a smaller, more concentrated, often sweeter shot; lungo for a larger, milder one; standard espresso sits in between. Our dial-in guide covers adjusting grind and dose to hit whichever target you want.'
+      : 'Ristretto for a smaller, more concentrated, often sweeter shot; lungo for a larger, milder one; standard espresso sits in between.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.ristrettoVsLungoVsEspresso} eyebrow="Espresso" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      Ristretto, espresso and lungo aren't three different drinks: they're the same dose of coffee, pulled with less,
+      standard, or more water. The difference is entirely in how much liquid comes out, which changes concentration,
+      strength and how bitter the shot tastes.
+    </p>
+  </div>
+
+  <h2>Same coffee, different water</h2>
+  <p>
+    All three start from the same basket of ground coffee at the same dose. What changes is how much water is let
+    through, either by grind, dose adjustment or simply stopping the shot earlier or later:
+  </p>
+  <ul>
+    <li><strong>Ristretto</strong> ("restricted" in Italian): the shot is stopped early, so less water passes through the same dose, producing a smaller, more concentrated pour.</li>
+    <li><strong>Espresso</strong>: the standard shot{whatIsEspressoLive ? <> ‑ see <a href="/guides/what-is-espresso/">our full breakdown of the official definition</a> for the exact volume, pressure and temperature a competition-grade shot uses</> : null}.</li>
+    <li><strong>Lungo</strong> ("long"): the same dose is run longer, with more water passing through, giving a bigger but more diluted and often more bitter shot.</li>
+  </ul>
+
+  <DiagramFigure title="Relative shot volume: ristretto, espresso and lungo" filename="ristretto-lungo-espresso-volumes">
+    <svg viewBox={`0 0 ${W} ${Hd}`} role="img" aria-labelledby="shot-spectrum-title shot-spectrum-desc">
+      <title id="shot-spectrum-title">Shot volume by name</title>
+      <desc id="shot-spectrum-desc">
+        {SHOTS.map((s) => `${s.name}: roughly ${s.min}–${s.max} ml`).join('; ')}, illustrative ranges from Seattle Coffee Gear.
+      </desc>
+      {[0, 25, 50, 75].map((t) => (
+        <g>
+          <line x1={x(t)} x2={x(t)} y1="8" y2={Hd - 20} stroke="#D9CCB8" stroke-dasharray="2 4" />
+          <text x={x(t)} y={Hd - 6} text-anchor="middle" font-size="12" fill="#6B5F53">{t} ml</text>
+        </g>
+      ))}
+      {SHOTS.map((s, i) => (
+        <g>
+          <text x={left - 10} y={i * rowH + 24} text-anchor="end" font-size="13" fill="#2B1B14">{s.name}</text>
+          <rect x={x(0)} y={i * rowH + 8} width={x(s.max) - x(0)} height="20" rx="10" fill={i === 0 ? '#2B1B14' : i === 1 ? '#B5542D' : '#8F4021'} opacity={i === 2 ? 0.75 : 1} />
+          <rect x={x(0)} y={i * rowH + 8} width={x(s.min) - x(0)} height="20" rx="10" fill="#2B1B14" opacity="0.15" />
+        </g>
+      ))}
+    </svg>
+    <figcaption class="small muted">Illustrative volume ranges, not a fixed standard; actual volumes vary by machine, basket and recipe.</figcaption>
+  </DiagramFigure>
+
+  <h2>Taste and strength</h2>
+  <p>
+    A ristretto tends to taste sweeter and less bitter, since stopping the pour early leaves behind more of the
+    later-extracting bitter and astringent compounds. A lungo pulls further into that later extraction, which is why
+    it's often described as milder in body but more bitter in flavour than a standard shot.
+    {dialInLive ? <> Our <a href="/guides/dial-in-espresso/">dial-in guide</a> covers adjusting grind and dose to hit a target ratio, the same mechanism behind all three shots.</> : null}
+  </p>
+
+  <Faq items={faq} />
+  <Sources items={[{ ...S.scg, note: 'Named ristretto/lungo volumes and the double-shot distinction, used for the illustrative ranges above' }]} checked={CHECKED} />
+  <p class="small muted">
+    {glossaryLive ? <>For the milk-based drinks built on top of an espresso shot, see our <a href="/guides/coffee-drinks-glossary/">coffee drinks glossary</a>.</> : null}
+  </p>
+</Article>

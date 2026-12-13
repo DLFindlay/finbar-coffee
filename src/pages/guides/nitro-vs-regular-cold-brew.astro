@@ -1,0 +1,120 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Nitro cold brew is the same cold brew concentrate as our dilution calculator covers, with
+ * nitrogen gas added at serving. Stumptown's own support article and Healthline (both fresh
+ * domains on this site, per CLAUDE.md's reuse rule) cover the mechanism without duplicating the
+ * cold-brew-dilution-calculator page's content.
+ */
+const title = 'Nitro vs regular cold brew: what the nitrogen actually changes';
+const description =
+  'Nitro cold brew starts as the same cold brew concentrate as a regular glass; what changes is a nitrogen infusion added at serving, which alters texture and mouthfeel, not the coffee itself.';
+const CHECKED = '2026-12-13';
+const dilutionLive = isLive('/cold-brew-dilution-calculator/');
+
+const S = {
+  stumptown: {
+    label: 'Stumptown Coffee, support article on Regular vs Nitro Cold Brew',
+    url: 'https://support.stumptowncoffee.com/hc/en-us/articles/37307718082189-Whats-the-difference-between-Regular-Cold-Brew-and-Nitro-Cold-Brew',
+  },
+  healthline: {
+    label: 'Healthline, “Does Nitro Coffee Have Any Health Benefits?”',
+    url: 'https://www.healthline.com/nutrition/nitro-coffee',
+  },
+};
+
+const faq = [
+  {
+    q: 'Is nitro cold brew made from different coffee than regular cold brew?',
+    a: `No. ${S.stumptown.label.split(',')[0]}'s own support article is direct that its nitro and original cold brew are made with the same coffee, and the only difference is the nitrogen, dissolved in afterward.`,
+  },
+  {
+    q: 'Does nitrogen change the caffeine content?',
+    a: 'No. Nitrogen is an inert gas dissolved into the finished concentrate at serving; it changes texture, not the coffee extraction that produced the caffeine and flavour compounds in the first place.',
+  },
+  {
+    q: 'Why does nitro cold brew have a creamy, beer-like head?',
+    a: 'The nitrogen is forced through a tight valve (a stout-style tap), which creates very fine bubbles rather than the larger, coarser bubbles carbon dioxide or air would make. Fine nitrogen bubbles are what give draft stout beers the same cascading, creamy pour.',
+  },
+  {
+    q: 'Does nitro cold brew taste sweeter?',
+    a: `${S.healthline.label.split(',')[0]} notes nitrogen adds a perceived sweetness and smoother texture without any added sugar, on top of cold brew's already lower acidity from its longer, cooler steep.`,
+  },
+  {
+    q: 'Can I make nitro cold brew at home without a tap system?',
+    a: 'Yes, with a handheld cream whipper charged with nitrogen (N2) cartridges rather than the nitrous oxide (N2O) cartridges used for whipped cream; dispense it over your usual cold brew concentrate and dilution.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.nitroVsRegularColdBrew} eyebrow="Cold brew" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      Nitro cold brew isn't a different coffee recipe. It's the same cold brew concentrate as a regular glass, with
+      nitrogen gas added at the point of serving. The nitrogen changes how the drink feels in the mouth and how it
+      looks poured, not what went into brewing it.
+    </p>
+  </div>
+
+  <h2>Same concentrate, nitrogen added after</h2>
+  <p>
+    <strong>{S.stumptown.label.split(',')[0]}</strong>, a named specialty roaster that sells both versions
+    side by side, states plainly on its own support page that its nitro and original cold brew start from
+    the same coffee.{dilutionLive ? <> If you're brewing your own, our <a href="/cold-brew-dilution-calculator/">cold brew dilution calculator</a> works out the concentrate-to-water ratio either version starts from.</> : null}
+    The nitrogen is dissolved in afterward, through a pressurized valve or a keg-and-tap system, not mixed in during
+    the brew itself.
+  </p>
+
+  <DiagramFigure title="Same concentrate, nitrogen added at serving" filename="nitro-vs-regular-cold-brew-process">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="nitro-process-title nitro-process-desc">
+      <title id="nitro-process-title">Where nitrogen enters the process</title>
+      <desc id="nitro-process-desc">
+        Both start from the same cold brew concentrate. Regular cold brew is poured over ice. Nitro cold brew has nitrogen gas forced through a fine valve before serving.
+      </desc>
+      <rect x="20" y="55" width="150" height="50" rx="8" fill="#2B1B14" />
+      <text x="95" y="85" text-anchor="middle" font-size="13" fill="#F4EDE1">Cold brew concentrate</text>
+      <line x1="170" y1="70" x2="230" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2)" />
+      <line x1="170" y1="90" x2="230" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2)" />
+      <rect x="235" y="15" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="45" text-anchor="middle" font-size="12" fill="#F4EDE1">Poured over ice</text>
+      <rect x="235" y="95" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="117" text-anchor="middle" font-size="11" fill="#F4EDE1">Nitrogen forced</text>
+      <text x="320" y="132" text-anchor="middle" font-size="11" fill="#F4EDE1">through a fine valve</text>
+      <line x1="405" y1="40" x2="460" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2)" />
+      <line x1="405" y1="120" x2="460" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2)" />
+      <rect x="465" y="15" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="45" text-anchor="middle" font-size="12" fill="#2B1B14">Regular cold brew</text>
+      <rect x="465" y="95" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="125" text-anchor="middle" font-size="12" fill="#2B1B14">Nitro cold brew</text>
+      <defs>
+        <marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">The only branch point is the nitrogen, added after the coffee is already brewed.</figcaption>
+  </DiagramFigure>
+
+  <h2>What the nitrogen changes</h2>
+  <p>
+    Forcing nitrogen through a fine valve creates very small, dense bubbles rather than the larger bubbles carbon
+    dioxide makes, the same effect used to pour draft stout beers. That gives nitro cold brew its cascading pour and
+    thick, creamy "head," along with a smoother, heavier mouthfeel than the same coffee served over ice. {S.healthline.label.split(',')[0]}
+    adds that the nitrogen itself contributes a perceived sweetness, on top of cold brew's naturally lower acidity
+    from its long, cool steep, without any sugar added.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.stumptown, note: 'Confirms nitro and regular cold brew use the same coffee, with nitrogen the only difference' },
+      { ...S.healthline, note: 'Perceived sweetness and acidity notes' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
