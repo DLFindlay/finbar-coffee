@@ -27,3 +27,9 @@ Each run of the scheduled task:
    confirmed live with its real URLs filled in).
 4. Commits and pushes the updated table (same git workflow as the rest of this repo: fetch the
    deploy branch, rebase onto `FETCH_HEAD`, push).
+
+### Run log
+
+- **2026-12-14:** Ran the weekly check. No rows are `live` or `nofollow` yet — the only row
+  (Juan José Coffee Co.) is still `pending`, with no indication the agreement has been confirmed
+  since the last run, so nothing was fetched or changed this week.
