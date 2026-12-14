@@ -3849,3 +3849,30 @@ All three commits deployed clean — `netlify-open-deployments` shows the 5 most
 the branch all `ready`, no errors, newest matching `110f413`. The homepage, `/guides/` index, and
 every `RelatedLinks` "Where to next" card now show a real photo for all 66 live guide pages; none
 are left as text-only rows.
+
+## 2026-12-14 — Full frontend audit (David asked for one, plus "should homepage list all articles?")
+
+**Homepage article list.** Checked: the homepage's "Guides" section already renders every single live
+guide via `READING_LIST`/`GUIDE_PAGES` (not a curated subset) — same source `/guides/` uses. Today
+that's 20 live guides (+ the grind-size-chart), not the ~66-70 total guide-section pages in
+`pages.ts` (most of those are staged for future dates and not yet live/linked). A 20-ish item list
+with a thumbnail each is not excessive, and `/guides/` already has a code comment flagging that
+filters should wait until the live count is large enough to need them. No change made — current
+behaviour already answers the question correctly, and will keep scaling as more staged guides go
+live.
+
+**Frontend audit.** Reviewed via Claude in Chrome against the live site: homepage (hero, tool cards,
+trust section, guides list — new hero photos from the 110f413/d5cd22b work are rendering correctly),
+`/guides/` index, two Article-layout variants (narrow+rail, `wide`), the grinder comparison tool
+(filters, sort, frozen-column table), the ratio calculator (Svelte island hydrates correctly,
+unit/brew-method switching works), site search (relevant results, good snippet quality), and the
+404 page. Also re-ran `check-mobile` (407 pages, clean) and confirmed `check-links`/`check-copy`/
+`check-creatives`/`astro check`/`build` all still pass clean from the hero-photo work.
+
+No code bugs found. One thing worth knowing, not fixing: several live guide pages (e.g.
+`/guides/water-hardness-by-state/`) show an empty "Advertisement" box in the rail. This is **not** a
+code defect — `PUBLIC_ADS_ENABLED`, `PUBLIC_ADSENSE_CLIENT` and both `AD_SLOT_IDS` (guide-rail,
+guide-end) are all correctly configured, so `AdSlot.astro` is rendering a real `<ins class="adsbygoogle">`
+unit, consent-gated as designed — it's just not being filled (new/low-traffic domain, pending AdSense
+review, or consent not yet granted in a given visitor's browser are the likely causes, not something
+the frontend controls). Flagged for David's awareness rather than changed.
