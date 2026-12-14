@@ -69,6 +69,19 @@ import staticInGroundsHero from '../assets/stock/articles/static-in-grounds-hero
 import whatIsABurrGrinderHero from '../assets/stock/articles/what-is-a-burr-grinder-hero.jpg';
 import wholeBeanToGroundCoffeeRatioHero from '../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
 import whyFinlandDrinksTheMostCoffeeHero from '../assets/stock/articles/why-finland-drinks-the-most-coffee-hero.jpg';
+import ristrettoVsLungoVsEspressoHero from '../assets/stock/articles/ristretto-vs-lungo-vs-espresso-hero.jpg';
+import americanoVsLongBlackVsRedEyeHero from '../assets/stock/articles/americano-vs-long-black-vs-red-eye-hero.jpg';
+import nitroVsRegularColdBrewHero from '../assets/stock/articles/nitro-vs-regular-cold-brew-hero.jpg';
+import coffeeBeanAndRoastTermsHero from '../assets/stock/articles/coffee-bean-and-roast-terms-hero.jpg';
+import coffeeRatioByBrewMethodHero from '../assets/stock/articles/coffee-ratio-by-brew-method-hero.jpg';
+import costOfACupOfCoffeeInAustraliaHero from '../assets/stock/articles/cost-of-a-cup-of-coffee-in-australia-hero.jpg';
+import costOfACupOfCoffeeInTheEuHero from '../assets/stock/articles/cost-of-a-cup-of-coffee-in-the-eu-hero.jpg';
+import costOfACupOfCoffeeInTheUkHero from '../assets/stock/articles/cost-of-a-cup-of-coffee-in-the-uk-hero.jpg';
+import costOfACupOfCoffeeInTheUsHero from '../assets/stock/articles/cost-of-a-cup-of-coffee-in-the-us-hero.jpg';
+import frenchPressTroubleshootingHero from '../assets/stock/articles/french-press-troubleshooting-hero.jpg';
+import glossaryHero from '../assets/stock/articles/glossary-hero.jpg';
+import howOftenToCleanACoffeeGrinderHero from '../assets/stock/articles/how-often-to-clean-a-coffee-grinder-hero.jpg';
+import bestWayToStoreCoffeeBeansHero from '../assets/stock/articles/best-way-to-store-coffee-beans-hero.jpg';
 
 /**
  * One representative photo per page (by path): every guide and tool page's own dedicated
@@ -154,6 +167,19 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/what-is-a-burr-grinder/': whatIsABurrGrinderHero,
   '/guides/whole-bean-to-ground-coffee-ratio/': wholeBeanToGroundCoffeeRatioHero,
   '/guides/why-finland-drinks-the-most-coffee/': whyFinlandDrinksTheMostCoffeeHero,
+  '/guides/ristretto-vs-lungo-vs-espresso/': ristrettoVsLungoVsEspressoHero,
+  '/guides/americano-vs-long-black-vs-red-eye/': americanoVsLongBlackVsRedEyeHero,
+  '/guides/nitro-vs-regular-cold-brew/': nitroVsRegularColdBrewHero,
+  '/guides/coffee-bean-and-roast-terms/': coffeeBeanAndRoastTermsHero,
+  '/guides/coffee-ratio-by-brew-method/': coffeeRatioByBrewMethodHero,
+  '/guides/cost-of-a-cup-of-coffee-in-australia/': costOfACupOfCoffeeInAustraliaHero,
+  '/guides/cost-of-a-cup-of-coffee-in-the-eu/': costOfACupOfCoffeeInTheEuHero,
+  '/guides/cost-of-a-cup-of-coffee-in-the-uk/': costOfACupOfCoffeeInTheUkHero,
+  '/guides/cost-of-a-cup-of-coffee-in-the-us/': costOfACupOfCoffeeInTheUsHero,
+  '/guides/french-press-troubleshooting/': frenchPressTroubleshootingHero,
+  '/guides/glossary/': glossaryHero,
+  '/guides/how-often-to-clean-a-coffee-grinder/': howOftenToCleanACoffeeGrinderHero,
+  '/guides/best-way-to-store-coffee-beans/': bestWayToStoreCoffeeBeansHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
