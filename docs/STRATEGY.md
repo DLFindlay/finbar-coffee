@@ -3826,3 +3826,26 @@ free-source WebSearch/Reddit/forum-mining methodology this session used instead 
 explicit instruction not to call any Semrush tool and to ask David at the end whether traffic now
 justifies turning it back on. The icon-generation retry task (`trig_01NvMHaFXmQFDdB4W49R36wS`,
 2026-12-14) is unaffected — it doesn't touch Semrush.
+
+## 2026-12-14 — Homepage-hero gap fully closed (43 → 0)
+
+David flagged (with a screenshot) that a number of guide cards on the homepage had no hero image.
+Audit found 43 of 66 live guide pages missing a `GUIDE_HERO` registration in `src/lib/guide-photos.ts`.
+Asked how far to go; David said **resolve all**. Closed in two batches:
+
+- **30 pages** already had a real, sourced `ArticleHero` photo live on the page, just never
+  registered in the shared map — fixed by registering them (commit `82c5cc1`).
+- **13 pages** had no hero photo at all (several diagram-only): `ristretto-vs-lungo-vs-espresso`,
+  `americano-vs-long-black-vs-red-eye`, `nitro-vs-regular-cold-brew`, `coffee-bean-and-roast-terms`,
+  `coffee-ratio-by-brew-method`, the four `cost-of-a-cup-of-coffee-in-*` pages (AU/EU/UK/US),
+  `french-press-troubleshooting`, `glossary`, `how-often-to-clean-a-coffee-grinder`, and
+  `best-way-to-store-coffee-beans`. Added a conditional hero-photo slot to each (same
+  `import.meta.glob` pattern as the pre-existing `coffee-bean-and-roast-terms.astro`), so each page
+  builds fine with or without the file (commit `7def581`), then sourced a real photo for every one
+  via Pexels (Claude in Chrome + device bridge) and registered all 13 in `GUIDE_HERO` (commit
+  `110f413`).
+
+All three commits deployed clean — `netlify-open-deployments` shows the 5 most recent deploys for
+the branch all `ready`, no errors, newest matching `110f413`. The homepage, `/guides/` index, and
+every `RelatedLinks` "Where to next" card now show a real photo for all 66 live guide pages; none
+are left as text-only rows.
