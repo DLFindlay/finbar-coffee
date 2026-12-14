@@ -3876,3 +3876,56 @@ guide-end) are all correctly configured, so `AdSlot.astro` is rendering a real `
 unit, consent-gated as designed — it's just not being filled (new/low-traffic domain, pending AdSense
 review, or consent not yet granted in a given visitor's browser are the likely causes, not something
 the frontend controls). Flagged for David's awareness rather than changed.
+
+## 2026-12-14 — Grinder icon audit + Bing regeneration pass (David: "some icons are incorrect... I think we need bing ai")
+
+**Audit.** Read every icon PNG in `src/assets/grinders/` against `docs/grinder-icon-prompts.md`'s
+documented style brief and per-grinder prompts. Also checked `data/grinders.json` ids against the
+PNG filenames and found 4 grinders with **no icon at all** (falling back to the generic
+`_fallback-{category}.svg` badge): `comandante-c60-baracuda`, `fiorenzato-allground-sense`,
+`mahlkonig-x54`, `kinu-m47-phoenix`.
+
+Of the 36 existing icons, 9 were confirmed wrong against the brief: `fiorenzato-pietro` (crank
+mounted on top, contradicting the brief's explicit "side-mounted... rather than top-mounted"),
+`baratza-encore`, `breville-smart-grinder-pro`, `baratza-sette-270`, `baratza-encore-esp` (literal
+rendered numerals/letters on dials, hatched backgrounds, filled-color beans — all violate the
+brief's monochrome-line-art/no-text rule), `baratza-virtuoso-plus`, `baratza-sette-270wi` (literal
+"00.0"/letter-and-number dial text), `eureka-mignon-libra` (wrong art style entirely — solid filled
+color blocks instead of line art), and `df83v` (literal "0.0" and "SEC" text in a fake digital
+display).
+
+**Fixed via Bing Image Creator** (free, per David's steer — not the paid vidIQ/Canva fallback chain,
+which is reserved for non-grinder decorative images): regenerated and replaced 6 of the 9 wrong
+icons with clean line-art versions that match each grinder's documented prompt and carry no
+text/numerals: `fiorenzato-pietro`, `baratza-encore`, `breville-smart-grinder-pro`,
+`baratza-sette-270`, `baratza-encore-esp`, `eureka-mignon-libra`.
+
+**Could not fix this session — diarised for later:**
+- `baratza-virtuoso-plus`, `baratza-sette-270wi` — **spec self-contradiction, not a tool failure.**
+  Their own documented prompts in `grinder-icon-prompts.md` explicitly ask for a "numbered dial" /
+  "lettered micro ring" / "digital timer display", and Bing's MAI-Image-2.6-Flash model reliably
+  renders that as literal numerals/letters/digital-readout text every time, which directly conflicts
+  with the shared style suffix's "no text" rule. Multiple regeneration attempts for both, same
+  result. **Needs a decision before the next attempt**: either reword these two prompts in
+  `grinder-icon-prompts.md` to ask for a plain unmarked dial/ring (losing a bit of documented detail
+  but matching the no-text house style), or accept these two will always carry some digit/letter
+  rendering. Left as their original (still-wrong) icons in the meantime.
+- `df83v` — same "digital display" text-rendering conflict as above, but worse: **Bing's own content
+  filter blocked the prompt outright** ("Content warning... This prompt has been blocked") on two
+  separate attempts, including a reworded one, with an explicit warning that "more policy violations
+  may lead to automatic suspension of your access." Root cause unclear (nothing in the prompt reads
+  as policy-violating on its face — likely a false-positive on this particular wording/session
+  state) — **did not retry further to avoid risking David's Bing account.** Left as its original
+  (still-wrong) icon.
+- `comandante-c60-baracuda`, `fiorenzato-allground-sense`, `mahlkonig-x54`, `kinu-m47-phoenix` (the
+  4 missing icons) — only got to attempt the first (`comandante-c60-baracuda`), using its exact
+  documented prompt verbatim, and it was **also blocked by the same content filter** immediately
+  after the `df83v` block. Given the filter's explicit suspension warning firing twice in a row,
+  stopped generating via Bing entirely for the rest of this session rather than keep probing it.
+  These 4 still show the generic fallback SVG badge.
+
+**Next steps when credits/access allow:** either wait out whatever triggered Bing's filter and retry
+`df83v` + the 4 missing icons verbatim (the prompts themselves aren't obviously policy-violating, so
+a fresh session may simply work), or fall back to the paid vidIQ/Canva chain for just these 5 if Bing
+stays blocked. Separately, decide on the `baratza-virtuoso-plus`/`baratza-sette-270wi` prompt
+rewording before attempting those two again.
