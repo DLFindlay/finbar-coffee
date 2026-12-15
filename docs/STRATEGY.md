@@ -5136,3 +5136,68 @@ single-topic guide. `/grinders/` remains the big target, still gated behind Phas
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-15 (continued) — Batch 20: pour-over-troubleshooting translated; cold-brew-dilution English-leak bug fixed; its cross-link backfilled (commit 11612ff)
+
+**Batch 20 (shipped):** Translated `/guides/pour-over-troubleshooting/` to es/de/fr — the second
+of the two page-only candidates named at the end of batch 18. Hardcoded 6-row symptom table (not
+shared `ESPRESSO_SYMPTOMS`-style data, so no new per-id i18n override table was needed) plus a
+5-item FAQ. Registered the three new slugs (`/es/resolucion-de-problemas-pour-over/`,
+`/de/pour-over-fehlerbehebung/`, `/fr/depannage-pour-over/`) in `i18n.ts`'s `TRANSLATIONS` map.
+
+**First page in the rollout with zero "(en inglés)"-style fallback labels.** Every one of this
+guide's three outbound guide links — `dial-in-espresso` (batch 7 or earlier), `coffee-ratio-calculator`
+(batch 2 or earlier), and `coffee-extraction-terms` (batch 17) — was already translated by the time
+this batch shipped, so all three route through `translationsFor` straight to their locale pages with
+no fallback label at all, unlike every prior guide-with-cross-links batch. Also used the existing
+`BREW_METHOD_I18N` table (not `ESPRESSO_SYMPTOM_I18N`, which only covers espresso symptom data) to
+localize the pour-over method's `name`/`grindLabel` in the filter-type FAQ answer, following the
+same `?? fallback` pattern used everywhere else this table is read.
+
+**Incidental bug found and fixed: a genuine English leak on three already-shipped pages.** While
+checking how `BREW_METHOD_I18N` is read elsewhere in the codebase (to confirm the right pattern for
+this batch's FAQ answer), found that the three `cold-brew-dilution-calculator` translations
+(es/de/fr, shipped in an earlier batch) interpolated `cb.grindLabel.toLowerCase()` directly — the
+*raw English* `grindLabel` from `brew-methods.ts` (`'Extra coarse'`) — into otherwise fully
+translated Spanish/German/French prose, instead of looking it up through `BREW_METHOD_I18N` the
+way every other locale page that reads a method's display fields does. The German page compounded
+this with a declension suffix (`{cb.grindLabel.toLowerCase()}en Mahlgrad`) that only makes
+grammatical sense once the stem is the German word, so the bug there produced "extra coarseen
+Mahlgrad" rather than the intended "extra groben Mahlgrad". Fixed all three by adding a
+`cbGrindLabel` const that reads `BREW_METHOD_I18N.<locale>['cold-brew']?.grindLabel ?? cb.grindLabel`,
+the standard fallback pattern, and swapping the interpolation to use it. This is a reminder for
+future batches: a raw `brew-methods.ts` field (`.name`, `.grindLabel`, `.note`) interpolated into
+locale prose must always go through `BREW_METHOD_I18N` first — the English fallback is for a method
+id missing from that table, not a shortcut to skip the lookup entirely.
+
+**Cross-link backfill:** with `pour-over-troubleshooting` now translated, updated the three
+`extraction-yield-calculator` pages (batch 9) to link it via `translationsFor` instead of the stale
+"(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback-label link.
+
+**Noted but out of scope for this batch:** the English `extraction-yield-calculator.astro` and the
+guide's own English source link to `/guides/pour-over-troubleshooting/` without an `isLive()` gate,
+even though `STAGE.diagnosticPourOver` (`2027-01-08`) is still in the future as of today's build date
+— so the English link itself points at a page that isn't live yet. This is a pre-existing condition
+in the English original, unrelated to translation, and unaffected by this batch (the new locale
+pages carry the same `published={STAGE.diagnosticPourOver}` gate as the English page, so they go
+live together). Flagging here rather than fixing, since widening scope to an English-page staging
+gate is a separate concern from the translation rollout.
+
+Full check suite green (478 pages built, up from 475; 0 `astro check` errors across 265 files, up
+from 262; 31468 internal links across 479 pages; 475/477 pages through check-copy/check-mobile;
+check-creatives clean; all 5 tests passing; em-dash grep clean on all new/changed files). `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push;
+pushed cleanly (`cc9ad6f..11612ff`).
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (no new component
+this batch; the cold-brew fix was a data-lookup correction in existing `.astro` files, not a
+component change); 20 of 97 remaining hand-authored English pages translated (adds
+`pour-over-troubleshooting`). Both page-only candidates named at the end of batch 18 are now
+shipped. `/grinders/` remains the large remaining target, still gated behind Phase 2 — the next
+candidate needs fresh scoping of the remaining 77 untranslated pages rather than following an
+existing "(en inglés)" cross-link trail.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
