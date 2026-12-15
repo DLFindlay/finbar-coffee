@@ -4193,3 +4193,47 @@ open above in more detail (not just their headline) and found one more real, nar
 Score impact of the `/guides/` LCP fix won't show until next run's PSI pull (this page was already
 at 100/no Core Web Vital regression, so the benefit here is a lower, more robust LCP under heavier
 load/slower connections rather than a visible score change this run).
+
+## 2026-12-15 — New finding: /tools/ hub added to close a real orphan-page gap
+
+After logging the above, kept looking for other optimisations and built a reverse link-graph
+of the whole `dist/` output (who links to each page, not just who each page links out to —
+`audit-links.mjs` only measures the latter). Found 37 pages with zero inbound internal links.
+
+Most were a false alarm: `/guides/` and `/recipes/` are both auto-generated hubs
+(`GUIDE_PAGES`/`RECIPE_PAGES` in `src/lib/pages.ts`, filtered by `isLive()`), so every guide and
+recipe gets a real link the moment its stage date passes, with nothing further to do - that's
+exactly the mechanism CLAUDE.md's "orphaned on launch" warning (the 204 grinder x method pages,
+2026-12-08) says should exist and apparently didn't for that batch.
+
+**The real gap: there was no equivalent hub for the other `section: 'tool'` pages** (calculators,
+burr-finder, brew-timer, etc.). `NAV` (`src/lib/site.ts`) only ever listed 4 of the 17 tool pages
+(grinders, grind-size-chart, ratio-calculator, guides), and the rest depend entirely on some other
+page's hand-curated `related` array mentioning them (rendered by `RelatedLinks.astro`, which only
+shows a card for a target that's both listed *and* already live). Checked which of today's 6
+still-missing-inbound-link tools (`burr-finder`, `caffeine-curfew-calculator`,
+`coffee-gift-finder`, `descale-schedule-generator`, `espresso-troubleshooter`,
+`moka-pot-ratio-calculator`) would actually self-resolve this way: `coffee-gift-finder` (via the
+already-live `/grinder-quiz/`), `caffeine-curfew-calculator` (via the already-live
+`/caffeine-half-life-calculator/`) and `moka-pot-ratio-calculator` (via two already-live pages)
+would have been fine on their own. **`burr-finder`, `descale-schedule-generator` and
+`espresso-troubleshooter` would not** - nothing live references any of them, so each would have
+launched exactly as orphaned as the grinder x method pages did, with only a sitemap entry for
+discovery.
+
+**Fix:** added a `/tools/` index page, same pattern as `/guides/` and `/recipes/` - a new
+`TOOL_PAGES` export in `src/lib/pages.ts` (every `section: 'tool'` page except the 3 already in
+`NAV` and the hub itself, filtered by `isLive()`), rendered as a simple title+blurb list
+(`src/pages/tools/index.astro`), and added `/tools/` to `NAV` so every page's header and footer
+link to it. This closes the gap permanently, for the 3 tools above and for any future tool page,
+the same way `/guides/` and `/recipes/` already do for their sections - no more "remember to add a
+link when X ships" risk for this whole page type.
+
+Verified: full build (410 pages now, was 408) plus `check-links` (28,609 internal links resolve),
+`check-copy` (406 pages pass), `astro check` (0 errors), `check-mobile` (408 pages fit 320px) and
+`check-creatives` all pass clean. Re-ran the reverse-link-graph scan after the fix: the only
+pages still showing zero inbound links are ones not live yet (expected - the same self-resolving
+pattern as guides/recipes) plus the two legal pages and a search-engine verification file (`/privacy/`,
+`/yandex_....html`), neither of which link-density guidance applies to anyway.
+
+Committed and pushed. Netlify: all 5 most recent deploys `ready`, no errors.

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TOOL_PAGES } from '../../lib/pages';
+import { pageItemList } from '../../lib/schema';
+
+const title = 'Every coffee calculator and tool on Finbar Coffee';
+const description =
+  'Every calculator and tool in one place: ratios, extraction, caffeine, cost per cup, grinder matching and more.';
+---
+<Base title={title} description={description} pageType="CollectionPage" schema={[pageItemList('Finbar Coffee tools', TOOL_PAGES)]}>
+  <div class="wrap">
+    <p class="eyebrow">Tools</p>
+    <h1>{title}</h1>
+    <p class="lede">
+      Our two most-used tools, the <a href="/coffee-ratio-calculator/">ratio calculator</a> and the
+      <a href="/grind-size-chart/">grind size chart</a>, live in the main menu above. Everything else we've built is
+      listed here.
+    </p>
+    <ul class="tools">
+      {TOOL_PAGES.map((t) => (
+        <li class="card">
+          <h2><a href={t.path}>{t.title}</a></h2>
+          <p>{t.blurb}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .tools {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .tools h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+  .tools h2 a {
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  .tools h2 a:hover {
+    color: var(--terracotta);
+  }
+  .tools p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

@@ -745,6 +745,16 @@ export const PAGES: PageMeta[] = [
     related: ['/guides/descale-by-water-hardness/', '/guides/water-hardness-by-state/'],
   },
   {
+    path: '/tools/',
+    title: 'Every coffee calculator and tool on Finbar Coffee',
+    short: 'Tools',
+    section: 'tool',
+    published: D,
+    modified: D,
+    blurb: 'Every calculator and tool in one place: ratios, extraction, caffeine, cost per cup, grinder matching and more.',
+    related: ['/coffee-ratio-calculator/', '/grinders/', '/grind-size-chart/'],
+  },
+  {
     path: '/recipes/',
     title: 'Coffee recipes from the people who made them famous',
     short: 'Recipes',
@@ -1376,6 +1386,21 @@ export const GUIDE_PAGES = PAGES.filter(
 
 /** Live recipe pages (excludes the /recipes/ hub itself). */
 export const RECIPE_PAGES = PAGES.filter((p) => p.path.startsWith('/recipes/') && p.path !== '/recipes/' && isLive(p.path));
+
+/**
+ * Live tool/calculator pages (excludes the /tools/ hub itself and /grinders/, /grind-size-chart/
+ * and /coffee-ratio-calculator/, which already have their own permanent link in the site nav).
+ * Exists so a new calculator gets a real internal link the moment it goes live, the same way
+ * GUIDE_PAGES and RECIPE_PAGES do for guides and recipes -- otherwise a tool page can sit
+ * orphaned indefinitely, since nothing else on the site reliably links to a brand-new calculator.
+ */
+export const TOOL_PAGES = PAGES.filter(
+  (p) =>
+    p.section === 'tool' &&
+    p.path !== '/tools/' &&
+    !['/grinders/', '/grind-size-chart/', '/coffee-ratio-calculator/'].includes(p.path) &&
+    isLive(p.path),
+);
 
 /** Slug used for the page's social image, /og/{slug}.png */
 export function ogSlug(path: string): string {
