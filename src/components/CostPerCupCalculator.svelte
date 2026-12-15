@@ -6,6 +6,9 @@
   import { onMount } from 'svelte';
   import { readParams, writeParams, num as numParam } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
+  import { COST_PER_CUP_STRINGS } from '../lib/i18n-strings';
 
   interface Bag {
     label: string;
@@ -13,10 +16,19 @@
     grams: number;
   }
 
+  /** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed — every label below falls back to the original hardcoded English string. */
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? COST_PER_CUP_STRINGS[locale] : undefined);
+  function localizedName(m: (typeof BREW_METHODS)[number]): string {
+    if (!locale) return m.name;
+    return BREW_METHOD_I18N[locale][m.id]?.name ?? m.name;
+  }
+
   // Common US retail sizes: a 12 oz bag and a 2 lb (32 oz) bag.
   let bags: Bag[] = $state([
-    { label: 'Bag A', price: 18, grams: 12 * G_PER_OZ },
-    { label: 'Bag B', price: 40, grams: 32 * G_PER_OZ },
+    { label: t?.bagA ?? 'Bag A', price: 18, grams: 12 * G_PER_OZ },
+    { label: t?.bagB ?? 'Bag B', price: 40, grams: 32 * G_PER_OZ },
   ]);
   let methodId = $state('pour-over');
   let doseG = $state(doseForOneServingG(METHOD_BY_ID['pour-over']));
@@ -113,15 +125,15 @@
 <div class="calc card">
   <div class="calc__top">
     <label class="field field--method">
-      <span>Brew method (sets the dose per cup)</span>
+      <span>{t?.brewMethodLabel ?? 'Brew method (sets the dose per cup)'}</span>
       <select value={methodId} onchange={(e) => setMethod(e.currentTarget.value)}>
         {#each BREW_METHODS as m}
-          <option value={m.id}>{m.name}</option>
+          <option value={m.id}>{localizedName(m)}</option>
         {/each}
       </select>
     </label>
     <label class="field field--dose">
-      <span>Coffee per cup</span>
+      <span>{t?.coffeePerCup ?? 'Coffee per cup'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 0.05 : 0.5}
           value={us ? round(doseG / G_PER_OZ, 2) : round(doseG, 1)} oninput={setDose} />
@@ -131,23 +143,28 @@
     <UnitToggle source="cost_per_cup" />
   </div>
   <p class="small muted hint">
-    {us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} per cup{METHOD_BY_ID[methodId].servings ? `, one mug of a ${METHOD_BY_ID[methodId].defaultDoseG} g batch` : ''}. Change it to match your own recipe.
+    {#if METHOD_BY_ID[methodId].servings}
+      {t?.hintBatch(us ? `${round(doseG / G_PER_OZ, 2)} oz` : `${round(doseG, 1)} g`, METHOD_BY_ID[methodId].defaultDoseG) ?? `${us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} per cup, one mug of a ${METHOD_BY_ID[methodId].defaultDoseG} g batch`}
+    {:else}
+      {t?.hintPerCup(us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`) ?? `${us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} per cup`}
+    {/if}
+    {t?.hintChangeIt ?? 'Change it to match your own recipe.'}
   </p>
 
   <div class="bags">
     {#each bags as b, i}
       <section class="bag" class:best={cheaper?.i === i} aria-labelledby={`bag-${i}`}>
-        <h2 id={`bag-${i}`}>{b.label}{#if cheaper?.i === i}<span class="badge">Better value</span>{/if}</h2>
+        <h2 id={`bag-${i}`}>{b.label}{#if cheaper?.i === i}<span class="badge">{t?.betterValue ?? 'Better value'}</span>{/if}</h2>
         <div class="bag__inputs">
           <label class="field">
-            <span>Price</span>
+            <span>{t?.price ?? 'Price'}</span>
             <div class="input">
               <em>$</em>
               <input type="number" inputmode="decimal" min="0" step="0.5" value={b.price} oninput={(e) => setPrice(b, e)} />
             </div>
           </label>
           <label class="field">
-            <span>Bag weight</span>
+            <span>{t?.bagWeight ?? 'Bag weight'}</span>
             <div class="input">
               <input type="number" inputmode="decimal" min="0" step={us ? 1 : 10}
                 value={us ? round(b.grams / G_PER_OZ, 1) : Math.round(b.grams)} oninput={(e) => setWeight(b, e)} />
@@ -157,16 +174,16 @@
         </div>
         <dl class="out" aria-live="polite">
           <div>
-            <dt>Per cup</dt>
+            <dt>{t?.perCup ?? 'Per cup'}</dt>
             <dd>{money(results[i].perCup)}</dd>
           </div>
           <div>
-            <dt>Per 100 g</dt>
+            <dt>{t?.per100g ?? 'Per 100 g'}</dt>
             <dd>{money(results[i].per100)}</dd>
-            {#if us}<dd class="sub">{money(results[i].perLb)} per lb</dd>{/if}
+            {#if us}<dd class="sub">{money(results[i].perLb)} {t?.perLb ?? 'per lb'}</dd>{/if}
           </div>
           <div>
-            <dt>Cups per bag</dt>
+            <dt>{t?.cupsPerBag ?? 'Cups per bag'}</dt>
             <dd>{results[i].cups}</dd>
           </div>
         </dl>
@@ -176,24 +193,32 @@
 
   <p class="verdict" aria-live="polite">
     {#if cheaper}
-      <strong>{bags[cheaper.i].label} is {Math.round(cheaper.pct)}% cheaper per cup</strong>, saving {money(cheaper.saving)} a cup
-      (about {money(cheaper.saving * 365)} a year at one cup a day).
+      {@const pct = Math.round(cheaper.pct)}
+      {@const saving = money(cheaper.saving)}
+      {@const yearly = money(cheaper.saving * 365)}
+      {#if t}
+        {t.cheaperVerdict(bags[cheaper.i].label, pct, saving, yearly)}
+      {:else}
+        <strong>{bags[cheaper.i].label} is {pct}% cheaper per cup</strong>, saving {saving} a cup
+        (about {yearly} a year at one cup a day).
+      {/if}
     {:else}
-      Both bags cost the same per cup.
+      {t?.sameCost ?? 'Both bags cost the same per cup.'}
     {/if}
   </p>
-  <p class="small muted foot">Any currency works: the maths is the same. Runs entirely in your browser.</p>
+  <p class="small muted foot">{t?.anyCurrency ?? 'Any currency works: the maths is the same. Runs entirely in your browser.'}</p>
 </div>
 
 <style>
-  .calc { display: grid; gap: 1rem; }
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .calc__top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; }
   .field { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); min-width: 0; }
   .field--method { flex: 1 1 16rem; max-width: 24rem; }
   .field--dose { flex: 0 1 10rem; }
   select, input[type='number'] {
     font: 500 1rem var(--font-sans); color: var(--espresso); background: var(--white);
-    border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.7rem; width: 100%;
+    border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.7rem; width: 100%; max-width: 100%; min-width: 0;
+    box-sizing: border-box;
   }
   .input { display: flex; align-items: center; gap: 0.4rem; }
   .input input { font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }

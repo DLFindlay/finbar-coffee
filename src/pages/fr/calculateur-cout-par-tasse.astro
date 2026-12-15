@@ -1,0 +1,130 @@
+---
+/**
+ * French translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
+ * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
+ * rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cost-per-cup-calculator-hero.jpg';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Calculateur de coût par tasse de café';
+const description =
+  "Calculez ce que coûte vraiment chaque tasse de café à partir du prix et du poids du paquet, et comparez deux paquets côte à côte par tasse et pour 100 g.";
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.fr[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: 'Comment calculer le coût d’une tasse de café ?',
+    a: "Divisez le prix du paquet par son poids pour obtenir le prix au gramme, puis multipliez-le par la quantité de café utilisée par tasse. Un paquet à 18 $ de 340 g (12 oz) préparé à 20 g par tasse coûte environ 1,06 $ la tasse.",
+  },
+  {
+    q: 'Un plus gros paquet de café est-il toujours plus avantageux ?',
+    a: "En général par gramme, mais pas toujours, et l'économie ne compte que si vous finissez le paquet pendant qu'il a encore bon goût. Comparez au prix pour 100 g (ou par livre) plutôt qu'au prix affiché ; le calculateur fait les deux à la fois.",
+  },
+  {
+    q: 'Combien de tasses dans un paquet de café de 12 oz ?',
+    a: "À 20 g par tasse, une dose courante en filtre, un paquet de 12 oz (340 g) donne environ 17 tasses. À la dose typique d'une cafetière filtre, environ 14 g par tasse, cela donne environ 24 tasses.",
+  },
+  {
+    q: 'Moudre son café soi-même permet-il d’économiser ?',
+    a: "Les grains entiers et le café déjà moulu coûtent généralement à peu près le même prix au gramme. L'économie d'un moulin se situe dans le goût et dans le fait de ne pas gâcher de café éventé, pas dans le prix.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur de coût par tasse', path: '/fr/calculateur-cout-par-tasse/' }]}
+  schema={[
+    webAppSchema('Calculateur de coût par tasse Finbar Coffee', '/fr/calculateur-cout-par-tasse/', description, [
+      'Coût par tasse à partir du prix, du poids et de la dose du paquet',
+      'Coût pour 100 g et par livre',
+      'Deux paquets comparés côte à côte',
+      'Doses prédéfinies pour 7 méthodes de préparation',
+      'Unités impériales et métriques',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment calculer ce que coûte une tasse de café',
+      description: 'Transformez un prix de paquet en coût par tasse à partir du poids du paquet et de votre dose.',
+      path: '/fr/calculateur-cout-par-tasse/',
+      totalTime: 'PT1M',
+      tool: ['Balance de cuisine'],
+      steps: [
+        { name: 'Trouvez le prix au gramme', text: 'Divisez le prix du paquet par son poids en grammes (12 oz font 340 g ; 2 lb font 907 g).' },
+        { name: 'Pesez votre dose', text: 'Pesez le café utilisé pour une tasse, par exemple 20 g pour un café filtre.' },
+        { name: 'Multipliez', text: 'Multipliez le prix au gramme par votre dose pour obtenir le coût par tasse.' },
+        { name: 'Comparez pour 100 g', text: 'Pour comparer équitablement deux paquets, multipliez chaque prix au gramme par 100.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/fr/calculateur-cout-par-tasse/" locale="fr" />
+    <p class="lede">Entrez deux paquets et la quantité de café utilisée par tasse. Le coût par tasse et pour 100 g se met à jour pendant que vous saisissez.</p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'une tasse de café en équilibre sur une balance face à des grains de café, représentant le coût par tasse" quality={65} />
+
+    <CostPerCupCalculator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> coût par tasse = prix du paquet ÷ poids du paquet × café par tasse. Un
+          paquet à 18 $ de 340 g (12 oz) à 20 g par tasse coûte environ 1,06 $ la tasse, soit 5,29 $ pour 100 g.
+        </p>
+      </div>
+
+      <h2>Café par tasse selon la méthode de préparation</h2>
+      <p>Les doses prédéfinies proviennent des mêmes valeurs par défaut que notre <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio café-eau</a>.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Méthode</th><th scope="col">Café par tasse</th><th scope="col">Tasses dans un paquet de 12 oz</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => {
+              const g = doseForOneServingG(m);
+              return (
+                <tr>
+                  <th scope="row">{methodName(m.id, m.name)}</th>
+                  <td>{Math.round(g * 10) / 10} g ({(g / 28.3495).toFixed(2)} oz){m.servings ? ' par tasse' : ''}</td>
+                  <td>{Math.floor(340 / g)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Le cold brew utilise beaucoup de café par lot car c'est un concentré que l'on dilue ensuite ; un lot donne plusieurs verres.</p>
+
+      <h2>Réduire le coût sans sacrifier le goût</h2>
+      <p>
+        La dose est le facteur qui pèse le plus sur le coût par tasse. La plupart des gens qui pèsent leur café pour
+        la première fois découvrent qu'ils en utilisaient plus que nécessaire, car les cuillères varient. Ajustez
+        d'abord le ratio, puis la mouture : une tasse à 1:17 utilise environ 6 % de café en moins qu'à 1:16, et avec
+        une mouture bien réglée, beaucoup ne font pas la différence.
+      </p>
+      <p>
+        La fraîcheur compte plus que la taille du paquet. Un paquet de 2 lb coûte moins cher au gramme, mais les
+        grains entiers perdent de leur arôme quelques semaines après l'ouverture. Si un gros paquet vous prend deux
+        mois à terminer, les dernières tasses ne valent peut-être pas l'économie.
+      </p>
+      <p>
+        Si vous envisagez aussi d'acheter un moulin, notre <a href="/guides/best-coffee-grinders/">guide des meilleurs moulins à café</a>
+        liste des prix datés pour chaque sélection, des moulins manuels économiques aux modèles haut de gamme.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

@@ -121,6 +121,89 @@ export const RATIO_CALC_STRINGS: Record<Locale, RatioCalcStrings> = {
   },
 };
 
+export interface CostPerCupStrings {
+  brewMethodLabel: string;
+  coffeePerCup: string;
+  hintPerCup: (amount: string) => string;
+  hintBatch: (amount: string, batchG: number) => string;
+  hintChangeIt: string;
+  betterValue: string;
+  bagA: string;
+  bagB: string;
+  price: string;
+  bagWeight: string;
+  perCup: string;
+  per100g: string;
+  perLb: string;
+  cupsPerBag: string;
+  cheaperVerdict: (bag: string, pct: number, saving: string, yearly: string) => string;
+  sameCost: string;
+  anyCurrency: string;
+}
+
+export const COST_PER_CUP_STRINGS: Record<Locale, CostPerCupStrings> = {
+  es: {
+    brewMethodLabel: 'Método de preparación (fija la dosis por taza)',
+    coffeePerCup: 'Café por taza',
+    hintPerCup: (amount) => `${amount} por taza`,
+    hintBatch: (amount, batchG) => `${amount} por taza, una taza de un lote de ${batchG} g`,
+    hintChangeIt: 'Cámbialo para ajustarlo a tu propia receta.',
+    betterValue: 'Mejor relación calidad-precio',
+    bagA: 'Bolsa A',
+    bagB: 'Bolsa B',
+    price: 'Precio',
+    bagWeight: 'Peso de la bolsa',
+    perCup: 'Por taza',
+    per100g: 'Por 100 g',
+    perLb: 'por libra',
+    cupsPerBag: 'Tazas por bolsa',
+    cheaperVerdict: (bag, pct, saving, yearly) =>
+      `${bag} es un ${pct}% más barata por taza, lo que ahorra ${saving} por taza (unos ${yearly} al año tomando una taza al día).`,
+    sameCost: 'Ambas bolsas cuestan lo mismo por taza.',
+    anyCurrency: 'Funciona con cualquier moneda: la cuenta es la misma. Se ejecuta enteramente en tu navegador.',
+  },
+  de: {
+    brewMethodLabel: 'Brühmethode (legt die Dosis pro Tasse fest)',
+    coffeePerCup: 'Kaffee pro Tasse',
+    hintPerCup: (amount) => `${amount} pro Tasse`,
+    hintBatch: (amount, batchG) => `${amount} pro Tasse, eine Tasse aus einem ${batchG}-g-Ansatz`,
+    hintChangeIt: 'Passe es an dein eigenes Rezept an.',
+    betterValue: 'Besseres Preis-Leistungs-Verhältnis',
+    bagA: 'Beutel A',
+    bagB: 'Beutel B',
+    price: 'Preis',
+    bagWeight: 'Beutelgewicht',
+    perCup: 'Pro Tasse',
+    per100g: 'Pro 100 g',
+    perLb: 'pro Pfund',
+    cupsPerBag: 'Tassen pro Beutel',
+    cheaperVerdict: (bag, pct, saving, yearly) =>
+      `${bag} ist ${pct}% günstiger pro Tasse und spart ${saving} pro Tasse (etwa ${yearly} pro Jahr bei einer Tasse täglich).`,
+    sameCost: 'Beide Beutel kosten pro Tasse gleich viel.',
+    anyCurrency: 'Funktioniert mit jeder Währung: Die Rechnung bleibt gleich. Läuft vollständig in deinem Browser.',
+  },
+  fr: {
+    brewMethodLabel: 'Méthode de préparation (fixe la dose par tasse)',
+    coffeePerCup: 'Café par tasse',
+    hintPerCup: (amount) => `${amount} par tasse`,
+    hintBatch: (amount, batchG) => `${amount} par tasse, une tasse d'un lot de ${batchG} g`,
+    hintChangeIt: 'Modifiez-la selon votre propre recette.',
+    betterValue: 'Meilleur rapport qualité-prix',
+    bagA: 'Sachet A',
+    bagB: 'Sachet B',
+    price: 'Prix',
+    bagWeight: 'Poids du sachet',
+    perCup: 'Par tasse',
+    per100g: 'Pour 100 g',
+    perLb: 'par livre',
+    cupsPerBag: 'Tasses par sachet',
+    cheaperVerdict: (bag, pct, saving, yearly) =>
+      `${bag} est ${pct} % moins cher par tasse, soit une économie de ${saving} par tasse (environ ${yearly} par an à raison d'une tasse par jour).`,
+    sameCost: 'Les deux sachets coûtent le même prix par tasse.',
+    anyCurrency: "Fonctionne avec n'importe quelle devise : le calcul reste le même. S'exécute entièrement dans votre navigateur.",
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

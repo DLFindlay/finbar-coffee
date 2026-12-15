@@ -1,0 +1,130 @@
+---
+/**
+ * Spanish translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
+ * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
+ * rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cost-per-cup-calculator-hero.jpg';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Calculadora de coste por taza de café';
+const description =
+  'Calcula cuánto cuesta realmente cada taza de café a partir del precio y el peso de la bolsa, y compara dos bolsas a la vez por taza y por 100 g.';
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.es[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: '¿Cómo calculo el coste de una taza de café?',
+    a: 'Divide el precio de la bolsa entre su peso para obtener el precio por gramo, y multiplícalo por el café que usas en cada taza. Una bolsa de 18 $ y 340 g (12 oz) preparada a 20 g por taza cuesta alrededor de 1,06 $ la taza.',
+  },
+  {
+    q: '¿Una bolsa de café más grande siempre sale más a cuenta?',
+    a: 'Normalmente sí por gramo, pero no siempre, y solo compensa si terminas la bolsa mientras el café aún sabe bien. Compara por 100 g (o por libra) en lugar de fijarte solo en el precio de etiqueta; la calculadora hace ambas cosas a la vez.',
+  },
+  {
+    q: '¿Cuántas tazas salen de una bolsa de 12 oz de café?',
+    a: 'A 20 g por taza, una dosis habitual para vertido, una bolsa de 12 oz (340 g) da unas 17 tazas. Con la dosis típica de cafetera de goteo, unos 14 g por taza, da unas 24.',
+  },
+  {
+    q: '¿Moler el café en casa ahorra dinero?',
+    a: 'El grano entero y el café ya molido suelen costar más o menos lo mismo por gramo. El ahorro de tener un molinillo está en el sabor y en no desperdiciar café rancio, no en el precio.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Calculadora de coste por taza', path: '/es/calculadora-de-coste-por-taza/' }]}
+  schema={[
+    webAppSchema('Calculadora de coste por taza de Finbar Coffee', '/es/calculadora-de-coste-por-taza/', description, [
+      'Coste por taza a partir del precio, el peso y la dosis de la bolsa',
+      'Coste por 100 g y por libra',
+      'Dos bolsas comparadas lado a lado',
+      'Dosis predefinidas para 7 métodos de preparación',
+      'Unidades en onzas y métrico',
+    ], 'es-ES'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Cómo calcular lo que cuesta una taza de café',
+      description: 'Convierte el precio de una bolsa en un coste por taza usando el peso de la bolsa y tu dosis.',
+      path: '/es/calculadora-de-coste-por-taza/',
+      totalTime: 'PT1M',
+      tool: ['Báscula de cocina'],
+      steps: [
+        { name: 'Calcula el precio por gramo', text: 'Divide el precio de la bolsa entre su peso en gramos (12 oz son 340 g; 2 lb son 907 g).' },
+        { name: 'Pesa tu dosis', text: 'Pesa el café que usas para una taza, por ejemplo 20 g para vertido.' },
+        { name: 'Multiplica', text: 'Multiplica el precio por gramo por tu dosis para obtener el coste por taza.' },
+        { name: 'Compara por 100 g', text: 'Para comparar dos bolsas de forma justa, multiplica cada precio por gramo por 100.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/es/calculadora-de-coste-por-taza/" locale="es" />
+    <p class="lede">Introduce dos bolsas y cuánto café usas por taza. El coste por taza y por 100 g se actualiza mientras escribes.</p>
+    <ArticleHero src={heroImage} alt="Ilustración abstracta de una taza de café en equilibrio sobre una balanza con granos de café, que representa el coste por taza" quality={65} />
+
+    <CostPerCupCalculator client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> coste por taza = precio de la bolsa ÷ peso de la bolsa × café por taza. Una
+          bolsa de 18 $ y 340 g (12 oz) a 20 g por taza cuesta unos 1,06 $ la taza, o 5,29 $ por 100 g.
+        </p>
+      </div>
+
+      <h2>Café por taza según el método de preparación</h2>
+      <p>Las dosis predefinidas vienen de los mismos valores por defecto que nuestra <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de ratio de café</a>.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+        <table>
+          <thead><tr><th scope="col">Método</th><th scope="col">Café por taza</th><th scope="col">Tazas de una bolsa de 12 oz</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => {
+              const g = doseForOneServingG(m);
+              return (
+                <tr>
+                  <th scope="row">{methodName(m.id, m.name)}</th>
+                  <td>{Math.round(g * 10) / 10} g ({(g / 28.3495).toFixed(2)} oz){m.servings ? ' por taza' : ''}</td>
+                  <td>{Math.floor(340 / g)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">El cold brew usa mucho café por lote porque es un concentrado que se diluye después; un lote da para varios vasos.</p>
+
+      <h2>Abaratar tu café sin que sepa peor</h2>
+      <p>
+        La dosis es el número que más mueve el coste por taza. Mucha gente que pesa su café por primera vez descubre
+        que usaba más del que necesitaba, porque las cucharadas varían. Ajusta primero el ratio y luego la molienda:
+        una taza a 1:17 usa alrededor de un 6% menos de café que a 1:16, y con una molienda bien ajustada muchas
+        personas no notan la diferencia.
+      </p>
+      <p>
+        La frescura importa más que el tamaño de la bolsa. Una bolsa de 2 lb sale más barata por gramo, pero el
+        grano entero empieza a perder aroma unas semanas después de abrirla. Si tardas dos meses en terminar una
+        bolsa grande, puede que las últimas tazas no compensen el ahorro.
+      </p>
+      <p>
+        Si también estás valorando comprar un molinillo, nuestra <a href="/guides/best-coffee-grinders/">guía de los mejores molinillos de café</a>
+        incluye precios fechados para cada recomendación, desde molinillos manuales económicos en adelante.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

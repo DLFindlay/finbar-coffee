@@ -50,6 +50,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/anleitungen/kaffee-wasser-verhaeltnis/',
     fr: '/fr/guides/ratio-cafe-eau/',
   },
+  '/cost-per-cup-calculator/': {
+    es: '/es/calculadora-de-coste-por-taza/',
+    de: '/de/kaffeekosten-pro-tasse-rechner/',
+    fr: '/fr/calculateur-cout-par-tasse/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

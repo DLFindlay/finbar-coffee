@@ -1,0 +1,130 @@
+---
+/**
+ * German translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
+ * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
+ * rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cost-per-cup-calculator-hero.jpg';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Kaffeekosten-pro-Tasse-Rechner';
+const description =
+  'Berechne, was eine Tasse Kaffee wirklich kostet, ausgehend von Packungspreis und -gewicht, und vergleiche zwei Packungen direkt pro Tasse und pro 100 g.';
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.de[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: 'Wie berechne ich die Kosten einer Tasse Kaffee?',
+    a: 'Teile den Packungspreis durch das Packungsgewicht, um den Preis pro Gramm zu erhalten, und multipliziere ihn mit der Kaffeemenge, die du pro Tasse verwendest. Eine 18-$-Packung mit 340 g (12 oz) bei 20 g pro Tasse kostet etwa 1,06 $ pro Tasse.',
+  },
+  {
+    q: 'Ist eine größere Kaffeepackung immer die bessere Wahl?',
+    a: 'Pro Gramm meist schon, aber nicht immer, und es lohnt sich nur, wenn du die Packung aufbrauchst, solange der Kaffee noch gut schmeckt. Vergleiche pro 100 g (oder pro Pfund) statt nur den aufgedruckten Preis; der Rechner macht beides gleichzeitig.',
+  },
+  {
+    q: 'Wie viele Tassen ergeben sich aus einer 12-oz-Packung Kaffee?',
+    a: 'Bei 20 g pro Tasse, einer üblichen Dosis für Filterkaffee, ergibt eine 12-oz-Packung (340 g) etwa 17 Tassen. Bei der für Filtermaschinen typischen Dosis von rund 14 g pro Tasse sind es etwa 24.',
+  },
+  {
+    q: 'Spart das Mahlen zu Hause Geld?',
+    a: 'Ganze Bohnen und bereits gemahlener Kaffee kosten pro Gramm meist etwa gleich viel. Die Ersparnis einer Mühle liegt im Geschmack und darin, abgestandenen Kaffee nicht wegzuwerfen, nicht im Preis.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kosten-pro-Tasse-Rechner', path: '/de/kaffeekosten-pro-tasse-rechner/' }]}
+  schema={[
+    webAppSchema('Finbar Coffee Kosten-pro-Tasse-Rechner', '/de/kaffeekosten-pro-tasse-rechner/', description, [
+      'Kosten pro Tasse aus Packungspreis, -gewicht und Dosis',
+      'Kosten pro 100 g und pro Pfund',
+      'Zwei Packungen direkt nebeneinander verglichen',
+      'Dosis-Voreinstellungen für 7 Brühmethoden',
+      'Einheiten in Unzen und metrisch',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'So berechnest du, was eine Tasse Kaffee kostet',
+      description: 'Rechne einen Packungspreis anhand von Packungsgewicht und Dosis in Kosten pro Tasse um.',
+      path: '/de/kaffeekosten-pro-tasse-rechner/',
+      totalTime: 'PT1M',
+      tool: ['Küchenwaage'],
+      steps: [
+        { name: 'Preis pro Gramm ermitteln', text: 'Teile den Packungspreis durch das Packungsgewicht in Gramm (12 oz sind 340 g; 2 lb sind 907 g).' },
+        { name: 'Deine Dosis abwiegen', text: 'Wiege den Kaffee ab, den du für eine Tasse verwendest, zum Beispiel 20 g für Filterkaffee.' },
+        { name: 'Multiplizieren', text: 'Multipliziere den Preis pro Gramm mit deiner Dosis, um die Kosten pro Tasse zu erhalten.' },
+        { name: 'Pro 100 g vergleichen', text: 'Um zwei Packungen fair zu vergleichen, multipliziere jeden Preis pro Gramm mit 100.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/de/kaffeekosten-pro-tasse-rechner/" locale="de" />
+    <p class="lede">Gib zwei Packungen und deine Kaffeemenge pro Tasse ein. Kosten pro Tasse und pro 100 g aktualisieren sich beim Tippen.</p>
+    <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Kaffeetasse auf einer Waage gegenüber Kaffeebohnen, die die Kosten pro Tasse darstellt" quality={65} />
+
+    <CostPerCupCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Kosten pro Tasse = Packungspreis ÷ Packungsgewicht × Kaffee pro Tasse. Eine
+          18-$-Packung mit 340 g (12 oz) bei 20 g pro Tasse kostet etwa 1,06 $ pro Tasse, oder 5,29 $ pro 100 g.
+        </p>
+      </div>
+
+      <h2>Kaffee pro Tasse nach Brühmethode</h2>
+      <p>Die Dosis-Voreinstellungen stammen aus denselben Standardwerten wie unser <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Wasser-Verhältnis-Rechner</a>.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <thead><tr><th scope="col">Methode</th><th scope="col">Kaffee pro Tasse</th><th scope="col">Tassen aus einer 12-oz-Packung</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => {
+              const g = doseForOneServingG(m);
+              return (
+                <tr>
+                  <th scope="row">{methodName(m.id, m.name)}</th>
+                  <td>{Math.round(g * 10) / 10} g ({(g / 28.3495).toFixed(2)} oz){m.servings ? ' pro Tasse' : ''}</td>
+                  <td>{Math.floor(340 / g)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Cold Brew braucht viel Kaffee pro Ansatz, weil es sich um ein Konzentrat handelt, das später verdünnt wird; ein Ansatz ergibt mehrere Gläser.</p>
+
+      <h2>Kaffee günstiger machen, ohne dass er schlechter schmeckt</h2>
+      <p>
+        Die Dosis ist der Wert, der die Kosten pro Tasse am stärksten beeinflusst. Viele, die ihren Kaffee zum ersten
+        Mal abwiegen, stellen fest, dass sie mehr verwendet haben, als nötig war, weil Löffel unterschiedlich ausfallen.
+        Stelle zuerst das Verhältnis ein, dann den Mahlgrad: Eine Tasse bei 1:17 verbraucht etwa 6% weniger Kaffee als
+        bei 1:16, und bei gut eingestelltem Mahlgrad schmecken viele den Unterschied kaum.
+      </p>
+      <p>
+        Frische zählt mehr als Packungsgröße. Eine 2-lb-Packung ist pro Gramm günstiger, aber ganze Bohnen verlieren
+        einige Wochen nach dem Öffnen an Aroma. Wenn du zwei Monate für eine große Packung brauchst, lohnen sich die
+        letzten Tassen die Ersparnis womöglich nicht.
+      </p>
+      <p>
+        Wenn du auch über eine Mühle nachdenkst, listet unsere <a href="/guides/best-coffee-grinders/">Anleitung zu den besten Kaffeemühlen</a>
+        datierte Preise für jede Empfehlung, von günstigen Handmühlen aufwärts.
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>
