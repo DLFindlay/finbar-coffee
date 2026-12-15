@@ -1,0 +1,99 @@
+---
+/**
+ * German translation of /coffee-gift-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * /grinders/ and /grinder-quiz/ pages stay English, labeled "(auf Englisch)".
+ */
+import Base from '../../layouts/Base.astro';
+import CoffeeGiftFinder from '../../components/CoffeeGiftFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-gift-finder-hero.jpg';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/kaffee-geschenkefinder/';
+const title = 'Kaffee-Geschenkefinder';
+const description = `Wähle ein Budget und für wen es ist, und erhalte Mühlenvorschläge aus unserem Datensatz von ${grinders.length} plus Ideen ohne Mühle, von einer Waage bis zu einer Espressomaschine.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  price_usd: g.price_usd,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+
+const faq = [
+  {
+    q: 'Was, wenn die Person, für die ich kaufe, schon eine tolle Mühle hat?',
+    a: 'Wähle "Hat schon eine Mühle, die er/sie liebt" als Empfänger; der Finder neigt dann zu Single-Dose-Mühlen und Zubehör (Puck-Vorbereitungs-Werkzeuge, eine bessere Waage, ein Abo) statt eine Mühle vorzuschlagen, die mit einer bereits geliebten konkurrieren würde.',
+  },
+  {
+    q: 'Ist eine Mühle immer ein besseres Geschenk als eine Maschine oder ein Zubehörteil?',
+    a: 'Nein, und das Tool nimmt das nicht an. Bei niedrigeren Budgets tun eine Waage oder ein Aufbewahrungsbehälter oft mehr für jemandes Kaffee als eine Billigmühle. Bei höheren Budgets, für jemanden, der Espresso schon ernst nimmt, kann die Maschine selbst wichtiger sein als ein weiteres Mühlen-Upgrade.',
+  },
+  {
+    q: 'Wie werden die Mühlenpreise aktuell gehalten?',
+    a: `Die Mühlenpreise hier stammen aus demselben Datensatz, der auf der ganzen Seite verwendet wird, jeder mit eigenem Datum der letzten Prüfung${datasetModified ? ` (zuletzt aktualisiert am ${fmt(datasetModified)})` : ''}. Siehe <a href="/how-we-test/">wie wir testen (auf Englisch)</a> für die vollständige Methodik.`,
+  },
+  {
+    q: 'Was, wenn nichts genau zu dem gewählten Budget passt?',
+    a: 'Unser Datensatz deckt nicht jeden Preispunkt jeder Kategorie ab, sodass ein enges Budgetband speziell bei Mühlen leer ausgehen kann. Die Nicht-Mühle-Ideen im selben Budget sind so gewählt, dass sie trotzdem etwas Konkretes zum Kaufen bieten, und ein Budgetband höher zeigt meist auch eine Mühle.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kaffee-Geschenkefinder', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Kaffee-Geschenkefinder', path, description, [
+      'Mühlenvorschläge aus unserem datierten Datensatz, gefiltert nach Budget und Empfänger',
+      'Nicht-Mühle-Ideen in jedem Budgetband',
+      'Teilbarer Link zu einem bestimmten Ergebnis',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="de" />
+    <p class="lede">
+      Wähle ein Budget und für wen es ist. Wir schlagen passende Mühlen aus unserem Datensatz vor, plus ein
+      paar Ideen, die überhaupt keine Mühle sind.
+    </p>
+    <ArticleHero src={heroImage} alt="Ein eingepacktes Kaffeegeschenk-Paket" />
+
+    <CoffeeGiftFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="de" />
+
+    <div class="prose">
+      <h2>Wie das Matching funktioniert</h2>
+      <p>
+        Das Budget setzt eine Preisobergrenze (und eine lockere Untergrenze, damit "350 $ und mehr" keine
+        40-$-Handmühle zeigt). Für wen es ist bestimmt, welche Mühlenkategorien Priorität bekommen: Jemand, der
+        gerade erst guten Kaffee entdeckt, neigt zu einer einfachen elektrischen oder einer fähigen Handmühle,
+        jemand, der schon eine Mühle hat, die er/sie liebt, neigt zu Single-Dose-Modellen und Zubehör statt zu
+        einer Mühle, die mit dem bereits Besessenen konkurrieren würde, und ein Minimalist oder Vielreisender
+        neigt speziell zu Handmühlen.
+      </p>
+      <p>
+        Jedes Mühlenergebnis verlinkt zu seiner eigenen Seite oder Zeile in unserem{' '}
+        <a href="/grinders/">vollständigen Mühlenvergleich (auf Englisch)</a>, wo du die genauen Spezifikationen
+        und den Mahlwerktyp vor dem Kauf prüfen kannst. Wenn du lieber ein paar weitere Fragen beantworten und
+        auch nach Brühmethode gematcht werden möchtest, ist der{' '}
+        <a href="/grinder-quiz/">Mühlen-Quiz (auf Englisch)</a> dafür gemacht.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

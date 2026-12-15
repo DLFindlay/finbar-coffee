@@ -1,0 +1,99 @@
+---
+/**
+ * Spanish translation of /coffee-gift-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * /grinders/ and /grinder-quiz/ pages stay English, labeled "(en inglés)".
+ */
+import Base from '../../layouts/Base.astro';
+import CoffeeGiftFinder from '../../components/CoffeeGiftFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-gift-finder-hero.jpg';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/buscador-de-regalos-de-cafe/';
+const title = 'Buscador de regalos de café';
+const description = `Elige un presupuesto y para quién es, y obtén selecciones de molinillo de nuestro conjunto de datos de ${grinders.length} además de ideas sin molinillo, desde una báscula hasta una máquina de espresso.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  price_usd: g.price_usd,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+
+const faq = [
+  {
+    q: '¿Y si la persona para la que compro ya tiene un gran molinillo?',
+    a: 'Elige "Ya tiene un molinillo que le encanta" como destinatario; el buscador se inclina hacia molinillos de dosis única y accesorios (herramientas de preparación de pastilla, una mejor báscula, una suscripción) en vez de sugerir un molinillo que competiría con uno que ya le gusta.',
+  },
+  {
+    q: '¿Un molinillo es siempre mejor regalo que una máquina o un accesorio?',
+    a: 'No, y la herramienta no asume eso. Con presupuestos bajos, una báscula o un bote de almacenamiento suelen hacer más por el café de alguien que un molinillo de saldo. Con presupuestos altos, para alguien ya serio con el espresso, la máquina en sí puede importar más que otra mejora de molinillo.',
+  },
+  {
+    q: '¿Cómo se mantienen actualizados los precios de los molinillos?',
+    a: `Los precios de molinillo aquí provienen del mismo conjunto de datos usado en todo el sitio, cada uno con su propia fecha de última comprobación${datasetModified ? ` (actualizado más recientemente el ${fmt(datasetModified)})` : ''}. Consulta <a href="/how-we-test/">cómo probamos (en inglés)</a> para la metodología completa.`,
+  },
+  {
+    q: '¿Y si nada encaja exactamente con el presupuesto que elegí?',
+    a: 'Nuestro conjunto de datos no cubre cada punto de precio de cada categoría, así que una franja de presupuesto estrecha puede quedar vacía específicamente para molinillos. Las ideas sin molinillo al mismo presupuesto están elegidas para darte igualmente algo concreto que comprar, y ampliar el presupuesto una franja suele hacer aparecer también un molinillo.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Buscador de regalos de café', path }]}
+  schema={[
+    webAppSchema('Buscador de regalos de café de Finbar Coffee', path, description, [
+      'Selecciones de molinillo de nuestro conjunto de datos con fecha, filtradas por presupuesto y destinatario',
+      'Ideas sin molinillo en cada franja de presupuesto',
+      'Enlace compartible con un resultado específico',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="es" />
+    <p class="lede">
+      Elige un presupuesto y para quién es. Sugeriremos molinillos de nuestro conjunto de datos que encajen,
+      además de algunas ideas que no son en absoluto un molinillo.
+    </p>
+    <ArticleHero src={heroImage} alt="Un paquete de regalo de café envuelto" />
+
+    <CoffeeGiftFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="es" />
+
+    <div class="prose">
+      <h2>Cómo funciona la coincidencia</h2>
+      <p>
+        El presupuesto fija un techo de precio (y un suelo laxo, para que "350 $ o más" no muestre un molinillo
+        manual de 40 $). Para quién es fija qué categorías de molinillo tienen prioridad: alguien que se está
+        iniciando en el buen café se inclina hacia un eléctrico fácil o un molinillo manual capaz, alguien que
+        ya tiene un molinillo que le encanta se inclina hacia modelos de dosis única y accesorios en vez de un
+        molinillo que competiría con lo que ya tiene, y un minimalista o viajero se inclina específicamente
+        hacia molinillos manuales.
+      </p>
+      <p>
+        Cada resultado de molinillo enlaza a su propia página o fila en nuestra{' '}
+        <a href="/grinders/">comparativa completa de molinillos (en inglés)</a>, donde puedes comprobar las
+        especificaciones exactas y el tipo de muela antes de comprar. Si prefieres responder algunas preguntas
+        más y que te emparejemos también por método de preparación, el{' '}
+        <a href="/grinder-quiz/">test de molinillo (en inglés)</a> está hecho para eso.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

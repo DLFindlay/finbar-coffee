@@ -2,15 +2,29 @@
   import { onMount } from 'svelte';
   import { BUDGETS, RECIPIENTS, matchGrinders, nonGrinderGiftsFor, type Budget, type Recipient, type GiftGrinder } from '../lib/gift-finder';
   import { track } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { GIFT_FINDER_STRINGS } from '../lib/i18n-strings';
+  import { BUDGET_I18N, RECIPIENT_I18N, NON_GRINDER_GIFT_I18N, CATEGORY_I18N } from '../lib/i18n-gift-finder';
 
-  let { grinders, liveIds = [] }: { grinders: (GiftGrinder & { name: string })[]; liveIds?: string[] } = $props();
+  let { grinders, liveIds = [], locale }: { grinders: (GiftGrinder & { name: string })[]; liveIds?: string[]; locale?: Locale } = $props();
   const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
+  const t = $derived(locale ? GIFT_FINDER_STRINGS[locale] : undefined);
+  const budgetLabel = (b: { id: Budget; label: string }) => (locale ? BUDGET_I18N[locale][b.id] : b.label);
+  const recipientText = (r: { id: Recipient; label: string; hint: string }) =>
+    locale ? RECIPIENT_I18N[locale][r.id] : { label: r.label, hint: r.hint };
+  const categoryLabel = (c: GiftGrinder['category']) => (locale ? CATEGORY_I18N[locale][c] : c.replace('-', ' '));
 
   let budget = $state<Budget | null>(null);
   let recipient = $state<Recipient | null>(null);
 
   const grinderMatches = $derived(budget && recipient ? matchGrinders(grinders, budget, recipient) : []);
-  const nonGrinderMatches = $derived(budget ? nonGrinderGiftsFor(budget) : []);
+  const nonGrinderMatches = $derived.by(() => {
+    if (!budget) return [];
+    const base = nonGrinderGiftsFor(budget);
+    if (!locale) return base;
+    const overrides = NON_GRINDER_GIFT_I18N[locale];
+    return base.map((g) => ({ ...g, ...(overrides[g.id] ?? {}) }));
+  });
 
   function syncUrl() {
     const p = new URLSearchParams();
@@ -48,20 +62,20 @@
 
 <div class="finder card">
   <fieldset>
-    <legend>1. Budget</legend>
+    <legend>{t?.budgetLegend ?? '1. Budget'}</legend>
     <div class="opts">
       {#each BUDGETS as b}
-        <button type="button" class="opt" aria-pressed={budget === b.id} onclick={() => pickBudget(b.id)}>{b.label}</button>
+        <button type="button" class="opt" aria-pressed={budget === b.id} onclick={() => pickBudget(b.id)}>{budgetLabel(b)}</button>
       {/each}
     </div>
   </fieldset>
 
   <fieldset>
-    <legend>2. Who's it for?</legend>
+    <legend>{t?.recipientLegend ?? "2. Who's it for?"}</legend>
     <div class="opts">
       {#each RECIPIENTS as r}
         <button type="button" class="opt" aria-pressed={recipient === r.id} onclick={() => pickRecipient(r.id)}>
-          {r.label}<span class="opt__hint">{r.hint}</span>
+          {recipientText(r).label}<span class="opt__hint">{recipientText(r).hint}</span>
         </button>
       {/each}
     </div>
@@ -69,28 +83,28 @@
 </div>
 
 <section class="results" aria-live="polite" aria-labelledby="gift-results-h">
-  <h2 id="gift-results-h">Gift ideas</h2>
+  <h2 id="gift-results-h">{t?.resultsHeading ?? 'Gift ideas'}</h2>
   {#if !budget || !recipient}
-    <p class="muted">Pick a budget and who it's for to see ideas.</p>
+    <p class="muted">{t?.pickBothPrompt ?? "Pick a budget and who it's for to see ideas."}</p>
   {:else}
     {#if grinderMatches.length}
-      <h3 class="results__sub">Grinders in this range</h3>
+      <h3 class="results__sub">{t?.grindersSubheading ?? 'Grinders in this range'}</h3>
       <ol class="matches">
         {#each grinderMatches as g}
           <li class="match card">
             <h4><a href={pageOf(g.id)}>{g.name}</a></h4>
             <p class="match__price">${g.price_usd.toLocaleString('en-US')}</p>
-            <p class="small muted">{g.category.replace('-', ' ')}{g.best_for.length ? ` · ${g.best_for.slice(0, 2).join(', ')}` : ''}</p>
+            <p class="small muted">{categoryLabel(g.category)}{g.best_for.length ? ` · ${g.best_for.slice(0, 2).join(', ')}` : ''}</p>
           </li>
         {/each}
       </ol>
-      <p class="small"><a href="/grinders/">Compare every grinder in our dataset</a></p>
+      <p class="small"><a href="/grinders/">{t?.compareAllLink ?? 'Compare every grinder in our dataset'}</a></p>
     {:else}
-      <p class="muted">No grinder in our dataset fits that budget exactly; see the non-grinder ideas below, or try a higher budget.</p>
+      <p class="muted">{t?.noGrinderMatch ?? 'No grinder in our dataset fits that budget exactly; see the non-grinder ideas below, or try a higher budget.'}</p>
     {/if}
 
     {#if nonGrinderMatches.length}
-      <h3 class="results__sub">Not a grinder</h3>
+      <h3 class="results__sub">{t?.notAGrinderSubheading ?? 'Not a grinder'}</h3>
       <ul class="gifts">
         {#each nonGrinderMatches as g}
           <li>
@@ -101,7 +115,7 @@
       </ul>
     {/if}
 
-    <button type="button" class="btn btn--ghost" onclick={reset}>← Start over</button>
+    <button type="button" class="btn btn--ghost" onclick={reset}>{t?.startOver ?? '← Start over'}</button>
   {/if}
 </section>
 

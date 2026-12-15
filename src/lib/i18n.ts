@@ -110,6 +110,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/mahlwerk-finder/',
     fr: '/fr/chercheur-de-meules/',
   },
+  '/coffee-gift-finder/': {
+    es: '/es/buscador-de-regalos-de-cafe/',
+    de: '/de/kaffee-geschenkefinder/',
+    fr: '/fr/chercheur-de-cadeaux-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

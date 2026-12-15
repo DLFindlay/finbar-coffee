@@ -1,0 +1,99 @@
+---
+/**
+ * French translation of /coffee-gift-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * /grinders/ and /grinder-quiz/ pages stay English, labeled "(en anglais)".
+ */
+import Base from '../../layouts/Base.astro';
+import CoffeeGiftFinder from '../../components/CoffeeGiftFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-gift-finder-hero.jpg';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/fr/chercheur-de-cadeaux-cafe/';
+const title = 'Chercheur de cadeaux café';
+const description = `Choisissez un budget et pour qui c'est, et obtenez des choix de moulin issus de notre base de données de ${grinders.length} plus des idées hors moulin, d'une balance à une machine à espresso.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  price_usd: g.price_usd,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+
+const faq = [
+  {
+    q: "Et si la personne pour qui j'achète a déjà un excellent moulin ?",
+    a: "Choisissez « A déjà un moulin qu'il/elle adore » comme destinataire ; le chercheur penche alors vers les moulins single dose et les accessoires (outils de préparation de galette, une meilleure balance, un abonnement) plutôt que de suggérer un moulin qui concurrencerait celui déjà apprécié.",
+  },
+  {
+    q: 'Un moulin est-il toujours un meilleur cadeau qu’une machine ou un accessoire ?',
+    a: "Non, et l'outil ne part pas de ce principe. Aux budgets plus bas, une balance ou un récipient de conservation font souvent plus pour le café de quelqu'un qu'un moulin bas de gamme. Aux budgets plus élevés, pour quelqu'un déjà sérieux sur l'espresso, la machine elle-même peut compter plus qu'une amélioration de moulin supplémentaire.",
+  },
+  {
+    q: 'Comment les prix des moulins sont-ils tenus à jour ?',
+    a: `Les prix des moulins ici proviennent de la même base de données utilisée sur tout le site, chacune avec sa propre date de dernière vérification${datasetModified ? ` (mise à jour la plus récente le ${fmt(datasetModified)})` : ''}. Voir <a href="/how-we-test/">comment nous testons (en anglais)</a> pour la méthodologie complète.`,
+  },
+  {
+    q: "Et si rien ne correspond exactement au budget choisi ?",
+    a: "Notre base de données ne couvre pas chaque gamme de prix de chaque catégorie, donc une tranche de budget étroite peut spécifiquement ne rien donner pour les moulins. Les idées hors moulin au même budget sont choisies pour quand même vous donner quelque chose de concret à acheter, et élargir le budget d'une tranche fait souvent aussi apparaître un moulin.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Chercheur de cadeaux café', path }]}
+  schema={[
+    webAppSchema('Chercheur de cadeaux café de Finbar Coffee', path, description, [
+      'Choix de moulins issus de notre base de données datée, filtrés par budget et destinataire',
+      'Idées hors moulin pour chaque tranche de budget',
+      'Lien partageable vers un résultat précis',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="fr" />
+    <p class="lede">
+      Choisissez un budget et pour qui c'est. Nous suggérerons des moulins de notre base de données qui
+      correspondent, plus quelques idées qui ne sont pas du tout un moulin.
+    </p>
+    <ArticleHero src={heroImage} alt="Un colis cadeau de café emballé" />
+
+    <CoffeeGiftFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="fr" />
+
+    <div class="prose">
+      <h2>Comment fonctionne la correspondance</h2>
+      <p>
+        Le budget fixe un plafond de prix (et un plancher souple, pour que « 350 $ et plus » ne fasse pas
+        apparaître un moulin manuel à 40 $). Pour qui c'est détermine quelles catégories de moulin sont
+        prioritaires : quelqu'un qui découvre tout juste le bon café penche vers un électrique facile ou un
+        moulin manuel capable, quelqu'un qui a déjà un moulin qu'il/elle adore penche vers des modèles single
+        dose et des accessoires plutôt qu'un moulin qui concurrencerait ce qu'il/elle possède déjà, et un
+        minimaliste ou grand voyageur penche spécifiquement vers les moulins manuels.
+      </p>
+      <p>
+        Chaque résultat de moulin renvoie vers sa propre page ou ligne dans notre{' '}
+        <a href="/grinders/">comparatif complet des moulins (en anglais)</a>, où vous pouvez vérifier les
+        spécifications exactes et le type de meule avant d'acheter. Si vous préférez répondre à quelques
+        questions de plus et être associé aussi par méthode d'infusion, le{' '}
+        <a href="/grinder-quiz/">quiz moulin (en anglais)</a> est fait pour ça.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

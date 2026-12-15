@@ -55,6 +55,7 @@ export function matchGrinders(grinders: GiftGrinder[], budget: Budget, recipient
 }
 
 export interface NonGrinderGift {
+  id: string;
   budget: Budget;
   name: string;
   note: string;
@@ -62,14 +63,14 @@ export interface NonGrinderGift {
 
 /** Hand-written, non-grinder ideas: generic categories rather than a specific tracked product. */
 export const NON_GRINDER_GIFTS: NonGrinderGift[] = [
-  { budget: 'under-50', name: 'A digital coffee scale (0.1 g resolution)', note: 'The single cheapest upgrade to a better, more repeatable cup; pairs with our ratio calculator.' },
-  { budget: 'under-50', name: 'An airtight storage canister with a one-way valve', note: 'Lets roasted beans off-gas CO2 without letting air back in, which keeps them fresher longer.' },
-  { budget: '50-150', name: 'A gooseneck kettle', note: 'A thin, controllable pour matters more for pour-over than almost any other single accessory.' },
-  { budget: '50-150', name: 'A subscription to a specialty roaster', note: 'Several months of fresh, roast-dated beans; look for one that states a roast date on the bag.' },
-  { budget: '150-350', name: 'A manual espresso or moka-adjacent brewer for small kitchens', note: 'A lever or moka-style brewer gives espresso-style concentration without a full machine’s footprint.' },
-  { budget: '150-350', name: 'A WDT tool and puck-prep kit', note: 'Needle distribution and a precision tamper matter more to shot consistency than most people expect for the price.' },
-  { budget: '350-plus', name: 'A single-boiler espresso machine', note: 'The point where a real machine, not just a grinder, becomes the better gift for someone serious about espresso.' },
-  { budget: '350-plus', name: 'A professional cupping or barista course', note: 'An experience gift rather than equipment, for someone who already owns the gear and wants the skill.' },
+  { id: 'scale', budget: 'under-50', name: 'A digital coffee scale (0.1 g resolution)', note: 'The single cheapest upgrade to a better, more repeatable cup; pairs with our ratio calculator.' },
+  { id: 'canister', budget: 'under-50', name: 'An airtight storage canister with a one-way valve', note: 'Lets roasted beans off-gas CO2 without letting air back in, which keeps them fresher longer.' },
+  { id: 'kettle', budget: '50-150', name: 'A gooseneck kettle', note: 'A thin, controllable pour matters more for pour-over than almost any other single accessory.' },
+  { id: 'subscription', budget: '50-150', name: 'A subscription to a specialty roaster', note: 'Several months of fresh, roast-dated beans; look for one that states a roast date on the bag.' },
+  { id: 'manual-espresso', budget: '150-350', name: 'A manual espresso or moka-adjacent brewer for small kitchens', note: 'A lever or moka-style brewer gives espresso-style concentration without a full machine’s footprint.' },
+  { id: 'wdt-kit', budget: '150-350', name: 'A WDT tool and puck-prep kit', note: 'Needle distribution and a precision tamper matter more to shot consistency than most people expect for the price.' },
+  { id: 'single-boiler', budget: '350-plus', name: 'A single-boiler espresso machine', note: 'The point where a real machine, not just a grinder, becomes the better gift for someone serious about espresso.' },
+  { id: 'course', budget: '350-plus', name: 'A professional cupping or barista course', note: 'An experience gift rather than equipment, for someone who already owns the gear and wants the skill.' },
 ];
 
 export function nonGrinderGiftsFor(budget: Budget): NonGrinderGift[] {

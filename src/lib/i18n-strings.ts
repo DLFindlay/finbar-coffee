@@ -1292,6 +1292,54 @@ export const BURR_FINDER_STRINGS: Record<Locale, BurrFinderStrings> = {
   },
 };
 
+export interface GiftFinderStrings {
+  budgetLegend: string;
+  recipientLegend: string;
+  resultsHeading: string;
+  pickBothPrompt: string;
+  grindersSubheading: string;
+  noGrinderMatch: string;
+  notAGrinderSubheading: string;
+  compareAllLink: string;
+  startOver: string;
+}
+
+export const GIFT_FINDER_STRINGS: Record<Locale, GiftFinderStrings> = {
+  es: {
+    budgetLegend: '1. Presupuesto',
+    recipientLegend: '2. ¿Para quién es?',
+    resultsHeading: 'Ideas de regalo',
+    pickBothPrompt: 'Elige un presupuesto y para quién es para ver ideas.',
+    grindersSubheading: 'Molinillos en este rango',
+    noGrinderMatch: 'Ningún molinillo de nuestro conjunto de datos encaja exactamente en ese presupuesto; mira las ideas sin molinillo abajo, o prueba un presupuesto más alto.',
+    notAGrinderSubheading: 'No es un molinillo',
+    compareAllLink: 'Compara todos los molinillos de nuestro conjunto de datos',
+    startOver: '← Empezar de nuevo',
+  },
+  de: {
+    budgetLegend: '1. Budget',
+    recipientLegend: '2. Für wen ist es?',
+    resultsHeading: 'Geschenkideen',
+    pickBothPrompt: 'Wähle ein Budget und für wen es ist, um Ideen zu sehen.',
+    grindersSubheading: 'Mühlen in diesem Bereich',
+    noGrinderMatch: 'Keine Mühle in unserem Datensatz passt genau zu diesem Budget; sieh dir die Nicht-Mühle-Ideen unten an oder probiere ein höheres Budget.',
+    notAGrinderSubheading: 'Keine Mühle',
+    compareAllLink: 'Vergleiche jede Mühle in unserem Datensatz',
+    startOver: '← Von vorn beginnen',
+  },
+  fr: {
+    budgetLegend: '1. Budget',
+    recipientLegend: "2. Pour qui est-ce ?",
+    resultsHeading: 'Idées cadeaux',
+    pickBothPrompt: "Choisissez un budget et pour qui c'est pour voir des idées.",
+    grindersSubheading: 'Moulins dans cette fourchette',
+    noGrinderMatch: "Aucun moulin de notre base de données ne correspond exactement à ce budget ; voyez les idées hors moulin ci-dessous, ou essayez un budget plus élevé.",
+    notAGrinderSubheading: "Ce n'est pas un moulin",
+    compareAllLink: 'Comparez tous les moulins de notre base de données',
+    startOver: '← Recommencer',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {
