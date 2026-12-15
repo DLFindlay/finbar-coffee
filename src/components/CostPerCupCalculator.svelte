@@ -137,7 +137,7 @@
   <div class="bags">
     {#each bags as b, i}
       <section class="bag" class:best={cheaper?.i === i} aria-labelledby={`bag-${i}`}>
-        <h3 id={`bag-${i}`}>{b.label}{#if cheaper?.i === i}<span class="badge">Better value</span>{/if}</h3>
+        <h2 id={`bag-${i}`}>{b.label}{#if cheaper?.i === i}<span class="badge">Better value</span>{/if}</h2>
         <div class="bag__inputs">
           <label class="field">
             <span>Price</span>
@@ -202,7 +202,7 @@
   .bags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
   .bag { background: var(--oat); border-radius: 12px; padding: 1rem; border: 2px solid transparent; display: grid; gap: 0.8rem; }
   .bag.best { border-color: var(--terracotta); }
-  .bag h3 { margin: 0; font-size: 1.15rem; display: flex; gap: 0.5rem; align-items: center; }
+  .bag h2 { margin: 0; font-size: 1.15rem; display: flex; gap: 0.5rem; align-items: center; }
   .badge { font: 600 0.72rem var(--font-sans); background: var(--terracotta); color: var(--white); border-radius: 999px; padding: 0.15rem 0.55rem; letter-spacing: 0.03em; }
   .bag__inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0; }

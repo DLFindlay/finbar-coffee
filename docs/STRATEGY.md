@@ -4237,3 +4237,39 @@ pattern as guides/recipes) plus the two legal pages and a search-engine verifica
 `/yandex_....html`), neither of which link-density guidance applies to anyway.
 
 Committed and pushed. Netlify: all 5 most recent deploys `ready`, no errors.
+
+## 2026-12-15 — Continued optimisation pass: metadata, alt text, heading hierarchy, robots/llms.txt
+
+Kept going after the `/tools/` hub fix with a round of cheap, mechanical checks across all 410 built
+pages, on the discipline of distinguishing a real defect from a false alarm before touching anything.
+
+**Checked, all clean (no action needed):**
+- `robots.txt` — well-structured: AI answer/citation crawlers (OAI-SearchBot, ChatGPT-User,
+  PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User) all `Allow: /`; AI training crawlers
+  (GPTBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent,
+  Bytespider, cohere-training-data-crawler, Diffbot, Omgilibot) all `Disallow: /`. The sitemap line
+  points at the `finbar-coffee.netlify.app` host in a local build - checked this isn't a bug:
+  `src/lib/site-url.mjs` documents that `PUBLIC_SITE_URL` is set to `finbarcoffee.com` in
+  `netlify.toml`'s production context only, specifically so a local/dev build never claims the real
+  domain. Confirmed correct, not a defect.
+- `llms.txt` exists (`src/pages/llms.txt.ts`) and already lists the new `/tools/` hub automatically -
+  a nice confirmation that today's earlier fix is wired into every auto-generated surface, not just
+  the nav.
+- Duplicate title tags and duplicate meta descriptions: checked all 410 pages pairwise by exact
+  string match - zero duplicates of either.
+- Image alt-text coverage: 1,234 `<img>` tags in `<main>` across the site, re-checked for a true
+  missing-attribute case (not just an empty `alt=""`, which Astro's `<Image>` component renders as a
+  bare `alt` token and is correctly decorative) - zero images have no alt attribute at all.
+
+**Found and fixed: one heading-hierarchy skip.**
+`/cost-per-cup-calculator/` jumped from the page's `<h1>` straight to `<h3>` ("Bag A" / "Bag B" in
+`CostPerCupCalculator.svelte`), with no `<h2>` anywhere in between - every other page on the site has
+a clean h1→h2→h3 sequence. Fixed by promoting those two headings (and their CSS selector) from `h3`
+to `h2`, since they're the calculator's top-level sections, same level as "Coffee per cup by brew
+method" and the other h2s further down the same page.
+
+Verified: full build (410 pages), `check-links` (28,609 links resolve), `check-copy` (406 pages pass),
+`astro check` (0 errors/warnings/hints), `check-mobile` (408 pages fit 320px), `check-creatives` all
+pass clean.
+
+Committed and pushed.
