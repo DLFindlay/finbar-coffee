@@ -4623,14 +4623,33 @@ regardless of sentence position, so `noneListed`/`countListed` (`GrindChart`) an
 (Spanish/French correctly keep it); also fixed `colRange`'s header composition so the
 already-prefixed band label (e.g. "Rango espresso") isn't double-worded.
 
-**Running total:** 9 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+**Batch 9 (shipped, commit `422831a`):** Localized `ExtractionYieldCalculator.svelte` (recipe
+presets, field labels, output verdicts for extraction-yield and strength bands, advice sentences,
+footer) and shipped `/extraction-yield-calculator/` as es/de/fr. New
+`EXTRACTION_YIELD_STRINGS` table in `i18n-strings.ts`, following the now-standard
+`locale?: Locale` prop + `t = $derived(...)` + `t?.field ?? 'English fallback'` pattern. This page
+uses `Sources.astro` (a "where these facts come from" list), which has no `locale` prop of its own;
+confirmed the existing precedent from `es/calculadora-de-peso-a-volumen-de-cafe.astro` — the
+component's "Sources" heading and "Links checked" footer sentence stay English, but the item
+labels/notes passed into it are translated — and followed that precedent rather than inventing a
+new convention. No design or grammar issues this batch; wrote `eyAdvice`/`tdsAdvice` as
+`$derived` objects keyed off `t` from the start (having caught the same under-derived-reactivity
+shape of bug, if not this exact one, in earlier batches) rather than as plain `const Record<Band,
+string>` literals, which would not have reacted to a locale change.
+
+**Running total:** 10 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
 `CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
-`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`, plus the shared
-`UnitToggle`; `GrindConverter` and `GrindSpectrum` localized in the same batch); 8 of 97 remaining
-hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
-moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator,
-caffeine-half-life-calculator, grind-size-chart). Remaining calculator components still fully
-English-hardcoded and still to localize: not yet audited beyond this cluster.
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
+`ExtractionYieldCalculator`, plus the shared `UnitToggle`; `GrindConverter` and `GrindSpectrum`
+localized alongside `GrindChart`); 9 of 97 remaining hand-authored English pages translated this way
+(cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution, caffeine-calculator,
+caffeine-curfew-calculator, caffeine-half-life-calculator, grind-size-chart,
+extraction-yield-calculator). Remaining calculator components still fully English-hardcoded and
+still to localize: `BrewTimer`, `BurrFinder`, `CoffeeGiftFinder`, `DescaleGenerator`,
+`EspressoTroubleshooter`, `GrinderFilter`, `GrinderQuiz`, `RecipeTimer`, plus the always-English
+utility components `EmailCapture`, `SaveSetup`, `SubmitForm` (these three are cross-page widgets
+intentionally omitted from every translated page so far, not calculators — leave them as the
+standing exclusion unless a future session decides to localize them too).
 
 **Lesson carried forward:** every batch that touches a shared component should grep for every
 other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
@@ -4648,5 +4667,5 @@ is still skipping builds on this account due to exceeded account credits (confir
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8: still `skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent
-deploys.
+batch 8 and again after batch 9: still `skipped` ("Skipped due to account credit usage exceeded")
+on all 5 most recent deploys both times.
