@@ -204,6 +204,108 @@ export const COST_PER_CUP_STRINGS: Record<Locale, CostPerCupStrings> = {
   },
 };
 
+export interface UnitToggleStrings {
+  label: string;
+  us: string;
+  metric: string;
+}
+
+export const UNIT_TOGGLE_STRINGS: Record<Locale, UnitToggleStrings> = {
+  es: { label: 'Unidades', us: 'EE. UU.', metric: 'Métrico' },
+  de: { label: 'Einheiten', us: 'US', metric: 'Metrisch' },
+  fr: { label: 'Unités', us: 'US', metric: 'Métrique' },
+};
+
+export interface BeanWeightStrings {
+  wholeBean: string;
+  ground: string;
+  roastLevel: string;
+  light: string;
+  medium: string;
+  dark: string;
+  weight: string;
+  volumeCups: string;
+  cups: string;
+  volumeDt: string;
+  volumeSub: (cups: string, tbsp: string) => string;
+  weightDt: string;
+  weightSub: (g: string, oz: string) => string;
+  wholeNote: (lo: string, hi: string) => string;
+  groundNote: string;
+  linkCopied: string;
+  copyLink: string;
+  runsOffline: string;
+}
+
+export const BEAN_WEIGHT_STRINGS: Record<Locale, BeanWeightStrings> = {
+  es: {
+    wholeBean: 'Grano entero',
+    ground: 'Molido',
+    roastLevel: 'Nivel de tueste',
+    light: 'Claro',
+    medium: 'Medio',
+    dark: 'Oscuro',
+    weight: 'Peso',
+    volumeCups: 'Volumen (tazas de EE. UU.)',
+    cups: 'tazas',
+    volumeDt: 'Volumen',
+    volumeSub: (cups, tbsp) => `${cups} tazas de EE. UU. · ${tbsp} cucharadas`,
+    weightDt: 'Peso',
+    weightSub: (g, oz) => `${g} g · ${oz} oz`,
+    wholeNote: (lo, hi) =>
+      `La densidad del grano entero no se ha aislado en una cifra precisa en la investigación que encontramos (ver Fuentes más abajo), así que esto es una estimación intermedia. Un rango más prudente para este peso es de unas ${lo}–${hi} tazas de EE. UU.`,
+    groundNote:
+      'El café molido pierde densidad cuanto más oscuro es el tueste, porque el grano se expande más de lo que pierde masa: por eso una bolsa de tueste oscuro parece más llena, en peso, que una de tueste claro.',
+    linkCopied: 'Enlace copiado',
+    copyLink: 'Copiar enlace',
+    runsOffline: 'Funciona enteramente en tu navegador.',
+  },
+  de: {
+    wholeBean: 'Ganze Bohne',
+    ground: 'Gemahlen',
+    roastLevel: 'Röstgrad',
+    light: 'Hell',
+    medium: 'Mittel',
+    dark: 'Dunkel',
+    weight: 'Gewicht',
+    volumeCups: 'Volumen (US-Cups)',
+    cups: 'Cups',
+    volumeDt: 'Volumen',
+    volumeSub: (cups, tbsp) => `${cups} US-Cups · ${tbsp} Esslöffel`,
+    weightDt: 'Gewicht',
+    weightSub: (g, oz) => `${g} g · ${oz} oz`,
+    wholeNote: (lo, hi) =>
+      `Die Dichte ganzer Bohnen wurde in der von uns gefundenen Forschung nicht auf eine genaue Zahl eingegrenzt (siehe Quellen unten), daher ist dies ein Mittelwert. Ein vorsichtigerer Bereich für dieses Gewicht liegt bei etwa ${lo}–${hi} US-Cups.`,
+    groundNote:
+      'Gemahlener Kaffee wird mit dunklerer Röstung weniger dicht, weil die Bohne sich stärker ausdehnt, als sie an Masse verliert: Deshalb wirkt eine dunkel geröstete Packung bei gleichem Gewicht voller als eine hell geröstete.',
+    linkCopied: 'Link kopiert',
+    copyLink: 'Link kopieren',
+    runsOffline: 'Läuft vollständig in deinem Browser.',
+  },
+  fr: {
+    wholeBean: 'Grain entier',
+    ground: 'Moulu',
+    roastLevel: 'Niveau de torréfaction',
+    light: 'Clair',
+    medium: 'Moyen',
+    dark: 'Foncé',
+    weight: 'Poids',
+    volumeCups: 'Volume (tasses US)',
+    cups: 'tasses',
+    volumeDt: 'Volume',
+    volumeSub: (cups, tbsp) => `${cups} tasses US · ${tbsp} cuillères à soupe`,
+    weightDt: 'Poids',
+    weightSub: (g, oz) => `${g} g · ${oz} oz`,
+    wholeNote: (lo, hi) =>
+      `La densité du grain entier n'a pas été isolée en un chiffre précis dans les recherches que nous avons trouvées (voir les sources ci-dessous) ; il s'agit donc d'une estimation médiane. Une fourchette plus prudente pour ce poids se situe autour de ${lo}–${hi} tasses US.`,
+    groundNote:
+      "Le café moulu devient moins dense à mesure que la torréfaction fonce, car le grain se dilate plus qu'il ne perd de masse : c'est pourquoi un paquet torréfié foncé paraît plus plein, à poids égal, qu'un paquet torréfié clair.",
+    linkCopied: 'Lien copié',
+    copyLink: 'Copier le lien',
+    runsOffline: 'Fonctionne entièrement dans votre navigateur.',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

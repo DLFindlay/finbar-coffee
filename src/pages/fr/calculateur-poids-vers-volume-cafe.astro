@@ -1,0 +1,127 @@
+---
+/**
+ * French translation of /bean-weight-to-volume-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). Same deliberate scope as the other translated tool pages: SaveSetup,
+ * EmailCapture, SupportLink and RelatedLinks are English-only widgets not yet internationalized,
+ * so they're left out here rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/bean-weight-to-volume-calculator-hero.jpg';
+import BeanWeightToVolume from '../../components/BeanWeightToVolume.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/fr/calculateur-poids-vers-volume-cafe/';
+const title = 'Calculateur poids vers volume de café';
+const description =
+  "Convertissez un poids de café en grains ou moulu en volume occupé (tasses, cuillères à soupe, ml), à partir de densités publiées plutôt que d'une estimation.";
+const CHECKED = '2026-12-09';
+
+const faq = [
+  {
+    q: 'Combien de tasses de grains de café représentent 340 g ?',
+    a: "Cela dépend si les grains sont entiers ou moulus, et de la torréfaction s'ils sont moulus. Avec une densité de mouture torréfaction moyenne d'environ 0,33 g/mL, 340 g de café moulu occupent environ 1,4 tasse US. Les grains entiers se tassent davantage, donc les mêmes 340 g occupent un peu moins de volume : notre calculateur affiche une fourchette plutôt qu'un chiffre exact, car nous n'avons pas trouvé dans la recherche de donnée isolée de densité pour les grains entiers seuls.",
+  },
+  {
+    q: "Une tasse de grains entiers pèse-t-elle autant qu'une tasse de café moulu ?",
+    a: "Non. Une étude évaluée par des pairs sur le café torréfié (Corrêa et al. 2016) a constaté que les grains entiers se tassent plus densément que le café moulu, quelle que soit la mouture, donc une tasse de grains entiers pèse généralement un peu plus qu'une tasse du même café moulu.",
+  },
+  {
+    q: "Le niveau de torréfaction change-t-il l'espace occupé par le café ?",
+    a: "Oui, pour le café moulu. Une étude de 2019 (Nakilcioğlu-Taş et Ötleş) a mesuré de l'arabica moulu torréfié à environ 0,39 g/mL pour une torréfaction claire, 0,33 g/mL pour moyenne et 0,28 g/mL pour foncée, donc une torréfaction foncée occupe nettement plus de volume par gramme qu'une torréfaction claire.",
+  },
+  {
+    q: "Pourquoi le résultat pour les grains entiers affiche-t-il une fourchette plutôt qu'un chiffre ?",
+    a: "Parce que c'est ce que les données permettent d'affirmer. La seule source évaluée par des pairs que nous avons trouvée qui mesure la densité apparente des grains entiers l'a fait avec le café moulu, rapportant une fourchette combinée de 300–410 kg/m³ plutôt qu'un chiffre isolé pour les grains entiers. Nous préférons montrer une fourchette sourcée plutôt qu'inventer un chiffre précis que personne n'a réellement mesuré.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur poids vers volume', path }]}
+  schema={[
+    webAppSchema('Calculateur poids vers volume Finbar Coffee', path, description, [
+      'Convertit le poids en volume pour les grains entiers ou le café moulu',
+      'La densité du café moulu s’ajuste selon la torréfaction',
+      'Le résultat pour les grains entiers est une fourchette sourcée, pas une fausse précision',
+      'Unités impériales et métriques',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">Entrez un poids de café en grains et voyez le volume qu'il occupe, ou l'inverse.</p>
+    <ArticleHero src={heroImage} alt="Des grains de café entiers mesurés sur une balance de cuisine" />
+
+    <BeanWeightToVolume client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> volume = poids ÷ densité. Le café moulu tourne autour de 0,28 à 0,39 g
+          par mL selon la torréfaction, et les grains entiers se tassent un peu plus que le café moulu, quelle que
+          soit la mouture.
+        </p>
+      </div>
+
+      <h2>Pourquoi ce n'est pas un chiffre unique et fixe</h2>
+      <p>
+        Les mesures de volume du café sont notoirement imprécises, car la façon dont les grains ou la mouture se
+        tassent dépend de la torréfaction, de la taille des grains et de la manière dont le récipient a été rempli.
+        Plutôt que de publier un chiffre universel du type « 1 tasse = X grammes » comme le font beaucoup de sites
+        sur le café, cet outil utilise les densités réellement mesurées dans deux études évaluées par des pairs et
+        indique clairement où s'arrêtent les données.
+      </p>
+      <p>
+        Pour le café moulu, la densité dépend surtout de la torréfaction : une torréfaction plus longue chasse plus
+        d'humidité et dilate la structure interne du grain, donc une mouture plus foncée est moins dense et occupe
+        plus de volume par gramme. C'est ce chiffre qu'utilise le calculateur quand vous passez sur « Moulu » et
+        choisissez une torréfaction.
+      </p>
+      <p>
+        Pour les grains entiers, la réponse honnête est que nous n'avons pas trouvé d'étude isolant une densité
+        précise pour les grains entiers seuls : celle qui l'a mesurée l'a fait avec le café moulu et a rapporté une
+        fourchette combinée. Nous montrons cette fourchette plutôt que d'inventer un chiffre unique.
+      </p>
+
+      <h2>Convertir sans balance</h2>
+      <p>
+        Sans balance, une cuillère à soupe rase de café moulu pèse environ 6,5 g, un chiffre qui remonte à la taille
+        de cuillère sur laquelle les cafetières étaient historiquement calibrées (<a
+          href="https://coffeegeek.com/techniques/one-to-fourteen/"
+        >CoffeeGeek, « One to Fourteen »</a
+        >). C'est une mesure que vous pouvez vérifier vous-même avec une balance de cuisine.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+      <Sources
+        items={[
+          {
+            label: 'Nakilcioğlu-Taş, E. et Ötleş, S., « Influence of roasting temperature and time on the content of bioactive compounds and physical properties of coffee », An. Acad. Bras. Ciênc. 91(2), 2019',
+            url: 'https://doi.org/10.1590/0001-3765201920180191',
+            note: 'Densité apparente de l’arabica moulu torréfié selon la torréfaction : claire ≈0,39 g/mL, moyenne ≈0,33 g/mL, foncée ≈0,28 g/mL.',
+          },
+          {
+            label: 'Corrêa, P.C. et al., « Physical-mechanical properties of coffee during the roasting process », Rev. Bras. Eng. Agríc. Ambient. 20(7), 2016',
+            url: 'https://doi.org/10.1590/1807-1929/agriambi.v20n7p666-671',
+            note: 'A constaté que les grains entiers torréfiés se tassent plus densément que le café moulu, quelle que soit la mouture testée ; fourchette combinée grains entiers et moulu de 300–410 kg/m³.',
+          },
+          {
+            label: 'CoffeeGeek, « One to Fourteen »',
+            url: 'https://coffeegeek.com/techniques/one-to-fourteen/',
+            note: 'Une cuillère à soupe rase de café moulu pèse environ 6,5 g (±5 %), d’après l’étalon historique de la cuillère Braun.',
+          },
+        ]}
+        checked={CHECKED}
+      />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,125 @@
+---
+/**
+ * Spanish translation of /bean-weight-to-volume-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). Same deliberate scope as the other translated tool pages: SaveSetup,
+ * EmailCapture, SupportLink and RelatedLinks are English-only widgets not yet internationalized,
+ * so they're left out here rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/bean-weight-to-volume-calculator-hero.jpg';
+import BeanWeightToVolume from '../../components/BeanWeightToVolume.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/calculadora-de-peso-a-volumen-de-cafe/';
+const title = 'Calculadora de peso a volumen de café';
+const description =
+  'Convierte un peso de café en grano o molido en el volumen que ocupa (tazas, cucharadas, ml), a partir de densidades publicadas y no de una suposición.';
+const CHECKED = '2026-12-09';
+
+const faq = [
+  {
+    q: '¿Cuántas tazas de granos de café son 340 g?',
+    a: 'Depende de si el café está en grano o molido, y del tueste si está molido. Con una densidad de molido de tueste medio de unos 0,33 g/mL, 340 g de café molido ocupan aproximadamente 1,4 tazas de EE. UU. El grano entero compacta más, así que los mismos 340 g ocupan algo menos de volumen: nuestra calculadora muestra un rango en lugar de una cifra exacta, porque no encontramos en la investigación un dato aislado de densidad solo para grano entero.',
+  },
+  {
+    q: '¿Una taza de granos enteros pesa lo mismo que una taza de café molido?',
+    a: 'No. Un estudio revisado por pares sobre café tostado (Corrêa et al. 2016) encontró que el grano entero compacta más que el café molido de cualquier tamaño de molienda, así que una taza de grano entero suele pesar algo más que una taza del mismo café molido.',
+  },
+  {
+    q: '¿El nivel de tueste cambia el espacio que ocupa el café?',
+    a: 'Sí, en el café molido. Un estudio de 2019 (Nakilcioğlu-Taş y Ötleş) midió café arábica molido y tostado en unos 0,39 g/mL para tueste claro, 0,33 g/mL para medio y 0,28 g/mL para oscuro, así que un tueste oscuro ocupa notablemente más volumen por gramo que uno claro.',
+  },
+  {
+    q: '¿Por qué el resultado de grano entero muestra un rango en lugar de un número?',
+    a: 'Porque es lo que respalda la evidencia. La única fuente revisada por pares que encontramos que midió la densidad del grano entero lo hizo junto con café molido, reportando un rango combinado de 300–410 kg/m³ en lugar de una cifra aislada para grano entero. Preferimos mostrar un rango con fuente antes que inventar un número preciso que nadie ha medido realmente.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Calculadora de peso a volumen', path }]}
+  schema={[
+    webAppSchema('Calculadora de peso a volumen de Finbar Coffee', path, description, [
+      'Convierte peso a volumen para café en grano o molido',
+      'La densidad del café molido se ajusta según el tueste',
+      'El resultado de grano entero se muestra como un rango con fuente, no una falsa precisión',
+      'Unidades en onzas y métrico',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">Introduce un peso de café en grano y mira el volumen que ocupa, o al revés.</p>
+    <ArticleHero src={heroImage} alt="Granos de café enteros midiéndose en una báscula de cocina" />
+
+    <BeanWeightToVolume client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> volumen = peso ÷ densidad. El café molido ronda entre 0,28 y 0,39 g por
+          mL según el tueste, y el grano entero compacta algo más que el café molido de cualquier molienda.
+        </p>
+      </div>
+
+      <h2>Por qué esto no es una cifra única y fija</h2>
+      <p>
+        Las medidas de volumen del café son notoriamente imprecisas, porque lo apretado que quedan los granos o la
+        molienda depende del nivel de tueste, el tamaño del grano y cómo se llenó el recipiente. En lugar de publicar
+        una cifra universal de "1 taza = X gramos" como hacen muchos sitios de café, esta herramienta usa densidades
+        medidas en dos estudios revisados por pares y es explícita sobre dónde se agotan los datos.
+      </p>
+      <p>
+        Para el café molido, la densidad depende sobre todo del nivel de tueste: un tueste más largo expulsa más
+        humedad y expande la estructura interna del grano, así que el molido de tueste más oscuro es menos denso y
+        ocupa más volumen por gramo. Esa es la cifra que usa esta calculadora cuando cambias a "Molido" y eliges un
+        tueste.
+      </p>
+      <p>
+        Para el grano entero, la respuesta honesta es que no hemos encontrado un estudio que aísle una densidad
+        precisa solo para grano entero: el que la midió lo hizo junto con café molido y reportó un rango combinado.
+        Mostramos ese rango en lugar de inventar una cifra única.
+      </p>
+
+      <h2>Convertir sin báscula</h2>
+      <p>
+        Si no tienes báscula, una cucharada sopera rasa de café molido pesa aproximadamente 6,5 g, una cifra que
+        procede del tamaño de cuchara al que se calibraban históricamente las cafeteras (<a
+          href="https://coffeegeek.com/techniques/one-to-fourteen/"
+        >CoffeeGeek, "One to Fourteen"</a
+        >). Es una medida que puedes comprobar tú mismo con una báscula de cocina.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+      <Sources
+        items={[
+          {
+            label: 'Nakilcioğlu-Taş, E. y Ötleş, S., "Influence of roasting temperature and time on the content of bioactive compounds and physical properties of coffee", An. Acad. Bras. Ciênc. 91(2), 2019',
+            url: 'https://doi.org/10.1590/0001-3765201920180191',
+            note: 'Densidad de café arábica molido y tostado según el nivel de tueste: claro ≈0,39 g/mL, medio ≈0,33 g/mL, oscuro ≈0,28 g/mL.',
+          },
+          {
+            label: 'Corrêa, P.C. et al., "Physical-mechanical properties of coffee during the roasting process", Rev. Bras. Eng. Agríc. Ambient. 20(7), 2016',
+            url: 'https://doi.org/10.1590/1807-1929/agriambi.v20n7p666-671',
+            note: 'Encontró que el grano entero tostado compacta más que el café molido en cualquier molienda probada; rango combinado grano y molido de 300–410 kg/m³.',
+          },
+          {
+            label: 'CoffeeGeek, "One to Fourteen"',
+            url: 'https://coffeegeek.com/techniques/one-to-fourteen/',
+            note: 'Una cucharada sopera rasa de café molido pesa unos 6,5 g (±5%), basado en el estándar histórico de la cuchara Braun.',
+          },
+        ]}
+        checked={CHECKED}
+      />
+    </div>
+  </div>
+</Base>

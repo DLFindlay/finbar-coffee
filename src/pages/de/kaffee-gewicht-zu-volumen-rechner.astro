@@ -1,0 +1,125 @@
+---
+/**
+ * German translation of /bean-weight-to-volume-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). Same deliberate scope as the other translated tool pages: SaveSetup,
+ * EmailCapture, SupportLink and RelatedLinks are English-only widgets not yet internationalized,
+ * so they're left out here rather than shown half-translated. Everything shown is fully translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/bean-weight-to-volume-calculator-hero.jpg';
+import BeanWeightToVolume from '../../components/BeanWeightToVolume.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/kaffee-gewicht-zu-volumen-rechner/';
+const title = 'Kaffee-Gewicht-zu-Volumen-Rechner';
+const description =
+  'Rechne ein Gewicht von ganzen oder gemahlenen Kaffeebohnen in das Volumen um, das es einnimmt (Cups, Esslöffel, ml) — anhand veröffentlichter Schüttdichten, nicht geschätzt.';
+const CHECKED = '2026-12-09';
+
+const faq = [
+  {
+    q: 'Wie viele Cups Kaffeebohnen sind 340 g?',
+    a: 'Das hängt davon ab, ob die Bohnen ganz oder gemahlen sind, und bei gemahlenem Kaffee von der Röstung. Bei einer Dichte von etwa 0,33 g/mL für mittlere Röstung ergeben 340 g gemahlener Kaffee etwa 1,4 US-Cups. Ganze Bohnen packen dichter, daher nehmen dieselben 340 g etwas weniger Volumen ein: Unser Rechner zeigt einen Bereich statt einer exakten Zahl, weil wir in der Forschung keine isolierte Dichteangabe allein für ganze Bohnen gefunden haben.',
+  },
+  {
+    q: 'Wiegt eine Tasse ganzer Bohnen genauso viel wie eine Tasse gemahlener Kaffee?',
+    a: 'Nein. Eine peer-reviewte Studie zu geröstetem Kaffee (Corrêa et al. 2016) stellte fest, dass ganze Bohnen dichter packen als gemahlener Kaffee jeder Mahlgradstufe, sodass eine Tasse ganzer Bohnen meist etwas mehr wiegt als eine Tasse desselben gemahlenen Kaffees.',
+  },
+  {
+    q: 'Ändert der Röstgrad, wie viel Platz Kaffee einnimmt?',
+    a: 'Ja, bei gemahlenem Kaffee. Eine Studie von 2019 (Nakilcioğlu-Taş & Ötleş) maß gemahlenen gerösteten Arabica mit etwa 0,39 g/mL bei heller Röstung, 0,33 g/mL bei mittlerer und 0,28 g/mL bei dunkler, sodass eine dunkle Röstung deutlich mehr Volumen pro Gramm einnimmt als eine helle.',
+  },
+  {
+    q: 'Warum zeigt das Ergebnis für ganze Bohnen einen Bereich statt einer Zahl?',
+    a: 'Weil das die Beleglage hergibt. Die einzige peer-reviewte Quelle, die wir fanden, die die Schüttdichte ganzer Bohnen maß, tat dies zusammen mit gemahlenem Kaffee und berichtete einen kombinierten Bereich von 300–410 kg/m³ statt einer isolierten Zahl für ganze Bohnen. Wir zeigen lieber einen belegten Bereich, als eine präzise Zahl zu erfinden, die niemand tatsächlich gemessen hat.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Gewicht-zu-Volumen-Rechner', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Gewicht-zu-Volumen-Rechner', path, description, [
+      'Rechnet Gewicht in Volumen um, für ganze oder gemahlene Bohnen',
+      'Dichte für gemahlenen Kaffee passt sich dem Röstgrad an',
+      'Ergebnis für ganze Bohnen als belegter Bereich, keine Scheingenauigkeit',
+      'Einheiten in Unzen und metrisch',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">Gib ein Gewicht an Kaffeebohnen ein und sieh das Volumen, das es einnimmt, oder umgekehrt.</p>
+    <ArticleHero src={heroImage} alt="Ganze Kaffeebohnen werden auf einer Küchenwaage abgewogen" />
+
+    <BeanWeightToVolume client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Volumen = Gewicht ÷ Dichte. Gemahlener Kaffee liegt je nach Röstung bei etwa
+          0,28–0,39 g pro mL, und ganze Bohnen packen etwas dichter als gemahlener Kaffee jeder Mahlgradstufe.
+        </p>
+      </div>
+
+      <h2>Warum das keine feste Einheitszahl ist</h2>
+      <p>
+        Volumenangaben bei Kaffee sind notorisch ungenau, weil wie dicht Bohnen oder Mahlgut sich packen, von
+        Röstgrad, Bohnengröße und der Art des Einfüllens abhängt. Statt eine Pauschalangabe wie "1 Tasse = X Gramm"
+        zu veröffentlichen, wie es viele Kaffeeseiten tun, nutzt dieses Werkzeug die tatsächlich gemessenen Dichten
+        aus zwei peer-reviewten Studien und ist offen darüber, wo die Daten enden.
+      </p>
+      <p>
+        Bei gemahlenem Kaffee wird die Dichte vor allem vom Röstgrad bestimmt: Eine längere Röstung treibt mehr
+        Feuchtigkeit aus und dehnt die innere Struktur der Bohne aus, sodass dunkler gerösteter Kaffee weniger dicht
+        ist und mehr Volumen pro Gramm einnimmt. Diese Zahl verwendet der Rechner, wenn du auf "Gemahlen" wechselst
+        und eine Röstung wählst.
+      </p>
+      <p>
+        Für ganze Bohnen lautet die ehrliche Antwort: Wir haben keine Studie gefunden, die eine präzise Dichte allein
+        für ganze Bohnen isoliert. Die eine, die sie maß, tat dies zusammen mit gemahlenem Kaffee und berichtete
+        einen kombinierten Bereich. Wir zeigen diesen Bereich, statt eine einzelne Zahl zu erfinden.
+      </p>
+
+      <h2>Umrechnen ohne Waage</h2>
+      <p>
+        Ohne Waage fasst ein gestrichener Esslöffel gemahlener Kaffee etwa 6,5 g, eine Zahl, die auf die
+        Löffelgröße zurückgeht, auf die Kaffeemaschinen historisch kalibriert wurden (<a
+          href="https://coffeegeek.com/techniques/one-to-fourteen/"
+        >CoffeeGeek, "One to Fourteen"</a
+        >). Das lässt sich selbst mit einer Küchenwaage nachprüfen.
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+      <Sources
+        items={[
+          {
+            label: 'Nakilcioğlu-Taş, E. & Ötleş, S., "Influence of roasting temperature and time on the content of bioactive compounds and physical properties of coffee", An. Acad. Bras. Ciênc. 91(2), 2019',
+            url: 'https://doi.org/10.1590/0001-3765201920180191',
+            note: 'Schüttdichte von gemahlenem geröstetem Arabica nach Röstgrad: hell ≈0,39 g/mL, mittel ≈0,33 g/mL, dunkel ≈0,28 g/mL.',
+          },
+          {
+            label: 'Corrêa, P.C. et al., "Physical-mechanical properties of coffee during the roasting process", Rev. Bras. Eng. Agríc. Ambient. 20(7), 2016',
+            url: 'https://doi.org/10.1590/1807-1929/agriambi.v20n7p666-671',
+            note: 'Fand, dass ganze geröstete Bohnen dichter packen als gemahlener Kaffee jeder getesteten Mahlgradstufe; kombinierter Bereich ganz und gemahlen 300–410 kg/m³.',
+          },
+          {
+            label: 'CoffeeGeek, "One to Fourteen"',
+            url: 'https://coffeegeek.com/techniques/one-to-fourteen/',
+            note: 'Ein gestrichener Esslöffel gemahlener Kaffee fasst etwa 6,5 g (±5%), basierend auf dem historischen Braun-Löffelstandard.',
+          },
+        ]}
+        checked={CHECKED}
+      />
+    </div>
+  </div>
+</Base>

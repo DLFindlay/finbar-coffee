@@ -142,7 +142,7 @@
         {/each}
       </select>
     </label>
-    <UnitToggle source="ratio_calculator" />
+    <UnitToggle source="ratio_calculator" {locale} />
   </div>
 
   <div class="calc__inputs">
@@ -233,6 +233,7 @@
 <style>
   .calc {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .calc__top {

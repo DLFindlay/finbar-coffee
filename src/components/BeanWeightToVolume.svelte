@@ -10,6 +10,14 @@
   import { units, setUnits } from '../lib/unit-store';
   import { G_PER_OZ, ML_PER_FL_OZ } from '../lib/units';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { BEAN_WEIGHT_STRINGS, UNIT_TOGGLE_STRINGS } from '../lib/i18n-strings';
+
+  /** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed — every label below falls back to the original hardcoded English string. */
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? BEAN_WEIGHT_STRINGS[locale] : undefined);
+  const tUnits = $derived(locale ? UNIT_TOGGLE_STRINGS[locale] : undefined);
 
   const ML_PER_TBSP = 14.7868;
   const ML_PER_CUP = ML_PER_FL_OZ * 8;
@@ -85,30 +93,30 @@
 
 <div class="calc card">
   <div class="calc__top">
-    <div class="seg" role="group" aria-label="Whole bean or ground">
-      <button type="button" aria-pressed={form === 'whole'} onclick={() => selectForm('whole')}>Whole bean</button>
-      <button type="button" aria-pressed={form === 'ground'} onclick={() => selectForm('ground')}>Ground</button>
+    <div class="seg" role="group" aria-label={t ? `${t.wholeBean} ${t.ground}` : 'Whole bean or ground'}>
+      <button type="button" aria-pressed={form === 'whole'} onclick={() => selectForm('whole')}>{t?.wholeBean ?? 'Whole bean'}</button>
+      <button type="button" aria-pressed={form === 'ground'} onclick={() => selectForm('ground')}>{t?.ground ?? 'Ground'}</button>
     </div>
-    <div class="toggle" role="group" aria-label="Units">
-      <button type="button" aria-pressed={us} onclick={() => setUnits('us', 'bean_volume')}>US <span class="hint">oz · cup</span></button>
-      <button type="button" aria-pressed={!us} onclick={() => setUnits('metric', 'bean_volume')}>Metric <span class="hint">g · ml</span></button>
+    <div class="toggle" role="group" aria-label={tUnits?.label ?? 'Units'}>
+      <button type="button" aria-pressed={us} onclick={() => setUnits('us', 'bean_volume')}>{tUnits?.us ?? 'US'} <span class="hint">oz · cup</span></button>
+      <button type="button" aria-pressed={!us} onclick={() => setUnits('metric', 'bean_volume')}>{tUnits?.metric ?? 'Metric'} <span class="hint">g · ml</span></button>
     </div>
   </div>
 
   {#if form === 'ground'}
     <label class="field field--roast">
-      <span>Roast level</span>
+      <span>{t?.roastLevel ?? 'Roast level'}</span>
       <select value={roast} onchange={(e) => (roast = e.currentTarget.value as Roast)}>
-        <option value="light">Light</option>
-        <option value="medium">Medium</option>
-        <option value="dark">Dark</option>
+        <option value="light">{t?.light ?? 'Light'}</option>
+        <option value="medium">{t?.medium ?? 'Medium'}</option>
+        <option value="dark">{t?.dark ?? 'Dark'}</option>
       </select>
     </label>
   {/if}
 
   <div class="calc__inputs">
     <label class="field">
-      <span>Weight</span>
+      <span>{t?.weight ?? 'Weight'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 0.5 : 5} value={weightDisplay} oninput={onWeight} />
         <em>{weightUnit}</em>
@@ -116,51 +124,55 @@
     </label>
     <div class="ratio-sep" aria-hidden="true">=</div>
     <label class="field">
-      <span>Volume (US cups)</span>
+      <span>{t?.volumeCups ?? 'Volume (US cups)'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step="0.05" value={round(cups, 2)} oninput={onCups} />
-        <em>cups</em>
+        <em>{t?.cups ?? 'cups'}</em>
       </div>
     </label>
   </div>
 
   <dl class="calc__out" aria-live="polite">
     <div>
-      <dt>Volume</dt>
+      <dt>{t?.volumeDt ?? 'Volume'}</dt>
       <dd>{us ? `${round(flOz, 1)} fl oz` : `${Math.round(volumeMl)} ml`}</dd>
-      <dd class="sub">{round(cups, 2)} US cups · {round(tbsp, 1)} tablespoons</dd>
+      <dd class="sub">{t?.volumeSub(String(round(cups, 2)), String(round(tbsp, 1))) ?? `${round(cups, 2)} US cups · ${round(tbsp, 1)} tablespoons`}</dd>
     </div>
     <div>
-      <dt>Weight</dt>
+      <dt>{t?.weightDt ?? 'Weight'}</dt>
       <dd>{us ? `${round(weightG / G_PER_OZ, 2)} oz` : `${round(weightG, 0)} g`}</dd>
-      <dd class="sub">{round(weightG, 0)} g · {round(weightG / G_PER_OZ, 2)} oz</dd>
+      <dd class="sub">{t?.weightSub(String(round(weightG, 0)), String(round(weightG / G_PER_OZ, 2))) ?? `${round(weightG, 0)} g · ${round(weightG / G_PER_OZ, 2)} oz`}</dd>
     </div>
   </dl>
 
   {#if form === 'whole'}
     <p class="note small">
-      Whole-bean density hasn't been isolated to one precise figure in the research we found (see Sources below), so
-      this is a midpoint estimate. A more cautious range for this weight is about {round(wholeRangeCups.lo, 2)}–{round(
-        wholeRangeCups.hi,
-        2,
-      )} US cups.
+      {#if t}
+        {t.wholeNote(String(round(wholeRangeCups.lo, 2)), String(round(wholeRangeCups.hi, 2)))}
+      {:else}
+        Whole-bean density hasn't been isolated to one precise figure in the research we found (see Sources below), so
+        this is a midpoint estimate. A more cautious range for this weight is about {round(wholeRangeCups.lo, 2)}–{round(
+          wholeRangeCups.hi,
+          2,
+        )} US cups.
+      {/if}
     </p>
   {:else}
     <p class="note small">
-      Ground coffee gets less dense as the roast gets darker, because the beans expand more than they lose mass:
-      this is why a dark-roast bag by weight looks fuller than a light-roast bag of the same weight.
+      {t?.groundNote ?? "Ground coffee gets less dense as the roast gets darker, because the beans expand more than they lose mass: this is why a dark-roast bag by weight looks fuller than a light-roast bag of the same weight."}
     </p>
   {/if}
 
   <div class="calc__actions">
-    <button class="btn" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
-    <span class="small muted">Runs entirely in your browser.</span>
+    <button class="btn" type="button" onclick={copyLink}>{copied ? (t?.linkCopied ?? 'Link copied') : (t?.copyLink ?? 'Copy link')}</button>
+    <span class="small muted">{t?.runsOffline ?? 'Runs entirely in your browser.'}</span>
   </div>
 </div>
 
 <style>
   .calc {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .calc__top {

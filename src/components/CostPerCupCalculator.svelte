@@ -140,7 +140,7 @@
         <em>{us ? 'oz' : 'g'}</em>
       </div>
     </label>
-    <UnitToggle source="cost_per_cup" />
+    <UnitToggle source="cost_per_cup" {locale} />
   </div>
   <p class="small muted hint">
     {#if METHOD_BY_ID[methodId].servings}

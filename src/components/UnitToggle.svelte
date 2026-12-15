@@ -1,15 +1,21 @@
 <script lang="ts">
   import { units, setUnits } from '../lib/unit-store';
-  let { source = 'unknown' }: { source?: string } = $props();
+  import type { Locale } from '../lib/i18n';
+  import { UNIT_TOGGLE_STRINGS } from '../lib/i18n-strings';
+
+  /** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed — every label below falls back to the original hardcoded English string. */
+  let { source = 'unknown', locale = undefined }: { source?: string; locale?: Locale } = $props();
+  const t = $derived(locale ? UNIT_TOGGLE_STRINGS[locale] : undefined);
 </script>
 
-<div class="toggle" role="group" aria-label="Units">
-  <span class="toggle__label">Units</span>
+<div class="toggle" role="group" aria-label={t?.label ?? 'Units'}>
+  <span class="toggle__label">{t?.label ?? 'Units'}</span>
   <button type="button" aria-pressed={$units === 'us'} onclick={() => setUnits('us', source)}>
-    US <span class="hint">°F · oz</span>
+    {t?.us ?? 'US'} <span class="hint">°F · oz</span>
   </button>
   <button type="button" aria-pressed={$units === 'metric'} onclick={() => setUnits('metric', source)}>
-    Metric <span class="hint">°C · g</span>
+    {t?.metric ?? 'Metric'} <span class="hint">°C · g</span>
   </button>
 </div>
 
