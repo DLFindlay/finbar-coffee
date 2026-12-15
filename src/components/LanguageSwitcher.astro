@@ -3,9 +3,14 @@
  * Shown only on pages that have at least one translated sibling (see src/lib/i18n.ts's TRANSLATIONS).
  * Lists English plus every locale that actually has this page translated — never a link to a locale
  * that doesn't have this specific page yet, which would otherwise 404.
+ *
+ * Rendered as a compact dropdown (native <details>/<summary>, no JS framework) showing only the
+ * current locale's code in the header — EN / ES / DE / FR — rather than a full inline list, so it
+ * reads as a small corner control instead of a second row of chrome. A short script closes it on
+ * an outside click or Escape, since <details> doesn't do that natively.
  */
-import { LOCALE_META, type Locale } from '../lib/i18n';
 import { CHROME_STRINGS } from '../lib/i18n-strings';
+import type { Locale } from '../lib/i18n';
 
 interface Props {
   /** The English canonical path for this page, whatever locale is currently showing. */
@@ -16,47 +21,98 @@ interface Props {
 }
 const { enPath, currentLocale, links } = Astro.props;
 const label = CHROME_STRINGS[currentLocale ?? 'en'].languageSwitcher.label;
+const currentCode = (currentLocale ?? 'en').toUpperCase();
 ---
-<div class="lang-switch">
-  <span class="lang-switch__label">{label}:</span>
-  <ul>
+<details class="lang-switch" data-lang-switch>
+  <summary aria-label={label}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+    <span>{currentCode}</span>
+  </summary>
+  <ul class="lang-switch__menu">
     <li>
       <a href={enPath} aria-current={currentLocale === undefined ? 'page' : undefined}>EN</a>
     </li>
     {links.map((l) => (
       <li>
         <a href={l.path} aria-current={currentLocale === l.locale ? 'page' : undefined}>
-          {LOCALE_META[l.locale].nativeLabel}
+          {l.locale.toUpperCase()}
         </a>
       </li>
     ))}
   </ul>
-</div>
+</details>
+
+<script>
+  // Native <details> has no "close on outside click / Escape" behaviour of its own; every
+  // [data-lang-switch] on the page shares this one delegated listener.
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLDetailsElement>('[data-lang-switch][open]').forEach((d) => {
+      if (!d.contains(e.target as Node)) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('[data-lang-switch][open]').forEach((d) => (d.open = false));
+  });
+</script>
 
 <style>
   .lang-switch {
+    position: relative;
+  }
+  .lang-switch summary {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--espresso);
     font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
   }
-  .lang-switch__label {
-    color: var(--muted);
+  .lang-switch summary::-webkit-details-marker {
+    display: none;
   }
-  .lang-switch ul {
+  .lang-switch summary:hover,
+  .lang-switch[open] summary {
+    color: var(--terracotta);
+  }
+  .lang-switch__menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 20;
     display: flex;
-    gap: 0.6rem;
+    flex-direction: column;
+    min-width: 6rem;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0.3rem;
+    background: var(--oat, #fdf6ec);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(43 27 20 / 0.18);
   }
-  .lang-switch a {
+  .lang-switch__menu a {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
     color: var(--espresso);
     text-decoration: none;
-    border-bottom: 2px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
-  .lang-switch a:hover,
-  .lang-switch a[aria-current='page'] {
-    border-bottom-color: var(--terracotta);
+  .lang-switch__menu a:hover,
+  .lang-switch__menu a[aria-current='page'] {
+    background: rgb(181 84 45 / 0.12);
+    color: var(--terracotta);
+  }
+  @media print {
+    .lang-switch { display: none !important; }
   }
 </style>
