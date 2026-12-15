@@ -4679,28 +4679,48 @@ being localized, is there sitewide chrome (floating CTAs, cookie banners, a futu
 popup, etc.) that assumes English and was never caught because no one looked at a mobile
 screenshot with it visible on screen.
 
-**Running total:** 11 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+**Batch 11 (shipped, commit `14876fe`):** Localized `DescaleGenerator.svelte` and shipped
+`/descale-schedule-generator/` as es/de/fr. This one pulls from `water-hardness.ts`'s 51-entry
+`STATE_HARDNESS` (US states + DC), which is geography data rather than calculator-authored text, so
+it needed its own translation approach: a new `i18n-water-hardness.ts` with `STATE_NAME_I18N`
+covering only the states whose name actually differs in es/de/fr (e.g. "Nueva York",
+"Neumexiko", "Californie") — every other state falls back to its English spelling, which is also
+correct in all three languages, so the table only needed ~13 entries per locale rather than 51.
+Also added `HARDNESS_CLASS_I18N` for the four hardness bands. Two things the English component had
+silently hardcoded that earlier, more self-contained components didn't expose: the generated
+Google Calendar event's title/details text (now built from a `calendarEventDetails(state, classLower,
+min, max)` template function per locale in the new `DescaleGeneratorStrings` table, rather than an
+English sentence with a translated state name awkwardly spliced in), and the result date's
+`toLocaleDateString('en-US', ...)` call (now keyed off a `DATE_LOCALE` map so Spanish/German/French
+readers see "1 de marzo de 2027" / "1. März 2027" / "1 mars 2027" instead of the English month
+name). Both were caught by inspection of the component before writing the strings table, not by a
+later visual-check fix — worth specifically checking any future calculator for generated
+third-party text (calendar invites, share text, mailto links) and `toLocaleDateString`/
+`Intl.NumberFormat` calls with a hardcoded locale, since those don't show up as plain English
+strings in the markup and are easy to miss on a quick read.
+
+**Running total:** 12 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
 `CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
 `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
-`ExtractionYieldCalculator`, `EspressoTroubleshooter`, plus the shared `UnitToggle`;
-`GrindConverter` and `GrindSpectrum` localized alongside `GrindChart`); 10 of 97 remaining
-hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
+`ExtractionYieldCalculator`, `EspressoTroubleshooter`, `DescaleGenerator`, plus the shared
+`UnitToggle`; `GrindConverter` and `GrindSpectrum` localized alongside `GrindChart`); 11 of 97
+remaining hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
 moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator,
 caffeine-half-life-calculator, grind-size-chart, extraction-yield-calculator,
-espresso-troubleshooter). Remaining calculator components still fully English-hardcoded and still
-to localize: `BrewTimer`, `BurrFinder`, `CoffeeGiftFinder`, `DescaleGenerator`, `GrinderFilter`,
-`GrinderQuiz`, `RecipeTimer`, plus the always-English utility components `EmailCapture`,
-`SaveSetup`, `SubmitForm` (these three are cross-page widgets intentionally omitted from every
-translated page so far, not calculators — leave them as the standing exclusion unless a future
-session decides to localize them too). `BrewTimer` and `RecipeTimer` both depend on untranslated
-`/recipes/` page content (creator names, video/guide titles, recipe step text) and likely need
-either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization — probably
-worth bundling with a future `/recipes/` translation push rather than tackling alone.
+espresso-troubleshooter, descale-schedule-generator). Remaining calculator components still fully
+English-hardcoded and still to localize: `BrewTimer`, `BurrFinder`, `CoffeeGiftFinder`,
+`GrinderFilter`, `GrinderQuiz`, `RecipeTimer`, plus the always-English utility components
+`EmailCapture`, `SaveSetup`, `SubmitForm` (these three are cross-page widgets intentionally
+omitted from every translated page so far, not calculators — leave them as the standing exclusion
+unless a future session decides to localize them too). `BrewTimer` and `RecipeTimer` both depend
+on untranslated `/recipes/` page content (creator names, video/guide titles, recipe step text) and
+likely need either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization
+— probably worth bundling with a future `/recipes/` translation push rather than tackling alone.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, again after batch 9, and again after batch 10: still `skipped` ("Skipped due to account
-credit usage exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, and batch 11: still `skipped` ("Skipped due to account credit usage
+exceeded") on all 5 most recent deploys every time.
