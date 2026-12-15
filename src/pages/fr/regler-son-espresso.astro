@@ -1,0 +1,134 @@
+---
+/** French translation of /guides/dial-in-espresso/. See ajustar-el-espresso.astro for notes. */
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/dial-in-espresso-hero.jpg';
+
+const path = '/fr/regler-son-espresso/';
+const title = 'Comment régler son espresso : un processus étape par étape, pas une recette';
+const description =
+  "Régler l'espresso signifie ajuster une variable à la fois (mouture, dose, puis temps) jusqu'à ce que le shot atteigne un ratio cible et ait le goût voulu, en s'appuyant sur le Golden Cup Standard et les termes d'extraction de la SCA.";
+
+const esp = METHOD_BY_ID.espresso;
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const troubleshooterPath = translationsFor('/espresso-troubleshooter/').fr ?? '/espresso-troubleshooter/';
+
+const steps = [
+  {
+    title: "Fixez d'abord votre dose",
+    body: `Pesez le café sec dans le porte-filtre et gardez ce chiffre constant pendant que vous ajustez tout le reste. Notre référence de taille de mouture démarre l'espresso à ${esp.defaultDoseG} g pour un panier double standard, mais le chiffre indiqué sur votre panier (vérifiez la plage recommandée par le fabricant) compte plus que le nôtre. Les paniers varient.`,
+  },
+  {
+    title: 'Choisissez un ratio et un rendement cible',
+    body: `Les ratios d'espresso décrivent la dose par rapport à l'espresso liquide obtenu, en poids, pas à l'eau entrante. Un ratio de 1:${esp.ratio.min} à 1:${esp.ratio.max} (par défaut 1:${esp.ratio.default}) signifie qu'une dose de ${esp.defaultDoseG} g vise environ ${Math.round(esp.defaultDoseG * esp.ratio.min)}–${Math.round(esp.defaultDoseG * esp.ratio.max)} g de liquide en tasse.${ratioLive ? ' Notre calculateur de ratio café calcule le rendement exact pour n’importe quelle dose.' : ''}`,
+  },
+  {
+    title: 'Moulez, puis tirez un shot chronométré',
+    body: `Moulez, dosez, tassez et tirez, en chronométrant depuis le moment où la pompe démarre (ou le levier descend) jusqu'au moment où vous arrêtez le shot à votre poids cible. ${esp.time} est une fenêtre cible courante, même si c'est une conséquence de votre mouture et de votre ratio, pas quelque chose à viser directement.`,
+  },
+  {
+    title: 'Lisez le shot selon le temps et le goût, pas seulement le temps',
+    body: "Si le shot atteint votre poids cible bien avant votre fenêtre de temps, la mouture est trop grossière : l'eau est passée trop vite, ce qui sous-extrait et donne souvent un goût acide ou fade. S'il dépasse la fenêtre, ou cale avant d'atteindre le poids cible, la mouture est trop fine. C'est de la sur-extraction, souvent amère, sèche ou dure.",
+  },
+  {
+    title: 'Ajustez la mouture dans une direction, puis retirez',
+    body: 'Changez le réglage de mouture un cran à la fois et retirez, en gardant la dose et le rendement cible fixes. Résistez à l’envie de changer dose, ratio et mouture sur le même shot. Si le shot suivant a un goût différent, vous voulez savoir quelle variable en est la cause.',
+  },
+  {
+    title: "Goûtez par rapport aux fondamentaux de l'extraction, pas seulement l'horloge",
+    body: extractionLive
+      ? `Un shot qui respecte votre fenêtre de temps peut quand même avoir un mauvais goût, car le temps n'est qu'un indicateur indirect, pas l'objectif en soi : le rendement d'extraction et la force sont les véritables cibles. Notre guide des termes de préparation et d'extraction couvre le <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> (18–22 % de rendement d'extraction) et comment le chenalage peut rendre même un shot correctement chronométré inégal en goût.`
+      : `Un shot qui respecte votre fenêtre de temps peut quand même avoir un mauvais goût, car le temps est un indicateur indirect du rendement d'extraction, pas l'objectif en soi. Le <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> situe un shot bien extrait à 18–22 % de rendement d'extraction, et le chenalage ou un tassage inégal peuvent rendre un shot correctement chronométré inégal en goût, quelle que soit l'horloge.`,
+  },
+];
+
+const faq = [
+  {
+    q: 'Que dois-je changer en premier quand un shot a un goût acide ?',
+    a: 'Moulez plus fin, en gardant la dose et le rendement cible identiques, puis retirez. Un shot acide et fade qui a coulé vite (terminé bien avant votre fenêtre de temps) est le signe classique de sous-extraction causée par une mouture trop grossière.',
+  },
+  {
+    q: 'Que dois-je changer en premier quand un shot a un goût amer ?',
+    a: "Moulez plus grossier. Un shot amer, dur ou sec qui a coulé lentement, ou qui a calé avant d'atteindre le poids cible, indique une sur-extraction causée par une mouture trop fine. C'est l'ajustement inverse de celui d'un shot acide.",
+  },
+  {
+    q: 'Dois-je changer la dose ou la mouture pour corriger un shot ?',
+    a: "Fixez d'abord la dose et laissez-la telle quelle pendant que vous ajustez mouture et temps. La dose et le ratio fixent l'objectif ; la mouture est la variable qui fait vraiment bouger l'extraction pour une dose et un ratio donnés. Changer la dose en même temps que la mouture rend plus difficile de savoir quel changement a causé une différence de goût.",
+  },
+  {
+    q: 'Le même réglage de mouture fonctionne-t-il avec des cafés différents ?',
+    a: "Non. Un niveau de torréfaction différent, la densité du grain ou les jours depuis la torréfaction peuvent tous déplacer l'endroit où un réglage de mouture donné tombe dans le spectre fin/grossier, ce qui fait du réglage un processus par sachet, pas un réglage unique.",
+  },
+  {
+    q: 'Combien de temps faut-il pour régler un shot ?',
+    a: "Il n'y a pas de nombre fixe de shots ; cela dépend de l'écart de la mouture de départ et de la finesse des réglages de votre moulin. Un moulin sans crans peut prendre plus de temps pour trouver un réglage précis, mais vous offre une position intermédiaire entre deux clics quand aucun des deux ne convient tout à fait.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.dialInEspresso}
+  eyebrow="Espresso"
+  author="jason"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Régler son espresso', path }]}
+  schema={[
+    faqSchema(faq),
+    howToSchema({
+      name: title,
+      description,
+      path,
+      steps: steps.map((s) => ({ name: s.title, text: s.body })),
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Un barista tire un shot d'espresso en observant son écoulement dans la tasse" />
+  <p>
+    « Régler » l'espresso signifie ajuster le moulin et le shot jusqu'à ce que l'espresso d'un sachet
+    de café donné atteigne un ratio cible et ait le goût que vous voulez. Ce n'est pas une recette
+    fixe, car le bon réglage de mouture pour un sachet de café correspond rarement au bon réglage pour
+    un autre. Le niveau de torréfaction, la densité du grain et les jours depuis la torréfaction
+    déplacent tout cela. Ce qui reste constant, c'est le processus : changer une variable, retirer,
+    goûter, et lire le résultat selon le temps et le poids plutôt que de deviner.
+  </p>
+
+  {steps.map((s, i) => (
+    <>
+      <h2>{i + 1}. {s.title}</h2>
+      <p set:html={s.body} />
+    </>
+  ))}
+
+  <h2>Ce que fait réellement chaque sens d'ajustement</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Symptôme</th><th scope="col">Cause probable</th><th scope="col">Ajustement</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Le shot coule vite, termine clair et acide</th><td>Sous-extraction : mouture trop grossière pour la dose/le ratio</td><td>Moulez plus fin</td></tr>
+        <tr><th scope="row">Le shot coule lentement ou cale, a un goût amer ou sec</th><td>Sur-extraction : mouture trop fine</td><td>Moulez plus grossier</td></tr>
+        <tr><th scope="row">Le shot a un goût inégal d'un shot à l'autre au même réglage</th><td>Chenalage : l'eau trouve un chemin facile à travers la galette au lieu de s'écouler uniformément</td><td>Vérifiez le niveau de tassage et la répartition, pas la mouture</td></tr>
+        <tr><th scope="row">Le shot atteint le temps et le poids cibles mais a quand même un mauvais goût</th><td>Le temps et le poids sont des indicateurs indirects du rendement d'extraction, pas l'objectif en soi</td><td>Goûtez par rapport à un shot de référence connu comme bon avant de changer quoi que ce soit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    C'est un processus de départ, pas une liste de diagnostic complète. Pour un dépannage
+    symptôme par symptôme une fois qu'un shot a toujours mauvais goût après le réglage, consultez
+    notre guide des{' '}
+    <a href="/guides/coffee-extraction-terms/">termes de préparation et d'extraction (en
+    anglais)</a> pour comprendre ce que signifient réellement le chenalage, les fines et le
+    rendement d'extraction, et notre{' '}
+    <a href={troubleshooterPath}>guide de diagnostic espresso</a> pour des problèmes de goût
+    spécifiques et leurs solutions.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+</Article>

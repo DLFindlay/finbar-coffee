@@ -1,0 +1,132 @@
+---
+/** German translation of /guides/dial-in-espresso/. See ajustar-el-espresso.astro for notes. */
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/dial-in-espresso-hero.jpg';
+
+const path = '/de/espresso-einstellen/';
+const title = 'Espresso einstellen: ein Schritt-für-Schritt-Prozess, kein Rezept';
+const description =
+  'Espresso einstellen heißt, eine Variable nach der anderen zu ändern (Mahlgrad, Dosis, dann Zeit), bis der Shot ein Zielverhältnis erreicht und richtig schmeckt - basierend auf dem Golden Cup Standard und den SCA-Extraktionsbegriffen.';
+
+const esp = METHOD_BY_ID.espresso;
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const troubleshooterPath = translationsFor('/espresso-troubleshooter/').de ?? '/espresso-troubleshooter/';
+
+const steps = [
+  {
+    title: 'Lege zuerst deine Dosis fest',
+    body: `Wiege das trockene Kaffeemehl in den Siebträger und halte diese Zahl konstant, während du alles andere anpasst. Unsere Mahlgrad-Referenz setzt Espresso bei ${esp.defaultDoseG} g für ein Standard-Doppelsieb an, aber die auf deinem Sieb angegebene Zahl (prüfe den vom Hersteller empfohlenen Bereich) zählt mehr als unsere. Siebe variieren.`,
+  },
+  {
+    title: 'Wähle ein Zielverhältnis und eine Ziel-Ausbeute',
+    body: `Espresso-Verhältnisse beschreiben die Dosis im Verhältnis zur ausgegebenen flüssigen Espressomenge, nach Gewicht, nicht zum eingehenden Wasser. Ein Verhältnis von 1:${esp.ratio.min} bis 1:${esp.ratio.max} (Standard 1:${esp.ratio.default}) bedeutet, dass eine Dosis von ${esp.defaultDoseG} g etwa ${Math.round(esp.defaultDoseG * esp.ratio.min)}–${Math.round(esp.defaultDoseG * esp.ratio.max)} g Flüssigkeit in der Tasse anstrebt.${ratioLive ? ' Unser Kaffee-Verhältnis-Rechner berechnet die genaue Ausbeute für jede Dosis.' : ''}`,
+  },
+  {
+    title: 'Mahlen, dann einen zeitgesteuerten Shot ziehen',
+    body: `Mahlen, dosieren, tampern und ziehen, wobei du vom Moment, in dem die Pumpe startet (oder der Hebel fällt), bis zum Moment, in dem du den Shot bei deinem Zielgewicht stoppst, die Zeit misst. ${esp.time} ist ein übliches Zielfenster, auch wenn es eine Folge deines Mahlgrads und Verhältnisses ist und nichts, dem man direkt nachjagen sollte.`,
+  },
+  {
+    title: 'Lies den Shot anhand von Zeit und Geschmack, nicht nur Zeit allein',
+    body: 'Erreicht der Shot dein Zielgewicht deutlich vor deinem Zeitfenster, ist der Mahlgrad zu grob: Das Wasser floss zu schnell durch, was unterextrahiert und oft sauer oder dünn schmeckt. Läuft er über das Fenster hinaus oder stockt, bevor das Zielgewicht erreicht ist, ist der Mahlgrad zu fein. Das ist Überextraktion, oft bitter, trocken oder herb.',
+  },
+  {
+    title: 'Passe den Mahlgrad in eine Richtung an und zieh erneut',
+    body: 'Ändere die Mahlgradeinstellung einen Schritt nach dem anderen und zieh erneut, wobei Dosis und Zielausbeute gleich bleiben. Widerstehe der Versuchung, Dosis, Verhältnis und Mahlgrad im selben Shot zu ändern. Schmeckt der nächste Shot anders, willst du wissen, welche Variable das verursacht hat.',
+  },
+  {
+    title: 'Schmecke gegen die Extraktionsgrundlagen, nicht nur gegen die Uhr',
+    body: extractionLive
+      ? `Ein Shot, der dein Zeitfenster trifft, kann trotzdem falsch schmecken, weil Zeit ein Stellvertreter ist, nicht die Sache selbst: Extraktionsausbeute und Stärke sind die eigentlichen Ziele. Unser Guide zu Brüh- und Extraktionsbegriffen behandelt den <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> (18–22 % Extraktionsausbeute) und wie Channeling selbst einen korrekt getimten Shot ungleichmäßig schmecken lassen kann.`
+      : `Ein Shot, der dein Zeitfenster trifft, kann trotzdem falsch schmecken, weil Zeit ein Stellvertreter für die Extraktionsausbeute ist, nicht die Sache selbst. Der <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> setzt einen gut extrahierten Shot bei 18–22 % Extraktionsausbeute an, und Channeling oder ungleichmäßiges Tampern können einen korrekt getimten Shot unabhängig von der Uhr ungleichmäßig schmecken lassen.`,
+  },
+];
+
+const faq = [
+  {
+    q: 'Was sollte ich zuerst ändern, wenn ein Shot sauer schmeckt?',
+    a: 'Mahle feiner, bei gleichbleibender Dosis und Zielausbeute, und zieh erneut. Ein saurer, dünner Shot, der schnell lief (deutlich unter deinem Zeitfenster fertig war), ist das klassische Zeichen für Unterextraktion durch einen zu groben Mahlgrad.',
+  },
+  {
+    q: 'Was sollte ich zuerst ändern, wenn ein Shot bitter schmeckt?',
+    a: 'Mahle gröber. Ein bitterer, herber oder trockener Shot, der langsam lief oder vor Erreichen des Zielgewichts stockte, deutet auf Überextraktion durch einen zu feinen Mahlgrad hin. Das ist die entgegengesetzte Anpassung zu einem sauren Shot.',
+  },
+  {
+    q: 'Sollte ich Dosis oder Mahlgrad ändern, um einen Shot zu korrigieren?',
+    a: 'Lege zuerst die Dosis fest und lass sie unverändert, während du Mahlgrad und Zeit einstellst. Dosis und Verhältnis setzen das Ziel; der Mahlgrad ist die Variable, die für eine gegebene Dosis und ein gegebenes Verhältnis tatsächlich die Extraktion bewegt. Änderst du Dosis und Mahlgrad gleichzeitig, wird es schwerer zu erkennen, welche Änderung einen Geschmacksunterschied verursacht hat.',
+  },
+  {
+    q: 'Funktioniert dieselbe Mahlgradeinstellung bei verschiedenen Kaffees?',
+    a: 'Nein. Ein anderer Röstgrad, die Bohnendichte oder die Tage seit der Röstung können alle verschieben, wo eine gegebene Mahlgradeinstellung innerhalb des Fein-Grob-Spektrums landet, weshalb das Einstellen ein Prozess pro Tüte ist, keine einmalige Einstellung.',
+  },
+  {
+    q: 'Wie lange sollte es dauern, einen Shot einzustellen?',
+    a: 'Es gibt keine feste Anzahl an Shots; es hängt davon ab, wie weit der Startmahlgrad daneben liegt und wie fein dein Mahlwerk sich einstellen lässt. Ein stufenloses Mahlwerk kann länger brauchen, um präzise eine Einstellung zu treffen, gibt dir aber eine Position zwischen zwei gestuften Klicks, wenn keiner der beiden Klicks ganz passt.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.dialInEspresso}
+  eyebrow="Espresso"
+  author="jason"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Espresso einstellen', path }]}
+  schema={[
+    faqSchema(faq),
+    howToSchema({
+      name: title,
+      description,
+      path,
+      steps: steps.map((s) => ({ name: s.title, text: s.body })),
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Ein Barista zieht einen Espresso-Shot und beobachtet, wie er in die Tasse läuft" />
+  <p>
+    "Einstellen" bedeutet, Mahlwerk und Shot so anzupassen, bis der Espresso aus einer bestimmten
+    Kaffeetüte ein Zielverhältnis erreicht und so schmeckt, wie du es willst. Es ist kein festes
+    Rezept, denn die richtige Mahlgradeinstellung für eine Kaffeetüte stimmt selten mit der richtigen
+    für eine andere überein. Röstgrad, Bohnendichte und Tage seit der Röstung verschieben das alles.
+    Konstant bleibt der Prozess: eine Variable ändern, erneut ziehen, probieren und das Ergebnis
+    anhand von Zeit und Gewicht lesen, statt zu raten.
+  </p>
+
+  {steps.map((s, i) => (
+    <>
+      <h2>{i + 1}. {s.title}</h2>
+      <p set:html={s.body} />
+    </>
+  ))}
+
+  <h2>Was jede Anpassungsrichtung tatsächlich bewirkt</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (scrollt seitlich auf kleinen Bildschirmen)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Wahrscheinliche Ursache</th><th scope="col">Anpassung</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shot läuft schnell, endet hell und sauer</th><td>Unterextraktion: Mahlgrad zu grob für Dosis/Verhältnis</td><td>Feiner mahlen</td></tr>
+        <tr><th scope="row">Shot läuft langsam oder stockt, schmeckt bitter oder trocken</th><td>Überextraktion: Mahlgrad zu fein</td><td>Gröber mahlen</td></tr>
+        <tr><th scope="row">Shot schmeckt von Shot zu Shot ungleichmäßig bei gleicher Einstellung</th><td>Channeling: Wasser findet einen leichten Weg durch den Puck, statt gleichmäßig zu fließen</td><td>Tamperniveau und Verteilung prüfen, nicht den Mahlgrad</td></tr>
+        <tr><th scope="row">Shot trifft Zeit und Zielgewicht, schmeckt aber trotzdem falsch</th><td>Zeit und Gewicht sind Stellvertreter für die Extraktionsausbeute, nicht das Ziel selbst</td><td>Gegen einen bekannt guten Referenz-Shot probieren, bevor etwas geändert wird</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Das ist ein Einstiegsprozess, keine vollständige Diagnoseliste. Für eine symptombezogene
+    Fehlersuche, wenn ein Shot nach dem Einstellen immer noch falsch schmeckt, siehe unseren Guide zu{' '}
+    <a href="/guides/coffee-extraction-terms/">Brüh- und Extraktionsbegriffen (auf Englisch)</a> für
+    das, was Channeling, Feinanteil und Extraktionsausbeute tatsächlich bedeuten, und unseren{' '}
+    <a href={troubleshooterPath}>Espresso-Diagnose-Guide</a> für spezifische Geschmacksprobleme und
+    ihre Lösungen.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+</Article>

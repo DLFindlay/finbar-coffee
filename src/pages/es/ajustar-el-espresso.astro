@@ -1,0 +1,140 @@
+---
+/**
+ * Spanish translation of /guides/dial-in-espresso/ (docs/STRATEGY.md -> "Full-site translation").
+ * Also carries the English page's fix (same commit) for a missing link: "the espresso diagnostic
+ * guide" had no <a> at all, now links to /espresso-troubleshooter/ (already translated, so this
+ * page links to its own-language version via translationsFor). coffee-extraction-terms is not
+ * translated yet, so that link stays English, labeled "(en inglés)". The Specialty Coffee
+ * Association / Golden Cup Standard name stays untranslated, as an organization/standard name.
+ */
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/dial-in-espresso-hero.jpg';
+
+const path = '/es/ajustar-el-espresso/';
+const title = 'Cómo ajustar el espresso: un proceso paso a paso, no una receta';
+const description =
+  'Ajustar el espresso significa cambiar una variable a la vez (molienda, dosis y luego tiempo) hasta que el shot alcance una proporción objetivo y sepa bien, basándose en el Golden Cup Standard y los términos de extracción de la SCA.';
+
+const esp = METHOD_BY_ID.espresso;
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const troubleshooterPath = translationsFor('/espresso-troubleshooter/').es ?? '/espresso-troubleshooter/';
+
+const steps = [
+  {
+    title: 'Fija primero tu dosis',
+    body: `Pesa el café seco en el portafiltro y mantén ese número constante mientras ajustas todo lo demás. Nuestra referencia de tamaño de molienda empieza el espresso en ${esp.defaultDoseG} g para una canasta doble estándar, pero el número indicado en tu canasta (revisa el rango recomendado del fabricante) importa más que el nuestro. Las canastas varían.`,
+  },
+  {
+    title: 'Elige una proporción y un rendimiento objetivo',
+    body: `Las proporciones de espresso describen la dosis frente al espresso líquido obtenido, por peso, no el agua que entra. Una proporción de 1:${esp.ratio.min} a 1:${esp.ratio.max} (por defecto 1:${esp.ratio.default}) significa que una dosis de ${esp.defaultDoseG} g apunta a unos ${Math.round(esp.defaultDoseG * esp.ratio.min)}–${Math.round(esp.defaultDoseG * esp.ratio.max)} g de líquido en la taza.${ratioLive ? ' Nuestra calculadora de proporción de café calcula el rendimiento exacto para cualquier dosis.' : ''}`,
+  },
+  {
+    title: 'Muele y extrae un shot cronometrado',
+    body: `Muele, dosifica, apisona y extrae, cronometrando desde el momento en que arranca la bomba (o baja la palanca) hasta que detienes el shot en tu peso objetivo. ${esp.time} es una ventana objetivo habitual, aunque es una consecuencia de tu molienda y proporción, no algo que debas perseguir directamente.`,
+  },
+  {
+    title: 'Lee el shot según el tiempo y el sabor, no solo el tiempo',
+    body: 'Si el shot alcanza tu peso objetivo bien antes de tu ventana de tiempo, la molienda es demasiado gruesa: el agua pasó demasiado rápido, lo que subextrae y suele saber ácido o aguado. Si se pasa de la ventana, o se detiene antes de llegar al peso objetivo, la molienda es demasiado fina. Eso es sobreextracción, a menudo amarga, seca o áspera.',
+  },
+  {
+    title: 'Ajusta la molienda en una dirección y vuelve a extraer',
+    body: 'Cambia el ajuste de molienda un paso a la vez y vuelve a extraer, manteniendo fijos la dosis y el rendimiento objetivo. Resiste la tentación de cambiar dosis, proporción y molienda en el mismo shot. Si el siguiente shot sabe diferente, quieres saber qué variable lo causó.',
+  },
+  {
+    title: 'Prueba contra los fundamentos de extracción, no solo el reloj',
+    body: extractionLive
+      ? `Un shot que cumple tu ventana de tiempo puede seguir sabiendo mal porque el tiempo es un indicador indirecto, no el objetivo en sí: el rendimiento de extracción y la fuerza son los objetivos reales. Nuestra guía de términos de preparación y extracción cubre el <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> (18–22 % de rendimiento de extracción) y cómo el canalizado puede hacer que incluso un shot cronometrado correctamente sepa desigual.`
+      : `Un shot que cumple tu ventana de tiempo puede seguir sabiendo mal, porque el tiempo es un indicador indirecto del rendimiento de extracción, no el objetivo en sí. El <a href="${SOURCES.scaGoldenCup.url}">${SOURCES.scaGoldenCup.label}</a> sitúa un shot bien extraído en un 18–22 % de rendimiento de extracción, y el canalizado o un apisonado desigual pueden hacer que un shot correctamente cronometrado sepa desigual, sin importar el reloj.`,
+  },
+];
+
+const faq = [
+  {
+    q: '¿Qué debo cambiar primero cuando un shot sabe ácido?',
+    a: 'Muele más fino, manteniendo iguales la dosis y el rendimiento objetivo, y vuelve a extraer. Un shot ácido y aguado que corrió rápido (terminó bien antes de tu ventana de tiempo) es la señal clásica de subextracción por una molienda demasiado gruesa.',
+  },
+  {
+    q: '¿Qué debo cambiar primero cuando un shot sabe amargo?',
+    a: 'Muele más grueso. Un shot amargo, áspero o seco que corrió lento, o se detuvo antes de llegar al peso objetivo, apunta a sobreextracción por una molienda demasiado fina. Es el ajuste opuesto al de un shot ácido.',
+  },
+  {
+    q: '¿Debo cambiar la dosis o la molienda para corregir un shot?',
+    a: 'Fija la dosis primero y déjala quieta mientras ajustas molienda y tiempo. La dosis y la proporción fijan el objetivo; la molienda es la variable que realmente mueve la extracción para una dosis y proporción dadas. Cambiar la dosis a la vez que la molienda hace más difícil saber qué cambio causó una diferencia de sabor.',
+  },
+  {
+    q: '¿El mismo ajuste de molienda funciona con cafés distintos?',
+    a: 'No. Un nivel de tueste distinto, la densidad del grano o los días desde el tueste pueden desplazar dónde cae un ajuste de molienda dado dentro del espectro fino/grueso, por lo que ajustar es un proceso por bolsa, no un ajuste único.',
+  },
+  {
+    q: '¿Cuánto debería tardar en ajustar un shot?',
+    a: 'No hay un número fijo de shots; depende de cuán lejos esté la molienda inicial y de cuán finamente ajuste tu molinillo. Un molinillo sin escalones puede tardar más en dar con un ajuste preciso, pero te da una posición intermedia entre dos clics escalonados cuando ninguno de los dos es exactamente el correcto.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.dialInEspresso}
+  eyebrow="Espresso"
+  author="jason"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cómo ajustar el espresso', path }]}
+  schema={[
+    faqSchema(faq),
+    howToSchema({
+      name: title,
+      description,
+      path,
+      steps: steps.map((s) => ({ name: s.title, text: s.body })),
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Un barista extrayendo un shot de espresso, observándolo caer en la taza" />
+  <p>
+    "Ajustar" el espresso significa cambiar el molinillo y el shot hasta que el espresso de una bolsa
+    de café dada alcance una proporción objetivo y sepa como quieres. No es una receta fija, porque el
+    ajuste de molienda correcto para una bolsa de café rara vez coincide con el correcto para otra. El
+    nivel de tueste, la densidad del grano y los días desde el tueste lo desplazan todo. Lo que se
+    mantiene constante es el proceso: cambia una variable, vuelve a extraer, prueba y lee el resultado
+    según el tiempo y el peso en vez de adivinar.
+  </p>
+
+  {steps.map((s, i) => (
+    <>
+      <h2>{i + 1}. {s.title}</h2>
+      <p set:html={s.body} />
+    </>
+  ))}
+
+  <h2>Qué hace realmente cada dirección de ajuste</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Síntoma</th><th scope="col">Causa probable</th><th scope="col">Ajuste</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">El shot corre rápido, termina claro y ácido</th><td>Subextracción: molienda demasiado gruesa para la dosis/proporción</td><td>Muele más fino</td></tr>
+        <tr><th scope="row">El shot corre lento o se detiene, sabe amargo o seco</th><td>Sobreextracción: molienda demasiado fina</td><td>Muele más grueso</td></tr>
+        <tr><th scope="row">El shot sabe desigual de un shot a otro con el mismo ajuste</th><td>Canalizado: el agua encuentra un camino fácil a través de la pastilla en vez de fluir de forma pareja</td><td>Revisa el nivel de apisonado y la distribución, no la molienda</td></tr>
+        <tr><th scope="row">El shot cumple el tiempo y el peso objetivo pero sigue sabiendo mal</th><td>El tiempo y el peso son indicadores indirectos del rendimiento de extracción, no el objetivo en sí</td><td>Prueba contra un shot de referencia conocido como bueno antes de cambiar nada</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Esto es un proceso de partida, no una lista diagnóstica completa. Para solucionar problemas
+    síntoma por síntoma una vez que un shot sigue sabiendo mal después de ajustarlo, consulta nuestra
+    guía de <a href="/guides/coffee-extraction-terms/">términos de preparación y extracción (en
+    inglés)</a> para entender qué significan realmente el canalizado, los finos y el rendimiento de
+    extracción, y nuestra{' '}
+    <a href={troubleshooterPath}>guía de diagnóstico de espresso</a> para problemas de sabor
+    específicos y sus soluciones.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+</Article>
