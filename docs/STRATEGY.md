@@ -4543,13 +4543,29 @@ when `check-mobile` reports `"unknown element"` as the culprit, check for a long
 (especially German H1s) via `el.scrollWidth > el.clientWidth` before assuming it's another
 grid/input overflow case — the standard two fixes won't touch this failure mode.
 
-**Running total:** 5 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
-`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`, plus the
-shared `UnitToggle`); 4 of 97 remaining hand-authored English pages translated this way
-(cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution). Remaining calculator
-components still fully English-hardcoded and still to localize before their pages can translate
-properly: `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`, and
-others not yet audited.
+**Batch 5 (shipped, commit `6d158b5`):** Localized `CaffeineCalculator.svelte`
+(`CAFFEINE_CALCULATOR_STRINGS` for the UI chrome and medical disclaimer) and shipped
+`/caffeine-calculator/` as es/de/fr. This component's drink data (names, basis sentences, group
+names, espresso size labels) lives in `caffeine.ts` as plain English strings rather than
+component-local markup, so this batch introduced a new pattern: `i18n-caffeine.ts` holds per-locale
+overrides keyed by drink id, following the same "missing id falls back to English" convention as
+`i18n-brew-methods.ts`. Two drink sizes also carry a dynamically generated "note" sentence baked
+from brew-method numbers at module load (e.g. "55 g of coffee at 1:17, our ratio-calculator
+default") — translating the baked English string directly wasn't an option, so `caffeine.ts` now
+also exposes the underlying numbers via an optional `noteTemplate` field (non-breaking: the English
+`note` string stays as the fallback for untranslated pages), and `i18n-caffeine.ts` regenerates the
+sentence per locale from those numbers. **New pattern for future batches:** when a component's
+copy lives in a shared data file rather than its own markup, add a sibling `i18n-<data>.ts` with
+locale overrides keyed by the data's own ids, rather than trying to translate baked strings in
+place.
+
+**Running total:** 6 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
+`CaffeineCalculator`, plus the shared `UnitToggle`); 5 of 97 remaining hand-authored English pages
+translated this way (cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution,
+caffeine-calculator). Remaining calculator components still fully English-hardcoded and still to
+localize before their pages can translate properly: `CaffeineCurfewCalculator`, `CaffeineHalfLife`,
+`GrindChart`, and others not yet audited.
 
 **Lesson carried forward:** every batch that touches a shared component should grep for every
 other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
