@@ -26,7 +26,7 @@ import { GUIDE_HERO, GUIDE_PHOTO } from '../../lib/guide-photos';
             <a href={g.path} class="guides__link">
               {hero ? (
                 <figure class="guides__photo">
-                  <Image src={hero} alt="" widths={[360, 540]} sizes="(min-width: 48rem) 18rem, 100vw" loading="lazy" />
+                  <Image src={hero} alt="" widths={[360, 540]} sizes="(min-width: 48rem) 18rem, 100vw" loading="lazy" quality={65} />
                 </figure>
               ) : (
                 photo && <StockImage photo={photo} alt="" sizes="(min-width: 48rem) 18rem, 100vw" widths={[360, 540]} class="guides__photo" />
