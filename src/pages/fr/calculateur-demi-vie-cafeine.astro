@@ -1,0 +1,174 @@
+---
+/**
+ * French translation of /caffeine-half-life-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
+import CaffeineHalfLife from '../../components/CaffeineHalfLife.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { SOURCES } from '../../lib/brew-methods';
+import {
+  HALF_LIFE_SOURCES as S,
+  TYPICAL_HALF_LIFE_H,
+  EFSA_HALF_LIFE_H,
+  ADULT_RANGE_H,
+  LATE_PREGNANCY_H,
+  SLEEP_MARKER_MG,
+  SLEEP_GAP_H,
+  remaining,
+  hoursToReach,
+} from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const path = '/fr/calculateur-demi-vie-cafeine/';
+const title = 'Calculateur de demi-vie de la caféine : combien en reste-t-il au coucher ?';
+const description =
+  "Indiquez ce que vous avez bu et à quelle heure, et découvrez combien de caféine reste dans votre organisme au coucher. Utilise les valeurs de demi-vie de NIH StatPearls (environ 5 heures) et de l'EFSA (2 à 8 heures).";
+
+// Worked example used in the text: a 12 fl oz mug of brewed coffee (Mayo Clinic: 96 mg per 8 fl oz).
+const mug = Math.round((96 / 8) * 12);
+const after8h = Math.round(remaining(mug, 8, TYPICAL_HALF_LIFE_H));
+const hToMarker = hoursToReach(mug, SLEEP_MARKER_MG, TYPICAL_HALF_LIFE_H);
+
+const faq = [
+  {
+    q: 'Quelle est la demi-vie de la caféine ?',
+    a: `Environ ${TYPICAL_HALF_LIFE_H} heures chez l'adulte moyen, selon NIH StatPearls. L'Autorité européenne de sécurité des aliments (EFSA) donne environ ${EFSA_HALF_LIFE_H} heures, avec une fourchette d'environ ${ADULT_RANGE_H.min} à ${ADULT_RANGE_H.max} heures entre adultes en bonne santé. La demi-vie est le temps que met votre corps à éliminer la moitié de la caféine ; après deux demi-vies, il en reste environ un quart.`,
+  },
+  {
+    q: 'Combien de temps la caféine reste-t-elle dans l’organisme ?',
+    a: `Elle ne tombe jamais à zéro d'un coup ; elle est divisée par deux à chaque demi-vie. Avec une demi-vie de ${TYPICAL_HALF_LIFE_H} heures, une tasse de café de ${mug} mg tombe à environ ${Math.round(mug / 2)} mg après ${TYPICAL_HALF_LIFE_H} heures et à environ ${after8h} mg après 8 heures. La majeure partie disparaît en une journée, plus ou moins vite selon votre propre demi-vie.`,
+  },
+  {
+    q: 'Combien d’heures avant le coucher dois-je arrêter de boire du café ?',
+    a: `NIH StatPearls cite une étude qui appuie le conseil d'hygiène du sommeil consistant à éviter une prise importante de caféine au moins ${SLEEP_GAP_H} heures avant le coucher. L'EFSA a constaté qu'une dose unique d'environ ${SLEEP_MARKER_MG} mg prise près du coucher peut retarder le sommeil et le raccourcir chez certains adultes. Le calculateur affiche les deux : votre dernière prise ${SLEEP_GAP_H} heures avant, et le moment où votre total passe sous ${SLEEP_MARKER_MG} mg.`,
+  },
+  {
+    q: 'Pourquoi la caféine dure-t-elle plus longtemps chez certaines personnes ?',
+    a: `Les deux sources citent des facteurs qui changent cela. StatPearls indique que la grossesse peut allonger la demi-vie jusqu'à ${LATE_PREGNANCY_H} heures au dernier trimestre, et que les maladies du foie et certains médicaments la ralentissent, tandis que les fumeurs peuvent éliminer la caféine jusqu'à 50 % plus vite. L'EFSA rapporte des demi-vies plus longues chez les femmes prenant des contraceptifs oraux. Si l'un de ces cas vous concerne, déplacez le curseur de demi-vie, et demandez à votre médecin ou pharmacien en cas de doute.`,
+  },
+  {
+    q: 'Est-ce un avis médical ?',
+    a: "Non. C'est une estimation fondée sur des moyennes publiées, et les personnes réelles varient beaucoup. Si vous êtes enceinte, prenez des médicaments ou avez un problème de santé, parlez de la caféine avec votre médecin.",
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Calculateur de demi-vie de la caféine"
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Demi-vie de la caféine', path }]}
+  schema={[
+    webAppSchema('Calculateur de demi-vie de la caféine de Finbar Coffee', path, description, [
+      'Caféine restante au coucher à partir de plusieurs boissons prises à des heures différentes',
+      "Préréglages de demi-vie issus de NIH StatPearls et de l'EFSA, plus un curseur personnalisé",
+      'Moment où le total passe sous 100 mg, et l’heure limite des 6 heures',
+      'Unités américaines et métriques, horloge 12 ou 24 heures',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment calculer la caféine restante au coucher',
+      description: 'Estimez la caféine encore présente dans votre organisme au coucher à partir de ce que vous avez bu et à quelle heure.',
+      path,
+      totalTime: 'PT2M',
+      steps: [
+        { name: 'Trouvez la caféine de chaque boisson', text: 'Recherchez chaque boisson : le café filtre contient environ 96 mg pour 8 fl oz et un shot d’espresso environ 63 mg (Mayo Clinic).' },
+        { name: 'Comptez les heures', text: 'Pour chaque boisson, comptez les heures entre le moment où vous l’avez bue et votre coucher.' },
+        { name: 'Divisez par deux à chaque demi-vie', text: 'Divisez les heures par votre demi-vie (environ 5 heures pour un adulte type) et divisez la caféine par deux autant de fois : reste = mg × 0,5^(heures ÷ demi-vie).' },
+        { name: 'Additionnez le tout', text: 'Additionnez ce qui reste de chaque boisson et comparez-le aux 100 mg que l’EFSA a trouvés capables de perturber le sommeil lorsqu’ils sont pris près du coucher.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Ajoutez chaque boisson et l'heure à laquelle vous l'avez bue, réglez votre heure de coucher, et
+      l'estimation se met à jour au fur et à mesure.
+    </p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'une courbe exponentielle décroissante avec des silhouettes de tasses de café de taille décroissante, représentant la demi-vie de la caféine" />
+
+    <CaffeineHalfLife client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> la demi-vie de la caféine est d'environ {TYPICAL_HALF_LIFE_H} heures
+          chez l'adulte moyen (<a href={S.statpearls.url} rel="noopener">NIH StatPearls</a>), et va d'environ
+          {ADULT_RANGE_H.min} à {ADULT_RANGE_H.max} heures selon la personne
+          (<a href={S.efsa.url} rel="noopener">EFSA</a>). Une tasse de café de {mug} mg à 14 h laisse donc
+          encore environ {after8h} mg dans l'organisme à 22 h. Pour un adulte type, il faut environ
+          {Math.round(hToMarker * 10) / 10} heures pour passer sous {SLEEP_MARKER_MG} mg, la dose unique que
+          l'EFSA a trouvée capable de perturber le sommeil lorsqu'elle est prise près du coucher.
+        </p>
+      </div>
+
+      <h2>Comment fonctionne l'estimation</h2>
+      <p>
+        Votre foie élimine la caféine à un rythme proportionnel à peu près constant, de sorte que la quantité
+        restante est divisée par deux à chaque demi-vie. Le calculateur prend la caféine de chaque boisson,
+        calcule combien de demi-vies se sont écoulées d'ici le coucher, et additionne ce qui reste : reste =
+        milligrammes × 0,5<sup>(heures ÷ demi-vie)</sup>.
+      </p>
+      <p>
+        Deux simplifications méritent d'être connues. Chaque boisson est considérée comme entièrement absorbée
+        dès que vous finissez de la boire, alors que l'EFSA indique que la caféine atteint en réalité son pic
+        dans le sang 30 à 120 minutes après la consommation ; cela surestime un peu la première heure et ne
+        change presque rien au coucher. Et la demi-vie est un seul chiffre pour toute la journée, ce qui
+        correspond à ce que décrivent les deux sources pour un adulte en bonne santé.
+      </p>
+      <p>
+        Les chiffres par boisson proviennent des mêmes données Mayo Clinic et FDA que notre
+        <a href="/fr/calculateur-cafeine/">calculateur de caféine</a>, qui additionne une journée entière face
+        au repère de 400 mg de la FDA.
+      </p>
+
+      <h2>Pourquoi la demi-vie varie autant</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur les petits écrans)">
+        <table>
+          <caption>Valeurs de demi-vie de la caféine telles que les deux sources les indiquent.</caption>
+          <thead><tr><th scope="col">Qui</th><th scope="col">Demi-vie</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Adulte moyen</th><td>Environ {TYPICAL_HALF_LIFE_H} heures</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Adultes en bonne santé</th><td>Environ {EFSA_HALF_LIFE_H} heures (fourchette d'environ {ADULT_RANGE_H.min}–{ADULT_RANGE_H.max})</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Fumeurs</th><td>Jusqu'à 50 % plus courte que chez les non-fumeurs</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Pendant la grossesse</th><td>6 à 16 heures dans une étude portant sur 15 femmes</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Dernier trimestre</th><td>Jusqu'à {LATE_PREGNANCY_H} heures</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Maladie du foie, certains médicaments</th><td>Plus longue (aucun chiffre donné)</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        L'EFSA rapporte aussi qu'une consommation régulière de café accélère l'élimination et que les
+        contraceptifs oraux la ralentissent. Aucune des deux sources ne donne un seul chiffre de demi-vie pour
+        ces cas, donc le calculateur n'a pas de préréglage pour eux : utilisez plutôt le curseur.
+      </p>
+
+      <h2>D'où viennent ces chiffres</h2>
+      <ul>
+        <li><a href={S.statpearls.url} rel="noopener">{S.statpearls.label}</a> : la moyenne de 5 heures, les chiffres sur la grossesse et le tabagisme, et la règle des 6 heures avant le coucher (citant Drake et al., 2013).</li>
+        <li><a href={S.efsa.url} rel="noopener">{S.efsa.label}</a> : l'estimation de 4 heures et la fourchette de 2 à 8 heures, le temps d'absorption, et le constat sur les 100 mg et le sommeil.</li>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a> et <a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a> : caféine par boisson.</li>
+      </ul>
+      <p class="small muted">
+        Ceci est une estimation fondée sur des moyennes publiées, pas un avis médical. Si vous êtes enceinte,
+        prenez des médicaments ou avez un problème de santé, parlez de la caféine avec votre médecin.
+      </p>
+      <p>
+        Vous voulez juste une réponse unique pour une boisson ? Le
+        <a href="/fr/calculateur-heure-limite-cafeine/">calculateur de l'heure limite de la caféine</a> fait le
+        même calcul à l'envers : choisissez une boisson et une heure de coucher, et il vous donne l'heure la
+        plus tardive pour la boire.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

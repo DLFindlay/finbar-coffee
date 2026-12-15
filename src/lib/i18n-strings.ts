@@ -725,6 +725,86 @@ export const CAFFEINE_CURFEW_STRINGS: Record<Locale, CaffeineCurfewStrings> = {
   },
 };
 
+export interface CaffeineHalfLifeStrings {
+  title: string;
+  drinkLabel: string;
+  sizeLabel: string;
+  timeLabel: string;
+  removeAria: (name: string) => string;
+  rowNote: (mgDrunk: string, mgAtBed: string) => string;
+  rowNoteLatest: (clock: string, marker: number) => string;
+  addDrink: string;
+  bedtimeLabel: string;
+  resultLabel: (bedClock: string) => string;
+  underMg: (marker: number, clock: string) => string;
+  doesntDrop: (marker: number, clock: string, hrs: string) => string;
+  sixHourNote: (clock: string) => string;
+  bedtimeChartLabel: string;
+  chartAria: (peakMg: string, atBedMg: string) => string;
+  chartCaption: (hrs: string) => string;
+}
+
+export const CAFFEINE_HALF_LIFE_STRINGS: Record<Locale, CaffeineHalfLifeStrings> = {
+  es: {
+    title: 'Tus bebidas y tu hora de dormir',
+    drinkLabel: 'Bebida',
+    sizeLabel: 'Tamaño',
+    timeLabel: 'Hora',
+    removeAria: (name) => `Eliminar ${name}`,
+    rowNote: (mgDrunk, mgAtBed) => `≈ ${mgDrunk} al beberla, ${mgAtBed} quedan a la hora de dormir.`,
+    rowNoteLatest: (clock, marker) =>
+      `Por sí sola, tendría que tomarse antes de las ${clock} para quedar por debajo de ${marker} mg a la hora de dormir.`,
+    addDrink: '+ Añadir otra bebida',
+    bedtimeLabel: 'Hora de dormir',
+    resultLabel: (bedClock) => `Aún en tu cuerpo a la hora de dormir (${bedClock})`,
+    underMg: (marker, clock) => `Por debajo de ${marker} mg desde aproximadamente las ${clock}.`,
+    doesntDrop: (marker, clock, hrs) => `No baja de ${marker} mg hasta aproximadamente las ${clock}, ${hrs} después de la hora de dormir.`,
+    sixHourNote: (clock) => `La pauta de higiene del sueño de las 6 horas sitúa la última toma a las ${clock}.`,
+    bedtimeChartLabel: 'Hora de dormir',
+    chartAria: (peakMg, atBedMg) => `Nivel de cafeína a lo largo del tiempo: ${peakMg} en el pico, ${atBedMg} a la hora de dormir`,
+    chartCaption: (hrs) =>
+      `Miligramos estimados de cafeína en tu cuerpo, suponiendo que cada bebida se absorbe nada más terminarla y se reduce a la mitad cada ${hrs}. Los niveles reales alcanzan su pico entre 30 y 120 minutos después de beberla.`,
+  },
+  de: {
+    title: 'Deine Getränke und deine Schlafenszeit',
+    drinkLabel: 'Getränk',
+    sizeLabel: 'Größe',
+    timeLabel: 'Uhrzeit',
+    removeAria: (name) => `${name} entfernen`,
+    rowNote: (mgDrunk, mgAtBed) => `≈ ${mgDrunk} beim Trinken, ${mgAtBed} verbleiben zur Schlafenszeit.`,
+    rowNoteLatest: (clock, marker) => `Allein müsste es bis ${clock} getrunken werden, um bis zur Schlafenszeit unter ${marker} mg zu bleiben.`,
+    addDrink: '+ Weiteres Getränk hinzufügen',
+    bedtimeLabel: 'Schlafenszeit',
+    resultLabel: (bedClock) => `Noch im Körper zur Schlafenszeit (${bedClock})`,
+    underMg: (marker, clock) => `Ab etwa ${clock} unter ${marker} mg.`,
+    doesntDrop: (marker, clock, hrs) => `Fällt erst gegen ${clock} unter ${marker} mg, ${hrs} nach der Schlafenszeit.`,
+    sixHourNote: (clock) => `Die 6-Stunden-Regel der Schlafhygiene legt die letzte Tasse auf ${clock}.`,
+    bedtimeChartLabel: 'Schlafenszeit',
+    chartAria: (peakMg, atBedMg) => `Koffeinspiegel im Zeitverlauf: ${peakMg} auf dem Höhepunkt, ${atBedMg} zur Schlafenszeit`,
+    chartCaption: (hrs) =>
+      `Geschätzte Milligramm Koffein im Körper, unter der Annahme, dass jedes Getränk sofort nach dem Trinken aufgenommen wird und sich alle ${hrs} halbiert. Die tatsächlichen Werte erreichen ihren Höhepunkt 30–120 Minuten nach dem Trinken.`,
+  },
+  fr: {
+    title: 'Vos boissons et votre heure de coucher',
+    drinkLabel: 'Boisson',
+    sizeLabel: 'Taille',
+    timeLabel: 'Heure',
+    removeAria: (name) => `Supprimer ${name}`,
+    rowNote: (mgDrunk, mgAtBed) => `≈ ${mgDrunk} au moment de la boire, ${mgAtBed} restant au coucher.`,
+    rowNoteLatest: (clock, marker) => `À elle seule, elle devrait être bue avant ${clock} pour rester sous ${marker} mg au coucher.`,
+    addDrink: '+ Ajouter une autre boisson',
+    bedtimeLabel: 'Heure de coucher',
+    resultLabel: (bedClock) => `Encore présent dans l'organisme au coucher (${bedClock})`,
+    underMg: (marker, clock) => `Sous ${marker} mg à partir d'environ ${clock}.`,
+    doesntDrop: (marker, clock, hrs) => `Ne passe pas sous ${marker} mg avant environ ${clock}, soit ${hrs} après le coucher.`,
+    sixHourNote: (clock) => `La règle d'hygiène du sommeil des 6 heures place la dernière prise à ${clock}.`,
+    bedtimeChartLabel: 'Coucher',
+    chartAria: (peakMg, atBedMg) => `Taux de caféine dans le temps : ${peakMg} au pic, ${atBedMg} au coucher`,
+    chartCaption: (hrs) =>
+      `Milligrammes estimés de caféine dans l'organisme, en supposant que chaque boisson est absorbée dès qu'elle est bue et diminue de moitié toutes les ${hrs}. Les taux réels atteignent leur pic 30 à 120 minutes après la consommation.`,
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

@@ -80,6 +80,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/koffein-sperrstunden-rechner/',
     fr: '/fr/calculateur-heure-limite-cafeine/',
   },
+  '/caffeine-half-life-calculator/': {
+    es: '/es/calculadora-vida-media-cafeina/',
+    de: '/de/koffein-halbwertszeit-rechner/',
+    fr: '/fr/calculateur-demi-vie-cafeine/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

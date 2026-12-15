@@ -18,6 +18,18 @@
   import { onMount } from 'svelte';
   import { readParams, writeParams, num } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { CAFFEINE_HALF_LIFE_STRINGS, CAFFEINE_CURFEW_STRINGS } from '../lib/i18n-strings';
+  import {
+    CAFFEINE_DRINK_I18N,
+    CAFFEINE_GROUP_I18N,
+    CAFFEINE_ESPRESSO_SIZE_LABELS,
+    CAFFEINE_HALF_LIFE_PRESET_I18N,
+  } from '../lib/i18n-caffeine';
+
+  let { locale }: { locale?: Locale } = $props();
+  const t = $derived(locale ? CAFFEINE_HALF_LIFE_STRINGS[locale] : undefined);
+  const tc = $derived(locale ? CAFFEINE_CURFEW_STRINGS[locale] : undefined);
 
   interface Row {
     key: number;
@@ -59,11 +71,18 @@
   const mg = (n: number) => `${Math.round(n)} mg`;
   const hrs = (h: number) => (h === Math.round(h) ? `${h} h` : `${h.toFixed(1)} h`);
 
-  function sizeLabel(s: DrinkSize, isUs: boolean): string {
-    if (s.label) return s.label;
+  function sizeLabel(drinkId: string, s: DrinkSize, index: number, isUs: boolean): string {
+    if (s.label) {
+      const localized = locale && drinkId === 'espresso' ? CAFFEINE_ESPRESSO_SIZE_LABELS[locale][index] : undefined;
+      return localized ?? s.label;
+    }
     if (s.ml == null) return '';
     return isUs ? `${Math.round(s.ml / ML_PER_FL_OZ)} fl oz` : `${Math.round(s.ml / 5) * 5} ml`;
   }
+
+  const drinkName = (d: { id: string; name: string }) => (locale ? (CAFFEINE_DRINK_I18N[locale][d.id]?.name ?? d.name) : d.name);
+  const groupName = (g: string) => (locale ? (CAFFEINE_GROUP_I18N[locale][g] ?? g) : g);
+  const presetText = (p: (typeof PRESETS)[number]) => (locale ? CAFFEINE_HALF_LIFE_PRESET_I18N[locale][p.id] : undefined);
 
   /** Latest time this one drink could be had and still be under the marker by bedtime. */
   function latestFor(r: Row): string | null {
@@ -142,8 +161,8 @@
 
 <div class="hl card">
   <div class="hl__top">
-    <h2 class="hl__title">Your drinks and bedtime</h2>
-    <UnitToggle source="caffeine_half_life" />
+    <h2 class="hl__title">{t?.title ?? 'Your drinks and bedtime'}</h2>
+    <UnitToggle source="caffeine_half_life" {locale} />
   </div>
 
   <ol class="rows">
@@ -152,94 +171,98 @@
       {@const latest = latestFor(r)}
       <li class="row">
         <label class="field field--drink">
-          <span>Drink</span>
+          <span>{t?.drinkLabel ?? 'Drink'}</span>
           <select value={r.drinkId} onchange={(e) => setDrink(r, e.currentTarget.value)}>
             {#each groups as g}
-              <optgroup label={g}>
-                {#each DRINKS.filter((x) => x.group === g) as x}<option value={x.id}>{x.name}</option>{/each}
+              <optgroup label={groupName(g)}>
+                {#each DRINKS.filter((x) => x.group === g) as x}<option value={x.id}>{drinkName(x)}</option>{/each}
               </optgroup>
             {/each}
           </select>
         </label>
         <label class="field field--size">
-          <span>Size</span>
+          <span>{t?.sizeLabel ?? 'Size'}</span>
           <select value={r.size} onchange={(e) => { r.size = Number(e.currentTarget.value); logUse(); }}>
-            {#each d.sizes as sz, i}<option value={i}>{sizeLabel(sz, us)}</option>{/each}
+            {#each d.sizes as sz, i}<option value={i}>{sizeLabel(r.drinkId, sz, i, us)}</option>{/each}
           </select>
         </label>
         <label class="field field--time">
-          <span>Time</span>
+          <span>{t?.timeLabel ?? 'Time'}</span>
           <input type="time" value={r.time} oninput={(e) => { if (e.currentTarget.value) { r.time = e.currentTarget.value; logUse(); } }} />
         </label>
         {#if rows.length > 1}
-          <button class="row__rm" type="button" onclick={() => removeRow(r.key)} aria-label={`Remove ${d.name}`}>×</button>
+          <button class="row__rm" type="button" onclick={() => removeRow(r.key)} aria-label={t ? t.removeAria(drinkName(d)) : `Remove ${d.name}`}>×</button>
         {/if}
         <p class="row__note small muted">
-          ≈ {mg(doseOf(r))} when drunk, {mg(remaining(doseOf(r), (bedMin - toDayMinutes(r.time)) / 60, halfLife))} left at bedtime.
-          {#if latest}On its own it would need to be drunk by {latest} to be under {SLEEP_MARKER_MG} mg at bedtime.{/if}
+          {#if t}
+            {t.rowNote(mg(doseOf(r)), mg(remaining(doseOf(r), (bedMin - toDayMinutes(r.time)) / 60, halfLife)))}
+            {#if latest} {t.rowNoteLatest(latest, SLEEP_MARKER_MG)}{/if}
+          {:else}
+            ≈ {mg(doseOf(r))} when drunk, {mg(remaining(doseOf(r), (bedMin - toDayMinutes(r.time)) / 60, halfLife))} left at bedtime.
+            {#if latest}On its own it would need to be drunk by {latest} to be under {SLEEP_MARKER_MG} mg at bedtime.{/if}
+          {/if}
         </p>
       </li>
     {/each}
   </ol>
-  <button class="btn add" type="button" onclick={addRow}>+ Add another drink</button>
+  <button class="btn add" type="button" onclick={addRow}>{t?.addDrink ?? '+ Add another drink'}</button>
 
   <div class="settings">
     <label class="field field--time">
-      <span>Bedtime</span>
+      <span>{t?.bedtimeLabel ?? 'Bedtime'}</span>
       <input type="time" value={bedtime} oninput={(e) => { if (e.currentTarget.value) { bedtime = e.currentTarget.value; logUse(); } }} />
     </label>
     <label class="field field--hl">
-      <span>Caffeine half-life: <strong>{hrs(halfLife)}</strong>{preset ? ` (${preset.label.split(',')[0].toLowerCase()})` : ''}</span>
+      <span>{tc?.halfLifePrefix ?? 'Caffeine half-life:'} <strong>{hrs(halfLife)}</strong>{preset ? ` (${presetText(preset)?.shortLabel ?? preset.label.split(',')[0].toLowerCase()})` : ''}</span>
       <input type="range" min={SLIDER_RANGE_H.min} max={SLIDER_RANGE_H.max} step="0.5" value={halfLife}
         oninput={(e) => { halfLife = Number(e.currentTarget.value); logUse(); }} aria-describedby="hl-note" />
     </label>
-    <div class="presets" role="group" aria-label="Half-life presets">
+    <div class="presets" role="group" aria-label={tc?.presetsAria ?? 'Half-life presets'}>
       {#each PRESETS as p}
-        <button type="button" class="chip" aria-pressed={halfLife === p.hours} onclick={() => { halfLife = p.hours; logUse(); }}>{p.label}</button>
+        <button type="button" class="chip" aria-pressed={halfLife === p.hours} onclick={() => { halfLife = p.hours; logUse(); }}>{presetText(p)?.label ?? p.label}</button>
       {/each}
     </div>
     <p id="hl-note" class="small muted">
-      {preset ? preset.note : 'Custom value.'} Source:
+      {(preset ? presetText(preset)?.note ?? preset.note : tc?.customValue ?? 'Custom value.')} {tc?.sourceLabel ?? 'Source:'}
       <a href={HALF_LIFE_SOURCES[preset?.source ?? 'efsa'].url} rel="noopener">{preset?.source === 'statpearls' ? 'NIH StatPearls' : 'EFSA 2015'}</a>.
     </p>
   </div>
 
   <div class="result" class:over={atBed >= SLEEP_MARKER_MG} aria-live="polite">
-    <span class="result__label">Still in your system at bedtime ({clock(bedMin)})</span>
+    <span class="result__label">{t?.resultLabel(clock(bedMin)) ?? `Still in your system at bedtime (${clock(bedMin)})`}</span>
     <strong class="result__mg">{mg(atBed)}</strong>
     <span class="result__line">
       {#if belowAt !== null && belowAt <= bedMin}
-        Under {SLEEP_MARKER_MG} mg from about {clock(belowAt)}.
+        {t?.underMg(SLEEP_MARKER_MG, clock(belowAt)) ?? `Under ${SLEEP_MARKER_MG} mg from about ${clock(belowAt)}.`}
       {:else if belowAt !== null}
-        Doesn’t drop under {SLEEP_MARKER_MG} mg until about {clock(belowAt)}, {hrs(Math.round(((belowAt - bedMin) / 60) * 2) / 2)} after bedtime.
+        {t?.doesntDrop(SLEEP_MARKER_MG, clock(belowAt), hrs(Math.round(((belowAt - bedMin) / 60) * 2) / 2)) ?? `Doesn’t drop under ${SLEEP_MARKER_MG} mg until about ${clock(belowAt)}, ${hrs(Math.round(((belowAt - bedMin) / 60) * 2) / 2)} after bedtime.`}
       {/if}
-      The 6-hour sleep-hygiene guideline puts last call at {clock(toDayMinutes(lastCall))}.
+      {t?.sixHourNote(clock(toDayMinutes(lastCall))) ?? `The 6-hour sleep-hygiene guideline puts last call at ${clock(toDayMinutes(lastCall))}.`}
     </span>
   </div>
 
   <figure class="chart">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Caffeine level over time: ${mg(peak)} at peak, ${mg(atBed)} at bedtime`}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t?.chartAria(mg(peak), mg(atBed)) ?? `Caffeine level over time: ${mg(peak)} at peak, ${mg(atBed)} at bedtime`}>
       <line class="axis" x1={PAD.l} x2={W - PAD.r} y1={sy(0)} y2={sy(0)} />
       <line class="marker" x1={PAD.l} x2={W - PAD.r} y1={sy(SLEEP_MARKER_MG)} y2={sy(SLEEP_MARKER_MG)} />
       <text class="lbl" x={PAD.l + 4} y={sy(SLEEP_MARKER_MG) - 5}>{SLEEP_MARKER_MG} mg</text>
       <line class="bed" x1={sx(bedMin)} x2={sx(bedMin)} y1={PAD.t} y2={sy(0)} />
-      <text class="lbl" x={sx(bedMin) + 4} y={PAD.t + 10}>Bedtime</text>
+      <text class="lbl" x={sx(bedMin) + 4} y={PAD.t + 10}>{t?.bedtimeChartLabel ?? 'Bedtime'}</text>
       <path class="curve" d={path} />
-      {#each ticks as t}
-        <text class="tick" x={sx(t)} y={H - 8} text-anchor="middle">{clock(t).replace(':00', '')}</text>
+      {#each ticks as tk}
+        <text class="tick" x={sx(tk)} y={H - 8} text-anchor="middle">{clock(tk).replace(':00', '')}</text>
       {/each}
       <text class="tick" x={PAD.l - 6} y={sy(0)} text-anchor="end">0</text>
       <text class="tick" x={PAD.l - 6} y={sy(yMax) + 10} text-anchor="end">{Math.round(yMax)}</text>
     </svg>
     <figcaption class="small muted">
-      Estimated milligrams of caffeine in your body, assuming each drink is absorbed as you finish it and halves
-      every {hrs(halfLife)}. Real levels peak 30–120 minutes after drinking.
+      {t?.chartCaption(hrs(halfLife)) ?? `Estimated milligrams of caffeine in your body, assuming each drink is absorbed as you finish it and halves every ${hrs(halfLife)}. Real levels peak 30–120 minutes after drinking.`}
     </figcaption>
   </figure>
 </div>
 
 <style>
-  .hl { display: grid; gap: 1rem; }
+  .hl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .hl__top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
   .hl__title { margin: 0; font-size: 1.3rem; }
   .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
@@ -268,7 +291,7 @@
   .field { display: grid; gap: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); min-width: 0; }
   .field strong { color: var(--espresso); }
   select, input[type='time'] {
-    font: 500 1rem var(--font-sans); width: 100%; min-width: 0; min-height: 44px;
+    font: 500 1rem var(--font-sans); width: 100%; min-width: 0; max-width: 100%; min-height: 44px; box-sizing: border-box;
     border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.55rem; background: var(--white); color: var(--espresso);
   }
   input[type='range'] { width: 100%; accent-color: var(--terracotta); min-height: 32px; }

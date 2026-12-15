@@ -1,0 +1,175 @@
+---
+/**
+ * Spanish translation of /caffeine-half-life-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
+import CaffeineHalfLife from '../../components/CaffeineHalfLife.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { SOURCES } from '../../lib/brew-methods';
+import {
+  HALF_LIFE_SOURCES as S,
+  TYPICAL_HALF_LIFE_H,
+  EFSA_HALF_LIFE_H,
+  ADULT_RANGE_H,
+  LATE_PREGNANCY_H,
+  SLEEP_MARKER_MG,
+  SLEEP_GAP_H,
+  remaining,
+  hoursToReach,
+} from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const path = '/es/calculadora-vida-media-cafeina/';
+const title = 'Calculadora de la vida media de la cafeína: ¿cuánta queda a la hora de dormir?';
+const description =
+  'Indica qué bebiste y cuándo, y descubre cuánta cafeína queda en tu cuerpo a la hora de dormir. Usa las cifras de vida media de NIH StatPearls (unas 5 horas) y la EFSA (2 a 8 horas).';
+
+// Worked example used in the text: a 12 fl oz mug of brewed coffee (Mayo Clinic: 96 mg per 8 fl oz).
+const mug = Math.round((96 / 8) * 12);
+const after8h = Math.round(remaining(mug, 8, TYPICAL_HALF_LIFE_H));
+const hToMarker = hoursToReach(mug, SLEEP_MARKER_MG, TYPICAL_HALF_LIFE_H);
+
+const faq = [
+  {
+    q: '¿Cuál es la vida media de la cafeína?',
+    a: `Unas ${TYPICAL_HALF_LIFE_H} horas en el adulto medio, según NIH StatPearls. La Autoridad Europea de Seguridad Alimentaria (EFSA) da unas ${EFSA_HALF_LIFE_H} horas, con un rango de unas ${ADULT_RANGE_H.min} a ${ADULT_RANGE_H.max} horas entre adultos sanos. La vida media es el tiempo que tarda tu cuerpo en eliminar la mitad de la cafeína; después de dos vidas medias queda alrededor de una cuarta parte.`,
+  },
+  {
+    q: '¿Cuánto tiempo permanece la cafeína en el cuerpo?',
+    a: `Nunca baja a cero de golpe; se reduce a la mitad en cada vida media. Con una vida media de ${TYPICAL_HALF_LIFE_H} horas, una taza de ${mug} mg de café baja a unos ${Math.round(mug / 2)} mg al cabo de ${TYPICAL_HALF_LIFE_H} horas y a unos ${after8h} mg al cabo de 8 horas. La mayor parte desaparece en un día, más rápido o más lento según tu propia vida media.`,
+  },
+  {
+    q: '¿Cuántas horas antes de dormir debería dejar de tomar café?',
+    a: `NIH StatPearls cita un estudio que respalda el consejo de higiene del sueño de evitar una cantidad importante de cafeína al menos ${SLEEP_GAP_H} horas antes de dormir. La EFSA encontró que una dosis única de unos ${SLEEP_MARKER_MG} mg tomada cerca de la hora de dormir puede retrasar el sueño y acortarlo en algunos adultos. La calculadora muestra ambas cosas: tu última toma a las ${SLEEP_GAP_H} horas y el momento en que tu total baja de ${SLEEP_MARKER_MG} mg.`,
+  },
+  {
+    q: '¿Por qué la cafeína dura más en algunas personas?',
+    a: `Ambas fuentes citan factores que lo cambian. StatPearls dice que el embarazo puede alargar la vida media hasta ${LATE_PREGNANCY_H} horas en el último trimestre, y que la enfermedad hepática y algunos medicamentos la ralentizan, mientras que quienes fuman pueden eliminar la cafeína hasta un 50% más rápido. La EFSA informa de vidas medias más largas en mujeres que toman anticonceptivos orales. Si algo de esto te afecta, mueve el control deslizante de vida media y, si tienes dudas, consulta a tu médico o farmacéutico.`,
+  },
+  {
+    q: '¿Esto es un consejo médico?',
+    a: 'No. Es una estimación a partir de promedios publicados, y las personas reales varían mucho. Si estás embarazada, tomas medicación o tienes una condición de salud, habla con tu médico sobre la cafeína.',
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Calculadora de la vida media de la cafeína"
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Vida media de la cafeína', path }]}
+  schema={[
+    webAppSchema('Calculadora de la vida media de la cafeína de Finbar Coffee', path, description, [
+      'Cafeína restante a la hora de dormir a partir de varias bebidas en distintos momentos',
+      'Valores predefinidos de vida media de NIH StatPearls y la EFSA, además de un control personalizado',
+      'Momento en que el total baja de 100 mg y la última toma a las 6 horas',
+      'Unidades en sistema estadounidense y métrico, reloj de 12 o 24 horas',
+    ], 'es-ES'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Cómo calcular cuánta cafeína queda a la hora de dormir',
+      description: 'Estima la cafeína que todavía tienes en el cuerpo a la hora de dormir a partir de qué bebiste y cuándo.',
+      path,
+      totalTime: 'PT2M',
+      steps: [
+        { name: 'Busca la cafeína de cada bebida', text: 'Consulta cada bebida: el café de filtro ronda los 96 mg por 8 fl oz y un shot de espresso unos 63 mg (Mayo Clinic).' },
+        { name: 'Cuenta las horas', text: 'Para cada bebida, cuenta las horas entre tomarla y acostarte.' },
+        { name: 'Reduce a la mitad por cada vida media', text: 'Divide las horas entre tu vida media (unas 5 horas en un adulto típico) y reduce la cafeína a la mitad ese número de veces: restante = mg × 0,5^(horas ÷ vida media).' },
+        { name: 'Súmalas', text: 'Suma lo que queda de cada bebida y compáralo con los 100 mg que la EFSA encontró que pueden alterar el sueño cuando se toman cerca de la hora de dormir.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Añade cada bebida y la hora en que la tomaste, pon tu hora de dormir, y la estimación se actualiza
+      mientras lo haces.
+    </p>
+    <ArticleHero src={heroImage} alt="Ilustración abstracta de una curva exponencial decreciente con siluetas de tazas de café de tamaño decreciente, que representa la vida media de la cafeína" />
+
+    <CaffeineHalfLife client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> la vida media de la cafeína es de unas {TYPICAL_HALF_LIFE_H} horas
+          en el adulto medio (<a href={S.statpearls.url} rel="noopener">NIH StatPearls</a>), y va desde unas
+          {ADULT_RANGE_H.min} hasta {ADULT_RANGE_H.max} horas según la persona
+          (<a href={S.efsa.url} rel="noopener">EFSA</a>). Así que una taza de {mug} mg de café a las 14:00 aún
+          deja unos {after8h} mg en tu cuerpo a las 22:00. Para un adulto típico tarda unas
+          {Math.round(hToMarker * 10) / 10} horas en bajar de {SLEEP_MARKER_MG} mg, la dosis única que la EFSA
+          encontró que puede alterar el sueño cuando se toma cerca de la hora de dormir.
+        </p>
+      </div>
+
+      <h2>Cómo funciona la estimación</h2>
+      <p>
+        Tu hígado elimina la cafeína a un ritmo proporcional más o menos constante, así que la cantidad que
+        queda se reduce a la mitad en cada vida media. La calculadora toma la cafeína de cada bebida, calcula
+        cuántas vidas medias han pasado hasta la hora de dormir y suma lo que queda: restante = miligramos ×
+        0,5<sup>(horas ÷ vida media)</sup>.
+      </p>
+      <p>
+        Vale la pena conocer dos simplificaciones. Cada bebida se cuenta como absorbida por completo en el
+        momento en que terminas de tomarla, mientras que la EFSA dice que la cafeína alcanza su pico en sangre
+        entre 30 y 120 minutos después de beberla; eso exagera un poco la primera hora y casi no cambia nada
+        para la hora de dormir. Y la vida media es un único número para todo el día, que es lo que ambas
+        fuentes describen para un adulto sano.
+      </p>
+      <p>
+        Las cifras por bebida vienen de los mismos datos de Mayo Clinic y la FDA que nuestra
+        <a href="/es/calculadora-de-cafeina/">calculadora de cafeína</a>, que suma todo un día frente a la
+        cifra de referencia de 400 mg de la FDA.
+      </p>
+
+      <h2>Por qué la vida media varía tanto</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+        <table>
+          <caption>Cifras de vida media de la cafeína tal como las dan las dos fuentes.</caption>
+          <thead><tr><th scope="col">Quién</th><th scope="col">Vida media</th><th scope="col">Fuente</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Adulto medio</th><td>Unas {TYPICAL_HALF_LIFE_H} horas</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Adultos sanos</th><td>Unas {EFSA_HALF_LIFE_H} horas (rango de unas {ADULT_RANGE_H.min}–{ADULT_RANGE_H.max})</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Fumadores</th><td>Hasta un 50% más corta que en no fumadores</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Durante el embarazo</th><td>6–16 horas en un estudio de 15 mujeres</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Último trimestre</th><td>Hasta {LATE_PREGNANCY_H} horas</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Enfermedad hepática, algunos medicamentos</th><td>Más larga (sin cifra concreta)</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        La EFSA también informa de que el consumo habitual de café acelera la eliminación y que los
+        anticonceptivos orales la ralentizan. Ninguna de las dos fuentes da una única cifra de vida media para
+        esos casos, así que la calculadora no tiene valores predefinidos para ellos: usa el control deslizante
+        en su lugar.
+      </p>
+
+      <h2>De dónde vienen estos números</h2>
+      <ul>
+        <li><a href={S.statpearls.url} rel="noopener">{S.statpearls.label}</a>: el promedio de 5 horas, las cifras de embarazo y tabaquismo, y la pauta de 6 horas antes de dormir (citando a Drake et al., 2013).</li>
+        <li><a href={S.efsa.url} rel="noopener">{S.efsa.label}</a>: la estimación de 4 horas y el rango de 2 a 8, el tiempo de absorción y el hallazgo sobre los 100 mg y el sueño.</li>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a> y <a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a>: cafeína por bebida.</li>
+      </ul>
+      <p class="small muted">
+        Esto es una estimación a partir de promedios publicados, no un consejo médico. Si estás embarazada,
+        tomas medicación o tienes una condición de salud, pregunta a tu médico sobre la cafeína.
+      </p>
+      <p>
+        ¿Solo quieres una respuesta única para una bebida? La
+        <a href="/es/calculadora-hora-limite-cafeina/">calculadora de la hora límite de la cafeína</a> hace las
+        mismas cuentas al revés: elige una bebida y una hora de dormir, y te da la hora más tardía para
+        tomarla.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

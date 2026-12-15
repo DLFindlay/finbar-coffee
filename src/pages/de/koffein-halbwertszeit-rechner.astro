@@ -1,0 +1,175 @@
+---
+/**
+ * German translation of /caffeine-half-life-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-half-life-calculator-hero.jpg';
+import CaffeineHalfLife from '../../components/CaffeineHalfLife.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { SOURCES } from '../../lib/brew-methods';
+import {
+  HALF_LIFE_SOURCES as S,
+  TYPICAL_HALF_LIFE_H,
+  EFSA_HALF_LIFE_H,
+  ADULT_RANGE_H,
+  LATE_PREGNANCY_H,
+  SLEEP_MARKER_MG,
+  SLEEP_GAP_H,
+  remaining,
+  hoursToReach,
+} from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const path = '/de/koffein-halbwertszeit-rechner/';
+const title = 'Koffein-Halbwertszeit-Rechner: Wie viel ist zur Schlafenszeit noch da?';
+const description =
+  'Gib ein, was und wann du getrunken hast, und sieh, wie viel Koffein zur Schlafenszeit noch in deinem Körper ist. Nutzt die Halbwertszeit-Werte von NIH StatPearls (etwa 5 Stunden) und der EFSA (2 bis 8 Stunden).';
+
+// Worked example used in the text: a 12 fl oz mug of brewed coffee (Mayo Clinic: 96 mg per 8 fl oz).
+const mug = Math.round((96 / 8) * 12);
+const after8h = Math.round(remaining(mug, 8, TYPICAL_HALF_LIFE_H));
+const hToMarker = hoursToReach(mug, SLEEP_MARKER_MG, TYPICAL_HALF_LIFE_H);
+
+const faq = [
+  {
+    q: 'Was ist die Halbwertszeit von Koffein?',
+    a: `Etwa ${TYPICAL_HALF_LIFE_H} Stunden beim durchschnittlichen Erwachsenen, laut NIH StatPearls. Die Europäische Behörde für Lebensmittelsicherheit (EFSA) gibt etwa ${EFSA_HALF_LIFE_H} Stunden an, mit einer Spanne von etwa ${ADULT_RANGE_H.min} bis ${ADULT_RANGE_H.max} Stunden zwischen gesunden Erwachsenen. Die Halbwertszeit ist die Zeit, die dein Körper braucht, um die Hälfte des Koffeins abzubauen; nach zwei Halbwertszeiten ist noch etwa ein Viertel übrig.`,
+  },
+  {
+    q: 'Wie lange bleibt Koffein im Körper?',
+    a: `Es sinkt nie in einem Schritt auf null, sondern halbiert sich mit jeder Halbwertszeit. Bei einer Halbwertszeit von ${TYPICAL_HALF_LIFE_H} Stunden ist eine ${mug}-mg-Tasse Kaffee nach ${TYPICAL_HALF_LIFE_H} Stunden auf etwa ${Math.round(mug / 2)} mg und nach 8 Stunden auf etwa ${after8h} mg gesunken. Das meiste ist innerhalb eines Tages weg, je nach eigener Halbwertszeit schneller oder langsamer.`,
+  },
+  {
+    q: 'Wie viele Stunden vor dem Schlafengehen sollte ich keinen Kaffee mehr trinken?',
+    a: `NIH StatPearls zitiert eine Studie, die den Schlafhygiene-Rat stützt, mindestens ${SLEEP_GAP_H} Stunden vor dem Schlafengehen auf nennenswerte Koffeinmengen zu verzichten. Die EFSA fand heraus, dass eine Einzeldosis von etwa ${SLEEP_MARKER_MG} mg kurz vor dem Schlafengehen bei manchen Erwachsenen den Schlaf verzögern und verkürzen kann. Der Rechner zeigt beides: deine letzte Tasse ${SLEEP_GAP_H} Stunden vorher und den Zeitpunkt, an dem dein Gesamtwert unter ${SLEEP_MARKER_MG} mg fällt.`,
+  },
+  {
+    q: 'Warum hält Koffein bei manchen Menschen länger an?',
+    a: `Beide Quellen nennen Faktoren, die das verändern. StatPearls zufolge kann eine Schwangerschaft die Halbwertszeit im letzten Trimester auf bis zu ${LATE_PREGNANCY_H} Stunden verlängern, und Lebererkrankungen sowie manche Medikamente verlangsamen sie, während Raucher Koffein bis zu 50% schneller abbauen können. Die EFSA berichtet von längeren Halbwertszeiten bei Frauen, die orale Verhütungsmittel einnehmen. Falls das auf dich zutrifft, bewege den Halbwertszeit-Regler, und frag im Zweifel deinen Arzt oder Apotheker.`,
+  },
+  {
+    q: 'Ist das ein medizinischer Rat?',
+    a: 'Nein. Es ist eine Schätzung aus veröffentlichten Durchschnittswerten, und echte Menschen weichen stark davon ab. Wenn du schwanger bist, Medikamente nimmst oder eine Erkrankung hast, sprich mit deinem Arzt über Koffein.',
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Koffein-Halbwertszeit-Rechner"
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Koffein-Halbwertszeit', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Koffein-Halbwertszeit-Rechner', path, description, [
+      'Verbleibendes Koffein zur Schlafenszeit aus mehreren Getränken zu unterschiedlichen Zeiten',
+      'Halbwertszeit-Voreinstellungen von NIH StatPearls und der EFSA, plus ein eigener Regler',
+      'Zeitpunkt, an dem der Gesamtwert unter 100 mg fällt, und die 6-Stunden-Grenze für die letzte Tasse',
+      'Einheiten in US-amerikanischem und metrischem System, 12- oder 24-Stunden-Uhr',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'So berechnest du, wie viel Koffein zur Schlafenszeit noch da ist',
+      description: 'Schätze das noch im Körper vorhandene Koffein zur Schlafenszeit anhand dessen, was und wann du getrunken hast.',
+      path,
+      totalTime: 'PT2M',
+      steps: [
+        { name: 'Finde den Koffeingehalt jedes Getränks', text: 'Schau jedes Getränk nach: Filterkaffee hat etwa 96 mg pro 8 fl oz und ein Espresso-Shot etwa 63 mg (Mayo Clinic).' },
+        { name: 'Zähle die Stunden', text: 'Zähle für jedes Getränk die Stunden zwischen dem Trinken und dem Schlafengehen.' },
+        { name: 'Halbiere pro Halbwertszeit', text: 'Teile die Stunden durch deine Halbwertszeit (etwa 5 Stunden bei einem typischen Erwachsenen) und halbiere das Koffein entsprechend oft: Rest = mg × 0,5^(Stunden ÷ Halbwertszeit).' },
+        { name: 'Addiere alles', text: 'Addiere, was von jedem Getränk übrig ist, und vergleiche es mit den 100 mg, die laut EFSA den Schlaf stören können, wenn sie kurz vor dem Schlafengehen aufgenommen werden.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Füge jedes Getränk und die Uhrzeit hinzu, zu der du es getrunken hast, lege deine Schlafenszeit fest, und
+      die Schätzung aktualisiert sich dabei.
+    </p>
+    <ArticleHero src={heroImage} alt="Abstrakte Darstellung einer abklingenden Exponentialkurve mit Kaffeetassen-Silhouetten in abnehmender Größe, als Sinnbild für die Koffein-Halbwertszeit" />
+
+    <CaffeineHalfLife client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> die Halbwertszeit von Koffein liegt beim durchschnittlichen Erwachsenen
+          bei etwa {TYPICAL_HALF_LIFE_H} Stunden (<a href={S.statpearls.url} rel="noopener">NIH StatPearls</a>),
+          und reicht von Person zu Person von etwa {ADULT_RANGE_H.min} bis {ADULT_RANGE_H.max} Stunden
+          (<a href={S.efsa.url} rel="noopener">EFSA</a>). Eine {mug}-mg-Tasse Kaffee um 14 Uhr hinterlässt also
+          noch rund {after8h} mg im Körper um 22 Uhr. Bei einem typischen Erwachsenen dauert es etwa
+          {Math.round(hToMarker * 10) / 10} Stunden, bis der Wert unter {SLEEP_MARKER_MG} mg fällt, die
+          Einzeldosis, die laut EFSA den Schlaf stören kann, wenn sie kurz vor dem Schlafengehen aufgenommen
+          wird.
+        </p>
+      </div>
+
+      <h2>Wie die Schätzung funktioniert</h2>
+      <p>
+        Deine Leber baut Koffein mit einer weitgehend gleichbleibenden proportionalen Rate ab, sodass sich die
+        verbleibende Menge mit jeder Halbwertszeit halbiert. Der Rechner nimmt das Koffein jedes Getränks,
+        berechnet, wie viele Halbwertszeiten bis zur Schlafenszeit vergangen sind, und addiert, was übrig ist:
+        Rest = Milligramm × 0,5<sup>(Stunden ÷ Halbwertszeit)</sup>.
+      </p>
+      <p>
+        Zwei Vereinfachungen sind erwähnenswert. Jedes Getränk gilt in dem Moment, in dem du es ausgetrunken
+        hast, als vollständig aufgenommen, während die EFSA angibt, dass Koffein im Blut tatsächlich erst 30
+        bis 120 Minuten nach dem Trinken seinen Höchstwert erreicht; das überschätzt die erste Stunde etwas und
+        macht bis zur Schlafenszeit kaum einen Unterschied. Und die Halbwertszeit ist eine einzige Zahl für den
+        ganzen Tag, was genau das ist, was beide Quellen für einen gesunden Erwachsenen beschreiben.
+      </p>
+      <p>
+        Die Getränkewerte stammen aus denselben Mayo-Clinic- und FDA-Zahlen wie unser
+        <a href="/de/koffeinrechner/">Koffeinrechner</a>, der einen ganzen Tag gegen die 400-mg-Referenz der
+        FDA aufsummiert.
+      </p>
+
+      <h2>Warum die Halbwertszeit so stark schwankt</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <caption>Koffein-Halbwertszeit-Werte, wie sie die beiden Quellen angeben.</caption>
+          <thead><tr><th scope="col">Wer</th><th scope="col">Halbwertszeit</th><th scope="col">Quelle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Durchschnittlicher Erwachsener</th><td>Etwa {TYPICAL_HALF_LIFE_H} Stunden</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Gesunde Erwachsene</th><td>Etwa {EFSA_HALF_LIFE_H} Stunden (Spanne etwa {ADULT_RANGE_H.min}–{ADULT_RANGE_H.max})</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Raucher</th><td>Bis zu 50% kürzer als bei Nichtrauchern</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Während der Schwangerschaft</th><td>6–16 Stunden in einer Studie mit 15 Frauen</td><td><a href={S.efsa.url} rel="noopener">EFSA</a></td></tr>
+            <tr><th scope="row">Letztes Trimester</th><td>Bis zu {LATE_PREGNANCY_H} Stunden</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+            <tr><th scope="row">Lebererkrankung, manche Medikamente</th><td>Länger (kein Wert angegeben)</td><td><a href={S.statpearls.url} rel="noopener">StatPearls</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Die EFSA berichtet außerdem, dass regelmäßiger Kaffeekonsum den Abbau beschleunigt und orale
+        Verhütungsmittel ihn verlangsamen. Keine der beiden Quellen gibt dafür einen einzigen
+        Halbwertszeit-Wert an, daher hat der Rechner dafür keine Voreinstellungen: Nutze stattdessen den
+        Regler.
+      </p>
+
+      <h2>Woher diese Zahlen stammen</h2>
+      <ul>
+        <li><a href={S.statpearls.url} rel="noopener">{S.statpearls.label}</a>: der 5-Stunden-Durchschnitt, die Schwangerschafts- und Raucherzahlen sowie die 6-Stunden-Regel (unter Berufung auf Drake et al., 2013).</li>
+        <li><a href={S.efsa.url} rel="noopener">{S.efsa.label}</a>: die 4-Stunden-Schätzung und die 2-bis-8-Stunden-Spanne, die Aufnahmezeit und der 100-mg-Befund zum Schlaf.</li>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a> und <a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a>: Koffein pro Getränk.</li>
+      </ul>
+      <p class="small muted">
+        Das ist eine Schätzung aus veröffentlichten Durchschnittswerten, kein medizinischer Rat. Wenn du
+        schwanger bist, Medikamente nimmst oder eine Erkrankung hast, frag deinen Arzt nach Koffein.
+      </p>
+      <p>
+        Willst du nur eine einzige Antwort für ein Getränk? Der
+        <a href="/de/koffein-sperrstunden-rechner/">Koffein-Sperrstunden-Rechner</a> macht dieselbe Rechnung
+        umgekehrt: Wähle ein Getränk und eine Schlafenszeit, und er gibt dir die späteste Trinkzeit.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>
