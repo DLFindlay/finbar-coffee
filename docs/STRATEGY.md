@@ -4576,15 +4576,31 @@ espresso's labelled sizes); updated it to match. Three em dashes in the German p
 reminder that every new translated paragraph still needs that check run before commit, not just
 the mechanical i18n wiring.
 
-**Running total:** 7 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+**Batch 7 (shipped, commit `b01690e`):** Localized `CaffeineHalfLife.svelte` (multi-row drink list,
+URL-state persistence, half-life slider/presets, SVG chart with dynamic axis labels and a figcaption
+sentence) and shipped `/caffeine-half-life-calculator/` as es/de/fr. New
+`CAFFEINE_HALF_LIFE_STRINGS` table in `i18n-strings.ts` covers the fields unique to this component
+(per-row note sentences, remove-row aria-label, result/under-marker/doesn't-drop sentences, chart
+aria-label and caption). **New pattern this batch:** rather than duplicating the four fields this
+component shares with its sibling `CaffeineCurfewCalculator` (half-life-prefix, presets aria-label,
+custom-value label, source-label) into a third strings table, the component imports
+`CAFFEINE_CURFEW_STRINGS` directly (aliased `tc`) and reads those four fields from it — the first
+instance of cross-component strings-table reuse in this rollout, distinct from batch 5/6's
+shared-data-file pattern (`i18n-caffeine.ts`). Reused `CAFFEINE_HALF_LIFE_PRESET_I18N` from batch 6
+unchanged. Also renamed the component's SVG-ticks loop variable from `t` to `tk` to avoid shadowing
+the new `t` (translation strings) variable — worth checking for in any future component that already
+uses `t` as a short loop/local name before adding the localization pattern. One em dash in the German
+page's "Kurzantwort" paragraph was caught proactively (`grep -n "—" <file>` right after writing it,
+before running `check-copy`) and fixed the same way as batch 6's three — this preemptive grep is now
+the default step for every new translated paragraph, not just a reaction to `check-copy` failing.
+
+**Running total:** 8 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
 `CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
-`CaffeineCalculator`, `CaffeineCurfewCalculator`, plus the shared `UnitToggle`); 6 of 97 remaining
-hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
-moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator). Remaining
-calculator components still fully English-hardcoded and still to localize before their pages can
-translate properly: `CaffeineHalfLife` (its own page, `caffeine-half-life-calculator.astro` —
-shares `caffeine-half-life.ts`'s `PRESETS`/`HALF_LIFE_SOURCES`, so can reuse
-`CAFFEINE_HALF_LIFE_PRESET_I18N` from this batch), `GrindChart`, and others not yet audited.
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, plus the shared `UnitToggle`);
+7 of 97 remaining hand-authored English pages translated this way (cost-per-cup,
+bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution, caffeine-calculator,
+caffeine-curfew-calculator, caffeine-half-life-calculator). Remaining calculator components still
+fully English-hardcoded and still to localize: `GrindChart`, and others not yet audited.
 
 **Lesson carried forward:** every batch that touches a shared component should grep for every
 other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
