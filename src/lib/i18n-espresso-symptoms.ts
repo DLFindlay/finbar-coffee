@@ -1,13 +1,16 @@
 /**
- * Per-locale overrides for espresso-symptoms.ts's symptom data (label, cause, fix, detail). The
- * `symptom` field (used only in the English guide's table) and `mechanical` flag aren't duplicated
- * here. A symptom id missing from a locale's map falls back to the English string, so a newly
- * added symptom never breaks a translated page.
+ * Per-locale overrides for espresso-symptoms.ts's symptom data (label, cause, fix, detail, and now
+ * symptom -- added in batch 18 when /guides/espresso-troubleshooting/ itself was translated, since
+ * its table is the one place that field is rendered). The `mechanical` flag isn't duplicated here.
+ * A symptom id missing from a locale's map falls back to the English string, so a newly added
+ * symptom never breaks a translated page.
  */
 import type { Locale } from './i18n';
 
 export interface EspressoSymptomText {
   label: string;
+  /** Takes the espresso brew method's `time` range (locale-neutral numerals, not translated). */
+  symptom: (time: string) => string;
   cause: string;
   fix: string;
   detail: string;
@@ -17,6 +20,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
   es: {
     'fast-sour': {
       label: 'El shot sale demasiado rápido, sabe ácido o fino',
+      symptom: (time) => `El shot termina bastante antes de ${time}, sabe ácido o fino`,
       cause: 'Subextracción: molienda demasiado gruesa para la dosis/cesta',
       fix: 'Muele más fino, manteniendo fijos la dosis y el resultado objetivo',
       detail:
@@ -24,6 +28,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'slow-bitter': {
       label: 'El shot sale demasiado lento o se detiene, sabe amargo o áspero',
+      symptom: (time) => `El shot se alarga más de ${time} o se detiene antes de alcanzar el peso objetivo`,
       cause: 'Sobreextracción: molienda demasiado fina',
       fix: 'Muele más grueso, manteniendo fijos la dosis y el resultado objetivo',
       detail:
@@ -31,6 +36,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'no-crema': {
       label: 'Crema fina, pálida o ausente',
+      symptom: () => 'Crema fina, pálida o ausente',
       cause: 'Granos no frescos (CO2 ya liberado), molienda demasiado gruesa, o máquina vieja o de baja presión',
       fix: 'Revisa primero la fecha de tueste; si los granos están frescos, muele más fino y revisa la presión de la máquina',
       detail:
@@ -38,6 +44,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     channeling: {
       label: 'El chorro salpica, se divide o corre de forma irregular',
+      symptom: () => 'El shot salpica, sale a chorros o el flujo se divide de forma irregular desde el portafiltro',
       cause: 'Canalización: el agua abre un camino en la pastilla en vez de fluir de forma uniforme',
       fix: 'Revisa el nivel del apisonado y la distribución antes de cambiar la molienda',
       detail:
@@ -45,6 +52,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     inconsistent: {
       label: 'Sabe distinto de un shot a otro, con los mismos ajustes',
+      symptom: () => 'Sabe distinto de un shot a otro con el mismo ajuste',
       cause: 'Dosis, apisonado o distribución inconsistentes, no el ajuste de molienda en sí',
       fix: 'Pesa la dosis con precisión; estandariza la técnica de distribución y apisonado',
       detail:
@@ -52,6 +60,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     static: {
       label: 'Los posos se apelmazan o se pegan antes de apisonar',
+      symptom: () => 'Los posos se apelmazan o se pegan al portafiltro/embudo antes de apisonar',
       cause: 'Electricidad estática de la molienda, no un problema de extracción',
       fix: 'Una gota de agua en los granos antes de moler (la técnica Ross Droplet) neutraliza la estática',
       detail:
@@ -61,6 +70,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
   de: {
     'fast-sour': {
       label: 'Shot läuft zu schnell, schmeckt sauer oder dünn',
+      symptom: (time) => `Shot ist deutlich vor ${time} fertig, schmeckt sauer oder dünn`,
       cause: 'Unterextraktion: Mahlgrad zu grob für Einwaage/Siebkorb',
       fix: 'Feiner mahlen, Einwaage und Zielausbeute dabei unverändert lassen',
       detail:
@@ -68,6 +78,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'slow-bitter': {
       label: 'Shot läuft zu langsam oder stockt, schmeckt bitter oder scharf',
+      symptom: (time) => `Shot läuft länger als ${time} oder stockt, bevor das Zielgewicht erreicht ist`,
       cause: 'Überextraktion: Mahlgrad zu fein',
       fix: 'Gröber mahlen, Einwaage und Zielausbeute dabei unverändert lassen',
       detail:
@@ -75,6 +86,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'no-crema': {
       label: 'Dünne, blasse oder fehlende Crema',
+      symptom: () => 'Dünne, blasse oder fehlende Crema',
       cause: 'Altbackene Bohnen (CO2 entwichen), zu grober Mahlgrad, oder alte/druckschwache Maschine',
       fix: 'Zuerst das Röstdatum prüfen; sind die Bohnen frisch, feiner mahlen und den Maschinendruck prüfen',
       detail:
@@ -82,6 +94,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     channeling: {
       label: 'Strahl spritzt, teilt sich oder läuft ungleichmäßig',
+      symptom: () => 'Shot spritzt, stößt oder der Strahl teilt sich ungleichmäßig aus dem Siebträger',
       cause: 'Channeling: Wasser schneidet sich einen Weg durch den Puck, statt gleichmäßig zu fließen',
       fix: 'Tamping-Ebene und Verteilung prüfen, bevor der Mahlgrad geändert wird',
       detail:
@@ -89,6 +102,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     inconsistent: {
       label: 'Schmeckt von Shot zu Shot unterschiedlich, bei gleichen Einstellungen',
+      symptom: () => 'Schmeckt von Shot zu Shot unterschiedlich bei identischer Einstellung',
       cause: 'Uneinheitliche Einwaage, Tamping oder Verteilung, nicht der Mahlgrad selbst',
       fix: 'Einwaage präzise abwiegen; Verteilungs- und Tamping-Technik vereinheitlichen',
       detail:
@@ -96,6 +110,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     static: {
       label: 'Kaffeemehl klumpt oder klebt vor dem Tampen',
+      symptom: () => 'Kaffeemehl klumpt oder klebt vor dem Tampen am Siebträger/Trichter',
       cause: 'Statische Elektrizität vom Mahlen, kein Extraktionsproblem',
       fix: 'Ein Spritzer Wasser auf die Bohnen vor dem Mahlen (die Ross-Droplet-Technik) neutralisiert die Statik',
       detail:
@@ -105,6 +120,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
   fr: {
     'fast-sour': {
       label: 'Le shot coule trop vite, goût acide ou fade',
+      symptom: (time) => `Le shot finit bien avant ${time}, goût acide ou fade`,
       cause: 'Sous-extraction : mouture trop grossière pour la dose/le panier',
       fix: 'Moulez plus fin, en gardant la dose et le rendement cible fixes',
       detail:
@@ -112,6 +128,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'slow-bitter': {
       label: 'Le shot coule trop lentement ou se bloque, goût amer ou dur',
+      symptom: (time) => `Le shot dépasse ${time} ou se bloque avant d'atteindre le poids cible`,
       cause: 'Sur-extraction : mouture trop fine',
       fix: 'Moulez plus grossier, en gardant la dose et le rendement cible fixes',
       detail:
@@ -119,6 +136,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     'no-crema': {
       label: 'Crème fine, pâle ou absente',
+      symptom: () => 'Crème fine, pâle ou absente',
       cause: 'Grains pas frais (CO2 dégagé), mouture trop grossière, ou machine ancienne/à basse pression',
       fix: "Vérifiez d'abord la date de torréfaction ; si les grains sont frais, moulez plus fin et vérifiez la pression de la machine",
       detail:
@@ -126,6 +144,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     channeling: {
       label: 'Le jet gicle, se divise ou coule de façon irrégulière',
+      symptom: () => "Le shot gicle, crachote ou le jet se divise de façon irrégulière depuis le porte-filtre",
       cause: "Chenalage : l'eau se fraie un chemin dans la galette au lieu de s'écouler uniformément",
       fix: 'Vérifiez le niveau de tassage et la distribution avant de changer la mouture',
       detail:
@@ -133,6 +152,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     inconsistent: {
       label: "Goût différent d'un shot à l'autre, mêmes réglages",
+      symptom: () => "Goût différent d'un shot à l'autre avec le même réglage",
       cause: 'Dose, tassage ou distribution incohérents, pas le réglage de mouture lui-même',
       fix: 'Pesez la dose avec précision ; normalisez la technique de distribution et de tassage',
       detail:
@@ -140,6 +160,7 @@ export const ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSympto
     },
     static: {
       label: 'La mouture s’agglutine ou colle avant le tassage',
+      symptom: () => "La mouture s'agglutine ou colle au porte-filtre/entonnoir avant le tassage",
       cause: "Électricité statique due à la mouture, pas un problème d'extraction",
       fix: "Une trace d'eau sur les grains avant la mouture (la technique Ross Droplet) neutralise la statique",
       detail:

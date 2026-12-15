@@ -2,9 +2,9 @@
 /**
  * French translation of /extraction-yield-calculator/ (docs/STRATEGY.md -> "Full-site
  * translation"). SaveSetup/EmailCapture/RelatedLinks-style widgets are English-only and left out
- * here, as in every prior batch. Sources.astro has no locale prop (its "Sources" heading and
- * "Links checked" footer sentence stay English, per the precedent set in
- * fr/calculateur-poids-vers-volume-cafe.astro), but its item labels/notes are translated.
+ * here, as in every prior batch. Sources.astro now takes a `locale` prop (fixed after this page
+ * originally shipped -- see STRATEGY.md's dated Sources.astro fix entry), passed below so its
+ * heading/date/footer sentence render in French too, not just its item labels/notes.
  */
 import Base from '../../layouts/Base.astro';
 import ExtractionYieldCalculator from '../../components/ExtractionYieldCalculator.svelte';
@@ -23,6 +23,7 @@ const description =
   "Entrez la dose, le poids de la boisson et une lecture de TDS au réfractomètre pour obtenir le rendement d'extraction et l'intensité par rapport au Golden Cup Standard de la SCA.";
 const CHECKED = '2026-12-13';
 const dialInHref = translationsFor('/guides/dial-in-espresso/').fr ?? '/guides/dial-in-espresso/';
+const espressoTroubleshootingHref = translationsFor('/guides/espresso-troubleshooting/').fr ?? '/guides/espresso-troubleshooting/';
 
 const faq = [
   {
@@ -102,7 +103,7 @@ const faq = [
       </ul>
       <p>
         Notre guide <a href={dialInHref}>pour régler l'espresso</a> et les guides de
-        dépannage <a href="/guides/espresso-troubleshooting/">espresso (en anglais)</a> et{' '}
+        dépannage <a href={espressoTroubleshootingHref}>espresso</a> et{' '}
         <a href="/guides/pour-over-troubleshooting/">filtre manuel (en anglais)</a> couvrent les mêmes symptômes
         de sous/sur-extraction sans avoir besoin de réfractomètre, si vous n'en avez pas sous la main. Le{' '}
         <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio café-eau</a> calcule la dose et le résultat

@@ -1,0 +1,133 @@
+---
+/**
+ * Spanish translation of /guides/espresso-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 18). Already linked as "(en inglés)" from six already-shipped translated
+ * pages (extraction-yield-calculator, the troubleshooter tool page, coffee-extraction-terms), so
+ * translating it pays down several stale cross-links at once, same pattern as batches 15-17.
+ * The espresso-symptoms.ts `symptom` field, shared with the English guide's table only, needed a
+ * new per-locale override (ESPRESSO_SYMPTOM_I18N.symptom, added this batch) since the existing
+ * i18n-espresso-symptoms.ts table only covered label/cause/fix/detail for the troubleshooter tool.
+ * The Specialty Coffee Association / Golden Cup Standard name stays untranslated, as an
+ * organization/standard name, per established convention.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
+import { ESPRESSO_SYMPTOM_I18N } from '../../lib/i18n-espresso-symptoms';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/espresso-troubleshooting-hero.jpg';
+
+const path = '/es/resolucion-de-problemas-de-espresso/';
+const title = 'Resolución de problemas de espresso: ácido, amargo, sin crema, canalizado, shots rápidos o lentos';
+const description =
+  'Soluciones de espresso por síntoma: qué indica un shot rápido o detenido, una crema fina o ausente, y un sabor desigual, a partir de la dosis, la proporción, el tiempo y el Golden Cup Standard.';
+
+const esp = METHOD_BY_ID.espresso;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const staticLive = isLive('/guides/static-in-grounds/');
+const toolLive = isLive('/espresso-troubleshooter/');
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').es ?? '/guides/coffee-extraction-terms/';
+const dialInPath = translationsFor('/guides/dial-in-espresso/').es ?? '/guides/dial-in-espresso/';
+const toolPath = translationsFor('/espresso-troubleshooter/').es ?? '/espresso-troubleshooter/';
+
+const rows = ESPRESSO_SYMPTOMS.map((s) => {
+  const t = ESPRESSO_SYMPTOM_I18N.es[s.id];
+  return {
+    symptom: t ? t.symptom(esp.time) : s.symptom,
+    cause: t?.cause ?? s.cause,
+    fix:
+      s.id === 'static' && staticLive
+        ? 'Consulta nuestra guía sobre la estática en los posos (en inglés); un rastro de agua en los granos (RDT) lo soluciona'
+        : (t?.fix ?? s.fix),
+  };
+});
+
+const faq = [
+  {
+    q: 'Mi espresso sabe ácido. ¿Qué cambio primero?',
+    a: 'Muele más fino, manteniendo fijos la dosis y la proporción objetivo, y vuelve a extraer. Un shot ácido o fino que terminó notablemente rápido es subextracción por una molienda demasiado gruesa. Es el mismo diagnóstico que un pour-over ácido, en una escala de tiempo más rápida.',
+  },
+  {
+    q: 'Mi espresso sabe amargo. ¿Qué cambio primero?',
+    a: 'Muele más grueso. Un shot amargo, áspero o seco que corrió lento o se detuvo antes de llegar al peso objetivo apunta a sobreextracción por una molienda demasiado fina.',
+  },
+  {
+    q: '¿Por qué mi espresso no tiene crema?',
+    a: 'Revisa la fecha de tueste antes de tocar el molinillo. Los granos que pasaron su punto óptimo liberan menos CO2, una fuente importante de crema, y ningún ajuste de molienda arregla granos no frescos. Si los granos están frescos y la crema sigue siendo fina, lo siguiente a revisar es una molienda demasiado gruesa o una máquina que no alcanza la presión completa.',
+  },
+  {
+    q: '¿Cómo se ve el canalizado en la práctica?',
+    a: extractionLive
+      ? 'Un chorro del portafiltro que salpica, se divide o corre de forma irregular en vez de fluir como uno o dos chorros estables, a menudo junto con un shot que sabe ácido y amargo a la vez, porque algunas partes de la pastilla se sobreextrajeron y otras se subextrajeron. Consulta nuestra guía de términos de preparación y extracción para ver el mecanismo completo.'
+      : 'Un chorro del portafiltro que salpica, se divide o corre de forma irregular en vez de fluir como uno o dos chorros estables, a menudo junto con un shot que sabe ácido y amargo a la vez, porque algunas partes de la pastilla se sobreextrajeron y otras se subextrajeron.',
+  },
+  {
+    q: '¿Los posos apelmazados o con estática son un problema de extracción?',
+    a: 'No. Que los posos se peguen al portafiltro o al embudo antes de apisonar es electricidad estática, causada por el propio proceso de molienda, y no indica nada sobre tu ajuste de molienda o la extracción. Es un problema aparte (y aparte solucionable) de los diagnósticos de ácido/amargo anteriores.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticEspresso}
+  eyebrow="Solución de problemas"
+  author="caitriona"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Resolución de problemas de espresso', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Primer plano de un shot de espresso cayendo, con crema visible" />
+  <p>
+    El espresso comprime la misma lógica de sub/sobreextracción de cualquier otro método de
+    preparación en una ventana mucho más estrecha de molienda, tiempo y peso, lo que es parte de
+    por qué los cambios pequeños tienen efectos mayores que con el pour-over o la prensa francesa.
+    La mayoría de los síntomas siguen clasificándose en los mismos dos grupos: demasiado rápido y
+    subextraído, o demasiado lento y sobreextraído. Algunos problemas mecánicos (canalizado,
+    estática) no tienen que ver con la extracción en absoluto.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Síntoma</th><th scope="col">Causa probable</th><th scope="col">Qué probar</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {toolLive && (
+    <p>
+      ¿Prefieres elegir tu síntoma de una lista en vez de leer una tabla? La{' '}
+      <a href={toolPath}>herramienta de diagnóstico de espresso</a> recorre los mismos diagnósticos
+      de forma interactiva.
+    </p>
+  )}
+
+  <h2>Descarta problemas mecánicos antes de cambiar la molienda</h2>
+  <p>
+    El canalizado y la estática producen síntomas que parecen un problema de molienda pero no se
+    arreglan cambiando el ajuste de molienda. El canalizado viene de cómo se preparó la pastilla
+    (nivel de apisonado, distribución, cualquier hueco contra la pared de la cesta), no de qué tan
+    fina o gruesa es la molienda. La estática es un efecto secundario de la propia molienda, sin
+    relación con la extracción. Revisa ambos antes de asumir que un mal shot significa que el
+    ajuste de molienda está mal.
+  </p>
+
+  <p>
+    Para el proceso completo, paso a paso, de encontrar el ajuste de molienda correcto para una
+    bolsa nueva de café, consulta{' '}
+    {dialInLive ? <a href={dialInPath}>cómo ajustar el espresso</a> : 'nuestra guía para ajustar el espresso'}, y{' '}
+    <a href={extractionTermsPath}>términos de preparación y extracción</a> para ver el{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> y qué mide realmente el
+    rendimiento de extracción.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+</Article>

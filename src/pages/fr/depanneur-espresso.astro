@@ -2,8 +2,9 @@
 /**
  * French translation of /espresso-troubleshooter/ (docs/STRATEGY.md -> "Full-site translation").
  * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
- * internationalized, so they're left out here, as in every prior batch. Cross-links to the
- * not-yet-translated guides it's built from stay English, labeled "(en anglais)".
+ * internationalized, so they're left out here, as in every prior batch. coffee-extraction-terms
+ * (batch 17) and espresso-troubleshooting (batch 18) are now both translated, so their cross-links
+ * below are wired through translationsFor instead of the earlier "(en anglais)" fallback.
  */
 import Base from '../../layouts/Base.astro';
 import EspressoTroubleshooter from '../../components/EspressoTroubleshooter.svelte';
@@ -13,10 +14,13 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
 import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
 import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const path = '/fr/depanneur-espresso/';
 const title = "Dépanneur d'espresso";
+const extractionTermsHref = translationsFor('/guides/coffee-extraction-terms/').fr ?? '/guides/coffee-extraction-terms/';
+const espressoTroubleshootingHref = translationsFor('/guides/espresso-troubleshooting/').fr ?? '/guides/espresso-troubleshooting/';
 const description =
   "Choisissez ce que fait votre shot (acide, amer, sans crème, jet qui gicle, résultats incohérents ou mouture qui s'agglutine) et obtenez la cause probable et quoi essayer en premier.";
 
@@ -79,12 +83,12 @@ const faq = [
         {extractionLive && (
           <>
             Pour savoir ce que « l'extraction » mesure réellement et à quel Golden Cup Standard elle est
-            jugée, consultez notre <a href="/guides/coffee-extraction-terms/">guide des termes d'extraction et d'infusion (en anglais)</a>.
+            jugée, consultez notre <a href={extractionTermsHref}>guide des termes d'extraction et d'infusion</a>.
           </>
         )}
         {' '}Pour le tableau complet symptôme-solution sur une seule page défilante plutôt qu'un
-        sélecteur, consultez notre <a href="/guides/espresso-troubleshooting/">guide de dépannage de
-        l'espresso (en anglais)</a>, à partir duquel cet outil est construit.
+        sélecteur, consultez notre <a href={espressoTroubleshootingHref}>guide de dépannage de
+        l'espresso</a>, à partir duquel cet outil est construit.
       </p>
 
       <Faq items={faq} heading="Questions fréquentes" />

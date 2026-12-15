@@ -2,8 +2,9 @@
 /**
  * Spanish translation of /espresso-troubleshooter/ (docs/STRATEGY.md -> "Full-site translation").
  * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
- * internationalized, so they're left out here, as in every prior batch. Cross-links to the
- * not-yet-translated guides it's built from stay English, labeled "(en inglés)".
+ * internationalized, so they're left out here, as in every prior batch. coffee-extraction-terms
+ * (batch 17) and espresso-troubleshooting (batch 18) are now both translated, so their cross-links
+ * below are wired through translationsFor instead of the earlier "(en inglés)" fallback.
  */
 import Base from '../../layouts/Base.astro';
 import EspressoTroubleshooter from '../../components/EspressoTroubleshooter.svelte';
@@ -13,10 +14,13 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
 import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
 import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const path = '/es/solucionador-de-problemas-de-espresso/';
 const title = 'Solucionador de problemas de espresso';
+const extractionTermsHref = translationsFor('/guides/coffee-extraction-terms/').es ?? '/guides/coffee-extraction-terms/';
+const espressoTroubleshootingHref = translationsFor('/guides/espresso-troubleshooting/').es ?? '/guides/espresso-troubleshooting/';
 const description =
   'Elige lo que está haciendo tu shot (ácido, amargo, sin crema, chorro que salpica, resultados inconsistentes o posos apelmazados) y obtén la causa probable y qué probar primero.';
 
@@ -78,12 +82,12 @@ const faq = [
         {extractionLive && (
           <>
             Para saber qué mide realmente la "extracción" y contra qué Golden Cup Standard se juzga, consulta
-            nuestra <a href="/guides/coffee-extraction-terms/">guía de términos de extracción y preparación (en inglés)</a>.
+            nuestra <a href={extractionTermsHref}>guía de términos de extracción y preparación</a>.
           </>
         )}
         {' '}Para la tabla completa de síntomas y soluciones en una sola página desplazable en vez de un
-        selector, consulta nuestra <a href="/guides/espresso-troubleshooting/">guía de resolución de problemas
-        de espresso (en inglés)</a>, de la que está construida esta herramienta.
+        selector, consulta nuestra <a href={espressoTroubleshootingHref}>guía de resolución de problemas
+        de espresso</a>, de la que está construida esta herramienta.
       </p>
 
       <Faq items={faq} heading="Preguntas frecuentes" />

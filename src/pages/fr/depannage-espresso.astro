@@ -1,0 +1,133 @@
+---
+/**
+ * French translation of /guides/espresso-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 18). Already linked as "(en anglais)" from six already-shipped translated
+ * pages (extraction-yield-calculator, the troubleshooter tool page, coffee-extraction-terms), so
+ * translating it pays down several stale cross-links at once, same pattern as batches 15-17.
+ * The espresso-symptoms.ts `symptom` field, shared with the English guide's table only, needed a
+ * new per-locale override (ESPRESSO_SYMPTOM_I18N.symptom, added this batch) since the existing
+ * i18n-espresso-symptoms.ts table only covered label/cause/fix/detail for the troubleshooter tool.
+ * The Specialty Coffee Association / Golden Cup Standard name stays untranslated, as an
+ * organization/standard name, per established convention.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
+import { ESPRESSO_SYMPTOM_I18N } from '../../lib/i18n-espresso-symptoms';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/espresso-troubleshooting-hero.jpg';
+
+const path = '/fr/depannage-espresso/';
+const title = 'Dépannage espresso : acide, amer, sans crème, chenalage, shots trop rapides ou trop lents';
+const description =
+  "Solutions espresso par symptôme : ce qu'indiquent un shot trop rapide ou bloqué, une crème fine ou absente, et un goût irrégulier, à partir de la dose, du ratio, du temps et du Golden Cup Standard.";
+
+const esp = METHOD_BY_ID.espresso;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const staticLive = isLive('/guides/static-in-grounds/');
+const toolLive = isLive('/espresso-troubleshooter/');
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').fr ?? '/guides/coffee-extraction-terms/';
+const dialInPath = translationsFor('/guides/dial-in-espresso/').fr ?? '/guides/dial-in-espresso/';
+const toolPath = translationsFor('/espresso-troubleshooter/').fr ?? '/espresso-troubleshooter/';
+
+const rows = ESPRESSO_SYMPTOMS.map((s) => {
+  const t = ESPRESSO_SYMPTOM_I18N.fr[s.id];
+  return {
+    symptom: t ? t.symptom(esp.time) : s.symptom,
+    cause: t?.cause ?? s.cause,
+    fix:
+      s.id === 'static' && staticLive
+        ? "Consultez notre guide sur la mouture statique (en anglais) ; une trace d'eau sur les grains (RDT) règle ce problème"
+        : (t?.fix ?? s.fix),
+  };
+});
+
+const faq = [
+  {
+    q: 'Mon espresso a un goût acide. Que dois-je changer en premier ?',
+    a: "Moulez plus fin, en gardant la dose et le ratio cible fixes, puis retirez un shot. Un shot acide ou fade qui a coulé nettement vite est une sous-extraction due à une mouture trop grossière. C'est le même diagnostic qu'un café filtre acide, à une échelle de temps plus rapide.",
+  },
+  {
+    q: 'Mon espresso a un goût amer. Que dois-je changer en premier ?',
+    a: "Moulez plus grossier. Un shot amer, dur ou sec qui a coulé lentement ou s'est bloqué avant le poids cible indique une sur-extraction due à une mouture trop fine.",
+  },
+  {
+    q: "Pourquoi mon espresso n'a-t-il pas de crème ?",
+    a: "Vérifiez la date de torréfaction avant de toucher au moulin. Les grains passé leur pic dégagent moins de CO2, une source majeure de crème, et aucun réglage de mouture ne répare des grains pas frais. Si les grains sont frais et la crème reste fine, les points suivants à vérifier sont une mouture trop grossière ou une machine n'atteignant pas sa pleine pression.",
+  },
+  {
+    q: 'À quoi ressemble le chenalage en pratique ?',
+    a: extractionLive
+      ? "Un jet du porte-filtre qui gicle, se divise ou coule de façon irrégulière au lieu de s'écouler en un ou deux filets réguliers, souvent accompagné d'un shot au goût à la fois acide et amer, car certaines zones de la galette ont été sur-extraites et d'autres sous-extraites. Consultez notre guide des termes de préparation et d'extraction pour le mécanisme complet."
+      : "Un jet du porte-filtre qui gicle, se divise ou coule de façon irrégulière au lieu de s'écouler en un ou deux filets réguliers, souvent accompagné d'un shot au goût à la fois acide et amer, car certaines zones de la galette ont été sur-extraites et d'autres sous-extraites.",
+  },
+  {
+    q: "Une mouture agglutinée ou statique est-elle un problème d'extraction ?",
+    a: "Non. Que la mouture colle au porte-filtre ou à l'entonnoir avant le tassage est de l'électricité statique, causée par le processus de mouture lui-même, et n'indique rien sur votre réglage de mouture ou l'extraction. C'est un problème distinct (et distinctement réparable) des diagnostics acide/amer ci-dessus.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticEspresso}
+  eyebrow="Dépannage"
+  author="caitriona"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Dépannage espresso', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Gros plan d'un shot d'espresso qui coule, avec une crème visible" />
+  <p>
+    L'espresso comprime la même logique de sous/sur-extraction que n'importe quelle autre méthode
+    de préparation dans une fenêtre bien plus étroite de mouture, de temps et de poids, ce qui
+    explique en partie pourquoi de petits changements ont des effets plus marqués qu'avec le café
+    filtre ou la presse française. La plupart des symptômes se classent encore dans les deux mêmes
+    catégories : trop rapide et sous-extrait, ou trop lent et sur-extrait. Quelques problèmes
+    mécaniques (chenalage, statique) n'ont rien à voir avec l'extraction.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Symptôme</th><th scope="col">Cause probable</th><th scope="col">Quoi essayer</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {toolLive && (
+    <p>
+      Vous préférez choisir votre symptôme dans une liste plutôt que de parcourir un tableau ? Le{' '}
+      <a href={toolPath}>diagnostiqueur espresso</a> passe en revue les mêmes diagnostics de
+      façon interactive.
+    </p>
+  )}
+
+  <h2>Écartez les problèmes mécaniques avant de changer la mouture</h2>
+  <p>
+    Le chenalage et la statique produisent tous deux des symptômes qui ressemblent à un problème
+    de mouture mais ne se corrigent pas en changeant le réglage de mouture. Le chenalage vient de
+    la préparation de la galette (niveau de tassage, distribution, espaces contre la paroi du
+    panier), pas de la finesse ou de la grosseur de la mouture. La statique est un effet
+    secondaire de la mouture elle-même, sans rapport avec l'extraction. Vérifiez les deux avant de
+    supposer qu'un mauvais shot signifie un mauvais réglage de mouture.
+  </p>
+
+  <p>
+    Pour le processus complet, étape par étape, afin de trouver le bon réglage de mouture pour un
+    nouveau sachet de grains, consultez{' '}
+    {dialInLive ? <a href={dialInPath}>comment régler son espresso</a> : 'notre guide pour régler son espresso'}, et{' '}
+    <a href={extractionTermsPath}>les termes de préparation et d'extraction</a> pour le{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> et ce que le rendement
+    d'extraction mesure réellement.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+</Article>

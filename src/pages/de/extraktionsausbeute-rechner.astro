@@ -2,9 +2,9 @@
 /**
  * German translation of /extraction-yield-calculator/ (docs/STRATEGY.md -> "Full-site
  * translation"). SaveSetup/EmailCapture/RelatedLinks-style widgets are English-only and left out
- * here, as in every prior batch. Sources.astro has no locale prop (its "Sources" heading and
- * "Links checked" footer sentence stay English, per the precedent set in
- * de/kaffee-gewicht-zu-volumen-rechner.astro), but its item labels/notes are translated.
+ * here, as in every prior batch. Sources.astro now takes a `locale` prop (fixed after this page
+ * originally shipped -- see STRATEGY.md's dated Sources.astro fix entry), passed below so its
+ * heading/date/footer sentence render in German too, not just its item labels/notes.
  */
 import Base from '../../layouts/Base.astro';
 import ExtractionYieldCalculator from '../../components/ExtractionYieldCalculator.svelte';
@@ -23,6 +23,7 @@ const description =
   'Gib Einwaage, Getränkegewicht und eine TDS-Messung von einem Refraktometer ein, um Extraktionsausbeute und Stärke gegen den SCA Golden Cup Standard zu erhalten.';
 const CHECKED = '2026-12-13';
 const dialInHref = translationsFor('/guides/dial-in-espresso/').de ?? '/guides/dial-in-espresso/';
+const espressoTroubleshootingHref = translationsFor('/guides/espresso-troubleshooting/').de ?? '/guides/espresso-troubleshooting/';
 
 const faq = [
   {
@@ -102,7 +103,7 @@ const faq = [
       </ul>
       <p>
         Unser Leitfaden <a href={dialInHref}>zum Einstellen von Espresso</a> und die
-        Problembehebungsleitfäden für <a href="/guides/espresso-troubleshooting/">Espresso (auf Englisch)</a> und{' '}
+        Problembehebungsleitfäden für <a href={espressoTroubleshootingHref}>Espresso</a> und{' '}
         <a href="/guides/pour-over-troubleshooting/">Handfilter (auf Englisch)</a> behandeln dieselben Unter-/
         Überextraktions-Symptome ohne Refraktometer, falls keines zur Hand ist. Der{' '}
         <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Wasser-Verhältnis-Rechner</a> berechnet Einwaage und
