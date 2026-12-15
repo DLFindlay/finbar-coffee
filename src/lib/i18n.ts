@@ -90,6 +90,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/mahlgrad-tabelle/',
     fr: '/fr/tableau-taille-mouture/',
   },
+  '/extraction-yield-calculator/': {
+    es: '/es/calculadora-rendimiento-extraccion/',
+    de: '/de/extraktionsausbeute-rechner/',
+    fr: '/fr/calculateur-rendement-extraction/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

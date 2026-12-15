@@ -1000,6 +1000,125 @@ export const DIAGRAM_FIGURE_STRINGS: Record<Locale, DiagramFigureStrings> = {
   },
 };
 
+export interface ExtractionYieldStrings {
+  title: string;
+  presetsAriaLabel: string;
+  presets: { espresso: string; pourOver: string; batchDrip: string; frenchPress: string };
+  doseLabel: string;
+  bevLabel: string;
+  tdsLabel: string;
+  outExtractionYield: string;
+  outInRange: string;
+  outUnder: string;
+  outOver: string;
+  outRatio: string;
+  outRatioSub: string;
+  outStrength: string;
+  outStrengthInRange: string;
+  outStrengthWeak: string;
+  outStrengthStrong: string;
+  eyAdviceUnder: string;
+  eyAdviceIdeal: string;
+  eyAdviceOver: string;
+  tdsAdviceWeak: string;
+  tdsAdviceIdeal: string;
+  tdsAdviceStrong: string;
+  footer: string;
+}
+
+export const EXTRACTION_YIELD_STRINGS: Record<Locale, ExtractionYieldStrings> = {
+  es: {
+    title: 'Calcula tu extracción',
+    presetsAriaLabel: 'Recetas predefinidas',
+    presets: {
+      espresso: 'Espresso · 1:2',
+      pourOver: 'Filtro manual · 1:16',
+      batchDrip: 'Cafetera por lotes · 1:17',
+      frenchPress: 'Prensa francesa · 1:15',
+    },
+    doseLabel: 'Dosis (café seco)',
+    bevLabel: 'Peso de la bebida (líquido obtenido)',
+    tdsLabel: 'TDS de un refractómetro',
+    outExtractionYield: 'Rendimiento de extracción',
+    outInRange: 'dentro del rango',
+    outUnder: 'subextraído',
+    outOver: 'sobreextraído',
+    outRatio: 'Ratio',
+    outRatioSub: 'dosis a bebida obtenida',
+    outStrength: 'Intensidad',
+    outStrengthInRange: 'dentro del rango',
+    outStrengthWeak: 'débil',
+    outStrengthStrong: 'fuerte',
+    eyAdviceUnder: 'Subextraído: muele más fino, sube la dosis o alarga el tiempo de contacto, luego vuelve a medir.',
+    eyAdviceIdeal: 'Dentro del rango de rendimiento de extracción del 18-22% del Golden Cup Standard.',
+    eyAdviceOver: 'Sobreextraído: muele más grueso, baja la dosis o acorta el tiempo de contacto, luego vuelve a medir.',
+    tdsAdviceWeak: 'Más débil que el objetivo de intensidad del Golden Cup Standard para café filtrado: usa más café para la misma agua, o menos agua para el mismo café.',
+    tdsAdviceIdeal: 'Dentro del objetivo de intensidad del 1,15-1,35% de TDS del Golden Cup Standard para café filtrado.',
+    tdsAdviceStrong: 'Más fuerte que el objetivo de intensidad del Golden Cup Standard para café filtrado: usa menos café, o más agua.',
+    footer: 'Rendimiento de extracción = (TDS% × peso de la bebida) ÷ peso de la dosis. Los rangos del 18-22% de rendimiento de extracción y del 1,15-1,35% de TDS son el Golden Cup Standard de la SCA para café filtrado; el espresso es mucho más concentrado, así que la intensidad solo se evalúa contra ese rango cuando el ratio se parece al de un café filtrado (1:8 o más suave). Funciona enteramente en tu navegador.',
+  },
+  de: {
+    title: 'Berechne deine Extraktion',
+    presetsAriaLabel: 'Rezeptvorlagen',
+    presets: {
+      espresso: 'Espresso · 1:2',
+      pourOver: 'Handfilter · 1:16',
+      batchDrip: 'Filterkaffeemaschine · 1:17',
+      frenchPress: 'French Press · 1:15',
+    },
+    doseLabel: 'Einwaage (trockener Kaffee)',
+    bevLabel: 'Getränkegewicht (gewonnene Flüssigkeit)',
+    tdsLabel: 'TDS vom Refraktometer',
+    outExtractionYield: 'Extraktionsausbeute',
+    outInRange: 'im Bereich',
+    outUnder: 'unterextrahiert',
+    outOver: 'überextrahiert',
+    outRatio: 'Verhältnis',
+    outRatioSub: 'Einwaage zu gewonnenem Getränk',
+    outStrength: 'Stärke',
+    outStrengthInRange: 'im Bereich',
+    outStrengthWeak: 'schwach',
+    outStrengthStrong: 'stark',
+    eyAdviceUnder: 'Unterextrahiert: feiner mahlen, die Einwaage erhöhen oder die Kontaktzeit verlängern, dann erneut messen.',
+    eyAdviceIdeal: 'Im Bereich der 18-22% Extraktionsausbeute des Golden Cup Standard.',
+    eyAdviceOver: 'Überextrahiert: gröber mahlen, die Einwaage senken oder die Kontaktzeit verkürzen, dann erneut messen.',
+    tdsAdviceWeak: 'Schwächer als das Stärkeziel des Golden Cup Standard für Filterkaffee: mehr Kaffee bei gleicher Wassermenge verwenden, oder weniger Wasser bei gleicher Kaffeemenge.',
+    tdsAdviceIdeal: 'Im Bereich des 1,15-1,35% TDS-Stärkeziels des Golden Cup Standard für Filterkaffee.',
+    tdsAdviceStrong: 'Stärker als das Stärkeziel des Golden Cup Standard für Filterkaffee: weniger Kaffee verwenden, oder mehr Wasser.',
+    footer: 'Extraktionsausbeute = (TDS% × Getränkegewicht) ÷ Einwaage. Die Bereiche von 18-22% Extraktionsausbeute und 1,15-1,35% TDS sind der Golden Cup Standard der SCA für Filterkaffee; Espresso ist weit konzentrierter, daher wird die Stärke nur gegen diesen Bereich bewertet, wenn das Verhältnis wie Filterkaffee aussieht (1:8 oder schwächer). Läuft vollständig in deinem Browser.',
+  },
+  fr: {
+    title: 'Calculez votre extraction',
+    presetsAriaLabel: 'Recettes prédéfinies',
+    presets: {
+      espresso: 'Espresso · 1:2',
+      pourOver: 'Filtre manuel · 1:16',
+      batchDrip: 'Cafetière filtre · 1:17',
+      frenchPress: 'Cafetière à piston · 1:15',
+    },
+    doseLabel: 'Dose (café sec)',
+    bevLabel: "Poids de la boisson (liquide obtenu)",
+    tdsLabel: "TDS d'un réfractomètre",
+    outExtractionYield: "Rendement d'extraction",
+    outInRange: 'dans la plage',
+    outUnder: 'sous-extrait',
+    outOver: 'sur-extrait',
+    outRatio: 'Ratio',
+    outRatioSub: 'dose à boisson obtenue',
+    outStrength: 'Intensité',
+    outStrengthInRange: 'dans la plage',
+    outStrengthWeak: 'faible',
+    outStrengthStrong: 'forte',
+    eyAdviceUnder: "Sous-extrait : moulez plus fin, augmentez la dose ou prolongez le temps de contact, puis remesurez.",
+    eyAdviceIdeal: "Dans la plage de rendement d'extraction de 18-22 % du Golden Cup Standard.",
+    eyAdviceOver: "Sur-extrait : moulez plus grossier, réduisez la dose ou raccourcissez le temps de contact, puis remesurez.",
+    tdsAdviceWeak: "Plus faible que l'intensité cible du Golden Cup Standard pour le café filtre : utilisez plus de café pour la même eau, ou moins d'eau pour le même café.",
+    tdsAdviceIdeal: 'Dans la plage cible de 1,15-1,35 % de TDS du Golden Cup Standard pour le café filtre.',
+    tdsAdviceStrong: "Plus fort que l'intensité cible du Golden Cup Standard pour le café filtre : utilisez moins de café, ou plus d'eau.",
+    footer: "Rendement d'extraction = (TDS % × poids de la boisson) ÷ poids de la dose. Les plages de 18-22 % de rendement d'extraction et de 1,15-1,35 % de TDS sont le Golden Cup Standard de la SCA pour le café filtre ; l'espresso est bien plus concentré, donc l'intensité n'est évaluée contre cette plage que lorsque le ratio ressemble à celui d'un café filtre (1:8 ou plus léger). Fonctionne entièrement dans votre navigateur.",
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

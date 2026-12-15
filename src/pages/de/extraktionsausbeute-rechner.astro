@@ -1,0 +1,121 @@
+---
+/**
+ * German translation of /extraction-yield-calculator/ (docs/STRATEGY.md -> "Full-site
+ * translation"). SaveSetup/EmailCapture/RelatedLinks-style widgets are English-only and left out
+ * here, as in every prior batch. Sources.astro has no locale prop (its "Sources" heading and
+ * "Links checked" footer sentence stay English, per the precedent set in
+ * de/kaffee-gewicht-zu-volumen-rechner.astro), but its item labels/notes are translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ExtractionYieldCalculator from '../../components/ExtractionYieldCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/extraction-yield-calculator-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/extraktionsausbeute-rechner/';
+const title = 'Extraktionsausbeute- und TDS-Rechner';
+const description =
+  'Gib Einwaage, Getränkegewicht und eine TDS-Messung von einem Refraktometer ein, um Extraktionsausbeute und Stärke gegen den SCA Golden Cup Standard zu erhalten.';
+const CHECKED = '2026-12-13';
+
+const faq = [
+  {
+    q: 'Was ist die Extraktionsausbeute?',
+    a: 'Der Anteil der trockenen Kaffee-Einwaage, der in deiner Tasse gelöst landete, nach Gewicht. Sie wird berechnet als (TDS% × Getränkegewicht) ÷ Einwaage, und ist die Zahl, auf die sich das 18-22%-Ziel des Golden Cup Standard tatsächlich bezieht, nicht die Brühzeit.',
+  },
+  {
+    q: 'Brauche ich ein Refraktometer, um das zu benutzen?',
+    a: 'Ja, für das TDS-Feld. Ein Refraktometer (wie ein VST- oder Atago-Gerät) liest den Prozentsatz gelöster Feststoffe in einer Kaffeeprobe. Ohne eines kannst du die Extraktionsausbeute-Zahl trotzdem als grobe Kontrolle nutzen, wenn du dein TDS bereits aus einer Cupping-Sitzung oder den eigenen Zahlen eines Cafés kennst, aber es gibt keine zuverlässige Möglichkeit, TDS allein nach Auge oder Geschmack zu schätzen.',
+  },
+  {
+    q: 'Warum überspringt der Rechner ein Stärkeurteil für meine Espresso-Werte?',
+    a: 'Der Stärkebereich von 1,15-1,35% TDS ist das Golden-Cup-Standard-Ziel für gebrühten (Filter-)Kaffee, nicht für Espresso, der weit konzentrierter bei einem viel engeren Verhältnis läuft. Der Rechner bewertet die Stärke nur gegen diesen Bereich, sobald dein Verhältnis wie Filterkaffee aussieht (1:8 oder schwächer); Espresso erhält weiterhin seine eigene Extraktionsausbeute-Messung.',
+  },
+  {
+    q: 'Mein Shot misst 20% Extraktionsausbeute, schmeckt aber schlecht. Was ist falsch?',
+    a: 'Die Extraktionsausbeute ist ein Durchschnitt über den gesamten Shot oder Brühvorgang; sie sagt nichts darüber aus, wie gleichmäßig das Wasser durch das Kaffeemehl floss. Channeling kann einen korrekt getimten, korrekt extrahierten Durchschnittswert erzeugen, der trotzdem uneinheitlich schmeckt, weil Teile des Pucks gleichzeitig unter- und andere überextrahiert wurden. Prüfe Verteilung und Tamping, bevor du annimmst, dass das Rezept selbst falsch ist.',
+  },
+  {
+    q: 'Bedeutet Getränkegewicht dasselbe wie Wassergewicht?',
+    a: 'Nein. Das Getränkegewicht ist die Flüssigkeit, die nach dem Brühen tatsächlich in der Tasse landete, was weniger ist als das eingefüllte Wasser, weil der verbrauchte Kaffeesatz einen Teil davon zurückhält. Bei Espresso ist das Getränkegewicht das Gewicht des Shots selbst auf der Waage (Einwaage bis Ausbeute), nicht das Wasser, das in die Maschine floss.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Extraktionsausbeute', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Extraktionsausbeute- und TDS-Rechner', path, description, [
+      'Extraktionsausbeute aus Einwaage, Getränkegewicht und TDS',
+      'Brühverhältnis',
+      'Urteil gegen den SCA Golden Cup Standard',
+      'Stärkeurteil für Filterkaffee-Verhältnisse',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Gib deine Einwaage, das Getränkegewicht und eine TDS-Messung von einem Refraktometer ein; Extraktionsausbeute,
+      Verhältnis und ein Urteil gegen den Golden Cup Standard aktualisieren sich beim Tippen.
+    </p>
+    <ArticleHero src={heroImage} alt="Kaffeebohnen auf einer digitalen Waage neben einem Messlöffel" />
+
+    <ExtractionYieldCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Extraktionsausbeute = (TDS% × Getränkegewicht) ÷ Einwaage. Der{' '}
+          <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> setzt einen gut extrahierten Brühvorgang
+          bei 18-22% Extraktionsausbeute an und, speziell für Filterkaffee, bei 1,15-1,35% TDS.
+        </p>
+      </div>
+
+      <h2>Warum TDS allein nicht die Extraktionsausbeute verrät</h2>
+      <p>
+        TDS (Total Dissolved Solids) misst die Konzentration: wie viel Kaffee in der Tasse gelöst ist, als
+        Prozentsatz der Flüssigkeit. Die Extraktionsausbeute misst etwas anderes: wie viel vom trockenen Kaffee,
+        mit dem du angefangen hast, in der Tasse landete, als Prozentsatz der Einwaage. Zwei Tassen können denselben
+        TDS teilen, aber sehr unterschiedliche Extraktionsausbeuten haben, weil die Ausbeute auch davon abhängt,
+        über wie viel Getränk diese Konzentration relativ zur Einwaage verteilt wurde. Ein kurzer, starker Shot
+        und ein langer, schwächerer können beim selben TDS landen, während sie völlig unterschiedlich aus dem
+        Kaffeesatz extrahieren.
+      </p>
+
+      <h2>Das Urteil lesen</h2>
+      <ul>
+        <li><strong>Unter 18% Extraktionsausbeute:</strong> unterextrahiert. Wasser bewegte sich zu schnell im Verhältnis zur Einwaage, typischerweise sauer, dünn oder salzig schmeckend. Feiner mahlen, die Einwaage erhöhen oder die Kontaktzeit verlängern.</li>
+        <li><strong>18-22% Extraktionsausbeute:</strong> innerhalb des Golden-Cup-Standard-Bereichs für gebrühten Kaffee.</li>
+        <li><strong>Über 22% Extraktionsausbeute:</strong> überextrahiert. Zu viel von den löslichen Stoffen des Kaffees hat sich gelöst, typischerweise bitter, trocken oder scharf schmeckend. Gröber mahlen, die Einwaage senken oder die Kontaktzeit verkürzen.</li>
+      </ul>
+      <p>
+        Unser Leitfaden <a href="/guides/dial-in-espresso/">zum Einstellen von Espresso (auf Englisch)</a> und die
+        Problembehebungsleitfäden für <a href="/guides/espresso-troubleshooting/">Espresso</a> und{' '}
+        <a href="/guides/pour-over-troubleshooting/">Handfilter (auf Englisch)</a> behandeln dieselben Unter-/
+        Überextraktions-Symptome ohne Refraktometer, falls keines zur Hand ist. Der{' '}
+        <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Wasser-Verhältnis-Rechner</a> berechnet Einwaage und
+        Ausbeute vor dem Brühen; dieses Werkzeug prüft das Ergebnis hinterher.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+      <Sources
+        items={[{
+          label: SOURCES.scaGoldenCup.label,
+          url: SOURCES.scaGoldenCup.url,
+          note: 'die in diesem Rechner verwendeten Golden-Cup-Standard-Werte von 18-22% Extraktionsausbeute und 1,15-1,35% TDS',
+        }]}
+        checked={CHECKED}
+      />
+    </div>
+  </div>
+</Base>

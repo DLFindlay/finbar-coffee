@@ -1,0 +1,121 @@
+---
+/**
+ * Spanish translation of /extraction-yield-calculator/ (docs/STRATEGY.md -> "Full-site
+ * translation"). SaveSetup/EmailCapture/RelatedLinks-style widgets are English-only and left out
+ * here, as in every prior batch. Sources.astro has no locale prop (its "Sources" heading and
+ * "Links checked" footer sentence stay English, per the precedent set in
+ * es/calculadora-de-peso-a-volumen-de-cafe.astro), but its item labels/notes are translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ExtractionYieldCalculator from '../../components/ExtractionYieldCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/extraction-yield-calculator-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/calculadora-rendimiento-extraccion/';
+const title = 'Calculadora de rendimiento de extracción y TDS';
+const description =
+  'Introduce la dosis, el peso de la bebida y una lectura de TDS de un refractómetro para obtener el rendimiento de extracción y la intensidad frente al Golden Cup Standard de la SCA.';
+const CHECKED = '2026-12-13';
+
+const faq = [
+  {
+    q: '¿Qué es el rendimiento de extracción?',
+    a: 'La parte de la dosis seca de café que terminó disuelta en tu taza, en peso. Se calcula como (TDS% × peso de la bebida) ÷ peso de la dosis, y es el número al que realmente se refiere el objetivo del 18-22% del Golden Cup Standard, no el tiempo de preparación.',
+  },
+  {
+    q: '¿Necesito un refractómetro para usar esto?',
+    a: 'Sí, para el campo de TDS. Un refractómetro (como un dispositivo VST o Atago) lee el porcentaje de sólidos disueltos en una muestra de café. Sin uno, aún puedes usar la cifra de rendimiento de extracción como comprobación aproximada si ya conoces tu TDS de una sesión de cata o de los propios datos de una cafetería, pero no hay forma fiable de estimar el TDS solo a ojo o por el sabor.',
+  },
+  {
+    q: '¿Por qué la calculadora no da un veredicto de intensidad para mis datos de espresso?',
+    a: 'El rango de intensidad del 1,15-1,35% de TDS es el objetivo del Golden Cup Standard para café filtrado, no para espresso, que es mucho más concentrado y con un ratio mucho más ajustado. La calculadora solo evalúa la intensidad contra ese rango cuando tu ratio se parece al de un café filtrado (1:8 o más suave); el espresso sigue recibiendo su propia lectura de rendimiento de extracción.',
+  },
+  {
+    q: 'Mi espresso mide un 20% de rendimiento de extracción pero sabe mal. ¿Qué pasa?',
+    a: 'El rendimiento de extracción es un promedio de todo el espresso o la preparación; no dice nada sobre lo uniforme que pasó el agua por los posos. La canalización puede dar una lectura promedio correctamente cronometrada y correctamente extraída que aun así sepa desigual, porque algunas partes de la pastilla estaban subextraídas y otras sobreextraídas al mismo tiempo. Revisa la distribución y el apisonado antes de asumir que la receta en sí está mal.',
+  },
+  {
+    q: '¿El peso de la bebida es lo mismo que el peso del agua?',
+    a: 'No. El peso de la bebida es el líquido que realmente terminó en la taza tras la preparación, que es menos que el agua que vertiste porque los posos usados retienen parte de ella. Para espresso, el peso de la bebida es el peso del propio espresso en la báscula (de la dosis al resultado), no el agua que entró en la máquina.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Rendimiento de extracción', path }]}
+  schema={[
+    webAppSchema('Calculadora de rendimiento de extracción y TDS de Finbar Coffee', path, description, [
+      'Rendimiento de extracción a partir de dosis, peso de bebida y TDS',
+      'Ratio de preparación',
+      'Veredicto frente al Golden Cup Standard de la SCA',
+      'Veredicto de intensidad para ratios de café filtrado',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Introduce tu dosis, el peso de la bebida y una lectura de TDS de un refractómetro; el rendimiento de
+      extracción, el ratio y un veredicto frente al Golden Cup Standard se actualizan mientras escribes.
+    </p>
+    <ArticleHero src={heroImage} alt="Granos de café pesados en una báscula digital junto a una cuchara medidora" />
+
+    <ExtractionYieldCalculator client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> rendimiento de extracción = (TDS% × peso de la bebida) ÷ peso de la
+          dosis. El <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> sitúa un café bien
+          extraído en un 18-22% de rendimiento de extracción y, para café filtrado específicamente, en 1,15-1,35%
+          de TDS.
+        </p>
+      </div>
+
+      <h2>Por qué el TDS por sí solo no indica el rendimiento de extracción</h2>
+      <p>
+        El TDS (Sólidos Disueltos Totales) mide la concentración: cuánto café está disuelto en la taza, como
+        porcentaje del líquido. El rendimiento de extracción mide algo distinto: cuánto del café seco con el que
+        empezaste terminó en la taza, como porcentaje de la dosis. Dos tazas pueden compartir el mismo TDS pero
+        rendimientos de extracción muy distintos, porque el rendimiento también depende de en cuánta bebida se
+        repartió esa concentración en relación con la dosis. Un espresso corto y fuerte y uno largo y más flojo
+        pueden llegar al mismo TDS mientras extraen de forma completamente distinta de los posos.
+      </p>
+
+      <h2>Cómo leer el veredicto</h2>
+      <ul>
+        <li><strong>Menos del 18% de rendimiento de extracción:</strong> subextraído. El agua pasó demasiado rápido en relación con la dosis, con un sabor típicamente ácido, fino o salado. Muele más fino, sube la dosis o alarga el tiempo de contacto.</li>
+        <li><strong>18-22% de rendimiento de extracción:</strong> dentro del rango del Golden Cup Standard para café filtrado.</li>
+        <li><strong>Más del 22% de rendimiento de extracción:</strong> sobreextraído. Se ha disuelto demasiado de los solubles del café, con un sabor típicamente amargo, seco o áspero. Muele más grueso, baja la dosis o acorta el tiempo de contacto.</li>
+      </ul>
+      <p>
+        Nuestra guía <a href="/guides/dial-in-espresso/">cómo ajustar el espresso (en inglés)</a> y las guías de
+        resolución de problemas de <a href="/guides/espresso-troubleshooting/">espresso</a> y{' '}
+        <a href="/guides/pour-over-troubleshooting/">filtro manual (en inglés)</a> cubren los mismos síntomas de
+        sub/sobreextracción sin necesitar un refractómetro, si no tienes uno a mano. La{' '}
+        <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de ratio de café</a> calcula la dosis y el
+        resultado antes de preparar; esta herramienta comprueba el resultado después.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+      <Sources
+        items={[{
+          label: SOURCES.scaGoldenCup.label,
+          url: SOURCES.scaGoldenCup.url,
+          note: 'las cifras del Golden Cup Standard del 18-22% de rendimiento de extracción y 1,15-1,35% de TDS usadas en esta calculadora',
+        }]}
+        checked={CHECKED}
+      />
+    </div>
+  </div>
+</Base>

@@ -2,13 +2,27 @@
   import { onMount } from 'svelte';
   import { readParams, writeParams, num } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { EXTRACTION_YIELD_STRINGS } from '../lib/i18n-strings';
 
-  const PRESETS = [
-    { label: 'Espresso · 1:2', dose: 18, bev: 36, tds: 9.5 },
-    { label: 'Pour-over · 1:16', dose: 20, bev: 320, tds: 1.3 },
-    { label: 'Batch drip · 1:17', dose: 55, bev: 935, tds: 1.25 },
-    { label: 'French press · 1:15', dose: 30, bev: 450, tds: 1.3 },
-  ];
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? EXTRACTION_YIELD_STRINGS[locale] : undefined);
+
+  const PRESETS = $derived(
+    t
+      ? [
+          { label: t.presets.espresso, dose: 18, bev: 36, tds: 9.5 },
+          { label: t.presets.pourOver, dose: 20, bev: 320, tds: 1.3 },
+          { label: t.presets.batchDrip, dose: 55, bev: 935, tds: 1.25 },
+          { label: t.presets.frenchPress, dose: 30, bev: 450, tds: 1.3 },
+        ]
+      : [
+          { label: 'Espresso · 1:2', dose: 18, bev: 36, tds: 9.5 },
+          { label: 'Pour-over · 1:16', dose: 20, bev: 320, tds: 1.3 },
+          { label: 'Batch drip · 1:17', dose: 55, bev: 935, tds: 1.25 },
+          { label: 'French press · 1:15', dose: 30, bev: 450, tds: 1.3 },
+        ],
+  );
 
   let doseG = $state(18);
   let bevG = $state(36);
@@ -31,16 +45,24 @@
     !looksLikeFilter ? null : tdsPct < 1.15 ? 'weak' : tdsPct > 1.35 ? 'strong' : 'ideal'
   );
 
-  const eyAdvice: Record<Band, string> = {
-    under: 'Under-extracted: grind finer, raise the dose, or extend contact time, then re-measure.',
-    ideal: 'Inside the Golden Cup Standard’s 18–22% extraction-yield range.',
-    over: 'Over-extracted: grind coarser, lower the dose, or shorten contact time, then re-measure.',
-  };
-  const tdsAdvice: Record<StrengthBand, string> = {
-    weak: 'Weaker than the Golden Cup Standard’s target strength for brewed coffee: use more coffee for the same water, or less water for the same coffee.',
-    ideal: 'Inside the Golden Cup Standard’s 1.15–1.35% TDS target strength for brewed coffee.',
-    strong: 'Stronger than the Golden Cup Standard’s target strength for brewed coffee: use less coffee, or more water.',
-  };
+  const eyAdvice: Record<Band, string> = $derived(
+    t
+      ? { under: t.eyAdviceUnder, ideal: t.eyAdviceIdeal, over: t.eyAdviceOver }
+      : {
+          under: 'Under-extracted: grind finer, raise the dose, or extend contact time, then re-measure.',
+          ideal: 'Inside the Golden Cup Standard’s 18–22% extraction-yield range.',
+          over: 'Over-extracted: grind coarser, lower the dose, or shorten contact time, then re-measure.',
+        },
+  );
+  const tdsAdvice: Record<StrengthBand, string> = $derived(
+    t
+      ? { weak: t.tdsAdviceWeak, ideal: t.tdsAdviceIdeal, strong: t.tdsAdviceStrong }
+      : {
+          weak: 'Weaker than the Golden Cup Standard’s target strength for brewed coffee: use more coffee for the same water, or less water for the same coffee.',
+          ideal: 'Inside the Golden Cup Standard’s 1.15–1.35% TDS target strength for brewed coffee.',
+          strong: 'Stronger than the Golden Cup Standard’s target strength for brewed coffee: use less coffee, or more water.',
+        },
+  );
 
   const logUse = debounce((field: string) => {
     track('extraction_yield_use', {
@@ -97,10 +119,10 @@
 
 <div class="calc card">
   <div class="calc__top">
-    <h2 class="calc__title">Work out your extraction</h2>
+    <h2 class="calc__title">{t?.title ?? 'Work out your extraction'}</h2>
   </div>
 
-  <div class="presets" role="group" aria-label="Recipe presets">
+  <div class="presets" role="group" aria-label={t?.presetsAriaLabel ?? 'Recipe presets'}>
     {#each PRESETS as p}
       <button type="button" class="pill" onclick={() => applyPreset(p)}>{p.label}</button>
     {/each}
@@ -108,21 +130,21 @@
 
   <div class="grid">
     <label class="field">
-      <span>Dose (dry coffee)</span>
+      <span>{t?.doseLabel ?? 'Dose (dry coffee)'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step="0.1" value={doseG} oninput={setDose} />
         <em>g</em>
       </div>
     </label>
     <label class="field">
-      <span>Beverage weight (liquid out)</span>
+      <span>{t?.bevLabel ?? 'Beverage weight (liquid out)'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step="0.1" value={bevG} oninput={setBev} />
         <em>g</em>
       </div>
     </label>
     <label class="field">
-      <span>TDS from a refractometer</span>
+      <span>{t?.tdsLabel ?? 'TDS from a refractometer'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" max="20" step="0.01" value={tdsPct} oninput={setTds} />
         <em>%</em>
@@ -132,20 +154,32 @@
 
   <dl class="out" aria-live="polite">
     <div class="hl">
-      <dt>Extraction yield</dt>
+      <dt>{t?.outExtractionYield ?? 'Extraction yield'}</dt>
       <dd>{round(eyPct, 1)}%</dd>
-      <dd class="sub">{eyBand === 'ideal' ? 'in range' : eyBand === 'under' ? 'under-extracted' : 'over-extracted'}</dd>
+      <dd class="sub">
+        {eyBand === 'ideal'
+          ? (t?.outInRange ?? 'in range')
+          : eyBand === 'under'
+            ? (t?.outUnder ?? 'under-extracted')
+            : (t?.outOver ?? 'over-extracted')}
+      </dd>
     </div>
     <div>
-      <dt>Ratio</dt>
+      <dt>{t?.outRatio ?? 'Ratio'}</dt>
       <dd>1:{round(ratio, 1)}</dd>
-      <dd class="sub">dose to beverage out</dd>
+      <dd class="sub">{t?.outRatioSub ?? 'dose to beverage out'}</dd>
     </div>
     {#if tdsBand}
       <div>
-        <dt>Strength</dt>
+        <dt>{t?.outStrength ?? 'Strength'}</dt>
         <dd>{round(tdsPct, 2)}% TDS</dd>
-        <dd class="sub">{tdsBand === 'ideal' ? 'in range' : tdsBand === 'weak' ? 'weak' : 'strong'}</dd>
+        <dd class="sub">
+          {tdsBand === 'ideal'
+            ? (t?.outStrengthInRange ?? 'in range')
+            : tdsBand === 'weak'
+              ? (t?.outStrengthWeak ?? 'weak')
+              : (t?.outStrengthStrong ?? 'strong')}
+        </dd>
       </div>
     {/if}
   </dl>
@@ -156,10 +190,11 @@
   {/if}
 
   <p class="small muted foot">
-    Extraction yield = (TDS% × beverage weight) ÷ dose weight. The 18–22% extraction-yield and
+    {t?.footer ??
+      `Extraction yield = (TDS% × beverage weight) ÷ dose weight. The 18–22% extraction-yield and
     1.15–1.35% TDS bands are the SCA’s Golden Cup Standard for brewed (filter) coffee; espresso runs
     far more concentrated, so strength is only graded against that band when the ratio looks like
-    filter coffee (1:8 or leaner). Runs entirely in your browser.
+    filter coffee (1:8 or leaner). Runs entirely in your browser.`}
   </p>
 </div>
 
