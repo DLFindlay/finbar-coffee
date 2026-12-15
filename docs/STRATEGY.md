@@ -4637,35 +4637,70 @@ new convention. No design or grammar issues this batch; wrote `eyAdvice`/`tdsAdv
 shape of bug, if not this exact one, in earlier batches) rather than as plain `const Record<Band,
 string>` literals, which would not have reacted to a locale change.
 
-**Running total:** 10 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+**Batch 10 (shipped, commit `8f5a14a`):** Localized `EspressoTroubleshooter.svelte` (the symptom
+picker) and shipped `/espresso-troubleshooter/` as es/de/fr. Unlike earlier batches, this
+component's content lives mostly in a separate data file (`espresso-symptoms.ts`, 7 symptom
+entries), not in the component itself, and that data file is shared with the not-yet-translated
+`/guides/espresso-troubleshooting/` guide — so it couldn't just get a `t?.field` treatment inline.
+Followed the per-id-keyed-override pattern already established by `i18n-caffeine.ts`
+(`CAFFEINE_DRINK_I18N`): a new `i18n-espresso-symptoms.ts` with
+`ESPRESSO_SYMPTOM_I18N: Record<Locale, Record<string, EspressoSymptomText>>`, where a symptom id
+missing from a locale's map falls back to the English string from `espresso-symptoms.ts` itself —
+so the shared data file was left completely unmodified and the English guide it also feeds is
+unaffected. The component gained a `localized(symptom)` helper that merges the override onto the
+base symptom object (analogous to `RatioCalculator.svelte`'s existing merge pattern), used both for
+the picker list's labels and for the result view. UI chrome (picker title, "Not an extraction
+problem"/"Likely cause", "Try this:", reset button) got its own small `EspressoTroubleshooterStrings`
+table in `i18n-strings.ts`, the usual `locale?: Locale` prop + `t = $derived(...)` pattern.
+
+**Sitewide fix caught by this batch's own visual spot-check, not specific to this page:**
+screenshotting the new Spanish page showed an English floating pill reading "Try the ratio
+calculator" overlapping the result card. Traced it to `FloatingCta.astro`, a persistent
+bottom-left "Try the ratio calculator" shortcut that `Base.astro` renders on every page where
+`meta?.section !== 'tool'` — which includes every translated page shipped in batches 1 through 9
+too, since none of them set that meta flag either. It had no `locale` prop at all: fully
+hardcoded English link text, aria-label, and an English-only href. Rather than carry this gap
+forward into an 11th batch, fixed it immediately: gave `FloatingCta.astro` a `locale` prop, a
+small inline strings table (3 locales × label/hide-aria-label), and a locale-aware href via the
+existing `translationsFor('/coffee-ratio-calculator/')`. Wired it through from `Base.astro`
+(`<FloatingCta locale={locale} />`); `Article.astro` already forwarded `locale` to `Base`, so
+every page using either layout picks this up automatically, including every already-shipped
+translated page from batches 1-9, with no per-page changes needed. Re-ran the full check suite
+and re-screenshotted all three new pages to confirm the pill now reads correctly in each locale
+("Prueba la calculadora de ratio" / "Probiere den Verhältnisrechner" / "Essayez le calculateur de
+ratio").
+
+**Lesson carried forward, reinforced by this batch:** a shared-chrome component with no `locale`
+prop can silently leak English onto every translated page site-wide, not just the one being
+worked on — the grep-for-every-usage habit from batch 9 catches a shared *calculator* component,
+but `FloatingCta` is chrome injected by the layout itself, which a page-level grep wouldn't
+surface. Worth a quick mental checklist on every future batch: besides the component actually
+being localized, is there sitewide chrome (floating CTAs, cookie banners, a future exit-intent
+popup, etc.) that assumes English and was never caught because no one looked at a mobile
+screenshot with it visible on screen.
+
+**Running total:** 11 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
 `CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
 `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
-`ExtractionYieldCalculator`, plus the shared `UnitToggle`; `GrindConverter` and `GrindSpectrum`
-localized alongside `GrindChart`); 9 of 97 remaining hand-authored English pages translated this way
-(cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution, caffeine-calculator,
-caffeine-curfew-calculator, caffeine-half-life-calculator, grind-size-chart,
-extraction-yield-calculator). Remaining calculator components still fully English-hardcoded and
-still to localize: `BrewTimer`, `BurrFinder`, `CoffeeGiftFinder`, `DescaleGenerator`,
-`EspressoTroubleshooter`, `GrinderFilter`, `GrinderQuiz`, `RecipeTimer`, plus the always-English
-utility components `EmailCapture`, `SaveSetup`, `SubmitForm` (these three are cross-page widgets
-intentionally omitted from every translated page so far, not calculators — leave them as the
-standing exclusion unless a future session decides to localize them too).
-
-**Lesson carried forward:** every batch that touches a shared component should grep for every
-other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
-done, since a shared-component fix can silently affect pages shipped in an earlier batch. Also:
-every new `.calc { display: grid; ...}` rule should get `grid-template-columns: minmax(0, 1fr)`
-by default going forward, not just as a reactive fix — it's cheap insurance against the same
-mobile-overflow class of bug recurring in every future calculator component. New this batch: when
-a shared non-calculator component (a diagram wrapper, a card, anything reused across guides) gets
-its first locale prop, check whether it's used by future translated pages too, not just the one
-triggering the change — `DiagramFigure` will now serve every translated page with a diagram, not
-just this one.
+`ExtractionYieldCalculator`, `EspressoTroubleshooter`, plus the shared `UnitToggle`;
+`GrindConverter` and `GrindSpectrum` localized alongside `GrindChart`); 10 of 97 remaining
+hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
+moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator,
+caffeine-half-life-calculator, grind-size-chart, extraction-yield-calculator,
+espresso-troubleshooter). Remaining calculator components still fully English-hardcoded and still
+to localize: `BrewTimer`, `BurrFinder`, `CoffeeGiftFinder`, `DescaleGenerator`, `GrinderFilter`,
+`GrinderQuiz`, `RecipeTimer`, plus the always-English utility components `EmailCapture`,
+`SaveSetup`, `SubmitForm` (these three are cross-page widgets intentionally omitted from every
+translated page so far, not calculators — leave them as the standing exclusion unless a future
+session decides to localize them too). `BrewTimer` and `RecipeTimer` both depend on untranslated
+`/recipes/` page content (creator names, video/guide titles, recipe step text) and likely need
+either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization — probably
+worth bundling with a future `/recipes/` translation push rather than tackling alone.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8 and again after batch 9: still `skipped` ("Skipped due to account credit usage exceeded")
-on all 5 most recent deploys both times.
+batch 8, again after batch 9, and again after batch 10: still `skipped` ("Skipped due to account
+credit usage exceeded") on all 5 most recent deploys every time.
