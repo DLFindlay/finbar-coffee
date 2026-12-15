@@ -1,0 +1,143 @@
+---
+/**
+ * German translation of /guides/pour-over-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 20). Hardcoded symptom table (not shared ESPRESSO_SYMPTOMS-style data), so
+ * no new i18n override table needed; uses the existing BREW_METHOD_I18N table for the pour-over
+ * method's localized name/grindLabel in the filter-type FAQ answer. All three outbound guide
+ * links (dial-in-espresso, coffee-ratio-calculator, coffee-extraction-terms) are already
+ * translated, so this page needs no "(auf Englisch)" fallback labels at all.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
+
+const path = '/de/pour-over-fehlerbehebung/';
+const title = 'Pour-over-Fehlerbehebung: sauer, bitter, langsamer Durchlauf und Channeling';
+const description =
+  'Symptombasierte Pour-over-Lösungen, gestützt auf den Golden Cup Standard, die Extraktionsausbeute und Channeling: was vor dem Ändern des Mahlgrads zu prüfen ist.';
+
+const pourOver = METHOD_BY_ID['pour-over'];
+const pourOverName = BREW_METHOD_I18N.de['pour-over']?.name ?? pourOver.name;
+const pourOverGrindLabel = BREW_METHOD_I18N.de['pour-over']?.grindLabel ?? pourOver.grindLabel;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const dialInPath = translationsFor('/guides/dial-in-espresso/').de ?? '/guides/dial-in-espresso/';
+const ratioPath = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').de ?? '/guides/coffee-extraction-terms/';
+
+const rows = [
+  {
+    symptom: 'Sauer, dünn, schmeckt wässrig',
+    cause: 'Unterextraktion: Mahlgrad zu grob, Wasser zu kalt, oder Durchlauf zu schnell beendet',
+    fix: 'In kleinen Schritten feiner mahlen und neu aufbrühen; prüfen, ob die Wassertemperatur im Bereich liegt',
+  },
+  {
+    symptom: 'Bitter, hart, trockener Nachgeschmack',
+    cause: 'Überextraktion: Mahlgrad zu fein, Wasser zu heiß, oder Durchlauf zu lang',
+    fix: 'In kleinen Schritten gröber mahlen und neu aufbrühen; prüfen, dass das Wasser nicht zu heiß ist',
+  },
+  {
+    symptom: 'Durchlauf viel schneller als sonst bei gleichem Mahlgrad',
+    cause: 'Kaffeebett beim Aufgießen gestört, oder Mahlgrad gröber abgedriftet (Mahlscheibenproblem, uneinheitliche Bohne)',
+    fix: 'Sanfter und zentrierter aufgießen; prüfen, ob sich die Mahlgradeinstellung verschoben hat',
+  },
+  {
+    symptom: 'Durchlauf stockt oder dauert viel länger als sonst',
+    cause: 'Zu viele Feinanteile verstopfen das Kaffeebett, oder Mahlgrad feiner abgedriftet',
+    fix: 'Mahlgradeinstellung prüfen; eine gröbere Einstellung erwägen, wenn sichtbar viele Feinanteile vorhanden sind',
+  },
+  {
+    symptom: 'Ungleichmäßige Farbe im Kaffeebett nach dem Brühen, oder ein sichtbarer Krater/Loch',
+    cause: 'Channeling: Das Wasser hat sich einen einfachen Weg durch das Kaffeebett gesucht, statt gleichmäßig zu fließen',
+    fix: 'Langsamer und bewusster in Kreisen aufgießen; trockene Klumpen vor dem Brühen auflösen',
+  },
+  {
+    symptom: 'Uneinheitliche Ergebnisse von Tasse zu Tasse bei gleichem Rezept',
+    cause: 'Aufgusstechnik oder Bettvorbereitung variiert, nicht das Rezept selbst',
+    fix: 'Aufgussmuster und -geschwindigkeit standardisieren, bevor erneut Mahlgrad oder Verhältnis geändert werden',
+  },
+];
+
+const faq = [
+  {
+    q: 'Mein Pour-over schmeckt sauer. Was sollte ich zuerst ändern?',
+    a: 'Feiner mahlen, einen Schritt nach dem anderen, Verhältnis und Wassertemperatur gleich halten, dann neu aufbrühen und probieren. Eine saure, dünne Tasse mit einem auffällig schnell beendeten Durchlauf ist das klassische Zeichen für Unterextraktion durch einen zu groben Mahlgrad.',
+  },
+  {
+    q: 'Mein Pour-over schmeckt bitter. Was sollte ich zuerst ändern?',
+    a: 'Gröber mahlen. Eine bittere, harte oder trockene Tasse, besonders zusammen mit einem langen oder stockenden Durchlauf, deutet auf Überextraktion durch einen zu feinen Mahlgrad hin. Das ist die entgegengesetzte Richtung zu einer sauren Tasse.',
+  },
+  {
+    q: 'Was ist Channeling, und woran erkenne ich es?',
+    a: extractionLive
+      ? `Channeling bedeutet, dass sich das Wasser ungleichmäßig durch das Kaffeebett bewegt, statt es gleichmäßig zu durchströmen, sodass manche Teile des Betts überextrahiert werden, während andere unterextrahiert bleiben. Die vollständige Definition steht in unserem Leitfaden zu Brüh- und Extraktionsbegriffen. Ein sichtbarer Krater oder ein Loch im verbrauchten Kaffeemehl nach dem Brühen, oder eine Tasse, die gleichzeitig sauer und bitter schmeckt, sind häufige Anzeichen.`
+      : 'Channeling bedeutet, dass sich das Wasser ungleichmäßig durch das Kaffeebett bewegt, statt es gleichmäßig zu durchströmen, sodass manche Teile des Betts überextrahiert werden, während andere unterextrahiert bleiben. Ein sichtbarer Krater oder ein Loch im verbrauchten Kaffeemehl nach dem Brühen, oder eine Tasse, die gleichzeitig sauer und bitter schmeckt, sind häufige Anzeichen.',
+  },
+  {
+    q: 'Sollte ich bei einem schlecht schmeckenden Pour-over zuerst den Mahlgrad oder das Verhältnis ändern?',
+    a: 'Eine Variable nach der anderen ändern, und der Mahlgrad ist meist der erste Hebel, zu dem man greift, da Verhältnis und Dosierung das Ziel festlegen, statt die Extraktion direkt zu steuern. Wenn Mahlgradanpassungen allein es über ein paar Aufgüsse hinweg nicht beheben, als Nächstes die Aufgusstechnik und die Bettvorbereitung betrachten.',
+  },
+  {
+    q: 'Ändert die Filterart (Papier vs. Metall) diese Lösungen?',
+    a: `Ein Papierfilter entfernt mehr Öle und Feinanteile als ein Metallfilter, was einen etwas anderen Ausgangspunkt bedeuten kann, aber die gleiche sauer/bitter- und schnell/langsam-Diagnoselogik gilt in beiden Fällen. Die Extraktionsausbeute bestimmt weiterhin den Geschmack. Unser Zielmahlgrad ${pourOverGrindLabel.toLowerCase()} für ${pourOverName.toLowerCase()} (etwa ${pourOver.micron.min}–${pourOver.micron.max} Mikrometer) ist ein Ausgangspunkt unabhängig von der Filterart, von dem aus angepasst wird.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticPourOver}
+  eyebrow="Fehlerbehebung"
+  author="caitriona"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Pour-over-Fehlerbehebung', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Wasser wird über ein Kaffeemehlbett in einem Filterhalter gegossen, eine typische Pour-over-Fehlerbehebungsszene" />
+  <p>
+    Pour-over bietet mehr Stellschrauben, die schiefgehen können, als Ganzimmersion-Methoden
+    (Aufgussgeschwindigkeit, -muster und Bettvorbereitung zusätzlich zu Mahlgrad, Verhältnis und
+    Temperatur), aber die meisten Probleme reduzieren sich trotzdem auf dieselben zwei Fragen: Ist
+    der Aufguss unter- oder überextrahiert, und bewegt sich das Wasser gleichmäßig oder ungleichmäßig
+    durch das Bett.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Wahrscheinliche Ursache</th><th scope="col">Was zu versuchen ist</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Der Reihe nach durcharbeiten</h2>
+  <ol>
+    <li>Probieren und einordnen: sauer/dünn, bitter/hart, oder etwas anderes (trüb, flach, von Tasse zu Tasse uneinheitlich).</li>
+    <li>Durchlaufzeit mit der üblichen vergleichen. Auffällig schneller deutet auf Unterextraktion hin, langsamer auf Überextraktion oder Verstopfung.</li>
+    <li>Mahlgrad einen Schritt nach dem anderen in die angezeigte Richtung anpassen, Dosierung, Verhältnis und Wassertemperatur dabei konstant halten.</li>
+    <li>Wenn Mahlgradanpassungen allein es nicht beheben, vor einer Änderung des Verhältnisses die Aufgusstechnik betrachten (Geschwindigkeit, Muster und ob das Bett eben blieb).</li>
+  </ol>
+
+  <p>
+    Ein einzelnes Symptom kann mehr als eine Ursache haben, also eine Variable ändern, neu aufbrühen
+    und probieren, bevor eine zweite geändert wird. Siehe{' '}
+    <a href={dialInPath}>wie man Espresso einstellt</a> für den entsprechenden Prozess an einer
+    Espressomaschine,{' '}
+    {ratioLive && <>den <a href={ratioPath}>Kaffee-Wasser-Verhältnis-Rechner</a> zur Berechnung von Dosierung und Ausbeute,</>}{' '}
+    und unseren Leitfaden zu{' '}
+    <a href={extractionTermsPath}>Brüh- und Extraktionsbegriffen</a>, der den{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a> behandelt, für mehr Tiefe
+    dazu, was Extraktionsausbeute und Channeling bedeuten.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+</Article>

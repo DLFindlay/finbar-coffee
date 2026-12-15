@@ -11,9 +11,11 @@ import ToolMeta from '../../components/ToolMeta.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
 
 const cb = METHOD_BY_ID['cold-brew'];
+const cbGrindLabel = BREW_METHOD_I18N.de['cold-brew']?.grindLabel ?? cb.grindLabel;
 const path = '/de/cold-brew-konzentrat-verduennungsrechner/';
 const title = 'Cold-Brew-Konzentrat-Verdünnungsrechner';
 const description =
@@ -97,7 +99,7 @@ const faq = [
         Dieses Werkzeug geht von einem fertigen Konzentrat aus. Um zu berechnen, wie viel Kaffee und Wasser du
         zum Aufgießen brauchst, nutze die Cold-Brew-Einstellung des Verhältnis-Rechners: Unser Standard ist
         1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} ist der übliche Bereich), {cb.time} ziehen lassen,
-        mit einem {cb.grindLabel.toLowerCase()}en Mahlgrad. Die Mahlgrad-Tabelle zeigt, wo das auf deiner Mühle
+        mit einem {cbGrindLabel.toLowerCase()}en Mahlgrad. Die Mahlgrad-Tabelle zeigt, wo das auf deiner Mühle
         liegt.
       </p>
 

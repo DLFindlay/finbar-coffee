@@ -145,6 +145,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/statik-im-kaffeemehl/',
     fr: '/fr/electricite-statique-mouture/',
   },
+  '/guides/pour-over-troubleshooting/': {
+    es: '/es/resolucion-de-problemas-pour-over/',
+    de: '/de/pour-over-fehlerbehebung/',
+    fr: '/fr/depannage-pour-over/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

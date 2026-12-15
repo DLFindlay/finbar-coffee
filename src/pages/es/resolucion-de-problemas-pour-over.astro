@@ -1,0 +1,142 @@
+---
+/**
+ * Spanish translation of /guides/pour-over-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 20). Hardcoded symptom table (not shared ESPRESSO_SYMPTOMS-style data), so
+ * no new i18n override table needed; uses the existing BREW_METHOD_I18N table for the pour-over
+ * method's localized name/grindLabel in the filter-type FAQ answer. All three outbound guide
+ * links (dial-in-espresso, coffee-ratio-calculator, coffee-extraction-terms) are already
+ * translated, so this page needs no "(en inglés)" fallback labels at all.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
+
+const path = '/es/resolucion-de-problemas-pour-over/';
+const title = 'Solución de problemas de pour-over: ácido, amargo, extracción lenta y canalizado';
+const description =
+  'Soluciones de pour-over según el síntoma, basadas en el Golden Cup Standard, el rendimiento de extracción y el canalizado: qué revisar antes de cambiar la molienda.';
+
+const pourOver = METHOD_BY_ID['pour-over'];
+const pourOverName = BREW_METHOD_I18N.es['pour-over']?.name ?? pourOver.name;
+const pourOverGrindLabel = BREW_METHOD_I18N.es['pour-over']?.grindLabel ?? pourOver.grindLabel;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const dialInPath = translationsFor('/guides/dial-in-espresso/').es ?? '/guides/dial-in-espresso/';
+const ratioPath = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').es ?? '/guides/coffee-extraction-terms/';
+
+const rows = [
+  {
+    symptom: 'Ácido, fino, sabe aguado',
+    cause: 'Subextracción: molienda demasiado gruesa, agua demasiado fría, o extracción terminada demasiado rápido',
+    fix: 'Muele más fino en pasos pequeños y vuelve a extraer; comprueba que la temperatura del agua esté en rango',
+  },
+  {
+    symptom: 'Amargo, áspero, regusto seco',
+    cause: 'Sobreextracción: molienda demasiado fina, agua demasiado caliente, o extracción demasiado larga',
+    fix: 'Muele más grueso en pasos pequeños y vuelve a extraer; confirma que el agua no esté demasiado caliente',
+  },
+  {
+    symptom: 'Extracción mucho más rápida de lo habitual con la misma molienda',
+    cause: 'Lecho alterado a mitad de vertido, o molienda que se ha vuelto más gruesa (problema de muelas, grano inconsistente)',
+    fix: 'Vierte con más suavidad y de forma más centrada; comprueba que el ajuste de molienda no se haya movido',
+  },
+  {
+    symptom: 'La extracción se atasca o tarda mucho más de lo habitual',
+    cause: 'Demasiados finos obstruyendo el lecho, o molienda que se ha vuelto más fina',
+    fix: 'Revisa el ajuste de molienda; considera un ajuste más grueso si los finos son visiblemente altos',
+  },
+  {
+    symptom: 'Color desigual en el lecho tras la extracción, o un cráter/agujero visible',
+    cause: 'Canalizado: el agua ha encontrado un camino fácil a través del lecho en vez de fluir de forma uniforme',
+    fix: 'Vierte en círculos más lentos y deliberados; deshaz cualquier grumo seco antes de extraer',
+  },
+  {
+    symptom: 'Resultados inconsistentes de taza a taza con la misma receta',
+    cause: 'La técnica de vertido o la preparación del lecho varían, no la receta en sí',
+    fix: 'Estandariza el patrón y el ritmo de vertido antes de volver a cambiar la molienda o la proporción',
+  },
+];
+
+const faq = [
+  {
+    q: 'Mi pour-over sabe ácido. ¿Qué es lo primero que debo cambiar?',
+    a: 'Muele más fino, un paso cada vez, manteniendo la proporción y la temperatura del agua iguales, y vuelve a extraer y probar. Una taza ácida y fina con una extracción notablemente rápida es la señal clásica de subextracción por una molienda demasiado gruesa.',
+  },
+  {
+    q: 'Mi pour-over sabe amargo. ¿Qué es lo primero que debo cambiar?',
+    a: 'Muele más grueso. Una taza amarga, áspera o seca, sobre todo junto con una extracción larga o atascada, apunta a sobreextracción por una molienda demasiado fina. Es la dirección opuesta a una taza ácida.',
+  },
+  {
+    q: '¿Qué es el canalizado, y cómo sé si ha ocurrido?',
+    a: extractionLive
+      ? `Canalizado es cuando el agua se mueve de forma desigual a través del lecho de café en vez de fluir uniformemente, así que algunas partes del lecho terminan sobreextraídas mientras otras quedan subextraídas. Consulta nuestra guía de términos de preparación y extracción para la definición completa. Un cráter o agujero visible en los posos usados tras la extracción, o una taza que sabe ácida y amarga a la vez, son señales habituales.`
+      : 'Canalizado es cuando el agua se mueve de forma desigual a través del lecho de café en vez de fluir uniformemente, así que algunas partes del lecho terminan sobreextraídas mientras otras quedan subextraídas. Un cráter o agujero visible en los posos usados tras la extracción, o una taza que sabe ácida y amarga a la vez, son señales habituales.',
+  },
+  {
+    q: '¿Debo cambiar la molienda o la proporción primero cuando un pour-over sabe mal?',
+    a: 'Cambia una variable cada vez, y la molienda suele ser la primera palanca a la que recurrir, ya que la proporción y la dosis fijan el objetivo en vez de controlar la extracción directamente. Si los ajustes de molienda por sí solos no lo arreglan en un par de extracciones, mira después la técnica de vertido y la preparación del lecho.',
+  },
+  {
+    q: '¿El tipo de filtro (papel frente a metal) cambia estas soluciones?',
+    a: `Un filtro de papel elimina más aceites y finos que uno metálico, lo que puede suponer un punto de partida ligeramente distinto, pero la misma lógica de diagnóstico ácido/amargo y rápido/lento se aplica en ambos casos. El rendimiento de extracción sigue siendo lo que determina el sabor. Nuestro objetivo de molienda ${pourOverGrindLabel.toLowerCase()} para ${pourOverName.toLowerCase()} (aproximadamente ${pourOver.micron.min}–${pourOver.micron.max} micras) es un punto de partida sea cual sea el tipo de filtro, para ajustar a partir de ahí.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticPourOver}
+  eyebrow="Solución de problemas"
+  author="caitriona"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Solución de problemas de pour-over', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Agua vertida sobre un lecho de café molido en un dripper, una escena habitual de solución de problemas de pour-over" />
+  <p>
+    El pour-over te da más variables que pueden fallar que la inmersión total (ritmo de vertido,
+    patrón y preparación del lecho, además de molienda, proporción y temperatura), pero la mayoría
+    de los problemas se reducen a las mismas dos preguntas: ¿la extracción está sub o
+    sobreextraída?, y ¿el agua se mueve a través del lecho de forma uniforme o no?
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Síntoma</th><th scope="col">Causa probable</th><th scope="col">Qué probar</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Resuélvelo en orden</h2>
+  <ol>
+    <li>Prueba y clasifica: ácido/fino, amargo/áspero, u otra cosa (turbio, plano, inconsistente de taza a taza).</li>
+    <li>Compara el tiempo de extracción con el habitual. Notablemente más rápido apunta a subextracción, más lento a sobreextracción u obstrucción.</li>
+    <li>Ajusta la molienda un paso cada vez en la dirección indicada, manteniendo fijas la dosis, la proporción y la temperatura del agua.</li>
+    <li>Si los ajustes de molienda por sí solos no lo arreglan, mira la técnica de vertido (ritmo, patrón y si el lecho se mantuvo nivelado) antes de cambiar la proporción.</li>
+  </ol>
+
+  <p>
+    Un mismo síntoma puede tener más de una causa, así que cambia una variable, vuelve a extraer y
+    prueba antes de cambiar una segunda. Consulta{' '}
+    <a href={dialInPath}>cómo ajustar el espresso</a> para el proceso equivalente en una máquina
+    de espresso,{' '}
+    {ratioLive && <>la <a href={ratioPath}>calculadora de ratio de café</a> para calcular dosis y rendimiento,</>}{' '}
+    y nuestra guía de{' '}
+    <a href={extractionTermsPath}>términos de preparación y extracción</a>, que cubre el{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a>, para profundizar en qué
+    significan el rendimiento de extracción y el canalizado.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+</Article>

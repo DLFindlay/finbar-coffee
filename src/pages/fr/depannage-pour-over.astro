@@ -1,0 +1,143 @@
+---
+/**
+ * French translation of /guides/pour-over-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 20). Hardcoded symptom table (not shared ESPRESSO_SYMPTOMS-style data), so
+ * no new i18n override table needed; uses the existing BREW_METHOD_I18N table for the pour-over
+ * method's localized name/grindLabel in the filter-type FAQ answer. All three outbound guide
+ * links (dial-in-espresso, coffee-ratio-calculator, coffee-extraction-terms) are already
+ * translated, so this page needs no "(en anglais)" fallback labels at all.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/pour-over-troubleshooting-hero.jpg';
+
+const path = '/fr/depannage-pour-over/';
+const title = 'Dépannage du filtre manuel : acide, amer, écoulement lent et chenaux';
+const description =
+  "Solutions de dépannage pour le filtre manuel selon le symptôme, fondées sur le Golden Cup Standard, le rendement d'extraction et les chenaux : quoi vérifier avant de changer la mouture.";
+
+const pourOver = METHOD_BY_ID['pour-over'];
+const pourOverName = BREW_METHOD_I18N.fr['pour-over']?.name ?? pourOver.name;
+const pourOverGrindLabel = BREW_METHOD_I18N.fr['pour-over']?.grindLabel ?? pourOver.grindLabel;
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const dialInPath = translationsFor('/guides/dial-in-espresso/').fr ?? '/guides/dial-in-espresso/';
+const ratioPath = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').fr ?? '/guides/coffee-extraction-terms/';
+
+const rows = [
+  {
+    symptom: 'Acide, fin, goût aqueux',
+    cause: "Sous-extraction : mouture trop grossière, eau trop froide, ou écoulement terminé trop vite",
+    fix: "Moudre plus fin par petits paliers et refaire une infusion ; vérifier que la température de l'eau est dans la plage",
+  },
+  {
+    symptom: 'Amer, âpre, arrière-goût sec',
+    cause: 'Sur-extraction : mouture trop fine, eau trop chaude, ou écoulement trop long',
+    fix: "Moudre plus grossier par petits paliers et refaire une infusion ; confirmer que l'eau n'est pas trop chaude",
+  },
+  {
+    symptom: "Écoulement bien plus rapide que d'habitude avec la même mouture",
+    cause: "Lit perturbé en cours de versement, ou mouture dérivée plus grossière (problème de meules, grain inconsistant)",
+    fix: 'Verser plus doucement et de façon plus centrée ; vérifier que le réglage de mouture n’a pas bougé',
+  },
+  {
+    symptom: "L'écoulement stagne ou prend bien plus de temps que d'habitude",
+    cause: 'Trop de fines qui colmatent le lit, ou mouture dérivée plus fine',
+    fix: 'Vérifier le réglage de mouture ; envisager un réglage plus grossier si les fines sont visiblement nombreuses',
+  },
+  {
+    symptom: "Couleur inégale dans le lit après l'infusion, ou cratère/trou visible",
+    cause: "Chenaux : l'eau a trouvé un chemin facile à travers le lit au lieu de s'écouler de façon uniforme",
+    fix: 'Verser en cercles plus lents et plus délibérés ; défaire tout grumeau sec avant l’infusion',
+  },
+  {
+    symptom: 'Résultats incohérents tasse après tasse avec la même recette',
+    cause: 'La technique de versement ou la préparation du lit varient, pas la recette elle-même',
+    fix: 'Standardiser le motif et le rythme de versement avant de changer à nouveau la mouture ou le ratio',
+  },
+];
+
+const faq = [
+  {
+    q: 'Mon filtre manuel a un goût acide. Que changer en premier ?',
+    a: "Moudre plus fin, un palier à la fois, en gardant le ratio et la température de l'eau identiques, puis refaire une infusion et goûter. Une tasse acide et fine avec un écoulement terminé nettement vite est le signe classique d'une sous-extraction due à une mouture trop grossière.",
+  },
+  {
+    q: 'Mon filtre manuel a un goût amer. Que changer en premier ?',
+    a: "Moudre plus grossier. Une tasse amère, âpre ou sèche, surtout associée à un écoulement long ou qui stagne, indique une sur-extraction due à une mouture trop fine. C'est la direction opposée d'une tasse acide.",
+  },
+  {
+    q: "Qu'est-ce que le phénomène de chenaux, et comment savoir qu'il s'est produit ?",
+    a: extractionLive
+      ? "Les chenaux désignent de l'eau qui se déplace de façon inégale à travers le lit de café au lieu de s'écouler uniformément, de sorte que certaines parties du lit sont sur-extraites pendant que d'autres restent sous-extraites. Consultez notre guide des termes de préparation et d'extraction pour la définition complète. Un cratère ou un trou visible dans la mouture usée après l'infusion, ou une tasse qui a un goût à la fois acide et amer, en sont des signes courants."
+      : "Les chenaux désignent de l'eau qui se déplace de façon inégale à travers le lit de café au lieu de s'écouler uniformément, de sorte que certaines parties du lit sont sur-extraites pendant que d'autres restent sous-extraites. Un cratère ou un trou visible dans la mouture usée après l'infusion, ou une tasse qui a un goût à la fois acide et amer, en sont des signes courants.",
+  },
+  {
+    q: "Faut-il changer la mouture ou le ratio en premier quand un filtre manuel a un goût qui ne va pas ?",
+    a: "Changer une variable à la fois, et la mouture est généralement le premier levier à actionner, puisque le ratio et la dose fixent l'objectif plutôt que de contrôler directement l'extraction. Si les ajustements de mouture seuls ne corrigent pas le problème sur quelques infusions, examiner ensuite la technique de versement et la préparation du lit.",
+  },
+  {
+    q: 'Le type de filtre (papier ou métal) change-t-il ces solutions ?',
+    a: `Un filtre papier retient plus d'huiles et de fines qu'un filtre métallique, ce qui peut donner un point de départ légèrement différent, mais la même logique de diagnostic acide/amer et rapide/lent s'applique dans les deux cas. Le rendement d'extraction reste ce qui détermine le goût. Notre mouture cible ${pourOverGrindLabel.toLowerCase()} pour ${pourOverName.toLowerCase()} (environ ${pourOver.micron.min}–${pourOver.micron.max} microns) est un point de départ quel que soit le type de filtre, à ajuster ensuite.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.diagnosticPourOver}
+  eyebrow="Dépannage"
+  author="caitriona"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Dépannage du filtre manuel', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Eau versée sur un lit de café moulu dans un porte-filtre, une scène courante de dépannage du filtre manuel" />
+  <p>
+    Le filtre manuel offre plus de variables susceptibles de mal tourner que les méthodes par
+    immersion totale (rythme, motif de versement et préparation du lit en plus de la mouture, du
+    ratio et de la température), mais la plupart des problèmes se ramènent toujours aux deux mêmes
+    questions : l'infusion est-elle sous- ou sur-extraite, et l'eau se déplace-t-elle uniformément
+    ou non à travers le lit.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Symptôme</th><th scope="col">Cause probable</th><th scope="col">Quoi essayer</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Procéder dans l'ordre</h2>
+  <ol>
+    <li>Goûter et classer : acide/fin, amer/âpre, ou autre chose (trouble, plat, incohérent tasse après tasse).</li>
+    <li>Comparer le temps d'écoulement avec l'habituel. Nettement plus rapide indique une sous-extraction, plus lent une sur-extraction ou un colmatage.</li>
+    <li>Ajuster la mouture par palier dans la direction indiquée, en gardant la dose, le ratio et la température de l'eau fixes.</li>
+    <li>Si les ajustements de mouture seuls ne corrigent pas le problème, examiner la technique de versement (rythme, motif et si le lit est resté à niveau) avant de changer le ratio.</li>
+  </ol>
+
+  <p>
+    Un même symptôme peut avoir plusieurs causes, donc changer une variable, refaire une infusion
+    et goûter avant d'en changer une deuxième. Voir{' '}
+    <a href={dialInPath}>comment régler son espresso</a> pour le processus équivalent sur une
+    machine à espresso,{' '}
+    {ratioLive && <>le <a href={ratioPath}>calculateur de ratio café-eau</a> pour calculer la dose et le rendement,</>}{' '}
+    et notre guide des{' '}
+    <a href={extractionTermsPath}>termes de préparation et d'extraction</a>, qui couvre le{' '}
+    <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a>, pour approfondir ce que
+    signifient le rendement d'extraction et les chenaux.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+</Article>

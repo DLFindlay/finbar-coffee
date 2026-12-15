@@ -11,9 +11,11 @@ import ToolMeta from '../../components/ToolMeta.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
 import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
 
 const cb = METHOD_BY_ID['cold-brew'];
+const cbGrindLabel = BREW_METHOD_I18N.fr['cold-brew']?.grindLabel ?? cb.grindLabel;
 const path = '/fr/calculateur-dilution-cold-brew/';
 const title = 'Calculateur de dilution de concentré de cold brew';
 const description =
@@ -97,7 +99,7 @@ const faq = [
         Cet outil part d'un concentré déjà prêt. Pour calculer la quantité de café et d'eau à infuser au
         départ, utilisez le réglage cold brew du calculateur de ratio : notre valeur par défaut est
         1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} est la plage habituelle), infusé pendant {cb.time}
-        avec une mouture {cb.grindLabel.toLowerCase()}. Le tableau des tailles de mouture montre où cela se
+        avec une mouture {cbGrindLabel.toLowerCase()}. Le tableau des tailles de mouture montre où cela se
         situe sur votre moulin.
       </p>
 
