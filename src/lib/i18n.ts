@@ -95,6 +95,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/extraktionsausbeute-rechner/',
     fr: '/fr/calculateur-rendement-extraction/',
   },
+  '/espresso-troubleshooter/': {
+    es: '/es/solucionador-de-problemas-de-espresso/',
+    de: '/de/espresso-problemloeser/',
+    fr: '/fr/depanneur-espresso/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

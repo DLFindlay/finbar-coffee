@@ -245,7 +245,7 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
     </footer>
 
     <ConsentBanner />
-    {meta?.section !== 'tool' && <FloatingCta />}
+    {meta?.section !== 'tool' && <FloatingCta locale={locale} />}
     <BackToTop />
 
     <script is:inline>

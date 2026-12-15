@@ -3,12 +3,27 @@
  * Persistent "Try the ratio calculator" pill, bottom-right, on non-tool pages. Appears after the reader
  * scrolls a little, stays out of the way of the cookie banner, and stays dismissed once closed.
  */
+import type { Locale } from '../lib/i18n';
+import { translationsFor } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale }: Props = Astro.props;
+
+const FCTA_STRINGS: Record<Locale, { label: string; hide: string }> = {
+  es: { label: 'Prueba la calculadora de ratio', hide: 'Ocultar este acceso directo' },
+  de: { label: 'Probiere den Verhältnisrechner', hide: 'Diese Verknüpfung ausblenden' },
+  fr: { label: 'Essayez le calculateur de ratio', hide: 'Masquer ce raccourci' },
+};
+const t = locale ? FCTA_STRINGS[locale] : undefined;
+const href = (locale && translationsFor('/coffee-ratio-calculator/')[locale]) || '/coffee-ratio-calculator/';
 ---
 <div class="fcta" id="fcta" hidden>
-  <a class="fcta__link" href="/coffee-ratio-calculator/" data-fcta>
-    <span aria-hidden="true">⚖</span> Try the ratio calculator
+  <a class="fcta__link" href={href} data-fcta>
+    <span aria-hidden="true">⚖</span> {t?.label ?? 'Try the ratio calculator'}
   </a>
-  <button class="fcta__x" type="button" aria-label="Hide this shortcut" data-fcta-close>×</button>
+  <button class="fcta__x" type="button" aria-label={t?.hide ?? 'Hide this shortcut'} data-fcta-close>×</button>
 </div>
 <script>
   import { track } from '../lib/track';

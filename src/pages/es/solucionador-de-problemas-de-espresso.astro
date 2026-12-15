@@ -1,0 +1,92 @@
+---
+/**
+ * Spanish translation of /espresso-troubleshooter/ (docs/STRATEGY.md -> "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here, as in every prior batch. Cross-links to the
+ * not-yet-translated guides it's built from stay English, labeled "(en inglés)".
+ */
+import Base from '../../layouts/Base.astro';
+import EspressoTroubleshooter from '../../components/EspressoTroubleshooter.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
+import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
+import { isLive } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/solucionador-de-problemas-de-espresso/';
+const title = 'Solucionador de problemas de espresso';
+const description =
+  'Elige lo que está haciendo tu shot (ácido, amargo, sin crema, chorro que salpica, resultados inconsistentes o posos apelmazados) y obtén la causa probable y qué probar primero.';
+
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+
+const faq = [
+  {
+    q: '¿Por qué esta herramienta solo pregunta por un síntoma a la vez?',
+    a: 'La mayoría de los problemas de espresso encajan claramente en un pequeño número de patrones conocidos: demasiado rápido y ácido, demasiado lento y amargo, sin crema, canalización, inconsistencia o estática. Elegir el síntoma que coincide con lo que ves te lleva a la primera solución correcta más rápido que un cuestionario de varios pasos, por la misma razón que una sola foto clara supera a una descripción larga.',
+  },
+  {
+    q: '¿Y si aplican dos síntomas a la vez, como ácido y canalización?',
+    a: 'Arregla primero el problema mecánico. Tanto la canalización como la estática producen síntomas que parecen un problema de molienda o extracción pero no lo son, así que revisa la preparación de la pastilla y la técnica de molienda antes de tocar el ajuste de molienda. Si el problema de sabor persiste una vez descartados esos, vuelve y elige el síntoma basado en sabor.',
+  },
+  {
+    q: '¿Esto sustituye ajustar desde cero una bolsa de granos nueva?',
+    a: `No. Esta herramienta sirve para arreglar un shot que ha salido mal con ajustes que ya tenías calibrados.${dialInLive ? ' Para el proceso completo paso a paso de encontrar un punto de partida con una bolsa nueva, consulta cómo ajustar el espresso (en inglés).' : ''}`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Solucionador de espresso', path }]}
+  schema={[
+    webAppSchema('Solucionador de problemas de espresso de Finbar Coffee', path, description, [
+      `${ESPRESSO_SYMPTOMS.length} síntomas comunes de espresso, cada uno con una causa probable y una primera solución`,
+      'Marca por separado los problemas mecánicos (canalización, estática) de los problemas de extracción',
+      'Enlace compartible a un diagnóstico específico',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Elige lo que está haciendo tu shot y obtén la causa probable y qué probar primero, sin tener que buscar
+      en una tabla.
+    </p>
+    <ArticleHero src={heroImage} alt="Espresso cayendo en un vaso desde un portafiltro" />
+
+    <EspressoTroubleshooter client:load locale="es" />
+
+    <div class="prose">
+      <h2>Dos categorías, más dos problemas mecánicos</h2>
+      <p>
+        La mayoría de los problemas de sabor se reducen a la velocidad de extracción: un shot que sale
+        demasiado rápido sabe ácido y fino (subextraído), uno que sale demasiado lento o se detiene sabe
+        amargo y áspero (sobreextraído). La falta de crema suele deberse a la frescura de los granos y no a
+        la molienda. La canalización y los posos estáticos no son problemas de extracción en absoluto, son
+        problemas de preparación de la pastilla y de técnica de molienda que producen síntomas parecidos.
+      </p>
+      <p>
+        {extractionLive && (
+          <>
+            Para saber qué mide realmente la "extracción" y contra qué Golden Cup Standard se juzga, consulta
+            nuestra <a href="/guides/coffee-extraction-terms/">guía de términos de extracción y preparación (en inglés)</a>.
+          </>
+        )}
+        {' '}Para la tabla completa de síntomas y soluciones en una sola página desplazable en vez de un
+        selector, consulta nuestra <a href="/guides/espresso-troubleshooting/">guía de resolución de problemas
+        de espresso (en inglés)</a>, de la que está construida esta herramienta.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

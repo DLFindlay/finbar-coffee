@@ -1,0 +1,93 @@
+---
+/**
+ * German translation of /espresso-troubleshooter/ (docs/STRATEGY.md -> "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here, as in every prior batch. Cross-links to the
+ * not-yet-translated guides it's built from stay English, labeled "(auf Englisch)".
+ */
+import Base from '../../layouts/Base.astro';
+import EspressoTroubleshooter from '../../components/EspressoTroubleshooter.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/espresso-troubleshooter-tool-hero.jpg';
+import { ESPRESSO_SYMPTOMS } from '../../lib/espresso-symptoms';
+import { isLive } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/espresso-problemloeser/';
+const title = 'Espresso-Problemlöser';
+const description =
+  'Wähle, was dein Shot macht (sauer, bitter, keine Crema, spritzender Strahl, uneinheitliche Ergebnisse oder klumpendes Kaffeemehl), und erhalte die wahrscheinliche Ursache und was zuerst zu versuchen ist.';
+
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const extractionLive = isLive('/guides/coffee-extraction-terms/');
+
+const faq = [
+  {
+    q: 'Warum fragt dieses Werkzeug nur nach einem Symptom auf einmal?',
+    a: 'Die meisten Espresso-Probleme fallen sauber in eine kleine Zahl bekannter Muster: zu schnell und sauer, zu langsam und bitter, fehlende Crema, Channeling, Uneinheitlichkeit oder Statik. Das Symptom zu wählen, das zu dem passt, was du siehst, führt schneller zur richtigen ersten Lösung als ein mehrstufiger Fragebogen, aus demselben Grund, aus dem ein einziges klares Foto eine lange Beschreibung schlägt.',
+  },
+  {
+    q: 'Was, wenn zwei Symptome gleichzeitig zutreffen, etwa sauer und Channeling?',
+    a: 'Behebe zuerst das mechanische Problem. Sowohl Channeling als auch Statik erzeugen Symptome, die wie ein Mahlgrad- oder Extraktionsproblem aussehen, es aber nicht sind, also prüfe Puck-Vorbereitung und Mahltechnik, bevor du am Mahlgrad drehst. Hält das Geschmacksproblem an, nachdem diese ausgeschlossen sind, komm zurück und wähle das geschmacksbasierte Symptom.',
+  },
+  {
+    q: 'Ersetzt das die Einstellung einer neuen Bohnentüte von Grund auf?',
+    a: `Nein. Dieses Werkzeug ist dafür da, einen Shot zu reparieren, der gegenüber bereits eingestellten Einstellungen schiefgelaufen ist.${dialInLive ? ' Für den vollständigen Schritt-für-Schritt-Prozess, um mit einer neuen Tüte einen Startpunkt zu finden, siehe Espresso einstellen (auf Englisch).' : ''}`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Espresso-Problemlöser', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Espresso-Problemlöser', path, description, [
+      `${ESPRESSO_SYMPTOMS.length} häufige Espresso-Symptome, jedes mit wahrscheinlicher Ursache und einer ersten Lösung`,
+      'Markiert mechanische Probleme (Channeling, Statik) getrennt von Extraktionsproblemen',
+      'Teilbarer Link zu einer bestimmten Diagnose',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle, was dein Shot macht, und erhalte die wahrscheinliche Ursache und was zuerst zu versuchen ist,
+      ohne eine Tabelle durchsuchen zu müssen.
+    </p>
+    <ArticleHero src={heroImage} alt="Espresso fließt aus einem Siebträger in ein Glas" />
+
+    <EspressoTroubleshooter client:load locale="de" />
+
+    <div class="prose">
+      <h2>Zwei Kategorien, plus zwei mechanische Probleme</h2>
+      <p>
+        Die meisten Geschmacksprobleme laufen auf die Extraktionsgeschwindigkeit hinaus: ein Shot, der zu
+        schnell läuft, schmeckt sauer und dünn (unterextrahiert), einer, der zu langsam läuft oder stockt,
+        schmeckt bitter und scharf (überextrahiert). Fehlende Crema hat meist mit der Bohnenfrische zu tun,
+        nicht mit dem Mahlgrad überhaupt. Channeling und statisches Kaffeemehl sind von vornherein keine
+        Extraktionsprobleme, sondern Puck-Vorbereitungs- und Mahltechnik-Probleme, die zufällig ähnliche
+        Symptome erzeugen.
+      </p>
+      <p>
+        {extractionLive && (
+          <>
+            Was "Extraktion" eigentlich misst und an welchem Golden Cup Standard sie gemessen wird, steht in
+            unserem <a href="/guides/coffee-extraction-terms/">Leitfaden zu Extraktions- und Brühbegriffen (auf Englisch)</a>.
+          </>
+        )}
+        {' '}Für die vollständige Symptom-zu-Lösung-Tabelle auf einer scrollbaren Seite statt eines
+        Auswahlwerkzeugs siehe unseren <a href="/guides/espresso-troubleshooting/">Leitfaden zur
+        Espresso-Fehlerbehebung (auf Englisch)</a>, aus dem dieses Werkzeug gebaut ist.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

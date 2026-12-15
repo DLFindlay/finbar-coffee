@@ -1119,6 +1119,38 @@ export const EXTRACTION_YIELD_STRINGS: Record<Locale, ExtractionYieldStrings> = 
   },
 };
 
+export interface EspressoTroubleshooterStrings {
+  pickerTitle: string;
+  notExtractionLabel: string;
+  likelyCauseLabel: string;
+  tryThis: string;
+  pickDifferent: string;
+}
+
+export const ESPRESSO_TROUBLESHOOTER_STRINGS: Record<Locale, EspressoTroubleshooterStrings> = {
+  es: {
+    pickerTitle: '¿Qué está haciendo tu shot?',
+    notExtractionLabel: 'No es un problema de extracción',
+    likelyCauseLabel: 'Causa probable',
+    tryThis: 'Prueba esto:',
+    pickDifferent: '← Elige otro síntoma',
+  },
+  de: {
+    pickerTitle: 'Was macht dein Shot?',
+    notExtractionLabel: 'Kein Extraktionsproblem',
+    likelyCauseLabel: 'Wahrscheinliche Ursache',
+    tryThis: 'Versuche das:',
+    pickDifferent: '← Anderes Symptom wählen',
+  },
+  fr: {
+    pickerTitle: 'Que fait votre shot ?',
+    notExtractionLabel: "Pas un problème d'extraction",
+    likelyCauseLabel: 'Cause probable',
+    tryThis: 'Essayez ceci :',
+    pickDifferent: '← Choisir un autre symptôme',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

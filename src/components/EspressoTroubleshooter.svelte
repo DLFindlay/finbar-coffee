@@ -2,9 +2,23 @@
   import { onMount } from 'svelte';
   import { ESPRESSO_SYMPTOMS } from '../lib/espresso-symptoms';
   import { track } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { ESPRESSO_SYMPTOM_I18N } from '../lib/i18n-espresso-symptoms';
+  import { ESPRESSO_TROUBLESHOOTER_STRINGS } from '../lib/i18n-strings';
+
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? ESPRESSO_TROUBLESHOOTER_STRINGS[locale] : undefined);
+
+  function localized(s: (typeof ESPRESSO_SYMPTOMS)[number]) {
+    const override = locale ? ESPRESSO_SYMPTOM_I18N[locale][s.id] : undefined;
+    return override ? { ...s, ...override } : s;
+  }
 
   let pickedId = $state<string | null>(null);
-  const picked = $derived(ESPRESSO_SYMPTOMS.find((s) => s.id === pickedId) ?? null);
+  const picked = $derived.by(() => {
+    const s = ESPRESSO_SYMPTOMS.find((s) => s.id === pickedId) ?? null;
+    return s ? localized(s) : null;
+  });
 
   function pick(id: string) {
     pickedId = id;
@@ -37,22 +51,22 @@
 
 <div class="picker card">
   {#if !picked}
-    <h2 class="picker__title">What's the shot doing?</h2>
+    <h2 class="picker__title">{t?.pickerTitle ?? "What's the shot doing?"}</h2>
     <ul class="picker__list">
       {#each ESPRESSO_SYMPTOMS as s}
         <li>
-          <button type="button" class="picker__btn" onclick={() => pick(s.id)}>{s.label}</button>
+          <button type="button" class="picker__btn" onclick={() => pick(s.id)}>{localized(s).label}</button>
         </li>
       {/each}
     </ul>
   {:else}
     <div id="result" class="result" class:mechanical={picked.mechanical} aria-live="polite">
-      <span class="result__label">{picked.mechanical ? 'Not an extraction problem' : 'Likely cause'}</span>
+      <span class="result__label">{picked.mechanical ? (t?.notExtractionLabel ?? 'Not an extraction problem') : (t?.likelyCauseLabel ?? 'Likely cause')}</span>
       <strong class="result__cause">{picked.cause}</strong>
       <p class="result__detail">{picked.detail}</p>
-      <p class="result__fix"><strong>Try this:</strong> {picked.fix}</p>
+      <p class="result__fix"><strong>{t?.tryThis ?? 'Try this:'}</strong> {picked.fix}</p>
     </div>
-    <button type="button" class="btn btn--ghost" onclick={reset}>← Pick a different symptom</button>
+    <button type="button" class="btn btn--ghost" onclick={reset}>{t?.pickDifferent ?? '← Pick a different symptom'}</button>
   {/if}
 </div>
 
