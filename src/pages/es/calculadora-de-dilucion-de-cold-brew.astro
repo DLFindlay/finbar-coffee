@@ -1,0 +1,120 @@
+---
+/**
+ * Spanish translation of /cold-brew-dilution-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only
+ * widgets not yet internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ColdBrewDilution from '../../components/ColdBrewDilution.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const cb = METHOD_BY_ID['cold-brew'];
+const path = '/es/calculadora-de-dilucion-de-cold-brew/';
+const title = 'Calculadora de dilución de concentrado de cold brew';
+const description =
+  'Cuánta agua o leche añadir al concentrado de cold brew, cuántos vasos rinde y lo fuerte que queda comparado con el café caliente.';
+
+const faq = [
+  {
+    q: '¿Cuánta agua se añade al concentrado de cold brew?',
+    a: `Empieza a partes iguales: 1 parte de concentrado por 1 parte de agua o leche. Eso le va bien a un concentrado preparado alrededor de 1:${cb.ratio.default}. Si tu concentrado se preparó más flojo (1:10 o más), diluye menos, hacia 1 : ½; si lo sirves con mucho hielo, diluye también menos, porque el hielo se derrite en el vaso.`,
+  },
+  {
+    q: '¿Cuántas raciones da un litro de concentrado de cold brew?',
+    a: 'Un litro de concentrado diluido 1:1 da 2 litros de cold brew: unos ocho vasos de 240 ml, o unos cinco de 350 ml antes del hielo.',
+  },
+  {
+    q: '¿Puedo diluir el concentrado de cold brew con leche?',
+    a: 'Sí. La leche o una bebida vegetal diluye el concentrado en las mismas proporciones que el agua; la calculadora solo cambia la etiqueta. Mucha gente lo deja algo más fuerte con leche para que el café siga notándose.',
+  },
+  {
+    q: '¿Qué significa el número de "intensidad equivalente"?',
+    a: 'Compara cuánto café termina en cada vaso con una taza preparada en caliente. Tras diluir, un concentrado 1:8 cortado 1:1 lleva aproximadamente el mismo café por onza que un café caliente preparado a 1:14, un poco más fuerte que el filtro típico (1:15–1:18). La extracción difiere entre preparar en caliente y en frío, así que trátalo como una guía, no como una coincidencia exacta de sabor.',
+  },
+  {
+    q: '¿Cuánto dura el cold brew ya diluido?',
+    a: 'El concentrado sin diluir se conserva mejor: tapado en la nevera, la mayoría lo usa en una semana aproximadamente. Diluye solo lo que vayas a beber ese mismo día, sobre todo con leche.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Calculadora de dilución de cold brew', path }]}
+  schema={[
+    webAppSchema('Calculadora de dilución de cold brew de Finbar Coffee', path, description, [
+      'Agua o leche a añadir para cualquier dilución',
+      'Raciones para cualquier tamaño de vaso',
+      'Resuelve al revés desde una intensidad objetivo',
+      'Intensidad comparada con el café preparado en caliente',
+      'Unidades en sistema estadounidense y métrico',
+    ], 'es-ES'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Cómo diluir concentrado de cold brew',
+      description: 'Convierte el concentrado de cold brew en cold brew listo para beber a la intensidad que quieras.',
+      path,
+      totalTime: 'PT2M',
+      supply: ['Concentrado de cold brew', 'Agua o leche', 'Hielo'],
+      steps: [
+        { name: 'Mide el concentrado', text: 'Mide cuánto concentrado quieres usar, en mililitros u onzas.' },
+        { name: 'Elige una dilución', text: 'Empieza en 1:1, una parte de agua o leche por cada parte de concentrado; usa menos para un concentrado más flojo o mucho hielo.' },
+        { name: 'Añade el agua o la leche', text: 'Multiplica el concentrado por el número de dilución y añade esa cantidad de agua o leche.' },
+        { name: 'Sirve con hielo y prueba', text: 'Sirve con hielo y ajusta la dilución la próxima vez si queda demasiado fuerte o demasiado flojo.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      ¿Ya tienes el concentrado hecho? Indica cuánto tienes y cómo te gusta de fuerte; el agua o la leche que
+      añadir y el número de vasos se actualizan mientras escribes.
+    </p>
+    <ArticleHero src={heroImage} alt="Ilustración abstracta de una jarra alta con capas de concentrado de cold brew, agua y hielo" />
+
+    <ColdBrewDilution client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> diluye el concentrado de cold brew 1:1, una parte de agua o leche
+          por una de concentrado, y sirve con hielo. Un litro de concentrado se convierte en 2 litros de cold
+          brew, unos ocho vasos de 240 ml.
+        </p>
+      </div>
+
+      <h2>¿Aún preparando el concentrado?</h2>
+      <p>
+        Esta herramienta parte de un concentrado ya hecho. Para calcular cuánto café y agua usar en la
+        preparación, usa el ajuste de cold brew de la calculadora de ratio: nuestro valor por defecto es
+        1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} es el rango habitual), en infusión durante {cb.time}
+        con una molienda {cb.grindLabel.toLowerCase()}. La tabla de tamaños de molienda muestra dónde cae eso en
+        tu molinillo.
+      </p>
+
+      <h2>Elegir una dilución</h2>
+      <ul>
+        <li><strong>1 : ½ (fuerte):</strong> para un concentrado más flojo, un vaso cargado de hielo, o bebidas con leche.</li>
+        <li><strong>1 : 1 (clásico):</strong> el punto de partida habitual para un concentrado preparado alrededor de 1:{cb.ratio.default}.</li>
+        <li><strong>1 : 1½ a 1 : 2 (más suave):</strong> para un concentrado fuerte (1:4 a 1:6), o si te gusta más suave.</li>
+      </ul>
+      <p>
+        El dato de intensidad en la calculadora muestra con qué café caliente se compara tu vaso, para que
+        puedas igualarlo con una taza de filtro que ya te guste. Cambia una cosa cada vez: si un vaso sabe
+        aguado, diluye menos antes de cambiar la receta. Si sabe ácido o plano en lugar de flojo, el concentrado
+        en sí necesita ajustes.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

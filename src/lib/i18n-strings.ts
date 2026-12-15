@@ -400,6 +400,148 @@ export const MOKA_RATIO_STRINGS: Record<Locale, MokaRatioStrings> = {
   },
 };
 
+export interface ColdBrewDilutionStrings {
+  title: string;
+  concentrateHave: string;
+  brewedAt: string;
+  coffeeWaterUnit: string;
+  diluteWith: string;
+  water: string;
+  milk: string;
+  waterNoun: string;
+  milkNoun: string;
+  glassSize: string;
+  strengthLegend: string;
+  presets: { strong: string; classic: string; lighter: string; mild: string };
+  concentrateToDiluent: (diluent: string) => string;
+  targetStrength: string;
+  equivalentUnit: string;
+  addDt: string;
+  addDd: (diluent: string) => string;
+  makesDt: string;
+  makesSub: string;
+  servingsDt: string;
+  glasses: string;
+  servingsSub: (vol: string) => string;
+  strengthDt: string;
+  stronger: string;
+  weaker: string;
+  similar: string;
+  comparedTo: string;
+  footer: (coffeeG: number) => string;
+}
+
+export const COLD_BREW_DILUTION_STRINGS: Record<Locale, ColdBrewDilutionStrings> = {
+  es: {
+    title: 'Diluye tu concentrado',
+    concentrateHave: 'Concentrado que tienes',
+    brewedAt: 'Se preparó a (1 : …)',
+    coffeeWaterUnit: 'café : agua',
+    diluteWith: 'Diluir con',
+    water: 'Agua',
+    milk: 'Leche (o una bebida vegetal)',
+    waterNoun: 'agua',
+    milkNoun: 'leche',
+    glassSize: 'Tamaño del vaso',
+    strengthLegend: 'Intensidad',
+    presets: {
+      strong: 'Fuerte · 1 : ½',
+      classic: 'Clásico · 1 : 1',
+      lighter: 'Suave · 1 : 1½',
+      mild: 'Ligero · 1 : 2',
+    },
+    concentrateToDiluent: (diluent) => `Concentrado : ${diluent}`,
+    targetStrength: '…o busca la intensidad de un café caliente a 1 :',
+    equivalentUnit: 'equivalente',
+    addDt: 'Añade',
+    addDd: (diluent) => `de ${diluent}`,
+    makesDt: 'Rinde',
+    makesSub: 'antes del hielo',
+    servingsDt: 'Raciones',
+    glasses: 'vasos',
+    servingsSub: (vol) => `de ${vol}`,
+    strengthDt: 'Intensidad',
+    stronger: 'más fuerte que',
+    weaker: 'más suave que',
+    similar: 'similar a',
+    comparedTo: 'el filtro típico (1:15–1:18)',
+    footer: (coffeeG) =>
+      `Esa cantidad de concentrado se prepara con unos ${coffeeG} g de café. El hielo también se derrite en el vaso, así que si lo sirves con mucho hielo, sube un escalón de intensidad. Funciona enteramente en tu navegador.`,
+  },
+  de: {
+    title: 'Konzentrat verdünnen',
+    concentrateHave: 'Vorhandenes Konzentrat',
+    brewedAt: 'Gebrüht bei (1 : …)',
+    coffeeWaterUnit: 'Kaffee : Wasser',
+    diluteWith: 'Verdünnen mit',
+    water: 'Wasser',
+    milk: 'Milch (oder Pflanzenmilch)',
+    waterNoun: 'Wasser',
+    milkNoun: 'Milch',
+    glassSize: 'Glasgröße',
+    strengthLegend: 'Stärke',
+    presets: {
+      strong: 'Stark · 1 : ½',
+      classic: 'Klassisch · 1 : 1',
+      lighter: 'Leichter · 1 : 1½',
+      mild: 'Mild · 1 : 2',
+    },
+    concentrateToDiluent: (diluent) => `Konzentrat : ${diluent}`,
+    targetStrength: '…oder peile die Stärke von heißem Kaffee bei 1 : an',
+    equivalentUnit: 'Entsprechung',
+    addDt: 'Hinzufügen',
+    addDd: (diluent) => `${diluent}`,
+    makesDt: 'Ergibt',
+    makesSub: 'vor dem Eis',
+    servingsDt: 'Portionen',
+    glasses: 'Gläser',
+    servingsSub: (vol) => `à ${vol}`,
+    strengthDt: 'Stärke',
+    stronger: 'stärker als',
+    weaker: 'schwächer als',
+    similar: 'ähnlich wie',
+    comparedTo: 'typischer Filterkaffee (1:15–1:18)',
+    footer: (coffeeG) =>
+      `Diese Menge Konzentrat entsteht aus etwa ${coffeeG} g Kaffee. Eis schmilzt ebenfalls im Glas, also bei viel Eis eine Stufe stärker wählen. Läuft vollständig in deinem Browser.`,
+  },
+  fr: {
+    title: 'Diluez votre concentré',
+    concentrateHave: 'Concentré dont vous disposez',
+    brewedAt: 'Infusé à (1 : …)',
+    coffeeWaterUnit: 'café : eau',
+    diluteWith: 'Diluer avec',
+    water: 'Eau',
+    milk: 'Lait (ou un lait végétal)',
+    waterNoun: 'eau',
+    milkNoun: 'lait',
+    glassSize: 'Taille du verre',
+    strengthLegend: 'Intensité',
+    presets: {
+      strong: 'Fort · 1 : ½',
+      classic: 'Classique · 1 : 1',
+      lighter: 'Plus léger · 1 : 1½',
+      mild: 'Doux · 1 : 2',
+    },
+    concentrateToDiluent: (diluent) => `Concentré : ${diluent}`,
+    targetStrength: "…ou visez l'intensité d'un café chaud à 1 :",
+    equivalentUnit: 'équivalent',
+    addDt: 'Ajoutez',
+    addDd: (diluent) => `de ${diluent}`,
+    makesDt: 'Donne',
+    makesSub: "avant la glace",
+    servingsDt: 'Portions',
+    glasses: 'verres',
+    servingsSub: (vol) => `de ${vol}`,
+    strengthDt: 'Intensité',
+    stronger: 'plus fort que',
+    weaker: 'plus léger que',
+    similar: 'similaire à',
+    comparedTo: 'le filtre classique (1:15–1:18)',
+    footer: (coffeeG) =>
+      `Cette quantité de concentré est préparée avec environ ${coffeeG} g de café. La glace fond aussi dans le verre, donc si vous versez sur beaucoup de glace, montez d'un cran d'intensité. Fonctionne entièrement dans votre navigateur.`,
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

@@ -62,6 +62,12 @@ h4 {
   letter-spacing: -0.015em;
   font-weight: 600;
   margin: 2rem 0 0.75rem;
+  /* A German compound word (e.g. "Cold-Brew-Konzentrat-Verdünnungsrechner") has no natural break
+     point and can be wider than a 320px phone screen on its own, which forces the whole page to
+     overflow. overflow-wrap lets the browser break such a word mid-word as a last resort, rather
+     than letting it push the layout wider than the viewport. */
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 h1 {
   font-size: clamp(2.1rem, 4.5vw, 3.1rem);

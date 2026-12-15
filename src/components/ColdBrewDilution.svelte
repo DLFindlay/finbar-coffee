@@ -6,14 +6,28 @@
   import { onMount } from 'svelte';
   import { readParams, writeParams, num } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { COLD_BREW_DILUTION_STRINGS } from '../lib/i18n-strings';
+
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? COLD_BREW_DILUTION_STRINGS[locale] : undefined);
 
   const cb = METHOD_BY_ID['cold-brew'];
-  const PRESETS = [
-    { d: 0.5, label: 'Strong · 1 : ½' },
-    { d: 1, label: 'Classic · 1 : 1' },
-    { d: 1.5, label: 'Lighter · 1 : 1½' },
-    { d: 2, label: 'Mild · 1 : 2' },
-  ];
+  const PRESETS = $derived(
+    t
+      ? [
+          { d: 0.5, label: t.presets.strong },
+          { d: 1, label: t.presets.classic },
+          { d: 1.5, label: t.presets.lighter },
+          { d: 2, label: t.presets.mild },
+        ]
+      : [
+          { d: 0.5, label: 'Strong · 1 : ½' },
+          { d: 1, label: 'Classic · 1 : 1' },
+          { d: 1.5, label: 'Lighter · 1 : 1½' },
+          { d: 2, label: 'Mild · 1 : 2' },
+        ],
+  );
 
   let concMl = $state(Math.round(32 * ML_PER_FL_OZ)); // a 1-quart jar
   let brewRatio = $state(cb.ratio.default);
@@ -100,34 +114,34 @@
 
 <div class="calc card">
   <div class="calc__top">
-    <h2 class="calc__title">Dilute your concentrate</h2>
-    <UnitToggle source="cold_brew_dilution" />
+    <h2 class="calc__title">{t?.title ?? 'Dilute your concentrate'}</h2>
+    <UnitToggle source="cold_brew_dilution" {locale} />
   </div>
 
   <div class="grid">
     <label class="field">
-      <span>Concentrate you have</span>
+      <span>{t?.concentrateHave ?? 'Concentrate you have'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 1 : 25} value={showVol(concMl)} oninput={setConc} />
         <em>{volUnit}</em>
       </div>
     </label>
     <label class="field">
-      <span>It was brewed at (1 : …)</span>
+      <span>{t?.brewedAt ?? 'It was brewed at (1 : …)'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="3" max="20" step="0.5" value={brewRatio} oninput={setBrewRatio} />
-        <em>coffee : water</em>
+        <em>{t?.coffeeWaterUnit ?? 'coffee : water'}</em>
       </div>
     </label>
     <label class="field">
-      <span>Dilute with</span>
+      <span>{t?.diluteWith ?? 'Dilute with'}</span>
       <select value={diluent} onchange={(e) => { diluent = e.currentTarget.value as 'water' | 'milk'; logUse('diluent'); }}>
-        <option value="water">Water</option>
-        <option value="milk">Milk (or a plant milk)</option>
+        <option value="water">{t?.water ?? 'Water'}</option>
+        <option value="milk">{t?.milk ?? 'Milk (or a plant milk)'}</option>
       </select>
     </label>
     <label class="field">
-      <span>Glass size</span>
+      <span>{t?.glassSize ?? 'Glass size'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 1 : 25} value={showVol(glassMl)} oninput={setGlass} />
         <em>{volUnit}</em>
@@ -136,25 +150,25 @@
   </div>
 
   <fieldset class="strength">
-    <legend>Strength</legend>
-    <div class="presets" role="group" aria-label="Dilution presets">
+    <legend>{t?.strengthLegend ?? 'Strength'}</legend>
+    <div class="presets" role="group" aria-label={t?.strengthLegend ?? 'Dilution presets'}>
       {#each PRESETS as p}
         <button type="button" class="pill" aria-pressed={dilution === p.d} onclick={() => setDilution(p.d, 'preset')}>{p.label}</button>
       {/each}
     </div>
     <div class="grid grid--2">
       <label class="field">
-        <span>Concentrate : {diluent}</span>
+        <span>{t ? t.concentrateToDiluent(diluent === 'milk' ? t.milkNoun : t.waterNoun) : `Concentrate : ${diluent}`}</span>
         <div class="input">
           <em>1 :</em>
           <input type="number" inputmode="decimal" min="0" max="10" step="0.25" value={round(dilution, 2)} oninput={(e) => setDilution(val(e))} />
         </div>
       </label>
       <label class="field">
-        <span>…or aim for the strength of hot coffee at 1 :</span>
+        <span>{t?.targetStrength ?? '…or aim for the strength of hot coffee at 1 :'}</span>
         <div class="input">
           <input type="number" inputmode="decimal" min={brewRatio + 0.5} max="40" step="0.5" value={round(equivRatio, 1)} oninput={setEquiv} />
-          <em>equivalent</em>
+          <em>{t?.equivalentUnit ?? 'equivalent'}</em>
         </div>
       </label>
     </div>
@@ -162,35 +176,34 @@
 
   <dl class="out" aria-live="polite">
     <div class="hl">
-      <dt>Add</dt>
-      <dd>{volume(addMl, $units)} of {diluent}</dd>
+      <dt>{t?.addDt ?? 'Add'}</dt>
+      <dd>{volume(addMl, $units)} {t ? t.addDd(diluent === 'milk' ? t.milkNoun : t.waterNoun) : `of ${diluent}`}</dd>
       <dd class="sub">{us ? `${Math.round(addMl)} ml` : `${round(addMl / ML_PER_FL_OZ, 1)} fl oz`}</dd>
     </div>
     <div>
-      <dt>Makes</dt>
+      <dt>{t?.makesDt ?? 'Makes'}</dt>
       <dd>{volume(totalMl, $units)}</dd>
-      <dd class="sub">before ice</dd>
+      <dd class="sub">{t?.makesSub ?? 'before ice'}</dd>
     </div>
     <div>
-      <dt>Servings</dt>
-      <dd>{servings >= 10 ? Math.round(servings) : round(servings, 1)} glasses</dd>
-      <dd class="sub">of {volume(glassMl, $units)}</dd>
+      <dt>{t?.servingsDt ?? 'Servings'}</dt>
+      <dd>{servings >= 10 ? Math.round(servings) : round(servings, 1)} {t?.glasses ?? 'glasses'}</dd>
+      <dd class="sub">{t?.servingsSub(volume(glassMl, $units)) ?? `of ${volume(glassMl, $units)}`}</dd>
     </div>
     <div>
-      <dt>Strength</dt>
+      <dt>{t?.strengthDt ?? 'Strength'}</dt>
       <dd>≈ 1:{round(equivRatio, 1)}</dd>
-      <dd class="sub">{round(equivRatio, 1) < 15 ? 'stronger than' : round(equivRatio, 1) > 18 ? 'weaker than' : 'similar to'} typical hot drip (1:15–1:18)</dd>
+      <dd class="sub">{t ? (round(equivRatio, 1) < 15 ? t.stronger : round(equivRatio, 1) > 18 ? t.weaker : t.similar) : (round(equivRatio, 1) < 15 ? 'stronger than' : round(equivRatio, 1) > 18 ? 'weaker than' : 'similar to')} {t?.comparedTo ?? 'typical hot drip (1:15–1:18)'}</dd>
     </div>
   </dl>
 
   <p class="small muted foot">
-    That much concentrate is made from about {Math.round(coffeeG)} g of coffee. Ice melts into the glass too, so
-    if you pour over plenty of ice, go one step stronger. Runs entirely in your browser.
+    {t?.footer(Math.round(coffeeG)) ?? `That much concentrate is made from about ${Math.round(coffeeG)} g of coffee. Ice melts into the glass too, so if you pour over plenty of ice, go one step stronger. Runs entirely in your browser.`}
   </p>
 </div>
 
 <style>
-  .calc { display: grid; gap: 1rem; }
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .calc__top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
   .calc__title { margin: 0; font-size: 1.3rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0.9rem; }
@@ -199,6 +212,7 @@
   select, input[type='number'] {
     font: 500 1rem var(--font-sans); color: var(--espresso); background: var(--white);
     border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.7rem; width: 100%;
+    max-width: 100%; min-width: 0; box-sizing: border-box;
   }
   .input { display: flex; align-items: center; gap: 0.4rem; }
   .input input { font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }

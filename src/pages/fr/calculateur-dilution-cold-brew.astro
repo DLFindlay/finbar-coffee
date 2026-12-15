@@ -1,0 +1,120 @@
+---
+/**
+ * French translation of /cold-brew-dilution-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only
+ * widgets not yet internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ColdBrewDilution from '../../components/ColdBrewDilution.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const cb = METHOD_BY_ID['cold-brew'];
+const path = '/fr/calculateur-dilution-cold-brew/';
+const title = 'Calculateur de dilution de concentré de cold brew';
+const description =
+  "Combien d'eau ou de lait ajouter au concentré de cold brew, combien de verres cela donne, et son intensité comparée au café chaud.";
+
+const faq = [
+  {
+    q: "Combien d'eau ajoute-t-on au concentré de cold brew ?",
+    a: `Commencez à parts égales : 1 part de concentré pour 1 part d'eau ou de lait. Cela convient à un concentré infusé autour de 1:${cb.ratio.default}. Si votre concentré a été infusé plus faible (1:10 ou plus), diluez moins, vers 1 : ½ ; si vous versez sur beaucoup de glace, diluez aussi moins, car la glace fond dans le verre.`,
+  },
+  {
+    q: 'Combien de portions donne un litre de concentré de cold brew ?',
+    a: 'Un litre de concentré dilué 1:1 donne 2 litres de cold brew : environ huit verres de 240 ml, ou environ cinq de 350 ml avant la glace.',
+  },
+  {
+    q: 'Puis-je diluer le concentré de cold brew avec du lait ?',
+    a: "Oui. Le lait ou un lait végétal dilue le concentré exactement dans les mêmes proportions que l'eau ; le calculateur change seulement l'étiquette. Beaucoup de gens le font un peu plus fort avec du lait pour que le café ressorte encore.",
+  },
+  {
+    q: 'Que signifie le chiffre « intensité équivalente » ?',
+    a: "Il compare la quantité de café présente dans chaque verre à celle d'une tasse infusée à chaud. Après dilution, un concentré 1:8 coupé 1:1 contient à peu près autant de café par once qu'un café chaud infusé à 1:14, un peu plus fort que le filtre classique (1:15–1:18). L'extraction diffère entre l'infusion à chaud et à froid, donc à prendre comme un repère plutôt qu'une correspondance exacte de goût.",
+  },
+  {
+    q: 'Combien de temps se conserve le cold brew dilué ?',
+    a: "Le concentré non dilué se conserve le mieux : couvert au réfrigérateur, la plupart des gens l'utilisent en une semaine environ. Ne diluez que ce que vous boirez le jour même, surtout avec du lait.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur de dilution de cold brew', path }]}
+  schema={[
+    webAppSchema('Calculateur de dilution de cold brew Finbar Coffee', path, description, [
+      "Eau ou lait à ajouter pour n'importe quelle dilution",
+      'Portions pour n’importe quelle taille de verre',
+      "Calcul à rebours à partir d'une intensité cible",
+      'Intensité comparée au café infusé à chaud',
+      'Unités impériales et métriques',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment diluer le concentré de cold brew',
+      description: 'Transformez le concentré de cold brew en cold brew prêt à boire à l’intensité voulue.',
+      path,
+      totalTime: 'PT2M',
+      supply: ['Concentré de cold brew', 'Eau ou lait', 'Glace'],
+      steps: [
+        { name: 'Mesurer le concentré', text: 'Mesurez la quantité de concentré que vous voulez utiliser, en millilitres ou en onces.' },
+        { name: 'Choisir une dilution', text: "Commencez à 1:1, une part d'eau ou de lait pour chaque part de concentré ; utilisez moins pour un concentré plus faible ou beaucoup de glace." },
+        { name: "Ajouter l'eau ou le lait", text: "Multipliez le concentré par le chiffre de dilution et ajoutez cette quantité d'eau ou de lait." },
+        { name: 'Verser sur glace et goûter', text: 'Servez sur glace, puis ajustez la dilution la prochaine fois si c’est trop fort ou trop faible.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Vous avez déjà préparé votre concentré ? Indiquez-en la quantité et l'intensité souhaitée ; l'eau ou le
+      lait à ajouter et le nombre de verres se mettent à jour pendant la saisie.
+    </p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'un grand pichet avec des couches de concentré de cold brew, d'eau et de glace" />
+
+    <ColdBrewDilution client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> diluez le concentré de cold brew 1:1, une part d'eau ou de lait pour
+          une part de concentré, puis versez sur glace. Un litre de concentré devient 2 litres de cold brew,
+          environ huit verres de 240 ml.
+        </p>
+      </div>
+
+      <h2>Vous préparez encore le concentré ?</h2>
+      <p>
+        Cet outil part d'un concentré déjà prêt. Pour calculer la quantité de café et d'eau à infuser au
+        départ, utilisez le réglage cold brew du calculateur de ratio : notre valeur par défaut est
+        1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} est la plage habituelle), infusé pendant {cb.time}
+        avec une mouture {cb.grindLabel.toLowerCase()}. Le tableau des tailles de mouture montre où cela se
+        situe sur votre moulin.
+      </p>
+
+      <h2>Choisir une dilution</h2>
+      <ul>
+        <li><strong>1 : ½ (fort) :</strong> pour un concentré plus faible, un verre rempli de glace, ou des boissons au lait.</li>
+        <li><strong>1 : 1 (classique) :</strong> le point de départ habituel pour un concentré infusé autour de 1:{cb.ratio.default}.</li>
+        <li><strong>1 : 1½ à 1 : 2 (plus léger) :</strong> pour un concentré fort (1:4 à 1:6), ou si vous l'aimez plus doux.</li>
+      </ul>
+      <p>
+        Le chiffre d'intensité du calculateur montre à quel café chaud votre verre correspond, pour que vous
+        puissiez l'ajuster à une tasse de filtre que vous aimez déjà. Changez une chose à la fois : si un verre
+        a un goût dilué, diluez moins avant de changer la recette. S'il a un goût acide ou plat plutôt que
+        faible, c'est le concentré lui-même qui a besoin de retouches.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

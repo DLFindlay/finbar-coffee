@@ -1,0 +1,120 @@
+---
+/**
+ * German translation of /cold-brew-dilution-calculator/ (docs/STRATEGY.md → "Full-site
+ * translation"). SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only
+ * widgets not yet internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ColdBrewDilution from '../../components/ColdBrewDilution.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/cold-brew-dilution-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const cb = METHOD_BY_ID['cold-brew'];
+const path = '/de/cold-brew-konzentrat-verduennungsrechner/';
+const title = 'Cold-Brew-Konzentrat-Verdünnungsrechner';
+const description =
+  'Wie viel Wasser oder Milch du zum Cold-Brew-Konzentrat geben solltest, wie viele Gläser es ergibt und wie stark das Ergebnis im Vergleich zu heißem Kaffee ist.';
+
+const faq = [
+  {
+    q: 'Wie viel Wasser gibt man zu Cold-Brew-Konzentrat?',
+    a: `Beginne mit gleichen Teilen: 1 Teil Konzentrat auf 1 Teil Wasser oder Milch. Das passt zu einem Konzentrat, das bei etwa 1:${cb.ratio.default} gebrüht wurde. Wurde dein Konzentrat schwächer gebrüht (1:10 oder mehr), verdünne weniger, etwa 1 : ½; bei viel Eis ebenfalls weniger verdünnen, weil das Eis im Glas schmilzt.`,
+  },
+  {
+    q: 'Wie viele Portionen ergibt ein Liter Cold-Brew-Konzentrat?',
+    a: 'Ein Liter Konzentrat, 1:1 verdünnt, ergibt 2 Liter Cold Brew: etwa acht 240-ml-Gläser oder etwa fünf 350-ml-Gläser vor dem Eis.',
+  },
+  {
+    q: 'Kann ich Cold-Brew-Konzentrat mit Milch verdünnen?',
+    a: 'Ja. Milch oder Pflanzenmilch verdünnt das Konzentrat in genau denselben Verhältnissen wie Wasser; der Rechner ändert nur die Beschriftung. Viele gehen mit Milch etwas stärker, damit der Kaffee noch durchkommt.',
+  },
+  {
+    q: 'Was bedeutet die Zahl "entsprechende Stärke"?',
+    a: 'Sie vergleicht, wie viel Kaffee in jedem Glas landet, mit einer heiß gebrühten Tasse. Nach dem Verdünnen enthält ein 1:8-Konzentrat, 1:1 verdünnt, etwa so viel Kaffee pro Unze wie heißer Kaffee, gebrüht bei 1:14, etwas stärker als typischer Filterkaffee (1:15–1:18). Die Extraktion unterscheidet sich zwischen Heiß- und Kaltbrühung, also als Richtwert und nicht als exakten Geschmacksabgleich verstehen.',
+  },
+  {
+    q: 'Wie lange hält sich verdünnter Cold Brew?',
+    a: 'Unverdünntes Konzentrat hält sich am besten: abgedeckt im Kühlschrank verwenden es die meisten innerhalb etwa einer Woche. Verdünne nur so viel, wie du am selben Tag trinkst, besonders mit Milch.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Cold-Brew-Verdünnungsrechner', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Cold-Brew-Verdünnungsrechner', path, description, [
+      'Wasser oder Milch für jedes Verdünnungsverhältnis',
+      'Portionen für jede Glasgröße',
+      'Rückwärts von einer Zielstärke aus lösen',
+      'Stärke im Vergleich zu heiß gebrühtem Kaffee',
+      'US-amerikanische und metrische Einheiten',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'So verdünnst du Cold-Brew-Konzentrat',
+      description: 'Verwandle Cold-Brew-Konzentrat in trinkfertigen Cold Brew in der gewünschten Stärke.',
+      path,
+      totalTime: 'PT2M',
+      supply: ['Cold-Brew-Konzentrat', 'Wasser oder Milch', 'Eis'],
+      steps: [
+        { name: 'Konzentrat abmessen', text: 'Miss ab, wie viel Konzentrat du verwenden möchtest, in Millilitern oder Unzen.' },
+        { name: 'Verdünnung wählen', text: 'Beginne bei 1:1, ein Teil Wasser oder Milch pro Teil Konzentrat; weniger bei schwächerem Konzentrat oder viel Eis.' },
+        { name: 'Wasser oder Milch zugeben', text: 'Multipliziere das Konzentrat mit der Verdünnungszahl und gib diese Menge Wasser oder Milch dazu.' },
+        { name: 'Mit Eis servieren und probieren', text: 'Mit Eis servieren, dann die Verdünnung beim nächsten Mal anpassen, wenn es zu stark oder zu schwach ist.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Schon ein Konzentrat gemacht? Gib ein, wie viel du hast und wie stark du es magst; die zuzugebende
+      Wasser- oder Milchmenge und die Glasanzahl aktualisieren sich beim Tippen.
+    </p>
+    <ArticleHero src={heroImage} alt="Abstrakte Illustration eines hohen Krugs mit geschichtetem Cold-Brew-Konzentrat, Wasser und Eis" />
+
+    <ColdBrewDilution client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Verdünne Cold-Brew-Konzentrat 1:1, ein Teil Wasser oder Milch auf einen
+          Teil Konzentrat, dann mit Eis servieren. Ein Liter Konzentrat wird zu 2 Litern Cold Brew, etwa acht
+          240-ml-Gläser.
+        </p>
+      </div>
+
+      <h2>Das Konzentrat erst noch brühen?</h2>
+      <p>
+        Dieses Werkzeug geht von einem fertigen Konzentrat aus. Um zu berechnen, wie viel Kaffee und Wasser du
+        zum Aufgießen brauchst, nutze die Cold-Brew-Einstellung des Verhältnis-Rechners: Unser Standard ist
+        1:{cb.ratio.default} ({cb.ratio.min}–{cb.ratio.max} ist der übliche Bereich), {cb.time} ziehen lassen,
+        mit einem {cb.grindLabel.toLowerCase()}en Mahlgrad. Die Mahlgrad-Tabelle zeigt, wo das auf deiner Mühle
+        liegt.
+      </p>
+
+      <h2>Eine Verdünnung wählen</h2>
+      <ul>
+        <li><strong>1 : ½ (stark):</strong> für ein schwächeres Konzentrat, ein eisgefülltes Glas oder Milchgetränke.</li>
+        <li><strong>1 : 1 (klassisch):</strong> der übliche Ausgangspunkt für ein Konzentrat, gebrüht bei etwa 1:{cb.ratio.default}.</li>
+        <li><strong>1 : 1½ bis 1 : 2 (leichter):</strong> für ein starkes Konzentrat (1:4 bis 1:6), oder wenn du es milder magst.</li>
+      </ul>
+      <p>
+        Der Stärkewert im Rechner zeigt, mit welchem heißen Kaffee dein Glas vergleichbar ist, sodass du es an
+        eine Filtertasse anpassen kannst, die dir schon schmeckt. Ändere immer nur eine Sache: Schmeckt ein Glas
+        dünn, verdünne weniger, bevor du das Rezept änderst. Schmeckt es eher sauer oder flach als schwach,
+        braucht das Konzentrat selbst Nacharbeit.
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>
