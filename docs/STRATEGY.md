@@ -5034,3 +5034,58 @@ the now-translated `coffee-extraction-terms` pages themselves, among others).
 push: still fully `skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent
 deploys both times. Netlify's billing/plan page is still the only real fix, and still outside what
 can be done for free from here.
+
+## 2026-12-15 (continued) — Batch 18: `espresso-troubleshooting` translated; six existing cross-links backfilled (commit `de886ef`)
+
+**Batch 18 (shipped):** Translated `/guides/espresso-troubleshooting/` to es/de/fr — the page
+identified at the end of batch 17 as the next candidate, since it was already linked as
+"(en inglés)"/"(auf Englisch)"/"(en anglais)" from both the `extraction-yield-calculator` pages
+(batch 9) and the espresso-troubleshooter tool pages (batch 10). 6-row symptom table, 5-item FAQ,
+and the mechanical-issues section all translated.
+
+**New data-sharing wrinkle: this guide's table uses a field the existing per-locale override table
+didn't cover.** `espresso-symptoms.ts`'s `symptom` field is shared with the troubleshooter tool
+(batch 10), but `i18n-espresso-symptoms.ts`'s `ESPRESSO_SYMPTOM_I18N` table only carried overrides
+for `label`/`cause`/`fix`/`detail` — the fields the *tool* actually renders — with a comment
+explicitly noting `symptom` was deliberately left out as "used only in the English guide's table".
+Now that the guide itself needed translating, added `symptom` to the `EspressoSymptomText`
+interface and every locale's six entries. Two of the six symptom strings interpolate the
+espresso brew method's `time` range (e.g. "Shot finishes well under 25–32 s"), so `symptom` is
+typed as `(time: string) => string` rather than a plain string, matching the batch-11
+`calendarEventDetails` precedent for generated sentences built from brew-method numbers; the
+other four ids ignore the argument. `esp.time`'s numerals/unit ("25–32 s") are locale-neutral and
+reused unchanged across all three languages.
+
+**Cross-link backfill, six files across two already-shipped batches, all in the same commit:**
+with `espresso-troubleshooting` now translated, updated the three `extraction-yield-calculator`
+pages (batch 9) and the three troubleshooter-tool pages (batch 10) to link it via `translationsFor`
+instead of the stale "(en inglés)" family of fallback labels. While already in the three tool
+pages, also noticed and fixed a second stale link in the same paragraph: they linked
+`coffee-extraction-terms` (translated in batch 17, after these pages originally shipped) with the
+same fallback label, so that cross-link was backfilled too — six total link fixes across six
+files in one pass, the largest single cross-link backfill in this rollout so far. **Reinforces
+the standing habit from batches 15/17: reopening an older translated page for one cross-link fix
+is the moment to grep that same file for every other outbound link, not just the one that brought
+you back into it.**
+
+Full check suite green (472 pages built, 0 `astro check` errors across 259 files, 31217 internal
+links, 469/471 pages through check-copy/check-mobile, check-creatives clean, all 5 tests passing,
+em-dash grep clean on all new/changed files). Playwright spot-check across all three locales
+confirmed the symptom table, FAQ, and mechanical-issues section render fully localized with no
+English leakage, and confirmed (via direct screenshots of the retrofitted `extraction-yield-calculator`
+and troubleshooter-tool pages) that the backfilled cross-links now point at the translated pages
+with their fallback labels correctly dropped, while the still-untranslated `pour-over-troubleshooting`
+link on the same paragraph correctly keeps its "(en inglés)" label. Pushed cleanly (`e9a1471..de886ef`).
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (this batch's fix
+is a data-table addition, not a new component); 18 of 97 remaining hand-authored English pages
+translated (adds `espresso-troubleshooting`). Next page-only candidates, by the same
+"clears existing (en inglés) cross-links" logic used for batches 15-18: `static-in-grounds`
+(linked as "(en inglés)" from this batch's own new pages, via the symptom table's static-electricity
+fix text) and `pour-over-troubleshooting` (linked from `extraction-yield-calculator`), both smaller
+single-topic guides; `/grinders/` remains the big one, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
