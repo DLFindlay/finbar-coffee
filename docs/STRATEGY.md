@@ -4439,3 +4439,61 @@ captured by the tool.
 
 No code changes were needed this pass — this was a verification-and-resubmission sweep, not a
 fix pass. Everything checked came back clean.
+
+## 2026-12-15 — Full-site translation: real scope, and the phased plan to get there
+
+David asked (after the language-switcher redesign) to "ensure all [pages] will be translated
+fully" into es/de/fr. Before starting a big batch push, this is the honest scope check, because
+the real number is much bigger than the 9-page pilot suggested, and there's a structural
+prerequisite that has to happen before pages can translate cleanly.
+
+**Current state:** only 3 English pages are translated (`/`, `/coffee-ratio-calculator/`,
+`/guides/coffee-to-water-ratio/`), each × es/de/fr = 9 files, registered in `src/lib/i18n.ts`'s
+`TRANSLATIONS` map.
+
+**What's left, counted directly from the repo today:**
+- **100 hand-authored `.astro` page files** under `src/pages/` (excluding the 9 already-translated
+  locale files) — 67 of those are `/guides/*`, the rest are calculators/tools, hubs, and static
+  pages (about/affiliate-disclosure/authors/etc). Minus the 3 already done, **97 unique English
+  pages** still need a genuine translated version written for each of es/de/fr — **291 more page
+  files**, each needing real, house-style-compliant prose (STYLE.md discipline applies in every
+  language, not just English), not machine-translated text.
+- **~204 programmatically-generated grinder and grinder×brew-method pages**, built from
+  `src/pages/grinders/[id].astro` and `src/pages/grinders/[id]/[method].astro` via `getStaticPaths`
+  — these aren't separate files, so they can't be hand-translated one by one. They need the dynamic
+  routes themselves extended to also emit locale-prefixed params, using translated template copy +
+  translated grinder/brew-method data fields. This is the higher-leverage, more mechanical half of
+  the work, but it's still real engineering, not a find-and-replace.
+
+**Structural blocker found while scoping this:** the interactive Svelte calculator components
+(`CostPerCupCalculator.svelte` checked directly — confirmed, and this is clearly the pattern
+across all ~20+ calculator/tool components) have their UI strings hardcoded in English directly in
+the markup ("Bag weight", "Price", "Better value", "Coffee per cup", etc.), with no locale prop or
+strings table. A translated page that embeds one of these components today would read as
+Spanish/German/French prose wrapped around an English tool — which fails the site's own bar for
+what counts as a real translation, not a label-only one. **This has to be fixed once, as shared
+infrastructure, before any tool page can be translated properly** — adding a `locale` prop plus a
+strings table to each component (same pattern as `CHROME_STRINGS` in `src/lib/i18n-strings.ts`,
+extended to cover tool-specific labels) is a prerequisite, not an optional nice-to-have.
+
+**Phased plan (in order):**
+1. Build the shared locale-string pattern for calculator/tool Svelte components (one reusable
+   convention, applied component by component) — unblocks every tool page.
+2. Extend `src/pages/grinders/[id].astro` and `[id]/[method].astro` to emit es/de/fr variants via
+   `getStaticPaths`, translating the template copy and the grinder/brew-method data labels once —
+   covers the ~204 programmatic pages in one engineering pass rather than 204 separate efforts.
+3. Translate the 97 remaining hand-authored pages in priority batches (highest-traffic/highest
+   AEO-value first — the glossary cluster, statistics hub, and top guides ahead of long-tail
+   articles), each batch going through the full build/check-links/check-copy/astro-check/
+   check-mobile suite before commit, same as any other content change.
+4. Update `TRANSLATIONS` in `src/lib/i18n.ts` and request GSC indexing per batch as it ships (per
+   the existing sitemap/indexing workflow), not all at once at the end.
+
+**Scale and cost, stated plainly:** this is on the order of 291 more hand-written page
+translations plus one system-wide component-localization pass plus one dynamic-route
+localization pass — a multi-session content and engineering program, not something that
+completes in a single pass. No paid tools or spend are needed (Google Translate/DeepL-grade output
+would be faster but would fail STYLE.md and the site's own "never reads as AI/MT-generated" bar,
+so every page gets written properly, same discipline as the English originals). Proceeding in
+batches from here on, logging each batch's progress in this file as it ships, rather than
+attempting the whole backlog in one pass.
