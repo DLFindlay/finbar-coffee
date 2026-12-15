@@ -19,10 +19,19 @@
     type MatchGrinder,
     type Method,
   } from '../lib/grinder-match';
+  import type { Locale } from '../lib/i18n';
+  import { GRINDER_QUIZ_STRINGS } from '../lib/i18n-strings';
+  import { METHOD_I18N, BUDGET_MATCH_I18N, KIND_I18N, PRIORITY_I18N } from '../lib/i18n-grinder-match';
 
-  let { grinders, liveIds = [] }: { grinders: (MatchGrinder & { name: string })[]; liveIds?: string[] } = $props();
+  let { grinders, liveIds = [], locale }: { grinders: (MatchGrinder & { name: string })[]; liveIds?: string[]; locale?: Locale } = $props();
   /** A grinder's own page once it's live (lib/pages.ts staging), else its row on the comparison table. */
   const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
+  const t = $derived(locale ? GRINDER_QUIZ_STRINGS[locale] : undefined);
+  const methodLabel = (m: { id: Method; label: string }) => (locale ? METHOD_I18N[locale][m.id].label : m.label);
+  const budgetLabel = (b: { id: Answers['budget']; label: string }) => (locale ? BUDGET_MATCH_I18N[locale][b.id] : b.label);
+  const kindLabel = (k: { id: Answers['kind']; label: string }) => (locale ? KIND_I18N[locale][k.id] : k.label);
+  const priorityText = (p: { id: Answers['priority']; label: string; hint: string }) =>
+    locale ? PRIORITY_I18N[locale][p.id] : { label: p.label, hint: p.hint };
 
   let a: Answers = $state({ methods: [], budget: '100-250', kind: 'either', priority: 'value' });
   let ready = $state(false);
@@ -33,7 +42,7 @@
     ready = true;
   });
 
-  const results = $derived(matchGrinders(grinders, a));
+  const results = $derived(matchGrinders(grinders, a, 3, locale));
   const query = $derived(answersToQuery(a));
 
   $effect(() => {
@@ -56,38 +65,38 @@
 
 <div class="quiz card">
   <fieldset>
-    <legend>1. What do you brew? <span class="muted">(pick all that apply)</span></legend>
+    <legend>{t?.q1Legend ?? '1. What do you brew?'} <span class="muted">{t?.q1Hint ?? '(pick all that apply)'}</span></legend>
     <div class="opts">
       {#each METHODS as m}
-        <button type="button" class="opt" aria-pressed={a.methods.includes(m.id)} onclick={() => toggle(m.id)}>{m.label}</button>
+        <button type="button" class="opt" aria-pressed={a.methods.includes(m.id)} onclick={() => toggle(m.id)}>{methodLabel(m)}</button>
       {/each}
     </div>
   </fieldset>
 
   <fieldset>
-    <legend>2. Budget for the grinder</legend>
+    <legend>{t?.q2Legend ?? '2. Budget for the grinder'}</legend>
     <div class="opts">
       {#each BUDGETS as b}
-        <button type="button" class="opt" aria-pressed={a.budget === b.id} onclick={() => (a.budget = b.id)}>{b.label}</button>
+        <button type="button" class="opt" aria-pressed={a.budget === b.id} onclick={() => (a.budget = b.id)}>{budgetLabel(b)}</button>
       {/each}
     </div>
   </fieldset>
 
   <fieldset>
-    <legend>3. Hand or electric?</legend>
+    <legend>{t?.q3Legend ?? '3. Hand or electric?'}</legend>
     <div class="opts">
       {#each KINDS as k}
-        <button type="button" class="opt" aria-pressed={a.kind === k.id} onclick={() => (a.kind = k.id)}>{k.label}</button>
+        <button type="button" class="opt" aria-pressed={a.kind === k.id} onclick={() => (a.kind = k.id)}>{kindLabel(k)}</button>
       {/each}
     </div>
   </fieldset>
 
   <fieldset>
-    <legend>4. What matters most?</legend>
+    <legend>{t?.q4Legend ?? '4. What matters most?'}</legend>
     <div class="opts">
       {#each PRIORITIES as p}
         <button type="button" class="opt" aria-pressed={a.priority === p.id} onclick={() => (a.priority = p.id)}>
-          {p.label}<span class="opt__hint">{p.hint}</span>
+          {priorityText(p).label}<span class="opt__hint">{priorityText(p).hint}</span>
         </button>
       {/each}
     </div>
@@ -95,24 +104,24 @@
 </div>
 
 <section class="results" aria-live="polite" aria-labelledby="quiz-results-h">
-  <h2 id="quiz-results-h">Your matches</h2>
+  <h2 id="quiz-results-h">{t?.resultsHeading ?? 'Your matches'}</h2>
   {#if !a.methods.length}
-    <p class="muted">Pick at least one brew method to see matches.</p>
+    <p class="muted">{t?.pickMethodPrompt ?? 'Pick at least one brew method to see matches.'}</p>
   {:else if !results.length}
     <p>
-      Nothing in our dataset fits all four answers. Try a higher budget or “Either” for hand or electric. Espresso
-      rules out grinders that don’t publish an espresso range.
+      {t?.noMatches ??
+        'Nothing in our dataset fits all four answers. Try a higher budget or “Either” for hand or electric. Espresso rules out grinders that don’t publish an espresso range.'}
     </p>
   {:else}
     <ol class="matches">
       {#each results as r, i}
         <li class="match card">
-          <p class="match__rank">{i === 0 ? 'Best match' : `Also consider`}</p>
+          <p class="match__rank">{i === 0 ? (t?.bestMatch ?? 'Best match') : (t?.alsoConsider ?? 'Also consider')}</p>
           <h3><a href={pageOf(r.grinder.id)}>{nameOf(r.grinder)}</a></h3>
           <ul>
             {#each r.reasons as reason}<li>{reason}</li>{/each}
           </ul>
-          <p class="small"><a href={`/grinders/#${r.grinder.id}`}>Compare its specs with others</a></p>
+          <p class="small"><a href={`/grinders/#${r.grinder.id}`}>{t?.compareLink ?? 'Compare its specs with others'}</a></p>
         </li>
       {/each}
     </ol>

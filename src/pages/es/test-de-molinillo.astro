@@ -1,0 +1,111 @@
+---
+/**
+ * Spanish translation of /grinder-quiz/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. SaveSetup (inside GrinderQuiz.svelte)
+ * is a standing-excluded always-English utility widget, same as every prior batch. The cross-link to
+ * the gift finder uses its own Spanish page, now that it's translated (batch 13); /grinders/ and
+ * /grind-size-chart/ stay English, labeled "(en inglés)".
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grinder-quiz-hero.jpg';
+import GrinderQuiz from '../../components/GrinderQuiz.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS, isLive } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+const path = '/es/test-de-molinillo/';
+const title = '¿Qué molinillo de café debería comprar? Haz el test de 30 segundos';
+const description = `Responde cuatro preguntas sobre cómo preparas café, tu presupuesto y qué es lo más importante, y te emparejamos con molinillos de nuestro conjunto de datos de ${grinders.length}, cada uno con un precio con fecha.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  brand: g.brand,
+  model: g.model,
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  adjustment_type: g.adjustment_type,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+  price_usd: g.price_usd,
+  price_checked: g.price_checked,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+const giftFinderHref = translationsFor('/coffee-gift-finder/').es ?? '/coffee-gift-finder/';
+
+const faq = [
+  {
+    q: '¿Cómo elige el test un molinillo?',
+    a: 'Solo mira molinillos dentro de tu presupuesto y del tipo que elegiste, y si haces espresso descarta cualquier molinillo sin un rango de molienda para espresso publicado. Luego los ordena por lo bien que encajan con tus métodos de preparación en nuestro conjunto de datos, y por lo que dijiste que es más importante: precio, calidad de molienda (tipo y tamaño de muela, y qué tan fino ajusta para espresso) o rapidez y facilidad.',
+  },
+  {
+    q: '¿Esto está patrocinado?',
+    a: 'No. Ninguna marca paga por aparecer o por clasificarse más alto. Algunos molinillos tienen enlaces de afiliado en nuestra página comparativa, pero si un molinillo tiene uno no influye en la puntuación.',
+  },
+  {
+    q: '¿Habéis probado todos los molinillos?',
+    a: 'No. El test empareja contra nuestro conjunto de datos de especificaciones y precios publicados, cada uno con la fecha en que lo comprobamos. Reduce el campo; lee reseñas de tu elección final antes de comprar.',
+  },
+  {
+    q: '¿Por qué no aparece mi molinillo?',
+    a: `El conjunto de datos cubre ${grinders.length} molinillos hasta ahora. Si falta un molinillo que te gustaría que incluyéramos, dínoslo a través de la página de contribuciones (en inglés) y lo añadiremos una vez verificadas sus especificaciones.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Test de molinillo', path }]}
+  schema={[
+    webAppSchema('Test de molinillo de Finbar Coffee', path, description, [
+      'Emparejamiento por método de preparación, presupuesto, manual o eléctrico, y prioridad',
+      'Los resultados se actualizan mientras respondes',
+      'Enlace de resultado compartible',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="es" />
+    <p class="lede">Cuatro preguntas rápidas. Tus coincidencias aparecen abajo mientras respondes.</p>
+    <ArticleHero src={heroImage} alt="Ilustración abstracta de un árbol de decisión ramificado que se fusiona en un molinillo de muelas cónicas, representando un test de emparejamiento de molinillos" />
+
+    <GrinderQuiz client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="es" />
+
+    <div class="prose">
+      <h2>Cómo funciona el emparejamiento</h2>
+      <p>
+        Cada coincidencia viene de nuestro <a href="/grinders/">conjunto de datos de molinillos (en inglés)</a>, el
+        mismo detrás de la tabla comparativa y la <a href="/grind-size-chart/">tabla de tamaños de molienda (en
+        inglés)</a>. Los precios se comprobaron por última vez el {fmt(datasetModified)}; cada resultado muestra su
+        propia fecha. El test nunca muestra un molinillo fuera de tu presupuesto, y ordena el resto primero por
+        ajuste al método de preparación, luego por lo que dijiste que más te importa.
+      </p>
+      <p>
+        Tus respuestas se guardan en la dirección de la página, así que puedes guardarla en marcadores o enviársela
+        a alguien. Nada de lo que introduces se nos envía.
+      </p>
+      {isLive('/coffee-gift-finder/') && (
+        <p>
+          ¿Compras para otra persona en vez de para ti? El <a href={giftFinderHref}>buscador de regalos de café</a>
+          empieza desde el presupuesto y el destinatario en vez del método de preparación, e incluye también ideas
+          sin molinillo.
+        </p>
+      )}
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

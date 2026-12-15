@@ -115,6 +115,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kaffee-geschenkefinder/',
     fr: '/fr/chercheur-de-cadeaux-cafe/',
   },
+  '/grinder-quiz/': {
+    es: '/es/test-de-molinillo/',
+    de: '/de/muehlen-quiz/',
+    fr: '/fr/quiz-moulin/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

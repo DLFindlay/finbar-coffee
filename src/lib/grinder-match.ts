@@ -13,6 +13,8 @@
  *      adjustment for espresso) or workflow (electric, single-dose, fast-workflow tags).
  * Ties go to the cheaper grinder.
  */
+import type { Locale } from './i18n.ts';
+import { METHOD_I18N, GRINDER_MATCH_REASON_STRINGS, DATE_LOCALE_MATCH, listJoin } from './i18n-grinder-match.ts';
 
 export type Method = 'espresso' | 'pour-over' | 'aeropress' | 'french-press' | 'drip' | 'moka-pot' | 'cold-brew';
 export type Kind = 'hand' | 'electric' | 'either';
@@ -114,12 +116,16 @@ export function micronsPerStep(note?: string | null): number | null {
 const money = (n: number) => `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 const isElectric = (g: MatchGrinder) => g.category !== 'hand';
 
-export function scoreGrinder(g: MatchGrinder, a: Answers): Match | null {
+export function scoreGrinder(g: MatchGrinder, a: Answers, locale?: Locale): Match | null {
   const max = BUDGETS.find((b) => b.id === a.budget)?.max ?? Infinity;
   if (g.price_usd > max) return null;
   if (a.kind === 'hand' && isElectric(g)) return null;
   if (a.kind === 'electric' && !isElectric(g)) return null;
   if (a.methods.includes('espresso') && !g.espresso_um) return null;
+
+  const r = locale ? GRINDER_MATCH_REASON_STRINGS[locale] : null;
+  const shortLabel = (m: Method) => (locale ? METHOD_I18N[locale][m].short : LABEL[m]);
+  const joined = (items: string[]) => (r ? listJoin(items, r.and) : list(items));
 
   let score = 0;
   const reasons: string[] = [];
@@ -128,16 +134,17 @@ export function scoreGrinder(g: MatchGrinder, a: Answers): Match | null {
   for (const m of a.methods) {
     if (TAGS[m].some((t) => g.best_for.includes(t))) {
       score += 3;
-      tagged.push(LABEL[m]);
+      tagged.push(shortLabel(m));
     } else if (g[RANGE[m]]) {
       score += 1;
-      capable.push(LABEL[m]);
+      capable.push(shortLabel(m));
     } else {
       return null; // can't grind for one of the reader's methods at all
     }
   }
-  if (tagged.length) reasons.push(`Recommended in our dataset for ${list(tagged)}.`);
-  if (capable.length) reasons.push(`Has a published grind range for ${list(capable)}, though it isn’t a specialist.`);
+  if (tagged.length) reasons.push(r ? r.recommendedFor(joined(tagged)) : `Recommended in our dataset for ${joined(tagged)}.`);
+  if (capable.length)
+    reasons.push(r ? r.capableFor(joined(capable)) : `Has a published grind range for ${joined(capable)}, though it isn’t a specialist.`);
 
   const step = micronsPerStep(g.step_note);
   if (a.priority === 'value') {
@@ -147,18 +154,18 @@ export function scoreGrinder(g: MatchGrinder, a: Answers): Match | null {
     score += g.burr_size_mm / 100; // larger burrs win ties
     if (g.burr_type === 'flat') {
       score += 1;
-      reasons.push(`${g.burr_size_mm} mm flat burrs.`);
+      reasons.push(r ? r.flatBurrs(g.burr_size_mm) : `${g.burr_size_mm} mm flat burrs.`);
     } else if (g.burr_size_mm >= 48) {
       score += 0.5;
-      reasons.push(`${g.burr_size_mm} mm conical burrs.`);
+      reasons.push(r ? r.conicalBurrs(g.burr_size_mm) : `${g.burr_size_mm} mm conical burrs.`);
     }
     if (a.methods.includes('espresso')) {
       if (g.adjustment_type === 'stepless') {
         score += 1.5;
-        reasons.push('Stepless adjustment, so you can make the tiny changes espresso needs.');
+        reasons.push(r ? r.stepless : 'Stepless adjustment, so you can make the tiny changes espresso needs.');
       } else if (step != null && step <= 15) {
         score += 1;
-        reasons.push(`Fine adjustment: about ${step} microns per step.`);
+        reasons.push(r ? r.fineAdjustment(step) : `Fine adjustment: about ${step} microns per step.`);
       }
     }
   } else {
@@ -166,20 +173,23 @@ export function scoreGrinder(g: MatchGrinder, a: Answers): Match | null {
     if (g.best_for.includes('fast-workflow') || g.best_for.includes('grind-by-weight')) score += 1;
     if (g.category === 'single-dose') {
       score += 0.5;
-      reasons.push('Single-dose electric: weigh the beans, press go.');
+      reasons.push(r ? r.singleDoseElectric : 'Single-dose electric: weigh the beans, press go.');
     } else if (g.category === 'hopper-electric') {
-      reasons.push('Electric with a bean hopper: no weighing each morning.');
+      reasons.push(r ? r.hopperElectric : 'Electric with a bean hopper: no weighing each morning.');
     }
   }
 
-  reasons.push(`About ${money(g.price_usd)} (price checked ${g.price_checked}).`);
+  const checkedDate = locale
+    ? new Date(`${g.price_checked}T12:00:00Z`).toLocaleDateString(DATE_LOCALE_MATCH[locale], { year: 'numeric', month: 'long', day: 'numeric' })
+    : g.price_checked;
+  reasons.push(r ? r.priceChecked(money(g.price_usd), checkedDate) : `About ${money(g.price_usd)} (price checked ${checkedDate}).`);
   return { grinder: g, score: Math.round(score * 100) / 100, reasons };
 }
 
-export function matchGrinders(all: MatchGrinder[], a: Answers, n = 3): Match[] {
+export function matchGrinders(all: MatchGrinder[], a: Answers, n = 3, locale?: Locale): Match[] {
   if (!a.methods.length) return [];
   return all
-    .map((g) => scoreGrinder(g, a))
+    .map((g) => scoreGrinder(g, a, locale))
     .filter((m): m is Match => m !== null)
     .sort((x, y) => y.score - x.score || x.grinder.price_usd - y.grinder.price_usd)
     .slice(0, n);

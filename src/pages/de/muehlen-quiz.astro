@@ -1,0 +1,110 @@
+---
+/**
+ * German translation of /grinder-quiz/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. SaveSetup (inside GrinderQuiz.svelte)
+ * is a standing-excluded always-English utility widget, same as every prior batch. The cross-link to
+ * the gift finder uses its own German page, now that it's translated (batch 13); /grinders/ and
+ * /grind-size-chart/ stay English, labeled "(auf Englisch)".
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grinder-quiz-hero.jpg';
+import GrinderQuiz from '../../components/GrinderQuiz.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS, isLive } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+const path = '/de/muehlen-quiz/';
+const title = 'Welche Kaffeemühle soll ich kaufen? Mach das 30-Sekunden-Quiz';
+const description = `Beantworte vier Fragen zu deiner Brühweise, deinem Budget und was dir am wichtigsten ist, und erhalte passende Mühlen aus unserem Datensatz von ${grinders.length}, jede mit einem datierten Preis.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  brand: g.brand,
+  model: g.model,
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  adjustment_type: g.adjustment_type,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+  price_usd: g.price_usd,
+  price_checked: g.price_checked,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+const giftFinderHref = translationsFor('/coffee-gift-finder/').de ?? '/coffee-gift-finder/';
+
+const faq = [
+  {
+    q: 'Wie wählt das Quiz eine Mühle aus?',
+    a: 'Es schaut nur auf Mühlen innerhalb deines Budgets und des gewählten Typs, und wenn du Espresso machst, schließt es jede Mühle ohne veröffentlichten Espresso-Mahlbereich aus. Dann rangiert es sie danach, wie gut sie zu deinen Brühmethoden in unserem Datensatz passen, und danach, was dir am wichtigsten ist: Preis, Mahlqualität (Mahlwerktyp und -größe sowie wie fein es für Espresso einstellt) oder Schnelligkeit und Einfachheit.',
+  },
+  {
+    q: 'Ist das gesponsert?',
+    a: 'Nein. Keine Marke zahlt dafür, zu erscheinen oder höher zu ranken. Manche Mühlen haben Affiliate-Links auf unserer Vergleichsseite, aber ob eine Mühle einen hat, spielt bei der Bewertung keine Rolle.',
+  },
+  {
+    q: 'Habt ihr jede Mühle getestet?',
+    a: 'Nein. Das Quiz vergleicht gegen unseren Datensatz veröffentlichter Spezifikationen und Preise, jede mit dem Datum, an dem wir sie geprüft haben. Es grenzt die Auswahl ein; lies Rezensionen zu deiner finalen Wahl, bevor du kaufst.',
+  },
+  {
+    q: 'Warum erscheint meine Mühle nicht?',
+    a: `Der Datensatz umfasst bisher ${grinders.length} Mühlen. Wenn eine Mühle fehlt, die du gerne aufgenommen sehen würdest, sag uns Bescheid über die Mitmach-Seite (auf Englisch), und wir fügen sie hinzu, sobald ihre Spezifikationen verifiziert sind.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mühlen-Quiz', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Mühlen-Quiz', path, description, [
+      'Matching nach Brühmethode, Budget, Hand- oder Elektromühle, und Priorität',
+      'Ergebnisse aktualisieren sich während du antwortest',
+      'Teilbarer Ergebnislink',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="de" />
+    <p class="lede">Vier schnelle Fragen. Deine Treffer erscheinen unten, während du antwortest.</p>
+    <ArticleHero src={heroImage} alt="Abstrakte Illustration eines verzweigten Entscheidungsbaums, der in ein Kegelmahlwerk übergeht und ein Mühlen-Matching-Quiz darstellt" />
+
+    <GrinderQuiz client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="de" />
+
+    <div class="prose">
+      <h2>Wie das Matching funktioniert</h2>
+      <p>
+        Jeder Treffer stammt aus unserem <a href="/grinders/">Mühlen-Datensatz (auf Englisch)</a>, demselben hinter
+        der Vergleichstabelle und der <a href="/grind-size-chart/">Mahlgrad-Tabelle (auf Englisch)</a>. Die Preise
+        wurden zuletzt am {fmt(datasetModified)} geprüft; jedes Ergebnis zeigt sein eigenes Datum. Das Quiz zeigt nie
+        eine Mühle außerhalb deines Budgets und rangiert den Rest zuerst nach Brühmethoden-Eignung, dann nach dem,
+        was dir am wichtigsten ist.
+      </p>
+      <p>
+        Deine Antworten werden in der Seitenadresse gespeichert, sodass du das Ergebnis mit einem Lesezeichen
+        versehen oder jemandem schicken kannst. Nichts, was du eingibst, wird an uns gesendet.
+      </p>
+      {isLive('/coffee-gift-finder/') && (
+        <p>
+          Kaufst du für jemand anderen statt für dich selbst? Der <a href={giftFinderHref}>Kaffee-Geschenkefinder</a>
+          beginnt mit Budget und Empfänger statt mit Brühmethode und enthält auch Nicht-Mühle-Ideen.
+        </p>
+      )}
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

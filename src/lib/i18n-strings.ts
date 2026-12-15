@@ -1340,6 +1340,65 @@ export const GIFT_FINDER_STRINGS: Record<Locale, GiftFinderStrings> = {
   },
 };
 
+export interface GrinderQuizStrings {
+  q1Legend: string;
+  q1Hint: string;
+  q2Legend: string;
+  q3Legend: string;
+  q4Legend: string;
+  resultsHeading: string;
+  pickMethodPrompt: string;
+  noMatches: string;
+  bestMatch: string;
+  alsoConsider: string;
+  compareLink: string;
+}
+
+export const GRINDER_QUIZ_STRINGS: Record<Locale, GrinderQuizStrings> = {
+  es: {
+    q1Legend: '1. ¿Qué preparas?',
+    q1Hint: '(elige todas las que correspondan)',
+    q2Legend: '2. Presupuesto para el molinillo',
+    q3Legend: '3. ¿Manual o eléctrico?',
+    q4Legend: '4. ¿Qué es lo más importante?',
+    resultsHeading: 'Tus coincidencias',
+    pickMethodPrompt: 'Elige al menos un método de preparación para ver coincidencias.',
+    noMatches:
+      'Nada en nuestro conjunto de datos encaja con las cuatro respuestas. Prueba un presupuesto más alto o "Cualquiera" para manual o eléctrico. El espresso descarta molinillos que no publican un rango de espresso.',
+    bestMatch: 'Mejor coincidencia',
+    alsoConsider: 'También considera',
+    compareLink: 'Compara sus especificaciones con otros',
+  },
+  de: {
+    q1Legend: '1. Was brühst du?',
+    q1Hint: '(wähle alles Zutreffende)',
+    q2Legend: '2. Budget für die Mühle',
+    q3Legend: '3. Hand- oder Elektromühle?',
+    q4Legend: '4. Was ist dir am wichtigsten?',
+    resultsHeading: 'Deine Treffer',
+    pickMethodPrompt: 'Wähle mindestens eine Brühmethode, um Treffer zu sehen.',
+    noMatches:
+      'Nichts in unserem Datensatz passt zu allen vier Antworten. Versuche ein höheres Budget oder "Beide" bei Hand- oder Elektromühle. Espresso schließt Mühlen aus, die keinen Espresso-Bereich veröffentlichen.',
+    bestMatch: 'Bester Treffer',
+    alsoConsider: 'Auch interessant',
+    compareLink: 'Spezifikationen mit anderen vergleichen',
+  },
+  fr: {
+    q1Legend: '1. Que préparez-vous ?',
+    q1Hint: '(cochez tout ce qui s’applique)',
+    q2Legend: '2. Budget pour le moulin',
+    q3Legend: '3. Manuel ou électrique ?',
+    q4Legend: "4. Qu'est-ce qui compte le plus ?",
+    resultsHeading: 'Vos correspondances',
+    pickMethodPrompt: 'Choisissez au moins une méthode d’infusion pour voir des correspondances.',
+    noMatches:
+      "Rien dans notre base de données ne correspond aux quatre réponses. Essayez un budget plus élevé ou « L'un ou l'autre » pour manuel ou électrique. L'espresso écarte les moulins qui ne publient pas de plage espresso.",
+    bestMatch: 'Meilleure correspondance',
+    alsoConsider: 'À considérer aussi',
+    compareLink: 'Comparer ses spécifications avec d’autres',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

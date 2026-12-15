@@ -1,0 +1,111 @@
+---
+/**
+ * French translation of /grinder-quiz/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. SaveSetup (inside GrinderQuiz.svelte)
+ * is a standing-excluded always-English utility widget, same as every prior batch. The cross-link to
+ * the gift finder uses its own French page, now that it's translated (batch 13); /grinders/ and
+ * /grind-size-chart/ stay English, labeled "(en anglais)".
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grinder-quiz-hero.jpg';
+import GrinderQuiz from '../../components/GrinderQuiz.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS, isLive } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+const path = '/fr/quiz-moulin/';
+const title = 'Quel moulin à café dois-je acheter ? Faites le quiz de 30 secondes';
+const description = `Répondez à quatre questions sur votre façon d'infuser, votre budget et ce qui compte le plus, et obtenez des moulins assortis de notre base de données de ${grinders.length}, chacun avec un prix daté.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  brand: g.brand,
+  model: g.model,
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  adjustment_type: g.adjustment_type,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+  price_usd: g.price_usd,
+  price_checked: g.price_checked,
+  best_for: g.best_for,
+}));
+
+const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+const giftFinderHref = translationsFor('/coffee-gift-finder/').fr ?? '/coffee-gift-finder/';
+
+const faq = [
+  {
+    q: 'Comment le quiz choisit-il un moulin ?',
+    a: "Il ne regarde que les moulins dans votre budget et du type choisi, et si vous faites de l'espresso, il écarte tout moulin sans plage de mouture espresso publiée. Il les classe ensuite selon leur adéquation à vos méthodes d'infusion dans notre base de données, puis selon ce que vous avez dit compter le plus : prix, qualité de mouture (type et taille de meule, et finesse de réglage pour l'espresso) ou rapidité et simplicité.",
+  },
+  {
+    q: 'Est-ce sponsorisé ?',
+    a: "Non. Aucune marque ne paie pour apparaître ou pour mieux se classer. Certains moulins ont des liens d'affiliation sur notre page comparative, mais le fait qu'un moulin en ait un n'intervient pas dans le calcul du score.",
+  },
+  {
+    q: 'Avez-vous testé chaque moulin ?',
+    a: "Non. Le quiz compare à notre base de données de spécifications et prix publiés, chacun avec la date à laquelle nous l'avons vérifié. Il réduit le champ ; lisez des avis sur votre choix final avant d'acheter.",
+  },
+  {
+    q: "Pourquoi mon moulin n'apparaît-il pas ?",
+    a: `La base de données couvre ${grinders.length} moulins jusqu'à présent. Si un moulin que vous aimeriez voir inclus manque, dites-le-nous via la page de contribution (en anglais) et nous l'ajouterons une fois ses spécifications vérifiées.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Quiz moulin', path }]}
+  schema={[
+    webAppSchema('Quiz moulin de Finbar Coffee', path, description, [
+      "Assortiment par méthode d'infusion, budget, manuel ou électrique, et priorité",
+      'Les résultats se mettent à jour pendant que vous répondez',
+      'Lien de résultat partageable',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="fr" />
+    <p class="lede">Quatre questions rapides. Vos correspondances apparaissent ci-dessous au fil de vos réponses.</p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'un arbre de décision ramifié se fondant dans un moulin à meules coniques, représentant un quiz d'assortiment de moulins" />
+
+    <GrinderQuiz client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="fr" />
+
+    <div class="prose">
+      <h2>Comment fonctionne l'assortiment</h2>
+      <p>
+        Chaque correspondance vient de notre <a href="/grinders/">base de données de moulins (en anglais)</a>, la
+        même derrière le tableau comparatif et le <a href="/grind-size-chart/">tableau des tailles de mouture (en
+        anglais)</a>. Les prix ont été vérifiés pour la dernière fois le {fmt(datasetModified)} ; chaque résultat
+        affiche sa propre date. Le quiz ne montre jamais un moulin hors de votre budget, et classe le reste d'abord
+        selon l'adéquation à la méthode d'infusion, puis selon ce que vous avez dit compter le plus.
+      </p>
+      <p>
+        Vos réponses sont enregistrées dans l'adresse de la page, vous pouvez donc mettre le résultat en favori ou
+        l'envoyer à quelqu'un. Rien de ce que vous saisissez ne nous est envoyé.
+      </p>
+      {isLive('/coffee-gift-finder/') && (
+        <p>
+          Vous achetez pour quelqu'un d'autre plutôt que pour vous ? Le <a href={giftFinderHref}>chercheur de
+          cadeaux café</a> part du budget et du destinataire plutôt que de la méthode d'infusion, et inclut aussi
+          des idées hors moulin.
+        </p>
+      )}
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>
