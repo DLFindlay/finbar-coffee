@@ -60,6 +60,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kaffee-gewicht-zu-volumen-rechner/',
     fr: '/fr/calculateur-poids-vers-volume-cafe/',
   },
+  '/moka-pot-ratio-calculator/': {
+    es: '/es/calculadora-de-ratio-de-cafetera-moka/',
+    de: '/de/kaffeekanne-moka-verhaeltnis-rechner/',
+    fr: '/fr/calculateur-ratio-cafetiere-moka/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

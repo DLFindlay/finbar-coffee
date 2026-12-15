@@ -1,0 +1,144 @@
+---
+/**
+ * German translation of /moka-pot-ratio-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import MokaRatioCalculator from '../../components/MokaRatioCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-ratio-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { BIALETTI_MOKA_SIZES, MOKA_SIZES_SOURCE } from '../../lib/moka-sizes';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const method = METHOD_BY_ID['moka-pot'];
+const path = '/de/kaffeekanne-moka-verhaeltnis-rechner/';
+const title = 'Mokakanne-Verhältnis-Rechner';
+const description =
+  'Wähle die Größe deines Bialetti-Siebeinsatzes und erhalte Kaffeedosis, Mahlgrad und Wassertemperatur dafür, mit einem Verhältnis-Schieberegler für einen stärkeren oder schwächeren Kaffee.';
+
+const faq = [
+  {
+    q: 'Welches Verhältnis sollte ich bei einer Mokakanne verwenden?',
+    a: `Mokakannen fallen stärker aus als Filterkaffee, weil das Sieb eine feste Wassermenge fasst: etwa 1:${method.ratio.min}–1:${method.ratio.max} nach Gewicht, wobei 1:${method.ratio.default} ein vernünftiger Mittelwert ist. Das liegt nah an Bialettis eigener Anleitung, die das Sieb eben befüllt und die Basis bis zum Ventil.`,
+  },
+  {
+    q: 'Warum ändert der Rechner die Kaffeemenge, nicht das Wasser?',
+    a: 'Die Basis einer Mokakanne ist ein festes Reservoir, das jedes Mal bis zum Sicherheitsventil gefüllt wird, sodass sich die Wasserseite des Verhältnisses für eine gegebene Kanne nie ändert. Der Verhältnis-Schieberegler ändert, wie fein du mahlst und wie viel Kaffee du zum Füllen des Siebs brauchst, nicht wie viel Wasser hineinkommt.',
+  },
+  {
+    q: 'Muss ich das Sieb wie bei Espresso tampern?',
+    a: 'Nein. Fülle das Trichtersieb eben mit gemahlenem Kaffee und streiche den Überschuss ab; drücke oder tampere ihn nicht. Ein getampertes Mokasieb kann den Durchfluss drosseln und das Brühen stoppen, da der Pumpendruck (etwa 1–1,5 bar) viel niedriger ist als bei einer Espressomaschine.',
+  },
+  {
+    q: 'Welcher Mahlgrad funktioniert am besten?',
+    a: `Fein-mittel, feiner als Filter, aber gröber als Espresso: etwa ${method.micron.min}–${method.micron.max} Mikrometer. Unsere Mahlgrad-Tabelle hat den vollen Bereich und einen Mühle-zu-Mühle-Umrechner.`,
+  },
+  {
+    q: 'Woher kommen die Siebgrößen?',
+    a: `Direkt aus Bialettis eigenem Produktkatalog. Die "Tassen"-Bezeichnung ist Bialettis eigene kleine Espresso-Portion, keine Kaffeetasse: Eine 6-Tassen-Kanne fasst ${BIALETTI_MOKA_SIZES.find((s) => s.cups === 6)?.ml} ml Wasser in der Basis, genug für zwei bis drei normale Kaffeetassen, einmal verdünnt oder mit Milch.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mokakanne-Verhältnis-Rechner', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Mokakanne-Verhältnis-Rechner', path, description, [
+      'Dosis, Mahlgrad und Wassertemperatur für jede Bialetti-Siebgröße',
+      'Verhältnis-Schieberegler für einen stärkeren oder schwächeren Kaffee',
+      'US-amerikanische und metrische Einheiten',
+      'Teilbare Rezept-Links',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'So berechnest du die Kaffeedosis für eine Mokakanne',
+      description: 'Nutze deine Siebgröße und ein Verhältnis, um zu berechnen, wie viel Kaffee du für eine Mokakanne mahlen solltest.',
+      path,
+      totalTime: 'PT1M',
+      supply: ['Kaffeebohnen', 'Wasser'],
+      tool: ['Mokakanne', 'Scheibenmahlwerk', 'Küchenwaage (optional)'],
+      steps: [
+        { name: 'Basis füllen', text: 'Fülle die Basis der Mokakanne mit heißem Wasser bis zum Sicherheitsventil, nicht darüber.' },
+        { name: 'Siebgröße wählen', text: 'Wähle die Tassengröße deiner Kanne; das legt fest, mit wie viel Wasser du arbeitest.' },
+        { name: 'Mahlen und Sieb füllen', text: 'Fein-mittel mahlen und das Trichtersieb eben füllen, ohne zu tampern.' },
+        { name: 'Nach Geschmack anpassen', text: 'Schmeckt es dünn, etwas feiner mahlen oder das Sieb etwas voller packen; ist er bitter, etwas gröber mahlen.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle deine Siebgröße, und Dosis, Mahlgrad und Wassertemperatur ergeben sich von selbst. Ziehe den
+      Verhältnis-Schieberegler für eine stärkere oder schwächere Tasse.
+    </p>
+    <ArticleHero src={heroImage} alt="Mokakanne brüht auf einem Gasherd" />
+
+    <MokaRatioCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Fülle die Basis bis zum Ventil, mahle dann fein-mittel und fülle das
+          Trichtersieb eben, ohne zu tampern. Das ergibt etwa 1:{method.ratio.default} Kaffee zu Wasser nach
+          Gewicht, stärker als Filterkaffee, weil das Sieb eine feste Menge fasst.
+        </p>
+      </div>
+
+      <h2>Warum der Verhältnis-Rechner einer Mokakanne rückwärts arbeitet</h2>
+      <p>
+        Die meisten Verhältnis-Rechner lassen dich Kaffee oder Wasser ändern und berechnen den anderen Wert. Die
+        Basis einer Mokakanne ist ein festes Reservoir, das jedes Mal bis zur gleichen Sicherheitsventil-Linie
+        gefüllt wird, sodass sich die Wasserseite für eine gegebene Kanne nie wirklich ändert. Was sich ändert,
+        ist, wie viel Kaffee du brauchst, um das Trichtersieb passend zu füllen, eigentlich eine Frage von
+        Mahlgrad und Packung, kein Wert auf der Waage.
+      </p>
+      <p>
+        Deshalb beginnt dieser Rechner mit der Siebgröße statt mit einem Kaffee- oder Wasserfeld: Wähle die
+        Kanne, die du besitzt, und Dosis, Mahlgrad und Temperatur werden dafür berechnet. Der
+        Verhältnis-Schieberegler lässt dich das Ergebnis stärker oder schwächer anpassen, ohne die feste
+        Wasserfüllung der Kanne zu ändern.
+      </p>
+
+      <h2>Siebgrößen auf einen Blick</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+        <table>
+          <thead><tr><th scope="col">Größe</th><th scope="col">Wasser in der Basis</th><th scope="col">Kaffee bei 1:{method.ratio.default}</th></tr></thead>
+          <tbody>
+            {BIALETTI_MOKA_SIZES.map((s) => (
+              <tr>
+                <th scope="row"><a href={`?cups=${s.cups}`}>{s.cups === 1 ? '1 Tasse' : `${s.cups} Tassen`}</a></th>
+                <td>{s.ml} ml</td>
+                <td>{Math.round((s.ml / method.ratio.default) * 10) / 10} g</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Siebkapazitäten aus <a href={MOKA_SIZES_SOURCE.url} rel="noopener">{MOKA_SIZES_SOURCE.label}</a>, demselben
+        Datensatz, der in unserem Leitfaden zu Mokakanne-Größen verwendet wird (derzeit nur auf Englisch).
+      </p>
+
+      <h2>Mahlgrad und Brühvorgang richtig hinbekommen</h2>
+      <p>
+        Mahle fein-mittel, zwischen Filter und Espresso: Unsere Mahlgrad-Tabelle hat den vollen Bereich für jede
+        Mühle und einen Einstellung-zu-Einstellung-Umrechner, falls du die Maschine wechselst. Brühe bei
+        mittlerer bis niedriger Hitze mit offenem Deckel, damit du beobachten und sofort von der Hitze nehmen
+        kannst, sobald der Fluss blass wird und zu stottern beginnt, das verhindert bitteren, überextrahierten
+        Kaffee am Ende des Durchlaufs.
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>

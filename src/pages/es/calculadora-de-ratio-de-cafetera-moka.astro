@@ -1,0 +1,142 @@
+---
+/**
+ * Spanish translation of /moka-pot-ratio-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import MokaRatioCalculator from '../../components/MokaRatioCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-ratio-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { BIALETTI_MOKA_SIZES, MOKA_SIZES_SOURCE } from '../../lib/moka-sizes';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const method = METHOD_BY_ID['moka-pot'];
+const path = '/es/calculadora-de-ratio-de-cafetera-moka/';
+const title = 'Calculadora de ratio para cafetera moka';
+const description =
+  'Elige el tamaño de tu cestillo Bialetti y obtén la dosis de café, la molienda y la temperatura del agua, con un deslizador de ratio para un café más fuerte o más suave.';
+
+const faq = [
+  {
+    q: '¿Qué ratio debo usar en una cafetera moka?',
+    a: `Las cafeteras moka salen más fuertes que el café de filtro porque el cestillo tiene una cantidad fija de agua: aproximadamente 1:${method.ratio.min}–1:${method.ratio.max} en peso, con 1:${method.ratio.default} como término medio razonable. Eso se acerca a las instrucciones de Bialetti, que llenan el cestillo a ras y la base hasta la válvula.`,
+  },
+  {
+    q: '¿Por qué la calculadora cambia la cantidad de café, no la de agua?',
+    a: 'La base de una cafetera moka es un depósito fijo que se llena hasta la válvula de seguridad siempre igual, así que el lado del agua en el ratio nunca cambia para una cafetera dada. Mover el deslizador de ratio cambia cuán fino mueles y cuánto café usas para llenar el cestillo, no cuánta agua entra.',
+  },
+  {
+    q: '¿Hay que apretar el cestillo como en espresso?',
+    a: 'No. Llena el cestillo embudo a ras con café molido y retira el exceso; no lo presiones ni lo apisones. Apretar el cestillo de una moka puede ahogar el flujo y detener la extracción, ya que la presión de la bomba (entre 1 y 1,5 bar) es mucho menor que la de una máquina de espresso.',
+  },
+  {
+    q: '¿Qué tamaño de molienda funciona mejor?',
+    a: `Fina-media, más fina que el filtro pero más gruesa que el espresso: aproximadamente ${method.micron.min}–${method.micron.max} micras. Nuestra tabla de tamaños de molienda tiene el rango completo y un conversor entre molinillos.`,
+  },
+  {
+    q: '¿De dónde salen los tamaños de cestillo?',
+    a: `Del propio catálogo de Bialetti. La denominación en "tazas" es la ración pequeña de estilo espresso propia de Bialetti, no una taza grande: una cafetera de 6 tazas contiene ${BIALETTI_MOKA_SIZES.find((s) => s.cups === 6)?.ml} ml de agua en la base, suficiente para dos o tres tazas de café normales una vez diluido o con leche.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Calculadora de ratio para cafetera moka', path }]}
+  schema={[
+    webAppSchema('Calculadora de ratio para cafetera moka de Finbar Coffee', path, description, [
+      'Dosis, molienda y temperatura del agua para cada tamaño de cestillo Bialetti',
+      'Deslizador de ratio para un café más fuerte o más suave',
+      'Unidades en sistema estadounidense y métrico',
+      'Enlaces de receta compartibles',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Cómo calcular la dosis de café para una cafetera moka',
+      description: 'Usa el tamaño de tu cestillo y un ratio para calcular cuánto café moler en una cafetera moka.',
+      path,
+      totalTime: 'PT1M',
+      supply: ['Café en grano', 'Agua'],
+      tool: ['Cafetera moka', 'Molinillo de muelas', 'Báscula de cocina (opcional)'],
+      steps: [
+        { name: 'Llena la base', text: 'Llena la base de la cafetera moka con agua caliente hasta la válvula de seguridad, sin pasarte.' },
+        { name: 'Elige el tamaño de tu cestillo', text: 'Elige el tamaño en tazas de tu cafetera; esto fija con cuánta agua vas a trabajar.' },
+        { name: 'Muele y llena el cestillo', text: 'Muele fino-medio y llena el cestillo embudo a ras, sin apretar.' },
+        { name: 'Ajusta al gusto', text: 'Si sabe flojo, muele algo más fino o llena el cestillo un poco más; si es amargo, muele algo más grueso.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Elige el tamaño de tu cestillo y la dosis, la molienda y la temperatura del agua se calculan solas. Mueve
+      el deslizador de ratio para un café más fuerte o más suave.
+    </p>
+    <ArticleHero src={heroImage} alt="Cafetera moka preparándose sobre un fogón de gas" />
+
+    <MokaRatioCalculator client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> llena la base hasta la válvula, luego muele café fino-medio y llena
+          el cestillo embudo a ras, sin apretar. Eso equivale a aproximadamente 1:{method.ratio.default} de café
+          a agua en peso, más fuerte que el filtro porque el cestillo tiene una cantidad fija.
+        </p>
+      </div>
+
+      <h2>Por qué el cálculo de ratio de una moka funciona al revés</h2>
+      <p>
+        La mayoría de calculadoras de ratio te dejan cambiar café o agua y calculan el otro valor. La base de una
+        cafetera moka es un depósito fijo que se llena siempre hasta la misma línea de la válvula de seguridad,
+        así que el lado del agua nunca cambia realmente para una cafetera dada. Lo que cambia es cuánto café
+        necesitas para llenar el cestillo embudo, que en realidad es una cuestión de molienda y compactación, no
+        una lectura de báscula.
+      </p>
+      <p>
+        Por eso esta calculadora empieza por el tamaño del cestillo en lugar de un campo de café o agua: elige la
+        cafetera que tienes y la dosis, la molienda y la temperatura se calculan para ella. El deslizador de ratio
+        te permite ajustar el resultado más fuerte o más suave sin cambiar el llenado fijo de agua de la cafetera.
+      </p>
+
+      <h2>Tamaños de cestillo de un vistazo</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+        <table>
+          <thead><tr><th scope="col">Tamaño</th><th scope="col">Agua en la base</th><th scope="col">Café a 1:{method.ratio.default}</th></tr></thead>
+          <tbody>
+            {BIALETTI_MOKA_SIZES.map((s) => (
+              <tr>
+                <th scope="row"><a href={`?cups=${s.cups}`}>{s.cups === 1 ? '1 taza' : `${s.cups} tazas`}</a></th>
+                <td>{s.ml} ml</td>
+                <td>{Math.round((s.ml / method.ratio.default) * 10) / 10} g</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Capacidades de cestillo de <a href={MOKA_SIZES_SOURCE.url} rel="noopener">{MOKA_SIZES_SOURCE.label}</a>, el
+        mismo conjunto de datos usado en nuestra guía de tamaños de cafetera moka (en inglés, por ahora).
+      </p>
+
+      <h2>Acertar con la molienda y la preparación</h2>
+      <p>
+        Muele fino-medio, entre filtro y espresso: nuestra tabla de tamaños de molienda tiene el rango completo
+        para cada molinillo, y un conversor de ajuste a ajuste si cambias de máquina. Prepara a fuego medio-bajo
+        con la tapa abierta para poder vigilar y retirarla del fuego en cuanto el chorro se vuelva pálido y
+        empiece a borbotear, lo que evita un café amargo y sobreextraído al final del vertido.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

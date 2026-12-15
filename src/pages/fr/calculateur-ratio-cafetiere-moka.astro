@@ -1,0 +1,144 @@
+---
+/**
+ * French translation of /moka-pot-ratio-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import MokaRatioCalculator from '../../components/MokaRatioCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-ratio-calculator-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { BIALETTI_MOKA_SIZES, MOKA_SIZES_SOURCE } from '../../lib/moka-sizes';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const method = METHOD_BY_ID['moka-pot'];
+const path = '/fr/calculateur-ratio-cafetiere-moka/';
+const title = 'Calculateur de ratio pour cafetière moka';
+const description =
+  'Choisissez la taille de votre panier Bialetti et obtenez la dose de café, la mouture et la température de l’eau, avec un curseur de ratio pour un café plus fort ou plus léger.';
+
+const faq = [
+  {
+    q: 'Quel ratio utiliser pour une cafetière moka ?',
+    a: `Les cafetières moka donnent un café plus fort que le filtre, car le panier contient une quantité d'eau fixe : environ 1:${method.ratio.min}–1:${method.ratio.max} en poids, avec 1:${method.ratio.default} comme compromis raisonnable. C'est proche des instructions de Bialetti elle-même, qui remplissent le panier à ras et la base jusqu'à la soupape.`,
+  },
+  {
+    q: "Pourquoi le calculateur change-t-il la quantité de café et pas celle d'eau ?",
+    a: "La base d'une cafetière moka est un réservoir fixe, rempli jusqu'à sa soupape de sécurité à chaque fois, donc le côté eau du ratio ne change jamais pour une cafetière donnée. Déplacer le curseur de ratio change la finesse de mouture et la quantité de café pour remplir le panier, pas la quantité d'eau versée.",
+  },
+  {
+    q: "Faut-il tasser le panier comme pour l'espresso ?",
+    a: "Non. Remplissez le panier entonnoir à ras avec du café moulu et retirez l'excédent ; ne le pressez ni ne le tassez. Tasser un panier moka peut étouffer le débit et bloquer l'infusion, car la pression de la pompe (environ 1 à 1,5 bar) est bien plus faible que celle d'une machine à espresso.",
+  },
+  {
+    q: 'Quelle mouture fonctionne le mieux ?',
+    a: `Fine-moyenne, plus fine que le filtre mais plus grossière que l'espresso : environ ${method.micron.min}–${method.micron.max} microns. Notre tableau des tailles de mouture donne la plage complète et un convertisseur d'un moulin à l'autre.`,
+  },
+  {
+    q: 'D’où viennent les tailles de panier ?',
+    a: `Du catalogue produit de Bialetti lui-même. L'appellation « tasse » est la petite portion de style espresso propre à Bialetti, pas une tasse à café classique : une cafetière 6 tasses contient ${BIALETTI_MOKA_SIZES.find((s) => s.cups === 6)?.ml} ml d'eau dans la base, de quoi faire deux à trois tasses de café classiques une fois dilué ou allongé avec du lait.`,
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur de ratio pour cafetière moka', path }]}
+  schema={[
+    webAppSchema('Calculateur de ratio pour cafetière moka Finbar Coffee', path, description, [
+      'Dose, mouture et température de l’eau pour chaque taille de panier Bialetti',
+      'Curseur de ratio pour un café plus fort ou plus léger',
+      'Unités impériales et métriques',
+      'Liens de recette partageables',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment calculer la dose de café pour une cafetière moka',
+      description: "Utilisez la taille de votre panier et un ratio pour calculer la quantité de café à moudre pour une cafetière moka.",
+      path,
+      totalTime: 'PT1M',
+      supply: ['Café en grains', 'Eau'],
+      tool: ['Cafetière moka', 'Moulin à meules', 'Balance de cuisine (facultatif)'],
+      steps: [
+        { name: 'Remplir la base', text: "Remplissez la base de la cafetière moka d'eau chaude jusqu'à (sans dépasser) la soupape de sécurité." },
+        { name: 'Choisir la taille du panier', text: 'Choisissez la taille en tasses de votre cafetière ; cela fixe la quantité d’eau avec laquelle vous travaillez.' },
+        { name: 'Moudre et remplir le panier', text: 'Moulez fin-moyen et remplissez le panier entonnoir à ras, sans tasser.' },
+        { name: 'Ajuster selon le goût', text: "S'il est faible, moulez un peu plus fin ou remplissez le panier un peu plus ; s'il est amer, moulez un peu plus grossier." },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Choisissez la taille de votre panier, et la dose, la mouture et la température de l'eau en découlent.
+      Déplacez le curseur de ratio pour une tasse plus forte ou plus légère.
+    </p>
+    <ArticleHero src={heroImage} alt="Cafetière moka infusant sur une gazinière" />
+
+    <MokaRatioCalculator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> remplissez la base jusqu'à la soupape, puis moulez un café fin-moyen
+          et remplissez le panier entonnoir à ras, sans tasser. Cela donne environ 1:{method.ratio.default} de
+          café pour l'eau en poids, plus fort que le filtre car le panier contient une quantité fixe.
+        </p>
+      </div>
+
+      <h2>Pourquoi le calcul de ratio d'une moka fonctionne à l'envers</h2>
+      <p>
+        La plupart des calculateurs de ratio vous laissent changer le café ou l'eau et calculent l'autre valeur.
+        La base d'une cafetière moka est un réservoir fixe, rempli à chaque fois jusqu'à la même ligne de
+        soupape de sécurité, donc le côté eau ne change jamais vraiment pour une cafetière donnée. Ce qui change,
+        c'est la quantité de café nécessaire pour remplir le panier entonnoir en conséquence, ce qui relève en
+        réalité de la mouture et du tassement, pas d'une lecture de balance.
+      </p>
+      <p>
+        C'est pourquoi ce calculateur commence par la taille du panier plutôt que par un champ café ou eau :
+        choisissez la cafetière que vous possédez, et la dose, la mouture et la température en sont déduites. Le
+        curseur de ratio vous permet d'ajuster le résultat plus fort ou plus léger sans changer le remplissage
+        d'eau fixe de la cafetière.
+      </p>
+
+      <h2>Tailles de panier en un coup d'œil</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Taille</th><th scope="col">Eau dans la base</th><th scope="col">Café à 1:{method.ratio.default}</th></tr></thead>
+          <tbody>
+            {BIALETTI_MOKA_SIZES.map((s) => (
+              <tr>
+                <th scope="row"><a href={`?cups=${s.cups}`}>{s.cups === 1 ? '1 tasse' : `${s.cups} tasses`}</a></th>
+                <td>{s.ml} ml</td>
+                <td>{Math.round((s.ml / method.ratio.default) * 10) / 10} g</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Capacités de panier d'après <a href={MOKA_SIZES_SOURCE.url} rel="noopener">{MOKA_SIZES_SOURCE.label}</a>,
+        le même jeu de données utilisé dans notre guide des tailles de cafetière moka (pour l'instant en
+        anglais).
+      </p>
+
+      <h2>Bien régler la mouture et l'infusion</h2>
+      <p>
+        Moulez fin-moyen, entre le filtre et l'espresso : notre tableau des tailles de mouture couvre toute la
+        plage pour chaque moulin, avec un convertisseur de réglage à réglage si vous changez de machine. Faites
+        infuser à feu moyen-doux, couvercle ouvert, pour pouvoir surveiller et retirer la cafetière du feu dès
+        que le débit pâlit et se met à crachoter, ce qui évite un café amer et sur-extrait en fin d'écoulement.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

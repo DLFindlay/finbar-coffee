@@ -6,8 +6,16 @@
   import { BIALETTI_MOKA_SIZES } from '../lib/moka-sizes';
   import { G_PER_OZ, ML_PER_FL_OZ, tempRange, weight, volume } from '../lib/units';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { MOKA_RATIO_STRINGS } from '../lib/i18n-strings';
+  import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
+
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? MOKA_RATIO_STRINGS[locale] : undefined);
 
   const method = METHOD_BY_ID['moka-pot'];
+  const grindLabel = $derived(locale ? (BREW_METHOD_I18N[locale]['moka-pot']?.grindLabel ?? method.grindLabel) : method.grindLabel);
+  const methodNote = $derived(locale ? (BREW_METHOD_I18N[locale]['moka-pot']?.note ?? method.note) : method.note);
 
   let sizeMl = $state(185); // 4-cup Bialetti, the most common size
   let ratio = $state(method.ratio.default);
@@ -84,18 +92,18 @@
   <div class="calc__top">
     {#if method.icon}<img class="micon" src={method.icon} alt="" width="56" height="56" />{/if}
     <label class="field field--size">
-      <span>Pot size</span>
+      <span>{t?.potSize ?? 'Pot size'}</span>
       <select value={sizeMl} onchange={(e) => selectSize(Number(e.currentTarget.value))}>
         {#each BIALETTI_MOKA_SIZES as s}
-          <option value={s.ml}>{s.cups === 1 ? '1 cup' : `${s.cups} cups`} ({s.ml} ml base)</option>
+          <option value={s.ml}>{t ? `${t.cupsLabel(s.cups)} ${t.mlBase(s.ml)}` : `${s.cups === 1 ? '1 cup' : `${s.cups} cups`} (${s.ml} ml base)`}</option>
         {/each}
       </select>
     </label>
-    <UnitToggle source="moka_ratio_calculator" />
+    <UnitToggle source="moka_ratio_calculator" {locale} />
   </div>
 
   <label class="field field--ratio">
-    <span>Ratio (1 : …)</span>
+    <span>{t?.ratioLabel ?? 'Ratio (1 : …)'}</span>
     <input
       class="slider"
       type="range"
@@ -104,53 +112,52 @@
       step="0.5"
       value={ratio}
       oninput={onRatio}
-      aria-label="Ratio"
+      aria-label={t?.ratioLabel ?? 'Ratio'}
     />
     <div class="ratio-readout">1 : {round(ratio, 1)}</div>
   </label>
   <p class="range-hint small muted">
-    Bialetti's own instructions work out to about 1:{method.ratio.default}. Typical moka range: 1:{method.ratio.min}–1:{method.ratio.max}.
-    {#if ratio < method.ratio.min}Stronger than typical.{:else if ratio > method.ratio.max}Weaker than typical.{/if}
+    {t?.rangeHint(method.ratio.default, method.ratio.min, method.ratio.max) ?? `Bialetti's own instructions work out to about 1:${method.ratio.default}. Typical moka range: 1:${method.ratio.min}–1:${method.ratio.max}.`}
+    {#if ratio < method.ratio.min}{t?.stronger ?? 'Stronger than typical.'}{:else if ratio > method.ratio.max}{t?.weaker ?? 'Weaker than typical.'}{/if}
   </p>
 
   <dl class="calc__out" aria-live="polite">
     <div>
-      <dt>Water (fill to the valve)</dt>
+      <dt>{t?.waterDt ?? 'Water (fill to the valve)'}</dt>
       <dd>{volume(sizeMl, $units)}</dd>
-      <dd class="sub">{us ? `${Math.round(sizeMl)} ml` : `${round(sizeMl / ML_PER_FL_OZ, 1)} fl oz`} · the {size.cups === 1 ? '1-cup' : `${size.cups}-cup`} basket's fixed fill</dd>
+      <dd class="sub">{t?.waterSub(us ? `${Math.round(sizeMl)} ml` : `${round(sizeMl / ML_PER_FL_OZ, 1)} fl oz`, size.cups) ?? `${us ? `${Math.round(sizeMl)} ml` : `${round(sizeMl / ML_PER_FL_OZ, 1)} fl oz`} · the ${size.cups === 1 ? '1-cup' : `${size.cups}-cup`} basket's fixed fill`}</dd>
     </div>
     <div>
-      <dt>Ground coffee</dt>
+      <dt>{t?.groundDt ?? 'Ground coffee'}</dt>
       <dd>{weight(doseG, $units)}</dd>
-      <dd class="sub">{us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} · fill the funnel basket level, don't tamp</dd>
+      <dd class="sub">{t?.groundSub(us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`) ?? `${us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} · fill the funnel basket level, don't tamp`}</dd>
     </div>
     <div>
-      <dt>Water temperature</dt>
+      <dt>{t?.tempDt ?? 'Water temperature'}</dt>
       <dd>{tempRange(method.tempF, $units)}</dd>
-      <dd class="sub">Start with hot water in the base; brew time {method.time}</dd>
+      <dd class="sub">{t?.tempSub(method.time) ?? `Start with hot water in the base; brew time ${method.time}`}</dd>
     </div>
     <div>
-      <dt>Grind</dt>
-      <dd>{method.grindLabel}</dd>
-      <dd class="sub">~{method.micron.min}–{method.micron.max} µm · <a href={`/grind-size-chart/#${method.id}`}>chart</a></dd>
+      <dt>{t?.grindDt ?? 'Grind'}</dt>
+      <dd>{grindLabel}</dd>
+      <dd class="sub">~{method.micron.min}–{method.micron.max} µm · <a href={`/grind-size-chart/#${method.id}`}>{t?.chartLink ?? 'chart'}</a></dd>
     </div>
   </dl>
 
   <p class="note small">
-    {method.note} Basket size, not the ratio slider, is what actually sets your dose on a moka pot: the funnel
-    only holds so much, so changing the ratio changes how much coffee you grind to fill it, not how much water
-    goes in the base.
+    {methodNote} {t?.noteSuffix ?? "Basket size, not the ratio slider, is what actually sets your dose on a moka pot: the funnel only holds so much, so changing the ratio changes how much coffee you grind to fill it, not how much water goes in the base."}
   </p>
 
   <div class="calc__actions">
-    <button class="btn" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link to this recipe'}</button>
-    <span class="small muted">Runs entirely in your browser, offline too once loaded.</span>
+    <button class="btn" type="button" onclick={copyLink}>{copied ? (t?.linkCopied ?? 'Link copied') : (t?.copyLink ?? 'Copy link to this recipe')}</button>
+    <span class="small muted">{t?.runsOffline ?? 'Runs entirely in your browser, offline too once loaded.'}</span>
   </div>
 </div>
 
 <style>
   .calc {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .calc__top {

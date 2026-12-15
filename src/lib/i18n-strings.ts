@@ -306,6 +306,100 @@ export const BEAN_WEIGHT_STRINGS: Record<Locale, BeanWeightStrings> = {
   },
 };
 
+export interface MokaRatioStrings {
+  potSize: string;
+  cupsLabel: (cups: number) => string;
+  mlBase: (ml: number) => string;
+  ratioLabel: string;
+  rangeHint: (defaultRatio: number, min: number, max: number) => string;
+  stronger: string;
+  weaker: string;
+  waterDt: string;
+  waterSub: (fill: string, cups: number) => string;
+  groundDt: string;
+  groundSub: (amount: string) => string;
+  tempDt: string;
+  tempSub: (time: string) => string;
+  grindDt: string;
+  chartLink: string;
+  noteSuffix: string;
+  linkCopied: string;
+  copyLink: string;
+  runsOffline: string;
+}
+
+export const MOKA_RATIO_STRINGS: Record<Locale, MokaRatioStrings> = {
+  es: {
+    potSize: 'Tamaño de la cafetera',
+    cupsLabel: (cups) => (cups === 1 ? '1 taza' : `${cups} tazas`),
+    mlBase: (ml) => `(${ml} ml en la base)`,
+    ratioLabel: 'Ratio (1 : …)',
+    rangeHint: (defaultRatio, min, max) =>
+      `Las instrucciones de Bialetti equivalen aproximadamente a 1:${defaultRatio}. Rango habitual de moka: 1:${min}–1:${max}.`,
+    stronger: 'Más fuerte de lo habitual.',
+    weaker: 'Más suave de lo habitual.',
+    waterDt: 'Agua (llenar hasta la válvula)',
+    waterSub: (fill, cups) => `${fill} · el llenado fijo del cestillo de ${cups === 1 ? '1 taza' : `${cups} tazas`}`,
+    groundDt: 'Café molido',
+    groundSub: (amount) => `${amount} · llena el cestillo a ras, sin apretar`,
+    tempDt: 'Temperatura del agua',
+    tempSub: (time) => `Empieza con agua caliente en la base; tiempo de preparación ${time}`,
+    grindDt: 'Molienda',
+    chartLink: 'tabla',
+    noteSuffix:
+      'El tamaño del cestillo, no el deslizador de ratio, es lo que realmente fija la dosis en una cafetera moka: el embudo solo tiene una capacidad fija, así que cambiar el ratio cambia cuánto café mueles para llenarlo, no cuánta agua entra en la base.',
+    linkCopied: 'Enlace copiado',
+    copyLink: 'Copiar enlace a esta receta',
+    runsOffline: 'Funciona enteramente en tu navegador, incluso sin conexión una vez cargado.',
+  },
+  de: {
+    potSize: 'Kannengröße',
+    cupsLabel: (cups) => (cups === 1 ? '1 Tasse' : `${cups} Tassen`),
+    mlBase: (ml) => `(${ml} ml Basis)`,
+    ratioLabel: 'Verhältnis (1 : …)',
+    rangeHint: (defaultRatio, min, max) =>
+      `Bialettis eigene Anleitung entspricht etwa 1:${defaultRatio}. Typischer Moka-Bereich: 1:${min}–1:${max}.`,
+    stronger: 'Stärker als üblich.',
+    weaker: 'Schwächer als üblich.',
+    waterDt: 'Wasser (bis zum Ventil auffüllen)',
+    waterSub: (fill, cups) => `${fill} · die feste Füllmenge des ${cups === 1 ? '1-Tassen' : `${cups}-Tassen`}-Siebs`,
+    groundDt: 'Gemahlener Kaffee',
+    groundSub: (amount) => `${amount} · Siebträger eben füllen, nicht andrücken`,
+    tempDt: 'Wassertemperatur',
+    tempSub: (time) => `Mit heißem Wasser in der Basis beginnen; Brühzeit ${time}`,
+    grindDt: 'Mahlgrad',
+    chartLink: 'Tabelle',
+    noteSuffix:
+      'Die Siebgröße, nicht der Verhältnis-Schieberegler, bestimmt die tatsächliche Dosis bei einer Mokakanne: Der Trichter fasst nur eine feste Menge, also ändert eine andere Ratio, wie viel Kaffee du zum Füllen mahlst, nicht wie viel Wasser in die Basis kommt.',
+    linkCopied: 'Link kopiert',
+    copyLink: 'Link zu diesem Rezept kopieren',
+    runsOffline: 'Läuft vollständig in deinem Browser, nach dem Laden auch offline.',
+  },
+  fr: {
+    potSize: 'Taille de la cafetière',
+    cupsLabel: (cups) => (cups === 1 ? '1 tasse' : `${cups} tasses`),
+    mlBase: (ml) => `(${ml} ml dans la base)`,
+    ratioLabel: 'Ratio (1 : …)',
+    rangeHint: (defaultRatio, min, max) =>
+      `Les instructions de Bialetti équivalent à environ 1:${defaultRatio}. Fourchette moka habituelle : 1:${min}–1:${max}.`,
+    stronger: 'Plus fort que d’habitude.',
+    weaker: 'Plus léger que d’habitude.',
+    waterDt: 'Eau (remplir jusqu’à la soupape)',
+    waterSub: (fill, cups) => `${fill} · le remplissage fixe du panier ${cups === 1 ? '1 tasse' : `${cups} tasses`}`,
+    groundDt: 'Café moulu',
+    groundSub: (amount) => `${amount} · remplissez le panier à ras, sans tasser`,
+    tempDt: 'Température de l’eau',
+    tempSub: (time) => `Commencez avec de l’eau chaude dans la base ; temps d’infusion ${time}`,
+    grindDt: 'Mouture',
+    chartLink: 'tableau',
+    noteSuffix:
+      "La taille du panier, et non le curseur de ratio, est ce qui fixe réellement la dose sur une cafetière moka : l'entonnoir n'a qu'une capacité fixe, donc changer le ratio change la quantité de café moulu pour le remplir, pas la quantité d'eau versée dans la base.",
+    linkCopied: 'Lien copié',
+    copyLink: 'Copier le lien vers cette recette',
+    runsOffline: 'Fonctionne entièrement dans votre navigateur, même hors ligne une fois chargée.',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {
