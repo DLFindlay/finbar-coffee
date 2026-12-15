@@ -105,6 +105,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/entkalkungskalender-generator/',
     fr: '/fr/generateur-calendrier-detartrage/',
   },
+  '/burr-finder/': {
+    es: '/es/buscador-de-muelas/',
+    de: '/de/mahlwerk-finder/',
+    fr: '/fr/chercheur-de-meules/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

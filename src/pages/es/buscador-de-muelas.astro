@@ -1,0 +1,105 @@
+---
+/**
+ * Spanish translation of /burr-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(en inglés)". Grinder names/categories come straight
+ * from grinders.ts and stay as product names, not translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-finder-hero.jpg';
+import BurrFinder from '../../components/BurrFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/buscador-de-muelas/';
+const title = 'Buscador de muelas: encuentra un tipo y tamaño de muela en nuestra comparativa de molinillos';
+const description = `Filtra nuestro conjunto de datos de ${grinders.length} molinillos por tipo y tamaño de muela para ver qué modelos comparten especificación: útil cuando un juego de muelas está desgastado y estás buscando precio de repuesto.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  price_usd: g.price_usd,
+}));
+
+const faq = [
+  {
+    q: '¿Coincidir el tamaño de muela significa que un juego encajará en mi molinillo?',
+    a: 'No por sí solo. El diámetro y tipo de muela (cónica o plana) son un punto de partida, pero el patrón de tornillos, la forma del eje de transmisión y el portamuelas también tienen que coincidir, y ninguno de esos está en nuestro conjunto de datos. Comprueba siempre la pieza de repuesto oficial del fabricante antes de comprar.',
+  },
+  {
+    q: '¿Cuál es la diferencia entre muelas cónicas y planas?',
+    a: 'Las muelas cónicas tienen forma de cono y se anidan una dentro de la otra; las planas son dos discos paralelos enfrentados. Nuestra guía de muelas cónicas frente a planas (en inglés) cubre cómo afecta eso a la molienda, la retención y el coste.',
+  },
+  {
+    q: '¿Por qué algunos tamaños son más comunes que otros?',
+    a: 'Los fabricantes de muelas suministran un conjunto limitado de diámetros estándar, y los fabricantes de molinillos diseñan en torno al que encaja con su precio y su mecanismo, por lo que los modelos se agrupan en torno a unos pocos tamaños comunes en vez de repartirse de forma uniforme.',
+  },
+  {
+    q: '¿Con qué frecuencia hay que reemplazar las muelas?',
+    a: 'Depende mucho del material de la muela y de cuánto muelas: consulta nuestra guía de cuándo reemplazar las muelas (en inglés) para ver los rangos que publican los fabricantes.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Buscador de muelas', path }]}
+  schema={[
+    webAppSchema('Buscador de muelas de Finbar Coffee', path, description, [
+      'Filtra molinillos por tipo y tamaño de muela, con tolerancia de tamaño',
+      'Agrupa los molinillos coincidentes',
+      'Enlaza directamente a la página de cada molinillo',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="es" />
+    <p class="lede">Elige un tipo y tamaño de muela para ver qué molinillos de nuestra comparativa lo comparten.</p>
+    <ArticleHero src={heroImage} alt="Dos molinillos de espresso comerciales uno junto al otro con sus tolvas de granos visibles" />
+
+    <BurrFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> esta herramienta solo comprueba el tipo y diámetro de muela
+          contra nuestro conjunto de datos. Que coincida el tamaño no garantiza que un juego de muelas
+          encaje físicamente en otro molinillo: comprueba siempre con la pieza de repuesto oficial del
+          fabricante.
+        </p>
+      </div>
+
+      <h2>Por qué el tamaño de muela por sí solo no basta</h2>
+      <p>
+        Dos molinillos pueden usar una muela del mismo tamaño y aun así no compartir una pieza de repuesto
+        compatible. La muela tiene que asentarse en el portamuelas correcto, alinearse con el patrón de
+        tornillos correcto y girar en un eje de transmisión de la forma correcta, y los fabricantes no
+        publican todo eso en una forma que este conjunto de datos pueda comprobar automáticamente. Trata una
+        coincidencia aquí como un motivo para ir a comprobar el número de pieza del fabricante, no como un
+        ajuste confirmado.
+      </p>
+      <p>
+        Para saber qué cambia realmente el tipo y tamaño de muela en tu molienda, consulta
+        <a href="/guides/what-is-a-burr-grinder/">qué es un molinillo de muelas (en inglés)</a> y
+        <a href="/guides/conical-vs-flat-burrs/">muelas cónicas frente a planas (en inglés)</a>. Si estás
+        intentando averiguar si es hora de reemplazar las muelas, nuestra
+        <a href="/guides/burr-replacement-timing/">guía de cuándo reemplazar las muelas (en inglés)</a> cubre
+        los rangos que publican los fabricantes.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

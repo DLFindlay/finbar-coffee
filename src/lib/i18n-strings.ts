@@ -1225,6 +1225,73 @@ export const DESCALE_GENERATOR_STRINGS: Record<Locale, DescaleGeneratorStrings> 
   },
 };
 
+export interface BurrFinderStrings {
+  burrTypeLabel: string;
+  either: string;
+  conical: string;
+  flat: string;
+  burrSizeLabel: string;
+  pickSize: string;
+  toleranceLabel: string;
+  exactOnly: string;
+  within1mm: string;
+  within2mm: string;
+  pickSizePrompt: string;
+  noMatches: string;
+  compatNote: string;
+}
+
+export const BURR_FINDER_STRINGS: Record<Locale, BurrFinderStrings> = {
+  es: {
+    burrTypeLabel: 'Tipo de muela',
+    either: 'Cualquiera',
+    conical: 'Cónica',
+    flat: 'Plana',
+    burrSizeLabel: 'Tamaño de muela',
+    pickSize: 'Elige un tamaño…',
+    toleranceLabel: 'Dentro de ± mm',
+    exactOnly: 'Solo tamaño exacto',
+    within1mm: '±1 mm',
+    within2mm: '±2 mm',
+    pickSizePrompt: 'Elige un tamaño arriba, o ve directo a un molinillo que ya tengas:',
+    noMatches: 'Ningún molinillo en nuestro conjunto de datos coincide con ese tipo y tamaño dentro de la tolerancia elegida. Prueba a ampliarla a ±2 mm.',
+    compatNote:
+      'Coincidir solo en tamaño y tipo no garantiza que una muela encaje físicamente en otro molinillo: el patrón de tornillos, la forma del eje de transmisión y el portamuelas también tienen que coincidir, y eso no está en nuestro conjunto de datos. Comprueba siempre la pieza de repuesto oficial del fabricante antes de comprar.',
+  },
+  de: {
+    burrTypeLabel: 'Mahlwerktyp',
+    either: 'Beide',
+    conical: 'Kegelmahlwerk',
+    flat: 'Scheibenmahlwerk',
+    burrSizeLabel: 'Mahlwerkgröße',
+    pickSize: 'Größe wählen…',
+    toleranceLabel: 'Innerhalb ± mm',
+    exactOnly: 'Nur exakte Größe',
+    within1mm: '±1 mm',
+    within2mm: '±2 mm',
+    pickSizePrompt: 'Wähle oben eine Größe, oder springe direkt zu einer Mühle, die du schon besitzt:',
+    noMatches: 'Keine Mühle in unserem Datensatz entspricht diesem Typ und dieser Größe innerhalb der gewählten Toleranz. Versuche es mit ±2 mm.',
+    compatNote:
+      'Eine Übereinstimmung bei Größe und Typ allein garantiert nicht, dass ein Mahlwerk physisch in eine andere Mühle passt: Lochmuster, Antriebswellenform und Mahlwerkträger müssen ebenfalls passen, und das steht nicht in unserem Datensatz. Prüfe vor dem Kauf immer die offizielle Ersatzteilnummer des Herstellers.',
+  },
+  fr: {
+    burrTypeLabel: 'Type de meule',
+    either: "L'un ou l'autre",
+    conical: 'Conique',
+    flat: 'Plate',
+    burrSizeLabel: 'Taille de meule',
+    pickSize: 'Choisir une taille…',
+    toleranceLabel: 'À ± mm près',
+    exactOnly: 'Taille exacte uniquement',
+    within1mm: '±1 mm',
+    within2mm: '±2 mm',
+    pickSizePrompt: "Choisissez une taille ci-dessus, ou allez directement à un moulin que vous possédez déjà :",
+    noMatches: "Aucun moulin de notre base de données ne correspond à ce type et à cette taille dans la tolérance choisie. Essayez de l'élargir à ±2 mm.",
+    compatNote:
+      "Faire correspondre seulement la taille et le type ne garantit pas qu'une meule s'adaptera physiquement à un autre moulin : le schéma de vis, la forme de l'arbre d'entraînement et le porte-meule doivent aussi correspondre, et cela ne figure pas dans notre base de données. Vérifiez toujours la référence de pièce officielle du fabricant avant d'acheter.",
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

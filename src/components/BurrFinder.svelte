@@ -6,6 +6,8 @@
    * burr carrier shape), which varies even between two grinders with an identical burr diameter.
    */
   import { track } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { BURR_FINDER_STRINGS } from '../lib/i18n-strings';
 
   type Grinder = {
     id: string;
@@ -17,7 +19,9 @@
     price_usd: number;
   };
 
-  let { grinders, liveIds = [] }: { grinders: Grinder[]; liveIds?: string[] } = $props();
+  let { grinders, liveIds = [], locale = undefined }: { grinders: Grinder[]; liveIds?: string[]; locale?: Locale } =
+    $props();
+  const t = $derived(locale ? BURR_FINDER_STRINGS[locale] : undefined);
 
   const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
 
@@ -60,18 +64,18 @@
 <div class="finder card">
   <div class="finder__controls">
     <label class="field">
-      <span>Burr type</span>
+      <span>{t?.burrTypeLabel ?? 'Burr type'}</span>
       <select value={burrType} onchange={(e) => (burrType = e.currentTarget.value as typeof burrType)}>
-        <option value="any">Either</option>
-        <option value="conical">Conical</option>
-        <option value="flat">Flat</option>
+        <option value="any">{t?.either ?? 'Either'}</option>
+        <option value="conical">{t?.conical ?? 'Conical'}</option>
+        <option value="flat">{t?.flat ?? 'Flat'}</option>
       </select>
     </label>
 
     <label class="field field--size">
-      <span>Burr size</span>
+      <span>{t?.burrSizeLabel ?? 'Burr size'}</span>
       <select value={sizeMm ?? ''} onchange={(e) => (sizeMm = e.currentTarget.value ? Number(e.currentTarget.value) : null)}>
-        <option value="">Pick a size…</option>
+        <option value="">{t?.pickSize ?? 'Pick a size…'}</option>
         {#each sizes as s}
           <option value={s}>{s} mm</option>
         {/each}
@@ -79,18 +83,18 @@
     </label>
 
     <label class="field field--tol">
-      <span>Within ± mm</span>
+      <span>{t?.toleranceLabel ?? 'Within ± mm'}</span>
       <select value={tolerance} onchange={(e) => (tolerance = Number(e.currentTarget.value))}>
-        <option value={0}>Exact size only</option>
-        <option value={1}>±1 mm</option>
-        <option value={2}>±2 mm</option>
+        <option value={0}>{t?.exactOnly ?? 'Exact size only'}</option>
+        <option value={1}>{t?.within1mm ?? '±1 mm'}</option>
+        <option value={2}>{t?.within2mm ?? '±2 mm'}</option>
       </select>
     </label>
   </div>
 
   {#if sizeMm === null}
     <p class="muted">
-      Pick a size above, or jump straight to a grinder you already own:
+      {t?.pickSizePrompt ?? 'Pick a size above, or jump straight to a grinder you already own:'}
       <span class="chips">
         {#each sizes as s}
           <button type="button" class="chip" onclick={() => pick(s)}>{s} mm</button>
@@ -98,12 +102,12 @@
       </span>
     </p>
   {:else if !matches.length}
-    <p>No grinder in our dataset matches that type and size within the tolerance you picked. Try widening it to ±2 mm.</p>
+    <p>{t?.noMatches ?? 'No grinder in our dataset matches that type and size within the tolerance you picked. Try widening it to ±2 mm.'}</p>
   {:else}
     <div class="groups">
       {#each grouped as g (g.key)}
         <section class="group">
-          <h3>{g.size} mm {g.burrType}</h3>
+          <h3>{g.size} mm {g.burrType === 'conical' ? (t?.conical ?? 'conical') : (t?.flat ?? 'flat')}</h3>
           <ul class="chips">
             {#each g.list as gr}
               <li><a class="chip chip--link" href={pageOf(gr.id)}>{gr.name}</a></li>
@@ -113,9 +117,7 @@
       {/each}
     </div>
     <p class="note small">
-      Matching on size and type alone doesn't confirm a burr will physically fit another grinder — the bolt pattern,
-      drive shaft shape and burr carrier still have to match too, and those aren't in our dataset. Always check the
-      manufacturer's own replacement part before buying.
+      {t?.compatNote ?? "Matching on size and type alone doesn't confirm a burr will physically fit another grinder — the bolt pattern, drive shaft shape and burr carrier still have to match too, and those aren't in our dataset. Always check the manufacturer's own replacement part before buying."}
     </p>
   {/if}
 </div>

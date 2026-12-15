@@ -1,0 +1,105 @@
+---
+/**
+ * French translation of /burr-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(en anglais)". Grinder names/categories come
+ * straight from grinders.ts and stay as product names, not translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-finder-hero.jpg';
+import BurrFinder from '../../components/BurrFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/fr/chercheur-de-meules/';
+const title = 'Chercheur de meules : trouvez un type et une taille de meule dans notre comparatif de moulins';
+const description = `Filtrez notre base de données de ${grinders.length} moulins par type et taille de meule pour voir quels modèles partagent une spécification de meule : utile quand un jeu de meules est usé et que vous en cherchez le prix de remplacement.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  price_usd: g.price_usd,
+}));
+
+const faq = [
+  {
+    q: 'Une taille de meule correspondante signifie-t-elle qu’un jeu de meules s’adaptera à mon moulin ?',
+    a: "Pas à elle seule. Le diamètre et le type de meule (conique ou plate) sont un point de départ, mais le schéma de vis, la forme de l'arbre d'entraînement et le porte-meule doivent aussi correspondre, et rien de tout cela ne figure dans notre base de données. Vérifiez toujours auprès de la référence de pièce officielle du fabricant avant d'acheter.",
+  },
+  {
+    q: 'Quelle est la différence entre meules coniques et plates ?',
+    a: "Les meules coniques sont en forme de cône et s'emboîtent l'une dans l'autre ; les meules plates sont deux disques parallèles se faisant face. Notre guide meules coniques contre plates (en anglais) explique comment cela affecte la mouture, la rétention et le coût.",
+  },
+  {
+    q: 'Pourquoi certaines tailles sont-elles plus courantes que d’autres ?',
+    a: "Les fabricants de meules proposent un ensemble limité de diamètres standards, et les fabricants de moulins conçoivent autour de celui qui correspond à leur gamme de prix et à leur mécanique, d'où des modèles regroupés autour de quelques tailles courantes plutôt que répartis uniformément.",
+  },
+  {
+    q: 'À quelle fréquence faut-il remplacer les meules ?',
+    a: "Cela dépend beaucoup du matériau de la meule et de la quantité moulue : consultez notre guide sur le moment de remplacer les meules (en anglais) pour les plages publiées par les fabricants.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Chercheur de meules', path }]}
+  schema={[
+    webAppSchema('Chercheur de meules de Finbar Coffee', path, description, [
+      'Filtre les moulins par type et taille de meule, avec une tolérance de taille',
+      'Regroupe les moulins correspondants',
+      'Renvoie directement vers la page de chaque moulin',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="fr" />
+    <p class="lede">Choisissez un type et une taille de meule pour voir quels moulins de notre comparatif les partagent.</p>
+    <ArticleHero src={heroImage} alt="Deux moulins à espresso commerciaux côte à côte avec leurs trémies à grains visibles" />
+
+    <BurrFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> cet outil vérifie uniquement le type et le diamètre de meule par
+          rapport à notre base de données. Une taille correspondante ne garantit pas qu'un jeu de meules
+          s'adaptera physiquement à un autre moulin : vérifiez toujours auprès de la pièce de remplacement
+          officielle du fabricant.
+        </p>
+      </div>
+
+      <h2>Pourquoi la taille de meule seule ne suffit pas</h2>
+      <p>
+        Deux moulins peuvent utiliser une meule de taille identique et ne pas partager une pièce de
+        remplacement compatible pour autant. La meule doit se loger sur le bon porte-meule, s'aligner sur le
+        bon schéma de vis et tourner sur un arbre d'entraînement de la bonne forme, et les fabricants ne
+        publient pas tout cela sous une forme que cette base de données peut vérifier automatiquement.
+        Considérez une correspondance ici comme une raison d'aller vérifier la référence du fabricant, pas
+        comme un ajustement confirmé.
+      </p>
+      <p>
+        Pour en savoir plus sur ce que le type et la taille de meule changent réellement à votre mouture,
+        consultez <a href="/guides/what-is-a-burr-grinder/">qu'est-ce qu'un moulin à meules (en anglais)</a> et
+        <a href="/guides/conical-vs-flat-burrs/">meules coniques contre plates (en anglais)</a>. Si vous
+        cherchez à savoir s'il est temps de remplacer les meules, notre
+        <a href="/guides/burr-replacement-timing/">guide sur le moment de remplacer les meules (en anglais)</a>
+        couvre les plages publiées par les fabricants.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,103 @@
+---
+/**
+ * German translation of /burr-finder/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(auf Englisch)". Grinder names/categories come
+ * straight from grinders.ts and stay as product names, not translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-finder-hero.jpg';
+import BurrFinder from '../../components/BurrFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders, datasetModified, displayName } from '../../lib/grinders';
+import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/mahlwerk-finder/';
+const title = 'Mahlwerk-Finder: Mahlwerktyp und -größe in unserem Mühlenvergleich finden';
+const description = `Filtere unseren Datensatz von ${grinders.length} Mühlen nach Mahlwerktyp und -größe, um zu sehen, welche Modelle sich eine Mahlwerkspezifikation teilen: nützlich, wenn ein Mahlwerksatz verschlissen ist und du einen Ersatz suchst.`;
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  name: displayName(g),
+  category: g.category,
+  burr_type: g.burr_type,
+  burr_size_mm: g.burr_size_mm,
+  price_usd: g.price_usd,
+}));
+
+const faq = [
+  {
+    q: 'Bedeutet eine passende Mahlwerkgröße, dass ein Mahlwerksatz in meine Mühle passt?',
+    a: 'Nicht allein. Mahlwerkdurchmesser und -typ (konisch oder Scheibe) sind ein Ausgangspunkt, aber Lochmuster, Antriebswellenform und Mahlwerkträger müssen ebenfalls passen, und keins davon steht in unserem Datensatz. Prüfe vor dem Kauf immer die offizielle Ersatzteilnummer des Herstellers.',
+  },
+  {
+    q: 'Was ist der Unterschied zwischen Kegel- und Scheibenmahlwerken?',
+    a: 'Kegelmahlwerke sind kegelförmig und ineinander verschachtelt; Scheibenmahlwerke sind zwei parallele, einander zugewandte Scheiben. Unser Leitfaden Kegel- vs. Scheibenmahlwerke (auf Englisch) behandelt, wie sich das auf Mahlgrad, Retention und Kosten auswirkt.',
+  },
+  {
+    q: 'Warum sind manche Größen häufiger als andere?',
+    a: 'Mahlwerkhersteller liefern einen begrenzten Satz an Standarddurchmessern, und Mühlenhersteller konstruieren um den, der zu ihrem Preispunkt und ihrer Mechanik passt, weshalb sich Modelle um eine Handvoll gängiger Größen häufen statt gleichmäßig verteilt zu sein.',
+  },
+  {
+    q: 'Wie oft müssen Mahlwerke ersetzt werden?',
+    a: 'Das hängt stark vom Mahlwerkmaterial und davon ab, wie viel du mahlst: Siehe unseren Leitfaden zum Zeitpunkt des Mahlwerkwechsels (auf Englisch) für die von Herstellern veröffentlichten Bereiche.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mahlwerk-Finder', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Mahlwerk-Finder', path, description, [
+      'Mühlen nach Mahlwerktyp und -größe filtern, mit Größentoleranz',
+      'Gruppiert passende Mühlen zusammen',
+      'Verlinkt direkt zur Seite jeder Mühle',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} locale="de" />
+    <p class="lede">Wähle einen Mahlwerktyp und eine Größe, um zu sehen, welche Mühlen in unserem Vergleich das teilen.</p>
+    <ArticleHero src={heroImage} alt="Zwei gewerbliche Espressomühlen nebeneinander mit sichtbaren Bohnenbehältern" />
+
+    <BurrFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> dieses Werkzeug prüft nur Mahlwerktyp und -durchmesser gegen unseren
+          Datensatz. Eine passende Größe garantiert nicht, dass ein Mahlwerksatz physisch in eine andere
+          Mühle passt: Prüfe immer gegen das offizielle Ersatzteil des Herstellers.
+        </p>
+      </div>
+
+      <h2>Warum Mahlwerkgröße allein nicht reicht</h2>
+      <p>
+        Zwei Mühlen können ein identisch großes Mahlwerk verwenden und trotzdem kein kompatibles Ersatzteil
+        teilen. Das Mahlwerk muss auf dem richtigen Träger sitzen, zum richtigen Lochmuster passen und sich
+        auf einer Antriebswelle der richtigen Form drehen, und Hersteller veröffentlichen das nicht alles in
+        einer Form, die dieser Datensatz automatisch prüfen kann. Behandle eine Übereinstimmung hier als
+        Grund, die Teilenummer des Herstellers zu prüfen, nicht als bestätigte Passung.
+      </p>
+      <p>
+        Für Hintergrund dazu, was Mahlwerktyp und -größe an deinem Mahlgrad tatsächlich ändern, siehe
+        <a href="/guides/what-is-a-burr-grinder/">was ist eine Mahlwerkmühle (auf Englisch)</a> und
+        <a href="/guides/conical-vs-flat-burrs/">Kegel- vs. Scheibenmahlwerke (auf Englisch)</a>. Wenn du
+        herausfinden willst, ob es Zeit ist, die Mahlwerke überhaupt zu ersetzen, behandelt unser
+        <a href="/guides/burr-replacement-timing/">Leitfaden zum Zeitpunkt des Mahlwerkwechsels (auf Englisch)</a>
+        die von Herstellern veröffentlichten Bereiche.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

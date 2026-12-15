@@ -63,7 +63,7 @@ const faq = [
     <p class="lede">Pick a burr type and size to see which grinders in our comparison share it.</p>
     <ArticleHero src={heroImage} alt="Two commercial espresso grinders side by side with their bean hoppers visible" />
 
-    <BurrFinder grinders={data} liveIds={LIVE_GRINDER_IDS} />
+    <BurrFinder client:load grinders={data} liveIds={LIVE_GRINDER_IDS} />
 
     <div class="prose">
       <div class="summary">
