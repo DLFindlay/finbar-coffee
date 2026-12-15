@@ -1,0 +1,127 @@
+---
+/**
+ * Spanish translation of /guides/static-in-grounds/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
+ * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
+ * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
+ * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
+ * "(en inglés)", matching the existing precedent in es/buscador-de-muelas.astro.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
+
+const path = '/es/estatica-en-el-cafe-molido/';
+const title = 'Por qué el café molido se pega a todo, y la solución (RDT)';
+const description =
+  'Moler carga eléctricamente las partículas de café, y un estudio revisado por pares de 2023 en Matter encontró que la carga depende sobre todo de la humedad del grano. Por eso un poco de agua añadida la neutraliza.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  matter: {
+    label: 'Méndez Harper et al., Matter 7(1):266–283 (2023)',
+    url: 'https://doi.org/10.1016/j.matt.2023.11.005',
+  },
+  sciNews: {
+    label: 'Sci.News, "Grinding Coffee with Addition of Water Reduces Static Electricity, Researchers Say"',
+    url: 'https://www.sci.news/othersciences/materials/coffee-water-grinding-12512.html',
+  },
+};
+
+const faq = [
+  {
+    q: '¿Qué causa realmente la estática en el café molido?',
+    a: `Moler fractura y frota las partículas de café contra las muelas y entre sí, y esa fricción y fractura las carga electrostáticamente. Un estudio de 2023 en Matter encontró que la carga está controlada sobre todo por la humedad ya presente dentro de los granos enteros, más que por el nivel de tueste o el tamaño de molienda por sí solos (${S.matter.label}).`,
+  },
+  {
+    q: '¿La técnica Ross Droplet realmente funciona, o es solo un mito de foro?',
+    a: `Funciona, y desde entonces se ha medido directamente: el estudio de Matter encontró que añadir agua externa a los granos enteros antes de moler reduce la carga electrostática y disminuye cuánto café molido queda retenido dentro del molinillo (${S.matter.label}). La técnica es anterior al estudio por casi dos décadas como sabiduría popular de la comunidad, pero el artículo de 2023 es la primera medición revisada por pares de su funcionamiento.`,
+  },
+  {
+    q: '¿Cuánta agua debo añadir?',
+    a: 'La suficiente para humedecer la superficie del grano sin empaparlo. La mayoría de las guías prácticas lo describen como un spray, una gota o unas pocas gotas por dosis, no un chorro medido. Demasiada agua arriesga que se forme una pasta dentro del molinillo o, con el uso repetido, corrosión de las piezas metálicas, así que trátalo como una cantidad mínima en vez de algo con lo que ser generoso.',
+  },
+  {
+    q: '¿La estática cambia el sabor de mi café, o es solo un problema de limpieza?',
+    a: 'Ambas cosas, potencialmente. Más allá de que los posos se peguen a la tolva, al conducto y al portafiltro, los investigadores de Matter encontraron que añadir agua cambiaba la dinámica del flujo durante la preparación del espresso de formas que probablemente afectan el sabor y la extracción, no solo el desorden que la estática causa de otro modo.',
+  },
+  {
+    q: '¿La estática es peor con unos granos que con otros?',
+    a: 'El estudio de Matter vincula la carga principalmente al contenido de humedad propio del grano más que a un único nivel de tueste en general, así que espera que varíe de grano a grano y de bolsa a bolsa en vez de ser una simple división entre tueste claro y tueste oscuro.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.staticInGrounds}
+  eyebrow="Solución de problemas"
+  author="caitriona"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Estática en el café molido', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Café recién molido en la cesta del portafiltro, apelmazándose en vez de caer limpiamente" />
+  <p>
+    Que los posos se peguen al interior de la tolva, empolven la encimera alrededor del conducto, o
+    se apelmacen en vez de caer limpiamente en el portafiltro no es un defecto de tu molinillo. Es
+    carga electrostática, y es casi inevitable con un molinillo de muelas en seco. Lo que ha
+    cambiado recientemente es que el mecanismo detrás de ella, y la solución casera de toda la
+    vida, se han medido directamente en un estudio revisado por pares en vez de solo describirse
+    de forma anecdótica.
+  </p>
+
+  <h2>Qué está pasando realmente</h2>
+  <p>
+    Las partículas de café adquieren una carga electrostática al fracturarse y arrastrarse contra
+    las muelas y entre sí durante la molienda. Un estudio de 2023 en{' '}
+    <em>Matter</em>, dirigido por Joshua Méndez Harper y Christopher Hendon, midió esto
+    directamente y encontró que la carga depende principalmente de la humedad ya presente dentro
+    de los granos enteros, en vez de ser una propiedad fija de un tueste o molinillo dado (
+    <a href={S.matter.url} target="_blank" rel="noopener noreferrer">Méndez Harper et al.</a>
+    ). Las partículas cargadas se repelen entre sí y de las superficies del molinillo, por lo que
+    los posos terminan dispersos o apelmazados en vez de caer limpiamente.
+  </p>
+
+  <h2>La solución: la técnica Ross Droplet (RDT)</h2>
+  <p>
+    RDT significa añadir una cantidad mínima de agua a los granos enteros justo antes de moler: un
+    spray o una o dos gotas, no un chorro medido. La técnica circula en las comunidades caseras de
+    espresso desde mediados de los 2000 como sabiduría popular de foro, y el estudio de Matter es
+    la primera medición revisada por pares que lo confirma: añadir agua externa reduce la carga en
+    las partículas molidas y disminuye cuánto café queda retenido dentro de la cámara del molinillo
+    ({S.matter.label};{' '}
+    <a href={S.sciNews.url} target="_blank" rel="noopener noreferrer">cobertura de Sci.News</a>
+    ).
+  </p>
+  <p>
+    El agua añadida de esta forma hace más que reducir el desorden: los investigadores encontraron
+    que también cambió la dinámica del flujo durante la preparación del espresso, lo que apunta a
+    diferencias en la extracción y el sabor, no solo a una solución de limpieza.
+  </p>
+
+  <h2>Cómo aplicarla sin excederse</h2>
+  <ul>
+    <li>Una niebla fina de un pequeño spray, o una o dos gotas de un gotero, directamente sobre los granos enteros antes de que entren en la tolva o el conducto de dosis única.</li>
+    <li>Trátalo como una cantidad mínima: la suficiente para humedecer la superficie del grano, no para ver humedad visible acumulándose.</li>
+    <li>Demasiada agua arriesga que se forme una pasta dentro del molinillo o, con uso intenso repetido, corrosión de las piezas metálicas internas con el tiempo.</li>
+    <li>Aplícala recién antes de cada molienda; no es algo con lo que pretrates una bolsa entera con antelación.</li>
+  </ul>
+
+  <p>
+    La estática es un problema aparte de cómo se comportan las muelas gastadas. Consulta nuestra{' '}
+    <a href="/guides/burr-replacement-timing/">guía de cuándo reemplazar las muelas (en inglés)</a>{' '}
+    si el apelmazamiento o las moliendas inconsistentes persisten incluso después de probar RDT.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+  <Sources
+    locale="es"
+    items={[{ ...S.matter, note: 'medición revisada por pares del RDT y su mecanismo' }, S.sciNews]}
+    checked={CHECKED}
+  />
+</Article>

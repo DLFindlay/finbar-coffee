@@ -1,0 +1,129 @@
+---
+/**
+ * French translation of /guides/static-in-grounds/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
+ * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
+ * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
+ * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
+ * "(en anglais)".
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
+
+const path = '/fr/electricite-statique-mouture/';
+const title = 'Pourquoi le café moulu colle partout, et la solution (RDT)';
+const description =
+  'Moudre charge électrostatiquement les particules de café, et une étude évaluée par des pairs de 2023 dans Matter a trouvé que la charge dépend surtout de l’humidité du grain. C’est pourquoi un peu d’eau ajoutée la neutralise.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  matter: {
+    label: 'Méndez Harper et al., Matter 7(1):266–283 (2023)',
+    url: 'https://doi.org/10.1016/j.matt.2023.11.005',
+  },
+  sciNews: {
+    label: 'Sci.News, "Grinding Coffee with Addition of Water Reduces Static Electricity, Researchers Say"',
+    url: 'https://www.sci.news/othersciences/materials/coffee-water-grinding-12512.html',
+  },
+};
+
+const faq = [
+  {
+    q: 'Qu’est-ce qui cause réellement l’électricité statique dans le café moulu ?',
+    a: `Moudre fracture et frotte les particules de café contre les meules et entre elles, et cette friction et cette fracture chargent les particules électrostatiquement. Une étude Matter de 2023 a trouvé que la charge est contrôlée surtout par l’humidité déjà présente dans les grains entiers, plus que par le niveau de torréfaction ou la taille de mouture seuls (${S.matter.label}).`,
+  },
+  {
+    q: 'La technique Ross Droplet fonctionne-t-elle vraiment, ou n’est-ce qu’un mythe de forum ?',
+    a: `Elle fonctionne, et cela a depuis été mesuré directement : l’étude Matter a trouvé qu’ajouter de l’eau externe aux grains entiers avant de moudre réduit la charge électrostatique et diminue la quantité de café moulu retenue dans le moulin (${S.matter.label}). La technique précède l’étude de près de deux décennies en tant que sagesse populaire de la communauté, mais l’article de 2023 en est la première mesure évaluée par des pairs.`,
+  },
+  {
+    q: 'Quelle quantité d’eau dois-je ajouter ?',
+    a: 'Juste assez pour humidifier la surface du grain sans le tremper. La plupart des guides pratiques décrivent cela comme un spray, une goutte ou quelques gouttes par dose, pas un versement mesuré. Trop d’eau risque de créer de la pâte dans le moulin ou, avec un usage répété, de la corrosion des pièces métalliques, donc à traiter comme une quantité infime plutôt qu’avec générosité.',
+  },
+  {
+    q: 'L’électricité statique change-t-elle le goût de mon café, ou n’est-ce qu’un problème de propreté ?',
+    a: 'Potentiellement les deux. Au-delà du café moulu qui colle à la trémie, à la goulotte et au porte-filtre, les chercheurs de Matter ont trouvé que l’ajout d’eau changeait aussi la dynamique d’écoulement pendant la préparation de l’espresso, d’une manière susceptible d’affecter le goût et l’extraction, pas seulement le désordre que l’électricité statique cause autrement.',
+  },
+  {
+    q: 'L’électricité statique est-elle pire avec certains grains qu’avec d’autres ?',
+    a: 'L’étude Matter relie la charge surtout à l’humidité propre du grain plutôt qu’à un seul niveau de torréfaction dans l’ensemble, donc attendez-vous à des variations de grain à grain et de sac à sac plutôt qu’à une simple division entre torréfaction claire et torréfaction foncée.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.staticInGrounds}
+  eyebrow="Dépannage"
+  author="caitriona"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Électricité statique dans la mouture', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Café fraîchement moulu dans le panier du porte-filtre, s’agglomérant au lieu de tomber proprement" />
+  <p>
+    Que le café moulu colle à l’intérieur de la trémie, saupoudre le plan de travail autour de la
+    goulotte, ou s’agglomère au lieu de tomber proprement dans le porte-filtre n’est pas un défaut
+    de votre moulin. C’est de l’électricité statique, et c’est presque inévitable avec un moulin à
+    meules à sec. Ce qui a changé récemment, c’est que le mécanisme derrière cela, et la solution
+    maison de longue date, ont tous deux été mesurés directement dans une étude évaluée par des
+    pairs plutôt que seulement décrits de manière anecdotique.
+  </p>
+
+  <h2>Ce qui se passe réellement</h2>
+  <p>
+    Les particules de café se chargent électrostatiquement en se fracturant et en frottant contre
+    les meules et entre elles pendant la mouture. Une étude de 2023 dans{' '}
+    <em>Matter</em>, dirigée par Joshua Méndez Harper et Christopher Hendon, a mesuré cela
+    directement et trouvé que la charge dépend principalement de l’humidité déjà présente dans les
+    grains entiers, plutôt que d’être une propriété fixe d’un niveau de torréfaction ou d’un moulin
+    donné (
+    <a href={S.matter.url} target="_blank" rel="noopener noreferrer">Méndez Harper et al.</a>
+    ). Les particules chargées se repoussent entre elles et les surfaces du moulin, ce qui explique
+    pourquoi le café moulu finit dispersé ou agglomé au lieu de tomber proprement.
+  </p>
+
+  <h2>La solution : la technique Ross Droplet (RDT)</h2>
+  <p>
+    RDT signifie ajouter une quantité infime d’eau aux grains entiers juste avant de moudre : un
+    spray ou une ou deux gouttes, pas un versement mesuré. La technique circule dans les
+    communautés espresso maison depuis le milieu des années 2000 comme sagesse populaire de
+    forum, et l’étude Matter en est la première mesure évaluée par des pairs qui la confirme :
+    ajouter de l’eau externe réduit la charge sur les particules moulues et diminue la quantité de
+    café retenue dans la chambre du moulin ({S.matter.label};{' '}
+    <a href={S.sciNews.url} target="_blank" rel="noopener noreferrer">couverture de Sci.News</a>
+    ).
+  </p>
+  <p>
+    L’eau ajoutée de cette façon fait plus que réduire le désordre : les chercheurs ont trouvé
+    qu’elle changeait aussi la dynamique d’écoulement pendant la préparation de l’espresso, ce qui
+    indique des différences d’extraction et de goût, pas uniquement une solution de propreté.
+  </p>
+
+  <h2>Comment l’appliquer sans en faire trop</h2>
+  <ul>
+    <li>Une fine brume d’un petit vaporisateur, ou une ou deux gouttes d’un compte-gouttes, directement sur les grains entiers avant qu’ils n’entrent dans la trémie ou la goulotte à dose unique.</li>
+    <li>À traiter comme une quantité infime : assez pour humidifier la surface du grain, pas assez pour voir de l’humidité visible s’accumuler.</li>
+    <li>Trop d’eau risque de créer de la pâte dans le moulin ou, avec un usage intensif répété, de la corrosion des pièces métalliques internes au fil du temps.</li>
+    <li>À appliquer juste avant chaque mouture ; ce n’est pas quelque chose avec quoi on prétraite tout un sac à l’avance.</li>
+  </ul>
+
+  <p>
+    L’électricité statique est un problème distinct du comportement des meules usées. Consultez
+    notre{' '}
+    <a href="/guides/burr-replacement-timing/">guide sur le moment de remplacer les meules (en anglais)</a>,
+    si l’agglomération ou des moutures inégales persistent même après avoir essayé le RDT.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+  <Sources
+    locale="fr"
+    items={[{ ...S.matter, note: 'mesure évaluée par des pairs du RDT et de son mécanisme' }, S.sciNews]}
+    checked={CHECKED}
+  />
+</Article>

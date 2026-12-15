@@ -140,6 +140,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/espresso-fehlerbehebung/',
     fr: '/fr/depannage-espresso/',
   },
+  '/guides/static-in-grounds/': {
+    es: '/es/estatica-en-el-cafe-molido/',
+    de: '/de/statik-im-kaffeemehl/',
+    fr: '/fr/electricite-statique-mouture/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

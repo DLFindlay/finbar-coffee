@@ -1,0 +1,128 @@
+---
+/**
+ * German translation of /guides/static-in-grounds/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
+ * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
+ * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
+ * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
+ * "(auf Englisch)".
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
+
+const path = '/de/statik-im-kaffeemehl/';
+const title = 'Warum Kaffeemehl an allem klebt, und die Lösung (RDT)';
+const description =
+  'Mahlen lädt Kaffeepartikel elektrostatisch auf, und eine 2023 begutachtete Studie in Matter fand, dass die Ladung hauptsächlich von der Bohnenfeuchtigkeit abhängt. Deshalb neutralisiert eine winzige Menge Wasser sie.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  matter: {
+    label: 'Méndez Harper et al., Matter 7(1):266–283 (2023)',
+    url: 'https://doi.org/10.1016/j.matt.2023.11.005',
+  },
+  sciNews: {
+    label: 'Sci.News, "Grinding Coffee with Addition of Water Reduces Static Electricity, Researchers Say"',
+    url: 'https://www.sci.news/othersciences/materials/coffee-water-grinding-12512.html',
+  },
+};
+
+const faq = [
+  {
+    q: 'Was verursacht eigentlich die Statik im Kaffeemehl?',
+    a: `Mahlen bricht und reibt Kaffeepartikel gegen die Mahlscheiben und gegeneinander, und diese Reibung und Fraktur lädt die Partikel elektrostatisch auf. Eine Matter-Studie von 2023 fand, dass die Aufladung hauptsächlich von der Feuchtigkeit gesteuert wird, die schon in den ganzen Bohnen steckt, mehr als von Röstgrad oder Mahlgrad allein (${S.matter.label}).`,
+  },
+  {
+    q: 'Funktioniert die Ross-Droplet-Technik wirklich, oder ist das nur ein Forenmythos?',
+    a: `Sie funktioniert, und das wurde inzwischen direkt gemessen: Die Matter-Studie fand, dass das Hinzufügen von externem Wasser zu den ganzen Bohnen vor dem Mahlen die elektrostatische Ladung reduziert und verringert, wie viel gemahlener Kaffee im Mahlwerk zurückbleibt (${S.matter.label}). Die Technik geht der Studie um fast zwei Jahrzehnte als Community-Erfahrungswissen voraus, aber das Papier von 2023 ist die erste begutachtete Messung davon.`,
+  },
+  {
+    q: 'Wie viel Wasser sollte ich hinzufügen?',
+    a: 'So viel, dass die Bohnenoberfläche angefeuchtet wird, ohne sie zu durchnässen. Die meisten praktischen Anleitungen beschreiben das als Sprühstoß, einen Tropfen oder ein paar Tropfen pro Dosis, nicht als abgemessenen Guss. Zu viel Wasser riskiert Verklumpung im Mahlwerk oder, bei wiederholter Nutzung, Korrosion der Metallteile, also als Spur behandeln, nicht großzügig.',
+  },
+  {
+    q: 'Verändert Statik den Geschmack meines Kaffees, oder ist es nur ein Sauberkeitsproblem?',
+    a: 'Möglicherweise beides. Über das Festkleben von Kaffeemehl am Trichter, am Auswurf und am Siebträger hinaus fanden die Matter-Forscher, dass das Hinzufügen von Wasser auch die Strömungsdynamik beim Espressobrühen veränderte, auf eine Weise, die wahrscheinlich Geschmack und Extraktion beeinflusst, nicht nur die Unordnung, die Statik sonst verursacht.',
+  },
+  {
+    q: 'Ist Statik bei manchen Bohnen schlimmer als bei anderen?',
+    a: 'Die Matter-Studie verbindet die Aufladung vor allem mit der eigenen Feuchtigkeit der Bohne, nicht mit einem einzigen Röstgrad über alle hinweg, also erwarte Unterschiede von Bohne zu Bohne und Tüte zu Tüte statt einer einfachen Trennung zwischen heller und dunkler Röstung.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.staticInGrounds}
+  eyebrow="Fehlerbehebung"
+  author="caitriona"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Statik im Kaffeemehl', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Frisch gemahlener Kaffee im Siebträgerkorb, der zusammenklumpt statt sauber zu fallen" />
+  <p>
+    Dass Kaffeemehl am Inneren des Trichters klebt, die Arbeitsfläche um den Auswurf einstaubt oder
+    zusammenklumpt statt sauber in den Siebträger zu fallen, ist kein Fehler deines Mahlwerks. Es
+    ist elektrostatische Ladung, und sie ist bei einem trockenen Scheibenmahlwerk kaum zu
+    vermeiden. Neu ist, dass der Mechanismus dahinter und die altbekannte Lösung dafür nun beide
+    direkt in einer begutachteten Studie gemessen wurden, statt nur anekdotisch beschrieben zu
+    werden.
+  </p>
+
+  <h2>Was tatsächlich passiert</h2>
+  <p>
+    Kaffeepartikel nehmen beim Mahlen eine elektrostatische Ladung auf, während sie gebrochen und
+    gegen die Mahlscheiben und gegeneinander gerieben werden. Eine Matter-Studie von 2023, geleitet
+    von Joshua Méndez Harper und Christopher Hendon, maß das direkt und fand, dass die Aufladung
+    hauptsächlich von der Feuchtigkeit abhängt, die bereits in den ganzen Bohnen steckt, statt eine
+    feste Eigenschaft eines bestimmten Röstgrads oder Mahlwerks zu sein (
+    <a href={S.matter.url} target="_blank" rel="noopener noreferrer">Méndez Harper et al.</a>
+    ). Geladene Partikel stoßen sich gegenseitig und die Oberflächen des Mahlwerks ab, weshalb
+    Kaffeemehl verstreut oder verklumpt landet, statt sauber zu fallen.
+  </p>
+
+  <h2>Die Lösung: die Ross-Droplet-Technik (RDT)</h2>
+  <p>
+    RDT bedeutet, den ganzen Bohnen unmittelbar vor dem Mahlen eine Spur Wasser hinzuzufügen: ein
+    Sprühstoß oder ein, zwei Tropfen, kein abgemessener Guss. Die Technik kursiert seit Mitte der
+    2000er als Forenwissen in Heim-Espresso-Communities, und die Matter-Studie ist die erste
+    begutachtete Messung, die das bestätigt: Das Hinzufügen von externem Wasser reduziert die
+    Ladung auf den gemahlenen Partikeln und verringert, wie viel Kaffee in der Mahlkammer
+    zurückbleibt ({S.matter.label};{' '}
+    <a href={S.sciNews.url} target="_blank" rel="noopener noreferrer">Sci.News-Berichterstattung</a>
+    ).
+  </p>
+  <p>
+    Auf diese Weise hinzugefügtes Wasser tut mehr, als die Unordnung zu reduzieren: Die Forscher
+    fanden, dass es auch die Strömungsdynamik beim Espressobrühen veränderte, was auf Unterschiede
+    bei Extraktion und Geschmack hindeutet, nicht nur auf eine Sauberkeitslösung.
+  </p>
+
+  <h2>Wie man es anwendet, ohne es zu übertreiben</h2>
+  <ul>
+    <li>Ein feiner Sprühnebel aus einer kleinen Sprühflasche, oder ein, zwei Tropfen aus einer Pipette, direkt auf die ganzen Bohnen, bevor sie in den Trichter oder die Einzeldosis-Schütte kommen.</li>
+    <li>Als Spur behandeln: genug, um die Bohnenoberfläche anzufeuchten, nicht genug, um sichtbare Feuchtigkeit anzusammeln.</li>
+    <li>Zu viel Wasser riskiert Verklumpung im Mahlwerk oder, bei wiederholter starker Nutzung, Korrosion der Metallteile im Lauf der Zeit.</li>
+    <li>Frisch bei jedem Mahlvorgang anwenden; es ist nichts, womit man eine ganze Tüte im Voraus vorbehandelt.</li>
+  </ul>
+
+  <p>
+    Statik ist ein separates Problem, losgelöst davon, wie sich verschlissene Mahlscheiben
+    verhalten. Siehe unseren{' '}
+    <a href="/guides/burr-replacement-timing/">Leitfaden, wann die Mahlscheiben zu ersetzen sind (auf Englisch)</a>,
+    falls Verklumpung oder uneinheitliche Mahlergebnisse auch nach RDT bestehen bleiben.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+  <Sources
+    locale="de"
+    items={[{ ...S.matter, note: 'begutachtete Messung von RDT und seinem Mechanismus' }, S.sciNews]}
+    checked={CHECKED}
+  />
+</Article>
