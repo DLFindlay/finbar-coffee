@@ -18,6 +18,7 @@ const esp = METHOD_BY_ID.espresso;
 const ratioLive = isLive('/coffee-ratio-calculator/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const troubleshooterPath = translationsFor('/espresso-troubleshooter/').de ?? '/espresso-troubleshooter/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').de ?? '/guides/coffee-extraction-terms/';
 
 const steps = [
   {
@@ -122,7 +123,7 @@ const faq = [
   <p>
     Das ist ein Einstiegsprozess, keine vollständige Diagnoseliste. Für eine symptombezogene
     Fehlersuche, wenn ein Shot nach dem Einstellen immer noch falsch schmeckt, siehe unseren Guide zu{' '}
-    <a href="/guides/coffee-extraction-terms/">Brüh- und Extraktionsbegriffen (auf Englisch)</a> für
+    <a href={extractionTermsPath}>Brüh- und Extraktionsbegriffen</a> für
     das, was Channeling, Feinanteil und Extraktionsausbeute tatsächlich bedeuten, und unseren{' '}
     <a href={troubleshooterPath}>Espresso-Diagnose-Guide</a> für spezifische Geschmacksprobleme und
     ihre Lösungen.

@@ -3,9 +3,10 @@
  * Spanish translation of /guides/dial-in-espresso/ (docs/STRATEGY.md -> "Full-site translation").
  * Also carries the English page's fix (same commit) for a missing link: "the espresso diagnostic
  * guide" had no <a> at all, now links to /espresso-troubleshooter/ (already translated, so this
- * page links to its own-language version via translationsFor). coffee-extraction-terms is not
- * translated yet, so that link stays English, labeled "(en inglés)". The Specialty Coffee
- * Association / Golden Cup Standard name stays untranslated, as an organization/standard name.
+ * page links to its own-language version via translationsFor). coffee-extraction-terms was
+ * translated in batch 17, so its cross-link here now points at the translated page too, dropping
+ * the earlier "(en inglés)" fallback label. The Specialty Coffee Association / Golden Cup Standard
+ * name stays untranslated, as an organization/standard name.
  */
 import { STAGE, isLive } from '../../lib/pages';
 import { translationsFor } from '../../lib/i18n';
@@ -25,6 +26,7 @@ const esp = METHOD_BY_ID.espresso;
 const ratioLive = isLive('/coffee-ratio-calculator/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const troubleshooterPath = translationsFor('/espresso-troubleshooter/').es ?? '/espresso-troubleshooter/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').es ?? '/guides/coffee-extraction-terms/';
 
 const steps = [
   {
@@ -129,8 +131,8 @@ const faq = [
   <p>
     Esto es un proceso de partida, no una lista diagnóstica completa. Para solucionar problemas
     síntoma por síntoma una vez que un shot sigue sabiendo mal después de ajustarlo, consulta nuestra
-    guía de <a href="/guides/coffee-extraction-terms/">términos de preparación y extracción (en
-    inglés)</a> para entender qué significan realmente el canalizado, los finos y el rendimiento de
+    guía de <a href={extractionTermsPath}>términos de preparación y extracción</a> para entender
+    qué significan realmente el canalizado, los finos y el rendimiento de
     extracción, y nuestra{' '}
     <a href={troubleshooterPath}>guía de diagnóstico de espresso</a> para problemas de sabor
     específicos y sus soluciones.

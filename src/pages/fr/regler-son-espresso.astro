@@ -18,6 +18,7 @@ const esp = METHOD_BY_ID.espresso;
 const ratioLive = isLive('/coffee-ratio-calculator/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const troubleshooterPath = translationsFor('/espresso-troubleshooter/').fr ?? '/espresso-troubleshooter/';
+const extractionTermsPath = translationsFor('/guides/coffee-extraction-terms/').fr ?? '/guides/coffee-extraction-terms/';
 
 const steps = [
   {
@@ -123,8 +124,8 @@ const faq = [
     C'est un processus de départ, pas une liste de diagnostic complète. Pour un dépannage
     symptôme par symptôme une fois qu'un shot a toujours mauvais goût après le réglage, consultez
     notre guide des{' '}
-    <a href="/guides/coffee-extraction-terms/">termes de préparation et d'extraction (en
-    anglais)</a> pour comprendre ce que signifient réellement le chenalage, les fines et le
+    <a href={extractionTermsPath}>termes de préparation et d'extraction</a> pour comprendre ce
+    que signifient réellement le chenalage, les fines et le
     rendement d'extraction, et notre{' '}
     <a href={troubleshooterPath}>guide de diagnostic espresso</a> pour des problèmes de goût
     spécifiques et leurs solutions.
