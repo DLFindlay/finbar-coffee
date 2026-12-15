@@ -4882,10 +4882,54 @@ guides repeatedly referenced as "(en inglés)" cross-links from already-translat
 — translating these pays down the "(en inglés)" labels across multiple already-shipped pages at once,
 same as this batch did for how-we-test.
 
+**Batch 16 (shipped, commit `848e095`):** Translated `/guides/dial-in-espresso/` to es/de/fr. Second
+page-only batch in a row with no Svelte component, so the "components localized" total stays at 15;
+16 of 97 remaining pages translated.
+
+**Found and fixed while already in the file: a missing link in the English page.** The closing
+paragraph of `dial-in-espresso.astro` named "the espresso diagnostic guide" with no `<a>` at all —
+plain text, not a link to `/espresso-troubleshooter/` as the wording implied. Fixed in the same
+commit (both the English original and the three new translations link it correctly, each to its
+own-language version of the troubleshooter via `translationsFor`, same pattern as batch 14/15's
+forward-links).
+
+**Two real mistakes this batch, both caught only by the visual spot-check, not by any automated
+check — worth internalizing as their own category.**
+
+1. **`Faq.astro`'s `heading` prop defaults to the hardcoded English "Common questions".** Every
+   prior translated page passed a localized heading explicitly (`heading="Preguntas frecuentes"`
+   etc.) — this batch's first draft of all three pages omitted it, so the build, `astro check`,
+   `check-copy`, `check-mobile` and `check-links` all passed clean while the FAQ section on an
+   otherwise fully-translated page silently said "Common questions" in English. Nothing in the
+   automated suite reads component defaults against a locale, so this is invisible to every check
+   except actually looking at the rendered page. Fixed by passing the heading explicitly, per the
+   established convention. **Lesson, generalizing the batch-12/batch-15 pattern:** any shared
+   component with an optional prop that carries user-visible English text and defaults when omitted
+   is a silent-failure risk in exactly the same way a missing `client:load` or an un-forwarded
+   layout prop is — grep for how every *other* translated page that uses the same component passed
+   that prop, don't assume the component auto-localizes just because it accepts a `locale`-aware
+   default elsewhere.
+2. **An over-built breadcrumb trail.** First guide-layout (not tool-layout) page translated in this
+   rollout, so there was no precedent for its breadcrumb depth. The first draft added a middle
+   "Guides"/"Ratgeber"/"Guides" crumb pointing at `/{locale}/` — the same path as the Home crumb
+   right before it, since `/guides/` itself isn't translated yet. Caught in the same screenshot
+   review and trimmed to the two-level Home → page pattern already used by the grind-size-chart
+   translations. Worth flagging for the eventual `/guides/` hub translation: once that page exists
+   in each locale, this page's breadcrumb (and any other guide's) should be revisited to add the
+   middle crumb back pointing at the real translated hub, not skipped forever.
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (unchanged);
+16 of 97 remaining hand-authored English pages translated. Next page-only candidate:
+`coffee-extraction-terms` (303 lines, has at least one `CuppingDiagram`-style diagram per the
+"Diagrams: always wrap in DiagramFigure" house rule — check whether `DiagramFigure`'s own props,
+same as `Faq`'s, need a locale-aware heading/caption passed explicitly before assuming it just
+works), which both `dial-in-espresso` and the grind-size-chart translations already link to as
+"(en inglés)" and would clear across several already-shipped pages at once if translated next.
+
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, batch 14, and batch 15: still `skipped`
-("Skipped due to account credit usage exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, batch 14, batch 15, and batch 16: still
+`skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent deploys every time.
