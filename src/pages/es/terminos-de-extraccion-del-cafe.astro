@@ -1,0 +1,306 @@
+---
+/**
+ * Spanish translation of /guides/coffee-extraction-terms/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 17). Source labels (SCA Standard 310, the named papers) stay untranslated as
+ * citation metadata, per established convention. The DiagramFigure + BrewingControlChartDiagram and
+ * the Sources component both now take `locale` (this batch's own fix -- see STRATEGY.md).
+ */
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import BrewingControlChartDiagram from '../../components/BrewingControlChartDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-extraction-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/es/terminos-de-extraccion-del-cafe/';
+const title = 'Términos de preparación y extracción: TDS, rendimiento de extracción y el gráfico de control de preparación';
+const description =
+  'TDS, rendimiento de extracción, proporción de preparación, el Golden Cup Standard, el canalizado y los finos, definidos a partir del SCA Standard 310-2021 y la literatura científica revisada por pares, con cifras exactas y fuentes.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  s310: {
+    label: 'SCA Standard 310-2021, Home Coffee Brewers: Specifications and Test Methods (PDF)',
+    url: 'https://sca.coffee/s/SCA_Standard_310-2021.pdf',
+  },
+  batali: {
+    label: 'Batali, Ristenpart & Guinard, Scientific Reports 10:16450 (2020)',
+    url: 'https://doi.org/10.1038/s41598-020-73341-4',
+  },
+  liang: {
+    label: 'Liang, Chan & Ristenpart, Scientific Reports 11:6904 (2021)',
+    url: 'https://doi.org/10.1038/s41598-021-85787-1',
+  },
+  cameron: {
+    label: 'Cameron et al., Matter 2(3):631–648 (2020)',
+    url: 'https://doi.org/10.1016/j.matt.2019.12.019',
+  },
+  smrke: {
+    label: 'Smrke, Eiermann & Yeretzian, Scientific Reports 14:5620 (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-55831-x',
+  },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'numbers',
+    heading: 'Los dos números que describen cualquier preparación',
+    intro: 'Casi todo lo demás en esta página se construye a partir de estas dos medidas y de cómo se relacionan.',
+    terms: [
+      {
+        id: 'tds',
+        name: 'TDS (sólidos disueltos totales)',
+        def: 'También llamada fuerza de la bebida: la fracción de masa de sólidos disueltos en el café preparado, estimada con un refractómetro de café. Por sí sola no dice nada sobre qué parte del café molido terminó en la taza.',
+      },
+      {
+        id: 'extraction-yield',
+        name: 'Rendimiento de extracción (brew yield, porcentaje de extracción)',
+        def: 'El porcentaje, por masa, del café molido seco que se disolvió en la bebida. El SCA Standard 310 define el brew yield como el porcentaje de los posos frescos extraídos hacia la bebida una vez termina un ciclo.',
+      },
+      {
+        id: 'brew-ratio',
+        name: 'Proporción de preparación (brew ratio)',
+        def: 'Gramos de café seco por kilogramo de agua de preparación. El SCA Standard 310 fija su proporción de certificación para cafeteras domésticas en 55 g por kg (aproximadamente 1:18) y mide el agua a 17 ± 3 °C antes de preparar.',
+      },
+      {
+        id: 'solubles',
+        name: 'Solubles',
+        def: 'Los compuestos del café tostado que se disuelven en agua: ácidos, azúcares, melanoidinas, cafeína y más. El café tostado es aproximadamente 28-30% soluble, por lo que el rendimiento de extracción tiene un techo muy por debajo del 100%.',
+      },
+    ],
+  },
+  {
+    id: 'control-chart',
+    heading: 'El gráfico de control de preparación y el Golden Cup Standard',
+    intro:
+      'El TDS y el rendimiento de extracción se mueven juntos a través de la proporción de preparación, y la SCA los representa en un gráfico para calificar una preparación como débil, fuerte, subextraída o sobreextraída.',
+    terms: [
+      {
+        id: 'brewing-control-chart',
+        name: 'Gráfico de control de preparación de café',
+        def: 'Un gráfico, desarrollado por Ernest Lockhart en 1957 y reproducido en el Coffee Brewing Handbook de la SCA, que representa el TDS frente al rendimiento de extracción y divide el resultado en nueve regiones con nombre. El SCA Standard 310 cita "el último gráfico de control de preparación de la SCA" como referencia para convertir una proporción y fuerza medidas en un rendimiento.',
+      },
+      {
+        id: 'golden-cup',
+        name: 'Golden Cup Standard',
+        def: 'La región central del gráfico: TDS de 1,15-1,35% y rendimiento de extracción de 18-22%. El SCA Standard 310 fija su fuerza de preparación de certificación un poco más amplia, en 1,15-1,55%, a la proporción estándar de 55 g/kg.',
+      },
+      {
+        id: 'pe-tds-ratio',
+        name: 'Cómo se relacionan los dos números',
+        def: 'El rendimiento de extracción es igual al TDS multiplicado por la proporción de preparación (ajustada por el agua retenida en los posos), por lo que una dosis más ligera a la misma fuerza siempre implica un rendimiento mayor. Un modelo de un estudio lo expresa como PE = TDS × (masa de la bebida ÷ masa de los posos).',
+      },
+      {
+        id: 'under-over',
+        name: 'Subextraído / sobreextraído',
+        def: 'Rendimiento de extracción por debajo de aproximadamente el 18% (subextraído) o por encima de aproximadamente el 22% (sobreextraído) en el gráfico de control de preparación, independientemente de la fuerza: una preparación puede ser débil y subextraída, fuerte y subextraída, o cualquier otra combinación de las nueve celdas del gráfico.',
+      },
+    ],
+  },
+  {
+    id: 'mechanics',
+    heading: 'Cómo ocurre realmente la extracción',
+    intro: 'Términos de los estudios científicos sobre preparación que modelan lo que ocurre dentro del lecho de café, más allá de lo que mide solo la taza terminada.',
+    terms: [
+      {
+        id: 'immersion',
+        name: 'Preparación por inmersión total',
+        def: 'Añadir toda el agua de preparación a los posos a la vez, dejar que reposen y luego separar los posos de la bebida: la prensa francesa, la cata y el cold brew funcionan así.',
+      },
+      {
+        id: 'percolation',
+        name: 'Preparación por percolación (flujo, goteo)',
+        def: 'Hacer pasar agua fresca a través de un lecho de posos para que la bebida salga por el otro lado mientras entra el agua, como en el pour-over, las cafeteras de goteo y el espresso. Lo opuesto es la inmersión total, donde el agua y los posos permanecen juntos.',
+      },
+      {
+        id: 'equilibrium',
+        name: 'Rendimiento de extracción de equilibrio',
+        def: 'En la preparación por inmersión total, el rendimiento de extracción una vez que el TDS deja de cambiar con más tiempo, tratado por la literatura de modelado como un equilibrio práctico más que un verdadero equilibrio termodinámico. Un modelo sitúa los rendimientos de equilibrio típicos en torno al 19-24%, con solo un pequeño efecto del tamaño de molienda o la temperatura entre 80 y 99 °C.',
+      },
+      {
+        id: 'fines',
+        name: 'Finos',
+        def: 'Las partículas más pequeñas en un lote de café molido, definidas en un estudio como aquellas por debajo de 100 micrómetros. Una mayor proporción de finos reduce la facilidad con la que el agua se mueve por el lecho de café, ralentizando el flujo y alargando el tiempo de extracción.',
+      },
+      {
+        id: 'channeling',
+        name: 'Canalizado (extracción no homogénea)',
+        def: 'El agua moviéndose de forma desigual por el lecho de café en lugar de fluir de manera uniforme: algunas zonas del lecho reciben la mayor parte del flujo y se sobreextraen, otras reciben poco y quedan subextraídas. Un estudio de modelado y experimentación de 2020 encontró que esto explica por qué el rendimiento de extracción puede caer, en lugar de seguir subiendo, cuando la molienda se vuelve muy fina.',
+      },
+      {
+        id: 'agitation',
+        name: 'Agitación (turbulencia)',
+        def: 'Remover, agitar o verter de forma que se mueva el agua a través de los posos en lugar de dejar que se asienten. El propio lenguaje de certificación de la SCA para cafeteras automáticas vincula la temperatura del agua, el tiempo de saturación (bloom) y la turbulencia como las condiciones que una cafetera debe cumplir para alcanzar el Golden Cup Standard.',
+      },
+      {
+        id: 'bloom',
+        name: 'Bloom (pre-infusión, saturación)',
+        def: 'Humedecer los posos con una pequeña cantidad de agua antes del vertido principal y pausar brevemente, lo que permite que el dióxido de carbono atrapado escape antes de que pase el resto del agua.',
+      },
+      {
+        id: 'contact-time',
+        name: 'Tiempo de contacto',
+        def: 'Cuánto tiempo están en contacto el agua y los posos durante la preparación. El SCA Standard 310 no fija un número exacto para esto en cafeteras de goteo automáticas; en su lugar, cronometra el ciclo desde el inicio hasta que aparece una interrupción visible en el chorro hacia la jarra.',
+      },
+    ],
+  },
+  {
+    id: 'certification',
+    heading: 'Palabras del estándar de certificación de cafeteras de la SCA',
+    intro:
+      'El SCA Standard 310-2021 es la especificación contra la que se prueban las cafeteras de goteo domésticas automáticas para obtener la certificación de la SCA. Cubre solo cafeteras de goteo. El pour-over, la prensa francesa, el espresso y las máquinas de cápsulas quedan explícitamente fuera de su alcance.',
+    terms: [
+      {
+        id: 'uniformity-extraction',
+        name: 'Calificación de uniformidad de extracción',
+        def: 'Una puntuación de 0-100 en el SCA Standard 310 sobre lo uniformemente que un lote de cafetera extrae a través de ciclos repetidos. Por debajo de 60 se califica como "necesita mejorar", 60 es "bueno", por encima de 75 "excelente" y por encima de 90 "sobresaliente".',
+      },
+      {
+        id: 'slurry-temp',
+        name: 'Temperatura de la mezcla (slurry)',
+        def: 'La temperatura de la mezcla de agua y posos durante la preparación. La certificación exige que la mezcla alcance 90-96 °C cuando se ha rociado un tercio del agua, por masa, sobre los posos, y que se mantenga en ese rango durante el resto del ciclo.',
+      },
+      {
+        id: 'grind-distribution',
+        name: 'Distribución del tamaño de molienda (molienda de prueba de certificación)',
+        def: 'La distribución específica del tamaño de partícula con la que el SCA Standard 310 prepara su café de prueba: para una canasta cónica, no más del 12% de partículas por encima de 850 µm, al menos el 68% entre 425 y 850 µm, y no más del 20% por debajo de 425 µm (las canastas de fondo plano usan una distribución más gruesa).',
+      },
+    ],
+  },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const grindLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: '¿Cuál es un buen rendimiento de extracción para el café de filtro?',
+    a: 'El Golden Cup Standard de la SCA, basado en el gráfico de control de preparación, fija la banda ideal en 18-22% de rendimiento de extracción, junto con un TDS (fuerza de la bebida) de 1,15-1,35%. El SCA Standard 310, la especificación usada para certificar cafeteras de goteo domésticas, fija una fuerza de certificación ligeramente más amplia de 1,15-1,55% a una proporción de preparación de 55 g/kg.',
+  },
+  {
+    q: '¿Tiene el gráfico de control de preparación problemas conocidos?',
+    a: 'Sí. Un artículo de 2020 en Scientific Reports que rastreó el gráfico hasta el original de Ernest Lockhart de 1957 argumenta que puede ser engañoso: implica que el amargor debería aumentar con el rendimiento de extracción, pero los datos sensoriales del estudio mostraron que el amargor seguía al TDS (fuerza) en su lugar. Una preparación también puede caer en la casilla central del gráfico por dos números equivocados (digamos, una molienda más gruesa y un tiempo de preparación más largo) que se cancelan entre sí en lugar de ser ambos correctos.',
+  },
+  {
+    q: '¿Cuál es la diferencia entre el TDS y el rendimiento de extracción?',
+    a: 'El TDS (sólidos disueltos totales), también llamado fuerza de la bebida, es cuán concentrada está la bebida terminada. El rendimiento de extracción es qué fracción de la masa del café molido seco terminó disuelta en esa bebida. Los dos están vinculados por la proporción de preparación: el rendimiento de extracción es igual al TDS multiplicado por la proporción entre la masa de la bebida y la masa del café, por lo que el mismo TDS puede venir de rendimientos muy distintos según cuánto café se haya usado.',
+  },
+  {
+    q: '¿Qué causa el canalizado en una preparación de café?',
+    a: 'El canalizado es el agua moviéndose de forma desigual por el lecho de posos en lugar de fluir de manera uniforme, por lo que algunas zonas del lecho se sobreextraen y otras se subextraen. Un estudio de modelado y experimentación de 2020 sobre espresso encontró que esto explica por qué el rendimiento de extracción puede caer, en lugar de seguir subiendo, cuando la molienda se vuelve muy fina: las partículas finas obstruyen partes del lecho y fuerzan al agua a rodearlas en lugar de atravesarlas.',
+  },
+  {
+    q: '¿Qué cuenta como "finos" en el café molido?',
+    a: 'Un estudio de 2024 en Scientific Reports sobre la extracción de espresso define los finos como las partículas por debajo de 100 micrómetros en un lote de café molido. Una mayor proporción de finos reduce la facilidad con la que el agua puede moverse por el lecho de café, lo que ralentiza el caudal y alarga el tiempo de extracción.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Palabras del café"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Términos de preparación y extracción', path }]}
+  schema={[
+    definedTermSetSchema({ name: 'Términos de preparación y extracción del café', path, terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }),
+    faqSchema(faq),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="Ilustración abstracta del agua fluyendo de manera uniforme por un lecho de café molido, con una cuadrícula de fuerza frente a rendimiento al fondo" />}
+
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> el café preparado se describe con dos números: TDS (cuán fuerte es) y
+      rendimiento de extracción (qué parte de la masa de los posos terminó en la taza). Se mueven juntos a través de
+      la proporción de preparación. El gráfico de control de preparación de la SCA, que se remonta al original de
+      Ernest Lockhart de 1957, representa los dos uno frente al otro y marca una casilla central "Golden Cup". Esta
+      página define los términos detrás de ese gráfico y la mecánica de la extracción misma, a partir del SCA
+      Standard 310-2021 y la literatura científica revisada por pares.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Saltar a un grupo de términos">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+  </nav>
+
+  <DiagramFigure title="El gráfico de control de preparación de café" filename="coffee-brewing-control-chart" locale="es">
+    <BrewingControlChartDiagram locale="es" />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2>De dónde vienen estos números en la práctica</h2>
+  <p>
+    El SCA Standard 310 fija su proporción de preparación de prueba en 55 g de café por kilogramo de agua{ratioLive && (
+      <>, muy cerca del 1:18 por defecto en la <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de proporción de café</a></>
+    )}. El tamaño de molienda cambia el rendimiento de extracción solo un poco por sí mismo: un modelo de inmersión
+    total encontró que el rendimiento se mantenía dentro de aproximadamente el 19-23% en un rango de ajustes de
+    molienda{grindLive && (
+      <>, aunque la molienda correcta sigue dependiendo del método de preparación; ver la <a href="/es/tabla-de-tamano-de-molienda/">tabla de tamaño de molienda</a></>
+    )}. Donde la molienda importa mucho es en el canalizado, una vez que es lo bastante fina como para ralentizar o
+    bloquear el flujo de agua por partes del lecho.
+  </p>
+  {tastingLive && (
+    <p>
+      Estos números de preparación miden lo que entró en la taza. Para saber cómo describe y puntúa un catador el
+      sabor de la taza una vez hecha, ver <a href="/guides/coffee-tasting-terms/">términos de cata de café (en
+      inglés)</a>.
+    </p>
+  )}
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.s310, note: 'proporción de preparación, rango de fuerza de certificación, temperatura de la mezcla, distribución del tamaño de molienda y la calificación de uniformidad de extracción' },
+      { ...S.batali, note: 'las definiciones de TDS/rendimiento de extracción, la historia del gráfico de control de preparación y sus límites documentados' },
+      { ...S.liang, note: 'el rendimiento de extracción de equilibrio y cómo se relacionan el rendimiento, el TDS, la proporción de preparación y el tamaño de molienda en inmersión total' },
+      { ...S.cameron, note: 'el canalizado (extracción no homogénea) y el hallazgo no monótono entre tamaño de molienda y rendimiento' },
+      { ...S.smrke, note: 'la definición de los finos y su efecto en la permeabilidad del lecho y el flujo' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

@@ -1,0 +1,304 @@
+---
+/**
+ * German translation of /guides/coffee-extraction-terms/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 17). Source labels (SCA Standard 310, the named papers) stay untranslated as
+ * citation metadata, per established convention. The DiagramFigure + BrewingControlChartDiagram and
+ * the Sources component both now take `locale` (this batch's own fix -- see STRATEGY.md).
+ */
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import BrewingControlChartDiagram from '../../components/BrewingControlChartDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-extraction-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/de/begriffe-der-kaffeeextraktion/';
+const title = 'Brüh- und Extraktionsbegriffe: TDS, Extraktionsausbeute und das Brüh-Kontrolldiagramm';
+const description =
+  'TDS, Extraktionsausbeute, Brühverhältnis, der Golden-Cup-Standard, Channeling und Feinanteil, definiert nach SCA Standard 310-2021 und der begutachteten Brühwissenschaft-Literatur, mit genauen Zahlen und Quellen.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  s310: {
+    label: 'SCA Standard 310-2021, Home Coffee Brewers: Specifications and Test Methods (PDF)',
+    url: 'https://sca.coffee/s/SCA_Standard_310-2021.pdf',
+  },
+  batali: {
+    label: 'Batali, Ristenpart & Guinard, Scientific Reports 10:16450 (2020)',
+    url: 'https://doi.org/10.1038/s41598-020-73341-4',
+  },
+  liang: {
+    label: 'Liang, Chan & Ristenpart, Scientific Reports 11:6904 (2021)',
+    url: 'https://doi.org/10.1038/s41598-021-85787-1',
+  },
+  cameron: {
+    label: 'Cameron et al., Matter 2(3):631–648 (2020)',
+    url: 'https://doi.org/10.1016/j.matt.2019.12.019',
+  },
+  smrke: {
+    label: 'Smrke, Eiermann & Yeretzian, Scientific Reports 14:5620 (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-55831-x',
+  },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'numbers',
+    heading: 'Die zwei Zahlen, die jeden Brühvorgang beschreiben',
+    intro: 'Fast alles andere auf dieser Seite baut auf diesen zwei Messwerten und ihrem Verhältnis zueinander auf.',
+    terms: [
+      {
+        id: 'tds',
+        name: 'TDS (gesamte gelöste Feststoffe)',
+        def: 'Auch Getränkestärke genannt: der Massenanteil gelöster Feststoffe im gebrühten Kaffee, geschätzt mit einem Kaffee-Refraktometer. Für sich allein sagt er nichts darüber aus, wie viel vom gemahlenen Kaffee tatsächlich in der Tasse landete.',
+      },
+      {
+        id: 'extraction-yield',
+        name: 'Extraktionsausbeute (Brew Yield, Extraktionsprozent)',
+        def: 'Der Prozentsatz, nach Masse, des trockenen gemahlenen Kaffees, der sich im Gebräu löste. SCA Standard 310 definiert den Brew Yield als den Prozentsatz des frischen Kaffeemehls, der nach Abschluss eines Zyklus ins Gebräu extrahiert wurde.',
+      },
+      {
+        id: 'brew-ratio',
+        name: 'Brühverhältnis (Brew Ratio)',
+        def: 'Gramm trockener Kaffee pro Kilogramm Brühwasser. SCA Standard 310 legt sein Zertifizierungsverhältnis für Heimbrühgeräte auf 55 g pro kg fest (etwa 1:18) und misst das Wasser vor dem Brühen bei 17 ± 3 °C.',
+      },
+      {
+        id: 'solubles',
+        name: 'Lösliche Stoffe',
+        def: 'Die Verbindungen in geröstetem Kaffee, die sich überhaupt in Wasser lösen: Säuren, Zucker, Melanoidine, Koffein und mehr. Gerösteter Kaffee ist etwa zu 28-30% löslich, weshalb die Extraktionsausbeute eine Obergrenze deutlich unter 100% hat.',
+      },
+    ],
+  },
+  {
+    id: 'control-chart',
+    heading: 'Das Brüh-Kontrolldiagramm und der Golden-Cup-Standard',
+    intro:
+      'TDS und Extraktionsausbeute bewegen sich gemeinsam über das Brühverhältnis, und die SCA trägt beide in ein Diagramm ein, um einen Brühvorgang als schwach, stark, unter- oder überextrahiert zu bezeichnen.',
+    terms: [
+      {
+        id: 'brewing-control-chart',
+        name: 'Kaffee-Brüh-Kontrolldiagramm',
+        def: 'Ein Diagramm, entwickelt von Ernest Lockhart 1957 und im Coffee Brewing Handbook der SCA abgedruckt, das TDS gegen Extraktionsausbeute aufträgt und das Ergebnis in neun benannte Bereiche aufteilt. SCA Standard 310 verweist auf "das aktuelle Brüh-Kontrolldiagramm der SCA" als Referenz, um ein gemessenes Brühverhältnis und eine gemessene Stärke in eine Ausbeute umzurechnen.',
+      },
+      {
+        id: 'golden-cup',
+        name: 'Golden-Cup-Standard',
+        def: 'Der mittlere Bereich des Diagramms: TDS von 1,15-1,35% und Extraktionsausbeute von 18-22%. SCA Standard 310 legt seinen Zertifizierungs-Stärkebereich etwas breiter fest, bei 1,15-1,55%, beim Standardverhältnis von 55 g/kg.',
+      },
+      {
+        id: 'pe-tds-ratio',
+        name: 'Wie sich die beiden Zahlen zueinander verhalten',
+        def: 'Die Extraktionsausbeute entspricht dem TDS multipliziert mit dem Brühverhältnis (angepasst um das im Kaffeemehl zurückgehaltene Wasser), sodass eine leichtere Dosierung bei gleicher Stärke immer eine höhere Ausbeute bedeutet. Ein Modell aus einer Studie drückt es so aus: PE = TDS × (Masse des Gebräus ÷ Masse des Kaffeemehls).',
+      },
+      {
+        id: 'under-over',
+        name: 'Unterextrahiert / überextrahiert',
+        def: 'Extraktionsausbeute unter etwa 18% (unterextrahiert) oder über etwa 22% (überextrahiert) im Brüh-Kontrolldiagramm, unabhängig von der Stärke: ein Brühvorgang kann schwach und unterextrahiert sein, stark und unterextrahiert, oder jede andere Kombination der neun Felder des Diagramms.',
+      },
+    ],
+  },
+  {
+    id: 'mechanics',
+    heading: 'Wie Extraktion tatsächlich abläuft',
+    intro: 'Begriffe aus den Brühwissenschaft-Studien, die modellieren, was im Kaffeebett selbst passiert, statt nur das, was die fertige Tasse misst.',
+    terms: [
+      {
+        id: 'immersion',
+        name: 'Vollimmersions-Brühen',
+        def: 'Das gesamte Brühwasser auf einmal zum Kaffeemehl geben, ziehen lassen und dann das Kaffeemehl vom Gebräu trennen: French Press, Cupping und Cold Brew funktionieren alle so.',
+      },
+      {
+        id: 'percolation',
+        name: 'Perkolations-Brühen (Durchlauf, Filter)',
+        def: 'Frisches Wasser durch ein Kaffeebett leiten, sodass das Gebräu auf der anderen Seite austritt, während das Wasser eintritt, wie bei Pour-over, Filtermaschinen und Espresso. Das Gegenteil ist Vollimmersion, bei der Wasser und Kaffeemehl zusammen stehen bleiben.',
+      },
+      {
+        id: 'equilibrium',
+        name: 'Gleichgewichts-Extraktionsausbeute',
+        def: 'Beim Vollimmersions-Brühen die Extraktionsausbeute, sobald sich der TDS mit mehr Zeit nicht mehr verändert, von der Modellierungsliteratur als praktisches und nicht als echtes thermodynamisches Gleichgewicht behandelt. Ein Modell setzt typische Gleichgewichtsausbeuten bei etwa 19-24% an, mit nur geringem Einfluss von Mahlgrad oder Temperatur zwischen 80 und 99 °C.',
+      },
+      {
+        id: 'fines',
+        name: 'Feinanteil',
+        def: 'Die kleinsten Partikel in einer Charge gemahlenen Kaffees, in einer Studie definiert als jene unter 100 Mikrometern. Ein höherer Feinanteil verringert, wie leicht Wasser durch das Kaffeebett fließen kann, was den Durchfluss verlangsamt und die Extraktionszeit verlängert.',
+      },
+      {
+        id: 'channeling',
+        name: 'Channeling (inhomogene Extraktion)',
+        def: 'Wasser, das sich ungleichmäßig durch das Kaffeebett bewegt, statt gleichmäßig hindurchzufließen: manche Teile des Betts bekommen den größten Teil des Durchflusses und werden überextrahiert, andere bekommen wenig und bleiben unterextrahiert. Eine Modellierungs- und Experimentstudie von 2020 fand, dass dies erklärt, warum die Extraktionsausbeute sinken kann, statt weiter zu steigen, wenn der Mahlgrad sehr fein wird.',
+      },
+      {
+        id: 'agitation',
+        name: 'Agitation (Turbulenz)',
+        def: 'Rühren, Schwenken oder Aufgießen auf eine Weise, die Wasser durch das Kaffeemehl bewegt, statt es sich absetzen zu lassen. Die eigene Zertifizierungssprache der SCA für Automatikbrühgeräte verknüpft Wassertemperatur, Sättigungszeit (Bloom) und Turbulenz als die Bedingungen, die ein Brühgerät erfüllen muss, um den Golden-Cup-Standard zu erreichen.',
+      },
+      {
+        id: 'bloom',
+        name: 'Bloom (Vorbenetzung, Sättigung)',
+        def: 'Das Kaffeemehl vor dem Hauptaufguss mit etwas Wasser benetzen und kurz pausieren, was eingeschlossenem Kohlendioxid erlaubt zu entweichen, bevor der Rest des Wassers durchläuft.',
+      },
+      {
+        id: 'contact-time',
+        name: 'Kontaktzeit',
+        def: 'Wie lange Wasser und Kaffeemehl während des Brühens in Kontakt stehen. SCA Standard 310 legt dafür bei Automatik-Filtermaschinen keine feste Zahl fest; stattdessen wird der Zyklus vom Start bis zu einer sichtbaren Unterbrechung des Stroms in die Kanne gestoppt.',
+      },
+    ],
+  },
+  {
+    id: 'certification',
+    heading: 'Begriffe aus dem Brühgerät-Zertifizierungsstandard der SCA',
+    intro:
+      'SCA Standard 310-2021 ist die Spezifikation, gegen die automatische Heim-Filtermaschinen getestet werden, um die SCA-Zertifizierung zu erhalten. Er deckt nur Filtermaschinen ab. Pour-over, French Press, Espresso und Kapselmaschinen sind ausdrücklich ausgenommen.',
+    terms: [
+      {
+        id: 'uniformity-extraction',
+        name: 'Bewertung der Extraktionsgleichmäßigkeit',
+        def: 'Eine 0-100-Bewertung in SCA Standard 310 dafür, wie gleichmäßig eine Charge eines Brühgeräts über wiederholte Zyklen extrahiert. Unter 60 gilt als "verbesserungswürdig", 60 als "gut", über 75 als "ausgezeichnet" und über 90 als "herausragend".',
+      },
+      {
+        id: 'slurry-temp',
+        name: 'Schlammtemperatur (Slurry)',
+        def: 'Die Temperatur der Wasser-Kaffeemehl-Mischung während des Brühens. Die Zertifizierung verlangt, dass die Mischung 90-96 °C erreicht, sobald ein Drittel des Wassers nach Masse auf das Kaffeemehl gesprüht wurde, und dass sie für den Rest des Zyklus in diesem Bereich bleibt.',
+      },
+      {
+        id: 'grind-distribution',
+        name: 'Mahlgradverteilung (Zertifizierungs-Testmahlung)',
+        def: 'Die spezifische Partikelgrößenverteilung, mit der SCA Standard 310 seinen Testkaffee brüht: für einen konischen Filterkorb nicht mehr als 12% der Partikel über 850 µm, mindestens 68% zwischen 425 und 850 µm, und nicht mehr als 20% unter 425 µm (Flachboden-Filterkörbe verwenden eine gröbere Verteilung).',
+      },
+    ],
+  },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const grindLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: 'Was ist eine gute Extraktionsausbeute für Filterkaffee?',
+    a: 'Der Golden-Cup-Standard der SCA, aufbauend auf dem Brüh-Kontrolldiagramm, legt den idealen Bereich bei 18-22% Extraktionsausbeute fest, zusammen mit einem TDS (Getränkestärke) von 1,15-1,35%. SCA Standard 310, die Spezifikation zur Zertifizierung von Heim-Filtermaschinen, legt eine etwas breitere Zertifizierungsstärke von 1,15-1,55% bei einem Brühverhältnis von 55 g/kg fest.',
+  },
+  {
+    q: 'Hat das Brüh-Kontrolldiagramm bekannte Probleme?',
+    a: 'Ja. Ein Artikel von 2020 in Scientific Reports, der das Diagramm auf Ernest Lockharts Original von 1957 zurückführte, argumentiert, es könne irreführend sein: es impliziert, dass die Bitterkeit mit der Extraktionsausbeute steigen sollte, aber die sensorischen Daten der Studie zeigten stattdessen, dass die Bitterkeit dem TDS (der Stärke) folgte. Ein Brühvorgang kann auch im mittleren Feld des Diagramms landen, weil sich zwei falsche Zahlen (etwa ein gröberer Mahlgrad und eine längere Brühzeit) gegenseitig aufheben, statt dass beide korrekt sind.',
+  },
+  {
+    q: 'Was ist der Unterschied zwischen TDS und Extraktionsausbeute?',
+    a: 'TDS (gesamte gelöste Feststoffe), auch Getränkestärke genannt, ist, wie konzentriert das fertige Gebräu ist. Die Extraktionsausbeute ist, welcher Anteil der Masse des trockenen gemahlenen Kaffees in diesem Gebräu gelöst landete. Die beiden sind über das Brühverhältnis verknüpft: die Extraktionsausbeute entspricht dem TDS multipliziert mit dem Verhältnis von Gebräumasse zu Kaffeemasse, sodass derselbe TDS je nach eingesetzter Kaffeemenge aus sehr unterschiedlichen Ausbeuten stammen kann.',
+  },
+  {
+    q: 'Was verursacht Channeling bei einem Kaffeeaufguss?',
+    a: 'Channeling ist Wasser, das sich ungleichmäßig durch das Kaffeebett bewegt, statt gleichmäßig hindurchzufließen, sodass manche Teile des Betts überextrahiert und andere unterextrahiert werden. Eine Modellierungs- und Experimentstudie von 2020 zu Espresso fand, dass dies erklärt, warum die Extraktionsausbeute sinken kann, statt weiter zu steigen, wenn der Mahlgrad sehr fein wird: feine Partikel verstopfen Teile des Betts und zwingen das Wasser, um sie herum statt durch sie hindurch zu fließen.',
+  },
+  {
+    q: 'Was gilt als "Feinanteil" bei gemahlenem Kaffee?',
+    a: 'Eine Studie von 2024 in Scientific Reports zur Espresso-Extraktion definiert Feinanteil als die Partikel unter 100 Mikrometern in einer Charge gemahlenen Kaffees. Ein höherer Feinanteil verringert, wie leicht Wasser durch das Kaffeebett fließen kann, was den Durchfluss verlangsamt und die Extraktionszeit verlängert.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Kaffeewörter"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Brüh- und Extraktionsbegriffe', path }]}
+  schema={[
+    definedTermSetSchema({ name: 'Kaffee-Brüh- und Extraktionsbegriffe', path, terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }),
+    faqSchema(faq),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="Abstrakte Illustration von Wasser, das gleichmäßig durch ein Kaffeebett fließt, mit einem Stärke-gegen-Ausbeute-Raster im Hintergrund" />}
+
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> gebrühter Kaffee wird mit zwei Zahlen beschrieben: TDS (wie stark er ist) und
+      Extraktionsausbeute (welcher Anteil der Masse des Kaffeemehls in der Tasse landete). Sie bewegen sich
+      gemeinsam über das Brühverhältnis. Das Brüh-Kontrolldiagramm der SCA, das auf Ernest Lockharts Original von
+      1957 zurückgeht, trägt die beiden gegeneinander auf und markiert ein mittleres "Golden Cup"-Feld. Diese Seite
+      definiert die Begriffe hinter diesem Diagramm und die Mechanik der Extraktion selbst, nach SCA Standard
+      310-2021 und der begutachteten Brühwissenschaft-Literatur.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Zu einer Begriffsgruppe springen">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+  </nav>
+
+  <DiagramFigure title="Das Kaffee-Brüh-Kontrolldiagramm" filename="coffee-brewing-control-chart" locale="de">
+    <BrewingControlChartDiagram locale="de" />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2>Woher diese Zahlen in der Praxis kommen</h2>
+  <p>
+    SCA Standard 310 legt sein Test-Brühverhältnis auf 55 g Kaffee pro Kilogramm Wasser fest{ratioLive && (
+      <>, nahe am 1:18-Standardwert im <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Wasser-Verhältnis-Rechner</a></>
+    )}. Der Mahlgrad ändert die Extraktionsausbeute für sich allein nur wenig: ein Vollimmersions-Modell fand die
+    Ausbeute über einen Bereich von Mahlgradeinstellungen hinweg bei etwa 19-23%{grindLive && (
+      <>, wobei der richtige Mahlgrad weiterhin von der Brühmethode abhängt; siehe die <a href="/de/mahlgrad-tabelle/">Mahlgrad-Tabelle</a></>
+    )}. Wo der Mahlgrad stark ins Gewicht fällt, ist beim Channeling, sobald er fein genug wird, um den
+    Wasserfluss durch Teile des Betts zu verlangsamen oder zu blockieren.
+  </p>
+  {tastingLive && (
+    <p>
+      Diese Brühzahlen messen, was in die Tasse kam. Wie ein Verkoster beschreibt und bewertet, wie die fertige
+      Tasse schmeckt, siehe <a href="/guides/coffee-tasting-terms/">coffee tasting terms (auf Englisch)</a>.
+    </p>
+  )}
+
+  <Faq items={faq} heading="Häufige Fragen" />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.s310, note: 'Brühverhältnis, Zertifizierungs-Stärkebereich, Schlammtemperatur, Mahlgradverteilung und die Bewertung der Extraktionsgleichmäßigkeit' },
+      { ...S.batali, note: 'die TDS-/Extraktionsausbeute-Definitionen, die Geschichte des Brüh-Kontrolldiagramms und seine dokumentierten Grenzen' },
+      { ...S.liang, note: 'die Gleichgewichts-Extraktionsausbeute und wie sich Ausbeute, TDS, Brühverhältnis und Mahlgrad bei Vollimmersion zueinander verhalten' },
+      { ...S.cameron, note: 'Channeling (inhomogene Extraktion) und der nicht-monotone Befund zwischen Mahlgrad und Ausbeute' },
+      { ...S.smrke, note: 'die Definition des Feinanteils und seine Wirkung auf die Durchlässigkeit des Betts und den Durchfluss' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

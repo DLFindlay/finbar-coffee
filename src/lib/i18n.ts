@@ -130,6 +130,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/espresso-einstellen/',
     fr: '/fr/regler-son-espresso/',
   },
+  '/guides/coffee-extraction-terms/': {
+    es: '/es/terminos-de-extraccion-del-cafe/',
+    de: '/de/begriffe-der-kaffeeextraktion/',
+    fr: '/fr/termes-extraction-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

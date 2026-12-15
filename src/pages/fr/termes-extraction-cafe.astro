@@ -1,0 +1,305 @@
+---
+/**
+ * French translation of /guides/coffee-extraction-terms/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 17). Source labels (SCA Standard 310, the named papers) stay untranslated as
+ * citation metadata, per established convention. The DiagramFigure + BrewingControlChartDiagram and
+ * the Sources component both now take `locale` (this batch's own fix -- see STRATEGY.md).
+ */
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import BrewingControlChartDiagram from '../../components/BrewingControlChartDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-extraction-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/fr/termes-extraction-cafe/';
+const title = "Termes de brassage et d'extraction : TDS, rendement d'extraction et le graphique de contrôle de l'infusion";
+const description =
+  "TDS, rendement d'extraction, ratio d'infusion, le Golden Cup Standard, la canalisation (channeling) et les fines, définis d'après le SCA Standard 310-2021 et la littérature scientifique évaluée par les pairs, avec des chiffres exacts et des sources.";
+const CHECKED = '2026-12-08';
+
+const S = {
+  s310: {
+    label: 'SCA Standard 310-2021, Home Coffee Brewers: Specifications and Test Methods (PDF)',
+    url: 'https://sca.coffee/s/SCA_Standard_310-2021.pdf',
+  },
+  batali: {
+    label: 'Batali, Ristenpart & Guinard, Scientific Reports 10:16450 (2020)',
+    url: 'https://doi.org/10.1038/s41598-020-73341-4',
+  },
+  liang: {
+    label: 'Liang, Chan & Ristenpart, Scientific Reports 11:6904 (2021)',
+    url: 'https://doi.org/10.1038/s41598-021-85787-1',
+  },
+  cameron: {
+    label: 'Cameron et al., Matter 2(3):631–648 (2020)',
+    url: 'https://doi.org/10.1016/j.matt.2019.12.019',
+  },
+  smrke: {
+    label: 'Smrke, Eiermann & Yeretzian, Scientific Reports 14:5620 (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-55831-x',
+  },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'numbers',
+    heading: "Les deux chiffres qui décrivent n'importe quelle infusion",
+    intro: 'Presque tout le reste de cette page repose sur ces deux mesures et sur la façon dont elles se relient.',
+    terms: [
+      {
+        id: 'tds',
+        name: 'TDS (matières dissoutes totales)',
+        def: "Aussi appelé force de la boisson : la fraction massique de solides dissous dans le café infusé, estimée avec un réfractomètre à café. À elle seule, elle ne dit rien sur la part du café moulu qui a fini dans la tasse.",
+      },
+      {
+        id: 'extraction-yield',
+        name: "Rendement d'extraction (brew yield, pourcentage d'extraction)",
+        def: "Le pourcentage, en masse, du café moulu sec qui s'est dissous dans l'infusion. Le SCA Standard 310 définit le brew yield comme le pourcentage de la mouture fraîche extraite dans l'infusion une fois un cycle terminé.",
+      },
+      {
+        id: 'brew-ratio',
+        name: "Ratio d'infusion (brew ratio)",
+        def: "Grammes de café sec par kilogramme d'eau d'infusion. Le SCA Standard 310 fixe son ratio de certification pour les cafetières domestiques à 55 g par kg (environ 1:18) et mesure l'eau à 17 ± 3 °C avant l'infusion.",
+      },
+      {
+        id: 'solubles',
+        name: 'Solubles',
+        def: "Les composés du café torréfié qui se dissolvent dans l'eau : acides, sucres, mélanoïdines, caféine et plus encore. Le café torréfié est soluble à environ 28-30 %, ce qui explique pourquoi le rendement d'extraction a un plafond bien en dessous de 100 %.",
+      },
+    ],
+  },
+  {
+    id: 'control-chart',
+    heading: "Le graphique de contrôle de l'infusion et le Golden Cup Standard",
+    intro:
+      "Le TDS et le rendement d'extraction évoluent ensemble via le ratio d'infusion, et la SCA les représente sur un graphique pour qualifier une infusion de faible, forte, sous-extraite ou surextraite.",
+    terms: [
+      {
+        id: 'brewing-control-chart',
+        name: "Graphique de contrôle de l'infusion du café",
+        def: 'Un graphique, développé par Ernest Lockhart en 1957 et reproduit dans le Coffee Brewing Handbook de la SCA, qui trace le TDS en fonction du rendement d\'extraction et divise le résultat en neuf régions nommées. Le SCA Standard 310 cite « le graphique de contrôle de l\'infusion le plus récent de la SCA » comme référence pour convertir un ratio et une force mesurés en un rendement.',
+      },
+      {
+        id: 'golden-cup',
+        name: 'Golden Cup Standard',
+        def: "La région centrale du graphique : un TDS de 1,15-1,35 % et un rendement d'extraction de 18-22 %. Le SCA Standard 310 fixe sa force de certification un peu plus large, à 1,15-1,55 %, au ratio standard de 55 g/kg.",
+      },
+      {
+        id: 'pe-tds-ratio',
+        name: 'Comment les deux chiffres se relient',
+        def: "Le rendement d'extraction est égal au TDS multiplié par le ratio d'infusion (ajusté pour l'eau retenue dans la mouture), de sorte qu'une dose plus légère à force égale implique toujours un rendement plus élevé. Le modèle d'une étude l'exprime ainsi : PE = TDS × (masse de l'infusion ÷ masse de la mouture).",
+      },
+      {
+        id: 'under-over',
+        name: 'Sous-extrait / surextrait',
+        def: "Rendement d'extraction inférieur à environ 18 % (sous-extrait) ou supérieur à environ 22 % (surextrait) sur le graphique de contrôle de l'infusion, indépendamment de la force : une infusion peut être faible et sous-extraite, forte et sous-extraite, ou toute autre combinaison des neuf cases du graphique.",
+      },
+    ],
+  },
+  {
+    id: 'mechanics',
+    heading: "Comment l'extraction se produit réellement",
+    intro: "Des termes issus des études scientifiques sur l'infusion qui modélisent ce qui se passe à l'intérieur du lit de café, plutôt que ce que mesure seulement la tasse finie.",
+    terms: [
+      {
+        id: 'immersion',
+        name: 'Infusion par immersion totale',
+        def: "Verser toute l'eau d'infusion sur la mouture d'un coup, la laisser infuser, puis séparer la mouture de l'infusion : la cafetière à piston, la dégustation (cupping) et le cold brew fonctionnent tous ainsi.",
+      },
+      {
+        id: 'percolation',
+        name: 'Infusion par percolation (flux, filtre)',
+        def: "Faire passer de l'eau fraîche à travers un lit de mouture pour que l'infusion ressorte de l'autre côté à mesure que l'eau entre, comme pour le pour-over, les cafetières filtre et l'espresso. L'opposé est l'immersion totale, où l'eau et la mouture restent ensemble.",
+      },
+      {
+        id: 'equilibrium',
+        name: "Rendement d'extraction d'équilibre",
+        def: "En infusion par immersion totale, le rendement d'extraction une fois que le TDS cesse de changer avec plus de temps, traité par la littérature de modélisation comme un équilibre pratique plutôt qu'un véritable équilibre thermodynamique. Un modèle situe les rendements d'équilibre typiques autour de 19-24 %, avec seulement un petit effet de la taille de mouture ou de la température entre 80 et 99 °C.",
+      },
+      {
+        id: 'fines',
+        name: 'Fines',
+        def: "Les plus petites particules d'un lot de café moulu, définies dans une étude comme celles sous 100 micromètres. Une proportion plus élevée de fines réduit la facilité avec laquelle l'eau se déplace dans le lit de café, ralentissant le flux et allongeant le temps d'extraction.",
+      },
+      {
+        id: 'channeling',
+        name: 'Canalisation (channeling, extraction non homogène)',
+        def: "L'eau se déplaçant de façon inégale à travers le lit de café plutôt que de s'écouler uniformément : certaines parties du lit reçoivent la majeure partie du flux et sont surextraites, d'autres en reçoivent peu et restent sous-extraites. Une étude de modélisation et d'expérimentation de 2020 a trouvé que cela explique pourquoi le rendement d'extraction peut chuter, au lieu de continuer à augmenter, à mesure que la mouture devient très fine.",
+      },
+      {
+        id: 'agitation',
+        name: 'Agitation (turbulence)',
+        def: "Remuer, faire tourbillonner ou verser d'une façon qui déplace l'eau à travers la mouture plutôt que de la laisser se déposer. Le propre langage de certification de la SCA pour les cafetières automatiques lie la température de l'eau, le temps de saturation (bloom) et la turbulence comme les conditions qu'une cafetière doit remplir pour atteindre le Golden Cup Standard.",
+      },
+      {
+        id: 'bloom',
+        name: 'Bloom (pré-infusion, saturation)',
+        def: "Humidifier la mouture avec une petite quantité d'eau avant le versement principal et faire une courte pause, ce qui permet au dioxyde de carbone emprisonné de s'échapper avant que le reste de l'eau ne passe.",
+      },
+      {
+        id: 'contact-time',
+        name: 'Temps de contact',
+        def: "Combien de temps l'eau et la mouture restent en contact pendant l'infusion. Le SCA Standard 310 ne fixe pas de chiffre fixe pour cela sur les cafetières filtre automatiques ; il chronomètre plutôt le cycle depuis le début jusqu'à l'apparition d'une rupture visible dans le filet versé dans la verseuse.",
+      },
+    ],
+  },
+  {
+    id: 'certification',
+    heading: 'Termes de la norme de certification des cafetières de la SCA',
+    intro:
+      "Le SCA Standard 310-2021 est la spécification sur laquelle sont testées les cafetières filtre domestiques automatiques pour obtenir la certification SCA. Il ne couvre que les cafetières filtre. Le pour-over, la cafetière à piston, l'espresso et les machines à capsules sont explicitement hors de son champ.",
+    terms: [
+      {
+        id: 'uniformity-extraction',
+        name: "Note d'uniformité d'extraction",
+        def: 'Une note de 0 à 100 dans le SCA Standard 310 sur la régularité avec laquelle un lot de cafetière extrait à travers des cycles répétés. En dessous de 60, elle est notée « à améliorer », 60 est « bon », au-dessus de 75 « excellent » et au-dessus de 90 « exceptionnel ».',
+      },
+      {
+        id: 'slurry-temp',
+        name: 'Température de la bouillie (slurry)',
+        def: "La température du mélange eau-mouture pendant l'infusion. La certification exige que la bouillie atteigne 90-96 °C une fois qu'un tiers de l'eau, en masse, a été pulvérisé sur la mouture, et qu'elle reste dans cette plage pour le reste du cycle.",
+      },
+      {
+        id: 'grind-distribution',
+        name: 'Distribution de la taille de mouture (mouture de test de certification)',
+        def: "La distribution précise des tailles de particules avec laquelle le SCA Standard 310 infuse son café de test : pour un panier conique, pas plus de 12 % des particules au-dessus de 850 µm, au moins 68 % entre 425 et 850 µm, et pas plus de 20 % en dessous de 425 µm (les paniers à fond plat utilisent une distribution plus grossière).",
+      },
+    ],
+  },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const grindLive = isLive('/grind-size-chart/');
+
+const faq = [
+  {
+    q: 'Quel est un bon rendement d\'extraction pour le café filtre ?',
+    a: "Le Golden Cup Standard de la SCA, fondé sur le graphique de contrôle de l'infusion, fixe la bande idéale à 18-22 % de rendement d'extraction, avec un TDS (force de la boisson) de 1,15-1,35 %. Le SCA Standard 310, la spécification utilisée pour certifier les cafetières filtre domestiques, fixe une force de certification légèrement plus large de 1,15-1,55 % à un ratio d'infusion de 55 g/kg.",
+  },
+  {
+    q: "Le graphique de contrôle de l'infusion a-t-il des problèmes connus ?",
+    a: "Oui. Un article de 2020 dans Scientific Reports, qui a retracé le graphique jusqu'à l'original d'Ernest Lockhart de 1957, soutient qu'il peut être trompeur : il implique que l'amertume devrait augmenter avec le rendement d'extraction, mais les données sensorielles de l'étude ont montré que l'amertume suivait plutôt le TDS (la force). Une infusion peut aussi atterrir dans la case centrale du graphique parce que deux chiffres erronés (disons, une mouture plus grossière et un temps d'infusion plus long) s'annulent au lieu d'être tous deux corrects.",
+  },
+  {
+    q: 'Quelle est la différence entre le TDS et le rendement d\'extraction ?',
+    a: "Le TDS (matières dissoutes totales), aussi appelé force de la boisson, indique à quel point l'infusion finie est concentrée. Le rendement d'extraction est la part de la masse du café moulu sec qui a fini dissoute dans cette infusion. Les deux sont liés par le ratio d'infusion : le rendement d'extraction est égal au TDS multiplié par le ratio entre la masse de l'infusion et la masse du café, de sorte que le même TDS peut provenir de rendements très différents selon la quantité de café utilisée.",
+  },
+  {
+    q: "Qu'est-ce qui cause la canalisation dans une infusion de café ?",
+    a: "La canalisation est le fait que l'eau se déplace de façon inégale à travers le lit de mouture plutôt que de s'écouler uniformément, de sorte que certaines parties du lit sont surextraites et d'autres sous-extraites. Une étude de modélisation et d'expérimentation de 2020 sur l'espresso a trouvé que cela explique pourquoi le rendement d'extraction peut chuter, au lieu de continuer à augmenter, une fois la mouture très fine : les particules fines bouchent certaines parties du lit et forcent l'eau à les contourner plutôt qu'à les traverser.",
+  },
+  {
+    q: 'Qu\'est-ce qui compte comme « fines » dans le café moulu ?',
+    a: "Une étude de 2024 dans Scientific Reports sur l'extraction de l'espresso définit les fines comme les particules sous 100 micromètres dans un lot de café moulu. Une proportion plus élevée de fines réduit la facilité avec laquelle l'eau peut se déplacer dans le lit de café, ce qui ralentit le débit et allonge le temps d'extraction.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Mots du café"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "Termes de brassage et d'extraction", path }]}
+  schema={[
+    definedTermSetSchema({ name: "Termes de brassage et d'extraction du café", path, terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }),
+    faqSchema(faq),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="Illustration abstraite d'eau s'écoulant uniformément à travers un lit de café moulu, avec une grille force-rendement en arrière-plan" />}
+
+  <div class="summary">
+    <p>
+      <strong>Version courte :</strong> le café infusé se décrit avec deux chiffres : le TDS (sa force) et le
+      rendement d'extraction (la part de la masse de la mouture qui a fini dans la tasse). Ils évoluent ensemble
+      via le ratio d'infusion. Le graphique de contrôle de l'infusion de la SCA, qui remonte à l'original d'Ernest
+      Lockhart de 1957, trace les deux l'un contre l'autre et marque une case centrale « Golden Cup ». Cette page
+      définit les termes derrière ce graphique et la mécanique de l'extraction elle-même, d'après le SCA Standard
+      310-2021 et la littérature scientifique évaluée par les pairs.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Aller à un groupe de termes">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+  </nav>
+
+  <DiagramFigure title="Le graphique de contrôle de l'infusion du café" filename="coffee-brewing-control-chart" locale="fr">
+    <BrewingControlChartDiagram locale="fr" />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2>D'où viennent ces chiffres en pratique</h2>
+  <p>
+    Le SCA Standard 310 fixe son ratio d'infusion de test à 55 g de café par kilogramme d'eau{ratioLive && (
+      <>, proche du ratio par défaut de 1:18 dans le <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio café-eau</a></>
+    )}. La taille de mouture ne change le rendement d'extraction qu'un peu à elle seule : un modèle d'immersion
+    totale a trouvé un rendement restant dans environ 19-23 % sur une plage de réglages de mouture{grindLive && (
+      <>, bien que la bonne mouture dépende encore de la méthode d'infusion ; voir le <a href="/fr/tableau-taille-mouture/">tableau de taille de mouture</a></>
+    )}. C'est pour la canalisation que la mouture compte beaucoup, une fois qu'elle devient assez fine pour
+    ralentir ou bloquer le flux d'eau dans certaines parties du lit.
+  </p>
+  {tastingLive && (
+    <p>
+      Ces chiffres d'infusion mesurent ce qui est arrivé dans la tasse. Pour savoir comment un dégustateur décrit
+      et note le goût de la tasse une fois faite, voir <a href="/guides/coffee-tasting-terms/">coffee tasting
+      terms (en anglais)</a>.
+    </p>
+  )}
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.s310, note: "ratio d'infusion, plage de force de certification, température de la bouillie, distribution de la taille de mouture et la note d'uniformité d'extraction" },
+      { ...S.batali, note: "les définitions du TDS et du rendement d'extraction, l'histoire du graphique de contrôle de l'infusion et ses limites documentées" },
+      { ...S.liang, note: "le rendement d'extraction d'équilibre et comment le rendement, le TDS, le ratio d'infusion et la taille de mouture se relient en immersion totale" },
+      { ...S.cameron, note: "la canalisation (extraction non homogène) et le résultat non monotone entre la taille de mouture et le rendement" },
+      { ...S.smrke, note: 'la définition des fines et leur effet sur la perméabilité du lit et le flux' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>
