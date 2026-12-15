@@ -4519,12 +4519,37 @@ pages were silently showing an English unit toggle. Fixed `UnitToggle.svelte` wi
 `grid-template-columns: minmax(0, 1fr)` fix preemptively to its own `.calc` rule (and to
 `RatioCalculator.svelte`'s, as a defensive measure, since it has the identical pattern).
 
-**Running total:** 2 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
-`CostPerCupCalculator`, `BeanWeightToVolume`, plus the shared `UnitToggle`); 2 of 97 remaining
-hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume). Remaining
-calculator components still fully English-hardcoded and still to localize before their pages can
-translate properly: `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`,
-`ColdBrewDilution`, `GrindChart`, `MokaRatioCalculator`, and others not yet audited.
+**Batch 3 (shipped, commit `325d939`):** Localized `MokaRatioCalculator.svelte`
+(`MOKA_RATIO_STRINGS`), reusing the existing `BREW_METHOD_I18N` table for the method's
+`grindLabel`/`note` rather than duplicating that text in a new strings table — established as the
+preferred pattern when a component's copy overlaps brew-method data that's already localized
+elsewhere. Shipped `/moka-pot-ratio-calculator/` as es/de/fr. Found and fixed two em-dash
+house-style violations in the German page's prose (`check-copy` catches these; replaced with
+commas). Applied the `grid-template-columns: minmax(0, 1fr)` fix preemptively.
+
+**Batch 4 (shipped, commit `2f56a9a`):** Localized `ColdBrewDilution.svelte`
+(`COLD_BREW_DILUTION_STRINGS`, including translated preset labels for strong/classic/lighter/mild)
+and shipped `/cold-brew-dilution-calculator/` as es/de/fr. This batch surfaced a new class of
+`check-mobile` failure worth flagging for future batches: the German page failed at 359px wide
+with culprit `"unknown element"` — meaning `document.scrollWidth` exceeded the viewport but no
+single element's own bounding box did, so neither of the two usual grid/input fixes touched it.
+Root cause, found via direct Playwright inspection (`el.scrollWidth > el.clientWidth` scan, which
+caught what the bounding-box scan missed): the German H1
+`"Cold-Brew-Konzentrat-Verdünnungsrechner"` is one unbreakable compound word wider than 320px on
+its own. Fixed globally — `overflow-wrap: break-word; word-break: break-word` on the site's
+`h1,h2,h3,h4` rule in `global.css` — rather than shortening this one heading, since German
+compounds will recur in every future translated page's title. **New lesson for future batches:**
+when `check-mobile` reports `"unknown element"` as the culprit, check for a long unbroken word
+(especially German H1s) via `el.scrollWidth > el.clientWidth` before assuming it's another
+grid/input overflow case — the standard two fixes won't touch this failure mode.
+
+**Running total:** 5 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`, plus the
+shared `UnitToggle`); 4 of 97 remaining hand-authored English pages translated this way
+(cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution). Remaining calculator
+components still fully English-hardcoded and still to localize before their pages can translate
+properly: `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`, and
+others not yet audited.
 
 **Lesson carried forward:** every batch that touches a shared component should grep for every
 other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
