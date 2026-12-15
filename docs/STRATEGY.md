@@ -4092,3 +4092,72 @@ improvement"/"poor" on any Core Web Vital. Future runs: keep watching
 whether the Base.css render-blocking item is still worth leaving alone once/if it ever shows up
 alongside an actual CWV regression (rather than just a minor ms estimate) - that would tip the
 cost/benefit toward the broader critical-CSS fix.
+
+## 2026-12-15 — Icon fallback chain re-checked: all 3 non-Bing tools confirmed blocked, not retried
+
+Re-checked the 3 documented fallbacks against the still-missing `comandante-c60-baracuda` icon
+before doing any other work this session, to see if anything had cleared overnight:
+
+- **vidIQ** — `vidiq_balance` still 3 of 150 renewable credits (resets 2026-12-31, unchanged).
+  Skipped; insufficient for one image (~12 credits needed).
+- **Canva** (`generate-image`) — no longer the schema-mismatch error from the prior log entry; now
+  returns a plain "You have exceeded your credit quota" — genuine account-level credit exhaustion,
+  not a tool bug. Needs David to top up Canva credits.
+- **Vercel AI Gateway** (`generate_ai_gateway_image`) — same 401 as before on the only available
+  team (`team_wisszF8KLwia69kB9Fp9wks5`, "david-ars' projects"): credential rejected, sign-in likely
+  expired. Still needs David to reconnect.
+
+**Did not touch Bing** — per the standing caution above (two-in-a-row content-filter block,
+explicit suspension warning), it's only retried once real time has passed or David explicitly
+accepts the risk; neither applies yet.
+
+**Conclusion: the 5 remaining icon fixes (4 missing + `df83v`) are genuinely blocked on David's
+action** — add Canva credits, reconnect Vercel AI Gateway, or green-light a fresh Bing attempt. Not
+re-probing these every session; moving on to other work until one of those changes.
+
+## 2026-12-15 — Full check suite + link audit + editorial spot-check (no scheduled task due; used spare capacity)
+
+With no fix pending and the next scheduled tasks not yet due, used the session to run everything
+that's periodic-but-not-currently-automated, after first rebasing onto `FETCH_HEAD` (local `HEAD`
+was several commits behind — another session's `3231a16`..`cd6076e` had landed since this branch was
+last synced here).
+
+**Full check suite** (`build`, `check-links`, `check-copy`, `astro check`, `check-mobile`): all
+clean — 408 pages built, 27,756 internal links resolve, 405 pages pass house style, 0 astro
+errors/warnings, 407 pages fit 320px with frozen table columns.
+
+**`scripts/audit-links.mjs` re-run** (last run was the 2026-12-08 STRATEGY.md link-count-targets
+entry; CLAUDE.md asks for this every few months or after a large content batch — several batches
+have shipped since). 408 pages audited:
+- 299 pages with zero external links (mostly the 204 grinder×method combo pages and legal/author
+  pages — expected, not a gap).
+- 1 page under the internal-link floor: `/privacy/` (450 words, 1 internal link) — a legal page,
+  exempt from link-density guidance by the script's own design; not a real issue.
+- 16 pages flagged for "high" external-link density (>6/1000 words). Spot-checked 4 representative
+  ones directly against `dist/` to see what's actually driving the count: `/guides/best-coffee-grinders/`
+  and `/guides/coffee-grinder-gift-guide/` are near-entirely affiliate buy-links (amazon.com, one per
+  product row/pick) rather than prose citations; `/guides/moka-pot-gaskets/` is 16 links to
+  `bialetti.com` alone — the manufacturer's own regional spare-parts and maintenance pages, the only
+  genuine primary source for that specific content, not domain-reuse padding; `/guides/coffee-equipment-terms/`
+  and `/guides/burr-grinder-microns-per-step-myth/` are genuinely diverse (4-6 distinct authoritative
+  domains for a multi-term glossary/mythbusting piece). **None of the 16 are a real sourcing-quality
+  problem** — CLAUDE.md's 1-3/1000-word external-link target is written for ordinary prose citations,
+  and none of these pages fit that shape (affiliate table, single-manufacturer parts page, dense
+  glossary). No changes made; flagging this interpretation here so a future run doesn't re-litigate
+  the same four pages from scratch.
+
+**Editorial spot-check against `docs/STYLE.md`'s non-mechanical criteria** (rule-of-three cadence,
+sentence rhythm, vague attribution — the three things the skill explicitly says `check-copy.mjs`
+can't catch and need a human read): read `best-coffee-grinders.astro` and
+`why-is-my-coffee-sour-or-bitter.astro` in full. Both clean — varied sentence length, no vague
+attribution, every claim either sourced or a stated dataset fact. Given the site-wide copy pass
+already done 2026-12-?? (`098a28a`, "Site-wide copy pass against AI-writing patterns") and these two
+samples both clean, didn't burn further budget reading all 22 currently-live guide pages
+line-by-line — diminishing-returns call, not a skipped check; worth a fuller re-read only after the
+next big content batch, not every idle session.
+
+**Icon fallback chain**: see the entry directly above — re-checked today, still blocked on David
+(Canva credits, Vercel reconnect, or a Bing go-ahead).
+
+Net: nothing broken, nothing to fix. No commit this session (no file changes, only this log entry
+and the icon-chain entry above).
