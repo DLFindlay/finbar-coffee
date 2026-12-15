@@ -4161,3 +4161,35 @@ next big content batch, not every idle session.
 
 Net: nothing broken, nothing to fix. No commit this session (no file changes, only this log entry
 and the icon-chain entry above).
+
+### Addendum (same day): one more fix after a closer look at the remaining flags
+
+David asked to keep digging rather than stop at "flagged, not fixed." Re-opened the two items left
+open above in more detail (not just their headline) and found one more real, narrow fix:
+
+- **`/guides/` "LCP request discovery" insight**, previously only noted as present, not expanded.
+  PSI identifies this page's LCP element as the *first* guide card's image
+  (`grind-size-chart-hero`, the only card above the fold on a mobile viewport) and flags it on two
+  counts: `loading="lazy"` shouldn't be used on the LCP resource, and `fetchpriority="high"` should
+  be applied but wasn't. Both are true here - every card in the `/guides/` grid, including the
+  first/visible one, was uniformly `loading="lazy"` with default priority. Fixed by index-checking
+  the `GUIDES.map` callback in `guides/index.astro`: only the first card (`i === 0`) now renders
+  `loading="eager" fetchpriority="high"` (or `priority={true}` on the `StockImage` fallback path);
+  every other card - well below the fold on this list page - keeps the existing lazy loading.
+  Verified in the built `dist/guides/index.html`: exactly 1 eager/high-priority `<img>` and 22
+  lazy/auto ones in the grid. Full check suite passed again after this change. Committed and pushed
+  (`0ff8296`).
+- **Render-blocking `Base.*.css`** (the other open item): confirmed on a second look it's still the
+  one sitewide bundled stylesheet, same file as every prior run, with the same `<link>` tag Astro
+  emits for every page from the single `import '../styles/global.css'` in `src/layouts/Base.astro`.
+  A real fix here (critical-CSS inlining, or the classic `media="print" onload="this.media='all'"`
+  swap) means hand-rolling the `<link>` tag and either hardcoding or dynamically resolving the
+  hashed build filename Astro currently emits automatically - a change to every page's `<head>`,
+  not a per-page prop. That's exactly the "broader architectural change, don't attempt blind"
+  category CLAUDE.md's house conventions warn off; still flagging rather than touching it this run.
+  The other open item, Network dependency tree, didn't name anything beyond this same CSS chain on
+  a closer look either, so nothing further to act on there.
+
+Score impact of the `/guides/` LCP fix won't show until next run's PSI pull (this page was already
+at 100/no Core Web Vital regression, so the benefit here is a lower, more robust LCP under heavier
+load/slower connections rather than a visible score change this run).
