@@ -1,0 +1,106 @@
+---
+/**
+ * German translation of /descale-schedule-generator/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(auf Englisch)".
+ */
+import Base from '../../layouts/Base.astro';
+import DescaleGenerator from '../../components/DescaleGenerator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-generator-hero.jpg';
+import { HARDNESS_SOURCE } from '../../lib/water-hardness';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/entkalkungskalender-generator/';
+const title = 'Entkalkungskalender-Generator';
+const description =
+  'Wähle deinen US-Bundesstaat und dein letztes Entkalkungsdatum und erhalte eine Schätzung für die nächste Entkalkung aus der medianen Wasserhärte deines Bundesstaats, mit einer Google-Kalender-Erinnerung per Klick.';
+
+const faq = [
+  {
+    q: 'Wie wird das nächste Entkalkungsdatum berechnet?',
+    a: 'Aus der medianen Wasserhärte-Klassifikation deines Bundesstaats (weich, mittelhart, hart oder sehr hart), anhand des Mittelpunkts des herstellerbasierten Intervalls für diese Stufe: etwa 4,5 Monate bei weichem Wasser, 2,5 bei mittelhartem, 1,5 bei hartem und monatlich bei sehr hartem. Unser Leitfaden zum Entkalken nach Wasserhärte zeigt genau, woher diese Bereiche stammen.',
+  },
+  {
+    q: 'Meine Stadt ist deutlich härter oder weicher als der Median meines Bundesstaats. Sollte ich das trotzdem nutzen?',
+    a: 'Es ist ein vernünftiger Ausgangspunkt, keine genaue Messung deines eigenen Wasserhahns. Wenn du deine tatsächliche lokale Härte kennst (aus einem Wasserwerksbericht oder einem Teststreifen), nutze die Härtestufe, in die sie fällt, und die Tabelle im Leitfaden zum Entkalken nach Wasserhärte direkt, statt des landesweiten Medians deines Bundesstaats.',
+  },
+  {
+    q: 'Ersetzt das die eingebaute Entkalkungswarnung meiner Maschine?',
+    a: 'Nein. Eine eingebaute Warnung, die korrekt auf deine tatsächliche Wasserhärte eingestellt ist, ist genauer als jede Schätzung auf Bundesstaatsebene, weil sie die tatsächliche Nutzung deiner Maschine zählt. Dieser Generator ist für Maschinen ohne diese Warnung gedacht, oder als Kalender-Rückfallebene neben einer solchen.',
+  },
+  {
+    q: 'Was, wenn ich vor dem generierten Datum Kalkanzeichen bemerke?',
+    a: 'Sofort entkalken. Langsamerer Durchfluss, eine Maschine, die langsam auf Temperatur kommt, ungewöhnliches Pumpengeräusch oder flach schmeckender Kaffee bedeuten alle: jetzt entkalken, unabhängig davon, was ein Kalender sagt.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Entkalkungskalender', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Entkalkungskalender-Generator', path, description, [
+      'Schätzung des nächsten Entkalkungstermins aus der Wasserhärte des Bundesstaats',
+      'Google-Kalender-Erinnerung per Klick',
+      'Teilbarer Link mit deinem Bundesstaat und letztem Entkalkungsdatum',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle deinen Bundesstaat und wann du zuletzt entkalkt hast. Wir berechnen dein nächstes Datum aus der
+      typischen Wasserhärte deines Bundesstaats und lassen dich eine Kalendererinnerung per Klick hinzufügen.
+    </p>
+    <ArticleHero src={heroImage} alt="Heißes Wasser läuft aus der Brühgruppe einer Espressomaschine" />
+
+    <DescaleGenerator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> Hersteller koppeln die Entkalkungshäufigkeit an die Wasserhärte, nicht
+          an eine feste Monatszahl: etwa alle 3 bis 6 Monate bei weichem Wasser, bis hin zu monatlich bei sehr
+          hartem Wasser. Dieses Werkzeug ermittelt, wo dein Bundesstaat liegt, und gibt dir ein konkretes
+          nächstes Datum.
+        </p>
+      </div>
+
+      <h2>Warum Härte, kein fester Zeitplan</h2>
+      <p>
+        Kalk ist gelöstes Calcium und Magnesium, das im Boiler und in den Leitungen deiner Maschine aus der
+        Lösung ausfällt. Je härter dein Wasser, desto schneller baut er sich auf, weshalb eine einzige
+        "alle 3 Monate"-Regel bei weichem Wasser Entkalker verschwendet oder bei hartem Wasser Kalk
+        ansammeln lässt. Unser <a href="/guides/descale-by-water-hardness/">Leitfaden zum Entkalken nach
+        Wasserhärte (auf Englisch)</a> hat die vollständige Aufschlüsselung der herstellerbasierten Intervalle
+        nach Härtestufe, mit Quellenangaben.
+      </p>
+      <p>
+        Die Härtewerte hinter beiden Seiten stammen aus dem Datensatz {HARDNESS_SOURCE.name} von{' '}
+        {HARDNESS_SOURCE.publisher}, Landesmediane aus Tausenden gemessenen US-Städten. Die vollständige
+        Aufschlüsselung, inklusive Karte, findest du auf unserer Seite
+        <a href="/guides/water-hardness-by-state/">Wasserhärte nach Bundesstaat (auf Englisch)</a>.
+      </p>
+
+      <h2>Die Erinnerung behalten</h2>
+      <p>
+        "Erinnerung zu Google Kalender hinzufügen" öffnet ein vorausgefülltes Ereignis am generierten Datum,
+        damit du dir die Rechnung nicht jedes Mal merken musst; dafür ist keine Anmeldung nötig, nur um es
+        tatsächlich in deinem Kalender zu speichern. Die Schaltfläche "Link kopieren" speichert deinen
+        Bundesstaat und dein letztes Entkalkungsdatum in der URL der Seite selbst, damit du sie als Lesezeichen
+        speichern oder teilen kannst.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

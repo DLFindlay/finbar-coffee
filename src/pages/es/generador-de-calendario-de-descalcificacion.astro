@@ -1,0 +1,105 @@
+---
+/**
+ * Spanish translation of /descale-schedule-generator/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(en inglés)".
+ */
+import Base from '../../layouts/Base.astro';
+import DescaleGenerator from '../../components/DescaleGenerator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-generator-hero.jpg';
+import { HARDNESS_SOURCE } from '../../lib/water-hardness';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/generador-de-calendario-de-descalcificacion/';
+const title = 'Generador de calendario de descalcificación';
+const description =
+  'Elige tu estado y la fecha de tu última descalcificación, y obtén una estimación de la próxima basada en la dureza mediana del agua de tu estado, con un recordatorio de un toque para Google Calendar.';
+
+const faq = [
+  {
+    q: '¿Cómo se calcula la próxima fecha de descalcificación?',
+    a: 'A partir de la clasificación de dureza mediana del agua de tu estado (blanda, moderadamente dura, dura o muy dura), usando el punto medio del intervalo de referencia del fabricante para esa franja: aproximadamente 4,5 meses para agua blanda, 2,5 para moderadamente dura, 1,5 para dura y mensual para muy dura. Consulta nuestra guía de descalcificación según la dureza del agua para ver de dónde salen exactamente esos rangos.',
+  },
+  {
+    q: 'Mi ciudad es mucho más dura o más blanda que la mediana de mi estado. ¿Debería usar esto igualmente?',
+    a: 'Es un punto de partida razonable, no una lectura precisa de tu propio grifo. Si conoces la dureza real de tu zona (por un informe de la compañía de agua o una tira de prueba), usa la franja de dureza en la que cae y la tabla de la guía de descalcificación según la dureza del agua directamente, en vez de la mediana de tu estado.',
+  },
+  {
+    q: '¿Esto sustituye la alerta de descalcificación integrada de mi máquina?',
+    a: 'No. Una alerta integrada correctamente ajustada a tu dureza real de agua es más precisa que cualquier estimación a nivel estatal, porque cuenta el uso real de tu máquina. Este generador es para máquinas sin esa alerta, o como respaldo de calendario junto a una.',
+  },
+  {
+    q: '¿Y si noto síntomas de cal antes de la fecha generada?',
+    a: 'Descalcifica de inmediato. Un flujo más lento, una máquina que tarda en alcanzar la temperatura, un ruido de bomba inusual o un café de sabor plano significan todos descalcificar ahora, sin importar lo que diga ningún calendario.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Calendario de descalcificación', path }]}
+  schema={[
+    webAppSchema('Generador de calendario de descalcificación de Finbar Coffee', path, description, [
+      'Estimación de próxima descalcificación a partir de la dureza del agua del estado',
+      'Recordatorio de un toque para Google Calendar',
+      'Enlace compartible con tu estado y fecha de última descalcificación',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Elige tu estado y cuándo descalcificaste por última vez. Calcularemos tu próxima fecha a partir de la
+      dureza típica del agua de tu estado, y podrás añadir un recordatorio de calendario de un toque.
+    </p>
+    <ArticleHero src={heroImage} alt="Agua caliente saliendo del grupo de una máquina de espresso" />
+
+    <DescaleGenerator client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> los fabricantes vinculan la frecuencia de descalcificación a la
+          dureza del agua, no a un número fijo de meses: aproximadamente cada 3-6 meses con agua blanda, hasta
+          mensualmente con agua muy dura. Esta herramienta calcula dónde se sitúa tu estado y te da una fecha
+          concreta.
+        </p>
+      </div>
+
+      <h2>Por qué la dureza, no un calendario fijo</h2>
+      <p>
+        La cal es calcio y magnesio disuelto que se separa de la solución dentro de la caldera y las tuberías
+        de tu máquina. Cuanto más dura es tu agua, más rápido se acumula, por lo que una sola regla de "cada 3
+        meses" o bien desperdicia descalcificador con agua blanda o deja que la cal se acumule con agua dura.
+        Nuestra <a href="/guides/descale-by-water-hardness/">guía de descalcificación según la dureza del agua
+        (en inglés)</a> tiene el desglose completo de los intervalos de referencia del fabricante por franja
+        de dureza, con citas.
+      </p>
+      <p>
+        Las cifras de dureza detrás de ambas páginas provienen del conjunto de datos {HARDNESS_SOURCE.name} de{' '}
+        {HARDNESS_SOURCE.publisher}, medianas estatales construidas a partir de miles de ciudades de EE. UU.
+        medidas. Consulta el desglose completo, con un mapa, en nuestra página de
+        <a href="/guides/water-hardness-by-state/">dureza del agua por estado (en inglés)</a>.
+      </p>
+
+      <h2>Conservar el recordatorio</h2>
+      <p>
+        "Añadir recordatorio a Google Calendar" abre un evento prerrellenado en la fecha generada para que no
+        tengas que recordar los cálculos cada vez; no necesita iniciar sesión para previsualizarlo, solo para
+        guardarlo realmente en tu calendario. El botón "Copiar enlace" guarda tu estado y tu fecha de última
+        descalcificación en la propia URL de la página, para que puedas guardarla o compartirla.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

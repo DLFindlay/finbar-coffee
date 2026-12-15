@@ -1,0 +1,107 @@
+---
+/**
+ * French translation of /descale-schedule-generator/ (docs/STRATEGY.md -> "Full-site translation").
+ * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
+ * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
+ * guides it's built from stay English, labeled "(en anglais)".
+ */
+import Base from '../../layouts/Base.astro';
+import DescaleGenerator from '../../components/DescaleGenerator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-generator-hero.jpg';
+import { HARDNESS_SOURCE } from '../../lib/water-hardness';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/fr/generateur-calendrier-detartrage/';
+const title = 'Générateur de calendrier de détartrage';
+const description =
+  "Choisissez votre État et la date de votre dernier détartrage, et obtenez une estimation de la prochaine échéance basée sur la dureté médiane de l'eau de votre État, avec un rappel Google Agenda en un clic.";
+
+const faq = [
+  {
+    q: 'Comment la prochaine date de détartrage est-elle calculée ?',
+    a: "À partir de la classification de dureté médiane de l'eau de votre État (douce, moyennement dure, dure ou très dure), en utilisant le point médian de l'intervalle recommandé par les fabricants pour cette tranche : environ 4,5 mois pour une eau douce, 2,5 pour une eau moyennement dure, 1,5 pour une eau dure et mensuellement pour une eau très dure. Consultez notre guide de détartrage selon la dureté de l'eau pour voir exactement d'où viennent ces plages.",
+  },
+  {
+    q: 'Ma ville est bien plus dure ou plus douce que la médiane de mon État. Dois-je quand même utiliser cet outil ?',
+    a: "C'est un point de départ raisonnable, pas une mesure précise de votre propre robinet. Si vous connaissez la dureté réelle de votre eau (via un rapport de votre compagnie des eaux ou une bandelette de test), utilisez directement la tranche de dureté correspondante et le tableau du guide de détartrage selon la dureté de l'eau, plutôt que la médiane de votre État.",
+  },
+  {
+    q: "Est-ce que cela remplace l'alerte de détartrage intégrée de ma machine ?",
+    a: "Non. Une alerte intégrée correctement réglée sur votre dureté d'eau réelle est plus précise que toute estimation au niveau de l'État, car elle compte l'usage réel de votre machine. Ce générateur est destiné aux machines sans cette alerte, ou comme filet de sécurité calendaire en complément.",
+  },
+  {
+    q: 'Et si je remarque des signes de calcaire avant la date générée ?',
+    a: "Détartrez immédiatement. Un débit plus lent, une machine lente à atteindre la température, un bruit de pompe inhabituel ou un café au goût plat signifient tous qu'il faut détartrer maintenant, quelle que soit la date indiquée par un calendrier.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calendrier de détartrage', path }]}
+  schema={[
+    webAppSchema('Générateur de calendrier de détartrage de Finbar Coffee', path, description, [
+      "Estimation de la prochaine date de détartrage à partir de la dureté de l'eau de l'État",
+      'Rappel Google Agenda en un clic',
+      'Lien partageable avec votre État et votre date de dernier détartrage',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Choisissez votre État et la date de votre dernier détartrage. Nous estimerons votre prochaine date à
+      partir de la dureté typique de l'eau de votre État, et vous pourrez ajouter un rappel calendaire en un
+      clic.
+    </p>
+    <ArticleHero src={heroImage} alt="Eau chaude s'écoulant du groupe d'une machine à espresso" />
+
+    <DescaleGenerator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> les fabricants lient la fréquence de détartrage à la dureté de
+          l'eau, pas à un nombre fixe de mois : environ tous les 3 à 6 mois pour une eau douce, jusqu'à tous
+          les mois pour une eau très dure. Cet outil détermine où se situe votre État et vous donne une date
+          précise.
+        </p>
+      </div>
+
+      <h2>Pourquoi la dureté, pas un calendrier fixe</h2>
+      <p>
+        Le calcaire est du calcium et du magnésium dissous qui se dépose dans la chaudière et les conduits de
+        votre machine. Plus votre eau est dure, plus il s'accumule vite, ce qui explique pourquoi une règle
+        unique « tous les 3 mois » gaspille soit du détartrant avec une eau douce, soit laisse le calcaire
+        s'accumuler avec une eau dure. Notre <a href="/guides/descale-by-water-hardness/">guide de détartrage
+        selon la dureté de l'eau (en anglais)</a> présente le détail complet des intervalles recommandés par
+        les fabricants selon la tranche de dureté, avec les sources.
+      </p>
+      <p>
+        Les chiffres de dureté derrière ces deux pages proviennent du jeu de données {HARDNESS_SOURCE.name}
+        {' '}de {HARDNESS_SOURCE.publisher}, des médianes par État construites à partir de milliers de villes
+        américaines mesurées. Consultez le détail complet, avec une carte, sur notre page
+        <a href="/guides/water-hardness-by-state/">dureté de l'eau par État (en anglais)</a>.
+      </p>
+
+      <h2>Conserver le rappel</h2>
+      <p>
+        « Ajouter un rappel à Google Agenda » ouvre un événement pré-rempli à la date générée pour que vous
+        n'ayez pas à refaire le calcul à chaque fois ; aucune connexion n'est nécessaire pour prévisualiser,
+        seulement pour l'enregistrer réellement dans votre agenda. Le bouton « Copier le lien » enregistre
+        votre État et votre date de dernier détartrage directement dans l'URL de la page, pour que vous
+        puissiez la mettre en favori ou la partager.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

@@ -1151,6 +1151,80 @@ export const ESPRESSO_TROUBLESHOOTER_STRINGS: Record<Locale, EspressoTroubleshoo
   },
 };
 
+export interface DescaleGeneratorStrings {
+  stateLabel: string;
+  lastDescaledLabel: string;
+  waterHardnessLabel: string;
+  seeMap: string;
+  nextDescaleLabel: string;
+  daysOverdue: (n: number) => string;
+  daysUntil: (n: number) => string;
+  typicalInterval: (min: number, max: number) => string;
+  note: string;
+  addToCalendar: string;
+  copyLink: string;
+  linkCopied: string;
+  calendarEventTitle: string;
+  calendarEventDetails: (state: string, classLower: string, min: number, max: number) => string;
+}
+
+export const DESCALE_GENERATOR_STRINGS: Record<Locale, DescaleGeneratorStrings> = {
+  es: {
+    stateLabel: 'Tu estado',
+    lastDescaledLabel: 'Última descalcificación',
+    waterHardnessLabel: 'Dureza del agua',
+    seeMap: 'ver el mapa',
+    nextDescaleLabel: 'Próxima descalcificación',
+    daysOverdue: (n) => `${n} días de retraso`,
+    daysUntil: (n) => `en ${n} días`,
+    typicalInterval: (min, max) => `intervalo habitual de ${min}–${max} meses`,
+    note:
+      'Esto es una estimación de calendario basada en la dureza mediana del agua de tu estado, no un sustituto de la propia alerta de descalcificación integrada de tu máquina (si la tiene y está ajustada a tu dureza real) ni de síntomas como flujo lento, una máquina que tarda en calentar o un café de sabor plano, cualquiera de los cuales significa descalcificar ahora, sin importar la fecha.',
+    addToCalendar: 'Añadir recordatorio a Google Calendar',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace copiado',
+    calendarEventTitle: 'Descalcificar la cafetera',
+    calendarEventDetails: (state, classLower, min, max) =>
+      `Según la dureza típica del agua de ${state} (${classLower}): descalcifica aproximadamente cada ${min}–${max} meses.`,
+  },
+  de: {
+    stateLabel: 'Dein Bundesstaat',
+    lastDescaledLabel: 'Zuletzt entkalkt',
+    waterHardnessLabel: 'Wasserhärte',
+    seeMap: 'Karte ansehen',
+    nextDescaleLabel: 'Nächste Entkalkung',
+    daysOverdue: (n) => `${n} Tage überfällig`,
+    daysUntil: (n) => `in ${n} Tagen`,
+    typicalInterval: (min, max) => `typisches Intervall ${min}–${max} Monate`,
+    note:
+      'Dies ist eine Kalenderschätzung aus der medianen Wasserhärte deines Bundesstaats, kein Ersatz für die eigene eingebaute Entkalkungswarnung deiner Maschine (falls vorhanden und auf deine tatsächliche Härte eingestellt) oder für Symptome wie langsamen Durchlauf, eine Maschine, die langsam aufheizt, oder flach schmeckenden Kaffee – jedes davon bedeutet: jetzt entkalken, unabhängig vom Datum.',
+    addToCalendar: 'Erinnerung zu Google Kalender hinzufügen',
+    copyLink: 'Link kopieren',
+    linkCopied: 'Link kopiert',
+    calendarEventTitle: 'Kaffeemaschine entkalken',
+    calendarEventDetails: (state, classLower, min, max) =>
+      `Basierend auf der typischen Wasserhärte von ${state} (${classLower}): etwa alle ${min}–${max} Monate entkalken.`,
+  },
+  fr: {
+    stateLabel: 'Votre État',
+    lastDescaledLabel: 'Dernier détartrage',
+    waterHardnessLabel: "Dureté de l'eau",
+    seeMap: 'voir la carte',
+    nextDescaleLabel: 'Prochain détartrage',
+    daysOverdue: (n) => `${n} jours de retard`,
+    daysUntil: (n) => `dans ${n} jours`,
+    typicalInterval: (min, max) => `intervalle habituel de ${min} à ${max} mois`,
+    note:
+      "Il s'agit d'une estimation calendaire basée sur la dureté médiane de l'eau de votre État, pas d'un substitut à l'alerte de détartrage intégrée de votre machine (si elle en a une et qu'elle est réglée sur votre dureté réelle) ni à des symptômes comme un débit lent, une machine lente à chauffer ou un café au goût plat, qui signifient tous détartrer maintenant, quelle que soit la date.",
+    addToCalendar: 'Ajouter un rappel à Google Agenda',
+    copyLink: 'Copier le lien',
+    linkCopied: 'Lien copié',
+    calendarEventTitle: 'Détartrer la machine à café',
+    calendarEventDetails: (state, classLower, min, max) =>
+      `D'après la dureté typique de l'eau de ${state} (${classLower}) : détartrez environ tous les ${min}–${max} mois.`,
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

@@ -2,6 +2,13 @@
   import { onMount } from 'svelte';
   import { STATE_HARDNESS, type HardnessClass } from '../lib/water-hardness';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { stateNameFor, HARDNESS_CLASS_I18N } from '../lib/i18n-water-hardness';
+  import { DESCALE_GENERATOR_STRINGS } from '../lib/i18n-strings';
+
+  let { locale = undefined }: { locale?: Locale } = $props();
+  const t = $derived(locale ? DESCALE_GENERATOR_STRINGS[locale] : undefined);
+  const hardnessLabel = (c: HardnessClass) => (locale ? HARDNESS_CLASS_I18N[locale][c] : c);
 
   /** Midpoint months for each band's descale interval, per the descale-by-water-hardness guide. */
   const INTERVAL_MONTHS: Record<HardnessClass, { min: number; max: number; mid: number }> = {
@@ -29,7 +36,9 @@
   const daysUntil = $derived(Math.ceil((nextDate.getTime() - Date.now()) / 86_400_000));
   const overdue = $derived(daysUntil < 0);
 
-  const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const DATE_LOCALE: Record<Locale, string> = { es: 'es-ES', de: 'de-DE', fr: 'fr-FR' };
+  const fmt = (d: Date) =>
+    d.toLocaleDateString(locale ? DATE_LOCALE[locale] : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   const logUse = debounce((field: string) => {
     track('descale_generator_use', {
@@ -77,9 +86,13 @@
 
   function addToCalendar() {
     const dt = nextDate.toISOString().slice(0, 10).replace(/-/g, '');
-    const text = encodeURIComponent('Descale coffee machine');
+    const localizedState = locale ? stateNameFor(locale, stateName) : stateName;
+    const localizedClass = hardnessLabel(hardness.classification).toLowerCase();
+    const text = encodeURIComponent(t?.calendarEventTitle ?? 'Descale coffee machine');
     const details = encodeURIComponent(
-      `Based on ${stateName}'s typical water hardness (${hardness.classification.toLowerCase()}): descale roughly every ${interval.min}–${interval.max} months.`,
+      t
+        ? t.calendarEventDetails(localizedState, localizedClass, interval.min, interval.max)
+        : `Based on ${localizedState}'s typical water hardness (${localizedClass}): descale roughly every ${interval.min}–${interval.max} months.`,
     );
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dt}/${dt}&details=${details}`;
     track('descale_generator_calendar_add', { state: stateName });
@@ -100,48 +113,46 @@
 <div class="calc card">
   <div class="calc__inputs">
     <label class="field">
-      <span>Your state</span>
+      <span>{t?.stateLabel ?? 'Your state'}</span>
       <select value={stateName} onchange={(e) => selectState(e.currentTarget.value)}>
         {#each STATES as s}
-          <option value={s.state}>{s.state}</option>
+          <option value={s.state}>{locale ? stateNameFor(locale, s.state) : s.state}</option>
         {/each}
       </select>
     </label>
     <label class="field">
-      <span>Last descaled</span>
+      <span>{t?.lastDescaledLabel ?? 'Last descaled'}</span>
       <input type="date" value={lastDescaled} max={today()} oninput={onDate} />
     </label>
   </div>
 
   <dl class="calc__out" aria-live="polite">
     <div>
-      <dt>Water hardness</dt>
-      <dd>{hardness.classification}</dd>
-      <dd class="sub">{hardness.mgL} mg/L ({hardness.gpg} gpg) median · <a href="/guides/water-hardness-by-state/">see the map</a></dd>
+      <dt>{t?.waterHardnessLabel ?? 'Water hardness'}</dt>
+      <dd>{hardnessLabel(hardness.classification)}</dd>
+      <dd class="sub">{hardness.mgL} mg/L ({hardness.gpg} gpg) median · <a href="/guides/water-hardness-by-state/">{t?.seeMap ?? 'see the map'}</a></dd>
     </div>
     <div class:overdue>
-      <dt>Next descale</dt>
+      <dt>{t?.nextDescaleLabel ?? 'Next descale'}</dt>
       <dd>{fmt(nextDate)}</dd>
       <dd class="sub">
         {#if overdue}
-          {Math.abs(daysUntil)} days overdue
+          {t ? t.daysOverdue(Math.abs(daysUntil)) : `${Math.abs(daysUntil)} days overdue`}
         {:else}
-          in {daysUntil} days
+          {t ? t.daysUntil(daysUntil) : `in ${daysUntil} days`}
         {/if}
-         · typical interval {interval.min}–{interval.max} months
+         · {t ? t.typicalInterval(interval.min, interval.max) : `typical interval ${interval.min}–${interval.max} months`}
       </dd>
     </div>
   </dl>
 
   <p class="note small">
-    This is a calendar estimate from your state's median water hardness, not a substitute for your machine's own
-    built-in descale alert (if it has one and is set to your actual hardness) or for symptoms like slow flow, a
-    machine that's slow to heat, or flat-tasting coffee, any of which mean descale now regardless of the date.
+    {t?.note ?? "This is a calendar estimate from your state's median water hardness, not a substitute for your machine's own built-in descale alert (if it has one and is set to your actual hardness) or for symptoms like slow flow, a machine that's slow to heat, or flat-tasting coffee, any of which mean descale now regardless of the date."}
   </p>
 
   <div class="calc__actions">
-    <button class="btn" type="button" onclick={addToCalendar}>Add reminder to Google Calendar</button>
-    <button class="btn btn--ghost" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
+    <button class="btn" type="button" onclick={addToCalendar}>{t?.addToCalendar ?? 'Add reminder to Google Calendar'}</button>
+    <button class="btn btn--ghost" type="button" onclick={copyLink}>{copied ? (t?.linkCopied ?? 'Link copied') : (t?.copyLink ?? 'Copy link')}</button>
   </div>
 </div>
 
