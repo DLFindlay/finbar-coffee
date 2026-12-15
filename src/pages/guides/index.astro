@@ -18,18 +18,23 @@ import { GUIDE_HERO, GUIDE_PHOTO } from '../../lib/guide-photos';
     <h1>Coffee guides</h1>
     <p class="lede">Each guide links to the tool it explains, and every number in them comes from the same dataset the tools use.</p>
     <ul class="guides">
-      {GUIDES.map((g) => {
+      {GUIDES.map((g, i) => {
         const hero = GUIDE_HERO[g.path];
         const photo = GUIDE_PHOTO[g.path];
+        /* The first card is the LCP element on this page (PSI's "LCP request discovery" insight,
+           2026-12-15 page-speed run) since it's the only one above the fold on mobile - give it
+           away eager/high-priority loading like any other above-the-fold hero; every other card
+           stays lazy since the grid runs well past one screen. */
+        const aboveFold = i === 0;
         return (
           <li class="card">
             <a href={g.path} class="guides__link">
               {hero ? (
                 <figure class="guides__photo">
-                  <Image src={hero} alt="" widths={[360, 540]} sizes="(min-width: 48rem) 18rem, 100vw" loading="lazy" quality={65} />
+                  <Image src={hero} alt="" widths={[360, 540]} sizes="(min-width: 48rem) 18rem, 100vw" loading={aboveFold ? 'eager' : 'lazy'} fetchpriority={aboveFold ? 'high' : 'auto'} quality={65} />
                 </figure>
               ) : (
-                photo && <StockImage photo={photo} alt="" sizes="(min-width: 48rem) 18rem, 100vw" widths={[360, 540]} class="guides__photo" />
+                photo && <StockImage photo={photo} alt="" sizes="(min-width: 48rem) 18rem, 100vw" widths={[360, 540]} class="guides__photo" priority={aboveFold} />
               )}
               <h2>{g.title}</h2>
               <p>{g.blurb}</p>
