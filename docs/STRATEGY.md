@@ -4011,3 +4011,84 @@ category-badge fallback — non-breaking, per the original note, but still incom
 4. Once vidIQ's renewable credits reset 2026-12-31 (or add-on credits are purchased), it becomes a
    viable option again — `vidiq_balance` should be checked fresh rather than assuming the 3-credit
    reading here still holds.
+
+## 2026-12-15: Page-speed & Core Web Vitals check
+
+Second monthly run. Mobile PageSpeed Insights, same five sampled pages (chosen 2026-12-12 to stay
+comparable run to run), vs. the 2026-12-12 baseline:
+
+| Page | Performance | LCP | CLS | TBT | Speed Index |
+|---|---|---|---|---|---|
+| `/` (homepage) | 100 (=) | 0.9 s (=) | 0 (=) | 0 ms (=) | 1.4 s (was 1.6 s) |
+| `/guides/` | 100 (=) | 1.2 s (=) | 0 (=) | 10 ms (was 0 ms) | 1.2 s (was 1.0 s) |
+| `/guides/best-coffee-grinders/` | 98 (was 100, -2) | 1.6 s (=) | 0 (=) | 140 ms (was 0 ms) | 2.0 s (was 1.4 s) |
+| `/cost-per-cup-calculator/` | 100 (was 98, +2) | 1.6 s (was 1.5 s) | 0 (was 0.094) | 0 ms (=) | 1.1 s |
+| `/grinders/niche-zero/espresso/` | 100 (=) | 0.9 s (=) | 0 (=) | 0 ms (=) | 1.1 s (was —, not recorded) |
+
+Accessibility, Best Practices and SEO still 100 on every sampled page. No CrUX field data yet.
+
+**No regression crossed the flag threshold** (10+ point score drop, or a Core Web Vital moving out
+of "good"). `/guides/best-coffee-grinders/` dipped 100 -> 98 with TBT and Speed Index both up (2 long
+tasks found vs. 1 last run) - still comfortably "good" on every metric, and PSI's own lab run is
+noisy page to page (Slow 4G emulation, shared runner), so reading this as a real regression rather
+than run-to-run variance isn't warranted on one data point. Worth re-checking next run to see if it
+holds or reverts.
+
+**Confirmed fixed:** `/cost-per-cup-calculator/`'s CLS (0.094 -> 0) and score (98 -> 100) - the
+2026-12-12 addendum's `quality={75}` hero fix is live and did exactly what it was meant to.
+
+### Fixes applied this run
+
+1. **`/cost-per-cup-calculator/` hero, quality 75 -> 65.** PSI's "Improve image delivery" insight
+   still flagged ~30 KiB of further savings on this page's hero (it's the LCP element: `loading=eager
+   fetchpriority=high`), even after the prior run's quality=75 pass. Generated test WebP encodes
+   locally with `sharp` at the actual served breakpoint (confirmed the measured 83.8 KiB resource
+   was the 768w variant by matching file size almost exactly: sharp q75/768w = 85.8 KiB vs. PSI's
+   83.8 KiB, close enough to confirm which variant), then compared q75 vs. q65 side by side (full
+   frame and a zoomed detail crop on the bread/steam area) - no perceptible difference. Shipped
+   `quality={65}`. Built 768w variant: 85.8 KiB -> 73.9 KiB (matches local test byte-for-byte: Astro's
+   build output for this file is exactly 73,918 bytes, the same as the local sharp test file).
+2. **`/guides/` card-grid thumbnails, new quality={65}.** New flag this run (wasn't present
+   2026-12-12): "Improve image delivery", est. 21 KiB, naming two guide-card thumbnail images
+   (`why-is-my-coffee-sour-or-bitter-hero`, `best-coffee-grinders-hero`). These are the same source
+   photos used as full-size `ArticleHero`s on their own guide pages, reused here at small display
+   size (`sizes="(min-width: 48rem) 18rem, 100vw"`) via a direct `<Image>` call in
+   `guides/index.astro` - not oversized dimensions (the component already declares
+   `widths={[360, 540]}` matching the display size), just over-compressed for the quality the
+   thumbnail actually needs. Matched the measured resource sizes (42.0 KiB / 37.9 KiB) to the 540w
+   variant at the default quality=80 by byte-for-byte local sharp test, then compared q80 vs. q65 at
+   that same 540w size (full frame) - no perceptible difference, and the rendered display size is
+   smaller still (18rem desktop column, i.e. well under 540px), so this has more headroom than the
+   calculator hero fix above. Added `quality={65}` to the one `<Image>` call in
+   `guides/index.astro` that renders these thumbnails - this is a separate build variant from each
+   guide's own full-size hero (different requested widths = different cache key), so the full-size
+   heroes on `/guides/best-coffee-grinders/` and `/guides/why-is-my-coffee-sour-or-bitter/`
+   themselves are untouched. 540w variants: sour 42.0 KiB -> 29.5 KiB, grinders 37.9 KiB -> 28.7 KiB.
+   Applies to every guide that goes through `GUIDE_HERO` on the index grid, not just these two (only
+   these two happened to cross PSI's reporting threshold on this run's sampled page).
+
+Both fixes verified in the real Astro build output (byte-for-byte matching the local `sharp` test
+files, confirming the right variant/quality was targeted) before the full check suite
+(`build`, `check-links`, `check-copy`, `astro check`, `check-mobile`) - all passed. Committed and
+pushed (`3091c11`).
+
+### Flagged but not fixed (same reasoning as 2026-12-12, still holds)
+
+- **Render-blocking `/_astro/Base.DaeCGbpd.css`** (sitewide global stylesheet, ~4.2-4.3 KiB,
+  120-150 ms depending on page) flagged on every sampled page. Deferring/inlining critical CSS would
+  touch every page on the site, not a narrow per-page fix - same "real site-wide risk" reasoning the
+  2026-12-12 run used to flag rather than attempt the font-metric-override CLS fix. Still flagged
+  here rather than attempted blind.
+- **Network dependency tree** (red "poor" rating on `/guides/`, `/guides/best-coffee-grinders/`, and
+  `/grinders/niche-zero/espresso/`) - this insight doesn't name a specific fixable resource beyond
+  what render-blocking already covers (the same Base.css chain); nothing narrower to act on.
+- **Forced reflow and LCP request discovery** (both flagged red on `/guides/` only, in addition to
+  the CSS insight above) - didn't name a specific element or file past the generic "move critical
+  requests earlier" guidance already covered by the render-blocking item above.
+
+No architectural flags for David this run either: nothing crossed from "good" into "needs
+improvement"/"poor" on any Core Web Vital. Future runs: keep watching
+`/guides/best-coffee-grinders/`'s TBT/Speed Index dip to see if it's noise or a trend, and re-check
+whether the Base.css render-blocking item is still worth leaving alone once/if it ever shows up
+alongside an actual CWV regression (rather than just a minor ms estimate) - that would tip the
+cost/benefit toward the broader critical-CSS fix.
