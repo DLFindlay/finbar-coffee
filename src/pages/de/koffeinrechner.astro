@@ -1,0 +1,157 @@
+---
+/**
+ * German translation of /caffeine-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import CaffeineCalculator from '../../components/CaffeineCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-calculator-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../../lib/caffeine';
+import { CAFFEINE_DRINK_I18N } from '../../lib/i18n-caffeine';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const path = '/de/koffeinrechner/';
+const title = 'Koffeinrechner: Wie viel Koffein steckt in deinem Kaffee?';
+const description =
+  'Wie viel Koffein steckt in einer Tasse Kaffee, einem Espresso oder einer Tasse Tee? Addiere deine Getränke des Tages und vergleiche sie mit dem Referenzwert der FDA von 400 mg.';
+
+const faq = [
+  {
+    q: 'Wie viel Koffein steckt in einer Tasse Kaffee?',
+    a: 'Etwa 96 mg in einer 8-fl-oz-Tasse (237 ml) Filterkaffee, laut Mayo Clinic. Die meisten Tassen sind größer als 8 fl oz: Eine 12-fl-oz-Tasse kommt auf etwa 145 mg, eine 16-fl-oz-Tasse auf etwa 190 mg. Der tatsächliche Wert hängt von der Bohne, der Röstung und der Zubereitungsart ab.',
+  },
+  {
+    q: 'Wie viel Koffein steckt in einem Espresso-Shot?',
+    a: `Die Mayo Clinic nennt ${ESPRESSO_SHOT_MG} mg für einen 1-fl-oz-Shot (30 ml), ein Doppelter liegt also bei etwa ${ESPRESSO_SHOT_MG * 2} mg. Espresso enthält pro Unze deutlich mehr Koffein als Filterkaffee, aber ein einzelner Shot hat insgesamt meist weniger als eine ganze Tasse.`,
+  },
+  {
+    q: 'Wie viel Koffein am Tag ist zu viel?',
+    a: 'Die FDA nennt 400 mg pro Tag, etwa zwei bis drei 12-fl-oz-Tassen Kaffee, als eine Menge, die bei den meisten Erwachsenen in der Regel nicht mit negativen Effekten verbunden ist. Sie weist auch darauf hin, dass die Empfindlichkeit stark variiert und dass Schwangere, Personen mit Kinderwunsch oder Stillende mit ihrem Arzt besprechen sollten, ob sie ihren Koffeinkonsum einschränken sollten. Dieser Rechner ist kein medizinischer Rat.',
+  },
+  {
+    q: 'Enthält entkoffeinierter Kaffee Koffein?',
+    a: 'Ja, ein wenig. Die FDA gibt für Entkoffeinierten typischerweise 2 bis 15 mg in einer 8-fl-oz-Tasse an. Der Rechner zählt den oberen Wert, 15 mg, damit ein Entkoffeiniert-Gewohnheit nicht unterschätzt wird.',
+  },
+  {
+    q: 'Warum fehlen Mokkakanne und Cold Brew im Rechner?',
+    a: 'Weder die Mayo Clinic noch die FDA veröffentlichen dafür einen Wert, und ihre Stärke hängt stark vom Rezept ab: Cold-Brew-Konzentrat lässt sich von halb-halb bis deutlich schwächer verdünnen. Statt zu raten, lassen wir sie weg. Bei abgefülltem Cold Brew lohnt ein Blick aufs Etikett.',
+  },
+  {
+    q: 'Hat French Press mehr Koffein als Filterkaffeemaschine?',
+    a: 'Unsere veröffentlichten Quellen geben einen einzigen Wert für Filterkaffee insgesamt an, daher behandelt der Rechner Filtermaschine, Handaufguss, French Press und AeroPress pro Unze gleich. In der Praxis enthält ein stärkeres Verhältnis (mehr Kaffee pro Tasse Wasser) mehr Koffein; die "typischen" Mengen stammen aus dem Standardrezept jeder Methode in unserem Verhältnisrechner.',
+  },
+];
+
+const refRows = DRINKS.filter((d) => d.id !== 'drip' && d.id !== 'pour-over' && d.id !== 'french-press' && d.id !== 'aeropress');
+const per8 = (d: (typeof DRINKS)[number]) => {
+  const s = d.sizes.find((x) => x.ml === 237) ?? d.sizes[0];
+  return s.ml == null ? `${Math.round(s.mg)} mg pro Shot (1 fl oz)` : `${Math.round(s.mg)} mg pro 8 fl oz`;
+};
+const drinkName = (id: string, fallback: string) => CAFFEINE_DRINK_I18N.de[id]?.name ?? fallback;
+---
+<Base
+  title={title}
+  seoTitle="Koffeinrechner: Wie viel steckt in deinem Kaffee?"
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Koffeinrechner', path }]}
+  schema={[
+    webAppSchema('Finbar-Coffee-Koffeinrechner', path, description, [
+      'Koffein pro Portion für Filterkaffee, Espresso, Instant, Entkoffeiniert, Tee, Cola und Energy-Drinks',
+      'Typische Portionen für Filtermaschine, Handaufguss, French Press und AeroPress',
+      'Laufende Tagessumme im Vergleich zum FDA-Referenzwert von 400 mg',
+      'US-amerikanische und metrische Einheiten',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'So berechnest du deinen täglichen Koffeinkonsum',
+      description: 'Schätze aus veröffentlichten Werten pro Portion, wie viel Koffein du an einem Tag trinkst.',
+      path,
+      totalTime: 'PT1M',
+      steps: [
+        { name: 'Getränke notieren', text: 'Notiere jedes koffeinhaltige Getränk, das du an einem Tag trinkst, einschließlich Tee, Limonade und Energy-Drinks.' },
+        { name: 'Größe feststellen', text: 'Notiere die Größe jedes Getränks in fl oz oder Millilitern; die meisten Kaffeetassen fassen 10 bis 16 fl oz, nicht 8.' },
+        { name: 'Referenzwert skalieren', text: 'Multipliziere den veröffentlichten Wert mit der Größe: Filterkaffee liegt bei etwa 96 mg pro 8 fl oz, eine 12-fl-oz-Tasse also bei etwa 144 mg.' },
+        { name: 'Zusammenzählen', text: 'Addiere die Getränke und vergleiche mit den 400 mg pro Tag, die die FDA für die meisten Erwachsenen nennt.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle jedes Getränk und seine Größe. Das Koffein und deine laufende Gesamtmenge aktualisieren sich dabei.
+    </p>
+    <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Kaffeetasse mit strahlenförmigen Messringen, die die Koffeinmessung darstellen" />
+
+    <CaffeineCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> eine 8-fl-oz-Tasse (237 ml) Filterkaffee enthält etwa 96 mg Koffein und
+          ein 1-fl-oz-Espresso-Shot etwa {ESPRESSO_SHOT_MG} mg, laut
+          <a href={SOURCES.mayo.url} rel="noopener">Mayo Clinic</a>. Eine 12-fl-oz-Tasse liegt bei etwa 145 mg.
+          Die <a href={SOURCES.fda.url} rel="noopener">FDA</a> nennt {DAILY_REFERENCE_MG} mg pro Tag, etwa zwei
+          bis drei 12-fl-oz-Tassen, als eine Menge, die bei den meisten Erwachsenen in der Regel nicht mit
+          negativen Effekten verbunden ist.
+        </p>
+      </div>
+
+      <h2>Koffein nach Getränk</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <thead><tr><th scope="col">Getränk</th><th scope="col">Koffein</th><th scope="col">Quelle</th></tr></thead>
+          <tbody>
+            {refRows.map((d) => (
+              <tr>
+                <th scope="row">{drinkName(d.id, d.name).replace(' (Tasse)', '')}</th>
+                <td>{per8(d)}</td>
+                <td><a href={SOURCES[d.source].url} rel="noopener">{d.source === 'fda' ? 'FDA' : 'Mayo Clinic'}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Entkoffeiniert wird am oberen Ende der FDA-Spanne von 2–15 mg angezeigt. Werte pro Portion sind
+        Durchschnittswerte: Zwei Tassen desselben Kaffees können sich um zig Milligramm unterscheiden.
+      </p>
+
+      <h2>Warum deine Tasse vom Etikett abweichen kann</h2>
+      <p>
+        Koffein hängt ebenso vom Kaffee wie von der Methode ab. Robusta-Bohnen enthalten deutlich mehr Koffein
+        als Arabica, ein stärkeres Verhältnis bringt mehr gemahlenen Kaffee in jede Tasse, und längere
+        Kontaktzeit extrahiert mehr. Die größte Stellschraube für die meisten Menschen ist schlicht die
+        Tassengröße: Der Referenzwert gilt für 8 fl oz, viele Tassen und Café-Becher fassen aber 12 bis 20.
+      </p>
+      <p>
+        Die "typische Portion" für Filtermaschine, Handaufguss, French Press und AeroPress nutzt dasselbe
+        Standardrezept wie unser <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Verhältnisrechner</a>,
+        sodass du nachprüfen kannst, wie viel Flüssigkeit dein eigenes Rezept ergibt. Wenn du eine mildere Tasse
+        ohne Verzicht auf das Ritual möchtest, ist ein schwächeres Verhältnis der einfachste Hebel.
+      </p>
+      <p>
+        Espresso überrascht in beide Richtungen. Er enthält pro Unze ein Vielfaches an Koffein gegenüber
+        Filterkaffee, aber ein einzelner Shot ist klein, sodass eine Tasse Filterkaffee insgesamt meist mehr
+        enthält.
+      </p>
+
+      <h2>Woher diese Zahlen stammen</h2>
+      <ul>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a>: Werte pro Portion für Kaffee, Tee, Cola und Energy-Drinks.</li>
+        <li><a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a>: der 400-mg/Tag-Referenzwert und die Entkoffeiniert-Spanne.</li>
+      </ul>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>

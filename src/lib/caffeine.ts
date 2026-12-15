@@ -22,6 +22,14 @@ export interface DrinkSize {
   /** Optional label; otherwise the volume is shown in the reader's units. */
   label?: string;
   note?: string;
+  /**
+   * The numbers behind `note`, so a translated page can regenerate the sentence in its own
+   * language instead of showing this English-only baked string. See i18n-caffeine.ts.
+   */
+  noteTemplate?:
+    | { kind: 'batch'; doseG: number }
+    | { kind: 'solo'; doseG: number; ratio: number }
+    | { kind: 'espresso-double'; doseG: number; yieldG: number };
 }
 
 export interface Drink {
@@ -47,6 +55,9 @@ function brewedDrink(m: BrewMethod, name: string): Drink {
     note: m.servings
       ? `one mug from a ${m.defaultDoseG} g batch, our ratio-calculator default`
       : `${m.defaultDoseG} g of coffee at 1:${m.ratio.default}, our ratio-calculator default`,
+    noteTemplate: m.servings
+      ? { kind: 'batch', doseG: m.defaultDoseG }
+      : { kind: 'solo', doseG: m.defaultDoseG, ratio: m.ratio.default },
   };
   const all = [typical, ...mugs(BREWED)].sort((a, b) => (a.ml ?? 0) - (b.ml ?? 0));
   return {
@@ -91,6 +102,11 @@ export const DRINKS: Drink[] = [
         mg: ESPRESSO_SHOT_MG * 2,
         label: 'Double shot',
         note: `about the ${espresso.defaultDoseG} g → ${espresso.defaultDoseG * espresso.ratio.default} g shot our ratio calculator defaults to`,
+        noteTemplate: {
+          kind: 'espresso-double',
+          doseG: espresso.defaultDoseG,
+          yieldG: espresso.defaultDoseG * espresso.ratio.default,
+        },
       },
       { ml: null, mg: ESPRESSO_SHOT_MG * 3, label: 'Triple shot' },
     ],

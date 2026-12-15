@@ -542,6 +542,107 @@ export const COLD_BREW_DILUTION_STRINGS: Record<Locale, ColdBrewDilutionStrings>
   },
 };
 
+export interface CaffeineCalculatorStrings {
+  title: string;
+  drinkLabel: string;
+  sizeLabel: string;
+  qtyLabel: string;
+  typicalSuffix: string;
+  each: (mg: string) => string;
+  removeAria: (name: string) => string;
+  basedOn: string;
+  fdaName: string;
+  mayoName: string;
+  addAnother: string;
+  estimatedTotal: string;
+  ofReference: (pct: number, ref: number) => string;
+  aboveIt: (mg: string) => string;
+  belowIt: (mg: string) => string;
+  meterAria: (ref: number) => string;
+  fdaCite: string;
+  notMedicalAdvice: string;
+  medicalDisclaimer: string;
+  footer: string;
+}
+
+export const CAFFEINE_CALCULATOR_STRINGS: Record<Locale, CaffeineCalculatorStrings> = {
+  es: {
+    title: 'Tus bebidas de hoy',
+    drinkLabel: 'Bebida',
+    sizeLabel: 'Tamaño',
+    qtyLabel: 'Cuántas',
+    typicalSuffix: ' (habitual)',
+    each: (mg) => `${mg} cada una`,
+    removeAria: (name) => `Eliminar ${name}`,
+    basedOn: 'Según',
+    fdaName: 'la FDA',
+    mayoName: 'Mayo Clinic',
+    addAnother: '+ Añadir otra bebida',
+    estimatedTotal: 'Total estimado',
+    ofReference: (pct, ref) => `${pct}% de la cifra de referencia de ${ref} mg/día`,
+    aboveIt: (mg) => `· ${mg} por encima`,
+    belowIt: (mg) => `· ${mg} por debajo`,
+    meterAria: (ref) => `Total de cafeína frente a la cifra de referencia de ${ref} mg`,
+    fdaCite:
+      'La FDA cita 400 mg al día como una cantidad que generalmente no se asocia con efectos negativos en la mayoría de los adultos; la sensibilidad varía mucho de una persona a otra.',
+    notMedicalAdvice: 'Esto no es un consejo médico.',
+    medicalDisclaimer:
+      'Si estás embarazada, buscando quedarte embarazada, en periodo de lactancia o eres sensible a la cafeína, consulta con tu médico qué es lo más adecuado para ti.',
+    footer:
+      'Son solo estimaciones: la cafeína real varía según el grano, el tueste, la molienda y el tiempo de preparación. Funciona íntegramente en tu navegador.',
+  },
+  de: {
+    title: 'Deine Getränke heute',
+    drinkLabel: 'Getränk',
+    sizeLabel: 'Größe',
+    qtyLabel: 'Wie viele',
+    typicalSuffix: ' (typisch)',
+    each: (mg) => `${mg} pro Stück`,
+    removeAria: (name) => `${name} entfernen`,
+    basedOn: 'Nach Angaben von',
+    fdaName: 'der FDA',
+    mayoName: 'der Mayo Clinic',
+    addAnother: '+ Weiteres Getränk hinzufügen',
+    estimatedTotal: 'Geschätzte Gesamtmenge',
+    ofReference: (pct, ref) => `${pct}% des Referenzwerts von ${ref} mg/Tag`,
+    aboveIt: (mg) => `· ${mg} darüber`,
+    belowIt: (mg) => `· ${mg} darunter`,
+    meterAria: (ref) => `Koffein-Gesamtmenge im Vergleich zum Referenzwert von ${ref} mg`,
+    fdaCite:
+      'Die FDA nennt 400 mg pro Tag als eine Menge, die bei den meisten Erwachsenen in der Regel nicht mit negativen Effekten verbunden ist; die Empfindlichkeit ist von Person zu Person sehr unterschiedlich.',
+    notMedicalAdvice: 'Kein medizinischer Rat.',
+    medicalDisclaimer:
+      'Wenn du schwanger bist, schwanger werden möchtest, stillst oder empfindlich auf Koffein reagierst, sprich mit deiner Ärztin oder deinem Arzt darüber, was für dich richtig ist.',
+    footer:
+      'Nur Schätzwerte: Der tatsächliche Koffeingehalt hängt von Bohne, Röstung, Mahlgrad und Brühzeit ab. Läuft vollständig in deinem Browser.',
+  },
+  fr: {
+    title: 'Vos boissons du jour',
+    drinkLabel: 'Boisson',
+    sizeLabel: 'Taille',
+    qtyLabel: 'Combien',
+    typicalSuffix: ' (habituel)',
+    each: (mg) => `${mg} chacune`,
+    removeAria: (name) => `Supprimer ${name}`,
+    basedOn: "D'après",
+    fdaName: 'la FDA',
+    mayoName: 'la Mayo Clinic',
+    addAnother: '+ Ajouter une autre boisson',
+    estimatedTotal: 'Total estimé',
+    ofReference: (pct, ref) => `${pct}% du repère de ${ref} mg/jour`,
+    aboveIt: (mg) => `· ${mg} au-dessus`,
+    belowIt: (mg) => `· ${mg} en dessous`,
+    meterAria: (ref) => `Total de caféine par rapport au repère de ${ref} mg`,
+    fdaCite:
+      "La FDA cite 400 mg par jour comme une quantité généralement non associée à des effets négatifs chez la plupart des adultes ; la sensibilité varie beaucoup d'une personne à l'autre.",
+    notMedicalAdvice: "Ceci n'est pas un avis médical.",
+    medicalDisclaimer:
+      "Si vous êtes enceinte, essayez de l'être, allaitez ou êtes sensible à la caféine, demandez à votre médecin ce qui vous convient.",
+    footer:
+      "Ce ne sont que des estimations : la caféine réelle varie selon le grain, la torréfaction, la mouture et le temps d'infusion. Fonctionne entièrement dans votre navigateur.",
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

@@ -1,0 +1,158 @@
+---
+/**
+ * French translation of /caffeine-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import CaffeineCalculator from '../../components/CaffeineCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-calculator-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { DRINKS, DAILY_REFERENCE_MG, ESPRESSO_SHOT_MG } from '../../lib/caffeine';
+import { CAFFEINE_DRINK_I18N } from '../../lib/i18n-caffeine';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const path = '/fr/calculateur-cafeine/';
+const title = 'Calculateur de caféine : combien y en a-t-il dans votre café ?';
+const description =
+  "Combien de caféine contient une tasse de café, un espresso ou une tasse de thé ? Additionnez les boissons de votre journée face au repère de la FDA de 400 mg.";
+
+const faq = [
+  {
+    q: 'Combien de caféine contient une tasse de café ?',
+    a: "Environ 96 mg dans une tasse de 8 fl oz (237 ml) de café filtre, selon la Mayo Clinic. La plupart des tasses sont plus grandes que 8 fl oz : une tasse de 12 fl oz revient à environ 145 mg et une de 16 fl oz à environ 190 mg. Le chiffre réel varie selon le grain, la torréfaction et la façon dont le café est préparé.",
+  },
+  {
+    q: 'Combien de caféine contient un shot d\'espresso ?',
+    a: `La Mayo Clinic donne ${ESPRESSO_SHOT_MG} mg pour un shot de 1 fl oz (30 ml), donc un double avoisine les ${ESPRESSO_SHOT_MG * 2} mg. L'espresso contient bien plus de caféine par once que le café filtre, mais un seul shot contient généralement moins au total qu'une tasse entière.`,
+  },
+  {
+    q: 'Combien de caféine par jour est trop ?',
+    a: "La FDA cite 400 mg par jour, soit environ deux à trois tasses de 12 fl oz de café, comme une quantité généralement non associée à des effets négatifs chez la plupart des adultes. Elle précise aussi que la sensibilité varie beaucoup, et que les personnes enceintes, qui essaient de l'être ou qui allaitent devraient demander à leur médecin s'il faut limiter la caféine. Ce calculateur n'est pas un avis médical.",
+  },
+  {
+    q: 'Le café décaféiné contient-il de la caféine ?',
+    a: "Oui, un peu. La FDA indique que le décaféiné contient généralement entre 2 et 15 mg dans une tasse de 8 fl oz. Le calculateur retient le chiffre le plus haut, 15 mg, pour ne pas sous-estimer une habitude de décaféiné.",
+  },
+  {
+    q: 'Pourquoi la cafetière moka et le cold brew ne sont-ils pas dans le calculateur ?',
+    a: "Ni la Mayo Clinic ni la FDA ne publient de chiffre pour eux, et leur intensité dépend beaucoup de la recette : le concentré de cold brew peut être dilué de moitié-moitié à bien plus léger. Plutôt que de deviner, nous les laissons de côté. Pour le cold brew en bouteille, mieux vaut vérifier l'étiquette.",
+  },
+  {
+    q: 'La cafetière à piston contient-elle plus de caféine que le café filtre électrique ?',
+    a: "Nos sources publiées donnent un seul chiffre pour tout le café filtre, donc le calculateur traite la cafetière filtre, le versé à la main, la cafetière à piston et l'AeroPress de la même façon par once. Dans la pratique, un ratio plus fort (plus de café par tasse d'eau) apporte plus de caféine ; les tailles de « portion habituelle » proviennent de la recette par défaut de chaque méthode dans notre calculateur de ratio.",
+  },
+];
+
+const refRows = DRINKS.filter((d) => d.id !== 'drip' && d.id !== 'pour-over' && d.id !== 'french-press' && d.id !== 'aeropress');
+const per8 = (d: (typeof DRINKS)[number]) => {
+  const s = d.sizes.find((x) => x.ml === 237) ?? d.sizes[0];
+  return s.ml == null ? `${Math.round(s.mg)} mg par shot (1 fl oz)` : `${Math.round(s.mg)} mg par 8 fl oz`;
+};
+const drinkName = (id: string, fallback: string) => CAFFEINE_DRINK_I18N.fr[id]?.name ?? fallback;
+---
+<Base
+  title={title}
+  seoTitle="Calculateur de caféine : combien dans votre café ?"
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur de caféine', path }]}
+  schema={[
+    webAppSchema('Calculateur de caféine Finbar Coffee', path, description, [
+      'Caféine par portion pour le café filtre, l\'espresso, le soluble, le décaféiné, le thé, le cola et les boissons énergisantes',
+      'Portions habituelles pour la cafetière filtre, le versé à la main, la cafetière à piston et l\'AeroPress',
+      'Total quotidien face au repère de la FDA de 400 mg',
+      'Unités américaines et métriques',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment calculer votre consommation quotidienne de caféine',
+      description: 'Estimez combien de caféine vous buvez en une journée à partir de chiffres publiés par portion.',
+      path,
+      totalTime: 'PT1M',
+      steps: [
+        { name: 'Listez vos boissons', text: 'Notez chaque boisson caféinée que vous prenez dans la journée, y compris le thé, les sodas et les boissons énergisantes.' },
+        { name: 'Notez la taille', text: 'Notez la taille de chacune en onces liquides ou en millilitres ; la plupart des tasses à café contiennent 10 à 16 fl oz, pas 8.' },
+        { name: 'Mettez le repère à l\'échelle', text: 'Multipliez le chiffre publié par la taille : le café filtre avoisine 96 mg pour 8 fl oz, donc une tasse de 12 fl oz avoisine 144 mg.' },
+        { name: 'Additionnez', text: 'Additionnez les boissons et comparez avec les 400 mg par jour que cite la FDA pour la plupart des adultes.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Choisissez chaque boisson et sa taille. La caféine et votre total en cours se mettent à jour au fil de la saisie.
+    </p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'une tasse de café avec des anneaux de mesure rayonnants, représentant la mesure de la caféine" />
+
+    <CaffeineCalculator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> une tasse de 8 fl oz (237 ml) de café filtre contient environ 96 mg
+          de caféine et un shot d'espresso de 1 fl oz environ {ESPRESSO_SHOT_MG} mg, selon
+          <a href={SOURCES.mayo.url} rel="noopener">la Mayo Clinic</a>. Une tasse de 12 fl oz avoisine 145 mg.
+          La <a href={SOURCES.fda.url} rel="noopener">FDA</a> cite {DAILY_REFERENCE_MG} mg par jour, soit
+          environ deux à trois tasses de 12 fl oz, comme une quantité généralement non associée à des effets
+          négatifs chez la plupart des adultes.
+        </p>
+      </div>
+
+      <h2>Caféine par boisson</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Boisson</th><th scope="col">Caféine</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {refRows.map((d) => (
+              <tr>
+                <th scope="row">{drinkName(d.id, d.name).replace(' (tasse)', '')}</th>
+                <td>{per8(d)}</td>
+                <td><a href={SOURCES[d.source].url} rel="noopener">{d.source === 'fda' ? 'FDA' : 'Mayo Clinic'}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Le décaféiné est affiché en haut de la fourchette de 2 à 15 mg de la FDA. Les chiffres par portion sont
+        des moyennes : deux tasses du même café peuvent différer de dizaines de milligrammes.
+      </p>
+
+      <h2>Pourquoi votre tasse peut ne pas correspondre à l'étiquette</h2>
+      <p>
+        La caféine dépend autant du café que de la méthode. Les grains robusta contiennent nettement plus de
+        caféine que les arabica, un ratio plus fort met davantage de café moulu dans chaque tasse, et un temps
+        de contact plus long extrait davantage. Le plus grand écart pour la plupart des gens tient simplement à
+        la taille de la tasse : le repère vaut pour 8 fl oz, alors que beaucoup de tasses et de gobelets de café
+        contiennent de 12 à 20.
+      </p>
+      <p>
+        La « portion habituelle » pour la cafetière filtre, le versé à la main, la cafetière à piston et
+        l'AeroPress reprend la même recette par défaut que notre
+        <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio café-eau</a>, ce qui permet de vérifier
+        combien de liquide donne votre propre recette et de choisir la taille la plus proche. Pour une tasse
+        plus douce sans renoncer au rituel, un ratio plus léger est le levier le plus simple.
+      </p>
+      <p>
+        L'espresso surprend dans les deux sens. Il contient plusieurs fois plus de caféine par once que le café
+        filtre, mais un seul shot est petit, donc une tasse de café filtre contient généralement plus au total.
+      </p>
+
+      <h2>D'où viennent ces chiffres</h2>
+      <ul>
+        <li><a href={SOURCES.mayo.url} rel="noopener">{SOURCES.mayo.label}</a> : chiffres par portion pour le café, le thé, le cola et les boissons énergisantes.</li>
+        <li><a href={SOURCES.fda.url} rel="noopener">{SOURCES.fda.label}</a> : le repère de 400 mg/jour et la fourchette du décaféiné.</li>
+      </ul>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>
