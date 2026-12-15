@@ -4755,10 +4755,40 @@ on untranslated `/recipes/` page content (creator names, video/guide titles, rec
 likely need either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization
 — probably worth bundling with a future `/recipes/` translation push rather than tackling alone.
 
+**Batch 13 (shipped, commit `59706d1`):** Localized `CoffeeGiftFinder.svelte` (the budget/recipient
+picker, the grinder-category labels shown in each matched result, and the 8 hand-written
+non-grinder gift ideas) and shipped `/coffee-gift-finder/` as es/de/fr. New
+`i18n-gift-finder.ts` holds per-id overrides for budgets, recipients, the 8 gift ideas, and the
+three grinder categories (`hand`/`single-dose`/`hopper-electric`), falling back to English for any
+id a locale's map doesn't cover — the same pattern as `i18n-espresso-symptoms.ts` from batch 10.
+`gift-finder.ts` (the shared, non-i18n data file) gained a stable `id` field on each
+`NON_GRINDER_GIFTS` entry so the overrides have something to key off; checked first that nothing
+else in the codebase reads those entries by anything other than page path, so this was a safe,
+backward-compatible addition rather than a risk to another reader of that file.
+
+**Running total:** 14 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
+`ExtractionYieldCalculator`, `EspressoTroubleshooter`, `DescaleGenerator`, `BurrFinder`,
+`CoffeeGiftFinder`, plus the shared `UnitToggle`; `GrindConverter` and `GrindSpectrum` localized
+alongside `GrindChart`); 13 of 97 remaining hand-authored English pages translated this way
+(cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution, caffeine-calculator,
+caffeine-curfew-calculator, caffeine-half-life-calculator, grind-size-chart,
+extraction-yield-calculator, espresso-troubleshooter, descale-schedule-generator, burr-finder,
+coffee-gift-finder). Remaining calculator components still fully English-hardcoded and still to
+localize: `BrewTimer`, `GrinderFilter`, `GrinderQuiz`, `RecipeTimer`, plus the always-English
+utility components `EmailCapture`, `SaveSetup`, `SubmitForm` (standing exclusion, unchanged).
+`BrewTimer` and `RecipeTimer` both depend on untranslated `/recipes/` page content and likely need
+either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization — probably
+worth bundling with a future `/recipes/` translation push rather than tackling alone. `GrinderQuiz`
+is next in line for a standalone batch; `GrinderFilter` belongs to the larger, not-yet-started
+Phase 2 programmatic-pages effort (translating `/grinders/` itself and its ~204 per-grinder and
+grinder×brew-method pages).
+
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, batch 9, batch 10, batch 11, and batch 12: still `skipped` ("Skipped due to account credit
-usage exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, batch 11, batch 12, and batch 13: still `skipped` ("Skipped due to
+account credit usage exceeded") on all 5 most recent deploys every time.
