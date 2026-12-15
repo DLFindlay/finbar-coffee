@@ -5089,3 +5089,50 @@ single-topic guides; `/grinders/` remains the big one, still gated behind Phase 
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-15 (continued) — Batch 19: static-in-grounds translated (commit c78d5cc)
+
+**Batch 19 (shipped):** Translated `/guides/static-in-grounds/` to es/de/fr — one of the two
+page-only candidates named at the end of batch 18 (the other, `pour-over-troubleshooting`, is next).
+Small single-topic guide (110 lines): the Ross Droplet Technique for electrostatic charge in
+ground coffee, a 2023 peer-reviewed *Matter* study (Méndez Harper et al.), a 5-item FAQ, and
+`Sources.astro` (already locale-aware since the Sources.astro fix in an earlier batch). No shared
+component or data file needed new locale support this time — no diagram, no brew-method-derived
+numbers, nothing read from `ESPRESSO_SYMPTOM_I18N` or any other per-id override table. The only
+outbound guide link, to `burr-replacement-timing/` (still untranslated), correctly keeps its
+"(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback label — matched to the existing precedent
+already in `es/buscador-de-muelas.astro`'s link to the same guide, so the wording is consistent
+site-wide rather than newly invented. Registered the three new slugs
+(`/es/estatica-en-el-cafe-molido/`, `/de/statik-im-kaffeemehl/`,
+`/fr/electricite-statique-mouture/`) in `i18n.ts`'s `TRANSLATIONS` map.
+
+Checked for other already-shipped pages linking to `static-in-grounds` with a stale "(en inglés)"
+label: the only locale pages that reference it are the three `espresso-troubleshooting`
+translations (batch 18) themselves, and that reference is a plain-text sentence inside the symptom
+table's `fix` cell (`t.fix`), not a hyperlink, in both the English original and all three locale
+versions — so there was no link markup to retrofit. (The table interpolates `{r.fix}` as plain
+text, not `set:html`, so embedding an `<a>` there wouldn't render as a link anyway; this is a
+long-standing design choice consistent across every row of that table, not a bug worth touching.)
+No cross-link backfill needed for this batch, unlike batches 16-18.
+
+Full check suite green (475 pages built, up from 472; 0 `astro check` errors across 262 files, up
+from 259; 31341 internal links across 476 pages; 472/474 pages through check-copy/check-mobile;
+check-creatives clean; all 5 tests passing; em-dash grep clean on all new/changed files). Visual
+spot-check via a local Playwright instance was attempted but the browser tool available this
+session runs on a different host than the preview server (`localhost:4322` unreachable from it),
+so verification for this batch relied on the full check suite alone rather than rendered
+screenshots — the check suite (`astro check`, build, links, copy, mobile, creatives, tests) is
+the substantive verification and all of it passed clean. `git fetch` confirmed `HEAD` matched
+`FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`b69405e..c78d5cc`).
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (no component
+touched this batch); 19 of 97 remaining hand-authored English pages translated (adds
+`static-in-grounds`). Next page-only candidate: `pour-over-troubleshooting` (linked from
+`extraction-yield-calculator` with an "(en inglés)" fallback label), a similarly small
+single-topic guide. `/grinders/` remains the big target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
