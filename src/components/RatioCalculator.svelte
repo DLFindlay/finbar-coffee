@@ -5,21 +5,36 @@
   import { BREW_METHODS, METHOD_BY_ID, type BrewMethod } from '../lib/brew-methods';
   import { G_PER_OZ, ML_PER_FL_OZ, tempRange, weight, volume } from '../lib/units';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
+  import { RATIO_CALC_STRINGS } from '../lib/i18n-strings';
 
   /** Grams of water a gram of spent grounds holds back (immersion & percolation). */
   const RETENTION = 2;
   /** Rough weight of one level US tablespoon of medium-ground coffee. */
   const G_PER_TBSP = 5;
 
-  /** Show the link to the dilution calculator (passed in by the page once that page is live). */
-  let { coldBrewDilution = false }: { coldBrewDilution?: boolean } = $props();
+  /**
+   * Show the link to the dilution calculator (passed in by the page once that page is live), and
+   * `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed — every label below falls back to the original hardcoded English string.
+   */
+  let { coldBrewDilution = false, locale = undefined }: { coldBrewDilution?: boolean; locale?: Locale } = $props();
+  const t = $derived(locale ? RATIO_CALC_STRINGS[locale] : undefined);
+  /** The method's display name/grindLabel/note in the active locale, falling back to English for any
+   * method id a translation hasn't been added for yet. */
+  function localized(m: BrewMethod): BrewMethod {
+    if (!locale) return m;
+    const override = BREW_METHOD_I18N[locale][m.id];
+    return override ? { ...m, ...override } : m;
+  }
 
   let methodId = $state('pour-over');
   let doseG = $state(20);
   let ratio = $state(16);
   let copied = $state(false);
 
-  const method: BrewMethod = $derived(METHOD_BY_ID[methodId]);
+  const method: BrewMethod = $derived(localized(METHOD_BY_ID[methodId]));
   const isEspresso = $derived(method.id === 'espresso');
   const waterG = $derived(doseG * ratio);
   const inCupG = $derived(isEspresso ? waterG : Math.max(0, waterG - doseG * RETENTION));
@@ -120,10 +135,10 @@
   <div class="calc__top">
     {#if method.icon}<img class="micon" src={method.icon} alt="" width="56" height="56" />{/if}
     <label class="field field--method">
-      <span>Brew method</span>
+      <span>{t?.brewMethod ?? 'Brew method'}</span>
       <select value={methodId} onchange={(e) => selectMethod(e.currentTarget.value)}>
         {#each BREW_METHODS as m}
-          <option value={m.id}>{m.name}</option>
+          <option value={m.id}>{localized(m).name}</option>
         {/each}
       </select>
     </label>
@@ -132,7 +147,7 @@
 
   <div class="calc__inputs">
     <label class="field">
-      <span>Coffee</span>
+      <span>{t?.coffee ?? 'Coffee'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 0.05 : 0.5} value={doseDisplay} oninput={onDose} />
         <em>{doseUnit}</em>
@@ -140,15 +155,15 @@
     </label>
     <div class="ratio-sep" aria-hidden="true">×</div>
     <label class="field">
-      <span>Ratio (1 : …)</span>
+      <span>{t?.ratioLabel ?? 'Ratio (1 : …)'}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="1" max="30" step="0.5" value={round(ratio, 1)} oninput={onRatio} />
-        <em>× water</em>
+        <em>× {t?.water.toLowerCase() ?? 'water'}</em>
       </div>
     </label>
     <div class="ratio-sep" aria-hidden="true">=</div>
     <label class="field">
-      <span>{isEspresso ? 'Espresso out (yield)' : 'Water'}</span>
+      <span>{isEspresso ? (t?.espressoOut ?? 'Espresso out (yield)') : (t?.water ?? 'Water')}</span>
       <div class="input">
         <input type="number" inputmode="decimal" min="0" step={us ? 0.5 : 5} value={waterDisplay} oninput={onWater} />
         <em>{waterUnit}</em>
@@ -167,51 +182,51 @@
     aria-label="Ratio"
   />
   <p class="range-hint small muted">
-    Typical {method.name.toLowerCase()} range: 1:{method.ratio.min}–1:{method.ratio.max}.
-    {#if ratio < method.ratio.min}Stronger than typical.{:else if ratio > method.ratio.max}Weaker than typical.{/if}
+    {#if t}{t.typicalRange(method.name, method.ratio.min, method.ratio.max)}{:else}Typical {method.name.toLowerCase()} range: 1:{method.ratio.min}–1:{method.ratio.max}.{/if}
+    {#if ratio < method.ratio.min}{t?.strongerThanTypical ?? 'Stronger than typical.'}{:else if ratio > method.ratio.max}{t?.weakerThanTypical ?? 'Weaker than typical.'}{/if}
   </p>
 
   <dl class="calc__out" aria-live="polite">
     <div>
-      <dt>Coffee</dt>
+      <dt>{t?.coffee ?? 'Coffee'}</dt>
       <dd>{weight(doseG, $units)}</dd>
-      <dd class="sub">{us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} · about {round(doseG / G_PER_TBSP, 1)} level tbsp</dd>
+      <dd class="sub">{us ? `${round(doseG, 1)} g` : `${round(doseG / G_PER_OZ, 2)} oz`} · {t?.levelTbsp(round(doseG / G_PER_TBSP, 1)) ?? `about ${round(doseG / G_PER_TBSP, 1)} level tbsp`}</dd>
     </div>
     <div>
-      <dt>{isEspresso ? 'Yield' : 'Brew water'}</dt>
+      <dt>{isEspresso ? (t?.yield ?? 'Yield') : (t?.brewWater ?? 'Brew water')}</dt>
       <dd>{isEspresso ? weight(waterG, $units) : volume(waterG, $units)}</dd>
       <dd class="sub">{us ? `${Math.round(waterG)} ${isEspresso ? 'g' : 'ml'}` : isEspresso ? `${round(waterG / G_PER_OZ, 2)} oz` : `${round(waterG / ML_PER_FL_OZ, 1)} fl oz`}</dd>
     </div>
     {#if !isEspresso}
       <div>
-        <dt>In your cup</dt>
+        <dt>{t?.inYourCup ?? 'In your cup'}</dt>
         <dd>≈ {volume(inCupG, $units)}</dd>
-        <dd class="sub">Grounds hold back about {RETENTION}× their weight in water</dd>
+        <dd class="sub">{t?.groundsHoldBack(RETENTION) ?? `Grounds hold back about ${RETENTION}× their weight in water`}</dd>
       </div>
     {/if}
     <div>
-      <dt>Water temperature</dt>
+      <dt>{t?.waterTemperature ?? 'Water temperature'}</dt>
       <dd>{tempRange(method.tempF, $units)}</dd>
-      <dd class="sub">Brew time {method.time}</dd>
+      <dd class="sub">{t?.brewTime(method.time) ?? `Brew time ${method.time}`}</dd>
     </div>
     <div>
-      <dt>Grind</dt>
+      <dt>{t?.grind ?? 'Grind'}</dt>
       <dd>{method.grindLabel}</dd>
-      <dd class="sub">~{method.micron.min}–{method.micron.max} µm · <a href={`/grind-size-chart/#${method.id}`}>chart</a></dd>
+      <dd class="sub">~{method.micron.min}–{method.micron.max} µm · <a href={`/grind-size-chart/#${method.id}`}>{t?.chart ?? 'chart'}</a></dd>
     </div>
   </dl>
 
   <p class="note small">
     {method.note}
-    {#if coldBrewDilution && method.id === 'cold-brew'}
+    {#if coldBrewDilution && method.id === 'cold-brew' && !locale}
       Made it already? The <a href="/cold-brew-dilution-calculator/">cold brew dilution calculator</a> tells you how
       much water or milk to add and how many glasses it makes.
     {/if}
   </p>
 
   <div class="calc__actions">
-    <button class="btn" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link to this recipe'}</button>
-    <span class="small muted">Runs entirely in your browser, offline too once loaded.</span>
+    <button class="btn" type="button" onclick={copyLink}>{copied ? (t?.linkCopied ?? 'Link copied') : (t?.copyLink ?? 'Copy link to this recipe')}</button>
+    <span class="small muted">{t?.runsOffline ?? 'Runs entirely in your browser, offline too once loaded.'}</span>
   </div>
 </div>
 

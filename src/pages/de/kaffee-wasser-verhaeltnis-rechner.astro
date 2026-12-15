@@ -1,0 +1,133 @@
+---
+/**
+ * German translation of /coffee-ratio-calculator/ (docs/STRATEGY.md → "Full Language Variants
+ * (es/de/fr)"). See src/pages/es/calculadora-de-ratio-de-cafe.astro's header comment for the scope
+ * cuts (SaveSetup, EmailCapture, SupportLink, RelatedLinks omitted).
+ */
+import Base from '../../layouts/Base.astro';
+import RatioCalculator from '../../components/RatioCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-ratio-calculator-hero.jpg';
+import { BREW_METHODS, SOURCES } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Kaffee-Wasser-Verhältnis-Rechner';
+const description =
+  'Berechne, wie viel Kaffee und Wasser du für Handfilter, French Press, AeroPress, Mokkakanne oder Espresso brauchst. In Gramm, Milliliter oder Unzen.';
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.de[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: 'Was ist ein gutes Kaffee-Wasser-Verhältnis?',
+    a: 'Für Filter und Handfilter liegt der übliche Bereich bei 1:15 bis 1:17 nach Gewicht: 1 Gramm Kaffee auf 15 bis 17 Gramm (ml) Wasser. Der Brühstandard der Specialty Coffee Association entspricht etwa 1:18. Immersionsmethoden wie die French Press sind meist etwas stärker, bei 1:12 bis 1:15.',
+  },
+  {
+    q: 'Wie viele Esslöffel Kaffee pro Tasse?',
+    a: 'Die US-amerikanische National Coffee Association empfiehlt 1 bis 2 gestrichene Esslöffel gemahlenen Kaffee auf 6 fl oz Wasser. Ein gestrichener Esslöffel mittelfein gemahlener Kaffee wiegt etwa 5 Gramm, variiert aber mit Mahlgrad und Röstung, deshalb rechnet dieser Rechner nach Gewicht und zeigt Esslöffel nur als grobe Schätzung.',
+  },
+  {
+    q: 'Warum zeigt der Rechner weniger Kaffee "in der Tasse" als das verwendete Wasser?',
+    a: 'Der Kaffeesatz hält Wasser zurück. Jedes Gramm Kaffee bindet etwa 2 Gramm Wasser, sodass 20 g Kaffee mit 320 ml Wasser etwa 280 ml Trinkfertiges ergeben.',
+  },
+  {
+    q: 'Ist das Espresso-Verhältnis die gleiche Art von Verhältnis?',
+    a: 'Nein. Espresso-Verhältnisse vergleichen die trockene Kaffeedosis mit dem Gewicht des ausgegebenen flüssigen Espressos (der Ausbeute). Ein Verhältnis von 1:2 bedeutet 18 g Kaffee eingefüllt und 36 g Espresso ausgegeben, nicht 36 g eingefülltes Wasser.',
+  },
+  {
+    q: 'Funktioniert der Rechner offline?',
+    a: 'Ja. Alle Berechnungen laufen in deinem Browser. Einmal geladen, funktioniert die Seite auch offline weiter, und nach dem ersten Besuch öffnet sie sich auch offline.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Verhältnisrechner', path: '/de/kaffee-wasser-verhaeltnis-rechner/' }]}
+  schema={[
+    webAppSchema('Finbar Coffee Verhältnisrechner', '/de/kaffee-wasser-verhaeltnis-rechner/', description, [
+      'Berechnet Kaffee, Wasser oder Verhältnis',
+      'Einstellungen für 7 Brühmethoden',
+      'Einheiten in Unzen und metrisch',
+      'Wassertemperatur und Brühzeit pro Methode',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Wie man berechnet, wie viel Kaffee man verwenden sollte',
+      description: 'Nutze ein Kaffee-Wasser-Verhältnis, um die Kaffeedosis für jede Wassermenge zu berechnen.',
+      path: '/de/kaffee-wasser-verhaeltnis-rechner/',
+      totalTime: 'PT1M',
+      supply: ['Kaffeebohnen', 'Wasser'],
+      tool: ['Küchenwaage', 'Kaffeemühle mit Mahlwerk'],
+      steps: [
+        { name: 'Verhältnis wählen', text: 'Wähle ein Verhältnis für deine Brühmethode, z. B. 1:16 für Handfilter oder 1:15 für French Press.' },
+        { name: 'Wassermenge festlegen', text: 'Miss das Wasser, mit dem du brühst, nach Gewicht oder Volumen (1 ml Wasser wiegt etwa 1 g).' },
+        { name: 'Wasser durch das Verhältnis teilen', text: 'Teile das Wasser durch die Verhältniszahl, um die Kaffeedosis zu erhalten: 320 g Wasser ÷ 16 = 20 g Kaffee.' },
+        { name: 'Nach Geschmack anpassen', text: 'Schmeckt die Tasse dünn, nimm ein niedrigeres Verhältnis; schmeckt sie sauer oder bitter, ändere stattdessen den Mahlgrad.' },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Werkzeug</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/de/kaffee-wasser-verhaeltnis-rechner/" locale="de" />
+    <p class="lede">
+      Wähle eine Brühmethode und ändere dann eine beliebige Zahl: Kaffee, Verhältnis oder Wasser. Die anderen beiden passen sich automatisch an.
+    </p>
+    <ArticleHero src={heroImage} alt="Abstrakte Illustration eines Reglers und einer Schiebewaage, die einen Brühverhältnis-Rechner darstellt" />
+
+    <RatioCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> verwende etwa 1 Gramm Kaffee auf 16 Gramm Wasser für Handfilter und Filterkaffee
+          (0,7 oz Kaffee auf 11 fl oz Wasser ergibt eine große Tasse). Für French Press auf 1:12 bis 1:15 hochgehen,
+          und für Espresso 1:2 von Kaffee zu ausgegebener Flüssigkeit verwenden.
+        </p>
+      </div>
+
+      <h2>Verhältnisse nach Brühmethode</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+        <table>
+          <thead><tr><th scope="col">Methode</th><th scope="col">Verhältnisbereich</th><th scope="col">Unser Standardwert</th><th scope="col">Typische Dosis</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => (
+              <tr>
+                <th scope="row">{methodName(m.id, m.name)}</th>
+                <td>1:{m.ratio.min}–1:{m.ratio.max}</td>
+                <td>1:{m.ratio.default}</td>
+                <td>{m.defaultDoseG} g ({(m.defaultDoseG / 28.3495).toFixed(2)} oz)</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>So nutzt du die Zahlen</h2>
+      <p>
+        Wiege Kaffee und Wasser, wenn möglich ab. Eine Küchenwaage, die auf 0,1 g genau misst, kostet weniger als eine
+        Tüte guter Kaffeebohnen und beseitigt die größte Ursache für Schwankungen von Tasse zu Tasse. Kaffee mit dem
+        Löffel abzumessen kann um 20 % oder mehr abweichen, weil ein Löffel hell gerösteter Bohnen mehr wiegt als
+        derselbe Löffel dunkel gerösteter Bohnen.
+      </p>
+      <p>
+        Behandle das Verhältnis als deinen Stärkeregler und den Mahlgrad als deinen Extraktionsregler. Schmeckt die
+        Tasse dünn und wässrig, nimm eine niedrigere Zahl (1:15 statt 1:17). Schmeckt sie bei einer Stärke, die dir
+        gefällt, sauer oder bitter, lass das Verhältnis unangetastet und ändere stattdessen den Mahlgrad.
+      </p>
+      <p>
+        Die Wassertemperatur stammt aus der Empfehlung der <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a>
+        von 195–205°F (90–96°C) für heißes Brühen. Die AeroPress-Anleitung beginnt niedriger, bei 175°F (80°C).
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>

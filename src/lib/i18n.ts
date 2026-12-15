@@ -1,0 +1,72 @@
+/**
+ * Language-variant infrastructure (docs/STRATEGY.md → "Full Language Variants (es/de/fr)").
+ *
+ * This is deliberately separate from src/lib/regions.ts. Regions swap *only* the outbound affiliate
+ * link (same English words, different store) and were built on the premise that the page content
+ * never forks — see STRATEGY.md's "International/Locale Page Variants" section, point 5, which says
+ * a real hreflang fork is only for the case where "the *words* differ." A translated page is exactly
+ * that case: the prose itself is different, so it gets its own URL, its own <html lang>, and real
+ * hreflang, not a client-side link swap.
+ *
+ * Rollout is incremental, page by page (406 of ~410 pages are not translated yet — see STRATEGY.md's
+ * dated log for the current backlog). TRANSLATIONS below is the single source of truth for which
+ * pages exist in which language: Base.astro reads it to emit hreflang only for siblings that actually
+ * exist (never a tag pointing at a 404), and LanguageSwitcher.astro reads the same map to decide what
+ * to show in the picker.
+ */
+
+export const LOCALES = ['es', 'de', 'fr'] as const;
+export type Locale = (typeof LOCALES)[number];
+/** English is the default/canonical locale and is never path-prefixed. */
+export const DEFAULT_LOCALE = 'en' as const;
+export type AnyLocale = Locale | typeof DEFAULT_LOCALE;
+
+export const LOCALE_META: Record<Locale, { label: string; nativeLabel: string; ogLocale: string; dateLocale: string }> = {
+  es: { label: 'Spanish', nativeLabel: 'Español', ogLocale: 'es_ES', dateLocale: 'es-ES' },
+  de: { label: 'German', nativeLabel: 'Deutsch', ogLocale: 'de_DE', dateLocale: 'de-DE' },
+  fr: { label: 'French', nativeLabel: 'Français', ogLocale: 'fr_FR', dateLocale: 'fr-FR' },
+};
+
+/**
+ * English canonical path → the translated path for each locale that has one. A missing locale key
+ * for a given English path means that page has not been translated yet — every reader of this map
+ * (hreflang generation, the language switcher, the /{locale}/ index pages) must treat absence as
+ * "not translated," never assume every English page has an es/de/fr sibling.
+ *
+ * Add one entry per page as it is translated. Keep the translated path itself genuinely localized
+ * (a translated slug, not the English slug under a locale prefix) — "/es/coffee-ratio-calculator/"
+ * reads as untranslated to a Spanish visitor and to Google; "/es/calculadora-de-ratio-de-cafe/" does
+ * the keyword-targeting work a real localized URL should do.
+ */
+export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
+  '/': { es: '/es/', de: '/de/', fr: '/fr/' },
+  '/coffee-ratio-calculator/': {
+    es: '/es/calculadora-de-ratio-de-cafe/',
+    de: '/de/kaffee-wasser-verhaeltnis-rechner/',
+    fr: '/fr/calculateur-ratio-cafe-eau/',
+  },
+  '/guides/coffee-to-water-ratio/': {
+    es: '/es/guias/ratio-cafe-agua/',
+    de: '/de/anleitungen/kaffee-wasser-verhaeltnis/',
+    fr: '/fr/guides/ratio-cafe-eau/',
+  },
+};
+
+/** The locale siblings of an English canonical path (empty object if none translated yet). */
+export function translationsFor(enPath: string): Partial<Record<Locale, string>> {
+  return TRANSLATIONS[enPath] ?? {};
+}
+
+/** Walks a translated path back to its English canonical path. Undefined for an unregistered path. */
+export function enPathFor(localePath: string): string | undefined {
+  for (const [en, locales] of Object.entries(TRANSLATIONS)) {
+    if (Object.values(locales).includes(localePath)) return en;
+  }
+  return undefined;
+}
+
+/** Every locale that has this English page translated, each paired with its path. For hreflang/switcher loops. */
+export function availableLocales(enPath: string): { locale: Locale; path: string }[] {
+  const t = translationsFor(enPath);
+  return LOCALES.filter((l) => t[l]).map((l) => ({ locale: l, path: t[l]! }));
+}

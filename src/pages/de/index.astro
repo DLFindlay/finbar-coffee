@@ -1,0 +1,93 @@
+---
+/**
+ * German homepage — the first page of the de/ language variant (docs/STRATEGY.md → "Full Language
+ * Variants (es/de/fr)"). See src/pages/es/index.astro's header comment for why this links only to
+ * what's actually translated rather than a full English card grid.
+ */
+import Base from '../../layouts/Base.astro';
+import StockImage from '../../components/StockImage.astro';
+
+const title = 'Mühle und Verhältnis richtig einstellen, dann ab in den Morgen';
+const description =
+  'Kaffee-Wasser-Verhältnisrechner und Brühanleitungen mit datierten, geprüften Daten. Finde den richtigen Mahlgrad für deine Zubereitungsmethode.';
+---
+<Base
+  title={title}
+  seoTitle="Kaffee-Verhältnisrechner, Mühlenvergleich & Mahlgrad-Tabelle"
+  description={description}
+  locale="de"
+  breadcrumbs={[]}
+>
+  <section class="hero">
+    <div class="wrap hero--photo">
+      <div>
+        <p class="eyebrow">Kaffee-Werkzeuge, geprüft und datiert</p>
+        <h1>Mühle und Verhältnis richtig einstellen, dann ab in den Morgen</h1>
+        <p class="lede">
+          Finde genau die richtige Kaffeemenge für dein Rezept und den passenden Mahlgrad für deine Methode. Jede
+          Angabe trägt das Datum der letzten Prüfung.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="/de/kaffee-wasser-verhaeltnis-rechner/">Verhältnisrechner</a>
+          <a class="btn" href="/de/anleitungen/kaffee-wasser-verhaeltnis/">Anleitung: Kaffee-Wasser-Verhältnis</a>
+        </div>
+      </div>
+      <StockImage photo="home/pour-over-hero" alt="Kaffee wird über einen Handfilter gegossen, daneben eine Küchenwaage" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
+    </div>
+  </section>
+
+  <section class="wrap note">
+    <p>
+      Dies ist die deutsche Version von Finbar Coffee, noch im Aufbau. Bisher sind nur diese Seiten übersetzt; der
+      Rest der <a href="/tools/">Werkzeuge</a> und <a href="/guides/">Anleitungen</a> ist vorerst noch auf Englisch,
+      während wir weiter übersetzen.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    margin-top: -2.5rem;
+    padding-block: 4rem 3rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgb(181 84 45 / 0.12), transparent 40%),
+      var(--oat);
+  }
+  .hero h1 {
+    max-width: 18em;
+  }
+  .hero--photo {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .hero--photo {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hero :global(.hero__photo) {
+    margin: 0;
+  }
+  .hero :global(.hero__photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 32rem;
+  }
+  @media (max-width: 63.99rem) {
+    .hero :global(.hero__photo img) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .hero__cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .note {
+    margin-block: 2.5rem;
+    color: var(--muted);
+    max-width: var(--prose);
+  }
+</style>

@@ -13,6 +13,9 @@ import SiteSearch from '../components/SiteSearch.astro';
 import { SITE, NAV, FOOTER_LINKS } from '../lib/site';
 import { PAGE_BY_PATH, breadcrumbs, ogSlug, isLive } from '../lib/pages';
 import { orgSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
+import { availableLocales, enPathFor, translationsFor, LOCALE_META, type Locale } from '../lib/i18n';
+import { CHROME_STRINGS } from '../lib/i18n-strings';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 
 interface Props {
   title: string;
@@ -27,9 +30,35 @@ interface Props {
   /** @id of the entity the page is about (e.g. the Person on a ProfilePage). */
   mainEntity?: string;
   noindex?: boolean;
+  /**
+   * Set only on a translated page (src/pages/{es,de,fr}/...). Unset (the default) renders the page
+   * exactly as before this prop existed: English chrome, no hreflang, <html lang="en">.
+   */
+  locale?: Locale;
+  /** Breadcrumb override for a translated page, whose trail PAGE_BY_PATH can't look up by itself. */
+  breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, seoTitle, description, schema = [], ogType = 'website', pageType = 'WebPage', noindex: noindexProp = false, mainEntity } = Astro.props;
+const {
+  title,
+  seoTitle,
+  description,
+  schema = [],
+  ogType = 'website',
+  pageType = 'WebPage',
+  noindex: noindexProp = false,
+  mainEntity,
+  locale,
+  breadcrumbs: breadcrumbsProp,
+} = Astro.props;
+const chrome = CHROME_STRINGS[locale ?? 'en'];
+const htmlLang = locale ?? 'en';
+const ogLocale = locale ? LOCALE_META[locale].ogLocale : 'en_US';
+/* The English canonical path for this page: itself when this IS the English page, otherwise looked
+   up from the locale path. Drives hreflang and the language switcher either way. */
+const enPathForThisPage = locale ? enPathFor(Astro.url.pathname) : Astro.url.pathname;
+const localeSiblings = enPathForThisPage ? availableLocales(enPathForThisPage) : [];
+const showLanguageSwitcher = enPathForThisPage !== undefined && localeSiblings.length > 0;
 /* A page staged for a future date is built (reachable by direct URL) but kept out of links and the
    sitemap until then. Mark it noindex too, so a leaked or guessed URL can't get it indexed early;
    the build on or after its live date drops the tag. */
@@ -40,8 +69,13 @@ const canonical = new URL(path, Astro.site).href;
 const meta = PAGE_BY_PATH[path];
 const titleForSeo = seoTitle ?? title;
 const fullTitle = path === '/' ? `${SITE.name}: ${titleForSeo}` : `${titleForSeo} | ${SITE.name}`;
-const ogImage = new URL(`/og/${meta ? ogSlug(path) : 'home'}.png`, Astro.site).href;
-const crumbs = breadcrumbs(path);
+/* A translated page has no registry entry (meta is undefined), so fall back to its English sibling's
+   OG image rather than the generic home image — same branded template, just not yet a translated
+   render of it. Tracked as a follow-up in docs/STRATEGY.md once translated pages are numerous enough
+   to justify their own OG renders. */
+const ogImageSlug = meta ? ogSlug(path) : enPathForThisPage ? ogSlug(enPathForThisPage) : 'home';
+const ogImage = new URL(`/og/${ogImageSlug}.png`, Astro.site).href;
+const crumbs = breadcrumbsProp ?? breadcrumbs(path);
 
 const graph = [
   orgSchema(),
@@ -50,9 +84,23 @@ const graph = [
   ...(crumbs.length ? [breadcrumbSchema(crumbs)] : []),
 ];
 const year = new Date().getFullYear();
+/* Each nav item uses its translated href/label when this page's locale has that page translated,
+   otherwise falls back to the English href with the English label — a visible, honest mixed-language
+   menu item rather than a link to a page that doesn't exist in this language yet. */
+const localizedNav = NAV.map((n) => {
+  const t = locale ? translationsFor(n.href)[locale] : undefined;
+  const label =
+    n.href === '/grinders/' ? chrome.nav.grinders :
+    n.href === '/grind-size-chart/' ? chrome.nav.grindChart :
+    n.href === '/coffee-ratio-calculator/' ? chrome.nav.ratioCalculator :
+    n.href === '/tools/' ? chrome.nav.allTools :
+    n.href === '/guides/' ? chrome.nav.guides : n.label;
+  return { href: t ?? n.href, label: t ? label : n.label };
+});
+const homePath = (locale && translationsFor('/')[locale]) || '/';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <!--
       Consent-gated Google Tag Manager (GA4 G-SWQV35H37Y fires inside the container) and, once
@@ -104,6 +152,15 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {enPathForThisPage && localeSiblings.length > 0 && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(enPathForThisPage, Astro.site).href} />
+        {localeSiblings.map((s) => (
+          <link rel="alternate" hreflang={s.locale} href={new URL(s.path, Astro.site).href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(enPathForThisPage, Astro.site).href} />
+      </>
+    )}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -114,7 +171,7 @@ const year = new Date().getFullYear();
     <meta name="theme-color" content="#2B1B14" />
     <meta name="author" content="Finbar Coffee" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
@@ -134,17 +191,20 @@ const year = new Date().getFullYear();
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{chrome.skipToContent}</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a href="/" class="site-header__home" aria-label="Finbar Coffee home"><Logo /></a>
+        <a href={homePath} class="site-header__home" aria-label="Finbar Coffee home"><Logo /></a>
         <nav aria-label="Main">
           <ul>
-            {NAV.map((n) => (
+            {localizedNav.map((n) => (
               <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
         </nav>
+        {showLanguageSwitcher && (
+          <LanguageSwitcher enPath={enPathForThisPage!} currentLocale={locale} links={localeSiblings} />
+        )}
         <SiteSearch />
       </div>
     </header>
@@ -159,28 +219,28 @@ const year = new Date().getFullYear();
         <div>
           <Logo tone="light" size={36} />
           <p class="site-footer__blurb">
-            Grinder data, grind settings and brew ratios, each one dated and open to correction.
-            <a href="/submit/">Spotted an error? Tell us.</a>
+            {chrome.footer.blurb}
+            <a href="/submit/">{chrome.footer.reportError}</a>
           </p>
           <a class="site-footer__bmc" href={SITE.buyMeACoffee} rel="noopener" target="_blank">
-            <span aria-hidden="true">☕</span> Buy us a coffee?
+            <span aria-hidden="true">☕</span> {chrome.footer.buyCoffee}
           </a>
         </div>
         <nav aria-label="Tools">
-          <h2>Tools</h2>
-          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <h2>{chrome.footer.toolsHeading}</h2>
+          <ul>{localizedNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
         <nav aria-label="Site">
-          <h2>About this site</h2>
+          <h2>{chrome.footer.aboutHeading}</h2>
           <ul>{FOOTER_LINKS.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </nav>
       </div>
       <div class="wrap site-footer__legal">
         <p>
-          As an Amazon Associate we earn from qualifying purchases. Some links on this site are affiliate links;
-          <a href="/affiliate-disclosure/">read the full disclosure</a>.
+          {chrome.footer.affiliateDisclosure}
+          <a href="/affiliate-disclosure/">{chrome.footer.affiliateDisclosureLink}</a>.
         </p>
-        <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>Cookie settings</a></p>
+        <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>{chrome.footer.cookieSettings}</a></p>
       </div>
     </footer>
 

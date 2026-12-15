@@ -1,0 +1,162 @@
+---
+/**
+ * Spanish translation of /guides/coffee-to-water-ratio/ (docs/STRATEGY.md → "Full Language Variants
+ * (es/de/fr)"). Full faithful translation of the English guide's body and FAQ. Cross-links to pages
+ * that aren't translated yet (caffeine calculator, brewing-by-roast-level guide) point to the English
+ * page and are labeled "(en inglés)" rather than silently mixing languages — same honesty principle
+ * as the nav's English fallback in src/layouts/Base.astro.
+ */
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+import ArticleHero from '../../../components/ArticleHero.astro';
+import heroImage from '../../../assets/stock/articles/coffee-to-water-ratio-hero.jpg';
+import { BREW_METHODS, SOURCES } from '../../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../../lib/i18n-brew-methods';
+import { faqSchema } from '../../../lib/schema';
+
+const title = 'El ratio café-agua, explicado';
+const description =
+  'Qué significa "1:16", cómo convertir cucharadas a gramos, y por qué el ratio es un ajuste de fuerza, no una receta, con el desglose por método.';
+
+const t = (id: string, field: 'name' | 'grindLabel' | 'note', fallback: string) =>
+  (BREW_METHOD_I18N.es[id]?.[field] as string) ?? fallback;
+
+const faq = [
+  {
+    q: '¿Cambia el ratio si uso un tueste oscuro en lugar de uno claro?',
+    a: 'El ratio objetivo en sí no cambia, pero los granos de tueste oscuro son más porosos y pierden más masa al tostarse, así que la misma cucharada de tueste oscuro pesa menos que la misma cucharada de tueste claro. Pesar tanto el café como el agua elimina esta variable; si mides a cucharadas, espera que un tueste oscuro sepa más flojo con el mismo número de cucharadas y compénsalo con una o dos cucharadas más.',
+  },
+  {
+    q: '¿Debo usar el mismo ratio para un lote grande que para una sola taza?',
+    a: 'Sí. El ratio es una proporción, así que escala de forma lineal: un vertido 1:16 para una taza sigue siendo 1:16 para una jarra entera. Lo que cambia en lotes más grandes es el tiempo de preparación y la agitación, por eso un lote de 4 tazas en goteo en la tabla anterior está en el extremo superior del rango de ratio (1:17) en lugar del extremo inferior usado para un solo vertido V60.',
+  },
+  {
+    q: '¿Por qué dos fuentes fiables dan ratios diferentes para el mismo método?',
+    a: 'Porque el ratio "correcto" es una preferencia de sabor estandarizada por una organización o fabricante, no una ley física. La National Coffee Association, la Specialty Coffee Association y cada fabricante de cafeteras publican su propio rango recomendado, y esos rangos se solapan pero rara vez coinciden exactamente. Trata cada número publicado como un punto de partida para ajustar, no como un objetivo fijo.',
+  },
+  {
+    q: '¿Qué pasa si me equivoco mucho con el ratio?',
+    a: 'Poco café para el agua da una taza floja y aguada, con poco sabor, aunque la extracción en sí sea correcta. Demasiado café da una taza demasiado fuerte, a menudo turbia, que puede saber amarga incluso con una extracción correcta, simplemente porque hay más de todo disuelto en el agua. Ninguno de los dos casos es peligroso ni supone más desperdicio que el café extra usado; es un ajuste rápido para la próxima preparación.',
+  },
+  {
+    q: '¿Existe una fórmula para el ratio café-agua?',
+    a: 'El peso del agua dividido entre el peso del café da el ratio: 320 g de agua con 20 g de café es 320 ÷ 20 = 16, o 1:16. Al revés, partiendo de un ratio objetivo, peso del agua = peso del café × el número del ratio, así que 20 g de café a un ratio 1:16 necesitan 20 × 16 = 320 g de agua.',
+  },
+  {
+    q: '¿Cuánta agua necesito para 20 gramos de café?',
+    a: 'Depende del ratio con el que estés preparando, ya que no hay una única respuesta fija: a 1:16 (un punto de partida habitual para vertido) son 320 g de agua; a 1:2 (un ratio de espresso típico) son 40 g de líquido de salida. La calculadora de ratio enlazada arriba escala esto a cualquier cantidad de café y método de preparación.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Fundamentos de preparación"
+  author="anya"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Ratio café-agua', path: '/es/guias/ratio-cafe-agua/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta de una báscula de cocina con un filtro y una taza, representando el ratio café-agua" />
+
+  <p>
+    Un ratio de café como 1:16 significa una parte de café por dieciséis partes de agua, por peso. Prepara 20 gramos
+    de café con 320 gramos de agua y habrás usado un ratio 1:16. Como un mililitro de agua pesa un gramo, 320 g de
+    agua son también 320 ml. En unidades estadounidenses, esa receta es aproximadamente 0,7 oz de café por 10,8 fl oz
+    de agua.
+  </p>
+
+  <div class="summary">
+    <p>
+      La mayoría del café de filtro está entre 1:15 y 1:17. Los números más bajos son más fuertes. Si quieres una
+      receta de partida, usa 1:16 y ajusta a tu gusto. Usa la <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de ratio</a>{' '}
+      para escalarlo a cualquier cantidad.
+    </p>
+  </div>
+
+  <h2>De dónde vienen los números estándar</h2>
+  <p>
+    Dos referencias muy citadas están a pocos puntos porcentuales de distancia. La{' '}
+    <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a> en EE. UU. llama a 1 o 2 cucharadas
+    soperas rasas de café molido por cada 6 fl oz de agua su "ratio de oro". El estándar de preparación de la{' '}
+    <a href={SOURCES.sca.url} rel="noopener">Specialty Coffee Association</a> es de 55 gramos de café por litro de
+    agua, lo que equivale aproximadamente a 1:18.
+  </p>
+  <p>
+    El rango en cucharadas de la NCA es amplio a propósito. Una cucharada sopera rasa de café molido pesa
+    aproximadamente entre 5 y 7 gramos, según la molienda y el tueste, así que "1 a 2 cucharadas por 6 oz" cubre desde
+    aproximadamente 1:35 hasta 1:13. Ese es el principal argumento a favor de pesar: una báscula elimina la
+    incertidumbre que introduce medir por volumen.
+  </p>
+
+  <h2>Ratios típicos por método</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Método</th><th scope="col">Rango típico</th><th scope="col">Un buen primer intento</th></tr></thead>
+      <tbody>
+        {BREW_METHODS.map((m) => (
+          <tr><th scope="row">{t(m.id, 'name', m.name)}</th><td>1:{m.ratio.min} a 1:{m.ratio.max}</td><td>1:{m.ratio.default}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted" style="padding:0 0.9rem">Los ratios de espresso comparan café con espresso líquido de salida. Las cifras de cold brew son para el concentrado, diluido antes de beber.</p>
+  </div>
+
+  <h2>Método por método</h2>
+  <p>
+    La tabla anterior te da un número de partida. Cada método tiene también sus propias particularidades que cambian
+    cómo debes leer ese número, y por qué los rangos publicados discrepan tanto.
+  </p>
+  {BREW_METHODS.map((m) => (
+    <>
+      <h3>{t(m.id, 'name', m.name)} (1:{m.ratio.default}, normalmente 1:{m.ratio.min} a 1:{m.ratio.max})</h3>
+      <p>
+        {t(m.id, 'note', m.note)} {m.tempF && <>El agua va de {m.tempF.min}–{m.tempF.max}°F, y la preparación en sí tarda unos {m.time}.</>}
+        {!m.tempF && <>El tiempo de preparación es {m.time}, sin calor de por medio.</>}
+      </p>
+    </>
+  ))}
+
+  <h2>Por qué los fabricantes no se ponen de acuerdo en un solo número</h2>
+  <p>
+    Busca "ratio de prensa francesa" y encontrarás recomendaciones desde 1:12 hasta 1:18 de distintos fabricantes y
+    publicaciones, todas para el mismo aparato. Esa dispersión es real y no indica que alguien esté equivocado: un
+    ratio recomendado es una decisión de sabor tomada por quien escribió la receta, calibrada al tueste, la molienda y
+    el público que tenía en mente, no una constante física fija. Los rangos de la tabla anterior son amplios
+    precisamente por esto. Cubren dónde acaba la mayoría de la gente, no un único valor correcto. Empieza por la cifra
+    del "primer intento" y luego mueve el ratio hacia tu propia preferencia en lugar de perseguir el número de una
+    fuente concreta.
+  </p>
+
+  <h2>El ratio controla la fuerza, la molienda controla la extracción</h2>
+  <p>
+    Estos dos conceptos se confunden fácilmente. La fuerza es cuán concentrada está la taza: cuánto café hay disuelto
+    en ella. El ratio fija eso directamente. La extracción es cuánto material soluble del café sacaste de los posos, y
+    determina el sabor. El café subextraído sabe ácido y aguado; el sobreextraído sabe amargo y seco.
+  </p>
+  <p>
+    Así que si una taza sabe demasiado floja pero por lo demás agradable, baja el ratio (usa más café). Si sabe ácida
+    o amarga, deja el ratio como está y cambia la molienda. Cambiar ambas cosas a la vez dificulta saber qué cambio
+    ayudó.
+  </p>
+
+  <h2>Los métodos de inmersión pierden algo de agua</h2>
+  <p>
+    En una prensa francesa o un vertido, los posos usados retienen algo de agua, aproximadamente el doble de su peso
+    en seco. Una prensa francesa hecha con 30 g de café y 450 g de agua te da más cerca de 390 g en la taza. La
+    calculadora muestra esta cifra "en tu taza" para que puedas ajustar la preparación a tu taza, no a la tetera.
+  </p>
+
+  <h2>Convertir una receta que encontraste en internet</h2>
+  <ul>
+    <li>¿Receta en gramos? Divide el agua entre el café. 15 g y 250 g es 1:16,7.</li>
+    <li>¿Receta en tazas de una cafetera de goteo? La mayoría de las "tazas" de las máquinas son de 5 a 6 fl oz, no 8. Revisa las marcas de la jarra antes de escalar.</li>
+    <li>¿Receta en cucharadas medidoras? Una cucharada medidora de café estándar equivale a 2 cucharadas soperas, es decir, entre 10 y 14 g aproximadamente. Pesa una vez una cucharada de tu propio café para saberlo con seguridad.</li>
+  </ul>
+  <p>
+    A continuación, ajusta la molienda a tu método en la <a href="/grind-size-chart/">tabla de tamaño de molienda (en inglés)</a>.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+</Article>

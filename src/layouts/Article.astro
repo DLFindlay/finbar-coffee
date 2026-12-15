@@ -6,6 +6,8 @@ import AdSlot from '../components/AdSlot.astro';
 import { AUTHORS, DEFAULT_AUTHOR } from '../lib/authors';
 import { PAGE_BY_PATH, ogSlug, authorPath } from '../lib/pages';
 import { articleSchema } from '../lib/schema';
+import { enPathFor, LOCALE_META, type Locale } from '../lib/i18n';
+import { CHROME_STRINGS } from '../lib/i18n-strings';
 
 interface Props {
   title: string;
@@ -20,35 +22,43 @@ interface Props {
   /** Optional extra JSON-LD (FAQPage, HowTo...). */
   schema?: Record<string, unknown>[];
   wide?: boolean;
+  /** Set only on a translated guide (src/pages/{es,de,fr}/...). Unset renders exactly as before. */
+  locale?: Locale;
+  breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, seoTitle, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false } = Astro.props;
+const { title, seoTitle, description, updated, author: authorId, eyebrow = 'Guide', schema = [], wide = false, locale, breadcrumbs } = Astro.props;
 const path = Astro.url.pathname;
 const meta = PAGE_BY_PATH[path];
+const chrome = CHROME_STRINGS[locale ?? 'en'];
 const published = Astro.props.published ?? meta?.published ?? '2026-12-07';
 const author = (authorId && AUTHORS[authorId]) || DEFAULT_AUTHOR;
 const modified = [updated, meta?.modified, published].filter((d): d is string => Boolean(d)).sort().at(-1)!;
+const dateLocale = locale ? LOCALE_META[locale].dateLocale : 'en-US';
 const fmt = (d: string) =>
-  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-// Ad slots only on guides: never on tool pages, whose calculators must not sit beside an ad.
+  new Date(`${d}T12:00:00Z`).toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' });
+// Ad slots only on guides: never on tool pages, whose calculators must not sit beside an ad. Translated
+// pages aren't in the registry yet, so they get no ad slots either — consistent with "no meta" = no ads.
 const ads = meta?.section === 'guide';
 const rail = ads && !wide;
-const image = new URL(`/og/${ogSlug(path)}.png`, Astro.site).href;
+// A translated page has no /og/ render of its own yet; reuse its English sibling's OG image.
+const ogSourcePath = meta ? path : enPathFor(path) ?? path;
+const image = new URL(`/og/${ogSlug(ogSourcePath)}.png`, Astro.site).href;
 const article = articleSchema({ path, title, description, published, modified, author, image, section: eyebrow });
 ---
-<Base title={title} seoTitle={seoTitle} description={description} schema={[article, ...schema]} ogType="article">
+<Base title={title} seoTitle={seoTitle} description={description} schema={[article, ...schema]} ogType="article" locale={locale} breadcrumbs={breadcrumbs}>
   <article class:list={['wrap', 'article', { 'article--wide': wide, 'article--rail': rail }]}>
     <header class="article__head">
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="byline">
-        By <a href={authorPath(author.id)}>{author.name}</a>, {author.role.toLowerCase()} ·
+        {chrome.byline.by} <a href={authorPath(author.id)}>{author.name}</a>{!locale && <>, {author.role.toLowerCase()}</>} ·
         {modified !== published ? (
-          <>Updated <time datetime={modified}>{fmt(modified)}</time></>
+          <>{chrome.byline.updated} <time datetime={modified}>{fmt(modified)}</time></>
         ) : (
-          <>Published <time datetime={published}>{fmt(published)}</time></>
+          <>{chrome.byline.published} <time datetime={published}>{fmt(published)}</time></>
         )}
-        · <a href="/how-we-test/">How we test</a>
+        · <a href="/how-we-test/">{chrome.byline.howWeTest}</a>
       </p>
     </header>
     <div class="article__body">
@@ -61,13 +71,13 @@ const article = articleSchema({ path, title, description, published, modified, a
     )}
     {ads && <AdSlot id="guide-end" class="article__ad" />}
     <div class="article__foot">
-      <PageFeedback />
+      <PageFeedback locale={locale} />
       <RelatedLinks path={path} />
     </div>
     <footer class="article__foot note">
-      Links to retailers may be affiliate links. They never change what we recommend.
-      <a href="/affiliate-disclosure/">Affiliate disclosure</a> · Found a mistake?
-      <a href="/submit/">Send a correction</a>.
+      {chrome.articleFooter.affiliateNote}
+      <a href="/affiliate-disclosure/">{chrome.articleFooter.affiliateDisclosureLink}</a> · {chrome.articleFooter.foundMistake}
+      <a href="/submit/">{chrome.articleFooter.sendCorrection}</a>.
     </footer>
   </article>
 </Base>

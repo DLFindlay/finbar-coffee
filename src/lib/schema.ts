@@ -172,7 +172,7 @@ export function howToSchema(o: { name: string; description: string; path: string
  * fabricate ratings we haven't earned. Semrush's site audit flagged 75 "Software App" items as
  * invalid for exactly this missing field (2026-12-08) -- the fix is the honest type, not a rating.
  */
-export function webAppSchema(name: string, path: string, description: string, featureList: string[] = []) {
+export function webAppSchema(name: string, path: string, description: string, featureList: string[] = [], inLanguage = 'en-US') {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -181,7 +181,7 @@ export function webAppSchema(name: string, path: string, description: string, fe
     url: abs(path),
     description,
     isAccessibleForFree: true,
-    inLanguage: 'en-US',
+    inLanguage,
     ...(featureList.length ? { about: featureList.map((f) => ({ '@type': 'Thing', name: f })) } : {}),
     publisher: { '@id': ORG_ID },
   };

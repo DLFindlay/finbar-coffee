@@ -1,0 +1,133 @@
+---
+/**
+ * French translation of /coffee-ratio-calculator/ (docs/STRATEGY.md → "Full Language Variants
+ * (es/de/fr)"). See src/pages/es/calculadora-de-ratio-de-cafe.astro's header comment for the scope
+ * cuts (SaveSetup, EmailCapture, SupportLink, RelatedLinks omitted).
+ */
+import Base from '../../layouts/Base.astro';
+import RatioCalculator from '../../components/RatioCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/coffee-ratio-calculator-hero.jpg';
+import { BREW_METHODS, SOURCES } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema, howToSchema } from '../../lib/schema';
+
+const title = 'Calculateur de ratio café-eau';
+const description =
+  "Calculez combien de café et d'eau utiliser pour un filtre manuel, une cafetière à piston, un AeroPress, une cafetière moka ou un espresso. En onces, grammes ou ml.";
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.fr[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: "Quel est un bon ratio café-eau ?",
+    a: "Pour le filtre et le filtre manuel, entre 1:15 et 1:17 en poids est la fourchette courante : 1 gramme de café pour 15 à 17 grammes (ml) d'eau. La norme de préparation de la Specialty Coffee Association équivaut à environ 1:18. Les méthodes par immersion comme la cafetière à piston sont généralement un peu plus fortes, entre 1:12 et 1:15.",
+  },
+  {
+    q: "Combien de cuillères à soupe de café par tasse ?",
+    a: "La National Coffee Association américaine suggère 1 à 2 cuillères à soupe rases de café moulu pour 6 fl oz d'eau. Une cuillère à soupe rase de café moulu moyen pèse environ 5 grammes, mais cela varie selon la mouture et la torréfaction, c'est pourquoi ce calculateur travaille en poids et n'indique les cuillères qu'à titre d'estimation.",
+  },
+  {
+    q: "Pourquoi le calculateur affiche-t-il moins de café « dans votre tasse » que l'eau utilisée ?",
+    a: "Le marc retient de l'eau. Chaque gramme de café retient environ 2 grammes d'eau, donc 20 g de café préparés avec 320 ml d'eau donnent environ 280 ml à boire.",
+  },
+  {
+    q: "Le ratio de l'espresso est-il le même type de ratio ?",
+    a: "Non. Les ratios espresso comparent la dose de café sec au poids de l'espresso liquide obtenu (le rendement). Un ratio de 1:2 signifie 18 g de café versés et 36 g d'espresso obtenus, et non 36 g d'eau versée.",
+  },
+  {
+    q: "Le calculateur fonctionne-t-il hors ligne ?",
+    a: "Oui. Tous les calculs s'exécutent dans votre navigateur. Une fois la page chargée, elle continue de fonctionner hors ligne, et dès la première visite, elle s'ouvrira aussi hors ligne.",
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Calculateur de ratio', path: '/fr/calculateur-ratio-cafe-eau/' }]}
+  schema={[
+    webAppSchema('Calculateur de ratio Finbar Coffee', '/fr/calculateur-ratio-cafe-eau/', description, [
+      'Calcule le café, l\'eau ou le ratio',
+      'Réglages pour 7 méthodes de préparation',
+      'Unités en onces et en métrique',
+      'Température de l\'eau et temps de préparation par méthode',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+    howToSchema({
+      name: 'Comment calculer la quantité de café à utiliser',
+      description: "Utilisez un ratio café-eau pour calculer la dose de café pour n'importe quelle quantité d'eau.",
+      path: '/fr/calculateur-ratio-cafe-eau/',
+      totalTime: 'PT1M',
+      supply: ['Grains de café', 'Eau'],
+      tool: ['Balance de cuisine', 'Moulin à café à meules'],
+      steps: [
+        { name: 'Choisissez un ratio', text: 'Choisissez un ratio adapté à votre méthode, par exemple 1:16 pour un filtre manuel ou 1:15 pour une cafetière à piston.' },
+        { name: "Déterminez la quantité d'eau", text: "Mesurez l'eau avec laquelle vous allez préparer le café, en poids ou en volume (1 ml d'eau pèse environ 1 g)." },
+        { name: "Divisez l'eau par le ratio", text: 'Divisez la quantité d\'eau par le chiffre du ratio pour obtenir la dose de café : 320 g d\'eau ÷ 16 = 20 g de café.' },
+        { name: 'Ajustez selon votre goût', text: "Si la tasse a un goût faible, utilisez un ratio plus bas ; si elle est acide ou amère, changez plutôt la mouture." },
+      ],
+    }),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path="/fr/calculateur-ratio-cafe-eau/" locale="fr" />
+    <p class="lede">
+      Choisissez une méthode de préparation, puis modifiez n'importe quel chiffre : café, ratio ou eau. Les deux autres s'ajustent automatiquement.
+    </p>
+    <ArticleHero src={heroImage} alt="Illustration abstraite d'un cadran et d'une balance à curseur, représentant un calculateur de ratio de préparation" />
+
+    <RatioCalculator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> utilisez environ 1 gramme de café pour 16 grammes d'eau pour un filtre manuel
+          ou une cafetière filtre (0,7 oz de café pour 11 fl oz d'eau donne une grande tasse). Montez entre 1:12 et 1:15
+          pour une cafetière à piston, et utilisez 1:2 de café pour le liquide obtenu avec un espresso.
+        </p>
+      </div>
+
+      <h2>Ratios par méthode de préparation</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Méthode</th><th scope="col">Plage de ratio</th><th scope="col">Notre valeur par défaut</th><th scope="col">Dose typique</th></tr></thead>
+          <tbody>
+            {BREW_METHODS.map((m) => (
+              <tr>
+                <th scope="row">{methodName(m.id, m.name)}</th>
+                <td>1:{m.ratio.min}–1:{m.ratio.max}</td>
+                <td>1:{m.ratio.default}</td>
+                <td>{m.defaultDoseG} g ({(m.defaultDoseG / 28.3495).toFixed(2)} oz)</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Comment utiliser ces chiffres</h2>
+      <p>
+        Pesez le café et l'eau si vous le pouvez. Une balance de cuisine précise à 0,1 g près coûte moins cher qu'un
+        sachet de bons grains et élimine la principale source de variation d'une tasse à l'autre. Mesurer le café à la
+        cuillère peut s'écarter de 20 % ou plus, car une cuillère de grains torréfiés clair pèse plus lourd que la même
+        cuillère de grains torréfiés foncé.
+      </p>
+      <p>
+        Considérez le ratio comme votre réglage de force et la mouture comme votre réglage d'extraction. Si la tasse a
+        un goût faible et aqueux, utilisez un chiffre plus bas (1:15 au lieu de 1:17). Si elle est acide ou amère à une
+        force qui vous convient, ne touchez pas au ratio et changez plutôt la mouture.
+      </p>
+      <p>
+        La température de l'eau provient des recommandations de la <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a>,
+        soit 195–205°F (90–96°C) pour une préparation chaude. Les instructions pour l'AeroPress commencent plus bas, à 175°F (80°C).
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

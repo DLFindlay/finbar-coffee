@@ -1,0 +1,62 @@
+---
+/**
+ * Shown only on pages that have at least one translated sibling (see src/lib/i18n.ts's TRANSLATIONS).
+ * Lists English plus every locale that actually has this page translated — never a link to a locale
+ * that doesn't have this specific page yet, which would otherwise 404.
+ */
+import { LOCALE_META, type Locale } from '../lib/i18n';
+import { CHROME_STRINGS } from '../lib/i18n-strings';
+
+interface Props {
+  /** The English canonical path for this page, whatever locale is currently showing. */
+  enPath: string;
+  /** This page's own locale, or undefined for the English page itself. */
+  currentLocale?: Locale;
+  links: { locale: Locale; path: string }[];
+}
+const { enPath, currentLocale, links } = Astro.props;
+const label = CHROME_STRINGS[currentLocale ?? 'en'].languageSwitcher.label;
+---
+<div class="lang-switch">
+  <span class="lang-switch__label">{label}:</span>
+  <ul>
+    <li>
+      <a href={enPath} aria-current={currentLocale === undefined ? 'page' : undefined}>EN</a>
+    </li>
+    {links.map((l) => (
+      <li>
+        <a href={l.path} aria-current={currentLocale === l.locale ? 'page' : undefined}>
+          {LOCALE_META[l.locale].nativeLabel}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .lang-switch__label {
+    color: var(--muted);
+  }
+  .lang-switch ul {
+    display: flex;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lang-switch a {
+    color: var(--espresso);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .lang-switch a:hover,
+  .lang-switch a[aria-current='page'] {
+    border-bottom-color: var(--terracotta);
+  }
+</style>

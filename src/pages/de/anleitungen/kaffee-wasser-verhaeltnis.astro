@@ -1,0 +1,162 @@
+---
+/**
+ * German translation of /guides/coffee-to-water-ratio/ (docs/STRATEGY.md → "Full Language Variants
+ * (es/de/fr)"). See src/pages/es/guias/ratio-cafe-agua.astro's header comment for the cross-link
+ * honesty policy.
+ */
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+import ArticleHero from '../../../components/ArticleHero.astro';
+import heroImage from '../../../assets/stock/articles/coffee-to-water-ratio-hero.jpg';
+import { BREW_METHODS, SOURCES } from '../../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../../lib/i18n-brew-methods';
+import { faqSchema } from '../../../lib/schema';
+
+const title = 'Das Kaffee-Wasser-Verhältnis, erklärt';
+const description =
+  'Was „1:16" bedeutet, wie man Esslöffel in Gramm umrechnet, und warum das Verhältnis eine Stärkeeinstellung ist, kein Rezept, mit Aufschlüsselung nach Methode.';
+
+const t = (id: string, field: 'name' | 'grindLabel' | 'note', fallback: string) =>
+  (BREW_METHOD_I18N.de[id]?.[field] as string) ?? fallback;
+
+const faq = [
+  {
+    q: 'Ändert sich das Verhältnis, wenn ich eine dunkle statt einer hellen Röstung verwende?',
+    a: 'Das Zielverhältnis selbst nicht, aber dunkel geröstete Bohnen sind poröser und verlieren beim Rösten mehr Masse, sodass derselbe Löffel dunkler Röstung weniger wiegt als derselbe Löffel heller Röstung. Das Abwiegen von Kaffee und Wasser beseitigt diese Variable; wer nach Löffeln misst, sollte bei gleicher Löffelzahl mit einer dunklen Röstung einen schwächeren Geschmack erwarten und mit ein bis zwei zusätzlichen Löffeln ausgleichen.',
+  },
+  {
+    q: 'Sollte ich für eine große Charge das gleiche Verhältnis verwenden wie für eine Tasse?',
+    a: 'Ja. Das Verhältnis ist ein Proportionswert und skaliert linear: ein 1:16-Handfilter für eine Tasse bleibt 1:16 für eine ganze Karaffe. Was sich bei größeren Chargen ändert, sind Brühzeit und Bewegung, deshalb liegt eine 4-Tassen-Filterkaffee-Charge in der Tabelle oben am oberen Ende des Verhältnisbereichs (1:17) statt am unteren Ende, das für einen einzelnen V60-Aufguss verwendet wird.',
+  },
+  {
+    q: 'Warum geben zwei seriöse Quellen unterschiedliche Verhältnisse für dieselbe Brühmethode an?',
+    a: 'Weil das „richtige" Verhältnis eine von einer Organisation oder einem Hersteller standardisierte Geschmackspräferenz ist, kein physikalisches Gesetz. Die National Coffee Association, die Specialty Coffee Association und einzelne Gerätehersteller veröffentlichen jeweils ihren eigenen empfohlenen Bereich, und diese Bereiche überschneiden sich, stimmen aber selten exakt überein. Behandle jede veröffentlichte Zahl als Ausgangspunkt zum Anpassen, nicht als festen Zielwert.',
+  },
+  {
+    q: 'Was passiert, wenn ich beim Verhältnis stark danebenliege?',
+    a: 'Zu wenig Kaffee auf das Wasser ergibt eine dünne, wässrige Tasse mit wenig Geschmack, selbst wenn die Extraktion selbst stimmt. Zu viel Kaffee ergibt eine übermäßig starke, oft trübe Tasse, die selbst bei korrekter Extraktion bitter schmecken kann, einfach weil insgesamt mehr im Wasser gelöst ist. Keines von beidem ist gefährlich oder verschwenderisch, abgesehen vom zusätzlich verwendeten Kaffee, es lässt sich beim nächsten Aufguss schnell korrigieren.',
+  },
+  {
+    q: 'Gibt es eine Formel für das Kaffee-Wasser-Verhältnis?',
+    a: 'Das Wassergewicht geteilt durch das Kaffeegewicht ergibt das Verhältnis: 320 g Wasser mit 20 g Kaffee sind 320 ÷ 20 = 16, also 1:16. Umgekehrt, ausgehend von einem Zielverhältnis: Wassergewicht = Kaffeegewicht × die Verhältniszahl, also brauchen 20 g Kaffee bei einem Verhältnis von 1:16 20 × 16 = 320 g Wasser.',
+  },
+  {
+    q: 'Wie viel Wasser brauche ich für 20 Gramm Kaffee?',
+    a: 'Das hängt vom Verhältnis ab, mit dem du brühst, da es keine einzige feste Antwort gibt: bei 1:16 (ein üblicher Ausgangspunkt für Handfilter) sind das 320 g Wasser; bei 1:2 (ein typisches Espresso-Verhältnis) sind es 40 g Flüssigkeit als Ausgabe. Der oben verlinkte Verhältnisrechner skaliert das auf jede Kaffeemenge und Brühmethode.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Brühgrundlagen"
+  author="anya"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kaffee-Wasser-Verhältnis', path: '/de/anleitungen/kaffee-wasser-verhaeltnis/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Küchenwaage mit einem Handfilter und einer Tasse, die das Kaffee-Wasser-Verhältnis darstellt" />
+
+  <p>
+    Ein Kaffeeverhältnis wie 1:16 bedeutet ein Teil Kaffee auf sechzehn Teile Wasser, nach Gewicht. Brühe 20 Gramm
+    Kaffee mit 320 Gramm Wasser, und du hast ein Verhältnis von 1:16 verwendet. Da ein Milliliter Wasser ein Gramm
+    wiegt, sind 320 g Wasser auch 320 ml. In US-Einheiten sind das etwa 0,7 oz Kaffee auf 10,8 fl oz Wasser.
+  </p>
+
+  <div class="summary">
+    <p>
+      Die meisten Filterkaffees liegen zwischen 1:15 und 1:17. Niedrigere Zahlen sind stärker. Wenn du ein Rezept zum
+      Starten willst, nimm 1:16 und passe nach Geschmack an. Nutze den{' '}
+      <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Verhältnisrechner</a>, um es auf jede Menge zu skalieren.
+    </p>
+  </div>
+
+  <h2>Woher die Standardzahlen stammen</h2>
+  <p>
+    Zwei vielzitierte Referenzwerte liegen wenige Prozent auseinander. Die{' '}
+    <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a> in den USA nennt 1 bis 2 gestrichene
+    Esslöffel gemahlenen Kaffee auf 6 fl oz Wasser ihr „goldenes Verhältnis". Der Brühstandard der{' '}
+    <a href={SOURCES.sca.url} rel="noopener">Specialty Coffee Association</a> liegt bei 55 Gramm Kaffee pro Liter
+    Wasser, was etwa 1:18 entspricht.
+  </p>
+  <p>
+    Der Esslöffel-Bereich der NCA ist absichtlich weit gefasst. Ein gestrichener Esslöffel gemahlener Kaffee wiegt je
+    nach Mahlgrad und Röstung etwa 5 bis 7 Gramm, sodass „1 bis 2 Esslöffel auf 6 oz" alles von etwa 1:35 bis etwa
+    1:13 abdeckt. Das ist das Hauptargument fürs Abwiegen: Eine Waage beseitigt die Unsicherheit, die beim
+    Volumenmessen entsteht.
+  </p>
+
+  <h2>Typische Verhältnisse nach Methode</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <thead><tr><th scope="col">Methode</th><th scope="col">Typischer Bereich</th><th scope="col">Guter erster Versuch</th></tr></thead>
+      <tbody>
+        {BREW_METHODS.map((m) => (
+          <tr><th scope="row">{t(m.id, 'name', m.name)}</th><td>1:{m.ratio.min} bis 1:{m.ratio.max}</td><td>1:{m.ratio.default}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted" style="padding:0 0.9rem">Espresso-Verhältnisse vergleichen Kaffee mit ausgegebenem flüssigem Espresso. Cold-Brew-Werte gelten für das Konzentrat, vor dem Trinken verdünnt.</p>
+  </div>
+
+  <h2>Methode für Methode</h2>
+  <p>
+    Die Tabelle oben gibt dir eine Zahl zum Starten. Jede Methode hat auch ihre eigenen Besonderheiten, die
+    beeinflussen, wie du diese Zahl lesen solltest, und warum veröffentlichte Bereiche so stark auseinandergehen.
+  </p>
+  {BREW_METHODS.map((m) => (
+    <>
+      <h3>{t(m.id, 'name', m.name)} (1:{m.ratio.default}, meist 1:{m.ratio.min} bis 1:{m.ratio.max})</h3>
+      <p>
+        {t(m.id, 'note', m.note)} {m.tempF && <>Das Wasser liegt bei {m.tempF.min}–{m.tempF.max}°F, und der Brühvorgang selbst dauert etwa {m.time}.</>}
+        {!m.tempF && <>Die Brühzeit beträgt {m.time}, ohne Hitze im Spiel.</>}
+      </p>
+    </>
+  ))}
+
+  <h2>Warum sich Hersteller nicht auf eine Zahl einigen</h2>
+  <p>
+    Suche nach „French-Press-Verhältnis" und du findest Empfehlungen von 1:12 bis 1:18 von verschiedenen
+    Geräteherstellern und Publikationen, alle für dasselbe Gerät. Diese Streuung ist real und kein Zeichen dafür,
+    dass jemand falsch liegt: Ein empfohlenes Verhältnis ist eine Geschmacksentscheidung von demjenigen, der das
+    Rezept geschrieben hat, abgestimmt auf die Röstung, den Mahlgrad und das Publikum, das er im Kopf hatte, keine
+    feste physikalische Konstante. Die Bereiche in der Tabelle oben sind genau deshalb so breit gefasst. Sie decken
+    ab, worauf die meisten Menschen landen, nicht einen einzigen korrekten Wert. Starte bei der Zahl für den „ersten
+    Versuch" und bewege das Verhältnis dann in Richtung deiner eigenen Vorliebe, statt der Zahl einer bestimmten
+    Quelle hinterherzujagen.
+  </p>
+
+  <h2>Das Verhältnis steuert die Stärke, der Mahlgrad steuert die Extraktion</h2>
+  <p>
+    Diese beiden werden leicht verwechselt. Stärke ist, wie konzentriert die Tasse ist: wie viel Kaffee darin gelöst
+    ist. Das Verhältnis legt das direkt fest. Extraktion ist, wie viel lösliches Material du aus dem Kaffeesatz
+    herausgeholt hast, und sie prägt den Geschmack. Unterextrahierter Kaffee schmeckt sauer und dünn; überextrahierter
+    schmeckt bitter und trocken.
+  </p>
+  <p>
+    Schmeckt eine Tasse also zu schwach, aber ansonsten angenehm, senke das Verhältnis (mehr Kaffee verwenden).
+    Schmeckt sie sauer oder bitter, lass das Verhältnis unangetastet und ändere den Mahlgrad. Beides gleichzeitig zu
+    ändern macht es schwer zu erkennen, welche Änderung geholfen hat.
+  </p>
+
+  <h2>Immersionsmethoden verlieren etwas Wasser</h2>
+  <p>
+    In einer French Press oder beim Handfilter hält der verbrauchte Kaffeesatz etwas Wasser zurück, etwa das Doppelte
+    seines Trockengewichts. Eine French Press mit 30 g Kaffee und 450 g Wasser ergibt eher 390 g in der Tasse. Der
+    Rechner zeigt diese „in deiner Tasse"-Zahl an, damit du den Aufguss auf deine Tasse abstimmen kannst, nicht auf
+    den Wasserkocher.
+  </p>
+
+  <h2>Ein online gefundenes Rezept umrechnen</h2>
+  <ul>
+    <li>Rezept in Gramm? Wasser durch Kaffee teilen. 15 g und 250 g ergibt 1:16,7.</li>
+    <li>Rezept in Tassen bei einer Filterkaffeemaschine? Die meisten Maschinen-„Tassen" sind 5 bis 6 fl oz, nicht 8. Vor dem Skalieren die Markierungen der Karaffe prüfen.</li>
+    <li>Rezept in Löffeln? Ein Standard-Kaffeelöffel entspricht 2 Esslöffeln, also etwa 10 bis 14 g. Wiege einmal einen Löffel deines eigenen Kaffees ab, um es genau zu wissen.</li>
+  </ul>
+  <p>
+    Passe als Nächstes den Mahlgrad zu deiner Methode mit der <a href="/grind-size-chart/">Mahlgrad-Tabelle (auf Englisch)</a> an.
+  </p>
+
+  <Faq items={faq} heading="Häufig gestellte Fragen" />
+</Article>

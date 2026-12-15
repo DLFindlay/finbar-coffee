@@ -1,11 +1,18 @@
 ---
 /** "Was this useful?" — a one-tap engagement signal pushed to the dataLayer as `page_feedback`. */
+import type { Locale } from '../lib/i18n';
+import { CHROME_STRINGS } from '../lib/i18n-strings';
+interface Props {
+  locale?: Locale;
+}
+const { locale } = Astro.props;
+const chrome = CHROME_STRINGS[locale ?? 'en'];
 ---
 <div class="feedback" data-feedback>
-  <span>Was this page useful?</span>
-  <button type="button" data-value="yes">Yes</button>
-  <button type="button" data-value="no">No</button>
-  <span class="thanks" hidden>Thanks. <a href="/submit/">Tell us what to improve</a>.</span>
+  <span>{chrome.feedback.question}</span>
+  <button type="button" data-value="yes">{chrome.feedback.yes}</button>
+  <button type="button" data-value="no">{chrome.feedback.no}</button>
+  <span class="thanks" hidden>{chrome.feedback.thanks} <a href="/submit/">{chrome.feedback.tellUsMore}</a>.</span>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-feedback]').forEach((box) => {

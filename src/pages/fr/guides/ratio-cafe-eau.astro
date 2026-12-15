@@ -1,0 +1,162 @@
+---
+/**
+ * French translation of /guides/coffee-to-water-ratio/ (docs/STRATEGY.md → "Full Language Variants
+ * (es/de/fr)"). See src/pages/es/guias/ratio-cafe-agua.astro's header comment for the cross-link
+ * honesty policy.
+ */
+import Article from '../../../layouts/Article.astro';
+import Faq from '../../../components/Faq.astro';
+import ArticleHero from '../../../components/ArticleHero.astro';
+import heroImage from '../../../assets/stock/articles/coffee-to-water-ratio-hero.jpg';
+import { BREW_METHODS, SOURCES } from '../../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../../lib/i18n-brew-methods';
+import { faqSchema } from '../../../lib/schema';
+
+const title = 'Le ratio café-eau, expliqué';
+const description =
+  'Ce que signifie « 1:16 », comment convertir des cuillères à soupe en grammes, et pourquoi le ratio est un réglage de force, pas une recette, avec le détail par méthode.';
+
+const t = (id: string, field: 'name' | 'grindLabel' | 'note', fallback: string) =>
+  (BREW_METHOD_I18N.fr[id]?.[field] as string) ?? fallback;
+
+const faq = [
+  {
+    q: "Le ratio change-t-il si j'utilise une torréfaction foncée plutôt que claire ?",
+    a: "Pas le ratio cible lui-même, mais les grains torréfiés foncé sont plus poreux et perdent plus de masse à la torréfaction, donc la même cuillère de torréfaction foncée pèse moins que la même cuillère de torréfaction claire. Peser le café et l'eau élimine cette variable ; si vous mesurez à la cuillère, attendez-vous à ce qu'une torréfaction foncée donne un goût plus faible au même nombre de cuillères, et compensez avec une ou deux cuillères supplémentaires.",
+  },
+  {
+    q: "Dois-je utiliser le même ratio pour un grand lot que pour une seule tasse ?",
+    a: "Oui. Le ratio est une proportion, donc il s'adapte de façon linéaire : un filtre manuel à 1:16 pour une tasse reste 1:16 pour une carafe entière. Ce qui change avec de plus grands volumes, c'est le temps de préparation et l'agitation, c'est pourquoi un lot de 4 tasses en cafetière filtre dans le tableau ci-dessus se situe vers le haut de la fourchette de ratio (1:17) plutôt que vers le bas utilisé pour un seul versement en V60.",
+  },
+  {
+    q: "Pourquoi deux sources fiables donnent-elles des ratios différents pour la même méthode ?",
+    a: "Parce que le « bon » ratio est une préférence de goût normalisée par une organisation ou un fabricant, pas une loi physique. La National Coffee Association, la Specialty Coffee Association et chaque fabricant de cafetières publient leur propre fourchette recommandée, et ces fourchettes se chevauchent mais coïncident rarement exactement. Traitez chaque chiffre publié comme un point de départ à ajuster, pas comme une cible fixe.",
+  },
+  {
+    q: "Que se passe-t-il si je me trompe beaucoup sur le ratio ?",
+    a: "Trop peu de café pour l'eau donne une tasse fade et aqueuse, avec peu de saveur, même si l'extraction elle-même est correcte. Trop de café donne une tasse trop forte, souvent trouble, qui peut avoir un goût amer même avec une extraction correcte, simplement parce qu'il y a plus de tout dissous dans l'eau. Ni l'un ni l'autre n'est dangereux ou gaspilleur au-delà du café supplémentaire utilisé ; c'est une correction rapide à faire sur la préparation suivante.",
+  },
+  {
+    q: "Existe-t-il une formule pour le ratio café-eau ?",
+    a: "Le poids de l'eau divisé par le poids du café donne le ratio : 320 g d'eau avec 20 g de café, c'est 320 ÷ 20 = 16, soit 1:16. En partant d'un ratio cible, poids de l'eau = poids du café × le chiffre du ratio, donc 20 g de café à un ratio de 1:16 nécessitent 20 × 16 = 320 g d'eau.",
+  },
+  {
+    q: "De combien d'eau ai-je besoin pour 20 grammes de café ?",
+    a: "Cela dépend du ratio auquel vous préparez le café, car il n'y a pas de réponse fixe unique : à 1:16 (un point de départ courant pour le filtre manuel), c'est 320 g d'eau ; à 1:2 (un ratio espresso typique), c'est 40 g de liquide obtenu. Le calculateur de ratio lié ci-dessus adapte cela à n'importe quelle quantité de café et méthode de préparation.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Bases de la préparation"
+  author="anya"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Ratio café-eau', path: '/fr/guides/ratio-cafe-eau/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite d'une balance de cuisine avec un filtre et une tasse, représentant le ratio café-eau" />
+
+  <p>
+    Un ratio de café tel que 1:16 signifie une part de café pour seize parts d'eau, en poids. Préparez 20 grammes de
+    café avec 320 grammes d'eau et vous aurez utilisé un ratio de 1:16. Comme un millilitre d'eau pèse un gramme,
+    320 g d'eau font aussi 320 ml. En unités américaines, cette recette correspond à environ 0,7 oz de café pour
+    10,8 fl oz d'eau.
+  </p>
+
+  <div class="summary">
+    <p>
+      La plupart des cafés filtres se situent entre 1:15 et 1:17. Les chiffres plus bas donnent un café plus fort. Si
+      vous voulez une recette de départ, utilisez 1:16 et ajustez selon votre goût. Utilisez le{' '}
+      <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio</a> pour l'adapter à n'importe quelle quantité.
+    </p>
+  </div>
+
+  <h2>D'où viennent les chiffres standards</h2>
+  <p>
+    Deux références largement citées sont à quelques points de pourcentage l'une de l'autre. La{' '}
+    <a href={SOURCES.nca.url} rel="noopener">National Coffee Association</a> aux États-Unis appelle 1 à 2 cuillères à
+    soupe rases de café moulu pour 6 fl oz d'eau son « ratio d'or ». La norme de préparation de la{' '}
+    <a href={SOURCES.sca.url} rel="noopener">Specialty Coffee Association</a> est de 55 grammes de café par litre
+    d'eau, ce qui équivaut à environ 1:18.
+  </p>
+  <p>
+    La fourchette en cuillères de la NCA est volontairement large. Une cuillère à soupe rase de café moulu pèse
+    environ 5 à 7 grammes selon la mouture et la torréfaction, donc « 1 à 2 cuillères pour 6 oz » couvre tout, de
+    1:35 environ à 1:13 environ. C'est le principal argument en faveur de la pesée : une balance élimine
+    l'incertitude qu'introduit la mesure en volume.
+  </p>
+
+  <h2>Ratios typiques par méthode</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petit écran)">
+    <table>
+      <thead><tr><th scope="col">Méthode</th><th scope="col">Plage typique</th><th scope="col">Un bon premier essai</th></tr></thead>
+      <tbody>
+        {BREW_METHODS.map((m) => (
+          <tr><th scope="row">{t(m.id, 'name', m.name)}</th><td>1:{m.ratio.min} à 1:{m.ratio.max}</td><td>1:{m.ratio.default}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted" style="padding:0 0.9rem">Les ratios espresso comparent le café à l'espresso liquide obtenu. Les chiffres du cold brew concernent le concentré, dilué avant d'être bu.</p>
+  </div>
+
+  <h2>Méthode par méthode</h2>
+  <p>
+    Le tableau ci-dessus vous donne un chiffre de départ. Chaque méthode a aussi ses propres particularités qui
+    changent la façon de lire ce chiffre, et pourquoi les fourchettes publiées divergent autant.
+  </p>
+  {BREW_METHODS.map((m) => (
+    <>
+      <h3>{t(m.id, 'name', m.name)} (1:{m.ratio.default}, généralement 1:{m.ratio.min} à 1:{m.ratio.max})</h3>
+      <p>
+        {t(m.id, 'note', m.note)} {m.tempF && <>L'eau se situe entre {m.tempF.min}–{m.tempF.max}°F, et la préparation elle-même prend environ {m.time}.</>}
+        {!m.tempF && <>Le temps de préparation est de {m.time}, sans chaleur en jeu.</>}
+      </p>
+    </>
+  ))}
+
+  <h2>Pourquoi les fabricants ne s'accordent pas sur un seul chiffre</h2>
+  <p>
+    Cherchez « ratio cafetière à piston » et vous trouverez des recommandations allant de 1:12 à 1:18 selon les
+    fabricants et publications, toutes pour le même appareil. Cet écart est réel et ne signifie pas que quelqu'un se
+    trompe : un ratio recommandé est un choix de goût fait par celui qui a écrit la recette, calibré sur la
+    torréfaction, la mouture et le public visés, et non une constante physique fixe. Les fourchettes du tableau
+    ci-dessus sont larges précisément pour cette raison. Elles couvrent ce sur quoi la plupart des gens se retrouvent,
+    pas une valeur unique correcte. Partez du chiffre du « premier essai », puis ajustez le ratio selon votre propre
+    préférence plutôt que de poursuivre le chiffre d'une source en particulier.
+  </p>
+
+  <h2>Le ratio contrôle la force, la mouture contrôle l'extraction</h2>
+  <p>
+    Ces deux notions se confondent facilement. La force, c'est à quel point la tasse est concentrée : combien de café
+    y est dissous. Le ratio règle cela directement. L'extraction, c'est la quantité de matière soluble du café que
+    vous avez extraite de la mouture, et elle façonne la saveur. Un café sous-extrait a un goût acide et fade ; un
+    café sur-extrait a un goût amer et sec.
+  </p>
+  <p>
+    Donc si une tasse a un goût trop faible mais par ailleurs agréable, baissez le ratio (utilisez plus de café). Si
+    elle est acide ou amère, laissez le ratio tel quel et changez la mouture. Changer les deux à la fois rend difficile
+    de savoir quel changement a aidé.
+  </p>
+
+  <h2>Les méthodes par immersion perdent un peu d'eau</h2>
+  <p>
+    Dans une cafetière à piston ou un filtre manuel, le marc usagé retient un peu d'eau, environ le double de son
+    poids sec. Une cafetière à piston préparée avec 30 g de café et 450 g d'eau donne plutôt 390 g dans la tasse. Le
+    calculateur affiche ce chiffre « dans votre tasse » pour que vous puissiez adapter la préparation à votre tasse,
+    et non à la bouilloire.
+  </p>
+
+  <h2>Convertir une recette trouvée en ligne</h2>
+  <ul>
+    <li>Recette en grammes ? Divisez l'eau par le café. 15 g et 250 g donnent 1:16,7.</li>
+    <li>Recette en tasses sur une cafetière filtre automatique ? La plupart des « tasses » des machines font 5 à 6 fl oz, pas 8. Vérifiez les graduations de la carafe avant d'adapter les quantités.</li>
+    <li>Recette en cuillères doseuses ? Une cuillère doseuse standard correspond à 2 cuillères à soupe, soit environ 10 à 14 g. Pesez une fois une cuillère de votre propre café pour le savoir avec certitude.</li>
+  </ul>
+  <p>
+    Ensuite, adaptez la mouture à votre méthode avec le <a href="/grind-size-chart/">tableau des tailles de mouture (en anglais)</a>.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+</Article>

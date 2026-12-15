@@ -1,0 +1,93 @@
+---
+/**
+ * French homepage — the first page of the fr/ language variant (docs/STRATEGY.md → "Full Language
+ * Variants (es/de/fr)"). See src/pages/es/index.astro's header comment for why this links only to
+ * what's actually translated rather than a full English card grid.
+ */
+import Base from '../../layouts/Base.astro';
+import StockImage from '../../components/StockImage.astro';
+
+const title = "Réglez votre moulin et votre ratio, puis place à votre café";
+const description =
+  "Calculateur de ratio café-eau et guides de préparation, avec des données datées et vérifiées. Comparez les moulins et trouvez la bonne mouture pour votre méthode.";
+---
+<Base
+  title={title}
+  seoTitle="Calculateur de ratio café, comparatif de moulins et tableau de mouture"
+  description={description}
+  locale="fr"
+  breadcrumbs={[]}
+>
+  <section class="hero">
+    <div class="wrap hero--photo">
+      <div>
+        <p class="eyebrow">Outils café, vérifiés et datés</p>
+        <h1>Réglez votre moulin et votre ratio, puis place à votre café</h1>
+        <p class="lede">
+          Trouvez la quantité exacte de café à utiliser et la mouture adaptée à votre méthode de préparation. Chaque
+          chiffre porte la date de sa dernière vérification.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="/fr/calculateur-ratio-cafe-eau/">Calculateur de ratio</a>
+          <a class="btn" href="/fr/guides/ratio-cafe-eau/">Guide du ratio café-eau</a>
+        </div>
+      </div>
+      <StockImage photo="home/pour-over-hero" alt="Café versé sur un filtre, avec une balance de cuisine à côté" priority sizes="(min-width: 64rem) 30rem, 100vw" class="hero__photo" />
+    </div>
+  </section>
+
+  <section class="wrap note">
+    <p>
+      Voici la version française de Finbar Coffee, encore en construction. Pour l'instant, seules ces pages sont
+      traduites ; le reste des <a href="/tools/">outils</a> et des <a href="/guides/">guides</a> reste en anglais le
+      temps que nous poursuivions la traduction.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    margin-top: -2.5rem;
+    padding-block: 4rem 3rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgb(181 84 45 / 0.12), transparent 40%),
+      var(--oat);
+  }
+  .hero h1 {
+    max-width: 18em;
+  }
+  .hero--photo {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .hero--photo {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hero :global(.hero__photo) {
+    margin: 0;
+  }
+  .hero :global(.hero__photo img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 32rem;
+  }
+  @media (max-width: 63.99rem) {
+    .hero :global(.hero__photo img) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .hero__cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .note {
+    margin-block: 2.5rem;
+    color: var(--muted);
+    max-width: var(--prose);
+  }
+</style>
