@@ -4402,3 +4402,40 @@ that rule), `astro check` (0 errors/warnings/hints), `check-mobile` (417 pages f
 `check-creatives` all clean.
 
 Committed and pushed; Netlify deploy to be verified via `netlify-open-deployments` after push.
+
+## 2026-12-15: Post-launch traffic sweep — sitemap/robots audit, GSC + Bing resubmission, Core Web Vitals check
+
+Following the es/de/fr launch above, David asked to "ensure all is perfect and optimal for traffic,
+resubmit sitemaps, update robots.txt plus and more." Findings and actions:
+
+**robots.txt / sitemap code audit — no changes needed.** `src/pages/robots.txt.ts` is domain-wide and
+already correct (two-tier AI-crawler policy, per-bot blocks, correct `Sitemap:` line) with no
+locale-specific logic required. `astro.config.mjs`'s sitemap `filter` uses `isLive()` from
+`src/lib/pages.ts`, which returns `true` for any path with no registry entry — so the 9 new
+unregistered locale pages were already included with no code change. Verified locally (`npm run
+build` → `dist/sitemap-0.xml` contains all 9 URLs) and confirmed live (`WebFetch` of
+`finbarcoffee.com/sitemap-index.xml` and `sitemap-0.xml` show all 9 pages on the correct domain;
+live `robots.txt` serves the correct policy).
+
+**Google Search Console** (property: `https://finbarcoffee.com/`, URL-prefix): resubmitted
+`sitemap-index.xml` (confirmed "Sitemap submitted successfully"). Used URL Inspection → Request
+Indexing for the 3 new locale homepages (`/es/`, `/de/`, `/fr/` — prioritised as the highest-value
+pages given GSC's limited daily indexing-request quota); all 3 returned "Indexing requested — added
+to a priority crawl queue."
+
+**Bing Webmaster Tools** (`finbarcoffee.com/`): resubmitted `sitemap-index.xml` (success, status
+"Processing"). Used the URL Submission panel (not the IndexNow nav tab, which is marketing copy
+only — see the documented 2026-12-13 workaround) to submit all 9 new locale URLs directly — Bing's
+100/day quota comfortably covers the full set, so no need to pick only homepages there. Confirmed:
+"Success: 9 URLs submitted Successfully."
+
+**Core Web Vitals / PageSpeed Insights** (mobile, homepage): checked via Chrome rather than Semrush
+(no Semrush budget yet, per the 2026-12-15 decision above — this sweep used only free tooling).
+Perfect scores across the board: Performance 100, Accessibility 100, Best Practices 100, SEO 100,
+and Lighthouse's "Agentic Browsing" check 3/3. Field/lab metrics: FCP 0.9s, LCP 0.9s, TBT 0ms, CLS
+0, Speed Index 1.5s — all comfortably in the "good" band with wide margin. No performance
+regression from the i18n launch; the language switcher renders correctly in the homepage screenshot
+captured by the tool.
+
+No code changes were needed this pass — this was a verification-and-resubmission sweep, not a
+fix pass. Everything checked came back clean.
