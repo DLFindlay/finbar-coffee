@@ -4847,10 +4847,45 @@ programmatic-pages effort (translating `/grinders/` itself and its ~204 per-grin
 grinder×brew-method pages) rather than a standalone batch, since the component and the page it
 lives on would otherwise need translating twice.
 
+**Batch 15 (shipped, commit `ac39d4c`):** Translated `/how-we-test/` to es/de/fr. First batch since
+the early ratio-calculator/guide pages with no Svelte component involved — this page is static
+editorial content, so the "components localized" running total doesn't move.
+
+**New pattern: a layout gap, same class as batch 10's `FloatingCta` fix.** `how-we-test.astro` uses
+the `Page` layout (`src/layouts/Page.astro`), not `Base`/`Article` directly — and `Page.astro` had
+**no `locale`/`breadcrumbs` passthrough at all**: it accepted neither prop and didn't forward them
+to the underlying `Base`, so a translated page built on it would have rendered with `<html lang="en">`,
+no hreflang tags, no language switcher and English breadcrumbs, with no build error to catch it (the
+same silent-failure shape as the missing `client:load` in batch 12 and the missing prop-forwarding in
+batch 10 — a correctly-written translated page that is wrong in ways only a locale-aware check or a
+live look would show). Fixed by adding `locale?: Locale` and `breadcrumbs?: {...}[]` to `Page.astro`'s
+`Props` and forwarding both to `Base`. This is a one-time fix to the layout itself, not something
+future `Page`-based translations need to repeat — but it's the second layout-level gap found this way
+(after `FloatingCta`), so worth treating as its own checklist item: **when a batch's page uses a
+layout or wrapper component for the first time in this rollout, grep that layout's own `Props` for
+`locale`/`breadcrumbs` before assuming it threads through — a layout that works fine in English can
+still be missing the one or two props a translation needs.**
+
+Also updated the "(en inglés)"/"(auf Englisch)"/"(en anglais)" cross-links to `/how-we-test/` in the
+four already-shipped translated pages that reference it (es/de/fr `grind-size-chart` and
+`coffee-gift-finder`) to point at the newly-translated how-we-test page in the same language instead
+of falling back to English, including the `#microns` anchor link — same pattern as batch 14's
+gift-finder cross-link, and the second time in this rollout a batch has gone back to update an
+earlier batch's cross-link once its target became available, rather than only adding new
+forward-links in the current batch's own new pages.
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (unchanged by this
+batch); 15 of 97 remaining hand-authored English pages translated (adds how-we-test to the batch 1–14
+list). Next candidates for a page-only batch (no component, same shape as this one): other static
+guides repeatedly referenced as "(en inglés)" cross-links from already-translated tool pages —
+`dial-in-espresso`, `coffee-extraction-terms`, `/grinders/` itself (the big one, gated behind Phase 2)
+— translating these pays down the "(en inglés)" labels across multiple already-shipped pages at once,
+same as this batch did for how-we-test.
+
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, and batch 14: still `skipped` ("Skipped
-due to account credit usage exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, batch 14, and batch 15: still `skipped`
+("Skipped due to account credit usage exceeded") on all 5 most recent deploys every time.
