@@ -1,6 +1,31 @@
 ---
 /** SVG grind-size spectrum built from the brew-method reference values (no image files). */
 import { BREW_METHODS } from '../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
+import type { Locale } from '../lib/i18n';
+
+/** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+ * before this prop existed -- every method name below falls back to the original English name. */
+interface Props { locale?: Locale }
+const { locale }: Props = Astro.props;
+const methodName = (id: string, fallback: string) => (locale ? (BREW_METHOD_I18N[locale][id]?.name ?? fallback) : fallback);
+
+const SPECTRUM_STRINGS: Record<Locale, { title: string; caption: string }> = {
+  es: {
+    title: 'Tamaño de molienda aproximado por método de preparación',
+    caption: 'Tamaño de partícula aproximado en micras (µm). Fino a la izquierda, grueso a la derecha.',
+  },
+  de: {
+    title: 'Ungefährer Mahlgrad nach Zubereitungsmethode',
+    caption: 'Ungefähre Partikelgröße in Mikrometern (µm). Fein links, grob rechts.',
+  },
+  fr: {
+    title: 'Taille de mouture approximative par méthode de préparation',
+    caption: 'Taille de particule approximative en microns (µm). Fine à gauche, grossière à droite.',
+  },
+};
+const s = locale ? SPECTRUM_STRINGS[locale] : undefined;
+
 const MAX = 1500;
 const W = 720;
 const left = 190;
@@ -11,9 +36,9 @@ const ticks = [0, 250, 500, 750, 1000, 1250, 1500];
 ---
 <figure class="spectrum full">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="spectrum-title spectrum-desc">
-    <title id="spectrum-title">Approximate grind size by brew method</title>
+    <title id="spectrum-title">{s?.title ?? 'Approximate grind size by brew method'}</title>
     <desc id="spectrum-desc">
-      {BREW_METHODS.map((m) => `${m.name}: ${m.micron.min} to ${m.micron.max} microns`).join('; ')}.
+      {BREW_METHODS.map((m) => `${methodName(m.id, m.name)}: ${m.micron.min} to ${m.micron.max} microns`).join('; ')}.
     </desc>
     {ticks.map((t) => (
       <g>
@@ -23,13 +48,13 @@ const ticks = [0, 250, 500, 750, 1000, 1250, 1500];
     ))}
     {BREW_METHODS.map((m, i) => (
       <g>
-        <text x={left - 12} y={i * rowH + 27} text-anchor="end" font-size="13" fill="#2B1B14">{m.name.replace(/ \(.*\)/, '')}</text>
+        <text x={left - 12} y={i * rowH + 27} text-anchor="end" font-size="13" fill="#2B1B14">{methodName(m.id, m.name).replace(/ \(.*\)/, '')}</text>
         <rect x={x(m.micron.min)} y={i * rowH + 13} width={x(m.micron.max) - x(m.micron.min)} height="18" rx="9"
           fill={m.band === 'espresso' ? '#2B1B14' : m.band === 'filter' ? '#B5542D' : '#8F4021'} opacity={m.band === 'coarse' ? 0.75 : 1} />
       </g>
     ))}
   </svg>
-  <figcaption class="small muted">Approximate particle size in microns (µm). Fine on the left, coarse on the right.</figcaption>
+  <figcaption class="small muted">{s?.caption ?? 'Approximate particle size in microns (µm). Fine on the left, coarse on the right.'}</figcaption>
 </figure>
 
 <style>

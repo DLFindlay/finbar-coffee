@@ -2,8 +2,18 @@
   import type { Grinder, MicronRange } from '../lib/grinder-schema';
   import { BANDS, type Band } from '../lib/brew-methods';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { BAND_I18N } from '../lib/i18n-brew-methods';
+  import { GRIND_CONVERTER_STRINGS } from '../lib/i18n-strings';
 
-  let { grinders }: { grinders: Grinder[] } = $props();
+  /** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed -- every label below falls back to the original hardcoded English string. */
+  let { grinders, locale = undefined }: { grinders: Grinder[]; locale?: Locale } = $props();
+  const t = $derived(locale ? GRIND_CONVERTER_STRINGS[locale] : undefined);
+  function bandLabel(band: Band): string {
+    if (!locale) return BANDS[band].label;
+    return BAND_I18N[locale][band] ?? BANDS[band].label;
+  }
 
   const BAND_LIST = Object.keys(BANDS) as Band[];
   // svelte-ignore state_referenced_locally
@@ -35,6 +45,9 @@
     return g.model.toLowerCase().startsWith(g.brand.toLowerCase()) ? g.model : `${g.brand} ${g.model}`;
   }
   function where(pct: number) {
+    if (t) {
+      return pct < 20 ? t.whereFine : pct > 80 ? t.whereCoarse : pct < 40 ? t.whereFinerMid : pct > 60 ? t.whereCoarserMid : t.whereMid;
+    }
     return pct < 20 ? 'fine end' : pct > 80 ? 'coarse end' : pct < 40 ? 'finer side of middle' : pct > 60 ? 'coarser side of middle' : 'middle';
   }
 
@@ -44,34 +57,34 @@
 </script>
 
 {#if grinders.length === 0}
-  <div class="card"><p class="muted small">The grinder dataset is not loaded in this build, so the converter has nothing to compare yet.</p></div>
+  <div class="card"><p class="muted small">{t?.noDataset ?? 'The grinder dataset is not loaded in this build, so the converter has nothing to compare yet.'}</p></div>
 {:else}
   <div class="conv card">
     <div class="conv__inputs">
       <label>
-        <span>Your grinder</span>
+        <span>{t?.yourGrinder ?? 'Your grinder'}</span>
         <select bind:value={fromId} onchange={log}>
           {#each grinders as g}<option value={g.id}>{name(g)}</option>{/each}
         </select>
       </label>
       <label>
-        <span>Range</span>
+        <span>{t?.range ?? 'Range'}</span>
         <select value={activeBand} onchange={(e) => { band = e.currentTarget.value as Band; log(); }}>
-          {#each bandsAvailable as b}<option value={b}>{BANDS[b].label}</option>{/each}
+          {#each bandsAvailable as b}<option value={b}>{bandLabel(b)}</option>{/each}
         </select>
       </label>
     </div>
     {#if fromRange}
       <label class="pos">
-        <span>Where in that range you are now: <strong>{where(position)}</strong> (≈ {microns} µm)</span>
+        <span>{t?.positionPrefix ?? 'Where in that range you are now: '}<strong>{where(position)}</strong>{t ? t.positionSuffix(microns ?? 0) : ` (≈ ${microns} µm)`}</span>
         <input type="range" min="0" max="100" bind:value={position} oninput={log} />
-        <span class="ends small muted"><span>Finer ({fromRange.min} µm)</span><span>Coarser ({fromRange.max} µm)</span></span>
+        <span class="ends small muted"><span>{t ? t.finer(fromRange.min) : `Finer (${fromRange.min} µm)`}</span><span>{t ? t.coarser(fromRange.max) : `Coarser (${fromRange.max} µm)`}</span></span>
       </label>
       {#if matches.length}
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Equivalent settings (scrolls sideways)">
+        <div class="table-scroll" tabindex="0" role="region" aria-label={t?.tableAria ?? 'Equivalent settings (scrolls sideways)'}>
         <table>
-          <caption>Rough equivalents by position within each grinder's own range. Use as a first setting, then adjust by taste.</caption>
-          <thead><tr><th scope="col">Grinder</th><th scope="col">Its {activeBand} range</th><th scope="col">Start around</th></tr></thead>
+          <caption>{t?.caption ?? "Rough equivalents by position within each grinder's own range. Use as a first setting, then adjust by taste."}</caption>
+          <thead><tr><th scope="col">{t?.colGrinder ?? 'Grinder'}</th><th scope="col">{t ? t.colRange(bandLabel(activeBand)) : `Its ${activeBand} range`}</th><th scope="col">{t?.colStart ?? 'Start around'}</th></tr></thead>
           <tbody>
             {#each matches as m (m.g.id)}
               <tr><th scope="row">{name(m.g)}</th><td>{m.r.min}–{m.r.max} µm</td><td>{where(m.pct)} ({m.pct}%)</td></tr>
@@ -80,7 +93,7 @@
         </table>
         </div>
       {:else}
-        <p class="small muted">No other grinder in the dataset lists a {BANDS[activeBand].label.toLowerCase()} that reaches ≈ {microns} µm.</p>
+        <p class="small muted">{t ? t.noMatches(bandLabel(activeBand), microns ?? 0) : `No other grinder in the dataset lists a ${BANDS[activeBand].label.toLowerCase()} that reaches ≈ ${microns} µm.`}</p>
       {/if}
     {/if}
   </div>

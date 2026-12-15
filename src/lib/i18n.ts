@@ -85,6 +85,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/koffein-halbwertszeit-rechner/',
     fr: '/fr/calculateur-demi-vie-cafeine/',
   },
+  '/grind-size-chart/': {
+    es: '/es/tabla-de-tamano-de-molienda/',
+    de: '/de/mahlgrad-tabelle/',
+    fr: '/fr/tableau-taille-mouture/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

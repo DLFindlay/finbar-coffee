@@ -6,8 +6,29 @@
  * just shows English for that one method until someone adds the translation.
  */
 import type { Locale } from './i18n';
+import type { Band } from './brew-methods';
 
 type MethodText = { name: string; grindLabel: string; note: string };
+
+/** Per-locale overrides for BANDS' display label in brew-methods.ts (espresso/filter/coarse
+ * micron-range names). Same "missing falls back to English" convention as BREW_METHOD_I18N. */
+export const BAND_I18N: Record<Locale, Partial<Record<Band, string>>> = {
+  es: {
+    espresso: 'Rango espresso',
+    filter: 'Rango de filtro',
+    coarse: 'Rango grueso',
+  },
+  de: {
+    espresso: 'Espresso-Bereich',
+    filter: 'Filter-Bereich',
+    coarse: 'Grob-Bereich',
+  },
+  fr: {
+    espresso: 'Plage espresso',
+    filter: 'Plage filtre',
+    coarse: 'Plage grossière',
+  },
+};
 
 export const BREW_METHOD_I18N: Record<Locale, Record<string, Partial<MethodText>>> = {
   es: {

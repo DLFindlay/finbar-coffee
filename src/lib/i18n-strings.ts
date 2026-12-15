@@ -805,6 +805,201 @@ export const CAFFEINE_HALF_LIFE_STRINGS: Record<Locale, CaffeineHalfLifeStrings>
   },
 };
 
+export interface GrindChartStrings {
+  intro: string;
+  tableAria: string;
+  caption: string;
+  colMethod: string;
+  colGrind: string;
+  colSize: string;
+  colRatio: string;
+  colExample: string;
+  colTemp: string;
+  colTime: string;
+  suitedHeading: (methodName: string) => string;
+  openInRatioCalc: string;
+  noDataset: string;
+  noneListed: (bandLabel: string) => string;
+  countListed: (suited: number, total: number, bandLabel: string) => string;
+}
+
+export const GRIND_CHART_STRINGS: Record<Locale, GrindChartStrings> = {
+  es: {
+    intro: 'Puntos de partida por método de preparación. Ajusta al gusto a partir de aquí.',
+    tableAria: 'Tabla (se desplaza lateralmente en pantallas pequeñas)',
+    caption:
+      'Los tamaños de partícula son objetivos aproximados, no mediciones de laboratorio. Los ratios son café a agua por peso (espresso: café a líquido de salida). Las cantidades de ejemplo usan la dosis individual típica de cada método.',
+    colMethod: 'Método',
+    colGrind: 'Molienda',
+    colSize: 'Tamaño aprox.',
+    colRatio: 'Ratio',
+    colExample: 'Ejemplo',
+    colTemp: 'Temp. del agua',
+    colTime: 'Tiempo',
+    suitedHeading: (methodName) => `${methodName}: molinillos que lo cubren`,
+    openInRatioCalc: 'Abrir en la calculadora de ratio',
+    noDataset: 'El conjunto de datos de molinillos no está cargado en esta versión.',
+    noneListed: (bandLabel) => `Ningún molinillo de nuestros datos indica un ${bandLabel.toLowerCase()}.`,
+    countListed: (suited, total, bandLabel) => `${suited} de ${total} molinillos indican un ${bandLabel.toLowerCase()}.`,
+  },
+  de: {
+    intro: 'Ausgangswerte pro Zubereitungsmethode. Von hier aus nach Geschmack anpassen.',
+    tableAria: 'Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)',
+    caption:
+      'Partikelgrößen sind grobe Richtwerte, keine Labormessungen. Verhältnisse sind Kaffee zu Wasser nach Gewicht (Espresso: Kaffee zur ausgegebenen Flüssigkeit). Beispielmengen verwenden die typische Einzeldosis jeder Methode.',
+    colMethod: 'Zubereitungsmethode',
+    colGrind: 'Mahlgrad',
+    colSize: 'Ungefähre Größe',
+    colRatio: 'Verhältnis',
+    colExample: 'Beispiel',
+    colTemp: 'Wassertemperatur',
+    colTime: 'Brühzeit',
+    suitedHeading: (methodName) => `${methodName}: Mühlen, die das abdecken`,
+    openInRatioCalc: 'Im Verhältnis-Rechner öffnen',
+    noDataset: 'Der Mühlen-Datensatz ist in diesem Build nicht geladen.',
+    noneListed: (bandLabel) => `Keine Mühle in unseren Daten nennt einen ${bandLabel}.`,
+    countListed: (suited, total, bandLabel) => `${suited} von ${total} Mühlen nennen einen ${bandLabel}.`,
+  },
+  fr: {
+    intro: 'Points de départ par méthode de préparation. Ajustez au goût à partir de là.',
+    tableAria: 'Tableau (défile latéralement sur les petits écrans)',
+    caption:
+      "Les tailles de particules sont des objectifs approximatifs, pas des mesures de laboratoire. Les ratios sont café-eau par poids (espresso : café au liquide obtenu). Les quantités d'exemple utilisent la dose individuelle typique de chaque méthode.",
+    colMethod: 'Méthode',
+    colGrind: 'Mouture',
+    colSize: 'Taille approx.',
+    colRatio: 'Ratio',
+    colExample: 'Exemple',
+    colTemp: "Temp. de l'eau",
+    colTime: 'Temps',
+    suitedHeading: (methodName) => `${methodName} : moulins qui le couvrent`,
+    openInRatioCalc: 'Ouvrir dans le calculateur de ratio',
+    noDataset: "Le jeu de données des moulins n'est pas chargé dans cette version.",
+    noneListed: (bandLabel) => `Aucun moulin de nos données n'indique une ${bandLabel.toLowerCase()}.`,
+    countListed: (suited, total, bandLabel) => `${suited} moulins sur ${total} indiquent une ${bandLabel.toLowerCase()}.`,
+  },
+};
+
+export interface GrindConverterStrings {
+  noDataset: string;
+  yourGrinder: string;
+  range: string;
+  positionPrefix: string;
+  positionSuffix: (microns: number) => string;
+  finer: (microns: number) => string;
+  coarser: (microns: number) => string;
+  tableAria: string;
+  caption: string;
+  colGrinder: string;
+  colRange: (bandLabel: string) => string;
+  colStart: string;
+  noMatches: (bandLabel: string, microns: number) => string;
+  whereFine: string;
+  whereCoarse: string;
+  whereFinerMid: string;
+  whereCoarserMid: string;
+  whereMid: string;
+}
+
+export const GRIND_CONVERTER_STRINGS: Record<Locale, GrindConverterStrings> = {
+  es: {
+    noDataset: 'El conjunto de datos de molinillos no está cargado en esta versión, así que el convertidor aún no tiene nada que comparar.',
+    yourGrinder: 'Tu molinillo',
+    range: 'Rango',
+    positionPrefix: 'Dónde estás ahora dentro de ese rango: ',
+    positionSuffix: (microns) => ` (≈ ${microns} µm)`,
+    finer: (microns) => `Más fino (${microns} µm)`,
+    coarser: (microns) => `Más grueso (${microns} µm)`,
+    tableAria: 'Ajustes equivalentes (se desplaza lateralmente)',
+    caption: 'Equivalencias aproximadas según la posición dentro del rango propio de cada molinillo. Úsalo como primer ajuste y luego corrige al gusto.',
+    colGrinder: 'Molinillo',
+    colRange: (bandLabel) => `Su ${bandLabel.toLowerCase()}`,
+    colStart: 'Empieza alrededor de',
+    noMatches: (bandLabel, microns) => `Ningún otro molinillo de los datos indica un ${bandLabel.toLowerCase()} que llegue a ≈ ${microns} µm.`,
+    whereFine: 'extremo fino',
+    whereCoarse: 'extremo grueso',
+    whereFinerMid: 'lado más fino del medio',
+    whereCoarserMid: 'lado más grueso del medio',
+    whereMid: 'medio',
+  },
+  de: {
+    noDataset: 'Der Mühlen-Datensatz ist in diesem Build nicht geladen, daher hat der Umrechner noch nichts zum Vergleichen.',
+    yourGrinder: 'Deine Mühle',
+    range: 'Bereich',
+    positionPrefix: 'Wo du gerade in diesem Bereich stehst: ',
+    positionSuffix: (microns) => ` (≈ ${microns} µm)`,
+    finer: (microns) => `Feiner (${microns} µm)`,
+    coarser: (microns) => `Gröber (${microns} µm)`,
+    tableAria: 'Entsprechende Einstellungen (lässt sich seitlich scrollen)',
+    caption: 'Ungefähre Entsprechungen nach Position innerhalb des eigenen Bereichs jeder Mühle. Als ersten Ausgangswert verwenden, dann nach Geschmack anpassen.',
+    colGrinder: 'Mühle',
+    colRange: (bandLabel) => `Ihr ${bandLabel}`,
+    colStart: 'Start bei etwa',
+    noMatches: (bandLabel, microns) => `Keine andere Mühle im Datensatz nennt einen ${bandLabel}, der ≈ ${microns} µm erreicht.`,
+    whereFine: 'feines Ende',
+    whereCoarse: 'grobes Ende',
+    whereFinerMid: 'feinere Seite der Mitte',
+    whereCoarserMid: 'gröbere Seite der Mitte',
+    whereMid: 'Mitte',
+  },
+  fr: {
+    noDataset: "Le jeu de données des moulins n'est pas chargé dans cette version, donc le convertisseur n'a encore rien à comparer.",
+    yourGrinder: 'Votre moulin',
+    range: 'Plage',
+    positionPrefix: 'Où vous en êtes dans cette plage : ',
+    positionSuffix: (microns) => ` (≈ ${microns} µm)`,
+    finer: (microns) => `Plus fin (${microns} µm)`,
+    coarser: (microns) => `Plus grossier (${microns} µm)`,
+    tableAria: 'Réglages équivalents (défile latéralement)',
+    caption: 'Équivalences approximatives selon la position dans la plage propre à chaque moulin. À utiliser comme premier réglage, puis ajustez au goût.',
+    colGrinder: 'Moulin',
+    colRange: (bandLabel) => `Sa ${bandLabel.toLowerCase()}`,
+    colStart: 'Commencez vers',
+    noMatches: (bandLabel, microns) => `Aucun autre moulin des données n'indique une ${bandLabel.toLowerCase()} atteignant ≈ ${microns} µm.`,
+    whereFine: 'extrémité fine',
+    whereCoarse: 'extrémité grossière',
+    whereFinerMid: 'côté plus fin du milieu',
+    whereCoarserMid: 'côté plus grossier du milieu',
+    whereMid: 'milieu',
+  },
+};
+
+export interface DiagramFigureStrings {
+  zoomInto: (title: string) => string;
+  tapToZoom: string;
+  zoom: string;
+  download: string;
+  share: string;
+  close: string;
+}
+
+export const DIAGRAM_FIGURE_STRINGS: Record<Locale, DiagramFigureStrings> = {
+  es: {
+    zoomInto: (title) => `Ampliar ${title}`,
+    tapToZoom: 'Toca para ampliar',
+    zoom: 'Ampliar',
+    download: 'Descargar',
+    share: 'Compartir',
+    close: 'Cerrar',
+  },
+  de: {
+    zoomInto: (title) => `${title} vergrößern`,
+    tapToZoom: 'Zum Vergrößern tippen',
+    zoom: 'Vergrößern',
+    download: 'Herunterladen',
+    share: 'Teilen',
+    close: 'Schließen',
+  },
+  fr: {
+    zoomInto: (title) => `Agrandir ${title}`,
+    tapToZoom: 'Toucher pour agrandir',
+    zoom: 'Agrandir',
+    download: 'Télécharger',
+    share: 'Partager',
+    close: 'Fermer',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

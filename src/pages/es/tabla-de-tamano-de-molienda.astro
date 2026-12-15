@@ -1,0 +1,227 @@
+---
+/**
+ * Spanish translation of /grind-size-chart/ (docs/STRATEGY.md -> "Full-site translation").
+ * Cross-links to pages that aren't translated yet (grinder comparison, how-we-test, the
+ * espresso-vs-pour-over-grind and brewing-by-roast-level guides) point to the English page and are
+ * labeled "(en inglés)" -- same convention as es/guias/ratio-cafe-agua.astro. SaveSetup, EmailCapture,
+ * SupportLink and RelatedLinks-style widgets not yet internationalized are left out where this page
+ * would otherwise show them half-translated (SupportLink only; Article's own PageFeedback/RelatedLinks
+ * stay, as they already handle locale/an empty translated-path lookup gracefully).
+ */
+import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grind-size-chart-hero.jpg';
+import { stockImage, type StockSlot } from '../../lib/stock';
+import Article from '../../layouts/Article.astro';
+import GrindChart from '../../components/GrindChart.svelte';
+import GrindConverter from '../../components/GrindConverter.svelte';
+import GrindSpectrum from '../../components/GrindSpectrum.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../../lib/schema';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+
+const path = '/es/tabla-de-tamano-de-molienda/';
+const title = 'Tabla de tamaño de molienda para cada método de preparación';
+const description =
+  'Tamaño de molienda, ratio, temperatura del agua y tiempo de preparación para espresso, cafetera moka, AeroPress, vertido, goteo y prensa francesa, con un convertidor de ajustes.';
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.es[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: '¿Qué tamaño de molienda es mejor para el café de goteo?',
+    a: 'Media, con la textura de arena gruesa aproximadamente, alrededor de 600-900 µm. Los cestillos de fondo plano suelen preferir el extremo más fino de ese rango y los cónicos el más grueso.',
+  },
+  {
+    q: '¿Qué tamaño de molienda debo usar para una prensa francesa?',
+    a: 'Gruesa, entre 800 y 1.200 µm aproximadamente, similar a la sal gruesa marina. Moler más fino acelera la extracción pero deja la taza turbia, y el émbolo cuesta más de empujar.',
+  },
+  {
+    q: '¿Puedo usar café premolido para espresso?',
+    a: 'Normalmente no funciona bien. La "molienda para espresso" del supermercado suele ser demasiado gruesa para un cestillo no presurizado, y el café molido se echa a perder en pocos días. Los cestillos presurizados (de doble pared) son más tolerantes con ella.',
+  },
+  {
+    q: '¿Por qué las micras se muestran como rangos en lugar de números exactos?',
+    a: 'Cada molinillo produce una dispersión de tamaños de partícula, no un tamaño único, y ningún fabricante de molinillos publica cifras de laboratorio en micras a esta resolución. Los rangos aquí son objetivos aproximados para orientarte. <a href="/how-we-test/#microns">Cómo llegamos a ellos (en inglés)</a>.',
+  },
+];
+const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
+const methodPhotos = BREW_METHODS.map((m) => ({
+  method: m,
+  slot: SLOT_OVERRIDE[m.id] ?? (`brew-methods/${m.id}` as StockSlot),
+})).filter((p) => stockImage(p.slot));
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Herramienta + guía"
+  author="chris"
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  wide
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Tamaño de molienda', path }]}
+  schema={[
+    faqSchema(faq),
+    webAppSchema('Tabla de tamaño de molienda de Finbar Coffee', path, description, [
+      'Tamaño de molienda, tamaño de partícula, ratio, temperatura y tiempo para 7 métodos de preparación',
+      'Convertidor de ajustes entre molinillos',
+      'Unidades estadounidenses y métricas',
+    ], 'es-ES'),
+    howToSchema({
+      name: 'Cómo encontrar el tamaño de molienda correcto',
+      description: 'Ajusta el tamaño de molienda para cualquier método de preparación empezando en el rango medio y corrigiendo al gusto.',
+      path,
+      tool: ['Molinillo de muelas', 'Báscula de cocina'],
+      steps: [
+        { name: 'Encuentra tu método', text: 'Busca tu método de preparación en la tabla y anota su descripción de molienda y su tamaño de partícula aproximado.' },
+        { name: 'Empieza en el rango medio', text: 'Ajusta tu molinillo cerca del medio de su rango para ese método; el convertidor muestra dónde se sitúa eso en tu molinillo.' },
+        { name: 'Fija el ratio', text: 'Mantén igual el ratio café-agua mientras ajustas la molienda, para cambiar una sola cosa a la vez.' },
+        { name: 'Prueba y ajusta', text: 'Si la taza sabe ácida, muele un punto más fino. Si sabe amarga, muele un punto más grueso. Repite hasta que esté equilibrada.' },
+      ],
+    }),
+    datasetSchema({
+      name: 'Rangos de micras de molinillos de café por banda de preparación',
+      description: `Rangos de micras de espresso, filtro y grueso para ${grinders.length} molinillos de café, con tipo de muela, tamaño de muela, mecanismo de ajuste y precios fechados.`,
+      path,
+      modified: datasetModified,
+      size: grinders.length,
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta de posos de café que van desde polvo fino hasta partículas gruesas, junto a un motivo de muela de molinillo" />
+
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> el espresso es fino (como azúcar glas a sal de mesa), la cafetera moka es
+      fina-media, AeroPress y vertido son medios, el goteo es medio, la prensa francesa es gruesa y el cold brew es
+      extra grueso. Empieza en el medio del rango de abajo, prueba, y luego mueve un punto más fino si la taza sabe
+      ácida o un punto más grueso si sabe amarga.
+    </p>
+  </div>
+
+  {methodPhotos.length > 0 && (
+    <div class="photo-row" tabindex="0" aria-label="Métodos de preparación, desplázate para ver más">
+      {methodPhotos.map((p) => (
+        <div class="photo-row__item">
+          <StockImage photo={p.slot} sizes="(min-width: 48rem) 16rem, 60vw" caption={methodName(p.method.id, p.method.name)} class="photo-row__img" />
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="full"><GrindChart client:load grinders={grinders} liveIds={LIVE_GRINDER_IDS} liveCombos={LIVE_COMBO_PATHS} locale="es" /></div>
+
+  <h2>El espectro de molienda de un vistazo</h2>
+  <DiagramFigure title="Tamaño de molienda por método de preparación" filename="grind-size-chart-spectrum-es" locale="es">
+    <GrindSpectrum locale="es" />
+  </DiagramFigure>
+
+  <h2 id="converter">Convertir un ajuste entre molinillos</h2>
+  <p>
+    Los diales de los molinillos no están estandarizados: "12 clics" en un molinillo manual puede ser más fino que
+    "20" en otro. Este convertidor sitúa tu ajuste actual en contexto. Elige tu molinillo y en qué punto de su rango
+    estás, y muestra dónde otros molinillos de nuestros datos alcanzan el mismo tamaño de partícula aproximado.
+  </p>
+  <div class="full"><GrindConverter client:visible grinders={grinders} locale="es" /></div>
+  <p class="small muted">
+    Las equivalencias son un primer ajuste a probar, no una promesa. Dos molinillos con el mismo tamaño nominal en
+    micras aún producen dispersiones de partícula distintas, así que espera ajustar uno o dos puntos.
+  </p>
+
+  <h2>Cómo describir el tamaño de molienda sin una lectura en micras</h2>
+  <p>La mayoría de la gente nunca medirá el tamaño de partícula, así que esto es lo que se siente cada molienda entre los dedos:</p>
+  <ul>
+    <li><strong>Extra fina</strong> (café turco): harina o azúcar glas.</li>
+    <li><strong>Fina</strong> (espresso): más fina que la sal de mesa; se apelmaza ligeramente al pellizcarla.</li>
+    <li><strong>Fina-media</strong> (cafetera moka, AeroPress con infusión corta): sal de mesa.</li>
+    <li><strong>Media</strong> (vertido, goteo): arena gruesa.</li>
+    <li><strong>Gruesa</strong> (prensa francesa): sal gruesa marina.</li>
+    <li><strong>Extra gruesa</strong> (cold brew): granos de pimienta triturados.</li>
+  </ul>
+
+  <h2>Por qué el tamaño de molienda importa tanto</h2>
+  <p>
+    El agua extrae sabor de la superficie de las partículas de café. Las partículas más pequeñas tienen más área de
+    superficie por gramo, así que ceden su sabor más rápido. Por eso los métodos rápidos necesitan molienda fina (el
+    espresso se hace en unos 30 segundos) y los métodos lentos necesitan molienda gruesa (el cold brew se infusiona
+    durante casi todo un día). Si la combinación está mal, o subextraes, lo que sabe ácido y aguado, o sobreextraes,
+    lo que sabe amargo y seco.
+  </p>
+  <p>
+    El tamaño de molienda también cambia la velocidad de flujo del agua. En un vertido, moler más fino ralentiza el
+    drenaje y alarga el tiempo de contacto, así que un solo cambio de molienda mueve dos variables. Cambia una cosa a
+    la vez y mantén fijo el <a href="/es/calculadora-de-ratio-de-cafe/">ratio</a> mientras ajustas.
+  </p>
+  <p>
+    Para una comparación directa de los dos ajustes más comunes, lee
+    <a href="/guides/espresso-vs-pour-over-grind/">espresso frente a molienda para vertido (en inglés)</a>. Si estás
+    eligiendo un molinillo, <a href="/grinders/">compara todos los molinillos que seguimos (en inglés)</a> por tipo de
+    muela, precio y método de preparación.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+</Article>
+
+<style>
+  .photo-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.1rem 0.75rem;
+    margin: 0 -0.1rem;
+    cursor: grab;
+    background:
+      linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(43 29 22 / 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(43 29 22 / 0.18), transparent) right / 0.6rem 100% no-repeat scroll,
+      var(--white);
+  }
+  .photo-row:active { cursor: grabbing; }
+  .photo-row:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  .photo-row__item {
+    flex: 0 0 auto;
+    width: 12rem;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .photo-row__item { width: 15rem; }
+  }
+</style>
+<style>
+  :global(.photo-row__img) { margin: 0 !important; }
+  :global(.photo-row__img img) { aspect-ratio: 1; object-fit: cover; }
+</style>
+
+<script>
+  function enableDragScroll(el: HTMLElement) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    el.addEventListener('pointerdown', (e) => {
+      isDown = true;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      el.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    const stop = () => { isDown = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    el.addEventListener('pointerleave', stop);
+  }
+  document.querySelectorAll<HTMLElement>('.photo-row').forEach(enableDragScroll);
+</script>

@@ -9,13 +9,19 @@
  * the first. Wrap any future inline-SVG diagram the same way: <DiagramFigure title="..."
  * filename="some-slug"><MyDiagram /></DiagramFigure>.
  */
+import type { Locale } from '../lib/i18n';
+import { DIAGRAM_FIGURE_STRINGS } from '../lib/i18n-strings';
+
 interface Props {
   /** Accessible name for the zoom/download/share controls, e.g. "Grind size by brew method". */
   title: string;
   /** Used for the downloaded file's name (no extension, no spaces -- becomes "<filename>.png"). */
   filename: string;
+  /** Set only on a translated guide (src/pages/{es,de,fr}/...). Unset renders exactly as before. */
+  locale?: Locale;
 }
-const { title, filename } = Astro.props;
+const { title, filename, locale } = Astro.props;
+const t = locale ? DIAGRAM_FIGURE_STRINGS[locale] : undefined;
 const uid = `diagram-${Math.random().toString(36).slice(2, 9)}`;
 ---
 <figure class="diagram-figure" data-diagram-root data-filename={filename} data-title={title}>
@@ -25,23 +31,23 @@ const uid = `diagram-${Math.random().toString(36).slice(2, 9)}`;
     tabindex="0"
     aria-haspopup="dialog"
     aria-controls={`${uid}-dialog`}
-    aria-label={`Zoom into ${title}`}
+    aria-label={t ? t.zoomInto(title) : `Zoom into ${title}`}
   >
     <span class="diagram-figure__content"><slot /></span>
     <span class="diagram-figure__hint" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Tap to zoom
+      {t?.tapToZoom ?? 'Tap to zoom'}
     </span>
   </div>
 
   <div class="diagram-figure__toolbar">
-    <button type="button" class="diagram-figure__btn" data-action="zoom" aria-controls={`${uid}-dialog`}>Zoom</button>
-    <button type="button" class="diagram-figure__btn" data-action="download">Download</button>
-    <button type="button" class="diagram-figure__btn" data-action="share" hidden>Share</button>
+    <button type="button" class="diagram-figure__btn" data-action="zoom" aria-controls={`${uid}-dialog`}>{t?.zoom ?? 'Zoom'}</button>
+    <button type="button" class="diagram-figure__btn" data-action="download">{t?.download ?? 'Download'}</button>
+    <button type="button" class="diagram-figure__btn" data-action="share" hidden>{t?.share ?? 'Share'}</button>
   </div>
 
   <dialog id={`${uid}-dialog`} class="diagram-figure__dialog" aria-label={title}>
-    <button type="button" class="diagram-figure__close" data-action="close" aria-label="Close">✕</button>
+    <button type="button" class="diagram-figure__close" data-action="close" aria-label={t?.close ?? 'Close'}>✕</button>
     <div class="diagram-figure__dialog-content"></div>
   </dialog>
 </figure>

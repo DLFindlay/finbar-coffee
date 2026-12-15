@@ -1,0 +1,228 @@
+---
+/**
+ * French translation of /grind-size-chart/ (docs/STRATEGY.md -> "Full-site translation").
+ * Cross-links to pages that aren't translated yet (grinder comparison, how-we-test, the
+ * espresso-vs-pour-over-grind and brewing-by-roast-level guides) point to the English page and are
+ * labeled "(en anglais)" -- same convention as fr/guides/ratio-cafe-eau.astro.
+ */
+import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grind-size-chart-hero.jpg';
+import { stockImage, type StockSlot } from '../../lib/stock';
+import Article from '../../layouts/Article.astro';
+import GrindChart from '../../components/GrindChart.svelte';
+import GrindConverter from '../../components/GrindConverter.svelte';
+import GrindSpectrum from '../../components/GrindSpectrum.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../../lib/schema';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+
+const path = '/fr/tableau-taille-mouture/';
+const title = 'Tableau de la taille de mouture pour chaque méthode de préparation';
+const description =
+  "Taille de mouture, ratio, température de l'eau et temps de préparation pour espresso, cafetière moka, AeroPress, filtre manuel, cafetière filtre et cafetière à piston, plus un convertisseur de réglages.";
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.fr[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: 'Quelle taille de mouture convient le mieux au café filtre ?',
+    a: "Moyenne, à peu près la texture du sable grossier, environ 600 à 900 µm. Les paniers à fond plat préfèrent souvent l'extrémité plus fine de cette plage et les paniers coniques l'extrémité plus grossière.",
+  },
+  {
+    q: 'Quelle taille de mouture dois-je utiliser pour une cafetière à piston ?',
+    a: "Grossière, entre 800 et 1 200 µm environ, similaire au gros sel marin. Moudre plus fin accélère l'extraction mais rend la tasse trouble, et le piston devient plus dur à enfoncer.",
+  },
+  {
+    q: 'Puis-je utiliser du café pré-moulu pour l’espresso ?',
+    a: "Généralement pas très bien. La \"mouture espresso\" du supermarché est souvent trop grossière pour un panier non pressurisé, et le café moulu rassit en quelques jours. Les paniers pressurisés (à double paroi) sont plus tolérants.",
+  },
+  {
+    q: 'Pourquoi les microns sont-ils indiqués sous forme de plages plutôt que de chiffres exacts ?',
+    a: "Chaque moulin produit une dispersion de tailles de particules, pas une taille unique, et aucun fabricant de moulin ne publie de chiffres de laboratoire en microns à cette résolution. Les plages ici sont des cibles approximatives pour vous orienter. <a href=\"/how-we-test/#microns\">Comment nous les obtenons (en anglais)</a>.",
+  },
+];
+const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
+const methodPhotos = BREW_METHODS.map((m) => ({
+  method: m,
+  slot: SLOT_OVERRIDE[m.id] ?? (`brew-methods/${m.id}` as StockSlot),
+})).filter((p) => stockImage(p.slot));
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Outil + guide"
+  author="chris"
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  wide
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Taille de mouture', path }]}
+  schema={[
+    faqSchema(faq),
+    webAppSchema('Tableau de taille de mouture de Finbar Coffee', path, description, [
+      '7 méthodes de préparation : mouture, taille de particule, ratio, température et temps',
+      'Convertisseur de réglages entre moulins',
+      'Unités américaines et métriques',
+    ], 'fr-FR'),
+    howToSchema({
+      name: 'Comment trouver la bonne taille de mouture',
+      description: "Réglez la taille de mouture pour n'importe quelle méthode de préparation en commençant au milieu de la plage puis en ajustant au goût.",
+      path,
+      tool: ['Moulin à meules', 'Balance de cuisine'],
+      steps: [
+        { name: 'Trouvez votre méthode', text: 'Cherchez votre méthode de préparation dans le tableau et notez sa description de mouture et sa taille de particule approximative.' },
+        { name: 'Commencez au milieu', text: "Réglez votre moulin près du milieu de sa plage pour cette méthode ; le convertisseur montre où cela se situe sur votre moulin." },
+        { name: 'Fixez le ratio', text: 'Gardez le même ratio café-eau pendant que vous ajustez la mouture, pour ne changer qu’une seule chose à la fois.' },
+        { name: 'Goûtez et ajustez', text: "Si la tasse a un goût acide, moulez un cran plus fin. Si elle a un goût amer, moulez un cran plus grossier. Répétez jusqu'à l'équilibre." },
+      ],
+    }),
+    datasetSchema({
+      name: 'Plages de microns des moulins à café par bande de préparation',
+      description: `Plages de microns espresso, filtre et grossière pour ${grinders.length} moulins à café, avec type de meule, taille de meule, mécanisme de réglage et prix datés.`,
+      path,
+      modified: datasetModified,
+      size: grinders.length,
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite de marc de café allant de la poudre fine aux particules grossières, à côté d'un motif de meule de moulin" />
+
+  <div class="summary">
+    <p>
+      <strong>Version courte :</strong> l'espresso est fin (comme du sucre glace à du sel de table), la cafetière
+      moka est fine-moyenne, l'AeroPress et le filtre manuel sont moyens, la cafetière filtre est moyenne, la
+      cafetière à piston est grossière et le cold brew est extra grossier. Commencez au milieu de la plage
+      ci-dessous, goûtez, puis moulez un cran plus fin si la tasse a un goût acide ou un cran plus grossier si elle a
+      un goût amer.
+    </p>
+  </div>
+
+  {methodPhotos.length > 0 && (
+    <div class="photo-row" tabindex="0" aria-label="Méthodes de préparation, faites défiler pour en voir plus">
+      {methodPhotos.map((p) => (
+        <div class="photo-row__item">
+          <StockImage photo={p.slot} sizes="(min-width: 48rem) 16rem, 60vw" caption={methodName(p.method.id, p.method.name)} class="photo-row__img" />
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="full"><GrindChart client:load grinders={grinders} liveIds={LIVE_GRINDER_IDS} liveCombos={LIVE_COMBO_PATHS} locale="fr" /></div>
+
+  <h2>Le spectre de mouture en un coup d'œil</h2>
+  <DiagramFigure title="Taille de mouture par méthode de préparation" filename="grind-size-chart-spectrum-fr" locale="fr">
+    <GrindSpectrum locale="fr" />
+  </DiagramFigure>
+
+  <h2 id="converter">Convertir un réglage entre moulins</h2>
+  <p>
+    Les cadrans des moulins ne sont pas standardisés : "12 crans" sur un moulin manuel peuvent être plus fins que "20"
+    sur un autre. Ce convertisseur replace votre réglage actuel dans son contexte. Choisissez votre moulin et où vous
+    en êtes dans sa plage, et il montre où d'autres moulins de nos données atteignent la même taille de particule
+    approximative.
+  </p>
+  <div class="full"><GrindConverter client:visible grinders={grinders} locale="fr" /></div>
+  <p class="small muted">
+    Les équivalences sont un premier réglage à essayer, pas une promesse. Deux moulins à la même taille nominale en
+    microns produisent quand même des dispersions de particules différentes, attendez-vous donc à ajuster d'un ou
+    deux crans.
+  </p>
+
+  <h2>Décrire la taille de mouture sans lecture en microns</h2>
+  <p>La plupart des gens ne mesureront jamais la taille des particules, voici donc ce que chaque mouture ressent entre les doigts :</p>
+  <ul>
+    <li><strong>Extra fine</strong> (café turc) : farine ou sucre glace.</li>
+    <li><strong>Fine</strong> (espresso) : plus fine que le sel de table ; s'agglutine légèrement quand on la pince.</li>
+    <li><strong>Fine-moyenne</strong> (cafetière moka, AeroPress avec infusion courte) : sel de table.</li>
+    <li><strong>Moyenne</strong> (filtre manuel, cafetière filtre) : sable grossier.</li>
+    <li><strong>Grossière</strong> (cafetière à piston) : gros sel marin.</li>
+    <li><strong>Extra grossière</strong> (cold brew) : grains de poivre concassés.</li>
+  </ul>
+
+  <h2>Pourquoi la taille de mouture compte autant</h2>
+  <p>
+    L'eau extrait la saveur de la surface des particules de café. Les particules plus petites ont plus de surface
+    par gramme, donc elles cèdent leur saveur plus vite. C'est pourquoi les méthodes rapides ont besoin d'une mouture
+    fine (l'espresso se fait en environ 30 secondes) et les méthodes lentes d'une mouture grossière (le cold brew
+    infuse pendant presque une journée entière). Si l'association est mauvaise, vous sous-extrayez, ce qui a un goût
+    acide et fade, ou vous sur-extrayez, ce qui a un goût amer et sec.
+  </p>
+  <p>
+    La taille de mouture change aussi la vitesse d'écoulement de l'eau. Dans un filtre manuel, moudre plus fin
+    ralentit l'écoulement et allonge le temps de contact, donc un seul changement de mouture déplace deux variables.
+    Changez une seule chose à la fois et gardez le
+    <a href="/fr/calculateur-ratio-cafe-eau/">ratio</a> fixe pendant que vous réglez.
+  </p>
+  <p>
+    Pour une comparaison directe des deux réglages les plus courants, lisez
+    <a href="/guides/espresso-vs-pour-over-grind/">mouture espresso contre filtre manuel (en anglais)</a>. Si vous
+    choisissez un moulin, <a href="/grinders/">comparez tous les moulins que nous suivons (en anglais)</a> par type
+    de meule, prix et méthode de préparation.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+</Article>
+
+<style>
+  .photo-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.1rem 0.75rem;
+    margin: 0 -0.1rem;
+    cursor: grab;
+    background:
+      linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(43 29 22 / 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(43 29 22 / 0.18), transparent) right / 0.6rem 100% no-repeat scroll,
+      var(--white);
+  }
+  .photo-row:active { cursor: grabbing; }
+  .photo-row:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  .photo-row__item {
+    flex: 0 0 auto;
+    width: 12rem;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .photo-row__item { width: 15rem; }
+  }
+</style>
+<style>
+  :global(.photo-row__img) { margin: 0 !important; }
+  :global(.photo-row__img img) { aspect-ratio: 1; object-fit: cover; }
+</style>
+
+<script>
+  function enableDragScroll(el: HTMLElement) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    el.addEventListener('pointerdown', (e) => {
+      isDown = true;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      el.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    const stop = () => { isDown = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    el.addEventListener('pointerleave', stop);
+  }
+  document.querySelectorAll<HTMLElement>('.photo-row').forEach(enableDragScroll);
+</script>

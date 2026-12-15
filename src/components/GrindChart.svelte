@@ -1,12 +1,29 @@
 <script lang="ts">
   import UnitToggle from './UnitToggle.svelte';
   import { units } from '../lib/unit-store';
-  import { BREW_METHODS, BANDS } from '../lib/brew-methods';
+  import { BREW_METHODS, BANDS, type BrewMethod } from '../lib/brew-methods';
   import { tempRange, weight, volume } from '../lib/units';
   import type { Grinder } from '../lib/grinder-schema';
   import { track } from '../lib/track';
+  import { translationsFor, type Locale } from '../lib/i18n';
+  import { BREW_METHOD_I18N, BAND_I18N } from '../lib/i18n-brew-methods';
+  import { GRIND_CHART_STRINGS } from '../lib/i18n-strings';
 
-  let { grinders, liveIds = [], liveCombos = [] }: { grinders: Grinder[]; liveIds?: string[]; liveCombos?: string[] } = $props();
+  /** `locale` for a translated page (src/pages/{es,de,fr}/...). Unset `locale` renders exactly as
+   * before this prop existed -- every label below falls back to the original hardcoded English string. */
+  let { grinders, liveIds = [], liveCombos = [], locale = undefined }: { grinders: Grinder[]; liveIds?: string[]; liveCombos?: string[]; locale?: Locale } = $props();
+  const t = $derived(locale ? GRIND_CHART_STRINGS[locale] : undefined);
+  /** The method's display name/grindLabel/note in the active locale, falling back to English for
+   * any method id a translation hasn't been added for yet (same pattern as RatioCalculator). */
+  function localized(m: BrewMethod): BrewMethod {
+    if (!locale) return m;
+    const override = BREW_METHOD_I18N[locale][m.id];
+    return override ? { ...m, ...override } : m;
+  }
+  function bandLabel(band: keyof typeof BANDS): string {
+    if (!locale) return BANDS[band].label;
+    return BAND_I18N[locale][band] ?? BANDS[band].label;
+  }
   /** A grinder's own page once it's live (lib/pages.ts LIVE_GRINDER_IDS), else its comparison-table row. */
   const pageOf = (id: string) => (liveIds.includes(id) ? `/grinders/${id}/` : `/grinders/#${id}`);
   /** The grinder's page for this brew method once it's live, else its own page. */
@@ -16,8 +33,9 @@
   };
   let selected = $state('pour-over');
 
-  const method = $derived(BREW_METHODS.find((m) => m.id === selected)!);
+  const method = $derived(localized(BREW_METHODS.find((m) => m.id === selected)!));
   const suited = $derived(grinders.filter((g) => g[BANDS[method.band].field] !== null));
+  const ratioCalcPath = $derived(locale ? (translationsFor('/coffee-ratio-calculator/')[locale] ?? '/coffee-ratio-calculator/') : '/coffee-ratio-calculator/');
 
   function name(g: Grinder) {
     if (!g.brand) return g.model;
@@ -32,29 +50,30 @@
 
 <div class="chart">
   <div class="chart__bar">
-    <p class="small muted">Starting points per brew method. Tune by taste from here.</p>
-    <UnitToggle source="grind_chart" />
+    <p class="small muted">{t?.intro ?? 'Starting points per brew method. Tune by taste from here.'}</p>
+    <UnitToggle source="grind_chart" {locale} />
   </div>
 
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+  <div class="table-scroll" tabindex="0" role="region" aria-label={t?.tableAria ?? 'Table (scrolls sideways on small screens)'}>
     <table>
       <caption>
-        Particle sizes are approximate targets, not lab measurements. Ratios are coffee to water by weight
-        (espresso: coffee to liquid out). Example amounts use each method's typical single dose.
+        {t?.caption ??
+          "Particle sizes are approximate targets, not lab measurements. Ratios are coffee to water by weight (espresso: coffee to liquid out). Example amounts use each method's typical single dose."}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Brew method</th>
-          <th scope="col">Grind</th>
-          <th scope="col">Approx. size</th>
-          <th scope="col">Ratio</th>
-          <th scope="col">Example</th>
-          <th scope="col">Water temp</th>
-          <th scope="col">Brew time</th>
+          <th scope="col">{t?.colMethod ?? 'Brew method'}</th>
+          <th scope="col">{t?.colGrind ?? 'Grind'}</th>
+          <th scope="col">{t?.colSize ?? 'Approx. size'}</th>
+          <th scope="col">{t?.colRatio ?? 'Ratio'}</th>
+          <th scope="col">{t?.colExample ?? 'Example'}</th>
+          <th scope="col">{t?.colTemp ?? 'Water temp'}</th>
+          <th scope="col">{t?.colTime ?? 'Brew time'}</th>
         </tr>
       </thead>
       <tbody>
-        {#each BREW_METHODS as m}
+        {#each BREW_METHODS as rawM}
+          {@const m = localized(rawM)}
           <tr id={m.id} class:active={m.id === selected}>
             <th scope="row">
               <span class="mname">
@@ -78,12 +97,12 @@
   </div>
 
   <div class="detail card">
-    <h2 class="suited-h">{method.name}: grinders that cover it</h2>
-    <p class="small">{method.note} <a href={`/coffee-ratio-calculator/?method=${method.id}`}>Open in the ratio calculator</a>.</p>
+    <h2 class="suited-h">{t?.suitedHeading(method.name) ?? `${method.name}: grinders that cover it`}</h2>
+    <p class="small">{method.note} <a href={`${ratioCalcPath}?method=${method.id}`}>{t?.openInRatioCalc ?? 'Open in the ratio calculator'}</a>.</p>
     {#if grinders.length === 0}
-      <p class="muted small">The grinder dataset is not loaded in this build.</p>
+      <p class="muted small">{t?.noDataset ?? 'The grinder dataset is not loaded in this build.'}</p>
     {:else if suited.length === 0}
-      <p class="muted small">No grinder in our dataset lists a {BANDS[method.band].label.toLowerCase()}.</p>
+      <p class="muted small">{t?.noneListed(bandLabel(method.band)) ?? `No grinder in our dataset lists a ${BANDS[method.band].label.toLowerCase()}.`}</p>
     {:else}
       <ul class="suited">
         {#each suited as g (g.id)}
@@ -91,7 +110,7 @@
           <li><a href={methodPageOf(g.id, method.id)}>{name(g)}</a> <span class="muted">{r.min}–{r.max} µm</span></li>
         {/each}
       </ul>
-      <p class="small muted">{suited.length} of {grinders.length} grinders list a {BANDS[method.band].label.toLowerCase()}.</p>
+      <p class="small muted">{t?.countListed(suited.length, grinders.length, bandLabel(method.band)) ?? `${suited.length} of ${grinders.length} grinders list a ${BANDS[method.band].label.toLowerCase()}.`}</p>
     {/if}
   </div>
 </div>

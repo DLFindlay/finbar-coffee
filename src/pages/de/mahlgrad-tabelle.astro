@@ -1,0 +1,227 @@
+---
+/**
+ * German translation of /grind-size-chart/ (docs/STRATEGY.md -> "Full-site translation").
+ * Cross-links to pages that aren't translated yet (grinder comparison, how-we-test, the
+ * espresso-vs-pour-over-grind and brewing-by-roast-level guides) point to the English page and are
+ * labeled "(auf Englisch)" -- same convention as de/anleitungen/kaffee-wasser-verhaeltnis.astro.
+ */
+import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/grind-size-chart-hero.jpg';
+import { stockImage, type StockSlot } from '../../lib/stock';
+import Article from '../../layouts/Article.astro';
+import GrindChart from '../../components/GrindChart.svelte';
+import GrindConverter from '../../components/GrindConverter.svelte';
+import GrindSpectrum from '../../components/GrindSpectrum.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { faqSchema, datasetSchema, webAppSchema, howToSchema } from '../../lib/schema';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+
+const path = '/de/mahlgrad-tabelle/';
+const title = 'Mahlgrad-Tabelle für jede Zubereitungsmethode';
+const description =
+  'Mahlgrad, Verhältnis, Wassertemperatur und Brühzeit für Espresso, Mokkakanne, AeroPress, Handfilter, Filterkaffeemaschine und French Press, plus ein Einstellungs-Umrechner.';
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.de[id]?.name ?? fallback;
+
+const faq = [
+  {
+    q: 'Welcher Mahlgrad eignet sich am besten für Filterkaffee?',
+    a: 'Mittel, etwa die Textur von grobem Sand, rund 600-900 µm. Flachboden-Körbe mögen meist das feinere Ende dieses Bereichs, Kegelkörbe das gröbere.',
+  },
+  {
+    q: 'Welchen Mahlgrad sollte ich für eine French Press verwenden?',
+    a: 'Grob, etwa 800 bis 1.200 µm, ähnlich grobem Meersalz. Feiner zu mahlen beschleunigt die Extraktion, macht die Tasse aber trüb, und der Stempel lässt sich schwerer drücken.',
+  },
+  {
+    q: 'Kann ich vorgemahlenen Kaffee für Espresso verwenden?',
+    a: 'Meist nicht gut. "Espresso-Mahlgrad" aus dem Supermarkt ist für einen nicht druckbeaufschlagten Siebträger oft zu grob, und gemahlener Kaffee wird innerhalb weniger Tage altbacken. Druckbeaufschlagte (doppelwandige) Siebe sind dabei nachsichtiger.',
+  },
+  {
+    q: 'Warum werden Mikrometer als Bereiche statt als genaue Zahlen angegeben?',
+    a: 'Jede Mühle erzeugt eine Streuung von Partikelgrößen, keine einzelne Größe, und kein Mühlenhersteller veröffentlicht Labor-Mikrometerwerte in dieser Auflösung. Die Bereiche hier sind grobe Richtwerte zur Orientierung. <a href="/how-we-test/#microns">Wie wir sie ermitteln (auf Englisch)</a>.',
+  },
+];
+const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
+const methodPhotos = BREW_METHODS.map((m) => ({
+  method: m,
+  slot: SLOT_OVERRIDE[m.id] ?? (`brew-methods/${m.id}` as StockSlot),
+})).filter((p) => stockImage(p.slot));
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Werkzeug + Anleitung"
+  author="chris"
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  wide
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mahlgrad', path }]}
+  schema={[
+    faqSchema(faq),
+    webAppSchema('Finbar Coffee Mahlgrad-Tabelle', path, description, [
+      'Mahlgrad, Partikelgröße, Verhältnis, Temperatur und Zeit für 7 Zubereitungsmethoden',
+      'Einstellungs-Umrechner zwischen Mühlen',
+      'US-amerikanische und metrische Einheiten',
+    ], 'de-DE'),
+    howToSchema({
+      name: 'So findest du den richtigen Mahlgrad',
+      description: 'Stelle den Mahlgrad für jede Zubereitungsmethode ein, indem du in der Mitte des Bereichs startest und nach Geschmack anpasst.',
+      path,
+      tool: ['Kegelmühle', 'Küchenwaage'],
+      steps: [
+        { name: 'Finde deine Methode', text: 'Suche deine Zubereitungsmethode in der Tabelle und notiere ihre Mahlgrad-Beschreibung und ungefähre Partikelgröße.' },
+        { name: 'Starte in der Mitte', text: 'Stelle deine Mühle nahe der Mitte ihres Bereichs für diese Methode ein; der Umrechner zeigt, wo das bei deiner Mühle liegt.' },
+        { name: 'Verhältnis festlegen', text: 'Halte das Kaffee-Wasser-Verhältnis gleich, während du den Mahlgrad anpasst, um jeweils nur eine Sache zu ändern.' },
+        { name: 'Probieren und anpassen', text: 'Schmeckt die Tasse sauer, mahle eine Stufe feiner. Schmeckt sie bitter, mahle eine Stufe gröber. Wiederholen, bis es ausgewogen ist.' },
+      ],
+    }),
+    datasetSchema({
+      name: 'Mikrometerbereiche von Kaffeemühlen nach Brühband',
+      description: `Espresso-, Filter- und Grob-Mikrometerbereiche für ${grinders.length} Kaffeemühlen, mit Mahlwerktyp, Mahlwerkgröße, Einstellmechanismus und datierten Preisen.`,
+      path,
+      modified: datasetModified,
+      size: grinders.length,
+    }),
+  ]}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration von Kaffeesatz, der von feinem Pulver bis zu groben Partikeln reicht, neben einem Mühlenmahlwerk-Motiv" />
+
+  <div class="summary">
+    <p>
+      <strong>Kurzversion:</strong> Espresso ist fein (wie Puderzucker bis Speisesalz), Mokkakanne ist fein-mittel,
+      AeroPress und Handfilter sind mittel, Filterkaffeemaschine ist mittel, French Press ist grob und Cold Brew ist
+      extra grob. Starte in der Mitte des Bereichs unten, probiere, und mahle dann eine Stufe feiner, wenn die Tasse
+      sauer schmeckt, oder eine Stufe gröber, wenn sie bitter schmeckt.
+    </p>
+  </div>
+
+  {methodPhotos.length > 0 && (
+    <div class="photo-row" tabindex="0" aria-label="Zubereitungsmethoden, zum Scrollen wischen">
+      {methodPhotos.map((p) => (
+        <div class="photo-row__item">
+          <StockImage photo={p.slot} sizes="(min-width: 48rem) 16rem, 60vw" caption={methodName(p.method.id, p.method.name)} class="photo-row__img" />
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="full"><GrindChart client:load grinders={grinders} liveIds={LIVE_GRINDER_IDS} liveCombos={LIVE_COMBO_PATHS} locale="de" /></div>
+
+  <h2>Das Mahlgrad-Spektrum auf einen Blick</h2>
+  <DiagramFigure title="Mahlgrad nach Zubereitungsmethode" filename="grind-size-chart-spectrum-de" locale="de">
+    <GrindSpectrum locale="de" />
+  </DiagramFigure>
+
+  <h2 id="converter">Eine Einstellung zwischen Mühlen umrechnen</h2>
+  <p>
+    Mühlenskalen sind nicht standardisiert: "12 Klicks" an einer Handmühle können feiner sein als "20" an einer
+    anderen. Dieser Umrechner stellt deine aktuelle Einstellung in Kontext. Wähle deine Mühle und wie weit du dich in
+    ihrem Bereich befindest, und er zeigt, wo andere Mühlen in unseren Daten dieselbe ungefähre Partikelgröße
+    erreichen.
+  </p>
+  <div class="full"><GrindConverter client:visible grinders={grinders} locale="de" /></div>
+  <p class="small muted">
+    Entsprechungen sind eine erste Einstellung zum Ausprobieren, kein Versprechen. Zwei Mühlen mit derselben
+    nominalen Mikrometergröße erzeugen immer noch unterschiedliche Partikelstreuungen, also rechne mit ein bis zwei
+    Stufen Anpassung.
+  </p>
+
+  <h2>Mahlgrad ohne Mikrometer-Messung beschreiben</h2>
+  <p>Die meisten Menschen werden die Partikelgröße nie messen, also hier, wie sich jeder Mahlgrad zwischen den Fingern anfühlt:</p>
+  <ul>
+    <li><strong>Extra fein</strong> (türkischer Kaffee): Mehl oder Puderzucker.</li>
+    <li><strong>Fein</strong> (Espresso): feiner als Speisesalz; klumpt beim Zusammendrücken leicht.</li>
+    <li><strong>Fein-mittel</strong> (Mokkakanne, AeroPress mit kurzer Ziehzeit): Speisesalz.</li>
+    <li><strong>Mittel</strong> (Handfilter, Filterkaffeemaschine): grober Sand.</li>
+    <li><strong>Grob</strong> (French Press): grobes Meersalz.</li>
+    <li><strong>Extra grob</strong> (Cold Brew): zerstoßene Pfefferkörner.</li>
+  </ul>
+
+  <h2>Warum der Mahlgrad so wichtig ist</h2>
+  <p>
+    Wasser extrahiert Geschmack von der Oberfläche der Kaffeepartikel. Kleinere Partikel haben mehr Oberfläche pro
+    Gramm, geben also ihren Geschmack schneller ab. Deshalb brauchen schnelle Methoden einen feinen Mahlgrad (Espresso
+    ist in etwa 30 Sekunden fertig) und langsame Methoden einen groben (Cold Brew zieht fast einen ganzen Tag lang).
+    Stimmt die Kombination nicht, extrahierst du entweder zu wenig, was sauer und dünn schmeckt, oder zu viel, was
+    bitter und trocken schmeckt.
+  </p>
+  <p>
+    Der Mahlgrad verändert auch, wie schnell das Wasser fließt. Bei einem Handfilter verlangsamt feineres Mahlen den
+    Durchlauf und verlängert die Kontaktzeit, sodass eine einzige Mahlgrad-Änderung zwei Variablen bewegt. Ändere
+    jeweils nur eine Sache und halte das
+    <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Verhältnis</a> fest, während du einstellst.
+  </p>
+  <p>
+    Für einen direkten Vergleich der beiden gängigsten Einstellungen lies
+    <a href="/guides/espresso-vs-pour-over-grind/">Espresso- vs. Handfilter-Mahlgrad (auf Englisch)</a>. Wenn du eine
+    Mühle auswählst, <a href="/grinders/">vergleiche alle Mühlen, die wir erfassen (auf Englisch)</a> nach
+    Mahlwerktyp, Preis und Zubereitungsmethode.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+</Article>
+
+<style>
+  .photo-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.1rem 0.75rem;
+    margin: 0 -0.1rem;
+    cursor: grab;
+    background:
+      linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 1.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgb(43 29 22 / 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgb(43 29 22 / 0.18), transparent) right / 0.6rem 100% no-repeat scroll,
+      var(--white);
+  }
+  .photo-row:active { cursor: grabbing; }
+  .photo-row:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  .photo-row__item {
+    flex: 0 0 auto;
+    width: 12rem;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .photo-row__item { width: 15rem; }
+  }
+</style>
+<style>
+  :global(.photo-row__img) { margin: 0 !important; }
+  :global(.photo-row__img img) { aspect-ratio: 1; object-fit: cover; }
+</style>
+
+<script>
+  function enableDragScroll(el: HTMLElement) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    el.addEventListener('pointerdown', (e) => {
+      isDown = true;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      el.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    const stop = () => { isDown = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    el.addEventListener('pointerleave', stop);
+  }
+  document.querySelectorAll<HTMLElement>('.photo-row').forEach(enableDragScroll);
+</script>
