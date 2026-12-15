@@ -4785,10 +4785,72 @@ is next in line for a standalone batch; `GrinderFilter` belongs to the larger, n
 Phase 2 programmatic-pages effort (translating `/grinders/` itself and its ~204 per-grinder and
 grinder×brew-method pages).
 
+**Batch 14 (shipped, commit `d980bed`):** Localized `GrinderQuiz.svelte` and shipped
+`/grinder-quiz/` as es/de/fr. The UI chrome (question legends, result headers, rank labels)
+localizes the same way as every prior batch, via a new `GrinderQuizStrings` table in
+`i18n-strings.ts`.
+
+**New pattern, harder than prior batches: localizing a scoring function's generated prose.**
+`grinder-match.ts`'s `scoreGrinder()` doesn't read its "reasons" text from a data file the way
+`BurrFinder` or `DescaleGenerator` did — it builds English sentences inline as it scores each
+grinder ("Recommended in our dataset for espresso.", "Stepless adjustment, so you can make the
+tiny changes espresso needs.", the price-checked line). Rather than leave that untranslatable,
+threaded an optional `locale` parameter through `scoreGrinder()`/`matchGrinders()`: when set, the
+same sentences are built from template functions in a new `GRINDER_MATCH_REASON_STRINGS` table
+(new file `i18n-grinder-match.ts`, alongside the quiz's own option-label overrides for brew
+methods/budgets/hand-or-electric/priorities) instead of the hardcoded English, including a
+localized list joiner ("y"/"und"/"et") and locale-formatted price and checked-date. Calling
+without a locale — which is what the existing unit tests and the English page both still do — is
+byte-for-byte identical to the pre-batch behavior; confirmed by running `npm test` before and
+after the change, all 5 existing tests passed unchanged. Worth flagging as its own category for
+future batches: a component whose text comes from a *scoring/matching function*, not a static data
+file or the markup itself, needs the same inline-template-function treatment as
+`DescaleGenerator`'s calendar-invite text did in batch 11 — check every "pure" lib file a
+component's results depend on for generated English prose, not just the component's own markup.
+
+Also worth noting as a minor data-flow win: `grinder-match.ts` and `i18n-grinder-match.ts` import
+each other (one for runtime strings, one for `import type` only), which is fine at the type level
+but broke `npm test` specifically, because that suite runs the `.ts` files directly under Node's
+native module resolution rather than through Vite — Node requires explicit `.ts` extensions on
+relative specifiers, unlike Vite/Astro's bundler resolution which both the dev server and
+`astro check` use. Fixed by adding `.ts` to the two new cross-imports in `grinder-match.ts` and
+`i18n-grinder-match.ts`; everything else in the codebase still omits the extension because nothing
+else in `src/lib/` is `import`ed directly by a file under `tests/`. Flagging this so a future batch
+that adds a new lib-to-lib import touching `grinder-match.ts` (the one file `node --test` loads
+directly) remembers to run `npm test`, not just the usual build/links/copy/mobile/creatives suite,
+before considering the batch done — it's the one check among all of them that an i18n refactor of
+a *scoring* file, as opposed to a *data* or *markup* file, can actually break.
+
+Cross-link bonus: the quiz's "buying for someone else?" line now points at the Spanish/German/
+French coffee-gift-finder page (via `translationsFor`) instead of the English one, since batch 13
+shipped that translation — the first time a cross-link in this rollout has pointed at another
+*translated* page rather than falling back to the English original with a "(en inglés)" label.
+
+**Running total:** 15 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
+`ExtractionYieldCalculator`, `EspressoTroubleshooter`, `DescaleGenerator`, `BurrFinder`,
+`CoffeeGiftFinder`, `GrinderQuiz`, plus the shared `UnitToggle`; `GrindConverter` and
+`GrindSpectrum` localized alongside `GrindChart`); 14 of 97 remaining hand-authored English pages
+translated this way (cost-per-cup, bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution,
+caffeine-calculator, caffeine-curfew-calculator, caffeine-half-life-calculator, grind-size-chart,
+extraction-yield-calculator, espresso-troubleshooter, descale-schedule-generator, burr-finder,
+coffee-gift-finder, grinder-quiz). Remaining calculator components still fully English-hardcoded:
+`BrewTimer`, `GrinderFilter`, `RecipeTimer`, plus the always-English utility components
+`EmailCapture`, `SaveSetup`, `SubmitForm` (standing exclusion, unchanged — `SaveSetup` stays
+English inside the now-translated `GrinderQuiz` too, same as every prior batch that embeds it).
+`BrewTimer` and `RecipeTimer` both depend on untranslated `/recipes/` page content and likely need
+either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization —
+bundling with a future `/recipes/` translation push remains the plan. `GrinderFilter` is the last
+calculator component on the backlog and belongs to the larger, not-yet-started Phase 2
+programmatic-pages effort (translating `/grinders/` itself and its ~204 per-grinder and
+grinder×brew-method pages) rather than a standalone batch, since the component and the page it
+lives on would otherwise need translating twice.
+
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, batch 9, batch 10, batch 11, batch 12, and batch 13: still `skipped` ("Skipped due to
-account credit usage exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, and batch 14: still `skipped` ("Skipped
+due to account credit usage exceeded") on all 5 most recent deploys every time.
