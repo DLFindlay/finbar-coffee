@@ -4594,23 +4594,59 @@ page's "Kurzantwort" paragraph was caught proactively (`grep -n "—" <file>` ri
 before running `check-copy`) and fixed the same way as batch 6's three — this preemptive grep is now
 the default step for every new translated paragraph, not just a reaction to `check-copy` failing.
 
-**Running total:** 8 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+**Batch 8 (shipped, commit `d884ba7`):** Localized the `/grind-size-chart/` cluster —
+`GrindChart.svelte` (brew-method comparison table, suited-grinder count, "open in ratio
+calculator" link), `GrindConverter.svelte` (equivalent-settings table, position slider, band-range
+select) and `GrindSpectrum.astro` (the SVG grind-spectrum diagram) — and shipped the page as
+es/de/fr. New `GRIND_CHART_STRINGS`/`GRIND_CONVERTER_STRINGS` tables in `i18n-strings.ts`, plus a
+new `BAND_I18N` table in `i18n-brew-methods.ts` (per-locale overrides for the `espresso`/`filter`/
+`coarse` band labels used by both components). **Scope expansion:** this is the first translated
+page built from the `Article` layout rather than the simpler `Base` layout the batch 1-7 calculator
+pages used; confirmed by reading `Article.astro` that its `RelatedLinks` safely renders nothing for
+a translated path (it's keyed by English paths only) and `PageFeedback` already accepts `locale`,
+so no layout changes were needed. **`DiagramFigure.astro` localized for the first time:** this
+shared diagram-wrapper component (mandated by CLAUDE.md for every inline SVG) had zero locale
+support until now since no translated page had used it; added a `locale?: Locale` prop and a new
+`DIAGRAM_FIGURE_STRINGS` table for its Zoom/Download/Share/Close toolbar and "Tap to zoom" hint,
+so every future translated page with a diagram gets this for free. **New convention adopted:**
+read `es/guias/ratio-cafe-agua.astro` in full and confirmed the house pattern for linking to a
+not-yet-translated internal page from a translated one — keep the English href, label it
+"(en inglés)"/"(auf Englisch)"/"(en anglais)" rather than mixing languages silently; applied this to
+the new pages' links to `/how-we-test/#microns`, `/guides/espresso-vs-pour-over-grind/` and
+`/grinders/`. **Design fix caught before any build:** the first draft of `GrindConverter`'s
+position-indicator sentence used a single `positionLabel(where, microns)` string function with a
+literal `<strong>` tag rendered via `{@html}`; reworked into two fields
+(`positionPrefix: string` + `positionSuffix(microns)`) so the bold span composes natively in Svelte
+markup with no `{@html}` needed. **Grammar fix caught before any build:** German capitalizes nouns
+regardless of sentence position, so `noneListed`/`countListed` (`GrindChart`) and `noMatches`
+(`GrindConverter`) had `.toLowerCase()` removed from their German band-label interpolation only
+(Spanish/French correctly keep it); also fixed `colRange`'s header composition so the
+already-prefixed band label (e.g. "Rango espresso") isn't double-worded.
+
+**Running total:** 9 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
 `CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
-`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, plus the shared `UnitToggle`);
-7 of 97 remaining hand-authored English pages translated this way (cost-per-cup,
-bean-weight-to-volume, moka-pot-ratio, cold-brew-dilution, caffeine-calculator,
-caffeine-curfew-calculator, caffeine-half-life-calculator). Remaining calculator components still
-fully English-hardcoded and still to localize: `GrindChart`, and others not yet audited.
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`, plus the shared
+`UnitToggle`; `GrindConverter` and `GrindSpectrum` localized in the same batch); 8 of 97 remaining
+hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
+moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator,
+caffeine-half-life-calculator, grind-size-chart). Remaining calculator components still fully
+English-hardcoded and still to localize: not yet audited beyond this cluster.
 
 **Lesson carried forward:** every batch that touches a shared component should grep for every
 other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
 done, since a shared-component fix can silently affect pages shipped in an earlier batch. Also:
 every new `.calc { display: grid; ...}` rule should get `grid-template-columns: minmax(0, 1fr)`
 by default going forward, not just as a reactive fix — it's cheap insurance against the same
-mobile-overflow class of bug recurring in every future calculator component.
+mobile-overflow class of bug recurring in every future calculator component. New this batch: when
+a shared non-calculator component (a diagram wrapper, a card, anything reused across guides) gets
+its first locale prop, check whether it's used by future translated pages too, not just the one
+triggering the change — `DiagramFigure` will now serve every translated page with a diagram, not
+just this one.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
-Netlify's billing/plan page, which is outside what can be done for free from here.
+Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
+batch 8: still `skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent
+deploys.
