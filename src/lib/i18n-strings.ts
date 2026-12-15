@@ -643,6 +643,88 @@ export const CAFFEINE_CALCULATOR_STRINGS: Record<Locale, CaffeineCalculatorStrin
   },
 };
 
+export interface CaffeineCurfewStrings {
+  title: string;
+  drinkLabel: string;
+  sizeLabel: string;
+  bedtimeLabel: string;
+  halfLifePrefix: string;
+  presetsAria: string;
+  customValue: string;
+  sourceLabel: string;
+  resultLabel: string;
+  anyTime: string;
+  alreadySafeLine: (mg: string, marker: number) => string;
+  curfewLine: (mg: string, marker: number, bedClock: string, remainingMg: string) => string;
+  sixHourNote: (clock: string) => string;
+  copyLink: string;
+  linkCopied: string;
+  runsOffline: string;
+}
+
+export const CAFFEINE_CURFEW_STRINGS: Record<Locale, CaffeineCurfewStrings> = {
+  es: {
+    title: 'Tu bebida y tu hora de dormir',
+    drinkLabel: 'Bebida',
+    sizeLabel: 'Tamaño',
+    bedtimeLabel: 'Hora de dormir',
+    halfLifePrefix: 'Vida media de la cafeína:',
+    presetsAria: 'Valores predefinidos de vida media',
+    customValue: 'Valor personalizado.',
+    sourceLabel: 'Fuente:',
+    resultLabel: 'Tu límite de cafeína para esta bebida',
+    anyTime: 'A cualquier hora',
+    alreadySafeLine: (mg, marker) =>
+      `${mg} ya está por debajo de ${marker} mg, nuestra marca aproximada para dosis que afectan al sueño, sin importar lo cerca de dormir que la tomes.`,
+    curfewLine: (mg, marker, bedClock, remainingMg) =>
+      `Tómala antes de esa hora y ${mg} debería caer por debajo de ${marker} mg hacia ${bedClock}. Si la tomas más tarde, aún tendrías unos ${remainingMg} o más en el cuerpo a la hora de dormir.`,
+    sixHourNote: (clock) => `La regla general de las 6 horas de higiene del sueño pondría tu última toma a las ${clock}, sea cual sea la dosis.`,
+    copyLink: 'Copiar enlace a esta combinación',
+    linkCopied: 'Enlace copiado',
+    runsOffline: 'Funciona íntegramente en tu navegador, también sin conexión una vez cargado.',
+  },
+  de: {
+    title: 'Dein Getränk und deine Schlafenszeit',
+    drinkLabel: 'Getränk',
+    sizeLabel: 'Größe',
+    bedtimeLabel: 'Schlafenszeit',
+    halfLifePrefix: 'Koffein-Halbwertszeit:',
+    presetsAria: 'Voreinstellungen für die Halbwertszeit',
+    customValue: 'Eigener Wert.',
+    sourceLabel: 'Quelle:',
+    resultLabel: 'Deine Koffein-Sperrstunde für dieses Getränk',
+    anyTime: 'Jederzeit',
+    alreadySafeLine: (mg, marker) =>
+      `${mg} liegt bereits unter ${marker} mg, unserer groben Marke für schlafbeeinträchtigende Dosen, egal wie kurz vor dem Schlafengehen du es trinkst.`,
+    curfewLine: (mg, marker, bedClock, remainingMg) =>
+      `Trink es bis dahin, und ${mg} sollten bis ${bedClock} unter ${marker} mg fallen. Trinkst du es später, hättest du zur Schlafenszeit noch etwa ${remainingMg} oder mehr im Körper.`,
+    sixHourNote: (clock) => `Die pauschale 6-Stunden-Regel der Schlafhygiene würde deine letzte Tasse unabhängig von der Dosis auf ${clock} legen.`,
+    copyLink: 'Link zu dieser Kombination kopieren',
+    linkCopied: 'Link kopiert',
+    runsOffline: 'Läuft vollständig in deinem Browser, nach dem Laden auch offline.',
+  },
+  fr: {
+    title: 'Votre boisson et votre heure de coucher',
+    drinkLabel: 'Boisson',
+    sizeLabel: 'Taille',
+    bedtimeLabel: 'Heure de coucher',
+    halfLifePrefix: 'Demi-vie de la caféine :',
+    presetsAria: 'Préréglages de demi-vie',
+    customValue: 'Valeur personnalisée.',
+    sourceLabel: 'Source :',
+    resultLabel: 'Votre heure limite de caféine pour cette boisson',
+    anyTime: "N'importe quand",
+    alreadySafeLine: (mg, marker) =>
+      `${mg} est déjà sous ${marker} mg, notre repère approximatif pour les doses qui perturbent le sommeil, quelle que soit l'heure à laquelle vous la buvez avant de vous coucher.`,
+    curfewLine: (mg, marker, bedClock, remainingMg) =>
+      `Buvez-la avant cette heure et ${mg} devrait passer sous ${marker} mg d'ici ${bedClock}. Si vous la buvez plus tard, il vous resterait encore environ ${remainingMg} ou plus dans l'organisme au coucher.`,
+    sixHourNote: (clock) => `La règle générale d'hygiène du sommeil des 6 heures placerait votre dernière prise à ${clock}, quelle que soit la dose.`,
+    copyLink: 'Copier le lien vers cette combinaison',
+    linkCopied: 'Lien copié',
+    runsOffline: 'Fonctionne entièrement dans votre navigateur, hors ligne aussi une fois chargé.',
+  },
+};
+
 type Dict = Record<'en' | Locale, ChromeStrings>;
 
 export const CHROME_STRINGS: Dict = {

@@ -17,6 +17,17 @@
     fromDayMinutes,
   } from '../lib/caffeine-half-life';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { CAFFEINE_CURFEW_STRINGS } from '../lib/i18n-strings';
+  import {
+    CAFFEINE_DRINK_I18N,
+    CAFFEINE_GROUP_I18N,
+    CAFFEINE_ESPRESSO_SIZE_LABELS,
+    CAFFEINE_HALF_LIFE_PRESET_I18N,
+  } from '../lib/i18n-caffeine';
+
+  let { locale }: { locale?: Locale } = $props();
+  const t = $derived(locale ? CAFFEINE_CURFEW_STRINGS[locale] : undefined);
 
   let drinkId = $state('brewed');
   let size = $state(1);
@@ -46,11 +57,18 @@
   const mg = (n: number) => `${Math.round(n)} mg`;
   const hrs = (h: number) => (h === Math.round(h) ? `${h} h` : `${h.toFixed(1)} h`);
 
-  function sizeLabel(s: DrinkSize, isUs: boolean): string {
-    if (s.label) return s.label;
+  function sizeLabel(drinkId: string, s: DrinkSize, index: number, isUs: boolean): string {
+    if (s.label) {
+      const localized = locale && drinkId === 'espresso' ? CAFFEINE_ESPRESSO_SIZE_LABELS[locale][index] : undefined;
+      return localized ?? s.label;
+    }
     if (s.ml == null) return '';
     return isUs ? `${Math.round(s.ml / ML_PER_FL_OZ)} fl oz` : `${Math.round(s.ml / 5) * 5} ml`;
   }
+
+  const drinkName = (d: { id: string; name: string }) => (locale ? (CAFFEINE_DRINK_I18N[locale][d.id]?.name ?? d.name) : d.name);
+  const groupName = (g: string) => (locale ? (CAFFEINE_GROUP_I18N[locale][g] ?? g) : g);
+  const presetText = (p: (typeof PRESETS)[number]) => (locale ? CAFFEINE_HALF_LIFE_PRESET_I18N[locale][p.id] : undefined);
 
   const logUse = debounce((field: string) => {
     track('caffeine_curfew_use', {
@@ -107,77 +125,89 @@
 
 <div class="curfew card">
   <div class="curfew__top">
-    <h2 class="curfew__title">Your drink and bedtime</h2>
-    <UnitToggle source="caffeine_curfew" />
+    <h2 class="curfew__title">{t?.title ?? 'Your drink and bedtime'}</h2>
+    <UnitToggle source="caffeine_curfew" {locale} />
   </div>
 
   <div class="row">
     <label class="field field--drink">
-      <span>Drink</span>
+      <span>{t?.drinkLabel ?? 'Drink'}</span>
       <select value={drinkId} onchange={(e) => setDrink(e.currentTarget.value)}>
         {#each groups as g}
-          <optgroup label={g}>
-            {#each DRINKS.filter((x) => x.group === g) as x}<option value={x.id}>{x.name}</option>{/each}
+          <optgroup label={groupName(g)}>
+            {#each DRINKS.filter((x) => x.group === g) as x}<option value={x.id}>{drinkName(x)}</option>{/each}
           </optgroup>
         {/each}
       </select>
     </label>
     <label class="field field--size">
-      <span>Size</span>
+      <span>{t?.sizeLabel ?? 'Size'}</span>
       <select value={size} onchange={(e) => { size = Number(e.currentTarget.value); changed('size'); }}>
-        {#each drink.sizes as sz, i}<option value={i}>{sizeLabel(sz, us)}</option>{/each}
+        {#each drink.sizes as sz, i}<option value={i}>{sizeLabel(drinkId, sz, i, us)}</option>{/each}
       </select>
     </label>
     <label class="field field--time">
-      <span>Bedtime</span>
+      <span>{t?.bedtimeLabel ?? 'Bedtime'}</span>
       <input type="time" value={bedtime} oninput={(e) => { if (e.currentTarget.value) { bedtime = e.currentTarget.value; changed('bedtime'); } }} />
     </label>
   </div>
 
   <label class="field field--hl">
-    <span>Caffeine half-life: <strong>{hrs(halfLife)}</strong>{preset ? ` (${preset.label.split(',')[0].toLowerCase()})` : ''}</span>
+    <span>{t?.halfLifePrefix ?? 'Caffeine half-life:'} <strong>{hrs(halfLife)}</strong>{preset ? ` (${presetText(preset)?.shortLabel ?? preset.label.split(',')[0].toLowerCase()})` : ''}</span>
     <input type="range" min={SLIDER_RANGE_H.min} max={SLIDER_RANGE_H.max} step="0.5" value={halfLife}
       oninput={(e) => { halfLife = Number(e.currentTarget.value); changed('half_life'); }} aria-describedby="hl-note" />
   </label>
-  <div class="presets" role="group" aria-label="Half-life presets">
+  <div class="presets" role="group" aria-label={t?.presetsAria ?? 'Half-life presets'}>
     {#each PRESETS as p}
-      <button type="button" class="chip" aria-pressed={halfLife === p.hours} onclick={() => { halfLife = p.hours; changed('preset'); }}>{p.label}</button>
+      <button type="button" class="chip" aria-pressed={halfLife === p.hours} onclick={() => { halfLife = p.hours; changed('preset'); }}>{presetText(p)?.label ?? p.label}</button>
     {/each}
   </div>
   <p id="hl-note" class="small muted">
-    {preset ? preset.note : 'Custom value.'} Source:
+    {(preset ? presetText(preset)?.note ?? preset.note : t?.customValue ?? 'Custom value.')} {t?.sourceLabel ?? 'Source:'}
     <a href={HALF_LIFE_SOURCES[preset?.source ?? 'efsa'].url} rel="noopener">{preset?.source === 'statpearls' ? 'NIH StatPearls' : 'EFSA 2015'}</a>.
   </p>
 
   <div class="result" aria-live="polite">
-    <span class="result__label">Your caffeine curfew for this drink</span>
+    <span class="result__label">{t?.resultLabel ?? 'Your caffeine curfew for this drink'}</span>
     {#if alreadySafe}
-      <strong class="result__time">Any time</strong>
+      <strong class="result__time">{t?.anyTime ?? 'Any time'}</strong>
       <span class="result__line">
-        {mg(doseMg)} is already under {SLEEP_MARKER_MG} mg, our rough marker for sleep-affecting doses, however
-        close to bedtime you drink it.
+        {#if t}
+          {t.alreadySafeLine(mg(doseMg), SLEEP_MARKER_MG)}
+        {:else}
+          {mg(doseMg)} is already under {SLEEP_MARKER_MG} mg, our rough marker for sleep-affecting doses, however
+          close to bedtime you drink it.
+        {/if}
       </span>
     {:else}
       <strong class="result__time">{clock(curfewMin)}</strong>
       <span class="result__line">
-        Drink it by then and {mg(doseMg)} should fall under {SLEEP_MARKER_MG} mg by {clock(bedMin)}. Have it later
-        and you'd still have about {mg(remaining(doseMg, hoursNeeded, halfLife))} or more in your system at bedtime.
+        {#if t}
+          {t.curfewLine(mg(doseMg), SLEEP_MARKER_MG, clock(bedMin), mg(remaining(doseMg, hoursNeeded, halfLife)))}
+        {:else}
+          Drink it by then and {mg(doseMg)} should fall under {SLEEP_MARKER_MG} mg by {clock(bedMin)}. Have it later
+          and you'd still have about {mg(remaining(doseMg, hoursNeeded, halfLife))} or more in your system at bedtime.
+        {/if}
       </span>
     {/if}
     <span class="result__sub small muted">
-      The flat 6-hour sleep-hygiene rule of thumb would put your last call at {clock(lastCallMin)} regardless of
-      dose.
+      {#if t}
+        {t.sixHourNote(clock(lastCallMin))}
+      {:else}
+        The flat 6-hour sleep-hygiene rule of thumb would put your last call at {clock(lastCallMin)} regardless of
+        dose.
+      {/if}
     </span>
   </div>
 
   <div class="calc__actions">
-    <button class="btn" type="button" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link to this recipe'}</button>
-    <span class="small muted">Runs entirely in your browser, offline too once loaded.</span>
+    <button class="btn" type="button" onclick={copyLink}>{copied ? (t?.linkCopied ?? 'Link copied') : (t?.copyLink ?? 'Copy link to this recipe')}</button>
+    <span class="small muted">{t?.runsOffline ?? 'Runs entirely in your browser, offline too once loaded.'}</span>
   </div>
 </div>
 
 <style>
-  .curfew { display: grid; gap: 1rem; }
+  .curfew { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .curfew__top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
   .curfew__title { margin: 0; font-size: 1.3rem; }
   .row {

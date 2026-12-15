@@ -97,3 +97,67 @@ export function caffeineNoteFor(locale: Locale, size: DrinkSize): string | undef
   if (t.kind === 'solo') return SOLO_NOTE[locale](t.doseG, t.ratio);
   return ESPRESSO_DOUBLE_NOTE[locale](t.doseG, t.yieldG);
 }
+
+/**
+ * Per-locale overrides for caffeine-half-life.ts's PRESETS (used by the curfew calculator).
+ * `shortLabel` is the lowercase parenthetical shown next to the half-life slider value (e.g.
+ * "(typical adult)") — kept separate from `label` because it can't be derived by splitting the
+ * English label on a comma in every language.
+ */
+export interface HalfLifePresetText {
+  label: string;
+  shortLabel: string;
+  note: string;
+}
+
+export const CAFFEINE_HALF_LIFE_PRESET_I18N: Record<Locale, Record<string, HalfLifePresetText>> = {
+  es: {
+    typical: { label: 'Adulto típico, 5 h', shortLabel: 'adulto típico', note: 'StatPearls: unas 5 horas en el adulto medio.' },
+    efsa: { label: 'Estimación de la EFSA, 4 h', shortLabel: 'estimación de la efsa', note: 'EFSA: unas 4 horas, rango de 2 a 8 aproximadamente.' },
+    fast: { label: 'Extremo rápido de lo normal, 2 h', shortLabel: 'extremo rápido de lo normal', note: 'Extremo bajo del rango de 2 a 8 horas que da la EFSA para adultos.' },
+    slow: { label: 'Extremo lento de lo normal, 8 h', shortLabel: 'extremo lento de lo normal', note: 'Extremo alto del rango de 2 a 8 horas que da la EFSA para adultos.' },
+    pregnancy: {
+      label: 'Embarazo avanzado, hasta 15 h',
+      shortLabel: 'embarazo avanzado',
+      note: 'StatPearls: hasta 15 horas en el último trimestre. Habla con tu médico sobre la cafeína en el embarazo.',
+    },
+  },
+  de: {
+    typical: { label: 'Typischer Erwachsener, 5 Std.', shortLabel: 'typischer erwachsener', note: 'StatPearls: etwa 5 Stunden beim durchschnittlichen Erwachsenen.' },
+    efsa: { label: 'EFSA-Schätzung, 4 Std.', shortLabel: 'efsa-schätzung', note: 'EFSA: etwa 4 Stunden, Spanne etwa 2 bis 8.' },
+    fast: {
+      label: 'Schnelles Ende des Normalbereichs, 2 Std.',
+      shortLabel: 'schnelles ende des normalbereichs',
+      note: 'Unteres Ende der 2-bis-8-Stunden-Spanne, die die EFSA für Erwachsene angibt.',
+    },
+    slow: {
+      label: 'Langsames Ende des Normalbereichs, 8 Std.',
+      shortLabel: 'langsames ende des normalbereichs',
+      note: 'Oberes Ende der 2-bis-8-Stunden-Spanne, die die EFSA für Erwachsene angibt.',
+    },
+    pregnancy: {
+      label: 'Späte Schwangerschaft, bis zu 15 Std.',
+      shortLabel: 'späte schwangerschaft',
+      note: 'StatPearls: bis zu 15 Stunden im letzten Trimester. Sprich mit deiner Ärztin oder deinem Arzt über Koffein in der Schwangerschaft.',
+    },
+  },
+  fr: {
+    typical: { label: 'Adulte type, 5 h', shortLabel: 'adulte type', note: "StatPearls : environ 5 heures chez l'adulte moyen." },
+    efsa: { label: "Estimation de l'EFSA, 4 h", shortLabel: "estimation de l'efsa", note: 'EFSA : environ 4 heures, fourchette d\'environ 2 à 8.' },
+    fast: {
+      label: 'Extrémité rapide de la normale, 2 h',
+      shortLabel: 'extrémité rapide de la normale',
+      note: "Borne basse de la fourchette de 2 à 8 heures donnée par l'EFSA pour les adultes.",
+    },
+    slow: {
+      label: 'Extrémité lente de la normale, 8 h',
+      shortLabel: 'extrémité lente de la normale',
+      note: "Borne haute de la fourchette de 2 à 8 heures donnée par l'EFSA pour les adultes.",
+    },
+    pregnancy: {
+      label: "Grossesse avancée, jusqu'à 15 h",
+      shortLabel: 'grossesse avancée',
+      note: "StatPearls : jusqu'à 15 heures au dernier trimestre. Parlez-en à votre médecin au sujet de la caféine pendant la grossesse.",
+    },
+  },
+};

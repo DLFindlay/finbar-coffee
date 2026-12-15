@@ -1,0 +1,107 @@
+---
+/**
+ * German translation of /caffeine-curfew-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-curfew-calculator-hero.jpg';
+import CaffeineCurfewCalculator from '../../components/CaffeineCurfewCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { HALF_LIFE_SOURCES, SLEEP_MARKER_MG, SLEEP_GAP_H, TYPICAL_HALF_LIFE_H } from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/de/koffein-sperrstunden-rechner/';
+const title = 'Koffein-Sperrstunden-Rechner';
+const description =
+  'Wähle ein Getränk und deine Schlafenszeit, und finde die späteste Uhrzeit, zu der du es trinken kannst und bis dahin noch unter eine schlafstörende Dosis fällst, auf Basis eines Koffein-Halbwertszeit-Modells erster Ordnung.';
+
+const faq = [
+  {
+    q: 'Was zählt als „schlafstörende" Dosis?',
+    a: `Dieses Tool verwendet ${SLEEP_MARKER_MG} mg als groben Richtwert, basierend auf der Sicherheitsbewertung der EFSA von 2015, die ergab, dass Einzeldosen von etwa 100 mg kurz vor dem Schlafengehen die Einschlafzeit verlängerten und die Schlafdauer verkürzten, während Dosen unter 100 mg diesen Effekt im Allgemeinen nicht zeigten. Es ist ein Richtwert, keine feste medizinische Grenze, und die Empfindlichkeit ist von Person zu Person unterschiedlich.`,
+  },
+  {
+    q: 'Warum ändert sich meine Sperrstunde, wenn ich den Halbwertszeit-Regler bewege?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} gibt die Halbwertszeit beim durchschnittlichen Erwachsenen mit etwa 5 Stunden an, aber die normale Spanne reicht von 2 bis 8 Stunden, und bestimmte Faktoren (späte Schwangerschaft, manche Medikamente, Rauchen) verschieben sie weiter. Eine kürzere Halbwertszeit baut Koffein schneller ab, was deine Sperrstunde nach hinten verschiebt; eine längere verschiebt sie nach vorne.`,
+  },
+  {
+    q: 'Gibt es nicht einfach eine pauschale Regel wie „kein Koffein nach 14 Uhr"?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} empfiehlt, mindestens ${SLEEP_GAP_H} Stunden vor dem Schlafengehen auf nennenswerte Koffeinmengen zu verzichten; das ist die pauschale Regel, die dieses Tool neben seiner eigenen dosisbasierten Schätzung zeigt. Beide liegen bei einer typischen Halbwertszeit und einem typischen Kaffee meist nah beieinander, aber eine pauschale Regel kann dir nicht sagen, dass ein einzelner Espresso-Shot später noch unbedenklicher ist als ein großes Energy-Getränk.`,
+  },
+  {
+    q: 'Ich trinke mehrmals am Tag Koffein. Berücksichtigt das Tool das?',
+    a: 'Nein, dieses Tool ist auf jeweils ein Getränk ausgelegt, um direkt die Frage „wie spät darf ich diese Tasse trinken" zu beantworten. Um mehrere Getränke über den Tag zu stapeln und eine laufende Summe zur Schlafenszeit zu sehen, bräuchtest du einen Halbwertszeit-Rechner für mehrere Getränke.',
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Koffein-Sperrstunden-Rechner"
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Koffein-Sperrstunde', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Koffein-Sperrstunden-Rechner', path, description, [
+      'Späteste sichere Trinkzeit für eine Ziel-Schlafenszeit',
+      'Halbwertszeit-Regler mit Voreinstellungen und zitierten Quellen',
+      'Einheiten in US-amerikanischem und metrischem System',
+      'Teilbare Links zur gewählten Kombination',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle ein Getränk und deine Schlafenszeit. Wir berechnen die späteste Uhrzeit, zu der du es trinken
+      kannst und bis dahin noch unter eine schlafstörende Dosis fällst.
+    </p>
+    <ArticleHero src={heroImage} alt="Eine Tasse Kaffee neben einer Uhr, als Sinnbild für eine abendliche Koffein-Sperrstunde" />
+
+    <CaffeineCurfewCalculator client:load locale="de" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Kurzantwort:</strong> bei einer typischen Halbwertszeit von {TYPICAL_HALF_LIFE_H} Stunden
+          braucht eine einzelne 8-fl-oz-Tasse Filterkaffee (etwa 96 mg) ungefähr 5–6 Stunden, um unter
+          {SLEEP_MARKER_MG} mg zu fallen, nahe an der pauschalen {SLEEP_GAP_H}-Stunden-Regel. Ein großes
+          Energy-Getränk oder mehrere Espresso-Shots brauchen deutlich länger.
+        </p>
+      </div>
+
+      <h2>Warum die Sperrstunde vom Getränk abhängt, nicht nur von der Uhrzeit</h2>
+      <p>
+        Eine pauschale Regel wie „kein Koffein nach 14 Uhr" behandelt jedes Getränk gleich, aber ein einzelner
+        Espresso-Shot (etwa 63 mg) und ein großes Energy-Getränk (oft 200 mg oder mehr) bauen sich nicht im
+        gleichen Tempo ab. Dieser Rechner nutzt dasselbe Modell der Elimination erster Ordnung wie unsere
+        vollständige Koffein-Halbwertszeit-Berechnung, nur umgekehrt: Statt zu fragen „wie viel ist zur
+        Schlafenszeit noch da", löst er, welche späteste Uhrzeit dich bis dahin unter {SLEEP_MARKER_MG} mg
+        bringt.
+      </p>
+      <p>
+        Dieser Richtwert stammt von {HALF_LIFE_SOURCES.efsa.label.split('.')[0]}, die feststellte, dass
+        Einzeldosen von etwa 100 mg kurz vor dem Schlafengehen die Einschlafzeit messbar verlängerten und die
+        Schlafdauer verkürzten. Das ist eine vernünftige Linie zum Planen, keine Garantie, dass alles darunter
+        für jeden Schläfer unbedenklich ist.
+      </p>
+
+      <h2>Die Halbwertszeit schwankt mehr, als die meisten erwarten</h2>
+      <p>
+        {HALF_LIFE_SOURCES.statpearls.label} gibt die typische Halbwertszeit beim Erwachsenen mit etwa
+        5 Stunden an, mit einer normalen Spanne von ungefähr 2 bis 8 Stunden je nach Person, und bis zu
+        15 Stunden im letzten Trimester der Schwangerschaft. Der Regler zeigt, wie stark allein diese Spanne
+        deine persönliche Sperrstunde verschiebt, oft um mehrere Stunden in die eine oder andere Richtung,
+        noch bevor das konkrete Getränk überhaupt berücksichtigt wird.
+      </p>
+
+      <Faq items={faq} heading="Häufige Fragen" />
+    </div>
+  </div>
+</Base>

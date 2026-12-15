@@ -1,0 +1,108 @@
+---
+/**
+ * French translation of /caffeine-curfew-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-curfew-calculator-hero.jpg';
+import CaffeineCurfewCalculator from '../../components/CaffeineCurfewCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { HALF_LIFE_SOURCES, SLEEP_MARKER_MG, SLEEP_GAP_H, TYPICAL_HALF_LIFE_H } from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/fr/calculateur-heure-limite-cafeine/';
+const title = 'Calculateur de l’heure limite de la caféine';
+const description =
+  'Choisissez une boisson et votre heure de coucher, et trouvez l’heure la plus tardive à laquelle la boire tout en restant sous une dose qui perturbe le sommeil, grâce à un modèle de demi-vie de la caféine du premier ordre.';
+
+const faq = [
+  {
+    q: 'Qu’est-ce qui compte comme une dose « qui perturbe le sommeil » ?',
+    a: `Cet outil utilise ${SLEEP_MARKER_MG} mg comme repère approximatif, basé sur l’avis de sécurité 2015 de l’EFSA, qui a montré que des doses uniques d’environ 100 mg prises près du coucher augmentaient la latence d’endormissement et réduisaient la durée du sommeil, alors que les doses inférieures à 100 mg ne montraient généralement pas cet effet. C’est un repère, pas une limite médicale stricte, et la sensibilité varie d’une personne à l’autre.`,
+  },
+  {
+    q: 'Pourquoi mon heure limite change-t-elle si je déplace le curseur de demi-vie ?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} situe la demi-vie de l’adulte moyen à environ 5 heures, mais la fourchette normale va de 2 à 8 heures, et certains facteurs (grossesse avancée, certains médicaments, le tabagisme) la décalent davantage. Une demi-vie plus courte élimine la caféine plus vite, ce qui repousse votre heure limite ; une demi-vie plus longue l’avance.`,
+  },
+  {
+    q: 'N’existe-t-il pas simplement une règle fixe, comme « pas de caféine après 14 h » ?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} recommande d’éviter une prise importante de caféine au moins ${SLEEP_GAP_H} heures avant le coucher, ce qui est la règle fixe que cet outil affiche à côté de sa propre estimation basée sur la dose. Les deux se rejoignent généralement pour une demi-vie typique et un café typique, mais une règle fixe ne peut pas vous dire qu’un seul shot d’espresso est plus sûr plus tard qu’une grande boisson énergisante.`,
+  },
+  {
+    q: 'Je bois plusieurs boissons dans la journée. L’outil en tient-il compte ?',
+    a: 'Non, cet outil est conçu pour une boisson à la fois, afin de répondre directement à « quelle est mon heure limite pour cette tasse ». Pour cumuler plusieurs boissons sur la journée et voir un total courant au coucher, il faudrait un calculateur de demi-vie multi-boissons.',
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Calculateur de l'heure limite de la caféine"
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Heure limite de la caféine', path }]}
+  schema={[
+    webAppSchema('Calculateur de l’heure limite de la caféine de Finbar Coffee', path, description, [
+      'Dernière heure sûre pour boire à une heure de coucher cible',
+      'Curseur de demi-vie avec préréglages et sources citées',
+      'Unités américaines et métriques',
+      'Liens partageables vers la combinaison choisie',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Choisissez une boisson et votre heure de coucher. Nous calculerons l’heure la plus tardive à laquelle
+      la boire tout en restant sous une dose qui perturbe le sommeil.
+    </p>
+    <ArticleHero src={heroImage} alt="Une tasse de café à côté d’une horloge, symbolisant une heure limite de caféine en fin de journée" />
+
+    <CaffeineCurfewCalculator client:load locale="fr" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Réponse rapide :</strong> avec une demi-vie typique de {TYPICAL_HALF_LIFE_H} heures,
+          une seule tasse de 8 fl oz de café filtre (environ 96 mg) met environ 5 à 6 heures
+          à passer sous {SLEEP_MARKER_MG} mg, proche de la règle fixe de {SLEEP_GAP_H} heures. Une
+          grande boisson énergisante ou plusieurs shots d’espresso mettent nettement plus longtemps.
+        </p>
+      </div>
+
+      <h2>Pourquoi l’heure limite dépend de la boisson, pas seulement de l’horloge</h2>
+      <p>
+        Une règle fixe du type « pas de caféine après 14 h » traite toutes les boissons de la
+        même façon, mais un seul shot d’espresso (environ 63 mg) et une grande boisson énergisante
+        (souvent 200 mg ou plus) ne s’éliminent pas selon le même rythme. Ce calculateur applique le
+        même modèle d’élimination du premier ordre que notre calcul complet de demi-vie de la
+        caféine, mais à l’envers : au lieu de demander « combien en reste-t-il au coucher », il
+        résout quelle est l’heure la plus tardive qui vous laisse sous {SLEEP_MARKER_MG} mg à ce
+        moment-là.
+      </p>
+      <p>
+        Ce repère vient de {HALF_LIFE_SOURCES.efsa.label.split('.')[0]}, qui a montré que des doses uniques
+        d’environ 100 mg prises près du coucher augmentaient de façon mesurable la latence
+        d’endormissement et réduisaient la durée du sommeil. C’est une ligne raisonnable pour planifier,
+        pas une garantie que tout ce qui est en dessous est inoffensif pour chaque dormeur.
+      </p>
+
+      <h2>La demi-vie varie plus que ce que la plupart des gens pensent</h2>
+      <p>
+        {HALF_LIFE_SOURCES.statpearls.label} situe la demi-vie typique de l’adulte à environ 5 heures,
+        avec une fourchette normale d’environ 2 à 8 heures selon la personne, et jusqu’à 15 heures au
+        dernier trimestre de la grossesse. Déplacer le curseur montre à quel point cette seule fourchette
+        décale votre heure limite personnelle, souvent de plusieurs heures dans un sens ou dans l’autre,
+        avant même de tenir compte de la boisson précise.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

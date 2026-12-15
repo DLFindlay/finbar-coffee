@@ -1,0 +1,107 @@
+---
+/**
+ * Spanish translation of /caffeine-curfew-calculator/ (docs/STRATEGY.md → "Full-site translation").
+ * SaveSetup/EmailCapture/RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet
+ * internationalized, so they're left out here rather than shown half-translated.
+ */
+import Base from '../../layouts/Base.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/caffeine-curfew-calculator-hero.jpg';
+import CaffeineCurfewCalculator from '../../components/CaffeineCurfewCalculator.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { HALF_LIFE_SOURCES, SLEEP_MARKER_MG, SLEEP_GAP_H, TYPICAL_HALF_LIFE_H } from '../../lib/caffeine-half-life';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const path = '/es/calculadora-hora-limite-cafeina/';
+const title = 'Calculadora de la hora límite de la cafeína';
+const description =
+  'Elige una bebida y tu hora de dormir, y descubre la hora más tardía a la que puedes tomarla y aún quedar por debajo de una dosis que afecta al sueño, con un modelo de vida media de la cafeína de primer orden.';
+
+const faq = [
+  {
+    q: '¿Qué cuenta como una dosis "que afecta al sueño"?',
+    a: `Esta herramienta usa ${SLEEP_MARKER_MG} mg como marca aproximada, basada en la opinión de seguridad de 2015 de la EFSA, que encontró que las dosis de unos 100 mg cerca de la hora de dormir aumentaban la latencia del sueño y reducían su duración, mientras que las dosis por debajo de 100 mg en general no mostraban ese efecto. Es una marca orientativa, no un límite médico estricto, y la sensibilidad varía de una persona a otra.`,
+  },
+  {
+    q: '¿Por qué cambia mi hora límite si muevo el control deslizante de vida media?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} sitúa la vida media del adulto medio en unas 5 horas, pero el rango normal va de 2 a 8 horas, y ciertos factores (embarazo avanzado, algunos medicamentos, el tabaquismo) la desplazan aún más. Una vida media más corta elimina la cafeína más rápido, lo que retrasa tu hora límite; una más larga la adelanta.`,
+  },
+  {
+    q: '¿No existe simplemente una regla fija, como "nada de cafeína después de las 14:00"?',
+    a: `${HALF_LIFE_SOURCES.statpearls.label} recomienda evitar una ingesta sustancial de cafeína al menos ${SLEEP_GAP_H} horas antes de dormir, que es la regla fija que esta herramienta muestra junto a su propia estimación basada en la dosis. Las dos suelen quedar cerca para una vida media típica y un café típico, pero una regla fija no puede decirte que un solo shot de espresso es más seguro más tarde que una bebida energética grande.`,
+  },
+  {
+    q: 'Tomo más de una bebida a lo largo del día. ¿Esto lo tiene en cuenta?',
+    a: 'No, esta herramienta está pensada para una bebida a la vez, para responder directamente "¿cuál es mi hora límite para esta taza?". Para combinar varias bebidas a lo largo del día y ver un total acumulado a la hora de dormir, necesitarías una calculadora de vida media de varias bebidas.',
+  },
+];
+---
+<Base
+  title={title}
+  seoTitle="Calculadora de la hora límite de la cafeína"
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Hora límite de la cafeína', path }]}
+  schema={[
+    webAppSchema('Calculadora de la hora límite de la cafeína de Finbar Coffee', path, description, [
+      'Última hora segura para tomar una bebida con una hora de dormir objetivo',
+      'Control deslizante de vida media con valores predefinidos y fuentes citadas',
+      'Unidades en sistema estadounidense y métrico',
+      'Enlaces para compartir la combinación elegida',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Elige una bebida y tu hora de dormir. Calcularemos la hora más tardía a la que puedes tomarla y aún quedar
+      por debajo de una dosis que afecta al sueño.
+    </p>
+    <ArticleHero src={heroImage} alt="Una taza de café junto a un reloj, que representa un límite de cafeína a última hora de la tarde" />
+
+    <CaffeineCurfewCalculator client:load locale="es" />
+
+    <div class="prose">
+      <div class="summary">
+        <p>
+          <strong>Respuesta rápida:</strong> con una vida media típica de {TYPICAL_HALF_LIFE_H} horas, una sola
+          taza de 8 fl oz de café de filtro (unos 96 mg) necesita aproximadamente 5-6 horas para bajar de
+          {SLEEP_MARKER_MG} mg, cerca de la regla fija de {SLEEP_GAP_H} horas. Una bebida energética grande o
+          varios shots de espresso necesitan bastante más tiempo.
+        </p>
+      </div>
+
+      <h2>Por qué la hora límite depende de la bebida, no solo del reloj</h2>
+      <p>
+        Una regla fija de "nada de cafeína después de las 14:00" trata todas las bebidas igual, pero un solo
+        shot de espresso (unos 63 mg) y una bebida energética grande (a menudo 200 mg o más) no se eliminan en
+        el mismo tiempo. Esta calculadora usa el mismo modelo de eliminación de primer orden que nuestras
+        matemáticas completas de vida media de la cafeína, pero al revés: en lugar de preguntar "cuánto queda a
+        la hora de dormir", resuelve cuál es la hora más tardía que te deja por debajo de {SLEEP_MARKER_MG} mg
+        para entonces.
+      </p>
+      <p>
+        Esa marca viene de {HALF_LIFE_SOURCES.efsa.label.split('.')[0]}, que encontró que las dosis únicas de
+        unos 100 mg cerca de la hora de dormir aumentaban de forma medible la latencia del sueño y reducían su
+        duración. Es una línea razonable para planificar, no una garantía de que todo lo que quede por debajo
+        sea inofensivo para cualquier persona.
+      </p>
+
+      <h2>La vida media varía más de lo que la mayoría espera</h2>
+      <p>
+        {HALF_LIFE_SOURCES.statpearls.label} sitúa la vida media típica del adulto en unas 5 horas, con un
+        rango normal de aproximadamente 2 a 8 horas según la persona, y hasta 15 horas en el último trimestre
+        del embarazo. Mover el control deslizante muestra cuánto desplaza ese rango por sí solo tu hora límite
+        personal, a menudo varias horas en cualquier dirección, incluso antes de tener en cuenta la bebida en
+        concreto.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>
