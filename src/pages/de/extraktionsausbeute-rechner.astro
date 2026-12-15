@@ -15,12 +15,14 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/extraction-yield-calculator-hero.jpg';
 import { SOURCES } from '../../lib/brew-methods';
 import { faqSchema, webAppSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
 
 const path = '/de/extraktionsausbeute-rechner/';
 const title = 'Extraktionsausbeute- und TDS-Rechner';
 const description =
   'Gib Einwaage, Getränkegewicht und eine TDS-Messung von einem Refraktometer ein, um Extraktionsausbeute und Stärke gegen den SCA Golden Cup Standard zu erhalten.';
 const CHECKED = '2026-12-13';
+const dialInHref = translationsFor('/guides/dial-in-espresso/').de ?? '/guides/dial-in-espresso/';
 
 const faq = [
   {
@@ -99,8 +101,8 @@ const faq = [
         <li><strong>Über 22% Extraktionsausbeute:</strong> überextrahiert. Zu viel von den löslichen Stoffen des Kaffees hat sich gelöst, typischerweise bitter, trocken oder scharf schmeckend. Gröber mahlen, die Einwaage senken oder die Kontaktzeit verkürzen.</li>
       </ul>
       <p>
-        Unser Leitfaden <a href="/guides/dial-in-espresso/">zum Einstellen von Espresso (auf Englisch)</a> und die
-        Problembehebungsleitfäden für <a href="/guides/espresso-troubleshooting/">Espresso</a> und{' '}
+        Unser Leitfaden <a href={dialInHref}>zum Einstellen von Espresso</a> und die
+        Problembehebungsleitfäden für <a href="/guides/espresso-troubleshooting/">Espresso (auf Englisch)</a> und{' '}
         <a href="/guides/pour-over-troubleshooting/">Handfilter (auf Englisch)</a> behandeln dieselben Unter-/
         Überextraktions-Symptome ohne Refraktometer, falls keines zur Hand ist. Der{' '}
         <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Kaffee-Wasser-Verhältnis-Rechner</a> berechnet Einwaage und
@@ -109,6 +111,7 @@ const faq = [
 
       <Faq items={faq} heading="Häufige Fragen" />
       <Sources
+        locale="de"
         items={[{
           label: SOURCES.scaGoldenCup.label,
           url: SOURCES.scaGoldenCup.url,

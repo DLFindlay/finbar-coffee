@@ -15,12 +15,14 @@ import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/extraction-yield-calculator-hero.jpg';
 import { SOURCES } from '../../lib/brew-methods';
 import { faqSchema, webAppSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
 
 const path = '/es/calculadora-rendimiento-extraccion/';
 const title = 'Calculadora de rendimiento de extracción y TDS';
 const description =
   'Introduce la dosis, el peso de la bebida y una lectura de TDS de un refractómetro para obtener el rendimiento de extracción y la intensidad frente al Golden Cup Standard de la SCA.';
 const CHECKED = '2026-12-13';
+const dialInHref = translationsFor('/guides/dial-in-espresso/').es ?? '/guides/dial-in-espresso/';
 
 const faq = [
   {
@@ -99,8 +101,8 @@ const faq = [
         <li><strong>Más del 22% de rendimiento de extracción:</strong> sobreextraído. Se ha disuelto demasiado de los solubles del café, con un sabor típicamente amargo, seco o áspero. Muele más grueso, baja la dosis o acorta el tiempo de contacto.</li>
       </ul>
       <p>
-        Nuestra guía <a href="/guides/dial-in-espresso/">cómo ajustar el espresso (en inglés)</a> y las guías de
-        resolución de problemas de <a href="/guides/espresso-troubleshooting/">espresso</a> y{' '}
+        Nuestra guía <a href={dialInHref}>cómo ajustar el espresso</a> y las guías de
+        resolución de problemas de <a href="/guides/espresso-troubleshooting/">espresso (en inglés)</a> y{' '}
         <a href="/guides/pour-over-troubleshooting/">filtro manual (en inglés)</a> cubren los mismos síntomas de
         sub/sobreextracción sin necesitar un refractómetro, si no tienes uno a mano. La{' '}
         <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de ratio de café</a> calcula la dosis y el
@@ -109,6 +111,7 @@ const faq = [
 
       <Faq items={faq} heading="Preguntas frecuentes" />
       <Sources
+        locale="es"
         items={[{
           label: SOURCES.scaGoldenCup.label,
           url: SOURCES.scaGoldenCup.url,

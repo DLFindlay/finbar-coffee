@@ -1000,6 +1000,38 @@ export const DIAGRAM_FIGURE_STRINGS: Record<Locale, DiagramFigureStrings> = {
   },
 };
 
+export interface SourcesStrings {
+  heading: string;
+  linksChecked: string;
+  spottedSomething: string;
+  sendCorrection: string;
+  dateLocale: string;
+}
+
+export const SOURCES_STRINGS: Record<Locale, SourcesStrings> = {
+  es: {
+    heading: 'Fuentes',
+    linksChecked: 'Enlaces comprobados el',
+    spottedSomething: '¿Encontraste algo desactualizado?',
+    sendCorrection: 'Envía una corrección',
+    dateLocale: 'es-ES',
+  },
+  de: {
+    heading: 'Quellen',
+    linksChecked: 'Links geprüft am',
+    spottedSomething: 'Etwas veraltet entdeckt?',
+    sendCorrection: 'Korrektur einreichen',
+    dateLocale: 'de-DE',
+  },
+  fr: {
+    heading: 'Sources',
+    linksChecked: 'Liens vérifiés le',
+    spottedSomething: 'Vous avez repéré quelque chose de périmé ?',
+    sendCorrection: 'Envoyer une correction',
+    dateLocale: 'fr-FR',
+  },
+};
+
 export interface ExtractionYieldStrings {
   title: string;
   presetsAriaLabel: string;
