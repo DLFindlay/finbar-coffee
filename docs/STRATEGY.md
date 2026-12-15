@@ -4933,3 +4933,104 @@ environment's own network restrictions and never completed). Resolving this requ
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
 batch 8, batch 9, batch 10, batch 11, batch 12, batch 13, batch 14, batch 15, and batch 16: still
 `skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent deploys every time.
+
+## 2026-12-15 (continued) — `Sources.astro` locale-support fix, plus a retrofit on two already-shipped pages (commit `701a929`)
+
+**New, more serious category than the batch 10/12/15/16 "silent layout gap" pattern: this time the
+bug wasn't caught before shipping, it was already live.** While preparing batch 17
+(`coffee-extraction-terms`, which uses `<Sources>` for its scientific citations), reading
+`Sources.astro` ahead of embedding it showed the component had **zero locale support of any
+kind** — no `locale` prop, no override mechanism, nothing: its "Sources" heading, "Links checked
+on {date}" sentence, "Spotted something out of date? Send a correction" copy, and
+`toLocaleDateString` call were all unconditionally English regardless of what page embedded it.
+Checking which already-shipped translated pages use it found **two, both already live-pushed**
+(all three locale siblings each): `extraction-yield-calculator`'s es/de/fr pages from batch 9, and
+the two `calculadora-de-peso-a-volumen-de-cafe`/`kaffee-gewicht-zu-volumen-rechner`/
+`calculateur-poids-vers-volume-cafe` pages from the very first wave of translations (batches 1-2 era)
+— meaning this component's English "Sources" block has been silently rendering on six already-shipped
+translated pages this whole time, through every subsequent batch's full check-suite run, because
+(same root cause as `Faq.astro`'s default heading in batch 16) nothing in `check-copy`,
+`check-mobile`, `check-links` or `astro check` reads a component's hardcoded strings against the
+page's own locale.
+
+**Fix:** added a `SourcesStrings` interface and `SOURCES_STRINGS` table to `i18n-strings.ts`
+(heading, linksChecked, spottedSomething, sendCorrection, dateLocale for es/de/fr), gave
+`Sources.astro` an optional `locale?: Locale` prop that looks those up when set (an explicit
+`heading` prop still wins, same precedence rule as every other strings-table component in this
+rollout) and falls through to the exact original English strings/`en-US` date format when `locale`
+is omitted, so every other unaffected page's rendering is byte-for-byte unchanged. Then retrofitted
+all six already-shipped pages (three locales × two already-translated calculators) by adding the
+`locale="es"`/`"de"`/`"fr"` prop to each page's existing `<Sources>` call.
+
+**Incidental fixes made while already in the three `extraction-yield-calculator` locale files:**
+found they linked `dial-in-espresso` (translated in batch 16, after these pages originally shipped)
+with a stale "(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback label, and separately were
+*missing* that same fallback label on their still-untranslated `espresso-troubleshooting` guide
+link — a reversed version of the same staleness bug. Fixed both directions: wired the
+dial-in-espresso link through `translationsFor` (dropping its now-unneeded fallback label) and
+added the missing fallback label to the espresso-troubleshooting link. **Reinforces the standing
+habit from batch 15/17: whenever an earlier batch's translated page is reopened for any reason,
+check its outbound cross-links for staleness in both directions (a target that's since been
+translated and still shows the English-fallback label; or a target that's genuinely still English
+but was never labeled as such) rather than touching only the thing that brought you back into the
+file.**
+
+Full check suite green (466 pages built, 0 `astro check` errors, 30969 internal links, 463/465
+pages through check-copy/check-mobile, check-creatives clean, all 5 tests passing); confirmed via
+Playwright screenshot on the es/de/fr Sources sections that the heading, date format and sentence
+now render correctly in each language. Pushed cleanly (`3e87b0b..701a929`); re-checked
+`netlify-open-deployments` afterward — still fully `skipped`.
+
+## 2026-12-15 (continued) — Batch 17: `coffee-extraction-terms` translated; third layout/component
+locale-gap caught before shipping (commit `f9e5aea`)
+
+**Batch 17 (shipped):** Translated `/guides/coffee-extraction-terms/` to es/de/fr — the page
+identified at the end of batch 16 as the next page-only candidate, since both `dial-in-espresso`
+and the grind-size-chart translations already link to it as "(en inglés)". 19 glossary terms across
+4 groups (numbers, control-chart, mechanics, certification), a 5-item FAQ, and the
+`BrewingControlChartDiagram` SVG diagram, all translated.
+
+**Third instance of the "shared component has zero locale support" bug class (after `Page.astro` in
+batch 15 and `Faq.astro`'s default heading in batch 16) — this time caught before shipping, since
+the diagram had never been embedded on a translated page before.** Reading
+`BrewingControlChartDiagram.astro` ahead of use showed it had no `locale` prop at all: every string
+in its SVG (cell labels, Y/X-axis labels and titles, the accessibility `<title>`/`<desc>`, and the
+figcaption) was hardcoded English. Fixed with an **inline per-component string table**
+(`CHART_STRINGS: Record<Locale, {...}>` defined directly in the component's own frontmatter, each
+field read as `t?.field ?? '<original English>'`) rather than adding to the shared
+`i18n-strings.ts` file — following the precedent set by `GrindSpectrum.astro` (batch 8) for strings
+that are specific to one diagram and not reused elsewhere, as distinct from the shared-table pattern
+used by `DiagramFigure.astro` and the newly-fixed `Sources.astro`. Translated percentages use
+locale-correct decimal-comma formatting (`1,15–1,35%` es/de, `1,15–1,35 %` fr, matching the
+convention already used in the site's translated prose elsewhere).
+
+Confirmed via Playwright spot-check across all three locales that the diagram renders fully
+localized (cell labels, axis labels/titles, figcaption) and that `DiagramFigure.astro`'s own
+zoom/download button labels (added in batch 8) "just work" once passed `locale={locale}` — no
+further fix needed there. Also confirmed the FAQ heading, Sources section, and the mid-page
+`ratioLive`/`grindLive` conditional cross-links render correctly per locale.
+
+Full check suite green (469 pages built, 0 `astro check` errors across 256 files, 31096 internal
+links, 466/468 pages through check-copy/check-mobile, check-creatives clean, all 5 tests passing,
+em-dash grep clean on all 4 changed/new files). Pushed cleanly (`701a929..f9e5aea`).
+
+**Follow-up cross-link backfill (shipped same day, commit `0599bbe`):** now that
+`coffee-extraction-terms` is translated, updated the three `dial-in-espresso` translations
+(batch 16) to link it via `translationsFor` instead of the stale "(en inglés)"/"(auf Englisch)"/
+"(en anglais)"-labeled English fallback — same pattern as batch 15's how-we-test backfill and
+batch 14's gift-finder backfill. Full check suite re-confirmed green after this change
+(469 pages, 0 errors, 31096 links, 466/468 copy/mobile, check-creatives clean, tests passing,
+em-dash grep clean); pushed cleanly.
+
+**Running total:** still 15 of ~20+ calculator/tool Svelte components localized (this batch's
+diagram fix is a component fix, not a new calculator); 17 of 97 remaining hand-authored English
+pages translated (adds `coffee-extraction-terms`). Next page-only candidates, by the same
+"clears existing (en inglés) cross-links" logic used for batches 15-17: `/grinders/` itself (the
+big one, still gated behind Phase 2) and `espresso-troubleshooting` (linked as "(en inglés)" from
+the now-translated `coffee-extraction-terms` pages themselves, among others).
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after the `Sources.astro` fix push and after the batch-17 translation
+push: still fully `skipped` ("Skipped due to account credit usage exceeded") on all 5 most recent
+deploys both times. Netlify's billing/plan page is still the only real fix, and still outside what
+can be done for free from here.
