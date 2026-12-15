@@ -4717,10 +4717,48 @@ on untranslated `/recipes/` page content (creator names, video/guide titles, rec
 likely need either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization
 — probably worth bundling with a future `/recipes/` translation push rather than tackling alone.
 
+**Batch 12 (shipped, commit `d01fecd`):** Localized `BurrFinder.svelte` (burr-type/size/tolerance
+selects, the grouped-results heading, the no-matches and compatibility-note copy) and shipped
+`/burr-finder/` as es/de/fr, via a new `BurrFinderStrings` table in `i18n-strings.ts`. Grinder
+names and categories, sourced from `grinders.ts`, are left untranslated throughout since they're
+product names, not prose — consistent with how grinder data has been handled on every comparison
+page so far.
+
+**Real bug found and fixed, not specific to translation:** reading `burr-finder.astro` before
+translating it showed `<BurrFinder grinders={data} liveIds={LIVE_GRINDER_IDS} />` with no
+`client:*` directive at all — meaning the tool never hydrates and every control (the three
+selects, the size chips) is inert on the live English page too, not just something this batch
+would have introduced. Added `client:load` to the English page and all three new translated ones.
+Confirmed with a Playwright click-through before and after: clicking a size chip on the
+(unfixed) English page did nothing; after adding `client:load`, the same click correctly shows
+the grouped matching grinders in all four languages. Worth flagging generally: a missing
+`client:*` directive produces no build error and no visual difference in a static screenshot of
+the page's resting state, so this class of bug is caught only by actually interacting with a
+translated page's tool during the visual spot-check, not by glancing at it — another entry for the
+"things a quick look won't catch" list started with the `FloatingCta` sitewide fix in batch 10.
+
+**Running total:** 13 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, `MokaRatioCalculator`, `ColdBrewDilution`,
+`CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`, `GrindChart`,
+`ExtractionYieldCalculator`, `EspressoTroubleshooter`, `DescaleGenerator`, `BurrFinder`, plus the
+shared `UnitToggle`; `GrindConverter` and `GrindSpectrum` localized alongside `GrindChart`); 12 of
+97 remaining hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume,
+moka-pot-ratio, cold-brew-dilution, caffeine-calculator, caffeine-curfew-calculator,
+caffeine-half-life-calculator, grind-size-chart, extraction-yield-calculator,
+espresso-troubleshooter, descale-schedule-generator, burr-finder). Remaining calculator components
+still fully English-hardcoded and still to localize: `BrewTimer`, `CoffeeGiftFinder`,
+`GrinderFilter`, `GrinderQuiz`, `RecipeTimer`, plus the always-English utility components
+`EmailCapture`, `SaveSetup`, `SubmitForm` (these three are cross-page widgets intentionally
+omitted from every translated page so far, not calculators — leave them as the standing exclusion
+unless a future session decides to localize them too). `BrewTimer` and `RecipeTimer` both depend
+on untranslated `/recipes/` page content (creator names, video/guide titles, recipe step text) and
+likely need either a dedicated recipe-content i18n effort or a UI-chrome-only partial localization
+— probably worth bundling with a future `/recipes/` translation push rather than tackling alone.
+
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
 is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
 session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
 environment's own network restrictions and never completed). Resolving this requires action on
 Netlify's billing/plan page, which is outside what can be done for free from here. Re-checked after
-batch 8, batch 9, batch 10, and batch 11: still `skipped` ("Skipped due to account credit usage
-exceeded") on all 5 most recent deploys every time.
+batch 8, batch 9, batch 10, batch 11, and batch 12: still `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys every time.
