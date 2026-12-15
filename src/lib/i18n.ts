@@ -120,6 +120,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/muehlen-quiz/',
     fr: '/fr/quiz-moulin/',
   },
+  '/how-we-test/': {
+    es: '/es/como-probamos/',
+    de: '/de/wie-wir-testen/',
+    fr: '/fr/comment-nous-testons/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

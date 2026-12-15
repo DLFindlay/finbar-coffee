@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import type { Locale } from '../lib/i18n';
 interface Props {
   title: string;
   description: string;
@@ -8,10 +9,12 @@ interface Props {
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'ProfilePage';
   noindex?: boolean;
   mainEntity?: string;
+  locale?: Locale;
+  breadcrumbs?: { name: string; path: string }[];
 }
-const { title, description, eyebrow, schema, pageType, noindex, mainEntity } = Astro.props;
+const { title, description, eyebrow, schema, pageType, noindex, mainEntity, locale, breadcrumbs } = Astro.props;
 ---
-<Base title={title} description={description} schema={schema} pageType={pageType} noindex={noindex} mainEntity={mainEntity}>
+<Base title={title} description={description} schema={schema} pageType={pageType} noindex={noindex} mainEntity={mainEntity} locale={locale} breadcrumbs={breadcrumbs}>
   <div class="wrap prose page">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>

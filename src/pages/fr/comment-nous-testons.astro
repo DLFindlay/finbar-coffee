@@ -1,0 +1,150 @@
+---
+/**
+ * French translation of /how-we-test/. See como-probamos.astro for notes on the Page-layout
+ * locale/breadcrumbs fix this batch made.
+ */
+import Page from '../../layouts/Page.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-we-test-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { articleSchema } from '../../lib/schema';
+import { DEFAULT_AUTHOR } from '../../lib/authors';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../../lib/pages';
+
+const path = '/fr/comment-nous-testons/';
+const title = 'Comment nous testons et d’où viennent nos chiffres';
+const description =
+  'Comment Finbar Coffee construit et vérifie sa base de données de moulins, ce que nos plages en microns signifient et ne signifient pas, comment nous gérons les corrections et comment nous utilisons l’IA.';
+const meta = PAGE_BY_PATH['/how-we-test/'];
+const published = meta?.published ?? '2026-12-07';
+const modified = meta?.modified ?? published;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+const image = new URL(`/og/${ogSlug('/how-we-test/')}.png`, Astro.site).href;
+const article = articleSchema({ path, title, description, published, modified, author: DEFAULT_AUTHOR, image, section: 'Méthodologie' });
+---
+<Page
+  title={title}
+  description={description}
+  eyebrow="Méthodologie"
+  schema={[article]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Comment nous testons', path }]}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite d'un moulin à café à côté d'une loupe et d'une liste de vérification, représentant les tests de produits" />
+  <p class="byline">
+    Par <a href={authorPath(DEFAULT_AUTHOR.id)}>{DEFAULT_AUTHOR.name} (en anglais)</a>, {DEFAULT_AUTHOR.role.toLowerCase()} ·
+    {modified !== published ? (
+      <>Mis à jour le <time datetime={modified}>{fmt(modified)}</time></>
+    ) : (
+      <>Publié le <time datetime={published}>{fmt(published)}</time></>
+    )}
+  </p>
+  <p class="lede">
+    Chaque chiffre de ce site devrait pouvoir être retracé : d'où il vient, quand il a été vérifié pour la dernière
+    fois et à quel point nous en sommes sûrs. Cette page explique comment cela fonctionne, limites comprises.
+  </p>
+
+  <h2 id="dataset">La base de données des moulins</h2>
+  <p>
+    Toutes les informations sur les moulins du site proviennent d'un seul fichier, notre base de données de
+    moulins{grinders.length > 0 && <> ({grinders.length} moulins)</>}. L'outil de comparaison, le tableau des
+    tailles de mouture, le convertisseur et chaque tableau de moulins dans nos guides lisent directement ce
+    fichier. Aucune page n'a sa propre copie manuscrite des spécifications d'un moulin, donc une correction faite
+    une fois apparaît partout.
+  </p>
+  <p>Avant d'ajouter un moulin, nous confirmons la taille de ses meules, leur type, son mécanisme de réglage et son prix auprès d'au moins deux sources indépendantes : la page du fabricant lui-même plus un revendeur, ou deux revendeurs indépendants. Un moulin que nous ne pouvons pas vérifier attend sur une liste de candidats plutôt que d'être ajouté au hasard.</p>
+  <p>
+    Nous gardons séparées les différentes versions d'un même produit (une V3 et une V4 sont des entrées
+    différentes si leurs spécifications diffèrent), et nous ne retirons pas un modèle sur la base d'un seul
+    signalement non confirmé de son arrêt de production.
+  </p>
+  <p>
+    La base de données est vérifiée automatiquement à chaque construction du site. Si une entrée est mal formée,
+    comme un prix sans sa date de vérification, une plage en microns avec les chiffres inversés ou une entrée en
+    double, le site refuse de se publier tant que ce n'est pas corrigé. Les mauvaises données échouent bruyamment
+    plutôt que d'être mises en ligne discrètement.
+  </p>
+
+  <h2 id="microns">Ce que signifient nos plages en microns</h2>
+  <p>
+    Chaque moulin indique des plages approximatives pour l'espresso, le filtre et le grossier en microns (µm).
+    Lisez-les comme des catégories approximatives pour trier et filtrer, pas comme des mesures :
+  </p>
+  <ul>
+    <li>Nous ne connaissons aucun fabricant de moulins qui publie des chiffres en microns à cette résolution, et les autres sites de tableaux de mouture que nous avons examinés ne le font pas non plus.</li>
+    <li>Nos plages sont des estimations raisonnées pour chaque moulin à partir de ses spécifications publiées, de son mécanisme de réglage et des réglages d'utilisateurs largement rapportés. Elles n'ont pas été produites par un seul instrument de laboratoire mesurant chaque moulin de la même manière.</li>
+    <li>Ainsi, une différence de 50 µm entre deux moulins dans notre tableau ne signifie pas que l'un moud 50 µm plus fin que l'autre. Utilisez les plages pour voir quels moulins peuvent atteindre quelles méthodes de préparation.</li>
+  </ul>
+  <p>
+    La même logique s'applique aux objectifs par méthode de préparation sur notre <a href="/grind-size-chart/">tableau
+    des tailles de mouture (en anglais)</a>. Les ratios de préparation et les températures d'eau qui s'y trouvent
+    suivent les recommandations publiées lorsqu'elles existent, comme les 195–205 °F de la National Coffee
+    Association, et nous créons un lien vers la source.
+  </p>
+
+  <h2 id="hands-on">Tests pratiques</h2>
+  <p>
+    Au lancement, nos données de moulins sont compilées et recoupées à partir de sources de fabricants et de
+    revendeurs plutôt que mesurées sur notre propre banc d'essai. Lorsque nous publierons des notes pratiques tirées
+    de l'utilisation d'un moulin, l'article indiquera qui l'a testé, avec quels grains et quelle méthode, afin que
+    vous puissiez distinguer l'expérience de première main des données compilées.
+  </p>
+
+  <h2 id="scores">Scores de spécifications</h2>
+  <p>
+    Chaque page de moulin, le <a href="/grinders/">comparatif de moulins (en anglais)</a> et certains de nos guides
+    affichent un score de 0 à 5 tasses. Ce ne sont pas des avis, des notes en étoiles ou des affirmations du type
+    « les utilisateurs disent ». Nous ne portons délibérément aucun schéma d'avis ou de notation sur une page de
+    moulin tant que nous ne l'avons pas testé sur banc (voir « Tests pratiques » ci-dessus). Un score de
+    spécifications n'est que trois champs de la base de données, déjà affichés ailleurs sur la page, réajustés sur
+    une échelle commune de 0 à 5 afin que les moulins soient plus faciles à comparer d'un coup d'œil :
+  </p>
+  <ul>
+    <li><strong>Couverture de la plage de mouture.</strong> Combien des sept objectifs par méthode de préparation de notre <a href="/grind-size-chart/">tableau des tailles de mouture (en anglais)</a> chevauchent les plages espresso, filtre et grossière d'un moulin.</li>
+    <li><strong>Précision de réglage.</strong> Un niveau fixe selon le type de réglage : les mécanismes sans crans et hybrides peuvent être réglés sur n'importe quel point entre les positions, les mécanismes à molette numérotée et à clic par palier ne se déplacent qu'entre des positions fixes. C'est une propriété du mécanisme énoncée en clair sur chaque page de moulin, pas un résultat mesuré.</li>
+    <li><strong>Taille des meules.</strong> Diamètre des meules en millimètres, mis à l'échelle par rapport à la plus petite et à la plus grande meule de notre base de données. Les meules plus grandes tournent généralement à un régime plus bas pour la même production, ce que l'ingénierie des moulins publiée associe souvent à moins de chaleur et à une taille de particule plus homogène. Nous notons une spécification, pas une affirmation selon laquelle un moulin donné a meilleur goût.</li>
+  </ul>
+  <p>
+    Le score global affiché à côté est la moyenne simple des trois. Rien de tout cela ne lit step_note (nos notes
+    de réglage en texte libre) ni aucun autre champ non structuré. Seuls les mêmes chiffres structurés déjà
+    présents dans <a href="/grinders/">le tableau comparatif (en anglais)</a> sont utilisés.
+  </p>
+
+  <h2 id="prices">Prix et fraîcheur</h2>
+  <p>
+    Chaque prix porte la date à laquelle nous l'avons vérifié{datasetModified && <>, et la vérification la plus récente de la base de données date du {datasetModified}</>}.
+    Nous réauditons toute la base de données chaque trimestre : prix, disponibilité, révisions de modèles et
+    corrections des lecteurs. Les prix changent souvent, confirmez donc toujours auprès du revendeur avant d'acheter.
+  </p>
+
+  <h2 id="corrections">Corrections</h2>
+  <p>
+    Si vous pensez qu'un chiffre est erroné, <a href="/submit/">dites-le-nous (en anglais)</a>. Nous vérifions
+    l'affirmation auprès de sources, corrigeons la base de données si elle se confirme et mettons à jour la date de
+    la page. Nous préférons publier une correction que défendre une erreur.
+  </p>
+
+  <h2 id="ai">Comment nous utilisons l'IA</h2>
+  <p>
+    Les outils d'IA nous aident pour la recherche et les premiers brouillons. Ils ne décident pas de ce que nous
+    recommandons et ne sont jamais la source d'un chiffre. Chaque donnée est vérifiée par rapport aux sources
+    primaires décrites ci-dessus, et chaque article est édité et approuvé par une personne nommée de notre <a
+    href="/about/">équipe éditoriale (en anglais)</a> avant sa publication. Nous n'utilisons pas de photos de
+    produits réels générées par IA.
+  </p>
+
+  <h2 id="affiliate">Argent</h2>
+  <p>
+    Certains liens vers des revendeurs sont des liens d'affiliation. Les recommandations sont rédigées avant
+    l'ajout des liens, et le statut d'affiliation d'un moulin n'a aucun effet sur sa place dans une liste ou un
+    filtre. La <a href="/affiliate-disclosure/">divulgation d'affiliation (en anglais)</a> en détaille les termes.
+  </p>
+</Page>
+
+<style>
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+</style>

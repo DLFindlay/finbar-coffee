@@ -1,0 +1,147 @@
+---
+/**
+ * German translation of /how-we-test/. See como-probamos.astro for notes on the Page-layout
+ * locale/breadcrumbs fix this batch made.
+ */
+import Page from '../../layouts/Page.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-we-test-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { articleSchema } from '../../lib/schema';
+import { DEFAULT_AUTHOR } from '../../lib/authors';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../../lib/pages';
+
+const path = '/de/wie-wir-testen/';
+const title = 'Wie wir testen und woher unsere Zahlen stammen';
+const description =
+  'Wie Finbar Coffee seinen Mühlen-Datensatz aufbaut und prüft, was unsere Mikronbereiche bedeuten und was nicht, wie wir mit Korrekturen umgehen und wie wir KI einsetzen.';
+const meta = PAGE_BY_PATH['/how-we-test/'];
+const published = meta?.published ?? '2026-12-07';
+const modified = meta?.modified ?? published;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+const image = new URL(`/og/${ogSlug('/how-we-test/')}.png`, Astro.site).href;
+const article = articleSchema({ path, title, description, published, modified, author: DEFAULT_AUTHOR, image, section: 'Methodik' });
+---
+<Page
+  title={title}
+  description={description}
+  eyebrow="Methodik"
+  schema={[article]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wie wir testen', path }]}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Kaffeemühle neben einer Lupe und einer Checkliste, die Produkttests darstellt" />
+  <p class="byline">
+    Von <a href={authorPath(DEFAULT_AUTHOR.id)}>{DEFAULT_AUTHOR.name} (auf Englisch)</a>, {DEFAULT_AUTHOR.role.toLowerCase()} ·
+    {modified !== published ? (
+      <>Aktualisiert am <time datetime={modified}>{fmt(modified)}</time></>
+    ) : (
+      <>Veröffentlicht am <time datetime={published}>{fmt(published)}</time></>
+    )}
+  </p>
+  <p class="lede">
+    Jede Zahl auf dieser Seite sollte nachvollziehbar sein: woher sie stammt, wann sie zuletzt geprüft wurde und wie
+    sicher wir uns sind. Diese Seite erklärt, wie das funktioniert, einschließlich der Grenzen.
+  </p>
+
+  <h2 id="dataset">Der Mühlen-Datensatz</h2>
+  <p>
+    Alle Mühleninformationen auf der Seite stammen aus einer Datei, unserem Mühlen-Datensatz{grinders.length > 0 && <> ({grinders.length} Mühlen)</>}.
+    Das Vergleichstool, die Mahlgrad-Tabelle, der Umrechner und jede Mühlentabelle in unseren Anleitungen lesen
+    direkt aus dieser Datei. Keine Seite hat ihre eigene handgetippte Kopie der Spezifikationen einer Mühle, sodass
+    eine einmal vorgenommene Korrektur überall sichtbar wird.
+  </p>
+  <p>Bevor eine Mühle hinzugefügt wird, bestätigen wir ihre Mahlscheibengröße, den Mahlscheibentyp, den Einstellmechanismus und den Preis anhand von mindestens zwei unabhängigen Quellen: der Herstellerseite selbst plus einem Händler, oder zwei unabhängigen Händlern. Eine Mühle, die wir nicht verifizieren können, wartet auf einer Kandidatenliste, statt auf Verdacht hin aufgenommen zu werden.</p>
+  <p>
+    Wir halten verschiedene Versionen desselben Produkts getrennt (eine V3 und eine V4 sind unterschiedliche
+    Einträge, wenn sich ihre Spezifikationen unterscheiden), und wir entfernen kein Modell aufgrund eines einzelnen
+    unbestätigten Berichts, dass es eingestellt wurde.
+  </p>
+  <p>
+    Der Datensatz wird bei jedem Bau der Seite automatisch geprüft. Ist ein Eintrag fehlerhaft, etwa ein Preis ohne
+    Prüfdatum, ein Mikronbereich mit vertauschten Zahlen oder ein doppelter Eintrag, verweigert die Seite die
+    Veröffentlichung, bis das behoben ist. Fehlerhafte Daten scheitern laut, statt still online zu gehen.
+  </p>
+
+  <h2 id="microns">Was unsere Mikronbereiche bedeuten</h2>
+  <p>
+    Jede Mühle listet ungefähre Bereiche für Espresso, Filter und grob in Mikron (µm) auf. Lies sie als grobe
+    Kategorien zum Sortieren und Filtern, nicht als Messwerte:
+  </p>
+  <ul>
+    <li>Uns ist kein Mühlenhersteller bekannt, der Mikronwerte in dieser Auflösung veröffentlicht, und das tun auch die anderen Mahlgrad-Tabellen-Seiten nicht, die wir geprüft haben.</li>
+    <li>Unsere Bereiche sind begründete Schätzungen für jede Mühle anhand ihrer veröffentlichten Spezifikationen, ihres Einstellmechanismus und weithin berichteter Nutzereinstellungen. Sie wurden nicht von einem einzigen Laborinstrument erzeugt, das jede Mühle auf dieselbe Weise misst.</li>
+    <li>Ein Unterschied von 50 µm zwischen zwei Mühlen in unserer Tabelle bedeutet also nicht, dass eine 50 µm feiner mahlt als die andere. Nutze die Bereiche, um zu sehen, welche Mühlen welche Brühmethoden erreichen können.</li>
+  </ul>
+  <p>
+    Dasselbe gilt für die Ziele nach Brühmethode in unserer <a href="/grind-size-chart/">Mahlgrad-Tabelle (auf
+    Englisch)</a>. Brühverhältnisse und Wassertemperaturen dort folgen veröffentlichten Richtlinien, wo es sie gibt,
+    etwa den 195–205 °F der National Coffee Association, und wir verlinken auf die Quelle.
+  </p>
+
+  <h2 id="hands-on">Praxistests</h2>
+  <p>
+    Zum Start werden unsere Mühlendaten aus Hersteller- und Händlerquellen zusammengestellt und gegengeprüft, statt
+    an einer eigenen Werkbank gemessen zu werden. Wenn wir Praxisnotizen aus der Nutzung einer Mühle
+    veröffentlichen, nennt der Artikel, wer sie getestet hat, mit welchen Bohnen und mit welcher Methode, damit du
+    Erfahrung aus erster Hand von zusammengestellten Daten unterscheiden kannst.
+  </p>
+
+  <h2 id="scores">Spezifikationswerte</h2>
+  <p>
+    Jede Mühlenseite, der <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> und einige unserer Anleitungen
+    zeigen eine Bewertung von 0 bis 5 Tassen. Das sind keine Rezensionen, Sternebewertungen oder
+    "Nutzer sagen"-Behauptungen. Wir führen bewusst kein Rezensions- oder Bewertungsschema auf einer Mühlenseite,
+    bis wir sie auf der Werkbank getestet haben (siehe "Praxistests" oben). Ein Spezifikationswert besteht nur aus
+    drei Datensatzfeldern, die bereits anderswo auf der Seite gezeigt werden, auf eine gemeinsame 0–5-Achse
+    umskaliert, damit Mühlen auf einen Blick leichter zu vergleichen sind:
+  </p>
+  <ul>
+    <li><strong>Abdeckung des Mahlbereichs.</strong> Wie viele der sieben Brühmethoden-Ziele in unserer <a href="/grind-size-chart/">Mahlgrad-Tabelle (auf Englisch)</a> sich mit den Espresso-, Filter- und Grobbereichen einer Mühle überschneiden.</li>
+    <li><strong>Einstellpräzision.</strong> Eine feste Stufe nach Einstellungstyp: stufenlose und hybride Mechanismen lassen sich auf jeden Punkt zwischen den Einstellungen setzen, nummerierte Wahlscheiben- und Klick-Rastermechanismen bewegen sich nur zwischen festen Positionen. Das ist eine Eigenschaft des Mechanismus, in klarer Sprache auf jeder Mühlenseite angegeben, kein gemessenes Ergebnis.</li>
+    <li><strong>Mahlscheibengröße.</strong> Mahlscheibendurchmesser in Millimetern, skaliert gegen die kleinste und größte Mahlscheibe in unserem Datensatz. Größere Mahlscheiben drehen sich bei gleicher Leistung meist mit niedrigerer Drehzahl, was veröffentlichte Mühlentechnik häufig mit weniger Hitze und gleichmäßigerer Partikelgröße verbindet. Wir bewerten eine Spezifikation, nicht die Behauptung, eine bestimmte Mühle schmecke besser.</li>
+  </ul>
+  <p>
+    Die daneben gezeigte Gesamtbewertung ist der einfache Durchschnitt der drei. Nichts davon liest step_note
+    (unsere Freitext-Einstellnotizen) oder ein anderes unstrukturiertes Feld. Es werden nur dieselben strukturierten
+    Zahlen verwendet, die bereits in <a href="/grinders/">der Vergleichstabelle (auf Englisch)</a> stehen.
+  </p>
+
+  <h2 id="prices">Preise und Aktualität</h2>
+  <p>
+    Jeder Preis trägt das Datum, an dem wir ihn geprüft haben{datasetModified && <>, und die neueste Prüfung im Datensatz ist vom {datasetModified}</>}.
+    Wir prüfen den gesamten Datensatz jedes Quartal erneut: Preise, Verfügbarkeit, Modellrevisionen und
+    Leserkorrekturen. Preise ändern sich oft, bestätige also immer beim Händler, bevor du kaufst.
+  </p>
+
+  <h2 id="corrections">Korrekturen</h2>
+  <p>
+    Wenn du denkst, eine Zahl ist falsch, <a href="/submit/">sag es uns (auf Englisch)</a>. Wir prüfen die
+    Behauptung anhand von Quellen, korrigieren den Datensatz, wenn sie sich bestätigt, und aktualisieren das Datum
+    der Seite. Wir veröffentlichen lieber eine Korrektur, als einen Fehler zu verteidigen.
+  </p>
+
+  <h2 id="ai">Wie wir KI einsetzen</h2>
+  <p>
+    KI-Werkzeuge helfen uns bei der Recherche und bei ersten Entwürfen. Sie entscheiden nicht, was wir empfehlen,
+    und sie sind nie die Quelle einer Zahl. Jeder Datenpunkt wird anhand der oben beschriebenen Primärquellen
+    geprüft, und jeder Artikel wird von einer namentlich genannten Person aus unserem <a href="/about/">Redaktionsteam
+    (auf Englisch)</a> bearbeitet und freigegeben, bevor er veröffentlicht wird. Wir verwenden keine KI-generierten
+    Fotos echter Produkte.
+  </p>
+
+  <h2 id="affiliate">Geld</h2>
+  <p>
+    Einige Links zu Händlern sind Affiliate-Links. Empfehlungen werden geschrieben, bevor Links hinzugefügt werden,
+    und der Affiliate-Status einer Mühle hat keinen Einfluss darauf, wo sie in einer Liste oder einem Filter
+    erscheint. Die <a href="/affiliate-disclosure/">Affiliate-Offenlegung (auf Englisch)</a> enthält die Details.
+  </p>
+</Page>
+
+<style>
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+</style>

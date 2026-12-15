@@ -1,0 +1,152 @@
+---
+/**
+ * Spanish translation of /how-we-test/ (docs/STRATEGY.md -> "Full-site translation").
+ * Uses the Page layout, not Base/Article directly - Page.astro previously had no locale/
+ * breadcrumbs passthrough at all (same class of gap as batch 10's FloatingCta fix), fixed in this
+ * batch so this and every future Page-layout translation gets correct <html lang>, hreflang and
+ * breadcrumbs. Links to /about/, /submit/, /affiliate-disclosure/ and the author's own page stay
+ * English, labeled "(en inglés)", since none of those are translated yet.
+ */
+import Page from '../../layouts/Page.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-we-test-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { articleSchema } from '../../lib/schema';
+import { DEFAULT_AUTHOR } from '../../lib/authors';
+import { PAGE_BY_PATH, ogSlug, authorPath } from '../../lib/pages';
+
+const path = '/es/como-probamos/';
+const title = 'Cómo probamos y de dónde salen nuestros números';
+const description =
+  'Cómo Finbar Coffee construye y comprueba su conjunto de datos de molinillos, qué significan y qué no nuestros rangos en micras, cómo gestionamos las correcciones y cómo usamos la IA.';
+const meta = PAGE_BY_PATH['/how-we-test/'];
+const published = meta?.published ?? '2026-12-07';
+const modified = meta?.modified ?? published;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+const image = new URL(`/og/${ogSlug('/how-we-test/')}.png`, Astro.site).href;
+const article = articleSchema({ path, title, description, published, modified, author: DEFAULT_AUTHOR, image, section: 'Metodología' });
+---
+<Page
+  title={title}
+  description={description}
+  eyebrow="Metodología"
+  schema={[article]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cómo probamos', path }]}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta de un molinillo de café junto a una lupa y una lista de verificación, representando pruebas de producto" />
+  <p class="byline">
+    Por <a href={authorPath(DEFAULT_AUTHOR.id)}>{DEFAULT_AUTHOR.name} (en inglés)</a>, {DEFAULT_AUTHOR.role.toLowerCase()} ·
+    {modified !== published ? (
+      <>Actualizado el <time datetime={modified}>{fmt(modified)}</time></>
+    ) : (
+      <>Publicado el <time datetime={published}>{fmt(published)}</time></>
+    )}
+  </p>
+  <p class="lede">
+    Todo número de este sitio debería poder rastrearse: de dónde vino, cuándo se comprobó por última vez y qué tan
+    seguros estamos de él. Esta página explica cómo funciona eso, incluidos los límites.
+  </p>
+
+  <h2 id="dataset">El conjunto de datos de molinillos</h2>
+  <p>
+    Toda la información de molinillos del sitio proviene de un archivo, nuestro conjunto de datos de molinillos{grinders.length > 0 && <> ({grinders.length} molinillos)</>}.
+    La herramienta comparativa, la tabla de tamaños de molienda, el conversor y cada tabla de molinillos en nuestras
+    guías leen de ese archivo directamente. Ninguna página tiene su propia copia escrita a mano de las
+    especificaciones de un molinillo, así que una corrección hecha una vez aparece en todas partes.
+  </p>
+  <p>Antes de añadir un molinillo, confirmamos su tamaño de muela, tipo de muela, mecanismo de ajuste y precio contra al menos dos fuentes independientes: la propia página del fabricante más un minorista, o dos minoristas independientes. Un molinillo que no podemos verificar espera en una lista de candidatos en vez de añadirse por conjetura.</p>
+  <p>
+    Mantenemos separadas las distintas versiones de un mismo producto (una V3 y una V4 son entradas diferentes si sus
+    especificaciones difieren), y no eliminamos un modelo por un único informe no confirmado de que se ha descontinuado.
+  </p>
+  <p>
+    El conjunto de datos se comprueba automáticamente cada vez que se construye el sitio. Si una entrada está mal
+    formada, como un precio sin su fecha de comprobación, un rango en micras con los números al revés o una entrada
+    duplicada, el sitio se niega a publicar hasta que se corrija. Los datos malos fallan de forma ruidosa en vez de
+    publicarse en silencio.
+  </p>
+
+  <h2 id="microns">Qué significan nuestros rangos en micras</h2>
+  <p>
+    Cada molinillo enumera rangos aproximados para espresso, filtro y grueso en micras (µm). Léelos como categorías
+    aproximadas para ordenar y filtrar, no como mediciones:
+  </p>
+  <ul>
+    <li>No conocemos ningún fabricante de molinillos que publique cifras en micras a esta resolución, y tampoco lo hacen los demás sitios de tablas de molienda que hemos revisado.</li>
+    <li>Nuestros rangos son estimaciones razonadas para cada molinillo a partir de sus especificaciones publicadas, su mecanismo de ajuste y ajustes de usuario ampliamente reportados. No se produjeron con un único instrumento de laboratorio midiendo cada molinillo de la misma manera.</li>
+    <li>Así que una diferencia de 50 µm entre dos molinillos en nuestra tabla no significa que uno muela 50 µm más fino que el otro. Usa los rangos para ver qué molinillos pueden alcanzar qué métodos de preparación.</li>
+  </ul>
+  <p>
+    Lo mismo se aplica a los objetivos por método de preparación en nuestra <a href="/grind-size-chart/">tabla de
+    tamaños de molienda (en inglés)</a>. Las proporciones de preparación y temperaturas del agua allí siguen la
+    orientación publicada cuando existe, como los 195–205 °F de la National Coffee Association, y enlazamos a la
+    fuente.
+  </p>
+
+  <h2 id="hands-on">Pruebas prácticas</h2>
+  <p>
+    Al lanzamiento, los datos de nuestros molinillos se compilan y verifican a partir de fuentes de fabricantes y
+    minoristas en vez de medirse en nuestro propio banco. Cuando publiquemos notas prácticas del uso de un molinillo,
+    el artículo dirá quién lo probó, con qué granos y con qué método, para que puedas distinguir la experiencia de
+    primera mano de los datos compilados.
+  </p>
+
+  <h2 id="scores">Puntuaciones de especificaciones</h2>
+  <p>
+    Cada página de molinillo, la <a href="/grinders/">comparativa de molinillos (en inglés)</a> y algunas de
+    nuestras guías muestran una puntuación de 0 a 5 tazas. No son reseñas, calificaciones por estrellas ni
+    afirmaciones de "los usuarios dicen". Deliberadamente no llevamos ningún esquema de reseña o calificación en
+    ninguna página de molinillo hasta que lo hemos probado en el banco (ver "Pruebas prácticas" arriba). Una
+    puntuación de especificaciones es solo tres campos del conjunto de datos, ya mostrados en otra parte de la
+    página, reescalados a un eje común de 0 a 5 para que los molinillos sean más fáciles de comparar de un vistazo:
+  </p>
+  <ul>
+    <li><strong>Cobertura del rango de molienda.</strong> Cuántos de los siete objetivos por método de preparación en nuestra <a href="/grind-size-chart/">tabla de tamaños de molienda (en inglés)</a> se superponen con los rangos de espresso, filtro y grueso de un molinillo.</li>
+    <li><strong>Precisión de ajuste.</strong> Un nivel fijo por tipo de ajuste: los mecanismos sin escalones e híbridos pueden ajustarse a cualquier punto entre posiciones, los mecanismos de dial numerado y de clic escalonado solo se mueven entre posiciones fijas. Eso es una propiedad del mecanismo expresada en lenguaje claro en cada página de molinillo, no un resultado medido.</li>
+    <li><strong>Tamaño de muela.</strong> Diámetro de muela en milímetros, escalado contra la muela más pequeña y más grande de nuestro conjunto de datos. Las muelas más grandes generalmente giran a menor RPM para la misma producción, lo que la ingeniería de molinillos publicada suele vincular a menos calor y un tamaño de partícula más consistente. Estamos puntuando una especificación, no afirmando que un molinillo concreto sepa mejor.</li>
+  </ul>
+  <p>
+    La puntuación global mostrada junto a ellas es el promedio simple de las tres. Nada de esto lee step_note (nuestras
+    notas de ajuste en texto libre) ni ningún otro campo no estructurado. Usa solo los mismos números estructurados ya
+    presentes en <a href="/grinders/">la tabla comparativa (en inglés)</a>.
+  </p>
+
+  <h2 id="prices">Precios y actualidad</h2>
+  <p>
+    Cada precio lleva la fecha en que lo comprobamos{datasetModified && <>, y la comprobación más reciente del conjunto de datos es del {datasetModified}</>}.
+    Reauditamos todo el conjunto de datos cada trimestre: precios, disponibilidad, revisiones de modelo y
+    correcciones de lectores. Los precios cambian a menudo, así que confirma siempre con el minorista antes de
+    comprar.
+  </p>
+
+  <h2 id="corrections">Correcciones</h2>
+  <p>
+    Si crees que un número está mal, <a href="/submit/">dínoslo (en inglés)</a>. Comprobamos la afirmación contra
+    fuentes, corregimos el conjunto de datos si se sostiene y actualizamos la fecha de la página. Preferimos publicar
+    una corrección a defender un error.
+  </p>
+
+  <h2 id="ai">Cómo usamos la IA</h2>
+  <p>
+    Las herramientas de IA nos ayudan con la investigación y los primeros borradores. No deciden qué recomendamos y
+    nunca son la fuente de un número. Cada dato se comprueba contra las fuentes primarias descritas arriba, y cada
+    artículo es editado y aprobado por una persona identificada de nuestro <a href="/about/">equipo editorial (en
+    inglés)</a> antes de publicarse. No usamos fotos generadas por IA de productos reales.
+  </p>
+
+  <h2 id="affiliate">Dinero</h2>
+  <p>
+    Algunos enlaces a minoristas son enlaces de afiliado. Las recomendaciones se escriben antes de añadir los
+    enlaces, y el estado de afiliado de un molinillo no tiene ningún efecto en dónde aparece en ninguna lista o
+    filtro. La <a href="/affiliate-disclosure/">divulgación de afiliados (en inglés)</a> tiene los detalles.
+  </p>
+</Page>
+
+<style>
+  .byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+</style>
