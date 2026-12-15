@@ -4497,3 +4497,44 @@ would be faster but would fail STYLE.md and the site's own "never reads as AI/MT
 so every page gets written properly, same discipline as the English originals). Proceeding in
 batches from here on, logging each batch's progress in this file as it ships, rather than
 attempting the whole backlog in one pass.
+
+## 2026-12-15 — Full-site translation: batch progress log
+
+**Batch 1 (shipped, commit `c947a13`):** Localized `CostPerCupCalculator.svelte` (added
+`locale`/`t` strings pattern, `COST_PER_CUP_STRINGS` in `i18n-strings.ts`) and shipped
+`/cost-per-cup-calculator/` as es/de/fr. Along the way, diagnosed and fixed a real CSS Grid
+"blowout" bug: `.calc { display: grid; gap: 1rem; }` with no `grid-template-columns` let its
+single implicit column grow past the 320px viewport on German/French (longer button/label text).
+Fix: `grid-template-columns: minmax(0, 1fr)`. `check-mobile` went from 2 failures to a clean pass.
+
+**Batch 2 (shipped, commit `cba1533`):** While scoping the next page
+(`/bean-weight-to-volume-calculator/`), found that `UnitToggle.svelte` — shared by 8 calculator
+components including the already-shipped `RatioCalculator.svelte` — was itself still fully
+English-hardcoded ("Units" / "US" / "Metric"). That meant the already-translated ratio-calculator
+pages were silently showing an English unit toggle. Fixed `UnitToggle.svelte` with the same
+`locale`/`t` pattern (`UNIT_TOGGLE_STRINGS`), wired `{locale}` through from both
+`RatioCalculator.svelte` and `CostPerCupCalculator.svelte`. Then localized
+`BeanWeightToVolume.svelte` (`BEAN_WEIGHT_STRINGS`) and shipped
+`/bean-weight-to-volume-calculator/` as es/de/fr, applying the same
+`grid-template-columns: minmax(0, 1fr)` fix preemptively to its own `.calc` rule (and to
+`RatioCalculator.svelte`'s, as a defensive measure, since it has the identical pattern).
+
+**Running total:** 2 of ~20+ calculator/tool Svelte components localized (`RatioCalculator`,
+`CostPerCupCalculator`, `BeanWeightToVolume`, plus the shared `UnitToggle`); 2 of 97 remaining
+hand-authored English pages translated this way (cost-per-cup, bean-weight-to-volume). Remaining
+calculator components still fully English-hardcoded and still to localize before their pages can
+translate properly: `CaffeineCalculator`, `CaffeineCurfewCalculator`, `CaffeineHalfLife`,
+`ColdBrewDilution`, `GrindChart`, `MokaRatioCalculator`, and others not yet audited.
+
+**Lesson carried forward:** every batch that touches a shared component should grep for every
+other page using that component (`grep -rn "<ComponentName" src/`) before considering the batch
+done, since a shared-component fix can silently affect pages shipped in an earlier batch. Also:
+every new `.calc { display: grid; ...}` rule should get `grid-template-columns: minmax(0, 1fr)`
+by default going forward, not just as a reactive fix — it's cheap insurance against the same
+mobile-overflow class of bug recurring in every future calculator component.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com yet. Netlify
+is still skipping builds on this account due to exceeded account credits (confirmed in an earlier
+session; no free workaround was found — a Netlify CLI no-build-deploy attempt was blocked by this
+environment's own network restrictions and never completed). Resolving this requires action on
+Netlify's billing/plan page, which is outside what can be done for free from here.
