@@ -2087,3 +2087,212 @@ export const ROAST_TIMELINE_DIAGRAM_STRINGS: Record<Locale, RoastTimelineDiagram
       "Les deux phases dans lesquelles un profil de torréfaction est généralement divisé. Aucune des deux phases n'a une durée fixe : un torréfacteur peut atteindre la même couleur finale avec n'importe quelle combinaison des deux, ce qui explique pourquoi deux cafés de la même couleur de torréfaction peuvent quand même avoir un goût différent.",
   },
 };
+
+/**
+ * GrinderFilter.svelte locale support, added as part of the /grinders/ Phase 2 effort (the
+ * interactive comparison/filter tool on the /grinders/ hub). Reuses GRINDER_TABLE_STRINGS for the
+ * fields the two components share (categoryLabel, adjustmentLabel, scoreCriteria, overallScoreLabel,
+ * ofFive, columns.grinder) rather than duplicating them; everything below is net-new to this
+ * component (filter legends, sort options, burr-type labels -- GrinderTable.astro doesn't filter by
+ * burr type so GRINDER_TABLE_STRINGS never needed that pair -- and the comparison-panel/table chrome).
+ * Same optional-locale-prop pattern: unset renders exactly as before.
+ */
+export interface GrinderFilterStrings {
+  emptyDataset: { title: string; body: string };
+  formAria: string;
+  burrTypeLabel: { conical: string; flat: string };
+  legends: {
+    brewMethod: string;
+    category: string;
+    burrType: string;
+    adjustment: string;
+    maxPrice: string;
+    minSpecScore: string;
+  };
+  anyMethod: string;
+  maxPriceAria: string;
+  anyScore: string;
+  scoreOutput: (n: number) => string;
+  specScoreNote: { text: string; linkText: string };
+  clearFilters: string;
+  resultsCount: (n: number, total: number) => string;
+  sortLabel: string;
+  sortOptions: {
+    priceAsc: string;
+    priceDesc: string;
+    burrDesc: string;
+    scoreDesc: string;
+    coverageDesc: string;
+    adjustmentDesc: string;
+    burrSizeDesc: string;
+    name: string;
+  };
+  sideBySide: string;
+  specHeader: string;
+  tableScrollAria: string;
+  priceChecked: (date: string) => string;
+  bestFor: string;
+  adjustmentNotes: string;
+  clearComparison: string;
+  noResults: string;
+  tableCaption: { micronText: string; microLinkText: string; scoreText: string; scoreLinkText: string };
+  compareHidden: string;
+  removeBtn: string;
+  compareBtn: string;
+}
+
+export const GRINDER_FILTER_STRINGS: Record<Locale, GrinderFilterStrings> = {
+  es: {
+    emptyDataset: {
+      title: 'El conjunto de datos de molinillos no está cargado en esta versión.',
+      body: 'Añade data/grinders.json y reconstruye; esta herramienta lee cada molinillo directamente de ese archivo.',
+    },
+    formAria: 'Filtrar molinillos',
+    burrTypeLabel: { conical: 'Cónicas', flat: 'Planas' },
+    legends: {
+      brewMethod: 'Método de preparación',
+      category: 'Categoría',
+      burrType: 'Tipo de muela',
+      adjustment: 'Ajuste',
+      maxPrice: 'Precio máximo:',
+      minSpecScore: 'Puntuación mínima de ficha técnica',
+    },
+    anyMethod: 'Cualquier método',
+    maxPriceAria: 'Precio máximo',
+    anyScore: 'Cualquiera',
+    scoreOutput: (n) => `${n}+`,
+    specScoreNote: { text: 'Puntuaciones de ficha técnica, no reseñas.', linkText: 'Cómo las calculamos' },
+    clearFilters: 'Borrar filtros',
+    resultsCount: (n, total) => `${n} de ${total} molinillos`,
+    sortLabel: 'Ordenar',
+    sortOptions: {
+      priceAsc: 'Precio, de menor a mayor',
+      priceDesc: 'Precio, de mayor a menor',
+      burrDesc: 'Tamaño de muela (mm), de mayor a menor',
+      scoreDesc: 'Puntuación general, de mayor a menor',
+      coverageDesc: 'Puntuación de cobertura de molienda, de mayor a menor',
+      adjustmentDesc: 'Puntuación de precisión de ajuste, de mayor a menor',
+      burrSizeDesc: 'Puntuación de tamaño de muela, de mayor a menor',
+      name: 'Nombre',
+    },
+    sideBySide: 'Lado a lado',
+    specHeader: 'Ficha',
+    tableScrollAria: 'Tabla (se desplaza lateralmente en pantallas pequeñas)',
+    priceChecked: (date) => `comprobado el ${date}`,
+    bestFor: 'Recomendado para',
+    adjustmentNotes: 'Notas de ajuste',
+    clearComparison: 'Borrar comparación',
+    noResults: 'Ningún molinillo coincide con todos esos filtros.',
+    tableCaption: {
+      micronText: 'Los rangos en micras (µm) son cubos aproximados e independientes para clasificar, no mediciones de laboratorio.',
+      microLinkText: 'Por qué',
+      scoreText: 'Las puntuaciones son puntuaciones de ficha técnica a partir de los datos, no una reseña.',
+      scoreLinkText: 'Cómo las calculamos',
+    },
+    compareHidden: 'Comparar',
+    removeBtn: 'Quitar',
+    compareBtn: 'Comparar',
+  },
+  de: {
+    emptyDataset: {
+      title: 'Der Mühlen-Datensatz ist in diesem Build nicht geladen.',
+      body: 'Füge data/grinders.json hinzu und baue neu; dieses Tool liest jede Mühle direkt aus dieser Datei.',
+    },
+    formAria: 'Mühlen filtern',
+    burrTypeLabel: { conical: 'Konisch', flat: 'Flach' },
+    legends: {
+      brewMethod: 'Zubereitungsmethode',
+      category: 'Kategorie',
+      burrType: 'Mahlwerkstyp',
+      adjustment: 'Einstellung',
+      maxPrice: 'Höchstpreis:',
+      minSpecScore: 'Mindest-Spezifikations-Score',
+    },
+    anyMethod: 'Beliebige Methode',
+    maxPriceAria: 'Höchstpreis',
+    anyScore: 'Beliebig',
+    scoreOutput: (n) => `${n}+`,
+    specScoreNote: { text: 'Spezifikations-Scores, keine Rezensionen.', linkText: 'Wie wir sie berechnen' },
+    clearFilters: 'Filter zurücksetzen',
+    resultsCount: (n, total) => `${n} von ${total} Mühlen`,
+    sortLabel: 'Sortieren',
+    sortOptions: {
+      priceAsc: 'Preis, aufsteigend',
+      priceDesc: 'Preis, absteigend',
+      burrDesc: 'Mahlwerksgröße (mm), größte zuerst',
+      scoreDesc: 'Gesamt-Score, höchster zuerst',
+      coverageDesc: 'Mahlbereichsabdeckung, höchste zuerst',
+      adjustmentDesc: 'Einstellpräzision, höchste zuerst',
+      burrSizeDesc: 'Mahlwerksgröße-Score, höchster zuerst',
+      name: 'Name',
+    },
+    sideBySide: 'Nebeneinander',
+    specHeader: 'Spezifikation',
+    tableScrollAria: 'Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)',
+    priceChecked: (date) => `geprüft am ${date}`,
+    bestFor: 'Geeignet für',
+    adjustmentNotes: 'Einstellhinweise',
+    clearComparison: 'Vergleich zurücksetzen',
+    noResults: 'Keine Mühle erfüllt alle diese Filter.',
+    tableCaption: {
+      micronText: 'Mikrometer-Bereiche (µm) sind grobe, unabhängig eingeschätzte Buckets zum Sortieren, keine Labormessungen.',
+      microLinkText: 'Warum',
+      scoreText: 'Scores sind Spezifikations-Scores aus Datensatzfeldern, keine Rezension.',
+      scoreLinkText: 'Wie wir sie berechnen',
+    },
+    compareHidden: 'Vergleichen',
+    removeBtn: 'Entfernen',
+    compareBtn: 'Vergleichen',
+  },
+  fr: {
+    emptyDataset: {
+      title: "Le jeu de données des moulins n'est pas chargé dans cette version.",
+      body: 'Ajoutez data/grinders.json et reconstruisez ; cet outil lit chaque moulin directement depuis ce fichier.',
+    },
+    formAria: 'Filtrer les moulins',
+    burrTypeLabel: { conical: 'Coniques', flat: 'Plates' },
+    legends: {
+      brewMethod: "Méthode d'infusion",
+      category: 'Catégorie',
+      burrType: 'Type de meules',
+      adjustment: 'Réglage',
+      maxPrice: 'Prix maximum :',
+      minSpecScore: 'Note minimale de fiche technique',
+    },
+    anyMethod: 'Toute méthode',
+    maxPriceAria: 'Prix maximum',
+    anyScore: "N'importe laquelle",
+    scoreOutput: (n) => `${n}+`,
+    specScoreNote: { text: 'Notes de fiche technique, pas des avis.', linkText: 'Comment nous les calculons' },
+    clearFilters: 'Effacer les filtres',
+    resultsCount: (n, total) => `${n} sur ${total} moulins`,
+    sortLabel: 'Trier',
+    sortOptions: {
+      priceAsc: 'Prix, du plus bas au plus haut',
+      priceDesc: 'Prix, du plus haut au plus bas',
+      burrDesc: 'Taille des meules (mm), la plus grande en premier',
+      scoreDesc: 'Note globale, la plus haute en premier',
+      coverageDesc: 'Note de couverture de mouture, la plus haute en premier',
+      adjustmentDesc: 'Note de précision de réglage, la plus haute en premier',
+      burrSizeDesc: 'Note de taille des meules, la plus haute en premier',
+      name: 'Nom',
+    },
+    sideBySide: 'Côte à côte',
+    specHeader: 'Fiche',
+    tableScrollAria: 'Tableau (défile latéralement sur les petits écrans)',
+    priceChecked: (date) => `vérifié le ${date}`,
+    bestFor: 'Recommandé pour',
+    adjustmentNotes: 'Notes de réglage',
+    clearComparison: 'Effacer la comparaison',
+    noResults: 'Aucun moulin ne correspond à tous ces filtres.',
+    tableCaption: {
+      micronText: 'Les plages en microns (µm) sont des catégories approximatives et évaluées indépendamment pour le tri, pas des mesures de laboratoire.',
+      microLinkText: 'Pourquoi',
+      scoreText: 'Les notes sont des notes de fiche technique calculées à partir des champs du jeu de données, pas un avis.',
+      scoreLinkText: 'Comment nous les calculons',
+    },
+    compareHidden: 'Comparer',
+    removeBtn: 'Retirer',
+    compareBtn: 'Comparer',
+  },
+};

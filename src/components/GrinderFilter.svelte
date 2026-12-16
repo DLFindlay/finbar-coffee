@@ -6,6 +6,9 @@
   import { detectRegion, REGION_EVENT, type RegionId } from '../lib/regions';
   import { scoreFor, SCORE_CRITERIA } from '../lib/grinder-scores';
   import { cupFills } from '../lib/cup-fills';
+  import type { Locale } from '../lib/i18n';
+  import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
+  import { GRINDER_FILTER_STRINGS, GRINDER_TABLE_STRINGS } from '../lib/i18n-strings';
 
   let {
     grinders,
@@ -13,6 +16,7 @@
     ukPrices = {},
     euPrices = {},
     liveIds = [],
+    locale = undefined,
   }: {
     grinders: Grinder[];
     icons?: Record<string, { src: string; srcset?: string }>;
@@ -24,7 +28,18 @@
     euPrices?: Record<string, string | undefined>;
     /** Grinders whose own page (/grinders/{id}/) is live at build time (lib/pages.ts LIVE_GRINDER_IDS). */
     liveIds?: string[];
+    /** Unset renders exactly as before this prop existed -- every label below falls back to the
+     * original hardcoded English string. Set for a translated page (src/pages/{es,de,fr}/...). */
+    locale?: Locale;
   } = $props();
+  const t = $derived(locale ? GRINDER_FILTER_STRINGS[locale] : undefined);
+  const tt = $derived(locale ? GRINDER_TABLE_STRINGS[locale] : undefined);
+  /** The brew method's display name in the active locale, falling back to English for any method id
+   * a translation hasn't been added for yet. */
+  function methodName(m: (typeof BREW_METHODS)[number]): string {
+    if (!locale) return m.name;
+    return BREW_METHOD_I18N[locale][m.id]?.name ?? m.name;
+  }
 
   // Store-currency display only (src/lib/regions.ts: no server call, no invented FX rate). The max-
   // price filter below stays denominated in price_usd regardless of region -- there's no live
@@ -49,6 +64,21 @@
     'numbered-dial': 'Numbered dial',
     hybrid: 'Hybrid (steps + micro)',
   };
+  function categoryLabel(c: Category): string {
+    return tt?.categoryLabel[c] ?? LABEL[c];
+  }
+  function burrLabel(b: BurrType): string {
+    return t?.burrTypeLabel[b] ?? LABEL[b];
+  }
+  function adjustmentLabel(a: Adjustment): string {
+    return tt?.adjustmentLabel[a] ?? LABEL[a];
+  }
+  function scoreCriterionLabel(c: (typeof SCORE_CRITERIA)[number]): string {
+    return tt?.scoreCriteria[c.id as 'coverage' | 'adjustment' | 'burrSize']?.label ?? c.label;
+  }
+  function scoreCriterionBlurb(c: (typeof SCORE_CRITERIA)[number]): string {
+    return tt?.scoreCriteria[c.id as 'coverage' | 'adjustment' | 'burrSize']?.blurb ?? c.blurb;
+  }
 
   const priceCeil = $derived(Math.max(100, Math.ceil(Math.max(0, ...grinders.map((g) => g.price_usd)) / 50) * 50));
 
@@ -154,8 +184,12 @@
 
 {#if grinders.length === 0}
   <div class="card empty">
-    <p><strong>The grinder dataset is not loaded in this build.</strong></p>
-    <p class="muted small">Add <code>data/grinders.json</code> and rebuild; this tool reads every grinder straight from that file.</p>
+    <p><strong>{t?.emptyDataset.title ?? 'The grinder dataset is not loaded in this build.'}</strong></p>
+    {#if t}
+      <p class="muted small">{t.emptyDataset.body}</p>
+    {:else}
+      <p class="muted small">Add <code>data/grinders.json</code> and rebuild; this tool reads every grinder straight from that file.</p>
+    {/if}
   </div>
 {:else}
   {#snippet cupScore(value: number, keyPrefix: string, label: string)}
@@ -175,48 +209,48 @@
     </span>
   {/snippet}
   <div class="tool">
-    <form class="filters card" onsubmit={(e) => e.preventDefault()} aria-label="Filter grinders">
+    <form class="filters card" onsubmit={(e) => e.preventDefault()} aria-label={t?.formAria ?? 'Filter grinders'}>
       <fieldset>
-        <legend>Brew method</legend>
-        <select aria-label="Brew method" bind:value={methodId} onchange={() => changed('brew_method', methodId)}>
-          <option value="any">Any method</option>
-          {#each BREW_METHODS as m}<option value={m.id}>{m.name}</option>{/each}
+        <legend>{t?.legends.brewMethod ?? 'Brew method'}</legend>
+        <select aria-label={t?.legends.brewMethod ?? 'Brew method'} bind:value={methodId} onchange={() => changed('brew_method', methodId)}>
+          <option value="any">{t?.anyMethod ?? 'Any method'}</option>
+          {#each BREW_METHODS as m}<option value={m.id}>{methodName(m)}</option>{/each}
         </select>
       </fieldset>
 
       <fieldset>
-        <legend>Category</legend>
+        <legend>{t?.legends.category ?? 'Category'}</legend>
         {#each CATEGORIES as c}
-          <label class="check"><input type="checkbox" checked={categories.includes(c)} onchange={() => { categories = toggle(categories, c); changed('category', c); }} /> {LABEL[c]}</label>
+          <label class="check"><input type="checkbox" checked={categories.includes(c)} onchange={() => { categories = toggle(categories, c); changed('category', c); }} /> {categoryLabel(c)}</label>
         {/each}
       </fieldset>
 
       <fieldset>
-        <legend>Burr type</legend>
+        <legend>{t?.legends.burrType ?? 'Burr type'}</legend>
         {#each BURR_TYPES as b}
-          <label class="check"><input type="checkbox" checked={burrs.includes(b)} onchange={() => { burrs = toggle(burrs, b); changed('burr_type', b); }} /> {LABEL[b]}</label>
+          <label class="check"><input type="checkbox" checked={burrs.includes(b)} onchange={() => { burrs = toggle(burrs, b); changed('burr_type', b); }} /> {burrLabel(b)}</label>
         {/each}
       </fieldset>
 
       <fieldset>
-        <legend>Adjustment</legend>
+        <legend>{t?.legends.adjustment ?? 'Adjustment'}</legend>
         {#each ADJUSTMENTS as a}
-          <label class="check"><input type="checkbox" checked={adjustments.includes(a)} onchange={() => { adjustments = toggle(adjustments, a); changed('adjustment', a); }} /> {LABEL[a]}</label>
+          <label class="check"><input type="checkbox" checked={adjustments.includes(a)} onchange={() => { adjustments = toggle(adjustments, a); changed('adjustment', a); }} /> {adjustmentLabel(a)}</label>
         {/each}
       </fieldset>
 
       <fieldset>
-        <legend>Max price: <output>${effectiveMax.toLocaleString('en-US')}</output></legend>
+        <legend>{t?.legends.maxPrice ?? 'Max price:'} <output>${effectiveMax.toLocaleString('en-US')}</output></legend>
         <input type="range" min="50" max={priceCeil} step="25" value={effectiveMax}
           oninput={(e) => (maxPrice = Number(e.currentTarget.value))}
-          onchange={() => changed('max_price', effectiveMax)} aria-label="Maximum price" />
+          onchange={() => changed('max_price', effectiveMax)} aria-label={t?.maxPriceAria ?? 'Maximum price'} />
       </fieldset>
 
       <fieldset>
-        <legend>Minimum spec score</legend>
+        <legend>{t?.legends.minSpecScore ?? 'Minimum spec score'}</legend>
         {#each SCORE_CRITERIA as c}
           <div class="score-filter">
-            <label for={`min-${c.id}`}>{c.label}: <output>{minScores[c.id] === 0 ? 'Any' : `${minScores[c.id]}+`}</output></label>
+            <label for={`min-${c.id}`}>{scoreCriterionLabel(c)}: <output>{minScores[c.id] === 0 ? (t?.anyScore ?? 'Any') : (t?.scoreOutput(minScores[c.id]) ?? `${minScores[c.id]}+`)}</output></label>
             <input
               id={`min-${c.id}`}
               type="range"
@@ -224,95 +258,95 @@
               max="5"
               step="0.5"
               value={minScores[c.id]}
-              title={c.blurb}
+              title={scoreCriterionBlurb(c)}
               oninput={(e) => (minScores = { ...minScores, [c.id]: Number(e.currentTarget.value) })}
               onchange={() => changed(`min_${c.id}`, minScores[c.id])}
             />
           </div>
         {/each}
-        <p class="small muted">Spec scores, not reviews. <a href="/how-we-test/#scores">How we compute them</a>.</p>
+        <p class="small muted">{t?.specScoreNote.text ?? 'Spec scores, not reviews.'} <a href="/how-we-test/#scores">{t?.specScoreNote.linkText ?? 'How we compute them'}</a>.</p>
       </fieldset>
 
-      <button type="button" class="link" onclick={reset}>Clear filters</button>
+      <button type="button" class="link" onclick={reset}>{t?.clearFilters ?? 'Clear filters'}</button>
     </form>
 
     <section class="results" aria-live="polite">
       <div class="results__bar">
-        <p><strong>{results.length}</strong> of {grinders.length} grinders</p>
-        <label class="small">Sort
+        <p>{#if t}{t.resultsCount(results.length, grinders.length)}{:else}<strong>{results.length}</strong> of {grinders.length} grinders{/if}</p>
+        <label class="small">{t?.sortLabel ?? 'Sort'}
           <select bind:value={sort} onchange={() => track('grinder_sort_change', { sort })}>
-            <option value="price-asc">Price, low to high</option>
-            <option value="price-desc">Price, high to low</option>
-            <option value="burr-desc">Burr size (mm), largest first</option>
-            <option value="score-desc">Overall spec score, highest first</option>
-            <option value="coverage-desc">Grind coverage score, highest first</option>
-            <option value="adjustment-desc">Adjustment precision score, highest first</option>
-            <option value="burrSize-desc">Burr size score, highest first</option>
-            <option value="name">Name</option>
+            <option value="price-asc">{t?.sortOptions.priceAsc ?? 'Price, low to high'}</option>
+            <option value="price-desc">{t?.sortOptions.priceDesc ?? 'Price, high to low'}</option>
+            <option value="burr-desc">{t?.sortOptions.burrDesc ?? 'Burr size (mm), largest first'}</option>
+            <option value="score-desc">{t?.sortOptions.scoreDesc ?? 'Overall spec score, highest first'}</option>
+            <option value="coverage-desc">{t?.sortOptions.coverageDesc ?? 'Grind coverage score, highest first'}</option>
+            <option value="adjustment-desc">{t?.sortOptions.adjustmentDesc ?? 'Adjustment precision score, highest first'}</option>
+            <option value="burrSize-desc">{t?.sortOptions.burrSizeDesc ?? 'Burr size score, highest first'}</option>
+            <option value="name">{t?.sortOptions.name ?? 'Name'}</option>
           </select>
         </label>
       </div>
 
       {#if compared.length}
         <div class="compare card">
-          <h3>Side by side</h3>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+          <h3>{t?.sideBySide ?? 'Side by side'}</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label={t?.tableScrollAria ?? 'Table (scrolls sideways on small screens)'}>
             <table>
-              <thead><tr><th scope="col">Spec</th>{#each compared as g}<th scope="col">{name(g)}</th>{/each}</tr></thead>
+              <thead><tr><th scope="col">{t?.specHeader ?? 'Spec'}</th>{#each compared as g}<th scope="col">{name(g)}</th>{/each}</tr></thead>
               <tbody>
-                <tr><th scope="row">Price</th>{#each compared as g}<td>{money(g)}</td>{/each}</tr>
-                <tr><th scope="row">Category</th>{#each compared as g}<td>{LABEL[g.category]}</td>{/each}</tr>
-                <tr><th scope="row">Burrs</th>{#each compared as g}<td>{g.burr_size_mm} mm {g.burr_type}</td>{/each}</tr>
-                <tr><th scope="row">Adjustment</th>{#each compared as g}<td>{LABEL[g.adjustment_type]}</td>{/each}</tr>
-                <tr><th scope="row">Espresso µm</th>{#each compared as g}<td>{um(g.espresso_um)}</td>{/each}</tr>
-                <tr><th scope="row">Filter µm</th>{#each compared as g}<td>{um(g.filter_um)}</td>{/each}</tr>
-                <tr><th scope="row">Coarse µm</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
-                <tr><th scope="row">Best for</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
-                <tr><th scope="row">Adjustment notes</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.columns.price ?? 'Price'}</th>{#each compared as g}<td>{money(g)}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.categoryLabel ? (t?.legends.category ?? 'Category') : 'Category'}</th>{#each compared as g}<td>{categoryLabel(g.category)}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.columns.burrs ?? 'Burrs'}</th>{#each compared as g}<td>{g.burr_size_mm} mm {burrLabel(g.burr_type)}</td>{/each}</tr>
+                <tr><th scope="row">{t?.legends.adjustment ?? 'Adjustment'}</th>{#each compared as g}<td>{adjustmentLabel(g.adjustment_type)}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.columns.espressoUm ?? 'Espresso µm'}</th>{#each compared as g}<td>{um(g.espresso_um)}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.columns.filterUm ?? 'Filter µm'}</th>{#each compared as g}<td>{um(g.filter_um)}</td>{/each}</tr>
+                <tr><th scope="row">{tt?.columns.coarseUm ?? 'Coarse µm'}</th>{#each compared as g}<td>{um(g.coarse_um)}</td>{/each}</tr>
+                <tr><th scope="row">{t?.bestFor ?? 'Best for'}</th>{#each compared as g}<td>{g.best_for.join(', ') || '—'}</td>{/each}</tr>
+                <tr><th scope="row">{t?.adjustmentNotes ?? 'Adjustment notes'}</th>{#each compared as g}<td class="small">{g.step_note ?? '—'}</td>{/each}</tr>
                 {#each SCORE_CRITERIA as c}
                   <tr>
-                    <th scope="row">{c.label}<span class="meta">not a review</span></th>
+                    <th scope="row">{scoreCriterionLabel(c)}<span class="meta">{tt?.notARatingNote ?? 'not a review'}</span></th>
                     {#each compared as g}
-                      <td>{@render cupScore(scoreFor(g, grinders)[c.id], `cmp-${g.id}-${c.id}`, `${c.label}: ${scoreFor(g, grinders)[c.id]} of 5`)}</td>
+                      <td>{@render cupScore(scoreFor(g, grinders)[c.id], `cmp-${g.id}-${c.id}`, `${scoreCriterionLabel(c)}: ${scoreFor(g, grinders)[c.id]} ${tt?.ofFive ?? 'of 5'}`)}</td>
                     {/each}
                   </tr>
                 {/each}
                 <tr>
-                  <th scope="row">Overall spec score<span class="meta">not a review</span></th>
+                  <th scope="row">{tt?.overallScoreLabel ?? 'Overall spec score'}<span class="meta">{tt?.notARatingNote ?? 'not a review'}</span></th>
                   {#each compared as g}
-                    <td>{@render cupScore(scoreFor(g, grinders).overall, `cmp-${g.id}-overall`, `Overall spec score: ${scoreFor(g, grinders).overall} of 5`)}</td>
+                    <td>{@render cupScore(scoreFor(g, grinders).overall, `cmp-${g.id}-overall`, `${tt?.overallScoreLabel ?? 'Overall spec score'}: ${scoreFor(g, grinders).overall} ${tt?.ofFive ?? 'of 5'}`)}</td>
                   {/each}
                 </tr>
               </tbody>
             </table>
           </div>
-          <button type="button" class="link" onclick={() => (compare = [])}>Clear comparison</button>
+          <button type="button" class="link" onclick={() => (compare = [])}>{t?.clearComparison ?? 'Clear comparison'}</button>
         </div>
       {/if}
 
       {#if results.length === 0}
         <div class="card empty">
-          <p>No grinders match all of those filters.</p>
-          <button type="button" class="btn" onclick={reset}>Clear filters</button>
+          <p>{t?.noResults ?? 'No grinders match all of those filters.'}</p>
+          <button type="button" class="btn" onclick={reset}>{t?.clearFilters ?? 'Clear filters'}</button>
         </div>
       {:else}
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <div class="table-scroll" tabindex="0" role="region" aria-label={t?.tableScrollAria ?? 'Table (scrolls sideways on small screens)'}>
           <table>
-            <caption>Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements. <a href="/how-we-test/#microns">Why</a>. Scores are spec scores from dataset fields, not a review. <a href="/how-we-test/#scores">How we compute them</a>.</caption>
+            <caption>{t?.tableCaption.micronText ?? 'Micron (µm) ranges are rough, independently reasoned buckets for sorting, not lab measurements.'} <a href="/how-we-test/#microns">{t?.tableCaption.microLinkText ?? 'Why'}</a>. {t?.tableCaption.scoreText ?? 'Scores are spec scores from dataset fields, not a review.'} <a href="/how-we-test/#scores">{t?.tableCaption.scoreLinkText ?? 'How we compute them'}</a>.</caption>
             <thead>
               <tr>
-                <th scope="col">Grinder</th>
-                <th scope="col">Price</th>
-                <th scope="col">Type</th>
-                <th scope="col">Burrs</th>
-                <th scope="col">Espresso µm</th>
-                <th scope="col">Filter µm</th>
-                <th scope="col">Coarse µm</th>
+                <th scope="col">{tt?.columns.grinder ?? 'Grinder'}</th>
+                <th scope="col">{tt?.columns.price ?? 'Price'}</th>
+                <th scope="col">{tt?.columns.type ?? 'Type'}</th>
+                <th scope="col">{tt?.columns.burrs ?? 'Burrs'}</th>
+                <th scope="col">{tt?.columns.espressoUm ?? 'Espresso µm'}</th>
+                <th scope="col">{tt?.columns.filterUm ?? 'Filter µm'}</th>
+                <th scope="col">{tt?.columns.coarseUm ?? 'Coarse µm'}</th>
                 {#each SCORE_CRITERIA as c}
-                  <th scope="col" title={c.blurb}>{c.label}<span class="meta">not a review</span></th>
+                  <th scope="col" title={scoreCriterionBlurb(c)}>{scoreCriterionLabel(c)}<span class="meta">{tt?.notARatingNote ?? 'not a review'}</span></th>
                 {/each}
-                <th scope="col">Overall<span class="meta">not a review</span></th>
-                <th scope="col"><span class="visually-hidden">Compare</span></th>
+                <th scope="col">{tt?.columns.overall ?? 'Overall'}<span class="meta">{tt?.notARatingNote ?? 'not a review'}</span></th>
+                <th scope="col"><span class="visually-hidden">{t?.compareHidden ?? 'Compare'}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -323,30 +357,30 @@
                       {#if icons[g.id]}<img src={icons[g.id].src} srcset={icons[g.id].srcset} alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
                       <div>
                         {#if liveIds.includes(g.id)}<a href={`/grinders/${g.id}/`}>{name(g)}</a>{:else}{name(g)}{/if}
-                        <span class="meta">{LABEL[g.adjustment_type]}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
+                        <span class="meta">{adjustmentLabel(g.adjustment_type)}{g.best_for.length ? ` · ${g.best_for.join(', ')}` : ''}</span>
                         {#if g.step_note}
                           <details class="note-d" ontoggle={(e) => (e.currentTarget as HTMLDetailsElement).open && track('grinder_note_open', { grinder_id: g.id })}>
-                            <summary>Adjustment notes</summary>
+                            <summary>{t?.adjustmentNotes ?? 'Adjustment notes'}</summary>
                             <p>{g.step_note}</p>
                           </details>
                         {/if}
                       </div>
                     </div>
                   </th>
-                  <td>{money(g)}<span class="meta">checked {g.price_checked}</span></td>
-                  <td>{LABEL[g.category]}</td>
-                  <td>{g.burr_size_mm} mm {g.burr_type}</td>
+                  <td>{money(g)}<span class="meta">{t ? t.priceChecked(g.price_checked) : `checked ${g.price_checked}`}</span></td>
+                  <td>{categoryLabel(g.category)}</td>
+                  <td>{g.burr_size_mm} mm {burrLabel(g.burr_type)}</td>
                   <td>{um(g.espresso_um)}</td>
                   <td>{um(g.filter_um)}</td>
                   <td>{um(g.coarse_um)}</td>
                   {#each SCORE_CRITERIA as c}
-                    <td>{@render cupScore(scoreFor(g, grinders)[c.id], `res-${g.id}-${c.id}`, `${c.label}: ${scoreFor(g, grinders)[c.id]} of 5`)}</td>
+                    <td>{@render cupScore(scoreFor(g, grinders)[c.id], `res-${g.id}-${c.id}`, `${scoreCriterionLabel(c)}: ${scoreFor(g, grinders)[c.id]} ${tt?.ofFive ?? 'of 5'}`)}</td>
                   {/each}
-                  <td>{@render cupScore(scoreFor(g, grinders).overall, `res-${g.id}-overall`, `Overall spec score: ${scoreFor(g, grinders).overall} of 5`)}</td>
+                  <td>{@render cupScore(scoreFor(g, grinders).overall, `res-${g.id}-overall`, `${tt?.overallScoreLabel ?? 'Overall spec score'}: ${scoreFor(g, grinders).overall} ${tt?.ofFive ?? 'of 5'}`)}</td>
                   <td>
                     <button type="button" class="cmp" aria-pressed={compare.includes(g.id)}
                       disabled={!compare.includes(g.id) && compare.length >= 3}
-                      onclick={() => toggleCompare(g)}>{compare.includes(g.id) ? 'Remove' : 'Compare'}</button>
+                      onclick={() => toggleCompare(g)}>{compare.includes(g.id) ? (t?.removeBtn ?? 'Remove') : (t?.compareBtn ?? 'Compare')}</button>
                   </td>
                 </tr>
               {/each}
