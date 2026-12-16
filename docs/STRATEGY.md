@@ -7152,3 +7152,52 @@ Netlify deploy status: unchanged. Every deploy on this account has shown "Skippe
 credit usage exceeded" across every check run this session and prior sessions, with no change in
 reason or pattern. None of batches 52-57's shipped translation work is live on finbarcoffee.com.
 Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation batch 58: ristretto-vs-lungo-vs-espresso (es/de/fr)
+
+Translated `/guides/ristretto-vs-lungo-vs-espresso/` into Spanish, German and French. Source is
+Seattle Coffee Gear (CLAUDE.md's pre-approved list, since INEI's own site refuses automated
+requests, per the existing note in the English page): ristretto, espresso and lungo are the same
+dose of coffee pulled with less, standard, or more water respectively, not three separate drinks.
+Covers why a ristretto tastes sweeter and more concentrated (stopped early, before later-extracting
+bitter compounds), why a lungo isn't the same as a double shot, and that caffeine content barely
+changes between the three since caffeine extracts early regardless of final volume.
+
+Inline SVG shot-volume bar chart (illustrative ranges, not a fixed standard, per the source's own
+caveat) translated in place, continuing the page-local inline-SVG pattern from batches 52-55 and
+57: no locale-prop addition needed.
+
+Cross-link handling: all three internal links (`what-is-espresso`, `dial-in-espresso`,
+`coffee-drinks-glossary`) are confirmed still future-`STAGE`'d (2027-02-08, 2027-01-05, and
+2027-01-21 respectively, per the existing `STAGE` entries in `src/lib/pages.ts`), so all three
+`isLive()` gates were kept exactly as the English source has them rather than routed through
+`translationsFor`. Worth noting for later batches: `dial-in-espresso` already has es/de/fr
+translation files on disk (registered in `TRANSLATIONS` in an earlier batch) despite its own
+English page not yet being live — translating a page ahead of its own `STAGE` date doesn't make it
+live, so other pages' `isLive()` gates correctly stay closed against it until its date passes.
+
+Checks: `astro check` 379 files/0 errors/0 warnings/0 hints; `build` 592 pages; `check-links` 36869
+links/593 pages; `check-copy` 589 pages; `check-mobile` 591 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on the
+French file: 40 real curly apostrophes rendered, 0 literal backslash-escape sequences.
+
+Commit: `11ed73a` (translation, includes the `i18n.ts` registration). Fetched and compared against
+`FETCH_HEAD` before both commit and push; pushed cleanly with no concurrent-session conflicts.
+
+Running total: 44 of 97 guide/tool/recipe pages translated (confirmed via `grep -c "^  '/guides/"
+src/lib/i18n.ts`).
+
+This closes out the three pages flagged after batch 55 as needing the per-page diagram check
+(`how-to-zero-a-grinder-dial`, `nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`, done
+in batches 56-58 respectively). Remaining open items going forward: the `james-hoffmann-moka-pot`
+dynamic `[slug].astro` recipe (still not investigated), the `glossary` hub (deferred pending
+`coffee-drinks-glossary` and `coffee-bean-and-roast-terms`), and the `EspressoDiagram`/
+`RoastTimelineDiagram` locale-prop gap still blocking `what-is-espresso` and
+`coffee-bean-and-roast-terms`. `/grinders/` remains the large remaining target under "Phase 2."
+Next step is to scan for further untranslated guide/tool/recipe pages not yet on the exclusion or
+candidate lists, since the specifically-flagged candidates are now exhausted.
+
+Netlify deploy status: unchanged. Every deploy on this account has shown "Skipped due to account
+credit usage exceeded" across every check run this session and prior sessions, with no change in
+reason or pattern. None of batches 52-58's shipped translation work is live on finbarcoffee.com.
+Re-checking `netlify-open-deployments` next to confirm.
