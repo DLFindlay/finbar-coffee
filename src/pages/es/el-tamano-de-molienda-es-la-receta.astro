@@ -1,0 +1,202 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
+import grindPilesImage from '../../assets/stock/articles/grind-size-is-the-recipe-grind-piles.jpg';
+import brewedCupsImage from '../../assets/stock/articles/grind-size-is-the-recipe-brewed-cups.jpg';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Spanish translation of /guides/grind-size-is-the-recipe/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 36). This page has no internal /guides/ or /grinders/ links to route
+ * through translationsFor; its one outbound link is to the author's own company site
+ * (Cinder & Cup's English-language grind-size guide, cinderandcup.shop), kept as the original
+ * URL with "(en inglés)" appended to the anchor text, matching the external-source convention
+ * from batches 34-35.
+ */
+const title = 'El tamaño de molienda es la receta: qué hace cambiar un solo ajuste al mismo café';
+const description =
+  'Mismos granos, misma dosis, misma agua, tres ajustes de molienda: por qué una taza sale ácida, otra equilibrada y otra amarga, y cómo leer la diferencia.';
+
+const faq = [
+  {
+    q: '¿Con qué tamaño de molienda debería empezar para el pour-over?',
+    a: 'Empieza con una molienda media, más o menos la textura de la arena gruesa, y apunta a un tiempo total de preparación de unos tres a cuatro minutos. Si la taza sale ácida y la preparación fue rápida, muele más fino. Si sale amarga y la preparación se atascó, muele más grueso.',
+  },
+  {
+    q: '¿Puedo arreglar una taza amarga sin cambiar la molienda?',
+    a: 'Acortar el tiempo de contacto o usar agua algo más fría puede reducir el amargor, pero la molienda es el arreglo más directo porque cambia tanto la superficie de contacto como el flujo. Ajusta primero la molienda y luego afina la temperatura si hace falta.',
+  },
+  {
+    q: '¿Más fino siempre significa más fuerte?',
+    a: 'Lo más fino suele extraer más, lo que puede dar sensación de más fuerza, pero pasado el punto equilibrado sabe amargo en lugar de intenso. La fuerza también depende de la dosis (cuánto café usas en relación con el agua), que es una variable distinta del tamaño de molienda.',
+  },
+  {
+    q: '¿Con qué frecuencia debería cambiar el ajuste de mi molinillo?',
+    a: 'Solo cuando el sabor te lo pida: una bolsa nueva, un método de preparación distinto, o una taza que ha ido derivando hacia ácida o amarga. Una vez que un ajuste sabe equilibrado, déjalo y anótalo.',
+  },
+];
+const grindGuideHref = 'https://cinderandcup.shop/blogs/coffee-journal/coffee-grind-size-guide-drip-pour-over-french-press';
+---
+<Article title={title} description={description} published="2026-12-16" eyebrow="Fundamentos de preparación" author="abdul-raziq" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'El tamaño de molienda es la receta', path: '/es/el-tamano-de-molienda-es-la-receta/' }]}>
+  <ArticleHero src={heroImage} alt="La tolva de un molinillo de café llena de granos enteros" />
+
+  <p>
+    El tamaño de molienda cambia la rapidez con la que el agua puede extraer sabor del café, así que los
+    mismos granos, la misma dosis y la misma agua pueden saber a ácido, equilibrado o amargo dependiendo solo
+    de lo fino o grueso que muelas. Los granos más finos exponen más superficie y ralentizan el agua, extrayendo
+    más; los más gruesos exponen menos superficie y dejan que el agua pase más rápido, extrayendo menos. Si una
+    taza sabe afilada y fina, muele un poco más fino. Si sabe áspera y reseca, muele un poco más grueso. Ese
+    único ajuste arregla más cafés caseros que comprar una cafetera nueva.
+  </p>
+
+  <p>
+    La mayoría de quienes preparan café en casa cambian los granos, las proporciones y los accesorios antes de
+    tocar el dial del molinillo. Eso está al revés: el molinillo no es un paso previo a la receta, es la receta,
+    porque controla la velocidad de extracción en todos los métodos de preparación, desde el pour-over hasta la
+    prensa francesa y el espresso.
+  </p>
+
+  <h2>¿Qué cambia realmente el tamaño de molienda en la taza?</h2>
+  <p>
+    La extracción es el agua disolviendo compuestos de sabor del café molido, y esos compuestos no salen todos
+    a la vez. Los ácidos y las notas brillantes y afrutadas se extraen pronto. Los azúcares y el cuerpo llegan
+    en medio. Los compuestos amargos y leñosos se extraen tarde. Una taza equilibrada es aquella en la que
+    detienes la extracción en esa ventana intermedia.
+  </p>
+  <p>
+    El tamaño de molienda controla la rapidez con la que atraviesas esa ventana. Los granos finos tienen mucha
+    más superficie total para el mismo peso de café, así que el agua extrae sabor más rápido. Los granos finos
+    también se compactan y resisten el paso del agua, lo que aumenta el tiempo de contacto. Ambos efectos
+    elevan la extracción. Los granos gruesos hacen lo contrario: menos superficie, flujo más rápido, extracción
+    más baja.
+  </p>
+  <p>
+    Por eso los consejos de molienda son siempre específicos de cada método. El espresso fuerza el agua a
+    través del café bajo presión en unos 25 a 30 segundos, así que necesita una molienda muy fina para extraer
+    lo suficiente en ese tiempo tan corto. La prensa francesa infusiona durante unos cuatro minutos sin
+    presión, así que necesita una molienda gruesa para evitar la sobreextracción. El pour-over y el filtro de
+    goteo están en un punto intermedio, con una molienda media y un tiempo total de preparación de unos tres a
+    cuatro minutos. La <a href={grindGuideHref}>guía de tamaño de molienda de Cinder &amp; Cup para filtro,
+    pour-over y prensa francesa (en inglés)</a> asigna a cada método un ajuste de partida y una referencia
+    visual, que es la forma más rápida de comprobar si tu "medio" se parece al medio de todo el mundo.
+  </p>
+
+  <h2>¿Qué pasa cuando el mismo café se muele de tres formas distintas?</h2>
+  <figure class="inline-figure">
+    <Image src={grindPilesImage} alt="Café recién molido en el cesto de un portafiltro junto a un molinillo manual" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Café recién molido, listo para la prueba comparativa descrita aquí.</figcaption>
+  </figure>
+  <p>
+    La forma más clara de aprender esto es una prueba comparativa con una sola bolsa de granos. Prepara el
+    mismo café tres veces, sin cambiar nada excepto el ajuste del molinillo: uno claramente demasiado grueso,
+    uno en el rango normal para tu método y uno claramente demasiado fino. Mantén la dosis, el peso de agua, la
+    temperatura del agua y el patrón de vertido idénticos, y pruébalos en orden.
+  </p>
+  <p>
+    La taza gruesa suele saber ácida, salada o fina, con un final corto. Eso es subextracción: el agua se
+    retiró antes de que se disolvieran los azúcares, así que la acidez domina sin dulzor que la equilibre. La
+    preparación también tiende a ir rápida: un pour-over que debería tardar tres minutos puede drenar en dos.
+  </p>
+  <p>
+    La taza intermedia sabe más dulce y redonda, con la acidez presente pero integrada. Este es el objetivo al
+    que apuntan la mayoría de las recetas; anota el ajuste exacto del molinillo que la produjo, porque ese
+    ajuste se convierte en tu punto de partida para la siguiente bolsa.
+  </p>
+  <p>
+    La taza fina suele saber amarga, seca o cenicienta, a veces con un cuerpo pesado y turbio. Eso es
+    sobreextracción: el agua estuvo en contacto demasiado tiempo y extrajo los compuestos tardíos y amargos. Un
+    pour-over con este ajuste a menudo se atasca, con el agua acumulándose encima del lecho de café, y una taza
+    de prensa francesa puede saber áspera aunque nada más haya cambiado.
+  </p>
+  <p>
+    Ninguna de estas tazas necesitó granos distintos. La diferencia de sabor vino solo de la superficie y el
+    flujo, por lo que dos personas pueden seguir la misma receta con el mismo café y obtener resultados
+    opuestos: sus molinillos simplemente estaban ajustados de forma distinta.
+  </p>
+
+  <h2>¿Cómo sabes si moler más fino o más grueso?</h2>
+  <p>
+    Prueba primero y ajusta un paso cada vez. Ácido, afilado, fino o salado suele significar subextracción, así
+    que muele más fino. Amargo, áspero, seco o hueco suele significar sobreextracción, así que muele más
+    grueso. Dulce, equilibrado y claro significa que dejes el ajuste tal cual y lo anotes.
+  </p>
+  <p>
+    El tiempo de preparación es tu segunda pista. Si un pour-over drena mucho más rápido de lo que indica la
+    receta, probablemente la molienda sea demasiado gruesa o el lecho esté canalizando. Si se atasca y gotea
+    lentamente bien pasado el tiempo objetivo, probablemente la molienda sea demasiado fina. El tiempo por sí
+    solo no demuestra la extracción, pero el tiempo más el sabor son un par de pistas fiables.
+  </p>
+  <p>
+    Haz cambios pequeños. Uno o dos pasos en la mayoría de los molinillos caseros bastan para notar una
+    diferencia; saltar cinco pasos suele pasarse de la zona equilibrada y hace más difícil interpretar la
+    siguiente taza. Cambia solo la molienda entre preparaciones, porque si no, no sabrás qué cambio arregló o
+    estropeó la taza.
+  </p>
+
+  <h2>¿Cambia la molienda adecuada según los granos?</h2>
+  <p>
+    Sí, y aquí es donde mucha gente que prepara café en casa se confunde. Un ajuste que era perfecto para la
+    bolsa del mes pasado puede no serlo para una nueva. Los tuestes claros son más densos y por lo general
+    necesitan una molienda algo más fina o agua más caliente para extraerse por completo. Los tuestes oscuros
+    son más quebradizos y solubles, así que a menudo saben mejor con un paso o dos más de grosor. Los granos
+    frescos, que todavía liberan gas en los primeros días tras el tueste, también se comportan de forma
+    distinta a los que han reposado dos semanas.
+  </p>
+  <p>
+    Eso no significa empezar de cero con cada bolsa. Parte de tu último buen ajuste para ese método de
+    preparación, prueba la primera taza y ajusta un paso según sea ácida o amarga. La mayoría de las bolsas se
+    afinan en dos o tres preparaciones una vez que tratas la molienda como la variable principal.
+  </p>
+  <p>
+    La consistencia importa tanto como el ajuste en sí. Un molinillo que produce una mezcla de polvo y trozos
+    grandes en la misma dosis extrae de forma desigual: el polvo se sobreextrae y sabe amargo mientras los
+    trozos grandes se subextraen y saben ácidos, en la misma taza. Por eso los molinillos de muelas, que cortan
+    los granos en un tamaño más uniforme, suelen producir un café más claro que los molinillos de cuchillas,
+    que trocean de forma desigual. No necesitas el molinillo más caro disponible, pero una molienda uniforme
+    hace que cualquier otro ajuste sea más fácil de leer.
+  </p>
+
+  <figure class="inline-figure">
+    <Image src={brewedCupsImage} alt="Una taza de café preparado junto a un cuenco con café molido y granos enteros" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Café preparado junto a la molienda de la que viene: la molienda es la variable sobre la que se construye esta prueba.</figcaption>
+  </figure>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <h2>La conclusión</h2>
+  <p>
+    Antes de cambiar de granos, de cafetera o de receta, cambia un ajuste del molinillo y vuelve a probar. El
+    tamaño de molienda controla la velocidad de extracción, la extracción controla el equilibrio entre ácido,
+    dulce y amargo, y ese equilibrio es gran parte de lo que la gente entiende por "buen café" en casa. Aprende
+    a leer esos tres sabores, ajusta en pasos pequeños, y la misma bolsa de granos empezará a saber al café que
+    querías comprar.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>Sobre el autor:</strong> Abdul Raziq trabaja en Cinder &amp; Cup Coffee Co, una tienda de café
+    online estadounidense para quienes preparan café en casa, donde escribe guías prácticas de preparación
+    sobre molienda, agua y extracción para quienes toman café a diario.
+  </p>
+</Article>
+
+<style>
+  .inline-figure {
+    margin: 1.75rem 0;
+    max-width: min(var(--prose, 42rem), 100%);
+  }
+  .inline-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+  .inline-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted, #6b5f57);
+  }
+</style>

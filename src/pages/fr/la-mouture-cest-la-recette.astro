@@ -1,0 +1,206 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
+import grindPilesImage from '../../assets/stock/articles/grind-size-is-the-recipe-grind-piles.jpg';
+import brewedCupsImage from '../../assets/stock/articles/grind-size-is-the-recipe-brewed-cups.jpg';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * French translation of /guides/grind-size-is-the-recipe/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 36). No internal /guides/ or /grinders/ links to route through
+ * translationsFor; the one outbound link is to the author's own company site (Cinder & Cup's
+ * English-language grind-size guide, cinderandcup.shop), kept as the original URL with
+ * "(en anglais)" appended to the anchor text, matching the external-source convention from
+ * batches 34-35.
+ */
+const title = "La mouture, c'est la recette : ce que change un seul réglage sur le même café";
+const description =
+  "Mêmes grains, même dose, même eau, trois réglages de mouture : pourquoi une tasse est acide, une équilibrée et une amère, et comment lire la différence.";
+
+const faq = [
+  {
+    q: 'Par quelle mouture commencer pour le pour-over ?',
+    a: "Commencez par une mouture moyenne, à peu près la texture du sable grossier, et visez un temps d'infusion total d'environ trois à quatre minutes. Si la tasse est acide et que l'infusion a été rapide, moulez plus fin. Si elle est amère et que l'infusion a calé, moulez plus gros.",
+  },
+  {
+    q: 'Puis-je corriger une tasse amère sans changer la mouture ?',
+    a: "Raccourcir le temps de contact ou utiliser une eau légèrement plus froide peut réduire l'amertume, mais la mouture est la correction la plus directe car elle change à la fois la surface de contact et le débit. Ajustez d'abord la mouture, puis affinez la température si besoin.",
+  },
+  {
+    q: 'Plus fin, c\'est toujours plus fort ?',
+    a: "Une mouture plus fine extrait généralement plus, ce qui peut donner une sensation de force, mais au-delà du point d'équilibre, le goût devient amer plutôt que riche. La force dépend aussi de la dose (la quantité de café utilisée par rapport à l'eau), une variable distincte de la taille de mouture.",
+  },
+  {
+    q: 'À quelle fréquence dois-je changer le réglage de mon moulin ?',
+    a: "Seulement quand le goût vous y invite : un nouveau paquet, une méthode d'infusion différente, ou une tasse qui a dérivé vers l'acide ou l'amer. Une fois qu'un réglage donne un goût équilibré, laissez-le et notez-le.",
+  },
+];
+const grindGuideHref = 'https://cinderandcup.shop/blogs/coffee-journal/coffee-grind-size-guide-drip-pour-over-french-press';
+---
+<Article title={title} description={description} published="2026-12-16" eyebrow="Bases de l'infusion" author="abdul-raziq" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "La mouture, c'est la recette", path: '/fr/la-mouture-cest-la-recette/' }]}>
+  <ArticleHero src={heroImage} alt="La trémie d'un moulin à café remplie de grains entiers" />
+
+  <p>
+    La taille de mouture change la vitesse à laquelle l'eau peut extraire les arômes du café, si bien que les
+    mêmes grains, la même dose et la même eau peuvent donner un goût acide, équilibré ou amer selon la finesse
+    ou la grosseur de la mouture. Une mouture plus fine expose plus de surface et ralentit l'eau, extrayant
+    davantage ; une mouture plus grosse expose moins de surface et laisse l'eau passer plus vite, extrayant
+    moins. Si une tasse a un goût vif et fin, moulez un peu plus fin. Si elle a un goût rêche et asséchant,
+    moulez un peu plus gros. Ce seul ajustement corrige plus de cafés faits maison que l'achat d'une nouvelle
+    machine.
+  </p>
+
+  <p>
+    La plupart des amateurs changent de grains, de proportions et d'accessoires avant de toucher au réglage du
+    moulin. C'est à l'envers : le moulin n'est pas une étape préalable à la recette, c'est la recette, parce
+    qu'il contrôle la vitesse d'extraction dans toutes les méthodes d'infusion, du pour-over à la cafetière à
+    piston en passant par l'espresso.
+  </p>
+
+  <h2>Qu'est-ce que la taille de mouture change vraiment dans la tasse ?</h2>
+  <p>
+    L'extraction, c'est l'eau qui dissout les composés aromatiques du café moulu, et ces composés ne sortent
+    pas tous en même temps. Les acides et les notes vives et fruitées s'extraient tôt. Les sucres et le corps
+    arrivent au milieu. Les composés amers et boisés s'extraient tard. Une tasse équilibrée est celle où
+    l'extraction est arrêtée dans cette fenêtre intermédiaire.
+  </p>
+  <p>
+    La taille de mouture contrôle la vitesse à laquelle vous traversez cette fenêtre. Les grains fins ont
+    beaucoup plus de surface totale pour le même poids de café, donc l'eau en extrait les arômes plus vite.
+    Les grains fins se compactent aussi et résistent au passage de l'eau, ce qui augmente le temps de contact.
+    Les deux effets font monter l'extraction. Les grains gros font l'inverse : moins de surface, débit plus
+    rapide, extraction plus faible.
+  </p>
+  <p>
+    C'est pourquoi les conseils de mouture sont toujours propres à chaque méthode. L'espresso force l'eau à
+    travers le café sous pression en environ 25 à 30 secondes, il faut donc une mouture très fine pour extraire
+    suffisamment dans ce temps si court. La cafetière à piston infuse pendant environ quatre minutes sans
+    pression, il lui faut donc une mouture grossière pour éviter la surextraction. Le pour-over et le filtre
+    se situent entre les deux, avec une mouture moyenne et un temps d'infusion total d'environ trois à quatre
+    minutes. Le <a href={grindGuideHref}>guide de taille de mouture de Cinder &amp; Cup pour le filtre, le
+    pour-over et la cafetière à piston (en anglais)</a> associe à chaque méthode un réglage de départ et une
+    référence visuelle, le moyen le plus rapide de vérifier si votre « moyen » ressemble à celui de tout le
+    monde.
+  </p>
+
+  <h2>Que se passe-t-il quand le même café est moulu de trois façons ?</h2>
+  <figure class="inline-figure">
+    <Image src={grindPilesImage} alt="Du café fraîchement moulu dans le panier d'un porte-filtre à côté d'un moulin manuel" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Du café fraîchement moulu, prêt pour le test comparatif décrit ici.</figcaption>
+  </figure>
+  <p>
+    Le moyen le plus clair d'apprendre cela est un test comparatif avec un seul paquet de grains. Préparez le
+    même café trois fois, sans rien changer d'autre que le réglage du moulin : une fois clairement trop gros,
+    une fois dans la plage normale pour votre méthode, une fois clairement trop fin. Gardez la dose, le poids
+    d'eau, la température de l'eau et le motif de versement identiques, et goûtez-les dans l'ordre.
+  </p>
+  <p>
+    La tasse grossière a généralement un goût acide, salé ou fin, avec une finale courte. C'est de la
+    sous-extraction : l'eau est partie avant que les sucres ne se dissolvent, l'acidité domine donc sans la
+    douceur pour l'équilibrer. L'infusion a aussi tendance à être rapide : un pour-over qui devrait durer trois
+    minutes peut s'écouler en deux.
+  </p>
+  <p>
+    La tasse intermédiaire a un goût plus doux et plus rond, l'acidité étant présente mais intégrée. C'est
+    l'objectif visé par la plupart des recettes ; notez le réglage exact du moulin qui l'a produite, car ce
+    réglage devient votre point de départ pour le prochain paquet.
+  </p>
+  <p>
+    La tasse fine a généralement un goût amer, sec ou cendré, parfois avec un corps lourd et trouble. C'est de
+    la surextraction : l'eau est restée en contact trop longtemps et a extrait les composés tardifs et amers.
+    Un pour-over à ce réglage cale souvent, l'eau s'accumulant au-dessus du lit de café, et une tasse de
+    cafetière à piston peut avoir un goût rêche même si rien d'autre n'a changé.
+  </p>
+  <p>
+    Aucune de ces tasses n'a eu besoin de grains différents. La différence de goût venait uniquement de la
+    surface et du débit, ce qui explique pourquoi deux personnes peuvent suivre la même recette avec le même
+    café et obtenir des résultats opposés : leurs moulins étaient simplement réglés différemment.
+  </p>
+
+  <h2>Comment savoir s'il faut moudre plus fin ou plus gros ?</h2>
+  <p>
+    Goûtez d'abord, puis ajustez un cran à la fois. Acide, vif, fin ou salé signifie généralement une
+    sous-extraction, moulez donc plus fin. Amer, rêche, sec ou creux signifie généralement une surextraction,
+    moulez donc plus gros. Doux, équilibré et net signifie qu'il faut laisser le réglage tel quel et le noter.
+  </p>
+  <p>
+    Le temps d'infusion est votre second indice. Si un pour-over s'écoule bien plus vite que ce que la recette
+    suggère, la mouture est probablement trop grossière ou le lit de café se canalise. S'il cale et goutte
+    lentement bien au-delà du temps visé, la mouture est probablement trop fine. Le temps seul ne prouve pas
+    l'extraction, mais le temps associé au goût forment une paire d'indices fiable.
+  </p>
+  <p>
+    Faites de petits changements. Un ou deux crans sur la plupart des moulins domestiques suffisent pour
+    percevoir une différence ; sauter cinq crans dépasse généralement la zone équilibrée et rend la tasse
+    suivante plus difficile à interpréter. Ne changez que la mouture entre deux infusions, sinon vous ne saurez
+    pas quel changement a corrigé ou gâché la tasse.
+  </p>
+
+  <h2>La mouture idéale change-t-elle selon les grains ?</h2>
+  <p>
+    Oui, et c'est là que beaucoup d'amateurs se perdent. Un réglage qui était parfait pour le paquet du mois
+    dernier peut être faux pour un nouveau. Les torréfactions claires sont plus denses et nécessitent
+    généralement une mouture un peu plus fine ou une eau plus chaude pour extraire pleinement. Les
+    torréfactions foncées sont plus friables et solubles, elles ont donc souvent meilleur goût avec un ou deux
+    crans de plus en grosseur. Les grains frais, qui dégazent encore dans les premiers jours après la
+    torréfaction, se comportent aussi différemment des grains qui ont reposé deux semaines.
+  </p>
+  <p>
+    Cela ne veut pas dire repartir de zéro à chaque paquet. Partez de votre dernier bon réglage pour cette
+    méthode d'infusion, goûtez la première tasse et ajustez d'un cran selon qu'elle est acide ou amère. La
+    plupart des paquets sont réglés en deux ou trois infusions une fois que la mouture est traitée comme la
+    variable principale.
+  </p>
+  <p>
+    La régularité compte autant que le réglage lui-même. Un moulin qui produit un mélange de poussière et de
+    gros morceaux à la même dose extrait de façon inégale : la poussière surextrait et a un goût amer tandis
+    que les gros morceaux sous-extraient et ont un goût acide, dans la même tasse. C'est pourquoi les moulins à
+    meules, qui coupent les grains en une taille plus uniforme, produisent généralement un café plus net que
+    les moulins à lames, qui hachent de façon irrégulière. Il n'est pas nécessaire d'avoir le moulin le plus
+    cher disponible, mais une mouture uniforme rend chaque autre ajustement plus facile à lire.
+  </p>
+
+  <figure class="inline-figure">
+    <Image src={brewedCupsImage} alt="Une tasse de café infusé à côté d'un bol de café moulu et de grains entiers" widths={[480, 768]} sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+    <figcaption>Du café infusé à côté de la mouture dont il provient : la mouture est la variable autour de laquelle ce test est construit.</figcaption>
+  </figure>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <h2>L'essentiel à retenir</h2>
+  <p>
+    Avant de changer de grains, de cafetière ou de recette, changez un réglage du moulin et goûtez à nouveau.
+    La taille de mouture contrôle la vitesse d'extraction, l'extraction contrôle l'équilibre entre acide,
+    doux et amer, et cet équilibre est l'essentiel de ce que les gens entendent par « bon café » à la maison.
+    Apprenez à lire ces trois goûts, ajustez par petits pas, et le même paquet de grains commencera à avoir le
+    goût du café que vous vouliez acheter.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>À propos de l'auteur :</strong> Abdul Raziq travaille chez Cinder &amp; Cup Coffee Co, une boutique
+    de café en ligne américaine pour les amateurs de café fait maison, où il écrit des guides pratiques
+    d'infusion sur la mouture, l'eau et l'extraction pour les buveurs de café du quotidien.
+  </p>
+</Article>
+
+<style>
+  .inline-figure {
+    margin: 1.75rem 0;
+    max-width: min(var(--prose, 42rem), 100%);
+  }
+  .inline-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+  .inline-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted, #6b5f57);
+  }
+</style>

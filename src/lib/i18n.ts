@@ -225,6 +225,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/brauverhaeltnis-mathe-ohne-raten/',
     fr: '/fr/calcul-du-ratio-dinfusion-sans-deviner/',
   },
+  '/guides/grind-size-is-the-recipe/': {
+    es: '/es/el-tamano-de-molienda-es-la-receta/',
+    de: '/de/der-mahlgrad-ist-das-rezept/',
+    fr: '/fr/la-mouture-cest-la-recette/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
