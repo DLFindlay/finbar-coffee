@@ -11,6 +11,9 @@ import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import { translationsFor } from '../../lib/i18n';
 
+const sourOrBitterHref =
+  translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').es ?? '/guides/why-is-my-coffee-sour-or-bitter/';
+
 /**
  * Spanish translation of /guides/espresso-vs-pour-over-grind/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 30). This batch added `locale?: Locale` support to GrinderTable.astro,
@@ -19,10 +22,10 @@ import { translationsFor } from '../../lib/i18n';
  * localized. This page itself uses GrinderTable without `buy`/`scores`, so only the column headers
  * and the category/adjustment labels are exercised here; `best-coffee-grinders` (batch 31) will
  * exercise the buy/scores/RegionSwitch/AffiliateLink paths. Grinder names/brands/models stay
- * English, as does the raw numeric brew-method data (micron ranges, ratios, times). `coffee-drinks-
- * glossary`'s sibling untranslated guide `why-is-my-coffee-sour-or-bitter` keeps its "(en inglés)"
- * fallback label; `grind-size-chart`, `coffee-ratio-calculator`, `caffeine-calculator` and `conical-
- * vs-flat-burrs` are already translated and routed through `translationsFor` with no fallback.
+ * English, as does the raw numeric brew-method data (micron ranges, ratios, times). `grind-size-
+ * chart`, `coffee-ratio-calculator`, `caffeine-calculator`, `conical-vs-flat-burrs` and (as of
+ * batch 33) `why-is-my-coffee-sour-or-bitter` are already translated and routed through
+ * `translationsFor` with no fallback.
  */
 const title = 'Espresso frente a cafetera de filtro: qué cambia realmente en la molienda';
 const description =
@@ -142,7 +145,7 @@ const faq = [
     <strong>Filtro:</strong> fija tu dosis y ratio (20 g por 320 g de agua es un buen punto de partida), y luego
     ajusta la molienda hasta que el tiempo total de preparación ronde los 3 minutos para una V60. Si sale ácido y
     rápido, muele más fino. Si sale amargo, seco y lento, muele más grueso. El
-    <a href="/guides/why-is-my-coffee-sour-or-bitter/">guía de café ácido o amargo (en inglés)</a> tiene una lista
+    <a href={sourOrBitterHref}>guía de café ácido o amargo</a> tiene una lista
     de comprobación más completa, y la <a href={ratioCalcHref}>calculadora de ratio</a> escalará la receta a
     cualquier tamaño de taza.
   </p>

@@ -1,0 +1,181 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/why-is-my-coffee-sour-or-bitter/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 33). `coffee-ratio-calculator`, `grind-size-chart` and
+ * `espresso-vs-pour-over-grind` (all already translated) are routed through `translationsFor`
+ * with no fallback label; `/grinders/` (still untranslated, gated behind Phase 2) keeps its
+ * "(auf Englisch)" fallback label. The conditional `brewing-by-roast-level` block stays gated
+ * behind the same `isLive()` check as the English source (that page is future-STAGE'd to
+ * 2027-04-23, so the block does not render yet in any language) and links the untranslated
+ * English path when it eventually does, since that page itself is not a candidate for
+ * translation until it goes live.
+ */
+const title = 'Warum ist mein Kaffee sauer oder bitter? Eine Checkliste zum Beheben';
+const description =
+  'Saurer Kaffee ist meist unterextrahiert, bitterer überextrahiert. Gehe Mahlgrad, Verhältnis, Wassertemperatur und Brühzeit der Reihe nach durch, um es zu beheben.';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+const espressoVsPourOverHref =
+  translationsFor('/guides/espresso-vs-pour-over-grind/').de ?? '/guides/espresso-vs-pour-over-grind/';
+
+const faq = [
+  {
+    q: 'Warum ist mein Pour-over gleichzeitig sauer und bitter?',
+    a: 'Das bedeutet meist ungleichmäßige Extraktion: Ein Teil des Kaffees ist unter-, ein Teil überextrahiert. Häufige Ursachen sind eine Mühle, die viele Feinanteile und Klumpen erzeugt, Channeling durch ungleichmäßiges Aufgießen, oder ein stockender Durchlauf. Probiere einen etwas gröberen Mahlgrad, schwenke den Brüher nach dem Aufgießen, und gieße sanfter.',
+  },
+  {
+    q: 'Schmeckt dunkle Röstung immer bitter?',
+    a: 'Dunkle Röstungen bringen Röstbitterkeit von sich aus mit und extrahieren schneller als helle Röstungen. Nutze etwas kühleres Wasser (um 88 °C) und einen gröberen Mahlgrad, um das im Zaum zu halten.',
+  },
+  {
+    q: 'Kann alter Kaffee meinen Brüh sauer machen?',
+    a: 'Abgestandener Kaffee schmeckt eher flach und pappig als sauer. Wenn ein Bohnenwechsel das Problem behebt, lag es an der Frische. Ganze Bohnen sind meist zwischen etwa einer und vier Wochen nach der Röstung am besten.',
+  },
+  {
+    q: 'Kann mein Leitungswasser die Ursache sein, nicht Mahlgrad oder Verhältnis?',
+    a: 'Ja. Sehr weiches oder sehr hartes Wasser werfen beide die Extraktion durcheinander: zu wenige Mineralien und der Kaffee extrahiert zu wenig und schmeckt sauer oder flach, egal wie gut der Mahlgrad eingestellt ist; zu viel Härte (besonders hohe Karbonathärte/Alkalinität) dämpft den Geschmack und kann flach oder kreidig schmecken. Wenn du Mahlgrad, Verhältnis und Temperatur ausgeschlossen hast und die Tasse immer noch nicht stimmt, probiere dasselbe Rezept mit Flaschen- oder gefiltertem Wasser als schnellen Test.',
+  },
+  {
+    q: 'Ich habe Mahlgrad und Verhältnis korrigiert, aber der erste Schluck ist gut und der letzte bitter. Warum?',
+    a: 'Das ist üblich und liegt meist an der Extraktionsreihenfolge innerhalb des Brühvorgangs, nicht an einem Fehler im Rezept: Der letzte Teil der Flüssigkeit, der durch das Kaffeebett läuft, trägt mehr der sich langsamer lösenden, bittereren Verbindungen. Ein etwas gröberer Mahlgrad, eine kürzere Gesamtbrühzeit, oder den Pour-over-Durchlauf etwas früher zu stoppen (die allerletzten Tropfen zu verwerfen), verringern das alles.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Fehlerbehebung" author="caitriona" locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Warum ist mein Kaffee sauer oder bitter?', path: '/de/warum-ist-mein-kaffee-sauer-oder-bitter/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'So behebst du sauren oder bitteren Kaffee',
+    description: 'Gehe Verhältnis, Mahlgrad, Brühzeit, Wassertemperatur, Technik und Bohnen der Reihe nach durch.',
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    tool: ['Scheibenmahlwerk', 'Küchenwaage', 'Thermometer oder Wasserkocher mit Temperaturregelung'],
+    steps: [
+      { name: 'Verhältnis prüfen', text: 'Stelle sicher, dass du nahe am typischen Verhältnis für deine Methode liegst, etwa 1:16 für Pour-over.' },
+      { name: 'Mahlgrad anpassen', text: 'Sauer: einen Schritt feiner mahlen. Bitter: einen Schritt gröber mahlen.' },
+      { name: 'Brühzeit prüfen', text: 'Für einen V60 strebe insgesamt etwa 2:30 bis 3:30 an. Deutlich schneller mit saurer Tasse bedeutet feiner; deutlich langsamer mit bitterer Tasse bedeutet gröber.' },
+      { name: 'Wassertemperatur prüfen', text: 'Nutze 90–96 °C für die meisten heißen Methoden.' },
+      { name: 'Technik verbessern', text: 'Gieße in langsamen Kreisen, benetze alle Gründe während des Blooms, und schwenke sanft, um Channeling zu vermeiden.' },
+      { name: 'Bohnen berücksichtigen', text: 'Sehr frischer Kaffee kann scharf schmecken; alter Kaffee schmeckt flach. Dunkle Röstungen wollen einen gröberen Mahlgrad und kühleres Wasser als helle Röstungen.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Kaffeetasse, geteilt zwischen sauer und bitter, mit einer Waage im Hintergrund" />
+
+  <div class="summary">
+    <p>
+      <strong>Sauer</strong> (scharf, dünn, salzig) bedeutet meist Unterextraktion: feiner mahlen, länger brühen
+      oder heißeres Wasser nutzen. <strong>Bitter</strong> (hart, trocken, nachhängend) bedeutet meist
+      Überextraktion: gröber mahlen, kürzer brühen oder etwas kühleres Wasser nutzen. Ändere jeweils nur eine
+      Sache, beginnend beim Mahlgrad.
+    </p>
+  </div>
+
+  <h2>Zuerst den Geschmack richtig benennen</h2>
+  <p>
+    Sauer und bitter werden ständig verwechselt. Säure trifft sofort die Seiten der Zunge und lässt einem das
+    Wasser im Mund zusammenlaufen, wie Zitronensaft. Bitterkeit baut sich hinten auf der Zunge auf und hinterlässt
+    nach dem Schlucken ein trockenes, zusammenziehendes Gefühl, wie stark gezogener schwarzer Tee. Angenehme
+    Säure in einer hellen Röstung ist kein Fehler: Wenn die Schärfe eher nach Frucht als nach Essig schmeckt,
+    bevorzugst du vielleicht einfach eine dunklere Röstung.
+  </p>
+
+  <h2>Die Checkliste, der Reihe nach</h2>
+  <p>Arbeite diese Liste durch und stoppe, wenn die Tasse stimmt. Jeder Schritt ist günstiger zu ändern als der nächste.</p>
+  <ol>
+    <li>
+      Prüfe zuerst das Verhältnis. Eine schwache, wässrige Tasse kann als sauer wahrgenommen werden. Stelle mit
+      dem <a href={ratioCalcHref}>Verhältnis-Rechner</a> sicher, dass du nahe am typischen Verhältnis für deine
+      Methode liegst, bevor du irgendetwas anderes anfasst. 1:16 ist eine gute Ausgangsbasis für Pour-over.
+    </li>
+    <li>
+      Passe den Mahlgrad an. Das ist der größte Hebel. Sauer: einen Schritt feiner. Bitter: einen Schritt gröber.
+      „Ein Schritt“ bedeutet die kleinste Änderung, die deine Mühle bei einer gestuften Mühle zulässt, oder eine
+      kleine Drehung bei einer stufenlosen. Die <a href={grindChartHref}>Mahlgrad-Tabelle</a> zeigt den
+      Startbereich für jede Methode.
+    </li>
+    <li>
+      Prüfe die Brühzeit. Für einen V60 strebe insgesamt etwa 2:30 bis 3:30 an. Deutlich schneller als das bei
+      saurer Tasse bestätigt, dass du einen feineren Mahlgrad brauchst. Deutlich langsamer bei bitterer Tasse
+      bedeutet gröber.
+    </li>
+    <li>
+      Prüfe die Wassertemperatur. 90–96 °C für die meisten heißen Methoden. Gerade gekochtes Wasser kühlt im
+      Wasserkocher schnell ab, sodass eine saure Tasse mit Wasser, das fünf Minuten gestanden hat, einfach zu kühl
+      sein könnte.
+    </li>
+    <li>
+      Schau dir deine Technik an. Ungleichmäßiges Gießen, eine trockene Stelle im Kaffeebett oder ein stockender
+      Durchlauf können einen Brüh gleichzeitig sauer und bitter machen. Gieße in langsamen Kreisen, benetze alle
+      Gründe während des Blooms, und gib dem Brüher ein sanftes Schwenken.
+    </li>
+    <li>
+      Dann die Bohnen. Sehr frischer Kaffee (wenige Tage nach der Röstung) kann scharf und gasig schmecken; alter
+      Kaffee schmeckt flach. Dunkle Röstungen extrahieren schnell und werden leicht bitter, daher wollen sie
+      einen gröberen Mahlgrad und kühleres Wasser als helle Röstungen.
+    </li>
+  </ol>
+
+  <h2>Schnellübersicht</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (seitlich scrollbar auf kleinen Bildschirmen)">
+    <table>
+      <thead><tr><th scope="col">Geschmack</th><th scope="col">Wahrscheinliche Ursache</th><th scope="col">Zuerst versuchen</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sauer, dünn, schneller Brühvorgang</th><td>Unterextraktion</td><td>Feiner mahlen</td></tr>
+        <tr><th scope="row">Bitter, trocken, langsamer Brühvorgang</th><td>Überextraktion</td><td>Gröber mahlen</td></tr>
+        <tr><th scope="row">Schwach und wässrig</th><td>Zu wenig Kaffee</td><td>Verhältnis senken (mehr Kaffee)</td></tr>
+        <tr><th scope="row">Zu stark, aber ausgewogen</th><td>Zu viel Kaffee</td><td>Verhältnis erhöhen (mehr Wasser)</td></tr>
+        <tr><th scope="row">Sauer und bitter zugleich</th><td>Ungleichmäßige Extraktion</td><td>Aufgießen verbessern; Mühlenkonsistenz prüfen</td></tr>
+        <tr><th scope="row">Espresso: sauer, Shot unter 20 s</th><td>Mahlgrad zu grob</td><td>Feiner mahlen</td></tr>
+        <tr><th scope="row">Espresso: bitter, Shot über 35 s</th><td>Mahlgrad zu fein</td><td>Gröber mahlen</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Was die meisten übersehen: das Wasser</h2>
+  <p>
+    Mahlgrad, Verhältnis und Temperatur bekommen die ganze Aufmerksamkeit, aber die Wasserzusammensetzung zählt
+    mehr, als die meisten Hobbybrüher annehmen. Kaffee besteht zu über 98 % aus Wasser, und die darin gelösten
+    Mineralien verändern, wie viel Geschmack aus den Gründen kommt. Der Wasserstandard der
+    <a href={'https://sca.coffee/'} rel="noopener">Specialty Coffee Association (auf Englisch)</a> zielt auf etwa
+    150 ppm gelöste Feststoffe bei moderater Härte, deutlich von beiden Extremen entfernt: destilliertes oder sehr
+    weiches Wasser unterextrahiert (sauer, flach), und sehr hartes, stark alkalisches Wasser dämpft den Geschmack
+    (fade, kreidig), wie gut auch immer alles andere eingestellt ist. Wenn du die Liste oben durchgearbeitet hast
+    und eine Tasse immer noch nicht stimmt, lohnt es sich, das Wasser zu prüfen, bevor du der Mühle die Schuld
+    gibst.
+  </p>
+
+  <h2>Wenn die Mühle das Problem ist</h2>
+  <p>
+    Wenn keine Einstellung richtig schmeckt, sieh dir die Mühle an. Schlagmühlen zerhacken Bohnen zu einer Mischung
+    aus Staub und Brocken, was die klassische Ursache für eine gleichzeitig saure und bittere Tasse ist. Eine
+    Scheibenmühle behebt das. Selbst Scheibenmühlen unterscheiden sich: Ein günstiges Modell erreicht vielleicht
+    keine ausreichend feine Espresso-Einstellung oder springt in zu groben Schritten zwischen Einstellungen, um
+    die richtige zu finden. Der <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> zeigt, welche Mühlen
+    welche Bereiche abdecken, und <a href={espressoVsPourOverHref}>Espresso vs. Pour-over-Mahlgrad</a> erklärt,
+    warum Espresso so viel heikler ist.
+  </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      Schon Mahlgrad und Verhältnis geprüft und immer noch sauer oder bitter? Der Röstgrad ändert, welchen
+      Mahlgrad und welche Temperatur eine Bohne wirklich braucht; siehe unseren
+      <a href="/guides/brewing-by-roast-level/">Leitfaden zum Brühen nach Röstgrad (auf Englisch)</a> für die
+      Richtung, in die du anpassen solltest.
+    </p>
+  )}
+
+  <StockImage
+    photo="guides/ground-coffee-texture"
+    caption="Gleichmäßige Mahlpartikel, nicht eine Mischung aus Staub und großen Brocken, bekommst du mit einer Scheibenmühle."
+    sizes="(min-width: 64rem) 42rem, 100vw"
+  />
+
+  <Faq items={faq} />
+</Article>

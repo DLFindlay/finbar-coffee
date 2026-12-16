@@ -11,13 +11,16 @@ import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
 import { faqSchema } from '../../lib/schema';
 import { translationsFor } from '../../lib/i18n';
 
+const sourOrBitterHref =
+  translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').de ?? '/guides/why-is-my-coffee-sour-or-bitter/';
+
 /**
  * German translation of /guides/espresso-vs-pour-over-grind/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 30). See the Spanish translation's doc comment for the batch-30 GrinderTable/
  * AffiliateLink/RegionSwitch locale-support background. Grinder names/brands/models stay English,
- * as does the raw numeric brew-method data. `why-is-my-coffee-sour-or-bitter` stays untranslated
- * (fallback label); `grind-size-chart`, `coffee-ratio-calculator`, `caffeine-calculator` and
- * `conical-vs-flat-burrs` are already translated and routed through `translationsFor`.
+ * as does the raw numeric brew-method data. `grind-size-chart`, `coffee-ratio-calculator`,
+ * `caffeine-calculator`, `conical-vs-flat-burrs` and (as of batch 33) `why-is-my-coffee-sour-or-
+ * bitter` are already translated and routed through `translationsFor`.
  */
 const title = 'Espresso vs. Filterkaffee: Was sich beim Mahlgrad wirklich ändert';
 const description =
@@ -137,7 +140,7 @@ const faq = [
     <strong>Filterkaffee:</strong> Lege Dosis und Verhältnis fest (20 g auf 320 g Wasser ist ein guter Start), und
     passe dann den Mahlgrad an, bis die Gesamtbrühzeit für einen V60 bei etwa 3 Minuten landet. Sauer und schnell:
     feiner mahlen. Bitter, trocken und langsam: gröber mahlen. Die
-    <a href="/guides/why-is-my-coffee-sour-or-bitter/">Anleitung zu saurem oder bitterem Kaffee (auf Englisch)</a> hat
+    <a href={sourOrBitterHref}>Anleitung zu saurem oder bitterem Kaffee</a> hat
     eine ausführlichere Checkliste, und der <a href={ratioCalcHref}>Verhältnisrechner</a> skaliert das Rezept auf
     jede Tassengröße.
   </p>

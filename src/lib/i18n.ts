@@ -210,6 +210,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/handmuehle-vs-elektrisch/',
     fr: '/fr/moulin-manuel-contre-electrique/',
   },
+  '/guides/why-is-my-coffee-sour-or-bitter/': {
+    es: '/es/por-que-mi-cafe-esta-acido-o-amargo/',
+    de: '/de/warum-ist-mein-kaffee-sauer-oder-bitter/',
+    fr: '/fr/pourquoi-mon-cafe-est-il-acide-ou-amer/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

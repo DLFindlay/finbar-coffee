@@ -1,0 +1,179 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/why-is-my-coffee-sour-or-bitter/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 33). `coffee-ratio-calculator`, `grind-size-chart` and
+ * `espresso-vs-pour-over-grind` (all already translated) are routed through `translationsFor`
+ * with no fallback label; `/grinders/` (still untranslated, gated behind Phase 2) keeps its
+ * "(en inglés)" fallback label. The conditional `brewing-by-roast-level` block stays gated behind
+ * the same `isLive()` check as the English source (that page is future-STAGE'd to 2027-04-23, so
+ * the block does not render yet in any language) and links the untranslated English path when it
+ * eventually does, since that page itself is not a candidate for translation until it goes live.
+ */
+const title = '¿Por qué mi café está ácido o amargo? Lista de comprobación para arreglarlo';
+const description =
+  'El café ácido suele estar subextraído, el amargo sobreextraído. Repasa molienda, proporción, temperatura del agua y tiempo de preparación en orden para arreglarlo.';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+const espressoVsPourOverHref =
+  translationsFor('/guides/espresso-vs-pour-over-grind/').es ?? '/guides/espresso-vs-pour-over-grind/';
+
+const faq = [
+  {
+    q: '¿Por qué mi pour-over está ácido y amargo a la vez?',
+    a: 'Eso suele significar una extracción desigual: parte del café está subextraído y parte sobreextraído. Las causas habituales son un molinillo que produce muchos finos y gruesos, canalización por un vertido desigual, o un drenaje que se detiene. Prueba con una molienda algo más gruesa, remueve el preparador tras verter, y vierte con más suavidad.',
+  },
+  {
+    q: '¿El tueste oscuro siempre sabe amargo?',
+    a: 'Los tuestes oscuros llevan amargor de tueste por sí mismos y extraen más rápido que los tuestes claros. Usa agua algo más fría (unos 88 °C) y una molienda más gruesa para controlarlo.',
+  },
+  {
+    q: '¿Puede el café viejo hacer que mi preparación esté ácida?',
+    a: 'El café rancio suele saber más a plano y a cartón que a ácido. Si un cambio de granos soluciona el problema, la causa era la frescura. Los granos enteros suelen estar en su mejor punto entre una y cuatro semanas tras el tueste.',
+  },
+  {
+    q: '¿Puede ser mi agua del grifo la causa, no la molienda o la proporción?',
+    a: 'Sí. El agua muy blanda o muy dura desajustan la extracción: muy pocos minerales y el café subextrae y sabe ácido o plano por muy bien que ajustes la molienda; demasiada dureza (sobre todo alta alcalinidad/carbonatos) apaga el sabor y puede saber plano o calcáreo. Si has descartado molienda, proporción y temperatura y la taza sigue sabiendo mal, prueba la misma receta con agua embotellada o filtrada como test rápido.',
+  },
+  {
+    q: 'Arreglé la molienda y la proporción, pero el primer sorbo está bien y el último amargo. ¿Por qué?',
+    a: 'Esto es habitual y suele ser cuestión del orden de extracción dentro de la propia preparación, no un fallo en tu receta: la última parte del líquido que pasa por el lecho arrastra más de los compuestos que se disuelven más despacio y son más amargos. Una molienda algo más gruesa, un tiempo total de preparación más corto, o parar el drenaje del pour-over un poco antes (descartando las últimas gotas) reducen todo esto.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Solución de problemas" author="caitriona" locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: '¿Por qué mi café está ácido o amargo?', path: '/es/por-que-mi-cafe-esta-acido-o-amargo/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'Cómo arreglar un café ácido o amargo',
+    description: 'Repasa proporción, molienda, tiempo de preparación, temperatura del agua, técnica y granos en orden.',
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    tool: ['Molinillo de muelas', 'Báscula de cocina', 'Termómetro o hervidor con control de temperatura'],
+    steps: [
+      { name: 'Revisa la proporción', text: 'Asegúrate de estar cerca de la proporción típica para tu método, como 1:16 para pour-over.' },
+      { name: 'Ajusta la molienda', text: 'Ácido: muele un paso más fino. Amargo: muele un paso más grueso.' },
+      { name: 'Revisa el tiempo de preparación', text: 'Para un V60 apunta a unos 2:30 a 3:30 en total. Más rápido y ácido significa más fino; más lento y amargo significa más grueso.' },
+      { name: 'Revisa la temperatura del agua', text: 'Usa 90–96 °C para la mayoría de métodos calientes.' },
+      { name: 'Mejora la técnica', text: 'Vierte en círculos lentos, moja todo el café durante el bloom, y remueve suavemente para evitar la canalización.' },
+      { name: 'Considera los granos', text: 'El café muy fresco puede saber afilado; el café viejo sabe plano. Los tuestes oscuros quieren una molienda más gruesa y agua más fría que los tuestes claros.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta de una taza de café dividida entre ácido y amargo, con una balanza de fondo" />
+
+  <div class="summary">
+    <p>
+      <strong>Ácido</strong> (afilado, aguado, salado) suele significar subextracción: muele más fino, prepara más
+      tiempo o usa agua más caliente. <strong>Amargo</strong> (áspero, seco, persistente) suele significar
+      sobreextracción: muele más grueso, prepara menos tiempo o usa agua algo más fría. Cambia una cosa cada vez,
+      empezando por la molienda.
+    </p>
+  </div>
+
+  <h2>Primero, nombra bien el sabor</h2>
+  <p>
+    La acidez y el amargor se confunden todo el tiempo. La acidez golpea los lados de la lengua de inmediato y hace
+    que se te haga la boca agua, como el zumo de limón. El amargor se acumula al fondo de la lengua y deja una
+    sensación seca y agarrotada después de tragar, como un té negro fuerte dejado reposar demasiado. La acidez
+    agradable en un tueste claro no es un defecto: si el punto afilado sabe a fruta en vez de a vinagre, puede que
+    simplemente prefieras un tueste más oscuro.
+  </p>
+
+  <h2>La lista de comprobación, en orden</h2>
+  <p>Repasa esta lista y detente cuando la taza esté bien. Cada paso es más barato de cambiar que el siguiente.</p>
+  <ol>
+    <li>
+      Revisa primero la proporción. Una taza débil y aguada puede leerse como ácida. Asegúrate de estar cerca de la
+      proporción típica para tu método con la <a href={ratioCalcHref}>calculadora de proporción</a> antes de tocar
+      nada más. 1:16 es un buen punto de partida para pour-over.
+    </li>
+    <li>
+      Ajusta la molienda. Esta es la palanca más importante. Ácido: ve un paso más fino. Amargo: ve un paso más
+      grueso. «Un paso» significa el cambio más pequeño que permita tu molinillo si es de clics, o un pequeño giro
+      si es continuo. La <a href={grindChartHref}>tabla de tamaño de molienda</a> muestra el rango de partida para
+      cada método.
+    </li>
+    <li>
+      Revisa el tiempo de preparación. Para un V60, apunta a unos 2:30 a 3:30 en total. Mucho más rápido que eso
+      con una taza ácida confirma que necesitas una molienda más fina. Mucho más lento con una taza amarga
+      significa más gruesa.
+    </li>
+    <li>
+      Revisa la temperatura del agua. 90–96 °C para la mayoría de métodos calientes. El agua recién hervida se
+      enfría rápido en una tetera, así que una taza ácida preparada con agua que llevaba cinco minutos esperando
+      puede simplemente estar demasiado fría.
+    </li>
+    <li>
+      Fíjate en tu técnica. Un vertido desigual, un punto seco en el lecho, o un drenaje que se detiene pueden
+      hacer que una preparación esté ácida y amarga a la vez. Vierte en círculos lentos, moja todo el café durante
+      el bloom, y dale al preparador un suave remolino.
+    </li>
+    <li>
+      Luego los granos. El café muy fresco (de menos de unos días desde el tueste) puede saber afilado y con gas;
+      el café viejo sabe plano. Los tuestes oscuros extraen rápido y se vuelven amargos con facilidad, así que
+      quieren una molienda más gruesa y agua más fría que los tuestes claros.
+    </li>
+  </ol>
+
+  <h2>Referencia rápida</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se puede desplazar lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Sabor</th><th scope="col">Causa probable</th><th scope="col">Prueba primero</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ácido, aguado, preparación rápida</th><td>Subextracción</td><td>Muele más fino</td></tr>
+        <tr><th scope="row">Amargo, seco, preparación lenta</th><td>Sobreextracción</td><td>Muele más grueso</td></tr>
+        <tr><th scope="row">Débil y aguado</th><td>Muy poco café</td><td>Baja la proporción (más café)</td></tr>
+        <tr><th scope="row">Demasiado fuerte pero equilibrado</th><td>Demasiado café</td><td>Sube la proporción (más agua)</td></tr>
+        <tr><th scope="row">Ácido y amargo a la vez</th><td>Extracción desigual</td><td>Mejora el vertido; revisa la consistencia del molinillo</td></tr>
+        <tr><th scope="row">Espresso: ácido, shot de menos de 20 s</th><td>Molienda demasiado gruesa</td><td>Muele más fino</td></tr>
+        <tr><th scope="row">Espresso: amargo, shot de más de 35 s</th><td>Molienda demasiado fina</td><td>Muele más grueso</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Lo que casi todos se saltan: el agua</h2>
+  <p>
+    Molienda, proporción y temperatura acaparan toda la atención, pero la composición del agua importa más de lo
+    que la mayoría de quienes preparan café en casa asumen. El café es más del 98% agua, y los minerales disueltos
+    en ella cambian cuánto sabor sale de los granos. El estándar de agua de la
+    <a href={'https://sca.coffee/'} rel="noopener">Specialty Coffee Association (en inglés)</a> apunta a unos 150
+    ppm de sólidos disueltos totales con dureza moderada, bien lejos de ambos extremos: el agua destilada o muy
+    blanda subextrae (ácido, plano) y el agua muy dura y de alta alcalinidad apaga el sabor (apagado, calcáreo) por
+    muy bien que esté ajustado todo lo demás. Si ya has repasado la lista de arriba y una taza sigue sabiendo mal,
+    merece la pena descartar o confirmar el agua antes de culpar al molinillo.
+  </p>
+
+  <h2>Cuando el molinillo es el problema</h2>
+  <p>
+    Si ningún ajuste sabe bien, mira el molinillo. Los molinillos de cuchillas trocean los granos en una mezcla de
+    polvo y trozos, que es la causa clásica de una taza que es ácida y amarga a la vez. Un molinillo de muelas
+    soluciona esto. Incluso los molinillos de muelas difieren: un modelo económico puede no llegar a un ajuste lo
+    bastante fino para espresso, o puede saltar entre ajustes con pasos demasiado grandes para encontrar el
+    correcto. La <a href="/grinders/">comparación de molinillos (en inglés)</a> muestra qué molinillos cubren qué
+    rangos, y <a href={espressoVsPourOverHref}>espresso frente a molienda para pour-over</a> explica por qué el
+    espresso es mucho más exigente.
+  </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      ¿Ya revisaste molienda y proporción y sigue ácido o amargo? El nivel de tueste cambia qué molienda y
+      temperatura necesita realmente un grano; consulta nuestra
+      <a href="/guides/brewing-by-roast-level/">guía de preparación según el nivel de tueste (en inglés)</a> para
+      saber en qué dirección ajustar.
+    </p>
+  )}
+
+  <StockImage
+    photo="guides/ground-coffee-texture"
+    caption="Partículas de molienda uniformes, no una mezcla de polvo y trozos grandes, es lo que te da un molinillo de muelas."
+    sizes="(min-width: 64rem) 42rem, 100vw"
+  />
+
+  <Faq items={faq} />
+</Article>

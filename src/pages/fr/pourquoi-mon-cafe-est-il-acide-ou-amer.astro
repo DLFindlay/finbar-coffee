@@ -1,0 +1,181 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/why-is-my-coffee-sour-or-bitter-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/why-is-my-coffee-sour-or-bitter/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 33). `coffee-ratio-calculator`, `grind-size-chart` and
+ * `espresso-vs-pour-over-grind` (all already translated) are routed through `translationsFor`
+ * with no fallback label; `/grinders/` (still untranslated, gated behind Phase 2) keeps its
+ * "(en anglais)" fallback label. The conditional `brewing-by-roast-level` block stays gated
+ * behind the same `isLive()` check as the English source (that page is future-STAGE'd to
+ * 2027-04-23, so the block does not render yet in any language) and links the untranslated
+ * English path when it eventually does, since that page itself is not a candidate for
+ * translation until it goes live.
+ */
+const title = 'Pourquoi mon café est-il acide ou amer ? Liste de vérification pour corriger';
+const description =
+  'Un café acide est généralement sous-extrait, un café amer sur-extrait. Passez en revue la mouture, le ratio, la température de l’eau et le temps d’infusion dans l’ordre pour le corriger.';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+const espressoVsPourOverHref =
+  translationsFor('/guides/espresso-vs-pour-over-grind/').fr ?? '/guides/espresso-vs-pour-over-grind/';
+
+const faq = [
+  {
+    q: 'Pourquoi mon filtre est-il à la fois acide et amer ?',
+    a: 'Cela signifie généralement une extraction inégale : une partie du café est sous-extraite et une partie sur-extraite. Les causes courantes sont un moulin qui produit beaucoup de fines et de gros grains, un chenalage dû à un versement irrégulier, ou un écoulement qui cale. Essayez une mouture un peu plus grossière, remuez le dispositif après avoir versé, et versez plus doucement.',
+  },
+  {
+    q: 'Une torréfaction foncée a-t-elle toujours un goût amer ?',
+    a: 'Les torréfactions foncées apportent une amertume de torréfaction qui leur est propre et extraient plus vite que les torréfactions claires. Utilisez une eau un peu plus fraîche (autour de 88 °C) et une mouture plus grossière pour maîtriser cela.',
+  },
+  {
+    q: 'Du café ancien peut-il rendre ma préparation acide ?',
+    a: 'Le café rassis a plutôt un goût plat et cartonné qu’acide. Si un changement de grains résout le problème, c’est la fraîcheur qui était en cause. Les grains entiers sont généralement à leur meilleur entre une et quatre semaines après la torréfaction.',
+  },
+  {
+    q: 'L’eau du robinet peut-elle être en cause, pas la mouture ou le ratio ?',
+    a: 'Oui. Une eau très douce ou très dure perturbe toutes deux l’extraction : trop peu de minéraux et le café sous-extrait avec un goût acide ou plat, quelle que soit la précision du réglage de la mouture ; trop de dureté (surtout une alcalinité/carbonates élevés) atténue la saveur et peut donner un goût plat ou crayeux. Si vous avez écarté mouture, ratio et température et que la tasse a toujours un goût désagréable, essayez la même recette avec de l’eau en bouteille ou filtrée comme test rapide.',
+  },
+  {
+    q: 'J’ai corrigé la mouture et le ratio, mais la première gorgée est bonne et la dernière amère. Pourquoi ?',
+    a: 'C’est courant et c’est généralement une question d’ordre d’extraction au sein de l’infusion elle-même, pas une erreur dans votre recette : la dernière portion de liquide qui traverse le lit de café transporte davantage des composés qui se dissolvent plus lentement et sont plus amers. Une mouture un peu plus grossière, un temps d’infusion total plus court, ou arrêter l’écoulement du filtre un peu plus tôt (en jetant les toutes dernières gouttes) réduisent tout cela.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Dépannage" author="caitriona" locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Pourquoi mon café est-il acide ou amer ?', path: '/fr/pourquoi-mon-cafe-est-il-acide-ou-amer/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'Comment corriger un café acide ou amer',
+    description: 'Passez en revue ratio, mouture, temps d’infusion, température de l’eau, technique et grains dans l’ordre.',
+    path: '/guides/why-is-my-coffee-sour-or-bitter/',
+    tool: ['Moulin à meules', 'Balance de cuisine', 'Thermomètre ou bouilloire à température réglable'],
+    steps: [
+      { name: 'Vérifiez le ratio', text: 'Assurez-vous d’être proche du ratio habituel pour votre méthode, comme 1:16 pour le filtre.' },
+      { name: 'Ajustez la mouture', text: 'Acide : moulez un cran plus fin. Amer : moulez un cran plus grossier.' },
+      { name: 'Vérifiez le temps d’infusion', text: 'Pour un V60, visez environ 2:30 à 3:30 au total. Plus rapide avec une tasse acide signifie plus fin ; plus lent avec une tasse amère signifie plus grossier.' },
+      { name: 'Vérifiez la température de l’eau', text: 'Utilisez 90–96 °C pour la plupart des méthodes à chaud.' },
+      { name: 'Améliorez la technique', text: 'Versez en cercles lents, mouillez tout le marc pendant le bloom, et remuez doucement pour éviter le chenalage.' },
+      { name: 'Prenez en compte les grains', text: 'Un café très frais peut avoir un goût tranchant ; un café ancien a un goût plat. Les torréfactions foncées demandent une mouture plus grossière et une eau plus fraîche que les torréfactions claires.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Illustration abstraite d'une tasse de café divisée entre acide et amer, avec une balance en arrière-plan" />
+
+  <div class="summary">
+    <p>
+      <strong>Acide</strong> (tranchant, fin, salé) signifie généralement une sous-extraction : moulez plus fin,
+      infusez plus longtemps ou utilisez une eau plus chaude. <strong>Amer</strong> (rêche, sec, persistant)
+      signifie généralement une sur-extraction : moulez plus grossier, infusez moins longtemps ou utilisez une eau
+      un peu plus fraîche. Changez une chose à la fois, en commençant par la mouture.
+    </p>
+  </div>
+
+  <h2>D'abord, nommez correctement le goût</h2>
+  <p>
+    L'acidité et l'amertume se confondent tout le temps. L'acidité frappe immédiatement les côtés de la langue et
+    fait saliver, comme du jus de citron. L'amertume s'accumule au fond de la langue et laisse une sensation sèche
+    et contractée après avoir avalé, comme un thé noir fort laissé infuser trop longtemps. Une acidité agréable
+    dans une torréfaction claire n'est pas un défaut : si le côté tranchant évoque plutôt le fruit que le
+    vinaigre, vous préférez peut-être simplement une torréfaction plus foncée.
+  </p>
+
+  <h2>La liste de vérification, dans l'ordre</h2>
+  <p>Parcourez cette liste et arrêtez-vous quand la tasse est bonne. Chaque étape coûte moins cher à changer que la suivante.</p>
+  <ol>
+    <li>
+      Vérifiez d'abord le ratio. Une tasse faible et aqueuse peut être perçue comme acide. Assurez-vous d'être
+      proche du ratio habituel pour votre méthode avec la <a href={ratioCalcHref}>calculatrice de ratio</a> avant
+      de toucher à autre chose. 1:16 est une bonne base pour le filtre.
+    </li>
+    <li>
+      Ajustez la mouture. C'est le levier le plus important. Acide : allez un cran plus fin. Amer : allez un cran
+      plus grossier. « Un cran » signifie le plus petit changement possible sur un moulin à crans, ou un petit
+      tour sur un moulin sans cran. Le <a href={grindChartHref}>tableau des tailles de mouture</a> indique la
+      plage de départ pour chaque méthode.
+    </li>
+    <li>
+      Vérifiez le temps d'infusion. Pour un V60, visez environ 2:30 à 3:30 au total. Beaucoup plus rapide que
+      cela avec une tasse acide confirme qu'il vous faut une mouture plus fine. Beaucoup plus lent avec une tasse
+      amère signifie plus grossier.
+    </li>
+    <li>
+      Vérifiez la température de l'eau. 90–96 °C pour la plupart des méthodes à chaud. L'eau tout juste bouillie
+      refroidit vite dans une bouilloire, donc une tasse acide infusée avec une eau restée cinq minutes pourrait
+      simplement être trop froide.
+    </li>
+    <li>
+      Observez votre technique. Un versement irrégulier, un point sec dans le lit de café, ou un écoulement qui
+      cale peuvent rendre une infusion à la fois acide et amère. Versez en cercles lents, mouillez tout le marc
+      pendant le bloom, et donnez au dispositif un doux mouvement circulaire.
+    </li>
+    <li>
+      Ensuite les grains. Un café très frais (quelques jours après la torréfaction) peut avoir un goût tranchant
+      et gazeux ; un café ancien a un goût plat. Les torréfactions foncées extraient vite et deviennent amères
+      facilement, elles demandent donc une mouture plus grossière et une eau plus fraîche que les torréfactions
+      claires.
+    </li>
+  </ol>
+
+  <h2>Référence rapide</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Vous goûtez</th><th scope="col">Cause probable</th><th scope="col">À essayer d'abord</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Acide, fin, infusion rapide</th><td>Sous-extraction</td><td>Moulez plus fin</td></tr>
+        <tr><th scope="row">Amer, sec, infusion lente</th><td>Sur-extraction</td><td>Moulez plus grossier</td></tr>
+        <tr><th scope="row">Faible et aqueux</th><td>Pas assez de café</td><td>Baissez le ratio (plus de café)</td></tr>
+        <tr><th scope="row">Trop fort mais équilibré</th><td>Trop de café</td><td>Augmentez le ratio (plus d'eau)</td></tr>
+        <tr><th scope="row">Acide et amer à la fois</th><td>Extraction inégale</td><td>Améliorez le versement ; vérifiez la régularité du moulin</td></tr>
+        <tr><th scope="row">Espresso : acide, shot de moins de 20 s</th><td>Mouture trop grossière</td><td>Moulez plus fin</td></tr>
+        <tr><th scope="row">Espresso : amer, shot de plus de 35 s</th><td>Mouture trop fine</td><td>Moulez plus grossier</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ce que presque tout le monde oublie : l'eau</h2>
+  <p>
+    La mouture, le ratio et la température accaparent toute l'attention, mais la composition de l'eau compte plus
+    que ne le pensent la plupart des amateurs. Le café est composé de plus de 98 % d'eau, et les minéraux qui y
+    sont dissous changent la quantité de saveur extraite du marc. La norme sur l'eau de la
+    <a href={'https://sca.coffee/'} rel="noopener">Specialty Coffee Association (en anglais)</a> vise environ 150
+    ppm de solides dissous totaux avec une dureté modérée, loin des deux extrêmes : une eau distillée ou très
+    douce sous-extrait (acide, plate) et une eau très dure et très alcaline atténue la saveur (terne, crayeuse),
+    quelle que soit la précision du reste des réglages. Si vous avez parcouru la liste ci-dessus et qu'une tasse a
+    toujours un goût désagréable, l'eau mérite d'être écartée ou confirmée avant d'accuser le moulin.
+  </p>
+
+  <h2>Quand le moulin est le problème</h2>
+  <p>
+    Si aucun réglage n'a le bon goût, regardez le moulin. Les moulins à lames hachent les grains en un mélange de
+    poussière et de morceaux, ce qui est la cause classique d'une tasse à la fois acide et amère. Un moulin à
+    meules résout ce problème. Même les moulins à meules diffèrent : un modèle d'entrée de gamme peut ne pas
+    atteindre un réglage assez fin pour l'espresso, ou passer d'un réglage à l'autre par paliers trop grossiers
+    pour trouver le bon. La <a href="/grinders/">comparaison de moulins (en anglais)</a> montre quels moulins
+    couvrent quelles plages, et <a href={espressoVsPourOverHref}>espresso contre mouture pour filtre</a> explique
+    pourquoi l'espresso est tellement plus exigeant.
+  </p>
+  {isLive('/guides/brewing-by-roast-level/') && (
+    <p>
+      Déjà vérifié la mouture et le ratio, et toujours acide ou amer ? Le niveau de torréfaction change la
+      mouture et la température dont un grain a vraiment besoin ; consultez notre
+      <a href="/guides/brewing-by-roast-level/">guide d'infusion selon le niveau de torréfaction (en anglais)</a>
+      pour savoir dans quel sens ajuster.
+    </p>
+  )}
+
+  <StockImage
+    photo="guides/ground-coffee-texture"
+    caption="Des particules de mouture régulières, pas un mélange de poussière et de gros morceaux, voilà ce qu'un moulin à meules vous apporte."
+    sizes="(min-width: 64rem) 42rem, 100vw"
+  />
+
+  <Faq items={faq} />
+</Article>
