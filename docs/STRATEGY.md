@@ -7381,3 +7381,72 @@ after batch 37 (`GrinderZeroDiagram` was the other one, closed in batch 56).
 
 Next: scoping and, per David's approval, starting `/grinders/` Phase 2 (logged separately below once
 scoping is complete).
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 1: GrinderFilter.svelte locale support
+
+Starting the second approved item from "yes to all": `/grinders/` Phase 2 (translating the ~204
+programmatic grinder/grinder×brew-method pages, 32 per-grinder pages and the hub itself, per the
+2026-12-15 scoping entry's phased plan). First slice done; the rest is still ahead.
+
+**Scope correction before starting:** re-reading the three page templates (`src/pages/grinders/
+index.astro`, `[id].astro`, `[id]/[method].astro`) surfaced a gap the 2026-12-15 scoping entry
+didn't account for — `src/components/GrinderFilter.svelte` (589 lines, the entire interactive
+filter/sort/compare UI on the hub page) had essentially no locale support (one unrelated
+`.localeCompare()` call was the only `locale`-adjacent match). This meaningfully enlarges Phase 2's
+known scope beyond the original phased plan, since `index.astro` depends on it entirely. Doing this
+component first, since every other Phase 2 route (the translated `/grinders/` hub itself) needs it
+locale-aware regardless of translation order.
+
+- **New `GRINDER_FILTER_STRINGS` dictionary** added to `src/lib/i18n-strings.ts`: covers every
+  string in `GrinderFilter.svelte` not already covered by the existing `GRINDER_TABLE_STRINGS`
+  (category/adjustment labels, score-criteria labels+blurbs, "not a review" note, "of 5", overall
+  label — reused rather than duplicated) or `BREW_METHOD_I18N` (brew-method display names, already
+  fully translated, reused via a `methodName()` helper). New fields: burr-type (conical/flat)
+  labels — the one pair `GRINDER_TABLE_STRINGS` never needed since `GrinderTable.astro` doesn't
+  filter by burr type — plus every filter-chrome string: fieldset legends, the "Any method"
+  option, max-price/min-score labels, 8 sort-option labels, results-count phrasing, the "Side by
+  side" compare panel, table captions and aria-labels (the aria-label phrasing reuses the existing
+  `GRIND_CHART_STRINGS.tableAria` "scrolls sideways" pattern for consistency), empty states, and
+  the Remove/Compare toggle button. Full es/de/fr translations.
+- **`GrinderFilter.svelte`** rewritten with an optional `locale?: Locale` prop, same pattern as
+  every other locale-aware component on the site: every hardcoded string replaced with `t?.field
+  ?? 'English default'` (or the shared `tt?.field ?? ...` for `GRINDER_TABLE_STRINGS` fields),
+  using small helper functions (`categoryLabel`, `burrLabel`, `adjustmentLabel`,
+  `scoreCriterionLabel`, `scoreCriterionBlurb`, `methodName`) rather than inlining the fallback
+  logic at every call site. Money/date formatting (`en-US` `Intl.NumberFormat`, raw ISO
+  `price_checked` dates) is left as-is, matching the site-wide convention of not localizing number
+  formatting separately from prose.
+- Confirmed via `grep -o` on the built `dist/grinders/index.html` that the existing unlocalized
+  usage (the only one that exists right now, on the English hub) still renders every checked
+  string ("Any method", "Brew method" ×2, "Clear filters", "Overall spec score" ×81) exactly as
+  before — no `locale` prop is passed there yet, so every field falls through to its English
+  default.
+- Checks: `astro check` 379 files/0/0/0 (Svelte isn't type-checked by this command, but `npm run
+  build` compiles it); `build` 592 pages (unchanged count); `check-links` 36869 links/593 pages;
+  `check-copy` 589 pages; `check-mobile` 591 pages; `npm test` 5/5 — all clean, all identical to
+  the prior batch's figures since only component internals changed, no page content yet.
+- Commit: `e8ce97c` (fetched/compared first, `HEAD`/`HEAD^` matched `FETCH_HEAD` both before and
+  after committing — no concurrent-session pushes this time). Pushed clean.
+
+**Still outstanding for Phase 2** (unchanged from the 2026-12-15 plan, now with the
+`GrinderFilter.svelte` slice done):
+1. ~~Shared locale-string pattern for calculator/tool Svelte components~~ — done (prior batches) +
+   this slice (`GrinderFilter.svelte` was the one remaining gap).
+2. Translation dictionaries/sentence-builder logic for `[id].astro`'s templated prose (CATEGORY/
+   ADJUST maps, summary sentence, 4 FAQ pairs, `best_for` tag translations for all 30 distinct tag
+   values found in `data/grinders.json`, list-joiner words, headings, table captions, similar-
+   grinders section) and `[id]/[method].astro`'s (title, summary, 3 FAQ pairs, `howTo` schema step
+   texts, headings, table captions, cross-link paragraphs) — not yet started.
+3. Routing structure for locale-prefixed dynamic grinder pages: likely `src/pages/es/molinillos/
+   [id].astro` + `[id]/[method].astro` + `index.astro`, mirrored for `de/kaffeemuehlen/` and
+   `fr/moulins/` (translated-slug convention, matching existing entries in `TRANSLATIONS` such as
+   `/es/mejores-molinillos-de-cafe/`) — not yet started.
+4. `index.astro`'s own hub-page prose (title/description/lede/"Reading the table" section/closing
+   links) — not yet started.
+5. Register new paths in `src/lib/i18n.ts`'s `TRANSLATIONS` map, extend `src/lib/pages.ts`'s
+   `grinderHref`/`comboHref`-style helpers for locale awareness if needed for sitemap/breadcrumb/
+   related-link consistency.
+6. Full check suite after each slice, given the scale (up to ~708 new pages across 3 locales if
+   executed in full) — this is explicitly a multi-session program, not a single pass.
+
+Next: dictionaries for `[id].astro`'s templated prose (step 2 above).
