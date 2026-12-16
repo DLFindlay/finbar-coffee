@@ -1,0 +1,131 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/nitro-vs-regular-cold-brew-hero.jpg';
+
+/**
+ * Spanish translation of /guides/nitro-vs-regular-cold-brew/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 57). `live: STAGE.nitroVsRegularColdBrew` = 2026-12-13, already live.
+ * Inline SVG process diagram translated in place. `cold-brew-dilution-calculator` confirmed
+ * already translated, routed through `translationsFor`.
+ */
+const title = 'Cold brew nitro frente a cold brew normal: qué cambia realmente el nitrógeno';
+const description =
+  'El cold brew nitro empieza como el mismo concentrado de cold brew que un vaso normal; lo que cambia es una infusión de nitrógeno añadida al servir, que altera la textura y la sensación en boca, no el café en sí.';
+const CHECKED = '2026-12-13';
+const dilutionHref = translationsFor('/cold-brew-dilution-calculator/').es;
+
+const S = {
+  stumptown: {
+    label: 'Stumptown Coffee, artículo de soporte sobre Cold Brew Normal frente a Nitro',
+    url: 'https://support.stumptowncoffee.com/hc/en-us/articles/37307718082189-Whats-the-difference-between-Regular-Cold-Brew-and-Nitro-Cold-Brew',
+  },
+  healthline: {
+    label: 'Healthline, «¿Tiene el café nitro algún beneficio para la salud?»',
+    url: 'https://www.healthline.com/nutrition/nitro-coffee',
+  },
+};
+
+const faq = [
+  {
+    q: '¿El cold brew nitro se hace con un café diferente al cold brew normal?',
+    a: `No. El propio artículo de soporte de ${S.stumptown.label.split(',')[0]} es directo: su cold brew nitro y el original se hacen con el mismo café, y la única diferencia es el nitrógeno, disuelto después.`,
+  },
+  {
+    q: '¿El nitrógeno cambia el contenido de cafeína?',
+    a: 'No. El nitrógeno es un gas inerte disuelto en el concentrado ya terminado al servirlo; cambia la textura, no la extracción del café que produjo en primer lugar la cafeína y los compuestos de sabor.',
+  },
+  {
+    q: '¿Por qué el cold brew nitro tiene una espuma cremosa, como de cerveza?',
+    a: 'El nitrógeno se fuerza a través de una válvula estrecha (un grifo estilo stout), lo que crea burbujas muy finas en lugar de las burbujas más grandes y toscas que haría el dióxido de carbono o el aire. Las burbujas finas de nitrógeno son lo que da a las cervezas stout de grifo ese servido cremoso y en cascada.',
+  },
+  {
+    q: '¿El cold brew nitro sabe más dulce?',
+    a: `${S.healthline.label.split(',')[0]} señala que el nitrógeno añade una dulzura percibida y una textura más suave sin azúcar añadido, sumado a la acidez ya más baja del cold brew por su infusión más larga y fría.`,
+  },
+  {
+    q: '¿Puedo hacer cold brew nitro en casa sin un sistema de grifo?',
+    a: 'Sí, con un sifón de nata cargado con cápsulas de nitrógeno (N2) en lugar de las cápsulas de óxido nitroso (N2O) que se usan para la nata montada; dispénsalo sobre tu concentrado y dilución de cold brew habituales.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.nitroVsRegularColdBrew} eyebrow="Cold brew" author="kevin" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cold brew nitro frente a cold brew normal', path: '/es/cold-brew-nitro-frente-a-cold-brew-normal/' }]}>
+  <ArticleHero src={heroImage} alt="Un vaso de cold brew nitro con una espuma en cascada" />
+  <div class="summary">
+    <p>
+      El cold brew nitro no es una receta de café distinta. Es el mismo concentrado de cold brew
+      que un vaso normal, con gas nitrógeno añadido en el momento de servir. El nitrógeno cambia
+      cómo se siente la bebida en la boca y cómo se ve al servirla, no lo que se usó para
+      prepararla.
+    </p>
+  </div>
+
+  <h2>El mismo concentrado, nitrógeno añadido después</h2>
+  <p>
+    <strong>{S.stumptown.label.split(',')[0]}</strong>, un tostador especializado conocido que
+    vende ambas versiones una junto a la otra, afirma claramente en su propia página de soporte que
+    su cold brew nitro y el original parten del mismo café.
+    {dilutionHref && (
+      <> Si preparas el tuyo, nuestra <a href={dilutionHref}>calculadora de dilución de cold brew</a> calcula la proporción de concentrado a agua con la que parte cualquiera de las dos versiones.</>
+    )}
+    El nitrógeno se disuelve después, mediante una válvula presurizada o un sistema de barril y
+    grifo, no se mezcla durante la propia infusión.
+  </p>
+
+  <DiagramFigure title="El mismo concentrado, nitrógeno añadido al servir" filename="nitro-vs-regular-cold-brew-process" locale="es">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="nitro-process-title-es nitro-process-desc-es">
+      <title id="nitro-process-title-es">Dónde entra el nitrógeno en el proceso</title>
+      <desc id="nitro-process-desc-es">
+        Ambos parten del mismo concentrado de cold brew. El cold brew normal se vierte sobre hielo. El cold brew nitro tiene gas nitrógeno forzado a través de una válvula fina antes de servir.
+      </desc>
+      <rect x="20" y="55" width="150" height="50" rx="8" fill="#2B1B14" />
+      <text x="95" y="85" text-anchor="middle" font-size="13" fill="#F4EDE1">Concentrado de cold brew</text>
+      <line x1="170" y1="70" x2="230" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2es)" />
+      <line x1="170" y1="90" x2="230" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2es)" />
+      <rect x="235" y="15" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="45" text-anchor="middle" font-size="12" fill="#F4EDE1">Vertido sobre hielo</text>
+      <rect x="235" y="95" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="117" text-anchor="middle" font-size="11" fill="#F4EDE1">Nitrógeno forzado</text>
+      <text x="320" y="132" text-anchor="middle" font-size="11" fill="#F4EDE1">por una válvula fina</text>
+      <line x1="405" y1="40" x2="460" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2es)" />
+      <line x1="405" y1="120" x2="460" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2es)" />
+      <rect x="465" y="15" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="45" text-anchor="middle" font-size="12" fill="#2B1B14">Cold brew normal</text>
+      <rect x="465" y="95" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="125" text-anchor="middle" font-size="12" fill="#2B1B14">Cold brew nitro</text>
+      <defs>
+        <marker id="arrow2es" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">El único punto de divergencia es el nitrógeno, añadido después de que el café ya está preparado.</figcaption>
+  </DiagramFigure>
+
+  <h2>Qué cambia el nitrógeno</h2>
+  <p>
+    Forzar nitrógeno a través de una válvula fina crea burbujas muy pequeñas y densas en lugar de
+    las burbujas más grandes que haría el dióxido de carbono, el mismo efecto que se usa para
+    servir cervezas stout de barril. Eso le da al cold brew nitro su servido en cascada y su
+    "espuma" densa y cremosa, junto con una sensación en boca más suave y densa que el mismo café
+    servido sobre hielo. {S.healthline.label.split(',')[0]} añade que el propio nitrógeno aporta
+    una dulzura percibida, sumada a la acidez naturalmente más baja del cold brew por su infusión
+    larga y fría, sin azúcar añadido.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.stumptown, note: 'confirma que el cold brew nitro y el normal usan el mismo café, con el nitrógeno como única diferencia, en inglés' },
+      { ...S.healthline, note: 'notas sobre dulzura percibida y acidez, en inglés' },
+    ]}
+    checked={CHECKED}
+    locale="es"
+  />
+</Article>

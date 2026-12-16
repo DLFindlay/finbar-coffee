@@ -210,6 +210,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wie-man-das-zifferblatt-einer-kaffeemuehle-nullt/',
     fr: '/fr/comment-mettre-a-zero-le-cadran-dun-moulin/',
   },
+  '/guides/nitro-vs-regular-cold-brew/': {
+    es: '/es/cold-brew-nitro-frente-a-cold-brew-normal/',
+    de: '/de/nitro-vs-normaler-cold-brew/',
+    fr: '/fr/cold-brew-nitro-contre-cold-brew-classique/',
+  },
   '/guides/hand-grinder-vs-electric/': {
     es: '/es/molinillo-manual-frente-a-electrico/',
     de: '/de/handmuehle-vs-elektrisch/',

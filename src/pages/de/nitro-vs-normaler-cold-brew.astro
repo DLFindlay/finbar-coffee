@@ -1,0 +1,131 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/nitro-vs-regular-cold-brew-hero.jpg';
+
+/**
+ * German translation of /guides/nitro-vs-regular-cold-brew/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 57). `live: STAGE.nitroVsRegularColdBrew` = 2026-12-13, already live.
+ * Inline SVG process diagram translated in place. `cold-brew-dilution-calculator` confirmed
+ * already translated, routed through `translationsFor`.
+ */
+const title = 'Nitro- gegen normalen Cold Brew: Was der Stickstoff wirklich verändert';
+const description =
+  'Nitro Cold Brew beginnt als dasselbe Cold-Brew-Konzentrat wie ein normales Glas; was sich ändert, ist eine beim Servieren zugesetzte Stickstoff-Infusion, die Textur und Mundgefühl verändert, nicht den Kaffee selbst.';
+const CHECKED = '2026-12-13';
+const dilutionHref = translationsFor('/cold-brew-dilution-calculator/').de;
+
+const S = {
+  stumptown: {
+    label: 'Stumptown Coffee, Support-Artikel zu Normalem vs. Nitro Cold Brew',
+    url: 'https://support.stumptowncoffee.com/hc/en-us/articles/37307718082189-Whats-the-difference-between-Regular-Cold-Brew-and-Nitro-Cold-Brew',
+  },
+  healthline: {
+    label: 'Healthline, „Does Nitro Coffee Have Any Health Benefits?“',
+    url: 'https://www.healthline.com/nutrition/nitro-coffee',
+  },
+};
+
+const faq = [
+  {
+    q: 'Wird Nitro Cold Brew aus anderem Kaffee hergestellt als normaler Cold Brew?',
+    a: `Nein. Der eigene Support-Artikel von ${S.stumptown.label.split(',')[0]} ist eindeutig: Ihr Nitro- und ihr Original-Cold-Brew werden mit demselben Kaffee gemacht, der einzige Unterschied ist der Stickstoff, der danach gelöst wird.`,
+  },
+  {
+    q: 'Verändert Stickstoff den Koffeingehalt?',
+    a: 'Nein. Stickstoff ist ein inertes Gas, das beim Servieren in das fertige Konzentrat gelöst wird; es verändert die Textur, nicht die Extraktion des Kaffees, die das Koffein und die Aromastoffe überhaupt erst erzeugt hat.',
+  },
+  {
+    q: 'Warum hat Nitro Cold Brew eine cremige, bierähnliche Krone?',
+    a: 'Der Stickstoff wird durch ein enges Ventil gepresst (eine Stout-artige Zapfvorrichtung), was sehr feine Blasen erzeugt statt der größeren, gröberen Blasen, die Kohlendioxid oder Luft erzeugen würden. Feine Stickstoffblasen sind es, die Fassstout-Biere beim Einschenken dieselbe kaskadenartige, cremige Optik geben.',
+  },
+  {
+    q: 'Schmeckt Nitro Cold Brew süßer?',
+    a: `${S.healthline.label.split(',')[0]} merkt an, dass Stickstoff eine wahrgenommene Süße und glattere Textur hinzufügt, ganz ohne zugesetzten Zucker, zusätzlich zur ohnehin schon niedrigeren Säure des Cold Brews durch sein längeres, kühleres Ziehen.`,
+  },
+  {
+    q: 'Kann ich Nitro Cold Brew zu Hause ohne Zapfsystem machen?',
+    a: 'Ja, mit einem Handsahnespender, geladen mit Stickstoff(N2)-Kapseln statt der Lachgas(N2O)-Kapseln, die für Schlagsahne genutzt werden; gib es über dein übliches Cold-Brew-Konzentrat und deine gewohnte Verdünnung ab.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.nitroVsRegularColdBrew} eyebrow="Cold Brew" author="kevin" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Nitro vs. normaler Cold Brew', path: '/de/nitro-vs-normaler-cold-brew/' }]}>
+  <ArticleHero src={heroImage} alt="Ein Glas Nitro Cold Brew mit kaskadenartiger Schaumkrone" />
+  <div class="summary">
+    <p>
+      Nitro Cold Brew ist kein anderes Kaffeerezept. Es ist dasselbe Cold-Brew-Konzentrat wie ein
+      normales Glas, mit beim Servieren zugesetztem Stickstoffgas. Der Stickstoff verändert, wie
+      sich das Getränk im Mund anfühlt und wie es beim Einschenken aussieht, nicht, was in die
+      Zubereitung einfloss.
+    </p>
+  </div>
+
+  <h2>Dasselbe Konzentrat, Stickstoff erst danach zugesetzt</h2>
+  <p>
+    <strong>{S.stumptown.label.split(',')[0]}</strong>, eine namhafte Specialty-Rösterei, die
+    beide Versionen nebeneinander verkauft, erklärt auf ihrer eigenen Support-Seite ganz klar, dass
+    ihr Nitro- und ihr Original-Cold-Brew vom selben Kaffee ausgehen.
+    {dilutionHref && (
+      <> Wenn du deinen eigenen zubereitest, errechnet unser <a href={dilutionHref}>Cold-Brew-Verdünnungsrechner</a> das Konzentrat-zu-Wasser-Verhältnis, von dem beide Versionen ausgehen.</>
+    )}
+    Der Stickstoff wird danach gelöst, über ein druckbetriebenes Ventil oder ein Fass-und-
+    Zapfsystem, nicht während der Zubereitung selbst eingemischt.
+  </p>
+
+  <DiagramFigure title="Dasselbe Konzentrat, Stickstoff beim Servieren zugesetzt" filename="nitro-vs-regular-cold-brew-process" locale="de">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="nitro-process-title-de nitro-process-desc-de">
+      <title id="nitro-process-title-de">Wo der Stickstoff in den Prozess eintritt</title>
+      <desc id="nitro-process-desc-de">
+        Beide beginnen mit demselben Cold-Brew-Konzentrat. Normaler Cold Brew wird über Eis gegossen. Bei Nitro Cold Brew wird vor dem Servieren Stickstoffgas durch ein feines Ventil gepresst.
+      </desc>
+      <rect x="20" y="55" width="150" height="50" rx="8" fill="#2B1B14" />
+      <text x="95" y="85" text-anchor="middle" font-size="13" fill="#F4EDE1">Cold-Brew-Konzentrat</text>
+      <line x1="170" y1="70" x2="230" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2de)" />
+      <line x1="170" y1="90" x2="230" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2de)" />
+      <rect x="235" y="15" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="45" text-anchor="middle" font-size="12" fill="#F4EDE1">Über Eis gegossen</text>
+      <rect x="235" y="95" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="117" text-anchor="middle" font-size="11" fill="#F4EDE1">Stickstoff gepresst</text>
+      <text x="320" y="132" text-anchor="middle" font-size="11" fill="#F4EDE1">durch ein feines Ventil</text>
+      <line x1="405" y1="40" x2="460" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2de)" />
+      <line x1="405" y1="120" x2="460" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2de)" />
+      <rect x="465" y="15" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="45" text-anchor="middle" font-size="12" fill="#2B1B14">Normaler Cold Brew</text>
+      <rect x="465" y="95" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="125" text-anchor="middle" font-size="12" fill="#2B1B14">Nitro Cold Brew</text>
+      <defs>
+        <marker id="arrow2de" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">Der einzige Verzweigungspunkt ist der Stickstoff, zugesetzt nachdem der Kaffee bereits fertig gebrüht ist.</figcaption>
+  </DiagramFigure>
+
+  <h2>Was der Stickstoff verändert</h2>
+  <p>
+    Stickstoff durch ein feines Ventil zu pressen erzeugt sehr kleine, dichte Blasen statt der
+    größeren Blasen, die Kohlendioxid erzeugen würde, derselbe Effekt, der beim Zapfen von
+    Fassstout-Bieren genutzt wird. Das gibt Nitro Cold Brew seinen kaskadenartigen Ausschank und
+    seine dichte, cremige „Krone", zusammen mit einem glatteren, schwereren Mundgefühl als dasselbe
+    über Eis servierte Getränk. {S.healthline.label.split(',')[0]} ergänzt, dass der Stickstoff
+    selbst zu einer wahrgenommenen Süße beiträgt, zusätzlich zur natürlich niedrigeren Säure des
+    Cold Brews durch sein langes, kühles Ziehen, ganz ohne zugesetzten Zucker.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.stumptown, note: 'bestätigt, dass Nitro- und normaler Cold Brew denselben Kaffee verwenden, mit Stickstoff als einzigem Unterschied, auf Englisch' },
+      { ...S.healthline, note: 'Hinweise zu wahrgenommener Süße und Säure, auf Englisch' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

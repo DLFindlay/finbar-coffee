@@ -1,0 +1,131 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/nitro-vs-regular-cold-brew-hero.jpg';
+
+/**
+ * French translation of /guides/nitro-vs-regular-cold-brew/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 57). `live: STAGE.nitroVsRegularColdBrew` = 2026-12-13, already live.
+ * Inline SVG process diagram translated in place. `cold-brew-dilution-calculator` confirmed
+ * already translated, routed through `translationsFor`.
+ */
+const title = "Cold brew nitro contre cold brew classique : ce que l'azote change vraiment";
+const description =
+  "Le cold brew nitro part du même concentré de cold brew qu'un verre classique ; ce qui change, c'est une infusion d'azote ajoutée au service, qui modifie la texture et la sensation en bouche, pas le café lui-même.";
+const CHECKED = '2026-12-13';
+const dilutionHref = translationsFor('/cold-brew-dilution-calculator/').fr;
+
+const S = {
+  stumptown: {
+    label: 'Stumptown Coffee, article d’assistance sur le Cold Brew classique contre Nitro',
+    url: 'https://support.stumptowncoffee.com/hc/en-us/articles/37307718082189-Whats-the-difference-between-Regular-Cold-Brew-and-Nitro-Cold-Brew',
+  },
+  healthline: {
+    label: 'Healthline, « Does Nitro Coffee Have Any Health Benefits? »',
+    url: 'https://www.healthline.com/nutrition/nitro-coffee',
+  },
+};
+
+const faq = [
+  {
+    q: 'Le cold brew nitro est-il fait avec un café différent du cold brew classique ?',
+    a: `Non. L’article d’assistance de ${S.stumptown.label.split(',')[0]} est clair : son cold brew nitro et son cold brew original sont faits avec le même café, et la seule différence est l’azote, dissous après coup.`,
+  },
+  {
+    q: 'L’azote change-t-il la teneur en caféine ?',
+    a: 'Non. L’azote est un gaz inerte dissous dans le concentré fini au moment du service ; il change la texture, pas l’extraction du café qui a produit la caféine et les composés aromatiques au départ.',
+  },
+  {
+    q: 'Pourquoi le cold brew nitro a-t-il une mousse crémeuse, façon bière ?',
+    a: 'L’azote est forcé à travers une valve étroite (un robinet façon stout), ce qui crée des bulles très fines plutôt que les bulles plus grosses et grossières que créeraient le dioxyde de carbone ou l’air. Les fines bulles d’azote sont ce qui donne aux bières stout à la pression le même versement en cascade et crémeux.',
+  },
+  {
+    q: 'Le cold brew nitro a-t-il un goût plus sucré ?',
+    a: `${S.healthline.label.split(',')[0]} note que l’azote ajoute une douceur perçue et une texture plus lisse sans aucun sucre ajouté, en plus de l’acidité déjà plus faible du cold brew due à son infusion plus longue et plus fraîche.`,
+  },
+  {
+    q: 'Puis-je faire du cold brew nitro chez moi sans système de tireuse ?',
+    a: 'Oui, avec un siphon à chantilly chargé de cartouches d’azote (N2) plutôt que des cartouches de protoxyde d’azote (N2O) utilisées pour la crème fouettée ; versez-le sur votre concentré et votre dilution de cold brew habituels.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.nitroVsRegularColdBrew} eyebrow="Cold brew" author="kevin" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Cold brew nitro contre cold brew classique', path: '/fr/cold-brew-nitro-contre-cold-brew-classique/' }]}>
+  <ArticleHero src={heroImage} alt="Un verre de cold brew nitro avec une mousse en cascade" />
+  <div class="summary">
+    <p>
+      Le cold brew nitro n’est pas une recette de café différente. C’est le même concentré
+      de cold brew qu’un verre classique, avec du gaz azote ajouté au moment du service.
+      L’azote change la sensation de la boisson en bouche et son apparence au versement, pas
+      ce qui est entré dans sa préparation.
+    </p>
+  </div>
+
+  <h2>Le même concentré, l’azote ajouté après</h2>
+  <p>
+    <strong>{S.stumptown.label.split(',')[0]}</strong>, un torréfacteur artisanal reconnu qui vend
+    les deux versions côte à côte, indique clairement sur sa propre page d’assistance que son
+    cold brew nitro et son original partent du même café.
+    {dilutionHref && (
+      <> Si vous préparez le vôtre, notre <a href={dilutionHref}>calculateur de dilution de cold brew</a> calcule le ratio concentré-eau dont partent l’une comme l’autre version.</>
+    )}
+    L’azote est dissous après coup, par une valve sous pression ou un système fût-et-tireuse,
+    pas mélangé pendant l’infusion elle-même.
+  </p>
+
+  <DiagramFigure title="Le même concentré, azote ajouté au service" filename="nitro-vs-regular-cold-brew-process" locale="fr">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="nitro-process-title-fr nitro-process-desc-fr">
+      <title id="nitro-process-title-fr">Où l’azote entre dans le processus</title>
+      <desc id="nitro-process-desc-fr">
+        Les deux partent du même concentré de cold brew. Le cold brew classique est versé sur glace. Le cold brew nitro a du gaz azote forcé à travers une valve fine avant le service.
+      </desc>
+      <rect x="20" y="55" width="150" height="50" rx="8" fill="#2B1B14" />
+      <text x="95" y="85" text-anchor="middle" font-size="13" fill="#F4EDE1">Concentré de cold brew</text>
+      <line x1="170" y1="70" x2="230" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2fr)" />
+      <line x1="170" y1="90" x2="230" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2fr)" />
+      <rect x="235" y="15" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="45" text-anchor="middle" font-size="12" fill="#F4EDE1">Versé sur glace</text>
+      <rect x="235" y="95" width="170" height="50" rx="8" fill="#B5542D" />
+      <text x="320" y="117" text-anchor="middle" font-size="11" fill="#F4EDE1">Azote forcé</text>
+      <text x="320" y="132" text-anchor="middle" font-size="11" fill="#F4EDE1">à travers une valve fine</text>
+      <line x1="405" y1="40" x2="460" y2="40" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2fr)" />
+      <line x1="405" y1="120" x2="460" y2="120" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow2fr)" />
+      <rect x="465" y="15" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="45" text-anchor="middle" font-size="12" fill="#2B1B14">Cold brew classique</text>
+      <rect x="465" y="95" width="155" height="50" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="542" y="125" text-anchor="middle" font-size="12" fill="#2B1B14">Cold brew nitro</text>
+      <defs>
+        <marker id="arrow2fr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">Le seul point de divergence est l’azote, ajouté une fois le café déjà infusé.</figcaption>
+  </DiagramFigure>
+
+  <h2>Ce que l’azote change</h2>
+  <p>
+    Forcer l’azote à travers une valve fine crée des bulles très petites et denses plutôt que
+    les bulles plus grosses que créerait le dioxyde de carbone, le même effet utilisé pour tirer
+    les bières stout à la pression. Cela donne au cold brew nitro son versement en cascade et sa
+    mousse dense et crémeuse, ainsi qu’une sensation en bouche plus lisse et plus dense que le
+    même café servi sur glace. {S.healthline.label.split(',')[0]} ajoute que l’azote lui-même
+    contribue à une douceur perçue, en plus de l’acidité naturellement plus faible du cold
+    brew due à son infusion longue et fraîche, sans aucun sucre ajouté.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.stumptown, note: 'confirme que le cold brew nitro et classique utilisent le même café, avec l’azote comme seule différence, en anglais' },
+      { ...S.healthline, note: 'notes sur la douceur perçue et l’acidité, en anglais' },
+    ]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>
