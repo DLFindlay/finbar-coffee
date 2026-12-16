@@ -23,6 +23,7 @@ import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
 import type { Locale } from '../../lib/i18n';
 import { GRINDER_HUB_SLUG, translationsFor } from '../../lib/i18n';
 import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { STEP_NOTE_I18N } from '../../lib/i18n-step-notes';
 import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS, GRINDER_FILTER_STRINGS, CHROME_STRINGS } from '../../lib/i18n-strings';
 
 export function getStaticPaths() {
@@ -48,6 +49,9 @@ const tt = locale ? GRINDER_TABLE_STRINGS[locale] : undefined;
  * capitalized for a filter legend, so lowercase them here). Unset locale keeps the raw English
  * dataset value, exactly as before this existed. */
 const burrTypeWord = (bt: Grinder['burr_type']) => (locale ? GRINDER_FILTER_STRINGS[locale].burrTypeLabel[bt].toLowerCase() : bt);
+// Translated step_note, falling back to the English data value when this grinder/locale has no
+// translation yet (see src/lib/i18n-step-notes.ts).
+const stepNote = locale ? (STEP_NOTE_I18N[locale][g.id] ?? g.step_note) : g.step_note;
 
 /**
  * Explicit, translated breadcrumbs -- the house convention every hand-authored translated page
@@ -140,7 +144,7 @@ const faq = t
   ? [
       { q: t.faq.espressoQ(name), a: g.espresso_um ? t.faq.espressoYes({ name, range: rangeText(g.espresso_um), targetMin: espressoTarget.min, targetMax: espressoTarget.max }) : t.faq.espressoNo(name) },
       { q: t.faq.burrsQ(name), a: t.faq.burrsA({ burrSizeMm: g.burr_size_mm, burrType: burrTypeWord(g.burr_type) }) },
-      { q: t.faq.steppedQ(name), a: `${t.faq.steppedA(adjustmentPhrase)}${g.step_note ? t.faq.steppedNote(g.step_note.replace(/[^.]$/, '$&.')) : ''}` },
+      { q: t.faq.steppedQ(name), a: `${t.faq.steppedA(adjustmentPhrase)}${stepNote ? t.faq.steppedNote(stepNote.replace(/[^.]$/, '$&.')) : ''}` },
       { q: t.faq.costQ(name), a: `${t.faq.costA({ price, dateChecked: fmtDate(g.price_checked) })}${offers.uk?.price ? t.faq.costUk(offers.uk.price) : ''}${t.faq.costTail}` },
     ]
   : [
@@ -247,10 +251,10 @@ const faq = t
     <a href="/guides/conical-vs-flat-burrs/">{t?.conicalVsFlatLinkText ?? 'conical vs. flat burrs'}</a>
     {t ? t.burrsAdjustmentAfter(adjustmentPhrase) : <>covers what the shape changes) and has {ADJUST[g.adjustment_type]}.</>}
   </p>
-  {g.step_note && (
+  {stepNote && (
     <>
       <p>{t?.stepNoteIntro ?? 'Our dataset’s notes on how it adjusts:'}</p>
-      <blockquote class="gp-note"><p>{g.step_note}</p></blockquote>
+      <blockquote class="gp-note"><p>{stepNote}</p></blockquote>
     </>
   )}
 
