@@ -6808,3 +6808,43 @@ open from prior batches.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 50: low-acid-coffee → es/de/fr
+
+Translated `low-acid-coffee` (Scientific Reports DOI + NCBI-sourced roast/origin/processing acidity
+guide), confirmed live (`live: STAGE.lowAcidCoffee` = `2026-12-13`, before today's build date). No
+embedded diagram. Registered three new slugs in `src/lib/i18n.ts`: `/es/cafe-bajo-en-acidez/`,
+`/de/saeurearmer-kaffee/`, `/fr/cafe-faible-en-acidite/`.
+
+The English source is already fully paraphrased with no verbatim quotes from either cited study, so
+no new paraphrase decisions were needed beyond ordinary translation; both DOI/NCBI outbound links
+kept as the original English URLs with a translated "en inglés"/"auf Englisch"/"en anglais" note in
+the Sources block, per the standing convention. The one cross-link, `why-is-my-coffee-sour-or-bitter`,
+is already translated and routed through `translationsFor` in all three files, replacing the
+source's own `isLive()` fallback. No cross-link backfill needed -- `grep -rl "guides/low-acid-coffee"
+src/pages/es src/pages/de src/pages/fr` found nothing pointing to it yet.
+
+Full check suite green: `npx astro check` → 355 files, 0 errors, 0 warnings, 0 hints; `npm run
+build` → 568 pages (up from 565); `npm run check-links` → 35865 internal links across 569 pages all
+resolve; `npm run check-copy` → 565 pages pass; `npm run check-mobile` → 567 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+all three new files → clean, zero hits. Unicode-escape verification on the French file → zero
+literal `’`/`\u201x` sequences; 66 real curly apostrophes confirmed rendered. `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`ff906b6`) before commit (`1905600`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`ff906b6..1905600`).
+
+**Running total:** 50 of 97 remaining hand-authored English pages translated (adds
+`low-acid-coffee`). 35 of 67 guides under `/guides/` now translated -- past the halfway mark for
+the `/guides/` subtree.
+
+Remaining untranslated candidates to check next: `froth-milk-without-a-frother` (`live:
+2026-12-16`, today) is the next confirmed-live, no-diagram candidate. After that, the seven live
+`DiagramFigure`-embedding guides flagged in batches 47-49 remain
+(`americano-vs-long-black-vs-red-eye`, `best-way-to-store-coffee-beans`,
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`), pending the per-page
+inline-SVG-vs-separate-component check. `james-hoffmann-moka-pot` recipe and `glossary` hub remain
+open from prior batches.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
