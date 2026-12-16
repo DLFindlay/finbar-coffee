@@ -7481,3 +7481,46 @@ Next: the matching work for `src/pages/grinders/[id]/[method].astro` (title, sum
 `howTo` schema steps, headings, table labels, cross-link paragraphs), then the locale-prefixed
 routing files (`src/pages/es/molinillos/...` etc.) that actually pass `locale` and make these
 dictionaries live, then the hub page's own prose.
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 4: GRINDER_COMBO_PAGE_STRINGS wired into [id]/[method].astro
+
+Continuing the same approved item. This slice: built and wired in the dictionary for the
+per-grinder-per-brew-method combo page's templated prose.
+
+- **New `GRINDER_COMBO_PAGE_STRINGS` dictionary** (`src/lib/i18n-strings.ts`): es/de/fr translation
+  of every templated string on `src/pages/grinders/[id]/[method].astro` -- title, two summary
+  variants (with a published range vs. without, replacing the English-specific "a"/"an" vowel
+  logic with locale-native sentences built from the same pieces), three FAQ pairs, the `howTo`
+  schema's four step texts and step names, headings, the starting-point and grid-range table
+  captions/column/row labels, the ratio-calculator and chart-converter link text, and the
+  sibling-method/other-grinders cross-link paragraphs. Reuses `GRINDER_PAGE_STRINGS.rangeLabel`
+  for the espresso/filter/coarse band word rather than duplicating it, and `BREW_METHOD_I18N` for
+  the brew method's own name/grindLabel/note. Added a small `tempText`/`tempAt` pair of builder
+  functions (comma-prefixed "water at X°F" for the summary sentence vs. a bare "at X°F" for the
+  howTo step, which needed different surrounding words) after first catching that one function
+  reused across both contexts would duplicate the word "water".
+- **`[id]/[method].astro`** rewritten with an optional `locale?: Locale` prop (destructured
+  alongside `g`/`m` in `Astro.props`, ready for `getStaticPaths`' props to carry it once the
+  locale-prefixed route files pass it through), using the dictionary throughout with
+  `t?.field ?? 'English default'` fallbacks. `fmtDate`/`Intl.NumberFormat` now take
+  `locale ?? 'en-US'`. The sibling-method helper (`midName`) and the method's own grind-label/note
+  now resolve through `BREW_METHOD_I18N[locale]` first when a locale is set.
+- **Verification beyond the usual check suite:** built the site before and after this change into
+  separate `--outDir`s and ran `diff -rq` across every page under `/grinders/`. All 40 differing
+  files were the per-grinder `[id]/index.html` pages, and every difference there was only the
+  already-known random diagram-dialog-id hash (unrelated to this change, same noise seen in slice
+  3). Every `[id]/[method]/index.html` combo page -- the actual target of this slice -- was
+  byte-identical before and after, confirming the unset-`locale` path renders exactly as before.
+- Checks: `tsc --noEmit` clean; `astro check` 379/0/0/0; `build` 592 pages (unchanged);
+  `check-links` 36869 links/593 pages; `check-copy` 589 pages; `check-mobile` 591 pages;
+  `npm test` 5/5; em-dash sweep on the edited `.astro` file clean -- all pass.
+- Commit: `01b9da9` (fetched/compared first, no concurrent pushes). Pushed clean.
+
+Dictionaries now exist and are wired in for all three per-grinder page types (`[id].astro`,
+`[id]/[method].astro`) plus the hub's interactive filter (`GrinderFilter.svelte`). None of this is
+live yet -- every `locale` prop is still unset everywhere in the actual page tree. Next: the
+locale-prefixed routing files (`src/pages/es/molinillos/[id].astro`, `[id]/[method].astro`,
+`index.astro`, mirrored for `de/kaffeemuehlen/` and `fr/moulins/`) that generate the translated
+pages and actually pass `locale={...}` into `[id].astro`/`[id]/[method].astro`/`GrinderFilter`, then
+the hub page's (`src/pages/grinders/index.astro`) own prose, then registering the new paths in
+`src/lib/i18n.ts`'s `TRANSLATIONS` map for sitemap/breadcrumb/related-link consistency.
