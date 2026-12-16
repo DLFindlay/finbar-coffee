@@ -5255,3 +5255,50 @@ batch: `what-is-a-burr-grinder` (3 refs), `water-hardness-by-state` (3 refs),
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 22: what-is-a-burr-grinder translated; its 3 stale cross-links backfilled (commit df3c60b)
+
+**Batch 22 (shipped):** Translated `/guides/what-is-a-burr-grinder/` to es/de/fr — the next
+highest-reference-count candidate from batch 21's grep sweep (3 references). 115-line English
+original (author `kevin`, eyebrow "Guide"), a standalone beginner explainer distinct from the
+glossary and buying-roundup pages, no shared data file or diagram, a 4-item FAQ citing Seattle
+Coffee Gear and America's Test Kitchen. Registered the three new slugs
+(`/es/que-es-un-molinillo-de-muelas/`, `/de/was-ist-eine-mahlwerkmuehle/`,
+`/fr/quest-ce-quun-moulin-a-meules/`) in `i18n.ts`'s `TRANSLATIONS` map.
+
+**Mixed link status handled in one page, for the first time this rollout.** This guide links four
+other pages: `burr-grinder-microns-per-step-myth`, `conical-vs-flat-burrs`, and
+`stepped-vs-stepless-grinders` (all three still untranslated) plus `/grind-size-chart/` (already
+translated, batch 2 or earlier). Each new translation keeps the existing "(en inglés)"/"(auf
+Englisch)"/"(en anglais)" fallback label on the first three, reusing the exact title phrasing
+already established in `es/buscador-de-muelas.astro`, `de/mahlwerk-finder.astro`, and
+`fr/chercheur-de-meules.astro` for the two shared links (`what-is-a-burr-grinder` itself and
+`conical-vs-flat-burrs`), and routes the `grind-size-chart` link through `translationsFor` with no
+fallback label, matching the established pattern of only dropping the label once the target is
+actually translated.
+
+**Cross-link backfill — all 3 identified stale links retired.** With `what-is-a-burr-grinder` now
+translated, updated the 3 already-shipped pages that linked it with a fallback label:
+`es/buscador-de-muelas.astro`, `de/mahlwerk-finder.astro`, `fr/chercheur-de-meules.astro`. Each got
+a `whatIsABurrGrinderHref` const via `translationsFor('/guides/what-is-a-burr-grinder/').<locale> ??
+'/guides/what-is-a-burr-grinder/'` and had its link's fallback-label text dropped.
+
+Full check suite green (271 files through `astro check`, 0 errors, up from 268; 484 pages built, up
+from 481; 31736 internal links across 485 pages; 481 pages through check-copy; 483 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file, matching only the pre-existing comment lines in `i18n.ts`). `git fetch` confirmed `HEAD`
+matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`13cc06a..df3c60b`).
+
+**Running total:** 22 of 97 remaining hand-authored English pages translated (adds
+`what-is-a-burr-grinder`). Remaining "(en inglés)"-style candidates from batch 21's original grep
+sweep, for a future batch: `water-hardness-by-state` (3 refs), `espresso-vs-pour-over-grind`
+(3 refs), `conical-vs-flat-burrs` (3 refs), `coffee-tasting-terms` (1 ref) — `conical-vs-flat-burrs`
+now has an extra reference from this batch's own new pages too, so it is worth re-grepping before
+the next batch rather than trusting the old count. `/grinders/` remains the large remaining target,
+still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
