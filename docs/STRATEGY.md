@@ -7524,3 +7524,99 @@ locale-prefixed routing files (`src/pages/es/molinillos/[id].astro`, `[id]/[meth
 pages and actually pass `locale={...}` into `[id].astro`/`[id]/[method].astro`/`GrinderFilter`, then
 the hub page's (`src/pages/grinders/index.astro`) own prose, then registering the new paths in
 `src/lib/i18n.ts`'s `TRANSLATIONS` map for sitemap/breadcrumb/related-link consistency.
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 5: locale-prefixed routing live, TRANSLATIONS registered
+
+Continuing the same approved item. This slice is the one that actually ships translated grinder
+pages: the dictionaries and locale-aware logic from slices 1–4 existed but were wired to nothing
+reachable, since every page still had `locale` unset everywhere in the real tree.
+
+- **Six new locale-prefixed routing files**: `src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,
+  moulins}/[id].astro` and `[id]/[method].astro`. Each imports the existing English page
+  (`src/pages/grinders/[id].astro` / `[id]/[method].astro`) as a component and renders it with
+  `locale="es"` (etc.), rather than duplicating the ~280/~230 lines of markup per locale — a
+  departure from this site's existing precedent of hand-authoring each translated page as its own
+  flat file, but the only tractable approach at this page count (236 English paths × 3 locales).
+  Astro supports importing a `.astro` page file as a component from another page, including one
+  whose own filename has dynamic-route brackets. Confirmed this works via a disposable prototype
+  page before building all six files for real (see slice 3/4 entries' prior validation).
+- **Required an `export interface Props` fix** in both `src/pages/grinders/[id].astro` and
+  `[id]/[method].astro`: a bare `const { g, locale } = Astro.props as {...}` type-cast inside a
+  page's frontmatter is not picked up by Astro's type generation when that page is imported as a
+  component from elsewhere — only the untyped portion (`{ g: Grinder }`) was inferred, so
+  `astro check` (which `npm run build` runs) failed with `ts(2322)` on the six new files even
+  though standalone `tsc --noEmit` was clean. Fixed by adding an explicit exported `Props`
+  interface immediately before the cast in both files.
+- **`GRINDER_HUB_SLUG`** added to `src/lib/i18n.ts`: `{ es: 'molinillos', de: 'kaffeemuehlen', fr:
+  'moulins' }`, the single source of truth for the translated hub-folder segment, read by both the
+  new routing files and by `grinderHref()`/`comboHref()` (`src/lib/pages.ts`, now locale-aware) so
+  every internal cross-link these pages generate agrees with the actual route.
+- **`TRANSLATIONS` map populated programmatically**, not by hand: `src/lib/i18n.ts` now reads
+  `data/grinders.json` directly (not `src/lib/grinders.ts`, which imports `astro:assets` for
+  grinder-icon images and only resolves inside Astro's own build — `src/lib/pages.ts` has the same
+  constraint and does the same thing for the same reason), loops every grinder and every brew
+  method it reaches (a `reachesRaw()` helper mirroring the one already in `pages.ts`, since the raw
+  JSON's micron ranges are `[min, max]` tuples rather than the parsed `{min, max}` objects `reaches()`
+  expects), and registers all 236 English paths (32 grinder + 204 combo pages) × 3 locales.
+  Couldn't import `src/lib/pages.ts`'s own pre-computed `LIVE_GRINDER_IDS`/`LIVE_COMBO_PATHS`
+  instead, since `pages.ts` now imports `GRINDER_HUB_SLUG` from `i18n.ts` — doing the reverse would
+  be a circular import. No liveness gating needed here: every per-grinder and combo page is already
+  fully live (not behind a future `STAGE` date), confirmed before writing this.
+- **Caught and fixed two real translation gaps during spot-checking**, both found by building a
+  translated page and reading its actual rendered HTML rather than trusting the dictionaries alone:
+  1. **`<Article locale={locale}>` was never set** in either `[id].astro` or `[id]/[method].astro`
+     — every string on the page had been carefully localized in slices 3–4, but the page's own
+     `<Article>` call never passed its `locale` prop down to the layout. Base.astro only knows a
+     page is translated when it receives `locale`, so without this fix every translated grinder
+     page still had `<html lang="en">`, no hreflang tags, an English-pointing floating
+     "Try the ratio calculator" CTA (`FloatingCta.astro` is itself correctly locale-aware — it was
+     just never told the page's locale), and the default English nav. One-line fix in each file.
+  2. **No translated breadcrumbs** — `Base.astro`'s breadcrumb auto-derivation
+     (`breadcrumbs(path)` in `lib/pages.ts`) looks the current URL up in `PAGE_BY_PATH`, which is
+     keyed by English canonical paths only, so on a translated route (e.g.
+     `/de/kaffeemuehlen/timemore-c2/`) it silently falls back to showing just "Home" — this is the
+     reason every one of the ~130 existing hand-authored translated pages passes its own explicit
+     `breadcrumbs` prop rather than relying on the auto-derivation (confirmed by grepping
+     `src/pages/de/*.astro` for the pattern). Neither `[id].astro` nor `[id]/[method].astro` was
+     doing this. Fixed by building an explicit `breadcrumbs` array in both files: Home (translated
+     label, `/{locale}/`), Grinders (translated label from `CHROME_STRINGS[locale].nav.grinders`,
+     still pointing at the English `/grinders/` hub — see the open item below), then the page's own
+     translated crumb(s).
+- **Left intentionally un-fixed, tracked here**: the "Grinders" breadcrumb crumb and the
+  "compare side by side" link on `[id].astro` both point at the English `/grinders/` hub even on a
+  translated page, because no translated hub page (`src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,
+  moulins}/index.astro`) exists yet — only its *label* is translated. Revisit both once the hub
+  ships (next item below).
+- **Verification**: `tsc --noEmit` clean; `astro check` 385 files/0/0/0; full `build` 1477 pages (up
+  from 592 — the jump is almost entirely the new translated pages themselves plus every English
+  page in `/grinders/` now carrying hreflang tags and a language-switcher entry for these new
+  siblings, not a bug: confirmed by diffing the full site before/after this slice and finding the
+  only differences on every pre-existing English page were the added `<link rel="alternate"
+  hreflang>` tags and the language-switcher markup); `check-links` 103860 links/1478 pages, all
+  resolve; `check-copy` 1474 pages; `check-mobile` 1476 pages; `check-creatives` clean; `npm test`
+  5/5 — all pass. Spot-checked all three locale trees (not just es/molinillos as in earlier
+  slices) by building and reading the actual rendered HTML for a grinder page and a combo page in
+  each of de/kaffeemuehlen and fr/moulins: confirmed correct `<title>`, translated breadcrumb nav
+  (`Start`/`Mühlen vergleichen`/`Timemore C2` for German, `Accueil`/`Comparer les moulins`/
+  `Timemore C2`/`Filtre manuel` for French), correct `<html lang>`, and the floating ratio-calculator
+  CTA pointing at that locale's own calculator page (`/de/kaffee-wasser-verhaeltnis-rechner/`,
+  `/fr/calculateur-ratio-cafe-eau/`) rather than English.
+- Commit: `fbe5b3e` (fetched/compared first against `FETCH_HEAD`, matched, no concurrent pushes).
+  Pushed clean.
+
+Translated grinder and combo pages (236 × 3 = 708 of them) are now actually live in the build and
+correctly cross-linked, with working hreflang both directions. Still outstanding for this item:
+- **`src/pages/grinders/index.astro`'s own hub-page prose** (title/description/lede/"Reading the
+  table" section/closing links) and its locale-prefixed siblings
+  (`src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,moulins}/index.astro`) — not started. Once this
+  ships, come back and point the two interim English-hub links above at the real translated hub.
+- **`GrinderRangeDiagram.astro`** (the inline SVG diagram on `[id].astro`, wrapped in
+  `DiagramFigure`) has no locale support at all (confirmed by grep — no `locale`/`Locale` match in
+  the file), so a translated grinder page's diagram still shows English axis/band labels. A real,
+  currently-undocumented-elsewhere gap, comparable in scope to the earlier `EspressoDiagram`/
+  `RoastTimelineDiagram` locale work.
+- **`data/grinders.json`'s `step_note` field** (reader-facing per-grinder prose, e.g. "Internal
+  stepped adjustment, no external numbered scale.") is not translated and renders in English even
+  on translated pages — confirmed in an earlier slice's prototype build, inside the FAQ JSON-LD.
+  Translating free-text notes for all 32 grinders × 3 locales is a separate, larger undertaking,
+  not yet scoped.
