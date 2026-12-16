@@ -5740,3 +5740,75 @@ the large remaining target, still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 30: espresso-vs-pour-over-grind translated; new GrinderTable/AffiliateLink/RegionSwitch locale-support feature added; all 3 stale cross-links backfilled (commit dd0cab7)
+
+**New reusable feature, not just a translation: `GrinderTable.astro`, `AffiliateLink.astro` and
+`RegionSwitch.astro` now support `locale?: Locale`.** This unblocks `espresso-vs-pour-over-grind`,
+which batch 29's log flagged as still deferred, and sets up `best-coffee-grinders` (same blocker)
+for a future batch. Followed the same pattern as `CuppingDiagram.astro`/`WaterHardnessMap.astro`:
+three new dictionaries added to `src/lib/i18n-strings.ts` —
+`GrinderTableStrings`/`GRINDER_TABLE_STRINGS` (column headers, `notARatingNote`, category/
+adjustment-type labels keyed off `Grinder['category']`/`Grinder['adjustment_type']`,
+`noStoreLink`, `emptyDefault`, the three score-criterion label/blurb pairs, `overallScoreLabel`,
+the score footnote text/link, and an `ofFive` suffix for cup-score aria-labels),
+`AffiliateLinkStrings`/`AFFILIATE_LINK_STRINGS` (the `(affiliate)` marker text and its disclosure
+tooltip), and `RegionSwitchStrings`/`REGION_SWITCH_STRINGS` (`storeLinksAreFor`, `switchTo`) — all
+fully populated for es/de/fr. Each component takes an optional `locale?: Locale` prop; unset, every
+string falls back to its existing English literal, so nothing changes for the components' many
+existing unlocalized call sites (chiefly on `best-coffee-grinders.astro` and the per-grinder/
+grinder×brew-method programmatic pages). `GrinderTable` also passes `locale` through to its nested
+`AffiliateLink` call, and builds its "How we compute it" link via `translationsFor('/how-we-test/')`
+so the footnote still points at the right language once that page is translated. Verified via
+`astro check` immediately after the component edits — 292 files, 0 errors, unchanged from before
+the edits, confirming the new optional props compile cleanly and break nothing.
+
+**Scoped but deliberately deferred to a later batch: `best-coffee-grinders`.** It uses
+`RegionSwitch` once and `GrinderTable` with `buy`/`scores` six times, so it will actually exercise
+the `AffiliateLink`/score-criteria/footnote paths that `espresso-vs-pour-over-grind` does not (that
+page calls `GrinderTable` with neither `buy` nor `scores`, only the column-header/category-label
+path). Translating it is the natural next batch now that the component work is done.
+
+**Translation of `/guides/espresso-vs-pour-over-grind/` into es/de/fr.** Registered
+`/es/espresso-vs-cafetera-goteo-molienda/`, `/de/espresso-vs-filterkaffee-mahlgrad/`,
+`/fr/espresso-contre-filtre-mouture/` in `i18n.ts`'s `TRANSLATIONS` map. All brew-method comparison
+prose, the 5-item FAQ (including one answer with a dynamically-built link via `translationsFor`),
+and the `GrindSpectrum`/`GrindConverter` surrounding copy are fully translated in each language; the
+raw `METHOD_BY_ID` micron ranges/ratios/times, the Mayo Clinic source label/URL, and grinder names/
+brands/models stay in English/unchanged, per the citation and dataset convention.
+`grind-size-chart`, `coffee-ratio-calculator`, `conical-vs-flat-burrs`, and `caffeine-calculator`
+(all already translated) are routed through `translationsFor` with no fallback label;
+`why-is-my-coffee-sour-or-bitter` (still untranslated) keeps its "(en inglés)"/"(auf
+Englisch)"/"(en anglais)" fallback label.
+
+**Corrected cross-link count: 3 refs, one per already-shipped language, all inside
+`/grind-size-chart/`'s translations** (`es/tabla-de-tamano-de-molienda.astro`,
+`de/mahlgrad-tabelle.astro`, `fr/tableau-taille-mouture.astro`), each linking
+`espresso-vs-pour-over-grind` with the literal English title and a fallback label ("(en
+inglés)"/"(auf Englisch)"/"(en anglais)") — the same pattern every prior batch's backfill has
+followed. All 3 now route through `translationsFor` with real translated titles ("espresso frente a
+cafetera de filtro"/"Espresso vs. Filterkaffee: Mahlgrad"/"mouture espresso contre filtre") and no
+fallback label; each file's doc comment was updated to drop `espresso-vs-pour-over-grind` from its
+list of still-untranslated cross-links.
+
+Full check suite green: `npx astro check` → 295 files, 0 errors (up from 292); `npm run build` →
+508 pages (up from 505); `npm run check-links` → 32965 internal links across 509 pages all resolve;
+`npm run check-copy` → 505 pages pass; `npm run check-mobile` → 507 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch (`GrinderTable.astro`, `AffiliateLink.astro`, `RegionSwitch.astro`,
+`i18n-strings.ts`, `i18n.ts`, all 3 new translations, all 3 backfilled `grind-size-chart` files) →
+clean (remaining `—` hits are only pre-existing doc-comment lines and the long-standing `'—'`
+dash-placeholder character for missing price/store-link values, none of it new prose). `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`929a610`) before commit (`dd0cab7`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`929a610..dd0cab7`).
+
+**Running total:** 30 of 97 remaining hand-authored English pages translated (adds
+`espresso-vs-pour-over-grind`). Remaining candidate from the standing sweep, now unblocked by this
+batch's component work: `best-coffee-grinders` (3 refs; will exercise the `buy`/`scores`/
+`RegionSwitch` paths left untested this batch). `/grinders/` remains the large remaining target,
+still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
