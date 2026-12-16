@@ -1,0 +1,173 @@
+---
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/hand-grinder-vs-electric/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 32). Builds its own hand-written data tables straight from the grinders
+ * dataset rather than the shared GrinderTable component, matching the established precedent (see
+ * fr/meules-coniques-contre-plates.astro, which does the same): table headers translate normally
+ * while brand/model fields stay in English. `best-coffee-grinders` (already translated) is routed
+ * through `translationsFor` with no fallback label; `/grinders/` (still untranslated, gated behind
+ * Phase 2) keeps its "(en anglais)" fallback label.
+ */
+const title = 'Moulin manuel ou électrique ? Comment choisir';
+const description =
+  'Un moulin manuel offre de meilleures meules pour moins cher ; un électrique fait gagner du temps chaque matin. Les chiffres sur le prix, l’effort, le bruit et la rétention tirés de nos données.';
+const hand = grinders.filter((g) => g.category === 'hand');
+const electric = grinders.filter((g) => g.category !== 'hand');
+const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);
+const max = (xs: number[]) => (xs.length ? Math.max(...xs) : null);
+const espressoShare = (list: typeof grinders) =>
+  list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
+const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestHand = [...hand].sort(byPrice).slice(0, 3);
+const cheapestElectric = [...electric].sort(byPrice).slice(0, 3);
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').fr ?? '/guides/best-coffee-grinders/';
+
+const faq = [
+  {
+    q: 'Un moulin manuel prend-il nettement plus de temps pour l’espresso que pour le filtre ?',
+    a: 'Oui, et de loin. La mouture fine de l’espresso a beaucoup plus de contact avec les meules par gramme qu’une mouture pour filtre, donc une dose qui prend 30 à 40 secondes à la main pour un filtre peut prendre 60 à 90 secondes ou plus pour un espresso, selon le rapport d’engrenage du moulin. C’est la principale raison pour laquelle les gros buveurs d’espresso préfèrent souvent l’électrique.',
+  },
+  {
+    q: 'Un moulin manuel peut-il vraiment égaler la régularité d’un électrique ?',
+    a: 'Au même prix, souvent oui, car tout le budget va dans le jeu de meules plutôt que dans un moteur, une boîte de vitesses et un boîtier. Au-delà d’environ 300-400 $, les électriques bien conçus rattrapent leur retard et prennent généralement l’avantage, car c’est à partir de là que les fabricants peuvent se permettre des meules plus grandes et mieux alignées en plus du moteur.',
+  },
+  {
+    q: 'Les moulins manuels ont-ils des problèmes de rétention comme les électriques ?',
+    a: 'En général, c’est moins un problème. La plupart des moulins manuels ont un trajet court et direct entre la meule et le récipient, donc très peu de café reste caché entre deux doses. Les électriques à trémie sont les pires sur ce point, car le café moulu peut rester dans la goulotte ; les électriques à dose unique se situent entre les deux, plus proches de la faible rétention d’un moulin manuel.',
+  },
+  {
+    q: 'Moudre à la main est-il mauvais pour une blessure au poignet ou à l’épaule ?',
+    a: 'Cela peut l’être, car la mouture fine en particulier demande une force soutenue et répétée, et le <a href="https://www.nhs.uk/conditions/repetitive-strain-injury/">NHS (en anglais)</a> cite l’activité manuelle répétitive parmi les causes des troubles musculosquelettiques affectant poignets, mains et épaules. Si vous avez déjà un problème au poignet, à la main ou à l’épaule, un moulin électrique vous en dispense totalement et reste le choix le plus sûr par défaut ; ceci n’est pas un avis médical, consultez un médecin ou un kinésithérapeute si une condition précise vous préoccupe.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Conseils d'achat"
+  author="laura"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Moulin manuel ou électrique ?', path: '/fr/moulin-manuel-contre-electrique/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite comparant un moulin manuel et un moulin électrique" />
+
+  <p>
+    La question décisive est simple : combien de café moulez-vous chaque jour, et cela vous dérange-t-il de passer
+    une minute à tourner une manivelle ? Tout le reste en découle.
+  </p>
+
+  {grinders.length > 0 && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+      <table>
+        <caption>D’après les moulins de nos données. Prix à la dernière vérification.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Manuel</th><th scope="col">Électrique (dose unique + trémie)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Moulins recensés</th><td>{hand.length}</td><td>{electric.length}</td></tr>
+          <tr><th scope="row">Fourchette de prix</th><td>{money(min(hand.map((g) => g.price_usd)))} à {money(max(hand.map((g) => g.price_usd)))}</td><td>{money(min(electric.map((g) => g.price_usd)))} à {money(max(electric.map((g) => g.price_usd)))}</td></tr>
+          <tr><th scope="row">Part avec plage espresso</th><td>{espressoShare(hand) ?? '—'}%</td><td>{espressoShare(electric) ?? '—'}%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <h2>Choisissez un moulin manuel si…</h2>
+  <ul>
+    <li>Vous préparez une ou deux tasses par jour. Moudre 15-20 g pour un filtre prend à la plupart des gens bien moins d’une minute.</li>
+    <li>Votre budget est serré mais vous voulez une qualité de meules suffisante pour un filtre à torréfaction claire ou pour l’espresso.</li>
+    <li>Vous voyagez, campez ou voulez un moulin silencieux à 6h du matin.</li>
+    <li>Vous voulez quelque chose qui dure : pas de moteur ni de carte électronique susceptible de tomber en panne.</li>
+  </ul>
+
+  <h2>Choisissez un électrique si…</h2>
+  <ul>
+    <li>Vous préparez du café pour plus d’une personne, ou une cafetière filtre complète. Moudre 50-60 g à la main chaque matin devient fastidieux.</li>
+    <li>Vous tirez plusieurs espressos par jour. Moudre fin à la main est la méthode la plus lente et la plus difficile.</li>
+    <li>Vous avez des problèmes de poignet, de main ou d’épaule.</li>
+    <li>Vous voulez régler une dose et vous en désintéresser.</li>
+  </ul>
+
+  <h2>Les compromis en chiffres clairs</h2>
+  <p>
+    <strong>Argent.</strong> Au même prix, un moulin manuel a de meilleures meules parce que vous ne payez pas pour
+    un moteur. En dessous d’environ 150 $, un bon moulin manuel bat généralement un électrique en régularité de
+    mouture.
+  </p>
+  <p>
+    <strong>Temps.</strong> Comptez environ 30 à 60 secondes de manivelle pour une dose filtre avec un bon moulin
+    manuel, plus longtemps pour l’espresso et pour des doses plus importantes. Un moulin électrique fait de même
+    en quelques secondes.
+  </p>
+  <p>
+    <strong>Bruit.</strong> Les moulins manuels sont quasiment silencieux. Les électriques vont d’un sifflement
+    fort à un bourdonnement léger, les meules plus grandes et plus lentes étant généralement plus silencieuses.
+  </p>
+  <p>
+    <strong>Changer de méthode.</strong> Les moulins manuels à bague de réglage externe et numérotée facilitent le
+    passage de l’espresso au filtre et le retour au bon réglage. Certains électriques demandent plusieurs tours
+    complets d’une bague.
+  </p>
+
+  <h2>La rétention : le chiffre absent des fiches techniques</h2>
+  <p>
+    La rétention, c’est la quantité de café moulu qui reste piégée dans le moulin après une dose, au lieu
+    d’atterrir dans votre tasse. Elle apparaît rarement en chiffre sur une fiche produit, mais elle compte : le
+    café retenu d’un réglage précédent et différent se mélange à votre dose suivante, et un vieux café retenu peut
+    avoir un goût de rance. Les moulins manuels retiennent en général très peu, car le trajet entre la meule et le
+    récipient est court et direct. Les électriques à trémie sont les pires sur ce point, car le café moulu peut
+    rester dans la goulotte de sortie ; les électriques à dose unique sont conçus spécifiquement pour minimiser ce
+    phénomène et se rapprochent généralement des moulins manuels sur cette mesure.
+  </p>
+
+  <StockImage
+    photo="guides/hand-grinder"
+    caption="Un moulin manuel : tout le budget va dans le jeu de meules, aucun dans un moteur."
+  />
+
+  <h2>Un parcours courant</h2>
+  <p>
+    Beaucoup de gens commencent par un moulin manuel, apprennent ce qu’ils aiment, puis ajoutent un électrique
+    plus tard pour la commodité en semaine, en gardant le manuel pour les voyages ou pour un second type de café.
+    Cela évite de dépenser beaucoup dans un électrique avant de savoir si l’on penche plutôt vers l’espresso ou
+    le filtre.
+  </p>
+
+  {(cheapestHand.length > 0 || cheapestElectric.length > 0) && (
+    <>
+      <h2>Exemples concrets à chaque niveau de prix</h2>
+      <p>Le moins cher en premier dans chaque catégorie, extrait en direct de notre <a href="/grinders/">base de données de moulins (en anglais)</a>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Catégorie</th><th scope="col">Moulin</th><th scope="col">Prix vérifié</th><th scope="col">Plage espresso ?</th></tr></thead>
+          <tbody>
+            {cheapestHand.map((g) => (
+              <tr><th scope="row">Manuel</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Oui' : 'Non'}</td></tr>
+            ))}
+            {cheapestElectric.map((g) => (
+              <tr><th scope="row">Électrique</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Oui' : 'Non'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtrez la <a href="/grinders/">comparaison de moulins (en anglais)</a> par catégorie pour voir les deux groupes
+    côte à côte, ou allez voir <a href={bestGrindersHref}>les meilleurs moulins à café par méthode de préparation</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

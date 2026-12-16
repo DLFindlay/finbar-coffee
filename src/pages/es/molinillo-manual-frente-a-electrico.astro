@@ -1,0 +1,172 @@
+---
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/hand-grinder-vs-electric/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 32). Builds its own hand-written data tables straight from the grinders
+ * dataset rather than the shared GrinderTable component, matching the established precedent (see
+ * es/muelas-conicas-frente-a-planas.astro, which does the same): table headers translate normally
+ * while brand/model fields stay in English. `best-coffee-grinders` (already translated) is routed
+ * through `translationsFor` with no fallback label; `/grinders/` (still untranslated, gated behind
+ * Phase 2) keeps its "(en inglés)" fallback label.
+ */
+const title = '¿Molinillo manual o eléctrico? Cómo decidir';
+const description =
+  'Un molinillo manual compra mejores muelas por menos dinero; uno eléctrico ahorra tiempo cada mañana. Las cifras sobre precio, esfuerzo, ruido y retención de nuestro conjunto de datos.';
+const hand = grinders.filter((g) => g.category === 'hand');
+const electric = grinders.filter((g) => g.category !== 'hand');
+const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);
+const max = (xs: number[]) => (xs.length ? Math.max(...xs) : null);
+const espressoShare = (list: typeof grinders) =>
+  list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
+const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestHand = [...hand].sort(byPrice).slice(0, 3);
+const cheapestElectric = [...electric].sort(byPrice).slice(0, 3);
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').es ?? '/guides/best-coffee-grinders/';
+
+const faq = [
+  {
+    q: '¿Un molinillo manual tarda notablemente más en espresso que en pour-over?',
+    a: 'Sí, por un margen amplio. La molienda fina del espresso tiene mucho más contacto de muela por gramo que una molienda de pour-over, así que una dosis que lleva 30-40 segundos a mano para pour-over puede llevar 60-90 segundos o más para espresso, según la relación de engranajes del molinillo. Esta es la razón principal por la que quienes beben mucho espresso tienden hacia lo eléctrico.',
+  },
+  {
+    q: '¿Un molinillo manual puede igualar de verdad la consistencia de uno eléctrico?',
+    a: 'Al mismo precio, a menudo sí, porque todo el presupuesto va al juego de muelas en lugar de a un motor, una caja de engranajes y una carcasa. Por encima de unos 300-400 $, los eléctricos bien diseñados se ponen a la par y normalmente se adelantan, ya que ahí es donde los fabricantes pueden permitirse juegos de muelas más grandes y mejor alineados junto al motor.',
+  },
+  {
+    q: '¿Los molinillos manuales tienen problemas de retención como los eléctricos?',
+    a: 'Suele ser menos problema. La mayoría de los molinillos manuales tienen un recorrido corto y directo desde la muela hasta el recipiente, así que muy poco café queda escondido entre dosis. Los eléctricos con tolva son los peores en esto, ya que el café molido puede quedarse en el conducto; los eléctricos de dosis única están en un punto intermedio, más cerca de la baja retención de un molinillo manual.',
+  },
+  {
+    q: '¿Moler a mano es malo para una lesión de muñeca u hombro?',
+    a: 'Puede serlo, ya que la molienda fina en particular exige una fuerza sostenida y repetida, y el <a href="https://www.nhs.uk/conditions/repetitive-strain-injury/">NHS (en inglés)</a> incluye la actividad repetitiva con las manos entre las causas de las lesiones por esfuerzo repetitivo que afectan a muñecas, manos y hombros. Si ya tienes un problema de muñeca, mano u hombro, un molinillo eléctrico elimina eso por completo y es la opción más segura por defecto; esto no es consejo médico, así que consulta con un médico o fisioterapeuta si te preocupa una condición concreta.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Consejos de compra"
+  author="laura"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: '¿Molinillo manual o eléctrico?', path: '/es/molinillo-manual-frente-a-electrico/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta que compara un molinillo manual y uno eléctrico" />
+
+  <p>
+    La pregunta decisiva es sencilla: ¿cuánto café mueles cada día, y te importa pasar un minuto dando vueltas a
+    una manivela? Todo lo demás se deriva de ahí.
+  </p>
+
+  {grinders.length > 0 && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se puede desplazar lateralmente en pantallas pequeñas)">
+      <table>
+        <caption>De los molinillos en nuestro conjunto de datos. Precios según la última comprobación.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Manual</th><th scope="col">Eléctrico (dosis única + tolva)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Molinillos registrados</th><td>{hand.length}</td><td>{electric.length}</td></tr>
+          <tr><th scope="row">Rango de precios</th><td>{money(min(hand.map((g) => g.price_usd)))} a {money(max(hand.map((g) => g.price_usd)))}</td><td>{money(min(electric.map((g) => g.price_usd)))} a {money(max(electric.map((g) => g.price_usd)))}</td></tr>
+          <tr><th scope="row">Porcentaje con rango de espresso</th><td>{espressoShare(hand) ?? '—'}%</td><td>{espressoShare(electric) ?? '—'}%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <h2>Elige un molinillo manual si…</h2>
+  <ul>
+    <li>Preparas una o dos tazas al día. Moler 15-20 g para un pour-over lleva a la mayoría de la gente bastante menos de un minuto.</li>
+    <li>Tu presupuesto es ajustado pero quieres una calidad de muelas suficiente para pour-over de tueste claro o espresso.</li>
+    <li>Viajas, acampas o quieres un molinillo que funcione en silencio a las 6 de la mañana.</li>
+    <li>Quieres algo que dure: no hay motor ni placa electrónica que pueda fallar.</li>
+  </ul>
+
+  <h2>Elige un eléctrico si…</h2>
+  <ul>
+    <li>Preparas café para más de una persona, o una cafetera de goteo completa. Moler a mano 50-60 g cada mañana se hace pesado.</li>
+    <li>Preparas varios shots de espresso al día. Moler fino a mano es la forma más lenta y difícil.</li>
+    <li>Tienes problemas de muñeca, mano u hombro.</li>
+    <li>Quieres fijar una dosis y alejarte.</li>
+  </ul>
+
+  <h2>Las contrapartidas en cifras claras</h2>
+  <p>
+    <strong>Dinero.</strong> Al mismo precio, un molinillo manual tiene mejores muelas porque no estás pagando
+    por un motor. Por debajo de unos 150 $, un buen molinillo manual suele ganarle a uno eléctrico en
+    consistencia de molienda.
+  </p>
+  <p>
+    <strong>Tiempo.</strong> Espera unos 30 a 60 segundos dando vueltas para una dosis de filtro con un buen
+    molinillo manual, más tiempo para espresso y para dosis mayores. Un molinillo eléctrico hace lo mismo en
+    unos segundos.
+  </p>
+  <p>
+    <strong>Ruido.</strong> Los molinillos manuales son casi silenciosos. Los eléctricos van desde un zumbido
+    fuerte hasta un ronroneo bajo, siendo las muelas más grandes y lentas generalmente más silenciosas.
+  </p>
+  <p>
+    <strong>Cambiar de método.</strong> Los molinillos manuales con anillos de ajuste externos y numerados
+    facilitan cambiar entre espresso y pour-over y volver a encontrar tu punto. Algunos eléctricos necesitan
+    varias vueltas completas de un collar.
+  </p>
+
+  <h2>Retención: la cifra que no sale en las fichas técnicas</h2>
+  <p>
+    La retención es cuánto café molido se queda atrapado dentro del molinillo después de una dosis, en lugar de
+    acabar en tu taza. Rara vez tiene una cifra en la página de un producto, pero importa: el café retenido de
+    un ajuste anterior y distinto se filtra en tu siguiente dosis, y el café retenido viejo puede saber a
+    rancio. Los molinillos manuales suelen retener muy poco, ya que el recorrido desde la muela hasta el
+    recipiente es corto y directo. Los eléctricos con tolva son los peores en esto, porque el café molido puede
+    quedarse en el conducto de salida; los eléctricos de dosis única están construidos específicamente para
+    minimizarlo y normalmente se acercan a los molinillos manuales en esta medida.
+  </p>
+
+  <StockImage
+    photo="guides/hand-grinder"
+    caption="Un molinillo manual: todo el presupuesto va al juego de muelas, nada a un motor."
+  />
+
+  <h2>Un camino habitual</h2>
+  <p>
+    Mucha gente empieza con un molinillo manual, aprende lo que le gusta, y añade un eléctrico más adelante
+    para la comodidad entre semana, quedándose con el manual para viajar o para un segundo tipo de café. Eso
+    evita gastar mucho en un eléctrico antes de saber si te inclinas hacia el espresso o el filtro.
+  </p>
+
+  {(cheapestHand.length > 0 || cheapestElectric.length > 0) && (
+    <>
+      <h2>Ejemplos concretos en cada rango de precio</h2>
+      <p>El más barato primero en cada categoría, extraído en vivo de nuestro <a href="/grinders/">conjunto de datos de molinillos (en inglés)</a>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Categoría</th><th scope="col">Molinillo</th><th scope="col">Precio comprobado</th><th scope="col">¿Rango de espresso?</th></tr></thead>
+          <tbody>
+            {cheapestHand.map((g) => (
+              <tr><th scope="row">Manual</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Sí' : 'No'}</td></tr>
+            ))}
+            {cheapestElectric.map((g) => (
+              <tr><th scope="row">Eléctrico</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Sí' : 'No'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtra la <a href="/grinders/">comparación de molinillos (en inglés)</a> por categoría para ver ambos grupos
+    lado a lado, o ve a <a href={bestGrindersHref}>los mejores molinillos de café por método de preparación</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

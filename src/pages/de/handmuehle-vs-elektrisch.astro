@@ -1,0 +1,172 @@
+---
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/hand-grinder-vs-electric-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/hand-grinder-vs-electric/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 32). Builds its own hand-written data tables straight from the grinders
+ * dataset rather than the shared GrinderTable component, matching the established precedent (see
+ * de/kegel-vs-scheibenmahlwerke.astro, which does the same): table headers translate normally
+ * while brand/model fields stay in English. `best-coffee-grinders` (already translated) is routed
+ * through `translationsFor` with no fallback label; `/grinders/` (still untranslated, gated behind
+ * Phase 2) keeps its "(auf Englisch)" fallback label.
+ */
+const title = 'Handmühle oder elektrisch? So entscheidest du dich';
+const description =
+  'Eine Handmühle kauft bessere Mahlwerke für weniger Geld; eine Elektrische spart jeden Morgen Zeit. Die Zahlen zu Preis, Aufwand, Lautstärke und Retention aus unserem Datensatz.';
+const hand = grinders.filter((g) => g.category === 'hand');
+const electric = grinders.filter((g) => g.category !== 'hand');
+const min = (xs: number[]) => (xs.length ? Math.min(...xs) : null);
+const max = (xs: number[]) => (xs.length ? Math.max(...xs) : null);
+const espressoShare = (list: typeof grinders) =>
+  list.length ? Math.round((list.filter((g) => g.espresso_um).length / list.length) * 100) : null;
+const money = (n: number | null) => (n === null ? '—' : `$${n.toLocaleString('en-US')}`);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestHand = [...hand].sort(byPrice).slice(0, 3);
+const cheapestElectric = [...electric].sort(byPrice).slice(0, 3);
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').de ?? '/guides/best-coffee-grinders/';
+
+const faq = [
+  {
+    q: 'Dauert eine Handmühle für Espresso merklich länger als für Pour-over?',
+    a: 'Ja, deutlich. Der feine Espresso-Mahlgrad hat viel mehr Mahlwerkkontakt pro Gramm als ein Pour-over-Mahlgrad, sodass eine Dosis, die von Hand für Pour-over 30-40 Sekunden braucht, für Espresso 60-90 Sekunden oder mehr dauern kann, je nach Übersetzungsverhältnis der Mühle. Das ist der Hauptgrund, warum starke Espressotrinker eher zu Elektrischen tendieren.',
+  },
+  {
+    q: 'Kann eine Handmühle wirklich mit der Konsistenz einer elektrischen mithalten?',
+    a: 'Beim gleichen Preis oft ja, weil das gesamte Budget ins Mahlwerk fließt statt in Motor, Getriebe und Gehäuse. Über etwa 300-400 $ holen gut konstruierte Elektrische auf und ziehen meist vorbei, denn ab dort können sich Hersteller größere, präziser ausgerichtete Mahlwerke neben dem Motor leisten.',
+  },
+  {
+    q: 'Haben Handmühlen Retentionsprobleme wie Elektrische?',
+    a: 'Meist weniger ein Problem. Die meisten Handmühlen haben einen kurzen, geraden Weg vom Mahlwerk zum Auffangbehälter, sodass sich zwischen Dosen nur sehr wenig Kaffee versteckt. Elektrische mit Bohnenbehälter sind hier die schlimmsten Übeltäter, da gemahlener Kaffee im Auslauf sitzen kann; elektrische Einzeldosierer liegen dazwischen, näher an der niedrigen Retention einer Handmühle.',
+  },
+  {
+    q: 'Ist Mahlen von Hand schlecht für eine Handgelenks- oder Schulterverletzung?',
+    a: 'Das kann sein, denn vor allem feines Mahlen verlangt anhaltende, wiederholte Kraft, und der <a href="https://www.nhs.uk/conditions/repetitive-strain-injury/">NHS (auf Englisch)</a> listet wiederholte Handaktivität unter den Ursachen von Repetitive-Strain-Verletzungen an Handgelenken, Händen und Schultern auf. Wenn du bereits ein Problem mit Handgelenk, Hand oder Schulter hast, nimmt dir eine elektrische Mühle das komplett ab und ist die sicherere Standardwahl; das ist kein medizinischer Rat, also sprich bei einer konkreten Erkrankung mit einem Arzt oder Physiotherapeuten.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  eyebrow="Kaufberatung"
+  author="laura"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Handmühle oder elektrisch?', path: '/de/handmuehle-vs-elektrisch/' }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration, die eine Handmühle mit einer elektrischen Mühle vergleicht" />
+
+  <p>
+    Die entscheidende Frage ist einfach: Wie viel Kaffee mahlst du jeden Tag, und stört es dich, eine Minute zu
+    kurbeln? Alles andere folgt daraus.
+  </p>
+
+  {grinders.length > 0 && (
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (seitlich scrollbar auf kleinen Bildschirmen)">
+      <table>
+        <caption>Aus den Mühlen in unserem Datensatz. Preise zum Zeitpunkt der letzten Prüfung.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Handmühle</th><th scope="col">Elektrisch (Einzeldosierer + Bohnenbehälter)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Erfasste Mühlen</th><td>{hand.length}</td><td>{electric.length}</td></tr>
+          <tr><th scope="row">Preisspanne</th><td>{money(min(hand.map((g) => g.price_usd)))} bis {money(max(hand.map((g) => g.price_usd)))}</td><td>{money(min(electric.map((g) => g.price_usd)))} bis {money(max(electric.map((g) => g.price_usd)))}</td></tr>
+          <tr><th scope="row">Anteil mit Espresso-Bereich</th><td>{espressoShare(hand) ?? '—'}%</td><td>{espressoShare(electric) ?? '—'}%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <h2>Wähle eine Handmühle, wenn…</h2>
+  <ul>
+    <li>Du machst ein bis zwei Tassen am Tag. 15-20 g für einen Pour-over zu mahlen dauert bei den meisten deutlich unter einer Minute.</li>
+    <li>Dein Budget ist knapp, aber du willst eine Mahlwerkqualität, die für helle Pour-over-Röstungen oder Espresso ausreicht.</li>
+    <li>Du reist, campst oder willst eine Mühle, die um 6 Uhr morgens lautlos läuft.</li>
+    <li>Du willst etwas, das hält: Kein Motor und keine Platine, die ausfallen kann.</li>
+  </ul>
+
+  <h2>Wähle eine Elektrische, wenn…</h2>
+  <ul>
+    <li>Du braust für mehr als eine Person oder machst eine volle Filterkanne. 50-60 g jeden Morgen von Hand zu mahlen wird mühsam.</li>
+    <li>Du ziehst mehrere Espresso-Shots am Tag. Feines Mahlen von Hand ist die langsamste und schwerste Art.</li>
+    <li>Du hast Probleme mit Handgelenk, Hand oder Schulter.</li>
+    <li>Du willst eine Dosis einstellen und weggehen.</li>
+  </ul>
+
+  <h2>Die Kompromisse in klaren Zahlen</h2>
+  <p>
+    <strong>Geld.</strong> Beim gleichen Preis hat eine Handmühle bessere Mahlwerke, weil du nicht für einen
+    Motor bezahlst. Unter etwa 150 $ schlägt eine gute Handmühle meist eine Elektrische bei der
+    Mahlkonsistenz.
+  </p>
+  <p>
+    <strong>Zeit.</strong> Rechne mit etwa 30 bis 60 Sekunden Kurbeln für eine Filterdosis bei einer guten
+    Handmühle, länger für Espresso und für größere Dosen. Eine elektrische Mühle schafft dasselbe in wenigen
+    Sekunden.
+  </p>
+  <p>
+    <strong>Lautstärke.</strong> Handmühlen sind nahezu lautlos. Elektrische reichen von einem lauten Pfeifen
+    bis zu einem leisen Brummen, wobei größere, langsamere Mahlwerke generell leiser sind.
+  </p>
+  <p>
+    <strong>Methode wechseln.</strong> Handmühlen mit externen, nummerierten Einstellringen machen es leicht,
+    zwischen Espresso und Pour-over zu wechseln und den Weg zurückzufinden. Manche Elektrische brauchen
+    mehrere volle Umdrehungen eines Rings.
+  </p>
+
+  <h2>Retention: die Zahl, die nicht auf dem Datenblatt steht</h2>
+  <p>
+    Retention ist, wie viel gemahlener Kaffee nach einer Dosis in der Mühle gefangen bleibt, statt in deiner
+    Tasse zu landen. Sie taucht selten als Zahl auf einer Produktseite auf, zählt aber: zurückgehaltener Kaffee
+    von einer vorherigen, anderen Einstellung sickert in deine nächste Dosis, und alter zurückgehaltener Kaffee
+    kann abgestanden schmecken. Handmühlen behalten meist sehr wenig zurück, da der Weg vom Mahlwerk zum
+    Auffangbehälter kurz und gerade ist. Elektrische mit Bohnenbehälter sind hier am schlechtesten, weil
+    gemahlener Kaffee im Auslauf sitzen kann; elektrische Einzeldosierer sind speziell dafür gebaut, das zu
+    minimieren, und liegen bei diesem Maß meist nah an Handmühlen.
+  </p>
+
+  <StockImage
+    photo="guides/hand-grinder"
+    caption="Eine Handmühle: das ganze Budget fließt ins Mahlwerk, keines in einen Motor."
+  />
+
+  <h2>Ein gängiger Weg</h2>
+  <p>
+    Viele fangen mit einer Handmühle an, finden heraus, was ihnen gefällt, und holen sich später für den
+    Wochenalltag eine Elektrische, behalten die Handmühle aber für Reisen oder eine zweite Kaffeeart. So gibst
+    du nicht viel für eine Elektrische aus, bevor du weißt, ob du eher zu Espresso oder Filter neigst.
+  </p>
+
+  {(cheapestHand.length > 0 || cheapestElectric.length > 0) && (
+    <>
+      <h2>Konkrete Beispiele je Preispunkt</h2>
+      <p>Günstigste zuerst in jeder Kategorie, live aus unserem <a href="/grinders/">Mühlen-Datensatz (auf Englisch)</a> gezogen.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Kategorie</th><th scope="col">Mühle</th><th scope="col">Preis geprüft</th><th scope="col">Espresso-Bereich?</th></tr></thead>
+          <tbody>
+            {cheapestHand.map((g) => (
+              <tr><th scope="row">Hand</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Ja' : 'Nein'}</td></tr>
+            ))}
+            {cheapestElectric.map((g) => (
+              <tr><th scope="row">Elektrisch</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>${g.price_usd.toLocaleString('en-US')}</td><td>{g.espresso_um ? 'Ja' : 'Nein'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtere den <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> nach Kategorie, um beide Gruppen
+    nebeneinander zu sehen, oder gehe zu <a href={bestGrindersHref}>den besten Kaffeemühlen nach Brühmethode</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

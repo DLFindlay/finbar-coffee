@@ -10,15 +10,19 @@ import { grinders, datasetModified } from '../../lib/grinders';
 import { grinderItemList } from '../../lib/schema';
 import { translationsFor } from '../../lib/i18n';
 
+const handGrinderVsElectricHref =
+  translationsFor('/guides/hand-grinder-vs-electric/').fr ?? '/guides/hand-grinder-vs-electric/';
+
 /**
  * French translation of /guides/best-coffee-grinders/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 31). This is the first translated page to call GrinderTable with
  * `buy`/`scores`, and to use RegionSwitch, so it exercises the AffiliateLink/score-criteria/
  * footnote locale paths that batch 30's `espresso-vs-pour-over-grind` translation did not.
- * Grinder names/brands/models and raw dataset prices stay English/unchanged. `/grinders/` and
- * `hand-grinder-vs-electric` are not yet translated and keep their "(en anglais)" fallback label;
- * `grinder-quiz`, `cost-per-cup-calculator`, `conical-vs-flat-burrs` and `how-we-test` are already
- * translated and routed through `translationsFor` with no fallback.
+ * Grinder names/brands/models and raw dataset prices stay English/unchanged. `/grinders/` is not
+ * yet translated and keeps its "(en anglais)" fallback label; `grinder-quiz`,
+ * `cost-per-cup-calculator`, `conical-vs-flat-burrs`, `how-we-test` and (as of batch 32)
+ * `hand-grinder-vs-electric` are already translated and routed through `translationsFor` with no
+ * fallback.
  */
 const title = 'Les meilleurs moulins à café, selon votre méthode de préparation';
 const description =
@@ -102,7 +106,7 @@ const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-
     Un moulin manuel vous offre un meilleur jeu de meules pour le prix que n'importe quel électrique au même
     tarif, car il n'y a pas de moteur à payer. Le coût, c'est l'effort : moudre 20 g pour un filtre prend à la
     plupart des gens 30 à 60 secondes, et moudre fin pour l'espresso prend plus de temps. Lisez
-    <a href="/guides/hand-grinder-vs-electric/">moulin manuel contre électrique (en anglais)</a> pour la
+    <a href={handGrinderVsElectricHref}>moulin manuel contre électrique</a> pour la
     comparaison complète.
   </p>
 
