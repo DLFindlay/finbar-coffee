@@ -1,0 +1,136 @@
+---
+import { isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/americano-vs-long-black-vs-red-eye-hero.jpg';
+
+/**
+ * German translation of /guides/americano-vs-long-black-vs-red-eye/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 52). `live: STAGE.americanoVsLongBlackVsRedEye` = 2026-12-13,
+ * already live. Inline-SVG DiagramFigure, no separate component, translated in place. Drink names
+ * kept unchanged across locales, so the slug is identical in all three. `coffee-drinks-glossary`
+ * stays future-gated, keeping the source's own `isLive()` conditional.
+ */
+const title = 'Americano vs. Long Black vs. Red Eye: was tatsächlich drinsteckt';
+const description =
+  'Americano, Long Black und Red Eye kombinieren alle Espresso mit heißer Flüssigkeit, aber in unterschiedlicher Reihenfolge oder mit unterschiedlicher Flüssigkeit. NESCAFÉ und Whole Latte Love dazu, was sie unterscheidet.';
+const CHECKED = '2026-12-13';
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+
+const S = {
+  nescafe: {
+    label: 'NESCAFÉ, „What is Americano Coffee“',
+    url: 'https://www.nescafe.com/in/coffee-types/what-is-an-americano',
+  },
+  wll: {
+    label: 'Whole Latte Love, „What are the Different Types of Espresso Drinks?“',
+    url: 'https://www.wholelattelove.com/blog/quick-tip-defining-espresso-drinks/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Was ist der tatsächliche Unterschied zwischen einem Americano und einem Long Black?',
+    a: `Die Reihenfolge, in der die beiden Zutaten hineinkommen. Das eigene Glossar von ${S.nescafe.label.split(',')[0]} erklärt, dass bei einem Americano Wasser über den Espresso gegossen wird; ein Long Black kehrt das um, indem Espresso über heißes Wasser gegossen wird.`,
+  },
+  {
+    q: 'Warum zählt die Reihenfolge, wenn es dieselben zwei Zutaten sind?',
+    a: `${S.wll.label.split(',')[0]} weist darauf hin, dass das Gießen von Espresso auf Wasser, wie bei einem Long Black, eine ausgeprägtere Cremaschicht obenauf hinterlässt, was sowohl das Aussehen als auch den Geschmack im Vergleich zur dünneren, verdünnten Crema eines Americano verändert.`,
+  },
+  {
+    q: 'Was ist ein Red Eye, und ist er dasselbe wie ein Americano?',
+    a: `Nein. ${S.wll.label.split(',')[0]} beschreibt den Red Eye als normalen Filterkaffee mit einem zugesetzten Espresso-Shot, ein amerikanisches Getränk, statt mit heißem Wasser verdünntem Espresso.`,
+  },
+  {
+    q: 'Ist ein Long Black stärker als ein Americano?',
+    a: 'Geschmacklich wird er oft als ausgeprägter beschrieben, größtenteils wegen der erhaltenen Crema und weil Cafés für einen Long Black üblicherweise weniger Wasser verwenden als für einen Americano. Keiner der beiden Namen hat ein einziges festes Verhältnis, daher variiert das je nach Café.',
+  },
+  {
+    q: 'Wo wird „Long Black“ statt „Americano“ verwendet?',
+    a: `${S.nescafe.label.split(',')[0]} weist darauf hin, dass Long Black der in Neuseeland und Australien gebräuchlichere Begriff ist, wo der Americano seltener der Standardname auf Speisekarten ist.`,
+  },
+];
+---
+<Article title={title} description={description} eyebrow="Kaffeegetränke" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Americano vs. Long Black vs. Red Eye', path: '/de/americano-vs-long-black-vs-red-eye/' }]}>
+  <ArticleHero src={heroImage} alt="Eine Tasse schwarzer Americano-Kaffee auf einem Holztisch im Café" />
+  <div class="summary">
+    <p>
+      Ein Americano und ein Long Black sind beide nur Espresso und heißes Wasser, sonst nichts, und
+      die beiden Namen werden ständig verwechselt. Der eigentliche Unterschied ist die Reihenfolge,
+      in der sie kombiniert werden, und das verändert Crema und Geschmack. Ein Red Eye ist ein ganz
+      anderes Getränk: Filterkaffee, kein Wasser, mit einem zugesetzten Espresso-Shot.
+    </p>
+  </div>
+
+  <h2>Americano: Wasser auf Espresso gegossen</h2>
+  <p>
+    <strong>Das eigene Glossar von {S.nescafe.label.split(',')[0]}</strong> beschreibt einen
+    Americano als heißes Wasser, das über einen oder mehrere Espresso-Shots gegossen wird. Da das
+    Wasser erst danach hinzukommt, bricht und verdünnt es die Crema des Espressos, was eine dünner
+    wirkende, gleichmäßiger verdünnte Tasse ergibt.
+  </p>
+
+  <DiagramFigure title="Gießreihenfolge: Americano vs. Long Black vs. Red Eye" filename="americano-long-black-red-eye-pour-order">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="pour-order-title pour-order-desc">
+      <title id="pour-order-title">Gießreihenfolge für jedes Getränk</title>
+      <desc id="pour-order-desc">
+        Americano: Wasser auf Espresso gegossen. Long Black: Espresso auf Wasser gegossen. Red Eye: Espresso auf Filterkaffee gegossen.
+      </desc>
+      {[
+        { name: 'Americano', first: 'Espresso', second: 'Wasser obenauf gegossen' },
+        { name: 'Long Black', first: 'Wasser', second: 'Espresso obenauf gegossen' },
+        { name: 'Red Eye', first: 'Filterkaffee', second: 'Espresso obenauf gegossen' },
+      ].map((d, i) => (
+        <g transform={`translate(${20 + i * 210}, 10)`}>
+          <text x="90" y="16" text-anchor="middle" font-size="15" fill="#2B1B14" font-weight="600">{d.name}</text>
+          <rect x="30" y="100" width="120" height="70" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+          <rect x="34" y="140" width="112" height="26" rx="4" fill="#8F4021" />
+          <text x="90" y="157" text-anchor="middle" font-size="11" fill="#F4EDE1">{d.first}</text>
+          <rect x="34" y="108" width="112" height="28" rx="4" fill="#2B1B14" opacity="0.85" />
+          <text x="90" y="126" text-anchor="middle" font-size="10" fill="#F4EDE1">{d.second}</text>
+          <line x1="90" y1="40" x2="90" y2="95" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow)" />
+        </g>
+      ))}
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">Was zuerst in die Tasse kommt, unterste Schicht zuerst.</figcaption>
+  </DiagramFigure>
+
+  <h2>Long Black: Espresso auf Wasser gegossen</h2>
+  <p>
+    Ein Long Black kehrt den Guss um: Zuerst kommt heißes Wasser in die Tasse, und der
+    Espresso-Shot wird obenauf gegossen. <strong>{S.wll.label.split(',')[0]}</strong> weist darauf
+    hin, dass dies mehr von der Cremaschicht obenauf erhält, was sowohl ein visueller Unterschied
+    ist als auch mit erklärt, warum ein Long Black oft als kräftiger oder ausgeprägter schmeckend
+    beschrieben wird als ein Americano mit derselben Wassermenge.
+  </p>
+
+  <h2>Red Eye: Filterkaffee, kein Wasser</h2>
+  <p>
+    Ein Red Eye ist überhaupt kein Wasser-und-Espresso-Getränk. {S.wll.label.split(',')[0]}
+    beschreibt ihn als Tasse normalen Filterkaffee mit einem obenauf zugesetzten Espresso-Shot,
+    gezielt für alle, die mehr Koffein wollen, als ein Americano oder ein Long Black liefert.
+    Manchmal wird er auch „shot in the dark“ genannt.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.nescafe, note: 'Americano-Definition und der Hinweis zur regionalen Long-Black-Bezeichnung, auf Englisch' },
+      { ...S.wll, note: 'Erklärung zu Crema/Gießreihenfolge und die Red-Eye-Definition, auf Englisch' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+  <p class="small muted">
+    {glossaryLive ? <>Für die genauso aufgebauten Milchgetränke (Cappuccino, Latte, Flat White) siehe unser <a href="/guides/coffee-drinks-glossary/">Kaffeegetränke-Glossar</a>.</> : null}
+  </p>
+</Article>

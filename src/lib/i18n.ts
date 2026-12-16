@@ -305,6 +305,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/milch-ohne-aufschaeumer-aufschaeumen/',
     fr: '/fr/faire-mousser-le-lait-sans-mousseur/',
   },
+  '/guides/americano-vs-long-black-vs-red-eye/': {
+    es: '/es/americano-vs-long-black-vs-red-eye/',
+    de: '/de/americano-vs-long-black-vs-red-eye/',
+    fr: '/fr/americano-vs-long-black-vs-red-eye/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
