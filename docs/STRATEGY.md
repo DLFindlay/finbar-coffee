@@ -6848,3 +6848,45 @@ open from prior batches.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 51: froth-milk-without-a-frother → es/de/fr
+
+Translated `froth-milk-without-a-frother` (Difford's Guide + Food Engineering Reviews-sourced
+jar-shake/French-press-pump/whisk guide), confirmed live (`live:
+STAGE.frothMilkWithoutFrother` = `2026-12-16`, exactly today's build date, caught by `isLive()`'s
+`<=` comparison). No embedded diagram. Registered three new slugs in `src/lib/i18n.ts`:
+`/es/espumar-leche-sin-espumador/`, `/de/milch-ohne-aufschaeumer-aufschaeumen/`,
+`/fr/faire-mousser-le-lait-sans-mousseur/`.
+
+The one cross-link, `cappuccino-vs-macchiato-vs-latte`, is genuinely still future-gated
+(`STAGE.milkDrinkDifference` = `2027-04-19`), so all three translations keep the source's own
+`isLive()` conditional with a plain translated-label fallback rather than routing through
+`translationsFor` -- consistent with the batch-32 lesson that an unpublished page is not a
+translation candidate yet, even as a cross-link target. No cross-link backfill needed -- `grep -rl
+"guides/froth-milk-without-a-frother" src/pages/es src/pages/de src/pages/fr` found nothing
+pointing to it yet.
+
+Full check suite green: `npx astro check` → 358 files, 0 errors, 0 warnings, 0 hints; `npm run
+build` → 571 pages (up from 568); `npm run check-links` → 35986 internal links across 572 pages all
+resolve; `npm run check-copy` → 568 pages pass; `npm run check-mobile` → 570 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+all three new files → clean, zero hits. Unicode-escape verification on the French file → zero
+literal `’`/`\u201x` sequences; 29 real curly apostrophes confirmed rendered. `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`b64f8eb`) before commit (`ce6d224`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`b64f8eb..ce6d224`).
+
+**Running total:** 51 of 97 remaining hand-authored English pages translated (adds
+`froth-milk-without-a-frother`). 36 of 67 guides under `/guides/` now translated.
+
+Remaining untranslated candidates to check next: the seven live `DiagramFigure`-embedding guides
+flagged in batches 47-50 are now the front of the queue
+(`americano-vs-long-black-vs-red-eye`, `best-way-to-store-coffee-beans`,
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`), pending the per-page
+inline-SVG-vs-separate-component check (only `how-to-zero-a-grinder-dial`'s
+`GrinderZeroDiagram.astro` looks like it might need a locale-prop addition). `james-hoffmann-moka-pot`
+recipe and `glossary` hub remain open from prior batches. All other candidates confirmed this batch
+or previously remain genuinely future-`STAGE`'d.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
