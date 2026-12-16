@@ -265,6 +265,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kaffeebohnen-zu-mahlgut-verhaeltnis/',
     fr: '/fr/ratio-grains-entiers-vers-cafe-moulu/',
   },
+  '/guides/why-finland-drinks-the-most-coffee/': {
+    es: '/es/por-que-finlandia-bebe-mas-cafe/',
+    de: '/de/warum-finnland-am-meisten-kaffee-trinkt/',
+    fr: '/fr/pourquoi-la-finlande-boit-le-plus-de-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

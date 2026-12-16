@@ -1,0 +1,144 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/why-finland-drinks-the-most-coffee-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/why-finland-drinks-the-most-coffee/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 44). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. Per CLAUDE.md's science-article convention (applied here to a sourced-claims
+ * piece more broadly), the English source's direct quotes from finland.fi and PAM are paraphrased
+ * into French rather than kept as literal English quotations, matching the batch-34/41 precedent.
+ * `caffeine-half-life-calculator` is already translated and routed through `translationsFor`;
+ * `coffee-statistics` is not yet translated and keeps a plain English href with a translated label.
+ */
+const title = 'Pourquoi la Finlande boit plus de café que presque partout ailleurs';
+const description =
+  'Les Finlandais boivent environ 12 kg de café par personne et par an, et la plupart des lieux de travail finlandais doivent à leurs salariés une pause café payée par convention collective. Les sources réelles derrière ces deux affirmations.';
+const CHECKED = '2026-12-10';
+
+const S = {
+  finlandFi: {
+    label: 'finland.fi (site officiel de la Finlande), « Exploring the Finnish affinity for coffee »',
+    url: 'https://finland.fi/?p=21750',
+  },
+  pam: {
+    label: 'PAM, le syndicat finlandais des services, « Breaks at work »',
+    url: 'https://www.pam.fi/en/pam_info_page/guide-to-working-life-2/employment/working-time/breaks-at-work/',
+  },
+};
+
+const caffeineHref = translationsFor('/caffeine-half-life-calculator/').fr ?? '/caffeine-half-life-calculator/';
+
+const faq = [
+  {
+    q: 'Combien de café le Finlandais moyen boit-il par an ?',
+    a: 'Environ 12 kilogrammes de café par personne et par an, selon le site officiel de la Finlande, finland.fi, qui attribue ce chiffre à l’International Coffee Organization.',
+  },
+  {
+    q: 'La Finlande est-elle le pays qui boit le plus de café par habitant ?',
+    a: 'Selon ce même chiffre, non : finland.fi place le Luxembourg devant la Finlande, mais attribue cela au commerce transfrontalier avec ses voisins plutôt qu’à une consommation réellement plus élevée des résidents luxembourgeois, et ajoute que la Finlande pourrait même arriver en tête selon un autre mode de calcul. Nous reproduisons cette incertitude telle quelle, plutôt que de désigner un vainqueur que la source elle-même se refuse à désigner.',
+  },
+  {
+    q: 'La pause café est-elle un droit légal en Finlande ?',
+    a: 'Pas tout à fait, et la précision compte ici. PAM, le syndicat finlandais des services, indique que la loi finlandaise garantit une pause repas, tandis que la pause café en particulier découle des conventions collectives, qui couvrent la majorité des lieux de travail finlandais. Là où une convention s’applique, la pause café compte comme temps de travail payé.',
+  },
+  {
+    q: 'Combien de temps dure une pause café finlandaise, et qui y a droit ?',
+    a: 'PAM indique que la durée n’est pas non plus fixée par la loi : elle doit être convenue sur le lieu de travail, et se situe généralement entre 10 et 15 minutes. Un salarié ayant un poste de quatre heures ou plus y a généralement droit, et le nombre de pauses autorisées dépend de la convention collective du secteur concerné.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Curiosités du café"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Pourquoi la Finlande boit le plus de café', path: '/fr/pourquoi-la-finlande-boit-le-plus-de-cafe/' }]}
+>
+  <ArticleHero src={heroImage} alt="Une personne savourant un cappuccino à la fenêtre d’un café dans une ville nordique" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> les Finlandais boivent environ 12 kg de café par personne et par
+      an, selon un chiffre que <a href={S.finlandFi.url}>le site officiel de la Finlande</a>
+      attribue à l’International Coffee Organization, et qui la place près du sommet mondial.
+      Une bonne partie de ce café se boit lors d’une pause café qui, dans la plupart des lieux
+      de travail finlandais, est fixée par une convention collective plutôt que par choix
+      individuel, et compte comme du temps payé sur l’horaire de travail.
+    </p>
+  </div>
+
+  <h2>12 kilogrammes par an, et un pays qui débat de qui est vraiment premier</h2>
+  <p>
+    <a href={S.finlandFi.url}>finland.fi</a>, géré par le ministère finlandais des Affaires
+    étrangères, chiffre la consommation de café finlandaise à 12 kg par personne et par an, un
+    chiffre attribué à l’International Coffee Organization, et affirme que cela place la
+    Finlande au sommet mondial. À y regarder de plus près, le site nuance toutefois son propre
+    titre : le Luxembourg se classe en réalité devant selon la même mesure, ce que finland.fi
+    attribue aux achats transfrontaliers des résidents voisins plutôt qu’à une consommation
+    réellement plus élevée des Luxembourgeois eux-mêmes. La même page ajoute que la Finlande
+    pourrait même arriver première si le calcul était fait autrement. Nous laissons cette question
+    aussi ouverte que la source la laisse, plutôt que de l’arrondir en une affirmation nette de
+    « numéro un mondial ».
+  </p>
+
+  <h2>Une pause café qui n’est pas tout à fait un droit légal, mais presque</h2>
+  <p>
+    <a href={S.pam.url}>PAM, le syndicat finlandais des services</a>, est précis sur ce que couvre
+    réellement la loi finlandaise : une pause repas. La pause café est autre chose, et découle des
+    conventions collectives plutôt que de la loi sur le temps de travail elle-même. PAM indique que
+    la plupart des conventions collectives comportent des règles sur les pauses repas et café, et en
+    Finlande, les conventions collectives couvrent la grande majorité de la main-d’œuvre, ce qui
+    explique pourquoi une pause café payée se vit, en pratique, davantage comme une habitude
+    nationale intégrée à la journée de travail que comme un avantage accordé par tel ou tel
+    employeur.
+  </p>
+  <p>
+    Là où une convention s’applique, PAM indique que la pause café compte comme du temps de
+    travail, donc payé, et non comme une pause non rémunérée ajoutée au poste. Ni la durée ni le
+    nombre de pauses ne sont fixés au niveau national : cela doit être convenu sur le lieu de
+    travail, se situant généralement entre 10 et 15 minutes, et un salarié y a généralement droit
+    dès que son poste atteint quatre heures ou plus. Le nombre exact de pauses autorisées dépend de
+    la convention collective du secteur concerné, ce n’est donc pas une règle unique pour tout
+    le pays, mais une règle largement partagée.
+  </p>
+
+  <h2>Le lien entre les deux faits</h2>
+  <p>
+    Aucune des deux sources n’affirme que la culture de la pause café explique à elle seule le
+    chiffre de consommation. finland.fi cite une barista d’Helsinki, Lasse Vidman, qui avance le
+    climat froid et des souvenirs d’enfance (la pêche sur glace avec une thermos, dans son
+    exemple) comme raisons possibles pour lesquelles les Finlandais se tournent vers le café, et une
+    seconde personne interrogée, Erja Korhonen, qui décrit simplement la fonction sociale de la
+    pause café : elle brise la glace entre collègues. Les deux interventions sont présentées dans la
+    source comme des points de vue personnels, et non comme une explication établie, et la page
+    elle-même se termine précisément sur cette note : chaque Finlandais a ses propres raisons
+    d’aimer le café. C’est une conclusion plus honnête que d’inventer une
+    cause-à-effet plus nette.
+  </p>
+
+  <p>
+    Si une habitude à la finlandaise vous tente, la question pratique suivante est de savoir à
+    combien de caféine cela correspond réellement : voir notre <a href={caffeineHref}>calculateur de
+    demi-vie de la caféine</a> et la page plus large <a href="/coffee-statistics/">statistiques du
+    café</a> pour les chiffres de production et de consommation issus des mêmes données de
+    l’International Coffee Organization sur lesquelles s’appuie cet article.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.finlandFi, note: 'le chiffre de 12 kg/an par habitant, la réserve sur le Luxembourg et les citations de l’entretien sur les raisons pour lesquelles les Finlandais boivent autant de café, en anglais' },
+      { ...S.pam, note: 'la base légale des pauses, la pause café comme temps de travail payé, durée et éligibilité habituelles, en anglais' },
+    ]}
+  />
+</Article>
