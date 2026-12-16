@@ -6386,3 +6386,51 @@ fallback label in the moka-pot cluster, referenced from `how-a-moka-pot-works` v
 `netlify-open-deployments` again before writing this entry — all 5 most recent deploys still show
 `skipped` / "Skipped due to account credit usage exceeded," unchanged from every prior check this
 segment. Re-checking again after this log entry's own push.
+
+## 2026-12-16 (continued) — Batch 42: coffee-equipment-terms translated into es/de/fr
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Checked `coffee-equipment-terms.astro` for both prerequisites: no `published` prop on its
+`<Article>` tag (evergreen, live) and no embedded diagram component (unlike
+`coffee-bean-and-roast-terms`, checked in the same pass and skipped for this reason — it embeds
+`RoastTimelineDiagram`, which still lacks `locale` prop support per the batch-37 gap). Registered
+`/es/terminos-de-equipo-de-cafe/`, `/de/kaffeeausruestung-begriffe/`,
+`/fr/termes-du-materiel-a-cafe/` in `i18n.ts`.
+
+This is the fourth "Coffee words" glossary-cluster page (grinder/equipment vocabulary: burrs, WDT,
+Q Grader, bypass shot, single dosing, retention). Its citation to `conical-vs-flat-burrs` (already
+translated) is routed through `translationsFor`; its link to `/guides/glossary/` (not yet
+translated) keeps a plain English href with a translated anchor label, per the standing
+fallback-label convention. No cross-link backfill needed — `grep -rl "coffee-equipment-terms"
+src/pages/es src/pages/de src/pages/fr` found no already-shipped page linking to it.
+
+Full check suite green: `npx astro check` → 331 files, 0 errors, 0 hints (up from 328); `npm run
+build` → 544 pages (up from 541); `npm run check-links` → 34828 internal links across 545 pages all
+resolve; `npm run check-copy` → 541 pages pass; `npm run check-mobile` → 543 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+every new file this batch → clean, zero hits. `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`aa729ba`) before commit (`4f24f99`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`aa729ba..4f24f99`).
+
+**Running total:** 42 of 97 remaining hand-authored English pages translated (adds
+`coffee-equipment-terms`). 27 of 67 guides under `/guides/` now translated. `/grinders/` remains the
+large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `glossary` (the hub page the equipment-terms and
+other glossary-cluster pages link back to — worth doing soon since four of five glossary-cluster
+pages now have translated siblings pointing at it), `james-hoffmann-moka-pot` recipe (dynamic
+`[slug].astro` route backed by a data file rather than a hand-authored page, noted but not yet
+investigated — translating it will need a different approach than the standing
+`i18n.ts`/hand-authored-page pattern, so it's deferred until that pattern is worked out),
+`coffee-bean-and-roast-terms` (blocked on the `RoastTimelineDiagram` locale gap),
+`lesser-known-coffee-drinks`, `japanese-vending-machine-coffee`,
+`whole-bean-to-ground-coffee-ratio`, `why-finland-drinks-the-most-coffee`. The diagram-locale gap
+flagged in batch 37 (`EspressoDiagram.astro`, `RoastTimelineDiagram.astro` and similar hand-coded
+SVG components needing a `locale` prop) remains open for a future batch and now blocks two known
+pages (`what-is-espresso`, `coffee-bean-and-roast-terms`).
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
