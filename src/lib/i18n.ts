@@ -275,6 +275,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kaffee-aus-japanischen-verkaufsautomaten/',
     fr: '/fr/cafe-dans-les-distributeurs-automatiques-japonais/',
   },
+  '/guides/lesser-known-coffee-drinks/': {
+    es: '/es/bebidas-de-cafe-poco-conocidas/',
+    de: '/de/wenig-bekannte-kaffeegetraenke/',
+    fr: '/fr/boissons-au-cafe-peu-connues/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

@@ -1,0 +1,224 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/lesser-known-coffee-drinks-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/lesser-known-coffee-drinks/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 46). No `published` prop on the English source and no embedded diagram,
+ * confirmed clear in batch 43's scoping pass. `caffeine-calculator` is already translated and
+ * routed through `translationsFor`. `coffee-drinks-glossary` is STAGE-gated (not yet translatable
+ * per the standing exclusion) and keeps a plain English href with a translated label.
+ * `cafe-au-lait` is also still STAGE-gated (STAGE.cafeAuLaitGlossary = 2027-01-12, after today's
+ * build date), so its link is wrapped in an `isLive()` check with an English href, matching the
+ * `hoffmannLive` pattern used in `how-a-moka-pot-works` (batch 41).
+ */
+const frPath = '/fr/boissons-au-cafe-peu-connues/';
+const title = 'Boissons au café peu connues : café cubano, kaffeost, mazagran, shakerato et plus';
+const description =
+  'Café cubano, le kaffeost suédois/finlandais, le mazagran portugais, le shakerato italien, le breve américain et la famille des boissons « eye » (espresso dans un café filtre), définis à partir de sources nommées plutôt que supposés.';
+const CHECKED = '2026-12-09';
+
+const cafeAuLaitLive = isLive('/guides/cafe-au-lait/');
+const caffeineCalcHref = translationsFor('/caffeine-calculator/').fr ?? '/caffeine-calculator/';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, « Café Cubano »',
+    url: 'https://www.britannica.com/topic/Cafe-Cubano',
+  },
+  gastroObscura: {
+    label: 'Gastro Obscura (Atlas Obscura), « Kaffeost »',
+    url: 'https://www.atlasobscura.com/foods/kaffeost',
+  },
+  baristaMazagran: {
+    label: 'Barista Magazine, « Three Unique Drinks: Mazagran, Café de Olla and Einspänner »',
+    url: 'https://baristamagazine.com/three-unique-drinks-mazagran-cafe-de-olla-and-einspanner',
+  },
+  baristaShakerato: {
+    label: 'Barista Magazine, « Misunderstood Coffee Drinks: The Shakerato »',
+    url: 'https://baristamagazine.com/misunderstood-coffee-drinks-the-shakerato',
+  },
+  breveBreville: {
+    label: 'Breville, « Breve vs. Latte »',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/breve-vs-latte',
+  },
+  sprudgeRedEye: {
+    label: 'Sprudge, « What is a Red Eye Coffee? »',
+    url: 'https://sprudge.com/what-is-a-red-eye-coffee-233161.html',
+  },
+};
+
+const TERMS = [
+  { id: 'cafe-cubano', name: 'Café cubano', description: 'Un café cubain de type espresso, à la torréfaction forte et foncée, sucré avec du sucre fouetté en mousse (espumita), traditionnellement préparé sans lait.' },
+  { id: 'kaffeost', name: 'Kaffeost', description: 'Une tradition samie du nord de la Scandinavie et de la Russie consistant à verser du café chaud sur des cubes de fromage (traditionnellement du leipäjuusto, un fromage au lait de renne ou de vache) et à manger le fromage ramolli directement dans la tasse.' },
+  { id: 'mazagran', name: 'Mazagran', description: 'Une boisson au café froide, traditionnellement du café, de l’eau froide et du jus de citron, dont les racines remontent à un avant-poste militaire français du XIXe siècle, adoptée ensuite au Portugal.' },
+  { id: 'shakerato', name: 'Caffè shakerato', description: 'Une boisson italienne préparée en secouant de l’espresso avec de la glace et du sirop de sucre dans un shaker à cocktail jusqu’à obtenir une mousse épaisse, puis filtrée dans un verre.' },
+  { id: 'breve', name: 'Breve (café breve)', description: 'Une boisson américaine à base d’espresso préparée avec de la crème légère (half-and-half) vaporisée à la place du lait, pour une texture plus riche et plus crémeuse qu’un latte classique.' },
+  { id: 'eye-coffees', name: 'Red eye, black eye et dead eye', description: 'Du café filtre additionné d’espresso : une dose pour un red eye, deux pour un black eye, trois pour un dead eye (aussi appelé green eye dans certaines chaînes).' },
+];
+
+const faq = [
+  {
+    q: 'De quoi est fait un café cubano ?',
+    a: 'Britannica décrit le café cubano comme un café fort à torréfaction foncée, sucré avec du sucre fouetté en mousse à mesure qu’il infuse, traditionnellement sans lait ajouté, ce qui, selon Britannica, pourrait expliquer en partie pourquoi la boisson perdure dans les foyers où le lait était historiquement rare.',
+  },
+  {
+    q: 'Qu’est-ce que le kaffeost, et d’où vient-il ?',
+    a: 'Du café versé sur des cubes de fromage, traditionnellement du leipäjuusto (un fromage doux et semi-ferme). Gastro Obscura fait remonter la tradition au peuple same du nord de la Finlande, de la Norvège, de la Suède et de la Russie, où elle reste un rituel partagé et accueillant.',
+  },
+  {
+    q: 'Qu’est-ce qu’un mazagran ?',
+    a: 'Une boisson au café froide. Barista Magazine en fait remonter les racines à des soldats français du poste de Mazagran, en Algérie, qui mélangeaient café, eau froide et jus de citron, une pratique qui a voyagé jusqu’en France avant de s’implanter plus tard au Portugal.',
+  },
+  {
+    q: 'Qu’est-ce qu’un caffè shakerato ?',
+    a: 'De l’espresso secoué avec de la glace et du sirop de sucre jusqu’à former une mousse épaisse, puis filtré dans un verre. Barista Magazine note que l’origine précise de la boisson reste inconnue, malgré plusieurs revendications locales concurrentes.',
+  },
+  {
+    q: 'Qu’est-ce qu’un breve, et est-ce une boisson italienne ?',
+    a: 'Non. L’explication fournie par Breville elle-même est claire : malgré son nom à consonance italienne, le breve est né aux États-Unis. C’est une boisson de type latte préparée avec de la crème légère vaporisée à la place du lait, pour une texture plus riche et plus crémeuse.',
+  },
+  {
+    q: 'Quelle est la différence entre un red eye, un black eye et un dead eye ?',
+    a: 'Le nombre de doses d’espresso ajoutées à une tasse de café filtre. Sprudge définit le red eye comme un café filtre avec une dose d’espresso ajoutée ; des doses supplémentaires donnent un black eye (deux doses) ou un dead eye (trois doses), parfois appelé green eye dans les chaînes qui utilisent leur propre nom.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Guide"
+  schema={[definedTermSetSchema({ name: 'Boissons au café peu connues', path: frPath, terms: TERMS }), faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Boissons au café peu connues', path: frPath }]}
+>
+  <ArticleHero src={heroImage} alt="Une boisson au café inhabituelle dans un verre, garnie et prête à servir" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> cet article complète notre <a href="/guides/coffee-drinks-glossary/">glossaire
+      principal des boissons</a> pour celles qui ne rentrent pas dans la famille centrale
+      espresso-lait : un espresso cubain fouetté au sucre, une tradition scandinave de café et de
+      fromage, une boisson froide franco-algérienne, un espresso italien secoué, une boisson
+      américaine crémeuse, et la famille « eye », qui ajoute de l’espresso au café filtre.
+    </p>
+  </div>
+
+  <p>
+    Comme pour le glossaire principal, nous n’avons inclus que les boissons que nous avons pu
+    rattacher à une source en laquelle nous avons confiance. Une variante régionale, le canadiano,
+    n’a pas de source indépendante et vérifiable derrière la version de l’histoire qui
+    circule en ligne, nous l’avons donc laissée de côté plutôt que de répéter une affirmation
+    non sourcée.
+  </p>
+
+  <nav aria-label="Boissons sur cette page">
+    <ul class="jump">
+      {TERMS.map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}
+    </ul>
+  </nav>
+
+  <h2 id="cafe-cubano">Café cubano</h2>
+  <p>
+    L’<a href={S.britannica.url}>article de l’Encyclopaedia Britannica sur le café
+    cubano</a> décrit un café fort, à torréfaction foncée de style italien, sucré avec du sucre
+    fouetté en une mousse appelée espumita pendant que l’espresso infuse, traditionnellement
+    servi sans lait. Britannica note qu’une version en plus grande quantité, servie en
+    plusieurs portions de la taille d’une dose, est appelée colada, courante aux guichets
+    cubano-américains (ventanitas) de Miami.
+  </p>
+
+  <h2 id="kaffeost">Kaffeost</h2>
+  <p>
+    L’<a href={S.gastroObscura.url}>article de Gastro Obscura sur le kaffeost</a> (« café-fromage »)
+    décrit du café chaud versé sur des cubes de fromage (traditionnellement du leipäjuusto, à base
+    de lait de renne ou de vache) chez le peuple same et d’autres communautés du nord de la
+    Finlande, de la Norvège, de la Suède et de la Russie. Le fromage ramolli se mange au fond de la
+    tasse une fois le café bu.
+  </p>
+
+  <h2 id="mazagran">Mazagran</h2>
+  <p>
+    Le <a href={S.baristaMazagran.url}>récit de Barista Magazine sur le mazagran</a> fait remonter
+    la boisson à des soldats français du poste de Mazagran, en Algérie, qui mélangeaient café, eau
+    froide et jus de citron comme substitut lorsque le café chaud n’était pas pratique. Les
+    soldats ont rapporté la boisson en France après le traité de la Tafna en 1837, où elle a
+    brièvement été à la mode dans les cafés parisiens avant d’y disparaître en grande partie,
+    pour finalement s’implanter au Portugal, où elle reste aujourd’hui une commande de
+    café froid connue.
+  </p>
+
+  <h2 id="shakerato">Caffè shakerato</h2>
+  <p>
+    De l’espresso, secoué énergiquement avec de la glace et du sirop de sucre dans un shaker à
+    cocktail jusqu’à former une mousse épaisse, puis filtré dans un verre froid.
+    <a href={S.baristaShakerato.url}>Barista Magazine</a> rapporte que l’origine précise de la
+    boisson est en réalité inconnue : plusieurs personnes en Italie en revendiquent la création,
+    mais aucun récit unique n’est vérifié, et la boisson est particulièrement populaire durant
+    l’été italien.
+  </p>
+
+  <h2 id="breve">Breve (café breve)</h2>
+  <p>
+    L’<a href={S.breveBreville.url}>explication fournie par Breville elle-même</a> est directe
+    sur un point que le nom à consonance italienne masque : le breve est une boisson américaine, et
+    non italienne. Il se prépare comme un latte mais avec de la crème légère vaporisée à la place du
+    lait, ce qui donne une texture nettement plus riche et plus crémeuse, et un résultat légèrement
+    plus sucré. Dans l’usage actuel des cafés, « breve » sert aussi de modificateur : demander
+    n’importe quelle boisson au lait « breve » remplace son lait par de la crème légère.
+  </p>
+
+  <h2 id="eye-coffees">Red eye, black eye et dead eye</h2>
+  <p>
+    La <a href={S.sprudgeRedEye.url}>définition de Sprudge</a> d’un red eye est simple : une
+    tasse complète de café filtre à laquelle on ajoute une dose d’espresso directement. Une
+    deuxième dose en fait un black eye ; une troisième dose en fait un dead eye (certaines chaînes,
+    dont Starbucks, utilisent plutôt le nom « green eye » pour la version à trois doses). Ce sont
+    des ajouts simples plutôt que des standards nommés avec des mesures fixes, mieux vaut donc
+    considérer le nombre de doses comme la caractéristique déterminante et le volume exact de café
+    comme celui de la tasse utilisée.
+  </p>
+
+  <p>
+    Pour les boissons centrales à l’espresso et au lait (cappuccino, flat white, latte, long
+    black, café turc et café à la cafetière italienne), voir notre <a href="/guides/coffee-drinks-glossary/">glossaire
+    principal des boissons</a>.
+    {cafeAuLaitLive && (
+      <>
+        {' '}Pour du café infusé et du lait vaporisé plutôt que de l’espresso et du lait, voir
+        notre page sur le <a href="/guides/cafe-au-lait/">café au lait</a>.
+      </>
+    )}
+    {' '}Pour savoir à combien de caféine ces boissons correspondent, notre <a href={caffeineCalcHref}>calculateur
+    de caféine</a> fait le calcul.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.britannica, note: 'les ingrédients du café cubano, l’espumita, la colada, en anglais' },
+      { ...S.gastroObscura, note: 'la tradition du kaffeost et le peuple same, en anglais' },
+      { ...S.baristaMazagran, note: 'l’origine du mazagran en Algérie française et son parcours jusqu’au Portugal, en anglais' },
+      { ...S.baristaShakerato, note: 'l’origine non vérifiée du shakerato, en anglais' },
+      { ...S.breveBreville, note: 'l’origine américaine (et non italienne) du breve et sa définition avec de la crème légère, en anglais' },
+      { ...S.sprudgeRedEye, note: 'le nombre de doses du red eye/black eye/dead eye, en anglais' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jump a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--white); text-decoration: none; font-weight: 600;
+  }
+</style>
