@@ -1,0 +1,128 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/affogato-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/affogato/ (docs/STRATEGY.md -> "Full-site translation", batch 48).
+ * `published={STAGE.affogato}` = 2026-12-14, already before today's 2026-12-16 build date, so the
+ * English source is live. No embedded diagram. `coffee-ratio-calculator` and `caffeine-calculator`
+ * are both already translated and routed through `translationsFor`. "Affogato" is an Italian
+ * loanword kept unchanged across es/de/fr, so the slug is simply /fr/affogato/.
+ */
+const title = 'Affogato : ce que c’est et comment le préparer';
+const description =
+  'Une boule de glace noyée dans de l’espresso chaud : la proportion, les variantes, et pourquoi l’origine exacte du dessert reste débattue.';
+const CHECKED = '2026-12-13';
+const esp = METHOD_BY_ID.espresso;
+
+const S = {
+  merriamWebster: {
+    label: 'Merriam-Webster, « affogato »',
+    url: 'https://www.merriam-webster.com/dictionary/affogato',
+  },
+  sprudge: {
+    label: 'Sprudge, « What Is An Affogato? »',
+    url: 'https://sprudge.com/what-is-an-affogato-177023.html',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const caffeineHref = translationsFor('/caffeine-calculator/').fr ?? '/caffeine-calculator/';
+
+const faq = [
+  {
+    q: 'Combien d’espresso faut-il pour un affogato ?',
+    a: `Une seule dose (environ 30-45 ml, une proportion 1:${esp.ratio.default} d’espresso selon nos propres chiffres) sur une boule de glace est la portion habituelle ; une double dose sur deux boules fait simplement passer la même proportion à l’échelle supérieure, sans la changer.`,
+  },
+  {
+    q: 'L’affogato doit-il forcément utiliser de la gelato ?',
+    a: 'Traditionnellement oui, et précisément une base de vanille simple ou fior di latte (« fleur de lait »), car l’idée est un goût qui complète l’espresso plutôt que de lui faire concurrence. Une glace à la vanille de bonne qualité fait l’affaire si la gelato n’est pas disponible ; la texture est légèrement différente, la gelato étant turbinée avec moins d’air et servie moins froide, mais la boisson reste reconnaissable comme un affogato.',
+  },
+  {
+    q: 'Qu’est-ce qu’un affogato corretto ?',
+    a: 'Un affogato « corrigé » avec un trait de liqueur ajouté à côté de l’espresso, traditionnellement de la grappa ou de l’amaretto, bien que le Baileys et d’autres liqueurs qui se marient avec le café soient des substituts courants hors d’Italie.',
+  },
+  {
+    q: 'Puis-je préparer un affogato avec du décaféiné ?',
+    a: 'Oui. L’espresso décaféiné noie la glace exactement de la même façon ; la seule différence est la teneur en caféine du dessert fini, pas la méthode ni la proportion.',
+  },
+  {
+    q: 'L’affogato est-il une boisson ou un dessert ?',
+    a: 'Les deux, selon l’endroit où il est servi. Les cafés et restaurants italiens le traitent généralement comme un dessert, servi dans un bol ou un verre avec une cuillère ; certains cafés hors d’Italie le classent plutôt parmi les boissons au café. La préparation ne change pas pour autant.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Boissons au café"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Affogato', path: '/fr/affogato/' }]}
+>
+  <ArticleHero src={heroImage} alt="Une boule de glace dans un verre avec de l’espresso versé dessus" />
+  <p>
+    L’affogato al caffè, le plus souvent abrégé en affogato, est un dessert italien à deux
+    ingrédients : une boule de gelato ou de glace avec de l’espresso chaud versé directement
+    dessus. Le nom signifie « noyé » en italien, décrivant ce qui arrive à la glace quand
+    l’espresso la frappe.
+  </p>
+
+  <h2>La recette classique</h2>
+  <p>
+    Une boule de gelato à la vanille simple ou fior di latte, dans un petit verre ou un petit bol.
+    Une dose d’espresso chaud, versée directement sur la glace juste avant de servir.{' '}
+    Notre <a href={`${ratioHref}?method=espresso`}>calculateur de proportion, réglage espresso</a>
+    calcule la dose et le rendement si vous souhaitez tirer une dose d’une taille précise.{' '}
+    Servir immédiatement : tout l’intérêt réside dans le contraste entre l’espresso chaud
+    et la glace froide qui fond, lequel commence à s’estomper en une ou deux minutes.
+  </p>
+
+  <h2>D’où vient le nom, et ce que l’on sait réellement de son histoire</h2>
+  <p>
+    Le mot lui-même est établi : <a href={S.merriamWebster.url}>{S.merriamWebster.label}</a> date
+    l’entrée du terme dans les dictionnaires anglais à 1992, bien après qu’il se soit déjà
+    répandu dans les cafés italiens. Ce qui n’est pas établi, c’est quand et où le dessert
+    lui-même a été préparé pour la première fois.{' '}
+    <a href={S.sprudge.url}>{S.sprudge.label}</a> et la plupart des autres sources spécialisées dans
+    le café décrivent l’origine exacte de l’affogato comme inconnue, situant généralement
+    sa montée en popularité en Italie quelque part au milieu du XXe siècle, en même temps que
+    l’industrialisation de la production de glace qui a rendu la gelato plus largement
+    disponible dans les cafés. Au-delà de cela, les sources ne s’accordent pas sur une ville,
+    un café ou une décennie précis, et la plupart des auteurs spécialisés en café considèrent
+    l’origine exacte du dessert comme réellement non documentée plutôt que discrètement établie.
+  </p>
+
+  <h2>Des variantes à connaître</h2>
+  <p>
+    L’<strong>affogato corretto</strong> ajoute un trait de liqueur, traditionnellement de la
+    grappa, à côté de l’espresso. Les <strong>variantes de parfum</strong> utilisent une gelato
+    à la noisette, au chocolat ou au café à la place de la vanille, même si cela éloigne la boisson
+    du contraste classique sur lequel elle repose. Un <strong>affogato double</strong> fait
+    simplement passer la proportion à l’échelle supérieure : deux boules, une double dose.
+  </p>
+
+  <p>
+    Un affogato à une seule dose apporte environ la caféine d’une dose d’espresso, un peu
+    moins qu’une tasse complète de café infusé en volume ; notre <a href={caffeineHref}>calculateur
+    de caféine</a> calcule un chiffre précis pour votre propre taille de dose et la marque de gelato
+    si elle contient un arôme café.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.merriamWebster, note: 'l’entrée du mot dans les dictionnaires anglais en 1992, en anglais' },
+      { ...S.sprudge, note: 'l’origine disputée et non documentée du dessert, en anglais' },
+    ]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>

@@ -1,0 +1,128 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/affogato-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/affogato/ (docs/STRATEGY.md -> "Full-site translation", batch 48).
+ * `published={STAGE.affogato}` = 2026-12-14, already before today's 2026-12-16 build date, so the
+ * English source is live. No embedded diagram. `coffee-ratio-calculator` and `caffeine-calculator`
+ * are both already translated and routed through `translationsFor`. "Affogato" is an Italian
+ * loanword kept unchanged across es/de/fr, so the slug is simply /de/affogato/.
+ */
+const title = 'Affogato: was es ist und wie man ihn zubereitet';
+const description =
+  'Eine Kugel Gelato, ertränkt in heißem Espresso: das Verhältnis, die Varianten, und warum der genaue Ursprung des Desserts noch immer umstritten ist.';
+const CHECKED = '2026-12-13';
+const esp = METHOD_BY_ID.espresso;
+
+const S = {
+  merriamWebster: {
+    label: 'Merriam-Webster, „affogato“',
+    url: 'https://www.merriam-webster.com/dictionary/affogato',
+  },
+  sprudge: {
+    label: 'Sprudge, „What Is An Affogato?“',
+    url: 'https://sprudge.com/what-is-an-affogato-177023.html',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const caffeineHref = translationsFor('/caffeine-calculator/').de ?? '/caffeine-calculator/';
+
+const faq = [
+  {
+    q: 'Wie viel Espresso kommt auf einen Affogato?',
+    a: `Ein einzelner Shot (etwa 30-45 ml, ein Verhältnis von 1:${esp.ratio.default} Espresso nach unseren eigenen Zahlen) über einer Kugel Gelato ist die übliche Portion; ein doppelter Shot über zwei Kugeln skaliert dasselbe Verhältnis nur nach oben, statt es zu ändern.`,
+  },
+  {
+    q: 'Muss ein Affogato zwingend Gelato enthalten?',
+    a: 'Traditionell ja, und zwar eine einfache Vanille- oder Fior-di-latte-Basis („Blume der Milch“), da es um einen Geschmack geht, der den Espresso ergänzt statt mit ihm zu konkurrieren. Hochwertiges Vanilleeis funktioniert als Ersatz, wenn kein Gelato verfügbar ist; die Textur ist etwas anders, weil Gelato mit weniger Luft gerührt und weniger kalt serviert wird, aber das Dessert bleibt erkennbar ein Affogato.',
+  },
+  {
+    q: 'Was ist ein Affogato corretto?',
+    a: 'Ein „korrigierter“ Affogato mit einem Schuss Likör zum Espresso dazu, traditionell Grappa oder Amaretto, wobei Baileys und andere kaffeetaugliche Liköre außerhalb Italiens gängige Alternativen sind.',
+  },
+  {
+    q: 'Kann ich einen Affogato mit entkoffeiniertem Kaffee machen?',
+    a: 'Ja. Entkoffeinierter Espresso ertränkt das Gelato genauso; der einzige Unterschied ist der Koffeingehalt des fertigen Desserts, nicht die Methode oder das Verhältnis.',
+  },
+  {
+    q: 'Ist Affogato ein Getränk oder ein Dessert?',
+    a: 'Beides, je nachdem, wo er serviert wird. Italienische Cafés und Restaurants behandeln ihn in der Regel als Dessert, serviert in einer Schale oder einem Glas mit Löffel; manche Cafés außerhalb Italiens listen ihn stattdessen unter den Kaffeegetränken. Die Zubereitung ändert sich dadurch nicht.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Kaffeegetränke"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Affogato', path: '/de/affogato/' }]}
+>
+  <ArticleHero src={heroImage} alt="Eine Kugel Gelato in einem Glas mit darüber gegossenem Espresso" />
+  <p>
+    Affogato al caffè, meist einfach Affogato genannt, ist ein italienisches Dessert aus zwei
+    Zutaten: eine Kugel Gelato oder Eis mit heißem Espresso, der direkt darüber gegossen wird. Der
+    Name bedeutet im Italienischen „ertränkt“ und beschreibt, was mit dem Gelato geschieht, wenn der
+    Espresso darauftrifft.
+  </p>
+
+  <h2>Das klassische Rezept</h2>
+  <p>
+    Eine Kugel einfaches Vanille-Gelato oder Fior di latte, in einem kleinen Glas oder einer kleinen
+    Schale. Ein Shot heißer Espresso, direkt vor dem Servieren über das Gelato gegossen.{' '}
+    Unser <a href={`${ratioHref}?method=espresso`}>Verhältnisrechner mit der Espresso-Einstellung</a>
+    berechnet Dosis und Ausbeute, wenn eine bestimmte Shot-Größe gezogen werden soll.{' '}
+    Sofort servieren: Der ganze Reiz liegt im Kontrast zwischen dem heißen Espresso und dem kalten,
+    schmelzenden Gelato, der schon nach ein, zwei Minuten nachlässt.
+  </p>
+
+  <h2>Woher der Name kommt, und was über seine Geschichte tatsächlich bekannt ist</h2>
+  <p>
+    Beim Wort selbst ist die Sache klar: <a href={S.merriamWebster.url}>{S.merriamWebster.label}</a>
+    datiert den Eintrag des Begriffs in englischsprachige Wörterbücher auf 1992, lange nachdem er
+    sich bereits in italienischen Cafés verbreitet hatte. Nicht geklärt ist, wann und wo das Dessert
+    selbst zuerst zubereitet wurde.{' '}
+    <a href={S.sprudge.url}>{S.sprudge.label}</a> und die meisten anderen Quellen aus dem
+    Kaffeefachhandel beschreiben den genauen Ursprung des Affogato als unbekannt und verorten seinen
+    Aufstieg zur Beliebtheit in Italien allgemein irgendwann in der Mitte des 20. Jahrhunderts,
+    zusammen mit der Industrialisierung der Eisherstellung, die Gelato in Cafés breiter verfügbar
+    machte. Darüber hinaus sind sich die Quellen über keine bestimmte Stadt, kein bestimmtes Café
+    und kein bestimmtes Jahrzehnt einig, und die meisten Kaffeeautoren behandeln den genauen
+    Ursprung des Desserts als tatsächlich undokumentiert statt als still geklärt.
+  </p>
+
+  <h2>Varianten, die man kennen sollte</h2>
+  <p>
+    Der <strong>Affogato corretto</strong> fügt dem Espresso einen Schuss Likör hinzu, traditionell
+    Grappa. <strong>Geschmacksvarianten</strong> verwenden Haselnuss-, Schokoladen- oder
+    Kaffee-Gelato statt Vanille, wobei dies den Kontrast, auf dem das Dessert aufbaut, weiter
+    verwässert. Ein <strong>doppelter Affogato</strong> skaliert das Verhältnis einfach nach oben:
+    zwei Kugeln, ein doppelter Shot.
+  </p>
+
+  <p>
+    Ein Affogato mit einem einzelnen Shot enthält ungefähr so viel Koffein wie ein Espresso-Shot,
+    etwas weniger als eine volle Tasse gebrühten Kaffees nach Volumen; unser <a href={caffeineHref}>Koffeinrechner</a>
+    berechnet eine genaue Zahl für die eigene Shot-Größe und die Gelato-Marke, falls sie ein
+    Kaffeearoma enthält.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.merriamWebster, note: 'der Eintrag des Worts in englischsprachige Wörterbücher 1992, auf Englisch' },
+      { ...S.sprudge, note: 'der umstrittene, undokumentierte Ursprung des Desserts, auf Englisch' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

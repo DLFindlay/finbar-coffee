@@ -1,0 +1,132 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/affogato-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/affogato/ (docs/STRATEGY.md -> "Full-site translation", batch 48).
+ * `published={STAGE.affogato}` = 2026-12-14, which is before today's 2026-12-16 build date, so the
+ * English source is actually live, not future-gated -- the earlier blanket "any published prop
+ * means skip" scoping rule in batches 43-47 was too conservative; the real test is `isLive(path)`
+ * against the page's own `live` STAGE value, not whether the prop is merely present. No embedded
+ * diagram. `coffee-ratio-calculator` and `caffeine-calculator` are both already translated and
+ * routed through `translationsFor` rather than the source's own `isLive()`-gated English fallbacks.
+ * "Affogato" itself is an Italian loanword kept unchanged across es/de/fr, same as "espresso" or
+ * "latte", so the slug is simply /es|de|fr/affogato/ in all three locales.
+ */
+const title = 'Affogato: qué es y cómo prepararlo';
+const description =
+  'Una bola de gelato ahogada en espresso caliente: la proporción, las variaciones, y por qué el origen exacto del postre sigue siendo objeto de debate.';
+const CHECKED = '2026-12-13';
+const esp = METHOD_BY_ID.espresso;
+
+const S = {
+  merriamWebster: {
+    label: 'Merriam-Webster, «affogato»',
+    url: 'https://www.merriam-webster.com/dictionary/affogato',
+  },
+  sprudge: {
+    label: 'Sprudge, «What Is An Affogato?»',
+    url: 'https://sprudge.com/what-is-an-affogato-177023.html',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const caffeineHref = translationsFor('/caffeine-calculator/').es ?? '/caffeine-calculator/';
+
+const faq = [
+  {
+    q: '¿Cuánto espresso lleva un affogato?',
+    a: `Un solo shot (aproximadamente 30-45 ml, una proporción 1:${esp.ratio.default} de espresso según nuestras propias cifras) sobre una bola de gelato es la ración habitual; un doble shot sobre dos bolas escala la misma proporción en lugar de cambiarla.`,
+  },
+  {
+    q: '¿El affogato tiene que llevar gelato específicamente?',
+    a: 'Tradicionalmente sí, y en concreto una base de vainilla simple o fior di latte («flor de leche»), ya que la idea es un sabor que complemente el espresso en lugar de competir con él. Un helado de vainilla de buena calidad sirve como sustituto si no hay gelato disponible; la textura es algo distinta, porque el gelato se bate con menos aire y se sirve menos frío, pero el postre sigue siendo reconociblemente un affogato.',
+  },
+  {
+    q: '¿Qué es un affogato corretto?',
+    a: 'Un affogato «corregido» con un chorrito de licor añadido junto al espresso, tradicionalmente grappa o amaretto, aunque Baileys y otros licores afines al café son sustitutos habituales fuera de Italia.',
+  },
+  {
+    q: '¿Puedo preparar un affogato con descafeinado?',
+    a: 'Sí. El espresso descafeinado ahoga el gelato exactamente igual; la única diferencia es el contenido de cafeína del postre terminado, no el método ni la proporción.',
+  },
+  {
+    q: '¿El affogato es una bebida o un postre?',
+    a: 'Ambas cosas, según dónde se sirva. Los cafés y restaurantes italianos lo tratan generalmente como postre, servido en un bol o copa con cuchara; algunos cafés fuera de Italia lo incluyen entre las bebidas de café. La preparación no cambia en ningún caso.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Bebidas de café"
+  author="finbar"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Affogato', path: '/es/affogato/' }]}
+>
+  <ArticleHero src={heroImage} alt="Una bola de gelato en una copa con espresso vertido encima" />
+  <p>
+    El affogato al caffè, normalmente abreviado a affogato, es un postre italiano de dos
+    ingredientes: una bola de gelato o helado con espresso caliente vertido directamente encima. El
+    nombre significa «ahogado» en italiano, describiendo lo que le ocurre al gelato cuando le cae el
+    espresso.
+  </p>
+
+  <h2>La receta clásica</h2>
+  <p>
+    Una bola de gelato de vainilla simple o fior di latte, en una copa o bol pequeño. Un shot de
+    espresso caliente, vertido directamente sobre el gelato justo antes de servir.{' '}
+    Nuestra <a href={`${ratioHref}?method=espresso`}>calculadora de proporción en su ajuste para
+    espresso</a> calcula la dosis y el rendimiento si quieres extraer un tamaño de shot concreto.{' '}
+    Sirve de inmediato: el objetivo es el contraste entre el espresso caliente y el gelato frío que
+    se va derritiendo, lo que empieza a desvanecerse en un minuto o dos.
+  </p>
+
+  <h2>De dónde viene el nombre, y qué se sabe realmente sobre su historia</h2>
+  <p>
+    La palabra en sí está resuelta: <a href={S.merriamWebster.url}>{S.merriamWebster.label}</a> data
+    la entrada del término en los diccionarios de inglés en 1992, bastante después de que ya se
+    hubiera extendido por los cafés italianos. Lo que no está resuelto es cuándo y dónde se preparó
+    por primera vez el postre.{' '}
+    <a href={S.sprudge.url}>{S.sprudge.label}</a> y la mayoría de las demás fuentes del sector
+    cafetero describen el origen exacto del affogato como desconocido, situando en general su
+    aumento de popularidad en Italia en algún momento de mediados del siglo XX, junto con la
+    industrialización de la producción de helado que hizo que el gelato estuviera más disponible en
+    los cafés. Más allá de eso, las fuentes no coinciden en una ciudad, un café o una década
+    concretos, y la mayoría de los escritores especializados en café tratan el origen exacto del
+    postre como genuinamente sin documentar, no como algo resuelto en silencio.
+  </p>
+
+  <h2>Variaciones que conviene conocer</h2>
+  <p>
+    El <strong>affogato corretto</strong> añade un chorrito de licor, tradicionalmente grappa, junto
+    al espresso. Los <strong>cambios de sabor</strong> usan gelato de avellana, chocolate o café en
+    lugar de vainilla, aunque esto aleja el postre del contraste clásico sobre el que está
+    construido. Un <strong>affogato doble</strong> simplemente escala la proporción: dos bolas, un
+    shot doble.
+  </p>
+
+  <p>
+    Un affogato de un solo shot aporta aproximadamente la cafeína de un shot de espresso, algo menos
+    que una taza completa de café preparado por volumen; nuestra <a href={caffeineHref}>calculadora
+    de cafeína</a> calcula una cifra exacta para tu propio tamaño de shot y la marca de gelato si
+    incluye algún saborizante de café.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.merriamWebster, note: 'la entrada de la palabra en los diccionarios de inglés en 1992, en inglés' },
+      { ...S.sprudge, note: 'el origen disputado y sin documentar del postre, en inglés' },
+    ]}
+    checked={CHECKED}
+    locale="es"
+  />
+</Article>

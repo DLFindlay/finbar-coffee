@@ -285,6 +285,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/mokakanne-mahlgrad-temperatur-und-anpressen/',
     fr: '/fr/mouture-temperature-et-tassage-cafetiere-italienne/',
   },
+  '/guides/affogato/': {
+    es: '/es/affogato/',
+    de: '/de/affogato/',
+    fr: '/fr/affogato/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
