@@ -6104,3 +6104,55 @@ prop, not `STAGE`-gated) via `grep -n "<Article"` before translating, per the ba
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 37: is-coffee-a-fruit translated, no cross-link backfill needed (commit 89a07b1)
+
+**First batch from the evergreen "Coffee curiosities"/glossary cluster.** Checked
+`/guides/what-is-espresso/` first as a candidate, but it embeds a hand-coded `EspressoDiagram.astro`
+SVG with hard-coded English text labels and no `locale` prop support — translating it properly
+would mean adding locale support to that diagram component first, a larger task than this batch's
+scope, so it was set aside for a future batch (noted below). Picked `/guides/is-coffee-a-fruit/`
+instead: no `published` prop (confirmed live, evergreen), no diagram, and both components it uses
+(`Sources.astro`, `Faq.astro`) already support `locale`/translated headings from prior batches.
+
+**Translation of `/guides/is-coffee-a-fruit/` into es/de/fr.** Registered
+`/es/es-el-cafe-una-fruta/`, `/de/ist-kaffee-eine-frucht/`, `/fr/le-cafe-est-il-un-fruit/` in
+`i18n.ts`. `coffee-ratio-calculator` (already translated) is routed through `translationsFor` with
+no fallback. The page's two sources, Encyclopaedia Britannica and the Specialty Coffee
+Association's own botany guide, are reputable general references rather than English-only tools,
+so (unlike batches 34-36's DOI/BBC/ToolifyHub/SCA-pressure links) their anchor text is translated
+without an appended "(in English)"-style label — no claim is made about which language the linked
+page itself is in.
+
+**No cross-link backfill needed** — `grep -rl "is-coffee-a-fruit" src/pages/es src/pages/de
+src/pages/fr` matched only the new translation files' own doc comments.
+
+Full check suite green: `npx astro check` → 316 files, 0 errors (up from 313); `npm run build` →
+529 pages (up from 526); `npm run check-links` → 34172 internal links across 530 pages all resolve;
+`npm run check-copy` → 526 pages pass; `npm run check-mobile` → 528 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean (one hit, but it's inside a doc comment, not prose). `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`ff724ee`) before commit (`89a07b1`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`ff724ee..89a07b1`).
+
+**Running total:** 37 of 97 remaining hand-authored English pages translated (adds
+`is-coffee-a-fruit`). 22 of 67 guides under `/guides/` now translated. `/grinders/` remains the
+large remaining target, still gated behind Phase 2. `best-water-for-coffee` and
+`coffee-drinks-glossary` remain excluded until their `STAGE` dates pass.
+
+**Diagram-locale gap, flagged for a future batch:** `what-is-espresso` (and likely other glossary
+pages using `EspressoDiagram.astro`, `GrindSpectrum.astro`, `CuppingDiagram.astro` or similar
+hand-coded SVG diagrams) cannot be fully translated until those diagram components take a `locale`
+prop the way `DiagramFigure.astro`'s wrapper, `Article.astro`, `Faq.astro` and `Sources.astro`
+already do. A future batch should add `locale` support to each hand-coded diagram component (string
+tables keyed by `Locale`, same pattern as `DIAGRAM_FIGURE_STRINGS`/`SOURCES_STRINGS` in
+`i18n-strings.ts`) before attempting to translate any page that embeds one. Remaining untranslated
+glossary-cluster pages worth checking next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `moka-pot-sizes`, `moka-pots-compared`,
+`moka-pot-gaskets`, `how-a-moka-pot-works`, `coffee-bean-and-roast-terms`,
+`coffee-equipment-terms`, `glossary`, `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `whole-bean-to-ground-coffee-ratio`,
+`why-finland-drinks-the-most-coffee`.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
