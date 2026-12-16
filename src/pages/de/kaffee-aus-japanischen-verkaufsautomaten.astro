@@ -1,0 +1,130 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/japanese-vending-machine-coffee-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/japanese-vending-machine-coffee/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 45). No `published` prop on the English source and no embedded diagram,
+ * confirmed clear in batch 43's scoping pass. The one direct quote in the source ("easily enjoyed
+ * anywhere") is paraphrased into German rather than kept as a literal English quotation, per the
+ * batch-34/41/44 convention. Both `coffee-ratio-calculator` and `grind-size-chart` are already
+ * translated and routed through `translationsFor`.
+ */
+const title = 'Warum es in Japan heißen und kalten Kaffee aus Verkaufsautomaten gibt';
+const description =
+  'UCC Ueshima Coffee brachte 1969 den weltweit ersten Dosenkaffee auf den Markt, um das Problem eines kaffeeliebenden Firmengründers zu lösen. Über 50 Jahre später wurden mehr als 15 Milliarden Dosen verkauft.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  ucc: {
+    label: 'UCC Ueshima Coffee Co., „History / Company information“',
+    url: 'https://www.ucc.co.jp/eng/company/history/',
+  },
+  nippon: {
+    label: 'Nippon.com, „Canned Coffee“',
+    url: 'https://www.nippon.com/en/articles/-/19504',
+  },
+  pdg: {
+    label: 'Perfect Daily Grind, „Where Did Canned Coffee Come From?“',
+    url: 'https://perfectdailygrind.com/2023/02/where-did-canned-coffee-come-from/',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const grindHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: 'Wer hat Dosenkaffee erfunden?',
+    a: 'UCC Ueshima Coffee, ein Kaffeeunternehmen mit Sitz in Kobe. Firmengründer Tadao Ueshima entwickelte und brachte im April 1969 UCC Coffee with Milk auf den Markt, den ersten in Serie produzierten Dosenkaffee, laut der eigenen Firmengeschichte des Unternehmens.',
+  },
+  {
+    q: 'Warum stellte UCC Dosenkaffee her?',
+    a: 'Der Nippon.com-Beitrag über Dosenkaffee führt die Idee auf Ueshimas Wunsch zurück, Kaffee trinken zu können, egal wo, ohne Tasse oder Café: dasselbe Bequemlichkeitsproblem, das Verkaufsautomaten später in großem Maßstab lösten.',
+  },
+  {
+    q: 'Können japanische Verkaufsautomaten sowohl heißen als auch kalten Kaffee ausgeben?',
+    a: 'Ja. In Japan sind Verkaufsautomaten, die Dosengetränke sowohl erwärmt als auch gekühlt ausgeben können, verbreitet, was mit erklärt, warum sich Dosenkaffee dort ganzjährig verkauft und nicht nur als Sommergetränk.',
+  },
+  {
+    q: 'Wie erfolgreich war Dosenkaffee in Japan?',
+    a: 'Allein UCC Coffee with Milk hat seit der Markteinführung 1969 mehr als 15 Milliarden Dosen verkauft, laut einem Guinness-Weltrekord-Titel, über den das Fachmedium Perfect Daily Grind berichtet.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Kaffee-Kuriositäten"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kaffee aus japanischen Verkaufsautomaten', path: '/de/kaffee-aus-japanischen-verkaufsautomaten/' }]}
+>
+  <ArticleHero src={heroImage} alt="Eine Reihe japanischer Verkaufsautomaten, die heiße und kalte Dosengetränke verkaufen" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> UCC Ueshima Coffee, ein Kaffeeunternehmen aus Kobe, brachte im
+      April 1969 mit UCC Coffee with Milk den weltweit ersten Dosenkaffee auf den Markt. Verkauft
+      wurde er über Japans Netz von Verkaufsautomaten, das anders als in den meisten anderen
+      Ländern darauf ausgelegt ist, Getränke aus derselben Maschine heiß oder kalt auszugeben, und
+      genau diese Kombination machte Dosenkaffee zu einer landesweiten, ganzjährigen Gewohnheit
+      statt zu einer reinen Sommer-Neuheit.
+    </p>
+  </div>
+
+  <h2>Das Problem eines kaffeeliebenden Firmengründers</h2>
+  <p>
+    Laut der <a href={S.ucc.url}>eigenen Firmengeschichte von UCC Ueshima Coffee</a> begann das
+    Unternehmen 1933 als Kobe-Laden, der Waren wie Butter und Marmelade importierte, geführt von
+    Tadao Ueshima, der sich später der Kaffeeröstung und dem Großhandel zuwandte. Ende der 1960er
+    Jahre wünschte er sich eine Möglichkeit, Kaffee abseits von Tasse oder Café zu trinken, und der
+    <a href={S.nippon.url}>Nippon.com-Beitrag über Dosenkaffee</a> beschreibt das Ergebnis genau so:
+    ein Kaffee, der sich problemlos überall genießen lässt. UCC brachte im April 1969 UCC Coffee
+    with Milk auf den Markt, den ersten kommerziell in Serie produzierten Dosenkaffee.
+  </p>
+
+  <h2>Heiß <em>und</em> kalt, aus derselben Maschine</h2>
+  <p>
+    Dosengetränke und Verkaufsautomaten gab es bereits getrennt voneinander, doch Japan entwickelte
+    Automaten, die Dosen sowohl erwärmt als auch gekühlt lagern und ausgeben können, oft aus
+    derselben Einheit, je nach Jahreszeit umgeschaltet. Das zählt bei einem Getränk wie Kaffee, das
+    in den meisten Märkten entweder als heiße Café-Bestellung oder als kalte Flasche gilt: In Japan
+    wechselte Dosenkaffee zwischen beidem, ohne dass sich das Produkt selbst änderte, was ihn zu
+    einem ganzjährigen statt nur sommerlichen Kauf machte.
+  </p>
+
+  <h2>Wie groß wurde das Geschäft?</h2>
+  <p>
+    Laut dem <a href={S.pdg.url}>Kaffee-Fachmedium Perfect Daily Grind</a> zeichnete Guinness World
+    Records UCC Coffee with Milk 2018 als längste ununterbrochen verkaufte Marke für trinkfertigen
+    Dosenkaffee aus, mit mehr als 15 Milliarden verkauften Dosen seit der Markteinführung 1969.
+    Weitere japanische Marken folgten und erweiterten die Kategorie (Pokka, Boss, Georgia und
+    andere sind heute vertraute Namen in den Automatenreihen des ganzen Landes), doch die Dose von
+    UCC aus dem Jahr 1969 ist diejenige, auf die sowohl die eigene Firmengeschichte des Unternehmens
+    als auch externe Berichterstattung als Ausgangspunkt verweisen.
+  </p>
+
+  <p>
+    Nichts davon ändert, wie man zu Hause tatsächlich eine Tasse zubereitet: Dafür sind unser
+    <a href={ratioHref}>Kaffee-Wasser-Verhältnis-Rechner</a> und die <a href={grindHref}>Mahlgrad-Tabelle</a>
+    die praktischen Ausgangspunkte.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.ucc, note: 'Firmengründung, Tadao Ueshima, die Markteinführung von UCC Coffee with Milk 1969, auf Englisch' },
+      { ...S.nippon, note: 'die Motivation hinter Dosenkaffee und Dosenkaffee heiß oder kalt verkauft, auf Englisch' },
+      { ...S.pdg, note: 'die mehr als 15 Milliarden verkauften Dosen und der Guinness-Weltrekord-Titel von 2018, auf Englisch' },
+    ]}
+  />
+</Article>

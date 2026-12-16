@@ -1,0 +1,131 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/japanese-vending-machine-coffee-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/japanese-vending-machine-coffee/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 45). No `published` prop on the English source and no embedded diagram,
+ * confirmed clear in batch 43's scoping pass. The one direct quote in the source ("easily enjoyed
+ * anywhere") is paraphrased into Spanish rather than kept as a literal English quotation, per the
+ * batch-34/41/44 convention. Both `coffee-ratio-calculator` and `grind-size-chart` are already
+ * translated and routed through `translationsFor`.
+ */
+const title = 'Por qué Japón tiene café caliente y frío en máquinas expendedoras';
+const description =
+  'UCC Ueshima Coffee lanzó el primer café enlatado del mundo en 1969, para resolver el problema de un fundador amante del café. Más de 50 años después, ha vendido más de 15.000 millones de latas.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  ucc: {
+    label: 'UCC Ueshima Coffee Co., «History / Company information»',
+    url: 'https://www.ucc.co.jp/eng/company/history/',
+  },
+  nippon: {
+    label: 'Nippon.com, «Canned Coffee»',
+    url: 'https://www.nippon.com/en/articles/-/19504',
+  },
+  pdg: {
+    label: 'Perfect Daily Grind, «Where Did Canned Coffee Come From?»',
+    url: 'https://perfectdailygrind.com/2023/02/where-did-canned-coffee-come-from/',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const grindHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: '¿Quién inventó el café enlatado?',
+    a: 'UCC Ueshima Coffee, una empresa cafetera con sede en Kobe. Su fundador, Tadao Ueshima, desarrolló y lanzó UCC Coffee with Milk en abril de 1969, el primer café enlatado producido en masa, según la propia página de historia de la empresa.',
+  },
+  {
+    q: '¿Por qué fabricó UCC café enlatado?',
+    a: 'El reportaje de Nippon.com sobre el café enlatado atribuye la idea al deseo de Ueshima de tener café que pudiera beber en cualquier lugar, sin taza ni cafetería: el mismo problema de conveniencia que después resolvieron a gran escala las máquinas expendedoras.',
+  },
+  {
+    q: '¿Pueden las máquinas expendedoras japonesas servir café caliente y frío?',
+    a: 'Sí. Las máquinas expendedoras preparadas para dispensar bebidas enlatadas calientes o frías son habituales en Japón, lo que explica en parte por qué el café enlatado se vende todo el año allí y no solo como bebida de verano.',
+  },
+  {
+    q: '¿Cuánto éxito ha tenido el café enlatado en Japón?',
+    a: 'Solo UCC Coffee with Milk ha vendido más de 15.000 millones de latas desde su lanzamiento en 1969, según un título Guinness World Records recogido por el medio del sector Perfect Daily Grind.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Curiosidades del café"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Café en máquinas expendedoras japonesas', path: '/es/cafe-en-maquinas-expendedoras-japonesas/' }]}
+>
+  <ArticleHero src={heroImage} alt="Una fila de máquinas expendedoras japonesas que venden bebidas enlatadas calientes y frías" />
+  <div class="summary">
+    <p>
+      <strong>Resumen:</strong> UCC Ueshima Coffee, una empresa cafetera de Kobe, lanzó el primer
+      café enlatado del mundo (UCC Coffee with Milk) en abril de 1969. Se vendió a través de la red
+      de máquinas expendedoras de Japón, que, a diferencia de la mayoría de los demás países, está
+      preparada para dispensar bebidas calientes o frías desde la misma máquina, y esa combinación
+      es la razón por la que el café enlatado se convirtió en un hábito nacional de todo el año en
+      lugar de una novedad veraniega.
+    </p>
+  </div>
+
+  <h2>El problema de un fundador amante del café</h2>
+  <p>
+    Según la <a href={S.ucc.url}>propia historia corporativa de UCC Ueshima Coffee</a>, la empresa
+    comenzó en 1933 como una tienda de Kobe que importaba productos como mantequilla y mermelada,
+    dirigida por Tadao Ueshima, quien más tarde se pasó al tostado y la distribución mayorista de
+    café. A finales de los años 60 quería una forma de beber café fuera de una taza o una cafetería,
+    y el <a href={S.nippon.url}>reportaje de Nippon.com sobre el café enlatado</a> presenta el
+    resultado exactamente así: un café que se pudiera disfrutar con facilidad en cualquier lugar.
+    UCC lanzó UCC Coffee with Milk en abril de 1969, el primer café enlatado producido
+    comercialmente en masa.
+  </p>
+
+  <h2>Caliente <em>y</em> frío, desde la misma máquina</h2>
+  <p>
+    Las bebidas enlatadas y las máquinas expendedoras ya existían por separado, pero Japón
+    desarrolló máquinas capaces de conservar y dispensar latas tanto calientes como frías, a menudo
+    desde la misma unidad, cambiando según la estación. Eso importa para una bebida como el café,
+    que la mayoría de los mercados tratan como un pedido caliente de cafetería o una botella fría:
+    en Japón, el café enlatado se movió entre ambas opciones sin que el producto en sí cambiara, lo
+    que ayudó a convertirlo en una compra de todo el año y no solo de verano.
+  </p>
+
+  <h2>¿Cuán grande llegó a ser?</h2>
+  <p>
+    Según el <a href={S.pdg.url}>medio del sector cafetero Perfect Daily Grind</a>, Guinness World
+    Records reconoció a UCC Coffee with Milk como la marca de café enlatado listo para beber más
+    longeva en 2018, con más de 15.000 millones de latas vendidas desde aquel lanzamiento de 1969.
+    Otras marcas japonesas siguieron y ampliaron la categoría (Pokka, Boss, Georgia y otras son hoy
+    nombres habituales en las filas de máquinas expendedoras de todo el país), pero la lata de UCC
+    de 1969 es la que tanto la propia historia de la empresa como la cobertura externa señalan como
+    el punto de partida.
+  </p>
+
+  <p>
+    Nada de esto cambia cómo preparar en realidad una taza en casa: para eso, nuestra
+    <a href={ratioHref}>calculadora de ratio de café</a> y la <a href={grindHref}>tabla de tamaño de
+    molienda</a> son los puntos de partida prácticos.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.ucc, note: 'la fundación de la empresa, Tadao Ueshima, el lanzamiento de UCC Coffee with Milk en 1969, en inglés' },
+      { ...S.nippon, note: 'la motivación detrás del café enlatado y el café enlatado vendido caliente o frío, en inglés' },
+      { ...S.pdg, note: 'las más de 15.000 millones de latas vendidas y el título Guinness World Records de 2018, en inglés' },
+    ]}
+  />
+</Article>

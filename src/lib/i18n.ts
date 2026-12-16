@@ -270,6 +270,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/warum-finnland-am-meisten-kaffee-trinkt/',
     fr: '/fr/pourquoi-la-finlande-boit-le-plus-de-cafe/',
   },
+  '/guides/japanese-vending-machine-coffee/': {
+    es: '/es/cafe-en-maquinas-expendedoras-japonesas/',
+    de: '/de/kaffee-aus-japanischen-verkaufsautomaten/',
+    fr: '/fr/cafe-dans-les-distributeurs-automatiques-japonais/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

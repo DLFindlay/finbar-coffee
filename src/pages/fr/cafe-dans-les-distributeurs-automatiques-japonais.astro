@@ -1,0 +1,133 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/japanese-vending-machine-coffee-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/japanese-vending-machine-coffee/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 45). No `published` prop on the English source and no embedded diagram,
+ * confirmed clear in batch 43's scoping pass. The one direct quote in the source ("easily enjoyed
+ * anywhere") is paraphrased into French rather than kept as a literal English quotation, per the
+ * batch-34/41/44 convention. Both `coffee-ratio-calculator` and `grind-size-chart` are already
+ * translated and routed through `translationsFor`.
+ */
+const title = 'Pourquoi le Japon propose du café chaud et froid dans des distributeurs automatiques';
+const description =
+  'UCC Ueshima Coffee a lancé le premier café en canette au monde en 1969, pour résoudre le problème d’un fondateur amateur de café. Plus de 50 ans après, plus de 15 milliards de canettes ont été vendues.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  ucc: {
+    label: 'UCC Ueshima Coffee Co., « History / Company information »',
+    url: 'https://www.ucc.co.jp/eng/company/history/',
+  },
+  nippon: {
+    label: 'Nippon.com, « Canned Coffee »',
+    url: 'https://www.nippon.com/en/articles/-/19504',
+  },
+  pdg: {
+    label: 'Perfect Daily Grind, « Where Did Canned Coffee Come From? »',
+    url: 'https://perfectdailygrind.com/2023/02/where-did-canned-coffee-come-from/',
+  },
+};
+
+const ratioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const grindHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: 'Qui a inventé le café en canette ?',
+    a: 'UCC Ueshima Coffee, une entreprise de café basée à Kobe. Son fondateur, Tadao Ueshima, a mis au point et lancé UCC Coffee with Milk en avril 1969, le premier café en canette produit en masse, selon la page d’histoire de l’entreprise elle-même.',
+  },
+  {
+    q: 'Pourquoi UCC a-t-elle fabriqué du café en canette ?',
+    a: 'Le reportage de Nippon.com sur le café en canette attribue l’idée au souhait d’Ueshima de pouvoir boire du café n’importe où, sans tasse ni café : le même problème de commodité que les distributeurs automatiques ont ensuite résolu à grande échelle.',
+  },
+  {
+    q: 'Les distributeurs automatiques japonais peuvent-ils servir du café chaud et froid ?',
+    a: 'Oui. Les distributeurs automatiques conçus pour distribuer des boissons en canette chaudes ou froides sont courants au Japon, ce qui explique en partie pourquoi le café en canette s’y vend toute l’année et non seulement comme boisson estivale.',
+  },
+  {
+    q: 'Quel succès le café en canette a-t-il connu au Japon ?',
+    a: 'UCC Coffee with Milk a, à elle seule, vendu plus de 15 milliards de canettes depuis son lancement en 1969, selon un titre du Guinness World Records rapporté par le média spécialisé Perfect Daily Grind.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Curiosités du café"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Café dans les distributeurs automatiques japonais', path: '/fr/cafe-dans-les-distributeurs-automatiques-japonais/' }]}
+>
+  <ArticleHero src={heroImage} alt="Une rangée de distributeurs automatiques japonais vendant des boissons en canette chaudes et froides" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> UCC Ueshima Coffee, une entreprise de café de Kobe, a lancé en
+      avril 1969 le premier café en canette au monde (UCC Coffee with Milk). Il s’est vendu via
+      le réseau de distributeurs automatiques du Japon qui, contrairement à la plupart des autres
+      pays, est conçu pour distribuer des boissons chaudes ou froides depuis la même machine, et
+      c’est cette combinaison qui a fait du café en canette une habitude nationale et annuelle
+      plutôt qu’une nouveauté estivale.
+    </p>
+  </div>
+
+  <h2>Le problème d’un fondateur amateur de café</h2>
+  <p>
+    Selon <a href={S.ucc.url}>l’histoire d’entreprise d’UCC Ueshima Coffee</a>
+    elle-même, la société a débuté en 1933 comme une boutique de Kobe important des produits comme
+    le beurre et la confiture, dirigée par Tadao Ueshima, qui s’est ensuite tourné vers la
+    torréfaction et la distribution en gros de café. À la fin des années 1960, il souhaitait
+    pouvoir boire du café en dehors d’une tasse ou d’un café, et le <a href={S.nippon.url}>reportage
+    de Nippon.com sur le café en canette</a> présente le résultat exactement en ces termes : un
+    café qui se savoure facilement n’importe où. UCC a lancé UCC Coffee with Milk en avril
+    1969, le premier café en canette produit commercialement en masse.
+  </p>
+
+  <h2>Chaud <em>et</em> froid, depuis la même machine</h2>
+  <p>
+    Les boissons en canette et les distributeurs automatiques existaient déjà séparément, mais le
+    Japon a mis au point des machines capables de conserver et de distribuer des canettes aussi
+    bien chauffées que réfrigérées, souvent depuis la même unité, en changeant selon la saison.
+    Cela compte pour une boisson comme le café, que la plupart des marchés traitent soit comme une
+    commande chaude de café, soit comme une bouteille froide : au Japon, le café en canette est
+    passé de l’un à l’autre sans que le produit lui-même change, ce qui en a fait un achat
+    de toute l’année plutôt que seulement estival.
+  </p>
+
+  <h2>Quelle ampleur cela a-t-il pris ?</h2>
+  <p>
+    Selon le <a href={S.pdg.url}>média spécialisé dans le café Perfect Daily Grind</a>, le Guinness
+    World Records a reconnu en 2018 UCC Coffee with Milk comme la marque de café en canette prête à
+    boire vendue sans interruption depuis le plus longtemps, avec plus de 15 milliards de canettes
+    vendues depuis ce lancement de 1969. D’autres marques japonaises ont suivi et élargi la
+    catégorie (Pokka, Boss, Georgia et d’autres sont aujourd’hui des noms familiers dans
+    les rangées de distributeurs à travers tout le pays), mais c’est la canette d’UCC de
+    1969 que l’histoire de l’entreprise elle-même et la couverture extérieure désignent
+    toutes deux comme le point de départ.
+  </p>
+
+  <p>
+    Rien de tout cela ne change la façon de préparer réellement une tasse chez soi : pour cela,
+    notre <a href={ratioHref}>calculateur de ratio café</a> et notre <a href={grindHref}>tableau de
+    taille de mouture</a> sont les points de départ pratiques.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.ucc, note: 'la fondation de l’entreprise, Tadao Ueshima, le lancement d’UCC Coffee with Milk en 1969, en anglais' },
+      { ...S.nippon, note: 'la motivation derrière le café en canette et le café en canette vendu chaud ou froid, en anglais' },
+      { ...S.pdg, note: 'les plus de 15 milliards de canettes vendues et le titre du Guinness World Records de 2018, en anglais' },
+    ]}
+  />
+</Article>
