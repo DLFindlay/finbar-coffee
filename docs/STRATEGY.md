@@ -6156,3 +6156,56 @@ embedded diagram, per the batch-32/37 lessons: `moka-pot-sizes`, `moka-pots-comp
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 38: moka-pot-sizes translated into es/de/fr
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Next evergreen glossary-cluster candidate from the batch-37 list, checked for both prerequisites
+first: `moka-pot-sizes.astro` has no `published` prop (evergreen, live) and embeds no hand-coded
+diagram component, so it cleared both the live/evergreen check (batch-32 lesson) and the
+diagram-locale gap check (batch-37 lesson). Registered
+`/es/tamanos-de-la-cafetera-moka/`, `/de/mokakanne-groessen/`, `/fr/tailles-de-cafetiere-italienne/`
+in `i18n.ts`.
+
+This page is the first batch so far with a genuine mix of cross-link handling in one file: it links
+to six other pages. `coffee-ratio-calculator` and `moka-pot-ratio-calculator` (both already
+translated) are routed through `translationsFor`; `coffee-ratio-calculator`'s link additionally
+carries a `?method=moka-pot` query string, preserved by appending it to the resolved href rather
+than losing it in the translation. The three still-untranslated targets
+(`moka-pots-compared`, the `james-hoffmann-moka-pot` recipe, `moka-pot-gaskets`) keep their
+`isLive()` gates and plain English hrefs, with translated fallback labels. A sixth link, to
+`how-a-moka-pot-works`, is unconditional in the English source (no `isLive()` gate at all, confirmed
+evergreen/live with no `published` prop) and was kept the same way: plain English href, translated
+label. The two data tables (Bialetti Moka Express sizes, Alessi sizes) got translated headers,
+captions and `aria-label`s on their `table-scroll` wrappers, with the numeric data itself (imported
+from `moka-sizes.ts` for Bialetti, copied inline for Alessi, same as the English source) left
+untouched — no translation needed for numbers. The `flOz`/`perCup` helper functions were reused
+verbatim in all three translations since they're pure numeric logic with no user-facing strings.
+
+**No cross-link backfill needed** — `grep -rl "moka-pot-sizes" src/pages/es src/pages/de
+src/pages/fr` matched only the three new translation files' own doc comments.
+
+Full check suite green: `npx astro check` → 319 files, 0 errors (up from 316); `npm run build` →
+532 pages (up from 529); `npm run check-links` → 34299 internal links across 533 pages all resolve;
+`npm run check-copy` → 529 pages pass; `npm run check-mobile` → 531 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across all
+three new translation files → clean, zero hits. `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`b05c54f`) before commit (`0008f17`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`b05c54f..0008f17`).
+
+**Running total:** 38 of 97 remaining hand-authored English pages translated (adds
+`moka-pot-sizes`). 23 of 67 guides under `/guides/` now translated. `/grinders/` remains the large
+remaining target, still gated behind Phase 2. `best-water-for-coffee`, `coffee-drinks-glossary` and
+`brewing-by-roast-level` remain excluded until their respective `STAGE` dates pass.
+
+Remaining untranslated glossary-cluster candidates to check next, each individually for a
+`published` prop and any embedded diagram, per the batch-32/37 lessons: `moka-pots-compared`,
+`moka-pot-gaskets`, `coffee-bean-and-roast-terms`, `coffee-equipment-terms`, `glossary`,
+`lesser-known-coffee-drinks`, `japanese-vending-machine-coffee`,
+`whole-bean-to-ground-coffee-ratio`, `why-finland-drinks-the-most-coffee`. The diagram-locale gap
+flagged in batch 37 (`EspressoDiagram.astro` and similar hand-coded SVG components needing a
+`locale` prop before `what-is-espresso` and friends can be translated) remains open for a future
+batch.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
