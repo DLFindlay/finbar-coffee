@@ -1869,3 +1869,54 @@ export const REGION_SWITCH_STRINGS: Record<Locale, RegionSwitchStrings> = {
   de: { storeLinksAreFor: 'Shop-Links gelten für', switchTo: 'Wechseln zu' },
   fr: { storeLinksAreFor: 'Les liens boutique concernent', switchTo: 'Passer à' },
 };
+
+export interface GrinderZeroDiagramStrings {
+  svgDesc: string;
+  kissingPointLabel: string;
+  kissingPointSub: string;
+  backOff: string;
+  backOffSub: string;
+  workingRange: string;
+  workingRangeSub: string;
+  finer: string;
+  coarser: string;
+}
+
+export const GRINDER_ZERO_DIAGRAM_STRINGS: Record<Locale, GrinderZeroDiagramStrings> = {
+  es: {
+    svgDesc:
+      'Diagrama de la puesta a cero de un molinillo sin topes: gira hasta el punto de contacto donde las muelas se tocan, márcalo como cero, luego retrocede a un rango de trabajo',
+    kissingPointLabel: 'Punto de contacto',
+    kissingPointSub: '(las muelas se tocan) = 0',
+    backOff: 'Retroceder',
+    backOffSub: '~1 vuelta completa',
+    workingRange: 'Rango de trabajo',
+    workingRangeSub: 'fino ↔ grueso',
+    finer: 'Más fino',
+    coarser: 'Más grueso',
+  },
+  de: {
+    svgDesc:
+      'Diagramm zum Nullen eines stufenlosen Mahlwerks: bis zum Berührungspunkt drehen, an dem sich die Mahlscheiben berühren, als Null markieren, dann in den Arbeitsbereich zurückdrehen',
+    kissingPointLabel: 'Berührungspunkt',
+    kissingPointSub: '(Mahlscheiben berühren sich) = 0',
+    backOff: 'Zurückdrehen',
+    backOffSub: '~1 volle Umdrehung',
+    workingRange: 'Arbeitsbereich',
+    workingRangeSub: 'fein ↔ grob',
+    finer: 'Feiner',
+    coarser: 'Gröber',
+  },
+  fr: {
+    svgDesc:
+      "Diagramme de mise à zéro d'un moulin sans butée : tourner jusqu'au point de contact où les meules se touchent, le marquer comme zéro, puis reculer vers une plage de travail",
+    kissingPointLabel: 'Point de contact',
+    kissingPointSub: '(les meules se touchent) = 0',
+    backOff: 'Reculer',
+    backOffSub: '~1 tour complet',
+    workingRange: 'Plage de travail',
+    workingRangeSub: 'fin ↔ grossier',
+    finer: 'Plus fin',
+    coarser: 'Plus grossier',
+  },
+};

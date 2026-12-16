@@ -1,0 +1,157 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import GrinderZeroDiagram from '../../components/GrinderZeroDiagram.astro';
+import heroImage from '../../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { grinders } from '../../lib/grinders';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/how-to-zero-a-grinder-dial/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 56). `live: STAGE.zeroGrinderDial` = 2026-12-11, already live.
+ * GrinderZeroDiagram.astro now carries `locale?: Locale` support (new GRINDER_ZERO_DIAGRAM_STRINGS
+ * in lib/i18n-strings.ts). All five internal cross-links routed through `translationsFor`.
+ */
+const title = "Comment mettre à zéro un moulin sans butée sur le cadran";
+const description =
+  "Les moulins sans paliers et à cadran numéroté n'ont pas de point de départ fixe. Trouvez le « point de contact » où les meules se touchent, marquez-le comme zéro, et travaillez à partir de là.";
+
+const steppedCount = grinders.filter((g) => g.adjustment_type === 'stepped-clicks').length;
+const steplessCount = grinders.filter((g) => g.adjustment_type === 'stepless' || g.adjustment_type === 'numbered-dial').length;
+
+const grindSizeChartHref = translationsFor('/grind-size-chart/').fr;
+const sourBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').fr;
+const handElectricHref = translationsFor('/guides/hand-grinder-vs-electric/').fr;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').fr;
+const grinderQuizHref = translationsFor('/grinder-quiz/').fr;
+
+const faq = [
+  {
+    q: 'Le cadran de mon moulin tourne sans jamais s’arrêter. Est-il cassé ?',
+    a: 'Probablement pas. Les moulins sans paliers (la plupart des moulins à dose unique et de nombreux moulins électriques à trémie) utilisent un anneau micrométrique continu sans butée mécanique, il peut donc continuer à tourner au-delà de zéro dans les deux sens. C’est une conception normale, pas un défaut : les meules elles-mêmes vous arrêteront avant que quoi que ce soit ne casse (voir la question suivante).',
+  },
+  {
+    q: 'Puis-je endommager les meules en tournant le cadran trop loin ?',
+    a: 'Tourner vers fin amène finalement les meules en contact l’une avec l’autre au point de contact. La plupart des moulins ne craignent rien à être brièvement amenés à ce point à vide, mais les maintenir fermées sous tension, ou moudre des grains pendant qu’elles se touchent, use les deux faces des meules de façon inégale. Reculez légèrement dès que vous sentez ou entendez le contact.',
+  },
+  {
+    q: 'La mise à zéro se refait-elle à chaque changement de mouture ?',
+    a: 'Non. Vous n’avez besoin de trouver le point de contact qu’une seule fois (ou à nouveau après un nettoyage en profondeur, un changement de meules, ou si le porte-meules a bougé). Ensuite, chaque réglage de mouture est un nombre connu de tours ou de crans depuis cette référence, de la même façon que vous l’utiliseriez au quotidien.',
+  },
+  {
+    q: 'Et les moulins à crans ? En ont-ils besoin aussi ?',
+    a: 'Moins souvent. Un moulin à crans avance entre des positions fixes et a généralement un point final étiqueté ou perceptible près de son réglage le plus fin, donc la plupart des propriétaires n’ont jamais besoin de le trouver manuellement. Si les crans semblent manquer ou sauter près d’une extrémité, la même vérification du point de contact (moudre plus fin lentement, écouter le contact) confirme si la butée a glissé.',
+  },
+  {
+    q: 'Un cadran sans paliers est-il meilleur ou pire qu’un cadran à crans ?',
+    a: 'Ni l’un ni l’autre. Ils représentent des compromis différents. Le sans paliers offre un contrôle plus fin (utile pour l’espresso, où un minuscule changement compte) au prix de cette étape unique de mise à zéro et sans positions de clic mémorables. Le système à crans revient plus vite à un réglage connu, mais ne peut se déplacer que selon l’incrément intégré au mécanisme.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.zeroGrinderDial} eyebrow="Mode d'emploi" author="kevin" locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Mettre à zéro le cadran d’un moulin', path: '/fr/comment-mettre-a-zero-le-cadran-dun-moulin/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'Comment mettre à zéro un moulin sans paliers ou à cadran numéroté',
+    description: 'Trouvez le point de contact où les meules se touchent, marquez-le comme zéro de référence, puis réglez vers une plage de travail.',
+    path: '/guides/how-to-zero-a-grinder-dial/',
+    tool: ['Moulin à meules', 'Quelques grains en plus (facultatif, pour un test en direct)'],
+    steps: [
+      { name: 'Videz la trémie ou la chambre à dose unique', text: 'Retirez tous les grains pour régler les meules sans rien entre elles.' },
+      { name: 'Tournez vers fin, lentement', text: 'Faites pivoter le cadran vers son extrémité la plus fine petit à petit, en marquant souvent des pauses.' },
+      { name: 'Écoutez et sentez le contact', text: 'Vous entendrez un léger bruit de meulage ou de tic-tac, ou sentirez une résistance, quand les meules se toucheront. Arrêtez-vous là.' },
+      { name: 'Reculez légèrement', text: 'Tournez un peu en arrière vers grossier, juste assez pour que les meules tournent librement sans bruit de contact.' },
+      { name: 'Marquez ceci comme votre référence', text: 'Notez le numéro du cadran, ou comptez les tours/crans à partir d’ici, pour que tout autre réglage soit une distance connue depuis ce point.' },
+      { name: 'Réglez vers une plage de travail', text: 'À partir du point de référence, tournez vers plus grossier d’environ ce que suggère le tableau de taille de mouture pour votre méthode d’infusion, puis affinez selon le goût.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Gros plan sur le cadran de réglage sans paliers et la bague d’un moulin à café" />
+
+  <div class="summary">
+    <p>
+      Si le cadran de votre moulin tourne et tourne sans clic, sans butée et sans position évidente
+      de « c’est ici zéro », c’est normal : c’est un moulin sans paliers ou à cadran
+      numéroté, pas un défaut. Tournez vers fin jusqu’à ce que les meules se touchent tout juste
+      (le <strong>point de contact</strong>), reculez légèrement, et considérez cela comme votre
+      zéro de référence. Chaque autre réglage est alors une distance connue depuis ce point.
+    </p>
+  </div>
+
+  <h2>Pourquoi certains moulins n’ont pas de butée</h2>
+  <p>
+    Un moulin à crans se déplace entre des positions fixes un cran à la fois, comme le faisait
+    autrefois le bouton de volume d’une autoradio. Un moulin sans paliers fait au contraire
+    tourner un anneau fileté continu, comme la mise au point manuelle d’un ancien objectif
+    d’appareil photo : il n’y a pas de limite mécanique intégrée au-delà du moment où les
+    meules finissent par se toucher. Sur les {grinders.length} moulins de notre{' '}
+    <a href={bestGrindersHref}>jeu de données</a>, {steppedCount} utilisent des crans fixes et{' '}
+    {steplessCount} sont sans paliers ou utilisent un cadran numéroté sans butée fixe. Un cadran
+    numéroté qui continue de tourner au-delà de son plus petit chiffre imprimé reste sans paliers
+    en dessous ; les chiffres sont une référence que vous définissez vous-même, pas un départ
+    intégré.
+  </p>
+
+  <h2>Trouver le point de contact</h2>
+  <p>
+    C’est le réglage unique dont a besoin tout moulin sans paliers ou à cadran numéroté, et
+    l’étape dont la plupart des nouveaux propriétaires n’entendent jamais parler :
+  </p>
+  <ol>
+    <li><strong>Videz la trémie ou la chambre à dose unique.</strong> Vous réglez des meules nues, pas en train de moudre quoi que ce soit.</li>
+    <li><strong>Tournez vers fin, lentement, petit à petit.</strong> Ne le faites pas tourner d’un seul geste rapide.</li>
+    <li>
+      <strong>Écoutez et sentez le contact des meules.</strong> Vous entendrez un léger bruit de
+      meulage ou de tic-tac, ou sentirez une nouvelle résistance dans le cadran. Ce point de contact
+      est ce que les fabricants de moulins documentent généralement comme le <a href="https://help.acaia.co/hc/en-us/articles/8970645292820-Orbit-Grinder-Glossary">point de contact des meules</a>, le plus près que les meules puissent se rapprocher.
+    </li>
+    <li><strong>Reculez légèrement.</strong> Tournez un peu vers grossier jusqu’à ce que le bruit et la résistance s’arrêtent.</li>
+    <li>
+      <strong>Notez où vous êtes.</strong> Si le cadran a des chiffres, notez le chiffre. S’il
+      n’en a pas, comptez les quarts de tour ou les crans à partir d’ici pour chaque
+      réglage futur.
+    </li>
+  </ol>
+
+  <DiagramFigure title="Mettre à zéro un moulin sans paliers : du point de contact à la plage de travail" filename="grinder-zero-diagram" locale="fr">
+    <GrinderZeroDiagram locale="fr" />
+  </DiagramFigure>
+
+  <h2>Du zéro à une mouture de travail</h2>
+  <p>
+    Une fois que vous avez un point de référence, vous n’avez pas besoin de deviner le reste.
+    Le <a href={grindSizeChartHref}>tableau de taille de mouture</a> donne une plage de départ pour
+    chaque méthode d’infusion en microns ; comptez environ ce nombre de tours ou de crans plus
+    grossier que votre point de contact, infusez, et ajustez selon le goût à partir de là avec la
+    règle habituelle : acide et rapide signifie plus fin, amer et lent signifie plus grossier (la{' '}
+    <a href={sourBitterHref}>liste complète de dépannage</a> couvre le reste de ce processus).
+    Notez vos réglages de travail dès que vous les trouvez : « deux tours complets depuis zéro pour
+    mon V60 » est plus utile au quotidien que le point de contact brut lui-même.
+  </p>
+
+  <h2>Quand remettre à zéro</h2>
+  <p>
+    Le point de contact peut légèrement se déplacer après un nettoyage en profondeur, un changement
+    de meules, ou si le porte-meules se desserre avec le temps (rare, mais à vérifier si votre
+    réglage habituel a soudain un goût différent aux deux extrémités de votre plage normale). Si un
+    chiffre familier commence à produire une mouture nettement différente de celle d’avant,
+    refaire les étapes ci-dessus prend moins d’une minute et tranche la question.
+  </p>
+
+  <h2>Si vous hésitez entre un moulin à crans et un moulin sans paliers</h2>
+  <p>
+    Ce n’est pas une raison d’éviter les moulins sans paliers : le compromis est un
+    contrôle plus fin contre un peu plus de réglage initial, pas un défaut de conception. Si vous
+    préférez sauter complètement la mise à zéro et n’avez pas besoin d’une précision de
+    niveau espresso, <a href={handElectricHref}>moulin manuel ou électrique</a> et{' '}
+    <a href={bestGrindersHref}>les meilleurs moulins à café, classés selon votre méthode
+    d’infusion</a> indiquent tous deux quels modèles utilisent des crans fixes plutôt qu’un
+    réglage sans paliers, et le <a href={grinderQuizHref}>quiz du moulin</a> peut vous en
+    associer un à votre budget et votre méthode d’infusion dans les deux cas.
+  </p>
+
+  <Faq items={faq} />
+</Article>

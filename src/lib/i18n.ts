@@ -205,6 +205,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/beste-kaffeemuehlen/',
     fr: '/fr/meilleurs-moulins-a-cafe/',
   },
+  '/guides/how-to-zero-a-grinder-dial/': {
+    es: '/es/como-poner-a-cero-el-dial-de-un-molinillo/',
+    de: '/de/wie-man-das-zifferblatt-einer-kaffeemuehle-nullt/',
+    fr: '/fr/comment-mettre-a-zero-le-cadran-dun-moulin/',
+  },
   '/guides/hand-grinder-vs-electric/': {
     es: '/es/molinillo-manual-frente-a-electrico/',
     de: '/de/handmuehle-vs-elektrisch/',

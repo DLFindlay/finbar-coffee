@@ -1,0 +1,156 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import GrinderZeroDiagram from '../../components/GrinderZeroDiagram.astro';
+import heroImage from '../../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { grinders } from '../../lib/grinders';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/how-to-zero-a-grinder-dial/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 56). `live: STAGE.zeroGrinderDial` = 2026-12-11, already live.
+ * GrinderZeroDiagram.astro now carries `locale?: Locale` support (new GRINDER_ZERO_DIAGRAM_STRINGS
+ * in lib/i18n-strings.ts). All five internal cross-links routed through `translationsFor`.
+ */
+const title = 'Eine Mühle ohne Endanschlag am Zifferblatt nullen';
+const description =
+  'Stufenlose und nummerierte Mühlen haben keinen festen Startpunkt. Finde den "Berührungspunkt", an dem sich die Mahlscheiben berühren, markiere ihn als Null und arbeite von dort aus.';
+
+const steppedCount = grinders.filter((g) => g.adjustment_type === 'stepped-clicks').length;
+const steplessCount = grinders.filter((g) => g.adjustment_type === 'stepless' || g.adjustment_type === 'numbered-dial').length;
+
+const grindSizeChartHref = translationsFor('/grind-size-chart/').de;
+const sourBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').de;
+const handElectricHref = translationsFor('/guides/hand-grinder-vs-electric/').de;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').de;
+const grinderQuizHref = translationsFor('/grinder-quiz/').de;
+
+const faq = [
+  {
+    q: 'Das Zifferblatt meiner Mühle dreht sich immer weiter ohne anzuhalten. Ist sie kaputt?',
+    a: 'Wahrscheinlich nicht. Stufenlose Mühlen (die meisten Single-Dose- und viele elektrische Trichtermühlen) nutzen einen durchgehenden mikrometrischen Ring ohne mechanischen Endanschlag, sodass sich das Rad in beide Richtungen über Null hinaus weiterdrehen kann. Das ist normales Design, kein Defekt: Die Mahlscheiben selbst stoppen dich, bevor etwas beschädigt wird (siehe nächste Frage).',
+  },
+  {
+    q: 'Kann ich die Mahlscheiben beschädigen, wenn ich das Zifferblatt zu weit drehe?',
+    a: 'Dreht man in Richtung fein, kommen die Mahlscheiben irgendwann am Berührungspunkt miteinander in Kontakt. Die meisten Mühlen vertragen es, kurz leer an diesen Punkt gedreht zu werden, aber sie unter Last geschlossen zu halten oder Bohnen zu mahlen, während sie sich berühren, nutzt beide Mahlscheibenflächen ungleichmäßig ab. Drehe leicht zurück, sobald du den Kontakt spürst oder hörst.',
+  },
+  {
+    q: 'Muss ich jedes Mal neu nullen, wenn ich den Mahlgrad ändere?',
+    a: 'Nein. Du musst den Berührungspunkt nur einmal finden (oder erneut nach einer Reinigung, einem Mahlscheibenwechsel, oder falls sich der Mahlscheibenträger verschoben hat). Danach ist jede Mahlgradeinstellung eine bekannte Anzahl von Umdrehungen oder Klicks von dieser Referenz entfernt, genau wie du sie im Alltag nutzen würdest.',
+  },
+  {
+    q: 'Und was ist mit gestuften Mühlen? Brauchen die das auch?',
+    a: 'Seltener. Eine gestufte Mühle klickt zwischen festen Positionen und hat meist einen markierten oder spürbaren Endpunkt nahe ihrer feinsten Einstellung, sodass die meisten Besitzer ihn nie selbst finden müssen. Wenn Klicks nahe einem Ende ausgehen oder überspringen, bestätigt derselbe Berührungspunkt-Check (langsam feiner drehen, auf Kontakt hören), ob der Endanschlag verrutscht ist.',
+  },
+  {
+    q: 'Ist ein stufenloses Zifferblatt besser oder schlechter als ein gestuftes?',
+    a: 'Keins von beiden. Sie wägen unterschiedlich ab. Stufenlos bietet feinere Kontrolle (nützlich für Espresso, wo eine winzige Änderung zählt), auf Kosten dieses einmaligen Null-Schritts und ohne einprägsame Klickpositionen. Gestuft kehrt schneller zu einer bekannten Einstellung zurück, kann sich aber nur in dem Inkrement bewegen, das im Mechanismus angelegt ist.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.zeroGrinderDial} eyebrow="Anleitung" author="kevin" locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Zifferblatt einer Mühle nullen', path: '/de/wie-man-das-zifferblatt-einer-kaffeemuehle-nullt/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'Eine stufenlose oder nummerierte Mühle nullen',
+    description: 'Finde den Berührungspunkt, an dem sich die Mahlscheiben berühren, markiere ihn als Referenz-Null und stelle dann auf einen Arbeitsbereich ein.',
+    path: '/guides/how-to-zero-a-grinder-dial/',
+    tool: ['Scheibenmühle', 'Ein paar Bohnen übrig (optional, für einen Live-Test)'],
+    steps: [
+      { name: 'Trichter oder Single-Dose-Kammer leeren', text: 'Entferne alle Bohnen, damit du die Mahlscheiben ohne etwas dazwischen einstellst.' },
+      { name: 'Langsam in Richtung fein drehen', text: 'Drehe das Zifferblatt Stück für Stück in Richtung seines feinsten Endes, mit häufigen Pausen.' },
+      { name: 'Auf Kontakt hören und fühlen', text: 'Du hörst ein leises Mahl- oder Tickgeräusch oder spürst Widerstand, wenn sich die Mahlscheiben berühren. Dort anhalten.' },
+      { name: 'Leicht zurückdrehen', text: 'Dreh ein kleines Stück zurück in Richtung grob, gerade genug, dass sich die Mahlscheiben frei drehen ohne Kontaktgeräusch.' },
+      { name: 'Das als Referenz markieren', text: 'Notiere die Zifferblattzahl, oder zähle Umdrehungen/Klicks von hier aus, sodass jede andere Einstellung ein bekannter Abstand von diesem Punkt ist.' },
+      { name: 'Auf einen Arbeitsbereich einstellen', text: 'Dreh vom Referenzpunkt aus etwa so viel gröber, wie es die Mahlgrad-Tabelle für deine Zubereitungsmethode vorschlägt, und feinjustiere dann nach Geschmack.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Nahaufnahme des stufenlosen Einstellrads und des Rings einer Kaffeemühle" />
+
+  <div class="summary">
+    <p>
+      Wenn sich das Zifferblatt deiner Mühle immer weiterdreht, ohne Klick, ohne Stopp und ohne
+      offensichtliche "Hier ist Null"-Position, ist das normal: Es ist eine stufenlose oder
+      nummerierte Mühle, kein Defekt. Dreh in Richtung fein, bis sich die Mahlscheiben gerade eben
+      berühren (der <strong>Berührungspunkt</strong>), dreh leicht zurück und behandle das als
+      deine Referenz-Null. Jede andere Einstellung ist dann ein bekannter Abstand davon entfernt.
+    </p>
+  </div>
+
+  <h2>Warum manche Mühlen keinen Endanschlag haben</h2>
+  <p>
+    Eine gestufte Mühle bewegt sich klickweise zwischen festen Positionen, so wie der
+    Lautstärkeregler eines alten Autoradios früher funktionierte. Eine stufenlose Mühle dagegen
+    dreht einen durchgehenden Gewindering, so wie das manuelle Scharfstellen eines alten
+    Kameraobjektivs: Es gibt kein eingebautes mechanisches Limit, außer dass sich die Mahlscheiben
+    irgendwann gegenseitig berühren. Von den {grinders.length} Mühlen in unserem{' '}
+    <a href={bestGrindersHref}>Datensatz</a> nutzen {steppedCount} feste Klicks und {steplessCount}{' '}
+    sind stufenlos oder haben ein nummeriertes Zifferblatt ohne festen Anschlag. Ein nummeriertes
+    Zifferblatt, das sich über seine niedrigste gedruckte Zahl hinaus weiterdreht, ist darunter
+    immer noch stufenlos; die Zahlen sind eine Referenz, die du selbst festlegst, kein
+    eingebauter Start.
+  </p>
+
+  <h2>Den Berührungspunkt finden</h2>
+  <p>
+    Das ist die einmalige Einrichtung, die jede stufenlose oder nummerierte Mühle braucht, und der
+    Schritt, über den die meisten Erstbesitzer nie aufgeklärt werden:
+  </p>
+  <ol>
+    <li><strong>Trichter oder Single-Dose-Kammer leeren.</strong> Du stellst blanke Mahlscheiben ein, nicht etwas, das gemahlen wird.</li>
+    <li><strong>Langsam in Richtung fein drehen, Stück für Stück.</strong> Dreh es nicht in einer schnellen Bewegung durch.</li>
+    <li>
+      <strong>Auf das Berühren der Mahlscheiben hören und fühlen.</strong> Du hörst ein leises
+      Mahl- oder Tickgeräusch oder spürst neuen Widerstand im Zifferblatt. Dieser Berührungspunkt
+      ist das, was Mühlenhersteller meist als <a href="https://help.acaia.co/hc/en-us/articles/8970645292820-Orbit-Grinder-Glossary">Burr Touch Point</a> dokumentieren, der engste Punkt, an dem sich die Mahlscheiben begegnen können.
+    </li>
+    <li><strong>Leicht zurückdrehen.</strong> Dreh ein kleines Stück in Richtung grob, bis Geräusch und Widerstand aufhören.</li>
+    <li>
+      <strong>Notiere, wo du bist.</strong> Hat das Zifferblatt Zahlen, schreib die Zahl auf. Hat es
+      keine, zähl Viertelumdrehungen oder Klicks von hier aus für jede künftige Einstellung.
+    </li>
+  </ol>
+
+  <DiagramFigure title="Eine stufenlose Mühle nullen: vom Berührungspunkt zum Arbeitsbereich" filename="grinder-zero-diagram" locale="de">
+    <GrinderZeroDiagram locale="de" />
+  </DiagramFigure>
+
+  <h2>Von null zu einem Arbeitsmahlgrad</h2>
+  <p>
+    Sobald du einen Referenzpunkt hast, musst du den Rest nicht erraten. Die{' '}
+    <a href={grindSizeChartHref}>Mahlgrad-Tabelle</a> gibt einen Startbereich für jede
+    Zubereitungsmethode in Mikrometern an; zähl ungefähr so viele Umdrehungen oder Klicks gröber
+    als deinen Berührungspunkt, brühe auf und justiere von dort nach Geschmack mit der üblichen
+    Regel: sauer und schnell bedeutet feiner, bitter und langsam bedeutet gröber (die{' '}
+    <a href={sourBitterHref}>vollständige Problembehebung</a> deckt den Rest dieses Prozesses ab).
+    Notiere deine Arbeitseinstellungen, sobald du sie findest: "zwei volle Umdrehungen ab null für
+    meinen V60" ist im Alltag nützlicher als der rohe Berührungspunkt selbst.
+  </p>
+
+  <h2>Wann man neu nullen sollte</h2>
+  <p>
+    Der Berührungspunkt kann sich nach einer Tiefenreinigung, einem Mahlscheibenwechsel, oder wenn
+    sich der Mahlscheibenträger mit der Zeit lockert, leicht verschieben (selten, aber einen Check
+    wert, wenn deine gewohnte Einstellung plötzlich an beiden Enden deines normalen Bereichs anders
+    schmeckt). Wenn eine vertraute Zahl merklich anders mahlt als früher, bestätigt oder
+    widerlegt eine Wiederholung der obigen Schritte das in unter einer Minute.
+  </p>
+
+  <h2>Wenn du dich zwischen einer gestuften und einer stufenlosen Mühle entscheidest</h2>
+  <p>
+    Das ist kein Grund, stufenlose Mühlen zu meiden: Der Kompromiss ist feinere Kontrolle für etwas
+    mehr Einrichtung, kein Designfehler. Willst du das Nullen lieber ganz überspringen und brauchst
+    keine Espresso-Präzision, zeigen sowohl{' '}
+    <a href={handElectricHref}>Handmühle oder elektrisch</a> als auch{' '}
+    <a href={bestGrindersHref}>die besten Kaffeemühlen, sortiert nach deiner Zubereitung</a>, welche
+    Modelle feste Klicks statt stufenloser Einstellung nutzen, und der{' '}
+    <a href={grinderQuizHref}>Mühlen-Quiz</a> kann in beiden Fällen eine zu deinem Budget und deiner
+    Zubereitungsmethode passende finden.
+  </p>
+
+  <Faq items={faq} />
+</Article>

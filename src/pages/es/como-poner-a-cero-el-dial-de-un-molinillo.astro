@@ -1,0 +1,158 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import GrinderZeroDiagram from '../../components/GrinderZeroDiagram.astro';
+import heroImage from '../../assets/stock/articles/how-to-zero-a-grinder-dial-hero.jpg';
+import { faqSchema, howToSchema } from '../../lib/schema';
+import { grinders } from '../../lib/grinders';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/how-to-zero-a-grinder-dial/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 56). `live: STAGE.zeroGrinderDial` = 2026-12-11, already live. This batch
+ * added `locale?: Locale` support to GrinderZeroDiagram.astro (new GRINDER_ZERO_DIAGRAM_STRINGS
+ * in lib/i18n-strings.ts), following the CuppingDiagram/DiagramFigure/WaterHardnessMap pattern,
+ * so the diagram itself is now a reusable shared component rather than a page-local inline SVG.
+ * All five internal cross-links (grind-size-chart, why-is-my-coffee-sour-or-bitter,
+ * hand-grinder-vs-electric, best-coffee-grinders, grinder-quiz) confirmed already translated and
+ * routed through `translationsFor`.
+ */
+const title = 'Cómo poner a cero un molinillo sin tope en el dial';
+const description =
+  'Los molinillos sin topes y de dial numerado no tienen un punto de partida fijo. Encuentra el "punto de contacto" donde se tocan las muelas, márcalo como cero y trabaja desde ahí.';
+
+const steppedCount = grinders.filter((g) => g.adjustment_type === 'stepped-clicks').length;
+const steplessCount = grinders.filter((g) => g.adjustment_type === 'stepless' || g.adjustment_type === 'numbered-dial').length;
+
+const grindSizeChartHref = translationsFor('/grind-size-chart/').es;
+const sourBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').es;
+const handElectricHref = translationsFor('/guides/hand-grinder-vs-electric/').es;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').es;
+const grinderQuizHref = translationsFor('/grinder-quiz/').es;
+
+const faq = [
+  {
+    q: 'El dial de mi molinillo gira y gira sin detenerse nunca. ¿Está roto?',
+    a: 'Probablemente no. Los molinillos sin topes (la mayoría de los de dosis única y muchos eléctricos con tolva) usan un anillo micrométrico continuo sin tope mecánico, así que puede seguir girando más allá de cero en ambas direcciones. Es un diseño normal, no una avería: las propias muelas te detendrán antes de que se dañe nada (ver la siguiente pregunta).',
+  },
+  {
+    q: '¿Puedo dañar las muelas si giro el dial demasiado?',
+    a: 'Girar hacia fino acaba poniendo las muelas en contacto entre sí en el punto de contacto. La mayoría de los molinillos no sufren por llegar brevemente a ese punto estando vacíos, pero mantenerlas cerradas bajo potencia, o moler granos mientras se tocan, desgasta ambas caras de forma desigual. Retrocede ligeramente en cuanto sientas u oigas el contacto.',
+  },
+  {
+    q: '¿Hay que poner a cero cada vez que cambio la molienda?',
+    a: 'No. Solo necesitas encontrar el punto de contacto una vez (o de nuevo tras una limpieza a fondo, un cambio de muelas, o si el portamuelas se ha movido). Después, cada ajuste de molienda es un número conocido de vueltas o clics desde esa referencia, igual que lo usarías en el día a día.',
+  },
+  {
+    q: '¿Y los molinillos de clics? ¿También lo necesitan?',
+    a: 'Con menos frecuencia. Un molinillo de clics avanza entre posiciones fijas y suele tener un punto final marcado o perceptible cerca de su ajuste más fino, así que la mayoría de sus dueños nunca necesitan encontrarlo a mano. Si los clics parecen agotarse o saltarse cerca de un extremo, la misma comprobación del punto de contacto (moler más fino despacio, escuchar el contacto) confirma si el tope se ha movido.',
+  },
+  {
+    q: '¿Es mejor o peor un dial sin topes que uno de clics?',
+    a: 'Ninguno de los dos. Son compromisos distintos. Sin topes ofrece un control más fino (útil para espresso, donde un cambio diminuto importa) a cambio de este paso de puesta a cero de una sola vez y sin posiciones de clic memorables. De clics es más rápido para volver a un ajuste conocido, pero solo puede moverse en el incremento que trae integrado el mecanismo.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.zeroGrinderDial} eyebrow="Cómo hacerlo" author="kevin" locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cómo poner a cero el dial de un molinillo', path: '/es/como-poner-a-cero-el-dial-de-un-molinillo/' }]} schema={[
+  faqSchema(faq),
+  howToSchema({
+    name: 'Cómo poner a cero un molinillo sin topes o de dial numerado',
+    description: 'Encuentra el punto de contacto donde se tocan las muelas, márcalo como cero de referencia y luego ajusta hacia un rango de trabajo.',
+    path: '/guides/how-to-zero-a-grinder-dial/',
+    tool: ['Molinillo de muelas', 'Unos granos de más (opcional, para una prueba en vivo)'],
+    steps: [
+      { name: 'Vacía la tolva o la cámara de dosis única', text: 'Retira todos los granos para ajustar las muelas sin nada entre ellas.' },
+      { name: 'Gira hacia fino, despacio', text: 'Rota el dial hacia su extremo más fino un poco cada vez, pausando a menudo.' },
+      { name: 'Escucha y siente el contacto', text: 'Oirás un leve sonido de molido o tictac, o sentirás resistencia, cuando las muelas se toquen. Detente ahí.' },
+      { name: 'Retrocede ligeramente', text: 'Gira un poco de vuelta hacia grueso, justo lo suficiente para que las muelas giren libres sin ruido de contacto.' },
+      { name: 'Marca esto como tu referencia', text: 'Anota el número del dial, o cuenta vueltas/clics desde aquí, para que cualquier otro ajuste sea una distancia conocida desde este punto.' },
+      { name: 'Ajusta hacia un rango de trabajo', text: 'Desde el punto de referencia, gira hacia más grueso aproximadamente lo que sugiera la tabla de tamaño de molienda para tu método de preparación, y luego afina a gusto.' },
+    ],
+  }),
+]}>
+  <ArticleHero src={heroImage} alt="Primer plano del dial de ajuste sin topes y el collarín de un molinillo de café" />
+
+  <div class="summary">
+    <p>
+      Si el dial de tu molinillo gira y gira sin clic, sin tope y sin una posición evidente de
+      "esto es cero", eso es normal: es un molinillo sin topes o de dial numerado, no una avería.
+      Gira hacia fino hasta que las muelas apenas se toquen (el <strong>punto de contacto</strong>),
+      retrocede ligeramente y trata eso como tu cero de referencia. Cada otro ajuste es entonces una
+      distancia conocida desde ahí.
+    </p>
+  </div>
+
+  <h2>Por qué algunos molinillos no tienen tope</h2>
+  <p>
+    Un molinillo de clics se mueve entre posiciones fijas de una en una, como funcionaba antes el
+    mando de volumen de una radio de coche. Un molinillo sin topes, en cambio, gira un anillo
+    roscado continuo, como enfocar un objetivo de cámara manual antiguo: no hay un límite mecánico
+    integrado más allá de que las muelas acaben tocándose entre sí. De los {grinders.length}{' '}
+    molinillos de nuestro <a href={bestGrindersHref}>catálogo</a>, {steppedCount} usan clics fijos y{' '}
+    {steplessCount} son sin topes o usan un dial numerado sin tope fijo. Un dial numerado que sigue
+    girando más allá de su número impreso más bajo sigue siendo sin topes por dentro; los números
+    son una referencia que tú mismo estableces, no un inicio integrado.
+  </p>
+
+  <h2>Encuentra el punto de contacto</h2>
+  <p>
+    Este es el ajuste único que necesita todo molinillo sin topes o de dial numerado, y el paso del
+    que casi nunca se informa a quien compra uno por primera vez:
+  </p>
+  <ol>
+    <li><strong>Vacía la tolva o la cámara de dosis única.</strong> Estás ajustando muelas vacías, no moliendo nada.</li>
+    <li><strong>Gira hacia fino, despacio, un poco cada vez.</strong> No lo gires de golpe en un solo movimiento rápido.</li>
+    <li>
+      <strong>Escucha y siente cuando se tocan las muelas.</strong> Oirás un leve sonido de molido o
+      tictac, o sentirás nueva resistencia en el dial. Ese punto de contacto es lo que los
+      fabricantes de molinillos suelen documentar como el <a href="https://help.acaia.co/hc/en-us/articles/8970645292820-Orbit-Grinder-Glossary">punto de contacto de las muelas</a>, lo más cerca que pueden llegar las muelas entre sí.
+    </li>
+    <li><strong>Retrocede ligeramente.</strong> Gira un poco hacia grueso hasta que el sonido y la resistencia se detengan.</li>
+    <li>
+      <strong>Anota dónde estás.</strong> Si el dial tiene números, anota el número. Si no los tiene,
+      cuenta cuartos de vuelta o clics desde aquí para cada ajuste futuro.
+    </li>
+  </ol>
+
+  <DiagramFigure title="Poner a cero un molinillo sin topes: del punto de contacto al rango de trabajo" filename="grinder-zero-diagram" locale="es">
+    <GrinderZeroDiagram locale="es" />
+  </DiagramFigure>
+
+  <h2>Del cero a una molienda de trabajo</h2>
+  <p>
+    Una vez tienes un punto de referencia, no necesitas adivinar el resto. La{' '}
+    <a href={grindSizeChartHref}>tabla de tamaño de molienda</a> da un rango de partida para cada
+    método de preparación en micras; cuenta aproximadamente ese número de vueltas o clics más
+    grueso que tu punto de contacto, prepara el café y ajusta a gusto desde ahí siguiendo la regla
+    habitual: ácido y rápido significa más fino, amargo y lento significa más grueso (la{' '}
+    <a href={sourBitterHref}>guía completa de solución de problemas</a> cubre el resto de ese
+    proceso). Anota tus ajustes de trabajo en cuanto los encuentres: "dos vueltas completas desde
+    cero para mi V60" es más útil en el día a día que el punto de contacto en bruto.
+  </p>
+
+  <h2>Cuándo volver a poner a cero</h2>
+  <p>
+    El punto de contacto puede desplazarse ligeramente tras una limpieza a fondo, un cambio de
+    muelas, o si el portamuelas se afloja con el tiempo (raro, pero vale la pena comprobarlo si tu
+    ajuste habitual de repente sabe distinto en ambos extremos de tu rango normal). Si un número
+    familiar empieza a producir una molienda notablemente distinta a la de antes, repetir los pasos
+    anteriores lleva menos de un minuto y lo confirma o lo descarta.
+  </p>
+
+  <h2>Si estás decidiendo entre un molinillo de clics y uno sin topes</h2>
+  <p>
+    Esto no es un motivo para evitar los molinillos sin topes: el compromiso es un control más fino
+    a cambio de un poco más de ajuste inicial, no un defecto de diseño. Si prefieres saltarte por
+    completo la puesta a cero y no necesitas precisión de nivel espresso,{' '}
+    <a href={handElectricHref}>molinillo manual o eléctrico</a> y{' '}
+    <a href={bestGrindersHref}>los mejores molinillos de café, según cómo prepares el tuyo</a> señalan
+    ambos qué modelos usan clics fijos frente a ajuste sin topes, y el{' '}
+    <a href={grinderQuizHref}>cuestionario de molinillo</a> puede emparejar uno con tu presupuesto y
+    tu método de preparación en cualquiera de los dos casos.
+  </p>
+
+  <Faq items={faq} />
+</Article>
