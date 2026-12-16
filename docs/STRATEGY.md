@@ -5868,3 +5868,61 @@ remains the large remaining target, still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 32: hand-grinder-vs-electric translated; 3 stale cross-links backfilled (commit 88cce8e)
+
+**Translation of `/guides/hand-grinder-vs-electric/` into es/de/fr.** Registered
+`/es/molinillo-manual-frente-a-electrico/`, `/de/handmuehle-vs-elektrisch/`,
+`/fr/moulin-manuel-contre-electrique/` in `i18n.ts`'s `TRANSLATIONS` map. This page builds its own
+hand-written comparison tables straight from the `grinders` dataset rather than calling
+`GrinderTable` (the same pattern as `conical-vs-flat-burrs`), so no new component locale-support
+work was needed — every import (`grinderHref`, `Article`, `Faq`, `ArticleHero`, `StockImage`,
+`grinders`, `faqSchema`) already supports `locale` from prior batches. All section headings, FAQ
+items, comparison-table headers and the full prose are translated; dataset-driven grinder
+brand/model names and raw USD prices stay English/unchanged. `best-coffee-grinders` (already
+translated, as of batch 31) is routed through `translationsFor` with no fallback label; `/grinders/`
+(still untranslated, gated behind Phase 2) keeps its "(en inglés)"/"(auf Englisch)"/"(en anglais)"
+fallback label.
+
+**Cross-link backfill: 3 refs, all inside the batch-31 `best-coffee-grinders` translations**
+(`es/mejores-molinillos-de-cafe.astro`, `de/beste-kaffeemuehlen.astro`,
+`fr/meilleurs-moulins-a-cafe.astro`) — a fresh `grep -rl "hand-grinder-vs-electric" src/pages/es
+src/pages/de src/pages/fr` found exactly these 3 and nothing else. All 3 used the usual
+English-title-plus-fallback-label pattern; each now routes through `translationsFor` with the real
+translated title and no fallback label, and each file's doc comment was updated accordingly.
+
+**Scoping correction worth recording for future batches:** before settling on this page, a
+`best-water-for-coffee` translation (6 cross-link refs, looked like the best candidate by reference
+count) was fully drafted — all 3 translation files written, `i18n.ts` registered — before a check of
+`src/lib/pages.ts` revealed `STAGE.bestWaterForCoffee: '2027-04-16'`, meaning that English page is
+not yet live (future-`STAGE`'d, `noindex`, excluded from sitemap/internal links) and still carries
+an unresolved CC note ("needs a real source check first"). That work was fully reverted (3 files
+deleted, `i18n.ts` edit undone, confirmed clean via `git status --short`) before any commit, since
+translating an unpublished, not-yet-fact-checked English page would be premature. `coffee-drinks-
+glossary` was excluded from consideration for the same reason (`STAGE.drinksGlossary:
+'2027-01-21'`). **Lesson for future batch-scoping: check `isLive()`/`STAGE` dates in
+`src/lib/pages.ts` before picking the next translation target, not just reference count or
+fallback-label presence** — a page can carry plenty of stale-cross-link signal while still being
+unpublished.
+
+Full check suite green: `npx astro check` → 301 files, 0 errors (up from 298); `npm run build` → 514
+pages (up from 511); `npm run check-links` → 33555 internal links across 515 pages all resolve;
+`npm run check-copy` → 511 pages pass; `npm run check-mobile` → 513 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch (`i18n.ts`, all 3 new translations, all 3 backfilled files) → clean
+(remaining `—` hits are only the `money()`/`espressoShare()` null-value placeholder character,
+matching the English source, and pre-existing `i18n.ts` doc-comment lines). `git fetch` confirmed
+`HEAD` matched `FETCH_HEAD` (`45df0cb`) before commit (`88cce8e`) and `HEAD^` matched `FETCH_HEAD`
+before push; pushed cleanly (`45df0cb..88cce8e`).
+
+**Running total:** 32 of 97 remaining hand-authored English pages translated (adds
+`hand-grinder-vs-electric`). `/grinders/` remains untranslated and the large remaining target, still
+gated behind Phase 2. `best-water-for-coffee` and `coffee-drinks-glossary` are excluded from the
+candidate list until their `STAGE` dates (2027-04-16 and 2027-01-21 respectively) pass and those
+English pages go live. `why-is-my-coffee-sour-or-bitter` (3 refs, confirmed live via
+`published="2026-12-07"`) is the next natural candidate by reference count among live pages.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
