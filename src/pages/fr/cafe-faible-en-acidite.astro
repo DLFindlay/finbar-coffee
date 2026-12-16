@@ -1,0 +1,138 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/low-acid-coffee-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/low-acid-coffee/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 50). `live: STAGE.lowAcidCoffee` = 2026-12-13, already live today. No embedded diagram.
+ * Science-sourced (Scientific Reports DOI + NCBI), already paraphrased in the English source with
+ * no verbatim quotes. `why-is-my-coffee-sour-or-bitter` is already translated and routed through
+ * `translationsFor`.
+ */
+const title = 'Café faible en acidité : ce qui la réduit vraiment';
+const description =
+  'Le niveau de torréfaction fait l’essentiel du travail sur l’acidité, l’origine et le traitement faisant le reste. Un guide de ce que montre réellement la recherche, et non de ce qu’affirme une étiquette « faible en acidité ».';
+const CHECKED = '2026-12-13';
+
+const S = {
+  natureRoast: {
+    label: 'Scientific Reports, « The effect of roast profiles on the dynamics of titratable acidity during coffee roasting » (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-57256-y',
+  },
+  ncbiAcids: {
+    label: 'NCBI, étude sur la concentration en acides selon le niveau de torréfaction',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10074501',
+  },
+};
+
+const sourOrBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').fr;
+
+const faq = [
+  {
+    q: 'Une torréfaction foncée signifie-t-elle toujours moins d’acidité ?',
+    a: 'Généralement, mais pas de façon assez fiable pour s’y fier aveuglément. La torréfaction décompose l’acide chlorogénique, le principal composé acide du café, au fur et à mesure, si bien qu’une torréfaction plus foncée du même grain mesure une acidité titrable plus basse qu’une torréfaction plus claire de ce même lot. L’origine et le traitement continuent de fixer le point de départ, de sorte qu’une origine très vive et cultivée en altitude, torréfiée moyennement foncée, peut encore mesurer plus acide qu’une origine naturellement peu acide torréfiée moyenne.',
+  },
+  {
+    q: 'La mention « faible en acidité » sur un paquet signifie-t-elle quelque chose de précis ?',
+    a: 'Pas à elle seule. Ce n’est pas un terme réglementé, et les marques l’utilisent pour décrire des grains choisis pour leur acidité naturellement plus faible, des grains torréfiés plus longtemps pour faire baisser l’acidité, ou, plus rarement, des grains traités avec un additif. Aucune de ces situations ne correspond à la même affirmation, et un paquet précise rarement laquelle s’applique sans lire attentivement la description du produit.',
+  },
+  {
+    q: 'Le cold brew réduit-il l’acidité ?',
+    a: 'La méthode d’infusion change certaines choses mais ne remplace pas le choix du grain et de la torréfaction. L’extraction à froid tire moins d’acides au total que l’infusion à chaud sur la même durée de contact, ce qui explique en partie pourquoi le cold brew est souvent décrit comme plus doux, mais cela ne transformera pas à lui seul une origine naturellement vive et torréfiée claire en une tasse faible en acidité.',
+  },
+  {
+    q: 'Le café faible en acidité est-il meilleur pour le reflux acide ou un estomac sensible ?',
+    a: 'C’est une question pour un médecin, pas pour un guide café : l’effet du café sur le reflux implique plus que son acidité mesurée, et la tolérance individuelle varie. Si l’acidité vous gêne spécifiquement, une torréfaction plus foncée issue d’une origine naturellement plus faible en acidité est un point de départ raisonnable pour expérimenter, mais traitez des symptômes persistants comme une raison de consulter un médecin plutôt que comme un problème d’étiquetage à résoudre en changeant de marque.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Science du café"
+  author="anya"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Café faible en acidité', path: '/fr/cafe-faible-en-acidite/' }]}
+>
+  <ArticleHero src={heroImage} alt="Gros plan de grains de café torréfiés" />
+  <p>
+    Le « café faible en acidité » se vend comme une seule chose, mais la recherche qui le sous-tend
+    pointe vers trois variables distinctes : le niveau de torréfaction, l’origine et le
+    traitement. Le niveau de torréfaction est celui que l’acheteur maîtrise le plus et celui
+    pour lequel l’évidence est la plus claire. Les deux autres comptent aussi, mais ce sont des
+    propriétés du lot précis acheté, pas quelque chose qu’une marque peut promettre pour chaque
+    paquet portant cette étiquette.
+  </p>
+
+  <h2>Ce que montre réellement la recherche sur la torréfaction</h2>
+  <p>
+    Une étude de 2024 publiée dans <a href={S.natureRoast.url}>{S.natureRoast.label}</a> a suivi
+    l’acidité titrable, la mesure qui corrèle le mieux avec l’acidité perçue, tout au long
+    du processus de torréfaction lui-même, et a constaté qu’elle baisse à mesure que la
+    torréfaction progresse : l’acide chlorogénique, le principal composé acide du café vert, se
+    décompose régulièrement à mesure que les grains foncent. Une étude distincte,{' '}
+    <a href={S.ncbiAcids.url}>{S.ncbiAcids.label}</a>, a mesuré des acides organiques individuels à
+    travers différents niveaux de torréfaction et a constaté que le schéma n’est pas uniforme :
+    les acides citrique, malique et chlorogénique diminuent tous avec une torréfaction plus foncée,
+    tandis que les acides acétique, lactique, phosphorique, quinique et glycolique augmentent en
+    réalité. L’acidité totale mesurée baisse malgré tout dans l’ensemble, mais il s’agit
+    d’un véritable compromis entre types d’acides, pas d’un effet net à sens unique.
+  </p>
+
+  <h2>L’origine et le traitement fixent le point de départ</h2>
+  <p>
+    Avant même la torréfaction, le lieu et la méthode de culture et de traitement d’un café
+    fixent une base. Une culture à plus basse altitude tend à produire des grains dont l’acidité
+    est moins développée que les origines cultivées en altitude, ce qui explique en partie pourquoi
+    les cafés du Brésil et de Sumatra sont souvent cités comme naturellement plus doux, tandis que
+    les origines d’altitude d’Afrique de l’Est comme l’Éthiopie et le Kenya sont
+    citées comme plus vives. La méthode de traitement compte aussi : le traitement semi-lavé,
+    courant dans certaines régions d’Indonésie, réduit physiquement la teneur en acide avant
+    même que les grains soient torréfiés. Rien de tout cela n’est garanti par la seule origine,
+    car les conditions de culture et la variation d’un lot à l’autre signifient qu’un
+    pays donné peut toujours produire une tasse plus vive ou plus douce que ne le suggère sa
+    réputation.
+  </p>
+
+  <h2>Lire une étiquette « faible en acidité »</h2>
+  <p>
+    Un produit décrit comme faible en acidité fait l’une de trois choses, et la description
+    précise rarement laquelle : utiliser des grains d’une origine naturellement plus faible en
+    acidité, torréfier un grain normal plus foncé et plus longtemps pour faire baisser
+    l’acidité, ou, plus rarement, traiter le café avec un additif. Les deux premières sont
+    légitimes et correspondent à peu près aux effets de torréfaction et d’origine décrits
+    ci-dessus. Comme il n’existe aucun test indépendant et réglementé derrière cette
+    affirmation, mieux vaut traiter une étiquette « faible en acidité » comme un point de départ
+    pour sa propre dégustation plutôt que comme un chiffre garanti.
+  </p>
+
+  <h2>La préparation change aussi la sensation d’acidité, même avec les mêmes grains</h2>
+  <p>
+    La taille de la mouture, la température de l’eau et le temps de contact modifient tous à
+    quel point une tasse paraît vive ou acide, indépendamment de la chimie propre du grain. Une
+    mouture trop fine pour la méthode d’infusion peut sous-extraire et paraître vive et acide
+    même sur un grain véritablement faible en acidité ; trop grossière, et ce même grain peut
+    paraître plat.{' '}
+    {sourOrBitterHref ? (
+      <>Notre <a href={sourOrBitterHref}>guide sur le café acide ou amer</a> explique comment distinguer un problème de mouture du grain lui-même.</>
+    ) : (
+      'Une acidité qui change fortement avec la mouture et la dose, plutôt que de rester constante d’une infusion à l’autre, pointe généralement vers les variables d’infusion plutôt que vers le café lui-même.'
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.natureRoast, note: 'l’acidité titrable chutant tout au long du processus de torréfaction, en anglais' },
+      { ...S.ncbiAcids, note: 'concentrations d’acides organiques individuels selon le niveau de torréfaction, en anglais' },
+    ]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>

@@ -1,0 +1,133 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/low-acid-coffee-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/low-acid-coffee/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 50). `live: STAGE.lowAcidCoffee` = 2026-12-13, already live today. No embedded diagram.
+ * Science-sourced (Scientific Reports DOI + NCBI), already paraphrased in the English source with
+ * no verbatim quotes. `why-is-my-coffee-sour-or-bitter` is already translated and routed through
+ * `translationsFor`.
+ */
+const title = 'Säurearmer Kaffee: was die Säure wirklich senkt';
+const description =
+  'Der Röstgrad erledigt den Großteil der Arbeit bei der Säure, Herkunft und Aufbereitung tun den Rest. Ein Leitfaden zu dem, was die Forschung tatsächlich zeigt, nicht zu dem, was ein „säurearm“-Etikett behauptet.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  natureRoast: {
+    label: 'Scientific Reports, „The effect of roast profiles on the dynamics of titratable acidity during coffee roasting“ (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-57256-y',
+  },
+  ncbiAcids: {
+    label: 'NCBI, Studie zur Säurekonzentration nach Röstgrad',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10074501',
+  },
+};
+
+const sourOrBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').de;
+
+const faq = [
+  {
+    q: 'Bedeutet eine dunkle Röstung immer weniger Säure?',
+    a: 'Meist ja, aber nicht zuverlässig genug, um sich blind darauf zu verlassen. Beim Rösten baut sich Chlorogensäure, die wichtigste Säureverbindung im Kaffee, fortlaufend ab, sodass eine dunklere Röstung derselben Bohne niedrigere titrierbare Säure misst als eine hellere Röstung davon. Herkunft und Aufbereitung setzen weiterhin den Ausgangspunkt, sodass eine sehr lebendige Höhenlage, mittel-dunkel geröstet, trotzdem säurehaltiger messen kann als eine von Natur aus säurearme Herkunft, mittel geröstet.',
+  },
+  {
+    q: 'Bedeutet „säurearm“ auf einer Tüte etwas Konkretes?',
+    a: 'Für sich allein nicht. Es ist kein geregelter Begriff, und Marken verwenden ihn, um Bohnen zu beschreiben, die wegen ihrer von Natur aus niedrigeren Säure ausgewählt wurden, Bohnen, die länger geröstet wurden, um die Säure zu senken, oder gelegentlich Bohnen, die mit einem Zusatzstoff behandelt wurden. Keines davon ist dieselbe Aussage, und eine Tüte sagt selten, welche davon zutrifft, ohne dass man die Produktbeschreibung genau liest.',
+  },
+  {
+    q: 'Reduziert Cold Brew die Säure?',
+    a: 'Die Zubereitungsart ändert einiges, ersetzt aber nicht die Wahl von Bohne und Röstung. Kaltextraktion zieht bei gleicher Kontaktzeit weniger Gesamtsäure als heiße Zubereitung, was mit erklärt, warum Cold Brew oft als milder beschrieben wird, aber sie verwandelt eine von Natur aus lebendige, hell geröstete Herkunft nicht allein in eine säurearme Tasse.',
+  },
+  {
+    q: 'Ist säurearmer Kaffee besser bei Sodbrennen oder empfindlichem Magen?',
+    a: 'Das ist eine Frage für einen Arzt, nicht für einen Kaffeeleitfaden: Die Wirkung von Kaffee auf Reflux hängt von mehr ab als seiner gemessenen Säure, und die individuelle Verträglichkeit variiert. Wenn Säure speziell stört, ist eine dunklere Röstung aus einer von Natur aus säureärmeren Herkunft ein vernünftiger Ausgangspunkt zum Ausprobieren, aber anhaltende Beschwerden sollten eher Anlass für einen Arztbesuch sein als für die Suche nach einem anderen Etikett.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Kaffeewissenschaft"
+  author="anya"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Säurearmer Kaffee', path: '/de/saeurearmer-kaffee/' }]}
+>
+  <ArticleHero src={heroImage} alt="Nahaufnahme gerösteter Kaffeebohnen" />
+  <p>
+    „Säurearmer Kaffee“ wird als eine einzige Sache verkauft, aber die dahinterstehende Forschung
+    weist auf drei getrennte Variablen hin: Röstgrad, Herkunft und Aufbereitung. Der Röstgrad liegt
+    am ehesten in der Kontrolle des Käufers und hat die klarste Evidenz hinter sich. Die anderen
+    beiden zählen auch, sind aber Eigenschaften der konkreten Charge, die gekauft wurde, nicht etwas,
+    das eine Marke für jede Tüte mit diesem Etikett versprechen kann.
+  </p>
+
+  <h2>Was die Röstforschung tatsächlich zeigt</h2>
+  <p>
+    Eine Studie aus 2024 in <a href={S.natureRoast.url}>{S.natureRoast.label}</a> verfolgte die
+    titrierbare Säure, die Messgröße, die am besten mit empfundener Säure korreliert, während des
+    eigentlichen Röstprozesses und fand, dass sie im Laufe der Röstung fällt: Chlorogensäure, die
+    wichtigste Säureverbindung im grünen Kaffee, baut sich stetig ab, während die Bohnen dunkler
+    werden. Eine separate Studie,{' '}
+    <a href={S.ncbiAcids.url}>{S.ncbiAcids.label}</a>, maß einzelne organische Säuren über
+    verschiedene Röstgrade hinweg und fand, dass das Muster nicht einheitlich ist: Zitronen-, Äpfel-
+    und Chlorogensäure nehmen alle mit dunklerer Röstung ab, während Essig-, Milch-, Phosphor-,
+    Chinin- und Glykolsäure tatsächlich zunehmen. Die insgesamt gemessene Säure fällt zwar weiterhin,
+    doch es handelt sich um einen echten Tausch zwischen Säuretypen, nicht um einen sauberen
+    Effekt in nur eine Richtung.
+  </p>
+
+  <h2>Herkunft und Aufbereitung setzen den Ausgangspunkt</h2>
+  <p>
+    Bevor überhaupt geröstet wird, legen Ort und Art des Anbaus und der Aufbereitung eine Basislinie
+    fest. Anbau in geringerer Höhenlage neigt dazu, Bohnen mit weniger ausgeprägter Säure zu liefern
+    als Höhenlagen-Herkünfte, was mit erklärt, warum Brasilien und Sumatra häufig als von Natur aus
+    milder genannt werden, während hoch gewachsene ostafrikanische Herkünfte wie Äthiopien und Kenia
+    als lebendiger genannt werden. Auch die Aufbereitungsmethode spielt eine Rolle: Die nasse
+    Schälung, verbreitet in Teilen Indonesiens, reduziert den Säuregehalt physisch noch vor dem
+    Rösten der Bohnen. Nichts davon ist allein durch die Herkunft garantiert, da Anbaubedingungen
+    und Chargen-zu-Charge-Schwankungen bedeuten, dass ein bestimmtes Land immer noch eine
+    lebendigere oder mildere Tasse hervorbringen kann, als sein Ruf vermuten lässt.
+  </p>
+
+  <h2>Ein „säurearm“-Etikett richtig lesen</h2>
+  <p>
+    Ein als säurearm beschriebenes Produkt macht eines von drei Dingen, und die Beschreibung sagt
+    selten, welches: Bohnen aus einer von Natur aus säureärmeren Herkunft verwenden, eine normale
+    Bohne dunkler und länger rösten, um die Säure zu senken, oder, seltener, den Kaffee mit einem
+    Zusatzstoff behandeln. Die ersten beiden sind legitim und entsprechen ungefähr den oben
+    behandelten Röstgrad- und Herkunftseffekten. Da es keinen unabhängigen, geregelten Test hinter
+    der Aussage gibt, sollte ein „säurearm“-Etikett als Ausgangspunkt für die eigene Verkostung
+    behandelt werden, nicht als garantierte Zahl.
+  </p>
+
+  <h2>Auch die Zubereitung verändert das Säureempfinden, selbst bei denselben Bohnen</h2>
+  <p>
+    Mahlgrad, Wassertemperatur und Kontaktzeit verändern alle, wie lebendig oder sauer eine Tasse
+    schmeckt, unabhängig von der eigenen Chemie der Bohne. Ein für die Brühmethode zu feiner Mahlgrad
+    kann unterextrahieren und sich selbst bei einer wirklich säurearmen Bohne scharf und sauer
+    lesen; zu grob, und dieselbe Bohne kann flach schmecken.{' '}
+    {sourOrBitterHref ? (
+      <>Unser <a href={sourOrBitterHref}>Leitfaden zu saurem oder bitterem Kaffee</a> erklärt, wie man ein Mahlproblem von der Bohne selbst unterscheidet.</>
+    ) : (
+      'Eine Säure, die sich mit Mahlgrad und Dosierung stark verändert, statt über Zubereitungen hinweg konstant zu bleiben, deutet meist eher auf die Brühvariablen hin als auf den Kaffee selbst.'
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.natureRoast, note: 'titrierbare Säure fällt im Laufe des Röstprozesses, auf Englisch' },
+      { ...S.ncbiAcids, note: 'individuelle organische Säurekonzentrationen nach Röstgrad, auf Englisch' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

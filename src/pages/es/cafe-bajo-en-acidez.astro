@@ -1,0 +1,134 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/low-acid-coffee-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/low-acid-coffee/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 50). `live: STAGE.lowAcidCoffee` = 2026-12-13, already live today. No embedded diagram.
+ * Science-sourced (Scientific Reports DOI + NCBI), already paraphrased with no verbatim quotes in
+ * the English source, so no new paraphrasing decisions needed beyond standard translation.
+ * `why-is-my-coffee-sour-or-bitter` is already translated and routed through `translationsFor`.
+ */
+const title = 'Café bajo en acidez: qué la reduce realmente';
+const description =
+  'El nivel de tueste hace la mayor parte del trabajo sobre la acidez, con el origen y el procesado completando el resto. Una guía de lo que muestra realmente la investigación, no lo que afirma una etiqueta de «bajo en acidez».';
+const CHECKED = '2026-12-13';
+
+const S = {
+  natureRoast: {
+    label: 'Scientific Reports, «The effect of roast profiles on the dynamics of titratable acidity during coffee roasting» (2024)',
+    url: 'https://doi.org/10.1038/s41598-024-57256-y',
+  },
+  ncbiAcids: {
+    label: 'NCBI, estudio sobre la concentración de ácidos según el nivel de tueste',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10074501',
+  },
+};
+
+const sourOrBitterHref = translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').es;
+
+const faq = [
+  {
+    q: '¿Un tueste oscuro siempre significa menos acidez?',
+    a: 'Normalmente, pero no de forma lo bastante fiable como para darlo por hecho a ciegas. El tueste va descomponiendo el ácido clorogénico, el principal compuesto ácido del café, a medida que avanza, así que un tueste más oscuro del mismo grano mide menos acidez titulable que uno más claro del mismo lote. El origen y el procesado siguen marcando el punto de partida, así que un origen muy brillante y de altitud tostado medio-oscuro puede seguir midiendo más ácido que un origen naturalmente bajo en acidez tostado medio.',
+  },
+  {
+    q: '¿Significa algo concreto «bajo en acidez» en una bolsa?',
+    a: 'No por sí solo. No es un término regulado, y las marcas lo usan para describir granos escogidos por su acidez naturalmente más baja, granos tostados más tiempo para reducir la acidez, o, en ocasiones, granos tratados con un aditivo. Ninguna de esas cosas es la misma afirmación, y una bolsa rara vez indica cuál de ellas aplica sin leer la descripción del producto con atención.',
+  },
+  {
+    q: '¿El cold brew reduce la acidez?',
+    a: 'El método de preparación cambia algunas cosas, pero no sustituye la elección del grano y el tueste. La extracción en frío arrastra menos ácidos totales que la preparación en caliente con el mismo tiempo de contacto, lo que explica en parte por qué el cold brew suele describirse como más suave, pero por sí solo no convertirá un origen naturalmente brillante y de tueste claro en una taza baja en acidez.',
+  },
+  {
+    q: '¿El café bajo en acidez es mejor para el reflujo ácido o un estómago sensible?',
+    a: 'Esta es una pregunta para un médico, no para una guía de café: el efecto del café en el reflujo implica más que su acidez medida, y la tolerancia individual varía. Si la acidez te molesta específicamente, un tueste más oscuro de un origen naturalmente bajo en acidez es un punto de partida razonable para experimentar, pero trata los síntomas persistentes como un motivo para ver a un médico, no como un problema de etiquetado que resolver comprando otra marca.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Ciencia del café"
+  author="anya"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Café bajo en acidez', path: '/es/cafe-bajo-en-acidez/' }]}
+>
+  <ArticleHero src={heroImage} alt="Primer plano de granos de café tostados" />
+  <p>
+    El «café bajo en acidez» se vende como una sola cosa, pero la investigación detrás apunta a tres
+    variables distintas: nivel de tueste, origen y procesado. El nivel de tueste es el que más
+    control tiene el comprador y el que cuenta con la evidencia más clara. Las otras dos importan,
+    pero son propiedades del lote concreto que compraste, no algo que una marca pueda prometer en
+    cada bolsa con esa etiqueta.
+  </p>
+
+  <h2>Lo que realmente muestra la investigación sobre el tueste</h2>
+  <p>
+    Un estudio de 2024 en <a href={S.natureRoast.url}>{S.natureRoast.label}</a> siguió la acidez
+    titulable, la medición que mejor correlaciona con la acidez percibida, a lo largo del propio
+    proceso de tueste, y encontró que cae conforme avanza el tueste: el ácido clorogénico, el
+    principal compuesto ácido del café verde, se descompone de forma constante a medida que los
+    granos se oscurecen. Un estudio independiente,{' '}
+    <a href={S.ncbiAcids.url}>{S.ncbiAcids.label}</a>, midió ácidos orgánicos individuales a lo
+    largo de distintos niveles de tueste y encontró que el patrón no es uniforme: el ácido cítrico,
+    málico y clorogénico disminuyen todos con un tueste más oscuro, mientras que el acético, láctico,
+    fosfórico, quínico y glicólico en realidad aumentan. La acidez total medida sigue cayendo en
+    conjunto, pero es un intercambio genuino entre tipos de ácido, no un efecto limpio y en una sola
+    dirección.
+  </p>
+
+  <h2>El origen y el procesado marcan el punto de partida</h2>
+  <p>
+    Antes incluso de tostar, el lugar y la forma en que se cultivó y procesó un café establecen una
+    base. El cultivo a menor altitud tiende a producir granos con una acidez menos desarrollada que
+    los orígenes de altitud, lo que explica en parte por qué los cafés de Brasil y Sumatra se citan
+    a menudo como naturalmente más suaves, mientras que los orígenes de altitud del este de África,
+    como Etiopía y Kenia, se citan como más brillantes. El método de procesado también importa: el
+    procesado por vía seca-húmeda, común en partes de Indonesia, reduce físicamente el contenido de
+    ácido incluso antes de tostar los granos. Nada de esto está garantizado solo por el origen, ya
+    que las condiciones de cultivo y la variación entre lotes significan que un país concreto puede
+    seguir produciendo una taza más brillante o más suave de lo que sugiere su reputación.
+  </p>
+
+  <h2>Cómo leer una etiqueta de «bajo en acidez»</h2>
+  <p>
+    Un producto descrito como bajo en acidez hace una de tres cosas, y la descripción rara vez dice
+    cuál: usar granos de un origen naturalmente más bajo en acidez, tostar un grano normal más
+    oscuro y más tiempo para reducir la acidez, o, menos habitualmente, tratar el café con un
+    aditivo. Las dos primeras son legítimas y coinciden aproximadamente con los efectos de tueste y
+    origen descritos arriba. Como no hay una prueba independiente y regulada detrás de la
+    afirmación, trata una etiqueta de «bajo en acidez» como un punto de partida para tu propia
+    cata, no como una cifra garantizada.
+  </p>
+
+  <h2>La preparación también cambia la sensación de acidez, incluso con el mismo grano</h2>
+  <p>
+    El tamaño de molienda, la temperatura del agua y el tiempo de contacto cambian todos lo
+    brillante o ácida que sabe una taza, al margen de la química propia del grano. Una molienda
+    demasiado fina para el método de preparación puede subextraer y percibirse como afilada y ácida
+    incluso en un grano genuinamente bajo en acidez; demasiado gruesa, y ese mismo grano puede saber
+    plano.{' '}
+    {sourOrBitterHref ? (
+      <>Nuestra <a href={sourOrBitterHref}>guía de café ácido o amargo</a> explica cómo distinguir un problema de molienda del grano en sí.</>
+    ) : (
+      'Una acidez que cambia mucho con la molienda y la dosis, en lugar de mantenerse constante entre preparaciones, suele apuntar a las variables de preparación más que al café en sí.'
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.natureRoast, note: 'la acidez titulable cayendo a lo largo del proceso de tueste, en inglés' },
+      { ...S.ncbiAcids, note: 'concentraciones de ácidos orgánicos individuales por nivel de tueste, en inglés' },
+    ]}
+    checked={CHECKED}
+    locale="es"
+  />
+</Article>
