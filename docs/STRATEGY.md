@@ -6264,3 +6264,57 @@ fallback-label cross-links at once. The diagram-locale gap flagged in batch 37
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 40: moka-pot-gaskets translated into es/de/fr, plus two-page cross-link backfill
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Last moka-pot-cluster page from the batch-39 list, checked for both prerequisites first:
+`moka-pot-gaskets.astro` has no `published` prop on its `<Article>` tag (evergreen, live) and
+embeds no hand-coded diagram component. Registered `/es/juntas-de-cafetera-moka/`,
+`/de/mokakanne-dichtungen/`, `/fr/joints-de-cafetiere-italienne/` in `i18n.ts`.
+
+This page is a gasket/spare-parts reference: two data tables (Bialetti's aluminium-pot gasket sets
+and stainless-steel-pot gasket sets) with translated headers and captions, part codes (SKUs) and
+product URLs copied verbatim from the English source since they're Bialetti's own identifiers, not
+translatable prose. Links to `moka-pot-sizes` and `moka-pots-compared` (both already translated as
+of batches 38-39) are routed through `translationsFor`.
+
+**Cross-link backfill needed on two already-shipped pages, and done** — `grep -rl
+"moka-pot-gaskets" src/pages/es src/pages/de src/pages/fr` found both the batch-39
+`moka-pots-compared` translations and the batch-38 `moka-pot-sizes` translations (six files total)
+linking to this page's still-English path. Each got a `translationsFor`-routed `gasketsHref` const
+in place of its previous `isLive()`-gated plain English href; where that was the only remaining use
+of `isLive` in a file (the three `moka-pots-compared` translations), the now-unused `isLive` import
+was also removed to keep `astro check` clean (caught by a 3-hint warning on unused imports before
+the full suite ran green). This closes out the last of the fallback-label cross-links among the four
+moka-pot-cluster pages translated so far (`moka-pot-sizes`, `moka-pots-compared`,
+`moka-pot-gaskets`); only `how-a-moka-pot-works` and the `james-hoffmann-moka-pot` recipe remain
+untranslated within that cluster.
+
+Full check suite green: `npx astro check` → 325 files, 0 errors, 0 hints after the unused-import
+fix (up from 322, and a transient 3-hint state mid-batch before the fix); `npm run build` → 538
+pages (up from 535); `npm run check-links` → 34562 internal links across 539 pages all resolve;
+`npm run check-copy` → 535 pages pass; `npm run check-mobile` → 537 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean, zero hits. `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`e046970`) before commit (`00f65be`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`e046970..00f65be`).
+
+**Running total:** 40 of 97 remaining hand-authored English pages translated (adds
+`moka-pot-gaskets`). 25 of 67 guides under `/guides/` now translated. `/grinders/` remains the
+large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `how-a-moka-pot-works` and the
+`james-hoffmann-moka-pot` recipe (both linked from multiple already-translated moka-pot-cluster
+pages, so translating them closes out the last of that cluster's fallback labels),
+`coffee-bean-and-roast-terms`, `coffee-equipment-terms`, `glossary`, `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `whole-bean-to-ground-coffee-ratio`,
+`why-finland-drinks-the-most-coffee`. The diagram-locale gap flagged in batch 37
+(`EspressoDiagram.astro` and similar hand-coded SVG components needing a `locale` prop before
+`what-is-espresso` and friends can be translated) remains open for a future batch.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
