@@ -1,0 +1,174 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/coffee-equipment-terms/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 42). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. `conical-vs-flat-burrs` is already translated, so its citation link is routed
+ * through `translationsFor`. `/guides/glossary/` is not yet translated, so it keeps a plain
+ * English href with a translated anchor label, per the standing fallback-label convention.
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-equipment-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const PATH = '/de/kaffeeausruestung-begriffe/';
+const title = 'Kaffeeausrüstung-Begriffe: Mahlwerke, WDT, Q Grader und mehr';
+const description =
+  'Mahlwerke, WDT, Q Grader, Bypass-Shot, Single Dosing und Retention, einfach erklärt. Quellen sind Daily Coffee News’ Interview mit dem Erfinder von WDT und die eigene Q-Grader-Seite der SCA.';
+const CHECKED = '2026-12-08';
+
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
+
+const S = {
+  dcn: {
+    label: 'Daily Coffee News, „What Is WDT In Espresso? We Talked To Its Creator, John Weiss“ (14. Dezember 2022)',
+    url: 'https://dailycoffeenews.com/2022/12/14/what-is-wdt-in-espresso-we-talked-to-its-creator-john-weiss',
+  },
+  clive: {
+    label: 'Clive Coffee, „Do You Really Need WDT?“',
+    url: 'https://clivecoffee.com/blogs/learn/do-you-really-need-wdt',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, „Puck Prep & WDT: What They Are and Why They Matter“',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/puck-prep-wdt-distribution',
+  },
+  sca: {
+    label: 'SCA, „Evolved Q Grader Program“',
+    url: 'https://education.sca.coffee/q-grader',
+  },
+  conicalFlat: {
+    label: 'Finbar Coffee, „Kegel- vs. Scheibenmahlwerke: was das für die Tasse ausmacht“',
+    url: conicalFlatHref,
+  },
+};
+
+const TERMS = [
+  {
+    id: 'burrs',
+    name: 'Mahlwerke',
+    description:
+      'Die beiden Schneidflächen im Inneren einer Mühle, die Bohnen beim Durchlauf zu Partikeln scheren, statt sie wie ein Schlagmesser zu zerschlagen. Fast jede empfehlenswerte Mühle verwendet Mahlwerke statt Klingen, in einer von zwei Formen (kegel- oder scheibenförmig), was Partikelstreuung, Wärme und Preis beeinflusst; siehe unseren vollständigen Vergleich.',
+  },
+  {
+    id: 'wdt',
+    name: 'WDT (Weiss Distribution Technique)',
+    description:
+      'Die Dosis gemahlenen Kaffees im Siebträger-Korb vor dem Tampern mit dünnen Nadeln aufrühren, um Klumpen aufzubrechen und die Dichte gleichmäßig zu verteilen, damit das Wasser sich keinen Weg durch den Puck bahnt. Benannt nach John Weiss, der sie erstmals im Dezember 2005 im Forum Home-Barista.com beschrieb.',
+  },
+  {
+    id: 'q-grader',
+    name: 'Q Grader',
+    description:
+      'Eine lizenzierte Fachzertifizierung für die Bewertung und Verkostung von Rohkaffee. Das Q-Grader-Programm wurde 2004 vom Coffee Quality Institute eingerichtet; seit dem 1. Oktober 2025 betreibt es die SCA als „Evolved Q Grader Program“, aufgebaut auf ihren Coffee-Value-Assessment-Standards.',
+  },
+  {
+    id: 'bypass-shot',
+    name: 'Bypass-Shot',
+    description:
+      'Ein Espresso-Shot, der nach der Extraktion mit zusätzlichem heißem Wasser verdünnt wird, statt länger gebrüht zu werden. Er wird eingesetzt, um Stärke oder Menge zu senken (ein Americano ist ein gängiges Bypass-Getränk), ohne die Extraktion selbst zu verändern.',
+  },
+  {
+    id: 'single-dosing',
+    name: 'Single Dosing',
+    description:
+      'Nur die genaue Menge Kaffee mahlen, die für eine Dosis gebraucht wird, statt einen Vorrat an Bohnen im Trichter der Mühle zu halten. Bei Espressomühlen üblich, um jede Dosis frisch zu halten und Geschmacksübertragung zwischen verschiedenen Bohnen zu vermeiden.',
+  },
+  {
+    id: 'retention',
+    name: 'Retention',
+    description:
+      'Gemahlener Kaffee, der zwischen Dosen im Schacht, den Mahlwerken oder dem Auslauf einer Mühle hängen bleibt und sich in den nächsten Mahlgang mischen kann. Single-Dosing-Mühlen sind meist darauf ausgelegt, die Retention zu minimieren; Mühlen mit Trichter behalten mehr zurück, was aber weniger ausmacht, wenn durchgehend dieselbe Bohne gemahlen wird.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Brauche ich ein WDT-Werkzeug?',
+    a: `Nein. Eine dünne Nadel, ein Cocktailstäbchen oder ein WDT-Werkzeug erledigen alle dieselbe Aufgabe: Klumpen vor dem Tampern aufzubrechen. Siehe den Überblick von <a href="${S.clive.url}">Clive Coffee</a> und von <a href="${S.scg.url}">Seattle Coffee Gear</a> dazu, wie und warum es funktioniert.`,
+  },
+  {
+    q: 'Was ist der Unterschied zwischen einem Q Grader und einem Barista?',
+    a: 'Ein Barista macht Kaffee; ein Q Grader ist zertifiziert, Rohkaffee professionell nach internationalen Standards zu bewerten und zu verkosten, hauptsächlich im Einkauf und Verkauf eingesetzt, nicht im Café.',
+  },
+  {
+    q: 'Spielt Retention bei einer Heimmühle eine Rolle?',
+    a: 'Vor allem, wenn häufig die Bohne gewechselt wird: Ein paar Gramm der gestrigen Bohne, die sich in den heutigen Mahlgang mischen, fallen stärker ins Gewicht, wenn die Bohnen sehr unterschiedlich sind. Wird tagelang derselbe Beutel gemahlen, ändert die Retention kaum etwas daran, was in der Tasse landet.',
+  },
+];
+---
+
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Kaffeewörter"
+  schema={[definedTermSetSchema({ name: 'Kaffeeausrüstung-Begriffe', path: PATH, terms: TERMS }), faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kaffeeausrüstung-Begriffe', path: PATH }]}
+>
+  {hero && <ArticleHero src={hero} alt="Zwei Espressomühlen mit Bohnentrichtern und Mahlwerk-Gehäusen, gefüllte Bohnenbehälter, nebeneinander auf einer Café-Theke" />}
+
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> die Begriffe rund um Mühlen und Espresso-Vorbereitung: was
+      Mahlwerke wirklich tun, was WDT und Single Dosing bedeuten, wofür ein Q Grader zertifiziert
+      ist, und was ein Bypass-Shot ist. Teil desselben Glossars wie unsere Seiten zu Getränken,
+      Verkostung, Extraktion und Bohnen-/Röstbegriffen. Siehe das <a href="/guides/glossary/">vollständige Glossar</a>
+      für alle Begriffe in einer Liste.
+    </p>
+  </div>
+
+  <dl>
+    {TERMS.map((t) => (
+      <div id={t.id}>
+        <dt><h2>{t.name}</h2></dt>
+        <dd><p>{t.description}</p></dd>
+      </div>
+    ))}
+  </dl>
+
+  <Faq items={faq} />
+  <Sources
+    locale="de"
+    items={[
+      { ...S.dcn, note: 'Ursprung von WDT und das Datum 2005, auf Englisch' },
+      { ...S.clive, note: 'WDT-Technik und ob sie nötig ist, auf Englisch' },
+      { ...S.scg, note: 'WDT-Mechanik, auf Englisch' },
+      { ...S.sca, note: 'Q-Grader-Programm, aktueller Betreiber und Geschichte, auf Englisch' },
+      { ...S.conicalFlat, note: 'Mahlwerkformen, ausführlich' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
+
+<style>
+  .summary {
+    background: var(--oat-deep);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary p {
+    margin: 0;
+  }
+  dl > div {
+    margin-bottom: 1.5rem;
+  }
+  dt h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+    color: var(--terracotta-dark);
+  }
+  dd {
+    margin: 0;
+  }
+  dd p {
+    margin: 0;
+  }
+</style>

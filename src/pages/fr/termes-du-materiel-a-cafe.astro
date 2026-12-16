@@ -1,0 +1,175 @@
+---
+import Article from '../../layouts/Article.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { definedTermSetSchema, faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/coffee-equipment-terms/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 42). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. `conical-vs-flat-burrs` is already translated, so its citation link is routed
+ * through `translationsFor`. `/guides/glossary/` is not yet translated, so it keeps a plain
+ * English href with a translated anchor label, per the standing fallback-label convention.
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-equipment-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const PATH = '/fr/termes-du-materiel-a-cafe/';
+const title = 'Termes du matériel à café : meules, WDT, Q Grader et plus';
+const description =
+  'Meules, WDT, Q Grader, shot bypass, dosage individuel et rétention, expliqués clairement. Sources : l’entretien de Daily Coffee News avec le créateur du WDT et la propre page Q Grader de la SCA.';
+const CHECKED = '2026-12-08';
+
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').fr ?? '/guides/conical-vs-flat-burrs/';
+
+const S = {
+  dcn: {
+    label: 'Daily Coffee News, « What Is WDT In Espresso? We Talked To Its Creator, John Weiss » (14 décembre 2022)',
+    url: 'https://dailycoffeenews.com/2022/12/14/what-is-wdt-in-espresso-we-talked-to-its-creator-john-weiss',
+  },
+  clive: {
+    label: 'Clive Coffee, « Do You Really Need WDT? »',
+    url: 'https://clivecoffee.com/blogs/learn/do-you-really-need-wdt',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, « Puck Prep & WDT: What They Are and Why They Matter »',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/puck-prep-wdt-distribution',
+  },
+  sca: {
+    label: 'SCA, « Evolved Q Grader Program »',
+    url: 'https://education.sca.coffee/q-grader',
+  },
+  conicalFlat: {
+    label: 'Finbar Coffee, « Meules coniques contre plates : ce que cela change dans la tasse »',
+    url: conicalFlatHref,
+  },
+};
+
+const TERMS = [
+  {
+    id: 'burrs',
+    name: 'Meules',
+    description:
+      'Les deux surfaces de coupe à l’intérieur d’un moulin qui cisaillent les grains en particules à leur passage, au lieu de les broyer comme une lame. Presque tous les moulins qui valent la peine d’être recommandés utilisent des meules plutôt que des lames, sous l’une de deux formes (coniques ou plates), ce qui influe sur la dispersion des particules, la chaleur et le prix ; voir notre comparatif complet.',
+  },
+  {
+    id: 'wdt',
+    name: 'WDT (Weiss Distribution Technique)',
+    description:
+      'Remuer la dose de café moulu dans le panier du porte-filtre avec de fines aiguilles avant de tasser, pour casser les grumeaux et uniformiser la densité afin que l’eau ne se fraye pas un chemin préférentiel à travers la galette. Nommée d’après John Weiss, qui l’a décrite pour la première fois sur le forum Home-Barista.com en décembre 2005.',
+  },
+  {
+    id: 'q-grader',
+    name: 'Q Grader',
+    description:
+      'Une certification professionnelle habilitée à l’évaluation et à la dégustation du café vert. Le programme Q Grader a été créé par le Coffee Quality Institute en 2004 ; depuis le 1er octobre 2025, la SCA l’exploite sous le nom d’« Evolved Q Grader Program », construit sur ses normes Coffee Value Assessment.',
+  },
+  {
+    id: 'bypass-shot',
+    name: 'Shot bypass',
+    description:
+      'Un shot d’espresso dilué avec de l’eau chaude ajoutée après l’extraction, plutôt que préparé plus longtemps. Il sert à réduire la force ou à augmenter le volume (un americano est une boisson bypass courante) sans modifier l’extraction elle-même.',
+  },
+  {
+    id: 'single-dosing',
+    name: 'Dosage individuel',
+    description:
+      'Moudre uniquement la quantité exacte de café nécessaire pour une dose à chaque fois, plutôt que de garder une réserve de grains dans la trémie du moulin. Courant sur les moulins à espresso pour garder chaque dose fraîche et éviter que le goût d’un café ne se mélange au suivant.',
+  },
+  {
+    id: 'retention',
+    name: 'Rétention',
+    description:
+      'Café moulu qui reste piégé entre les doses dans la goulotte, les meules ou la sortie d’un moulin, et qui peut se mélanger à la mouture suivante. Les moulins à dosage individuel sont généralement conçus pour minimiser la rétention ; les moulins à trémie en retiennent davantage, mais cela importe moins si l’on moud en continu le même grain.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Ai-je besoin d’un outil WDT ?',
+    a: `Non. Une fine aiguille, un bâtonnet à cocktail ou un outil WDT font tous le même travail de casser les grumeaux avant de tasser. Voir l’explication de <a href="${S.clive.url}">Clive Coffee</a> et celle de <a href="${S.scg.url}">Seattle Coffee Gear</a> sur le comment et le pourquoi.`,
+  },
+  {
+    q: 'Quelle est la différence entre un Q Grader et un barista ?',
+    a: 'Un barista prépare du café ; un Q Grader est certifié pour évaluer et déguster professionnellement le café vert (non torréfié) selon des normes internationales, principalement utilisé dans l’achat et la vente, pas dans un café.',
+  },
+  {
+    q: 'La rétention compte-t-elle pour un moulin domestique ?',
+    a: 'Surtout si vous changez souvent de café : quelques grammes du café d’hier mélangés à la mouture d’aujourd’hui comptent davantage quand les cafés sont très différents. Si vous moulez le même sachet pendant plusieurs jours, la rétention change à peine ce qui finit dans la tasse.',
+  },
+];
+---
+
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Mots du café"
+  schema={[definedTermSetSchema({ name: 'Termes du matériel à café', path: PATH, terms: TERMS }), faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Termes du matériel à café', path: PATH }]}
+>
+  {hero && <ArticleHero src={hero} alt="Deux moulins à espresso avec leurs trémies à grains et carters de meules, distributeurs de grains remplis, côte à côte sur un comptoir de café" />}
+
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> les mots que l’on rencontre autour des moulins et de la
+      préparation de l’espresso : ce que font vraiment les meules, ce que signifient WDT et
+      dosage individuel, pour quoi un Q Grader est certifié, et ce qu’est un shot bypass. Fait
+      partie du même glossaire que nos pages de boissons, de dégustation, d’extraction et de
+      termes sur les grains et la torréfaction. Voir le <a href="/guides/glossary/">glossaire complet</a>
+      pour tous les termes en une seule liste.
+    </p>
+  </div>
+
+  <dl>
+    {TERMS.map((t) => (
+      <div id={t.id}>
+        <dt><h2>{t.name}</h2></dt>
+        <dd><p>{t.description}</p></dd>
+      </div>
+    ))}
+  </dl>
+
+  <Faq items={faq} />
+  <Sources
+    locale="fr"
+    items={[
+      { ...S.dcn, note: 'origine du WDT et la date de 2005, en anglais' },
+      { ...S.clive, note: 'technique WDT et si elle est nécessaire, en anglais' },
+      { ...S.scg, note: 'mécanique du WDT, en anglais' },
+      { ...S.sca, note: 'programme Q Grader, opérateur actuel et histoire, en anglais' },
+      { ...S.conicalFlat, note: 'formes de meules, en détail' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>
+
+<style>
+  .summary {
+    background: var(--oat-deep);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary p {
+    margin: 0;
+  }
+  dl > div {
+    margin-bottom: 1.5rem;
+  }
+  dt h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+    color: var(--terracotta-dark);
+  }
+  dd {
+    margin: 0;
+  }
+  dd p {
+    margin: 0;
+  }
+</style>

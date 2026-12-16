@@ -255,6 +255,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wie-eine-mokakanne-funktioniert/',
     fr: '/fr/comment-fonctionne-une-cafetiere-italienne/',
   },
+  '/guides/coffee-equipment-terms/': {
+    es: '/es/terminos-de-equipo-de-cafe/',
+    de: '/de/kaffeeausruestung-begriffe/',
+    fr: '/fr/termes-du-materiel-a-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
