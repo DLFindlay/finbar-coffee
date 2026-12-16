@@ -7109,3 +7109,46 @@ Netlify deploy status: unchanged. Every deploy on this account has shown "Skippe
 credit usage exceeded" across every check run this session and prior sessions, with no change in
 reason or pattern. None of batches 52-56's shipped translation work is live on finbarcoffee.com.
 Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation batch 57: nitro-vs-regular-cold-brew (es/de/fr)
+
+Translated `/guides/nitro-vs-regular-cold-brew/` into Spanish, German and French. Source is
+Stumptown Coffee's own support article and Healthline: nitro cold brew uses the exact same coffee
+concentrate as regular cold brew, with nitrogen gas dissolved in at the point of serving rather
+than mixed in during the brew. Covers why the nitrogen gives a cascading, creamy head (fine bubbles
+forced through a narrow valve, the same stout-tap effect), that it doesn't change caffeine content,
+and Healthline's note on perceived sweetness. No "sources disagree" framing needed here; the two
+sources are complementary rather than conflicting.
+
+Inline SVG process diagram (cold brew concentrate branching into regular-over-ice vs.
+nitrogen-forced-through-valve) translated in place, continuing the page-local inline-SVG pattern
+confirmed in batches 52-55 and 57: no locale-prop addition needed since it's built directly in the
+page rather than as a separate shared component (unlike batch 56's `GrinderZeroDiagram`).
+
+The `cold-brew-dilution-calculator` cross-link, gated via `isLive()` in the English source, is now
+confirmed already translated, so it was routed through `translationsFor('/cold-brew-dilution-
+calculator/').{locale}` in all three translations rather than copied as a stale `isLive()` gate.
+
+Checks: `astro check` 376 files/0 errors/0 warnings/0 hints; `build` 589 pages; `check-links` 36748
+links/590 pages; `check-copy` 586 pages; `check-mobile` 588 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on the
+French file: 33 real curly apostrophes rendered, 0 literal backslash-escape sequences.
+
+Commit: `ac3dd13` (translation, includes the `i18n.ts` registration). Fetched and compared against
+`FETCH_HEAD` before both commit and push; pushed cleanly with no concurrent-session conflicts.
+
+Running total: 43 of 97 guide/tool/recipe pages translated (confirmed via `grep -c "^  '/guides/"
+src/lib/i18n.ts`).
+
+Remaining untranslated candidates to check next: `ristretto-vs-lungo-vs-espresso` (the last of the
+three pages flagged in batch 55's log as needing the per-page diagram check), plus the
+longer-standing open items: the `james-hoffmann-moka-pot` dynamic `[slug].astro` recipe (still not
+investigated), the `glossary` hub (deferred pending `coffee-drinks-glossary` and
+`coffee-bean-and-roast-terms`), and the `EspressoDiagram`/`RoastTimelineDiagram` locale-prop gap
+still blocking `what-is-espresso` and `coffee-bean-and-roast-terms` (now the only two diagram
+components left without locale support).
+
+Netlify deploy status: unchanged. Every deploy on this account has shown "Skipped due to account
+credit usage exceeded" across every check run this session and prior sessions, with no change in
+reason or pattern. None of batches 52-57's shipped translation work is live on finbarcoffee.com.
+Re-checking `netlify-open-deployments` next to confirm.
