@@ -7686,3 +7686,53 @@ Still outstanding, tracked from slice 5 and unchanged by this one:
 - **`data/grinders.json`'s `step_note` field** (free-text per-grinder prose) is not translated and
   still renders in English on translated pages, inside the FAQ JSON-LD. A separate, larger
   undertaking (32 grinders × 3 locales) not yet scoped.
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 7: GrinderRangeDiagram locale support
+
+Closes the first of the two gaps slice 6 flagged as still outstanding.
+
+- **New `GRINDER_RANGE_DIAGRAM_STRINGS` dictionary** (`src/lib/i18n-strings.ts`): es/de/fr for the
+  SVG's internal a11y `<title>`/`<desc>` (built from per-row and per-brew-method template
+  functions, not static strings, since the diagram text is assembled from `data/grinders.json`'s
+  numbers at build time), the burr-size/type line, the "no range in our dataset" fallback per
+  band, and the "BREW-METHOD TARGETS (GRIND SIZE CHART)" heading. Reuses
+  `GRINDER_PAGE_STRINGS.rangeLabel` (capitalized for the row labels) and `BREW_METHOD_I18N` for
+  each brew method's localized name, rather than inventing a second translation surface for the
+  same words — and matches the exact phrasing precedent already shipped in `[id].astro`'s FAQ
+  answers for the burr-size/type sentence (`Muelas de {mm} mm {burrType}` / `{mm} mm
+  {burrType}-Mahlwerk` / `Des meules de {mm} mm {burrType}`), rather than inventing new phrasing
+  for the same fact. Units switched from spelled-out "microns"/"micras"/"Mikrometer" to "µm" to
+  match the convention already used elsewhere on the site (e.g. the nearby-grinders comparison
+  text).
+- **`GrinderRangeDiagram.astro`** given an optional `locale?: Locale` prop, with every string in
+  the SVG (title, desc, row labels, burr line, per-row "no range" fallback, the targets heading,
+  and each brew-method row's own label) switched to `t?.field ?? 'English default'`. The brew
+  method row label reuses `BREW_METHOD_I18N[locale][id].name` through the same `short()` helper
+  that strips a parenthetical on every locale; the English-only "Automatic drip machine" → "Drip
+  machine" abbreviation stays English-only (noted in a code comment) since there's no translated
+  short form yet and a parenthetical-only strip still keeps the narrow left-gutter layout working
+  at 320px on every locale (confirmed by `check-mobile`, no clipping/overflow regression).
+- **Real bug caught and fixed**: `src/pages/grinders/[id].astro` built and passed `locale` to
+  every other part of the page but never to `<GrinderRangeDiagram grinder={g} name={name} />` —
+  so even after wiring the component's own locale support, the rendered diagram on every
+  translated grinder page was still rendering in English until this was added
+  (`locale={locale}`). Caught by spot-checking the actual built HTML rather than trusting the
+  component change alone — same verification habit that caught slice 5's missing
+  `<Article locale={locale}>` bug.
+- **Verification**: `tsc --noEmit` clean; `astro check` 388 files/0/0/0; full `build` 1480 pages
+  (unchanged count — no new routes, just richer existing ones); `check-links` 110203
+  links/1481 pages; `check-copy` 1477 pages; `check-mobile` 1479 pages; `check-creatives` clean;
+  `npm test` 5/5 — all pass. Spot-checked the rendered SVG `<title>`/`<desc>`/row-label/heading
+  text on `timemore-c2` in all three locales plus English (confirmed English unchanged, and each
+  locale showing its own translated sentences, e.g. ES: "rangos de molienda en nuestros datos
+  frente a los objetivos por método de preparación" / "38 mm muelas cónicas" / "sin rango de
+  espresso en nuestros datos"). Diffed the full English `/grinders/` tree before/after this slice:
+  every page differed only in the already-known random `diagram-<hash>-dialog` id and a harmless
+  CSS-chunk reordering (same rules, different concatenation order) — no content regression.
+- Commit: `fa0e004` (fetched/compared first against `FETCH_HEAD`, matched, no concurrent pushes).
+  Pushed clean.
+
+Remaining outstanding from slice 6, unchanged by this one:
+- **`data/grinders.json`'s `step_note` field** (free-text per-grinder prose) is still untranslated
+  and renders in English on translated pages, inside the FAQ JSON-LD. A separate, larger
+  undertaking (32 grinders × 3 locales) not yet scoped.
