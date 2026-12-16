@@ -6065,3 +6065,42 @@ prop at all and is evergreen/live, worth picking from next once the fixed-date c
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 36: grind-size-is-the-recipe translated, no cross-link backfill needed (commit 90f80eb)
+
+**Translation of `/guides/grind-size-is-the-recipe/` into es/de/fr.** Confirmed live via
+`published="2026-12-16"` (today) before starting. Registered
+`/es/el-tamano-de-molienda-es-la-receta/`, `/de/der-mahlgrad-ist-das-rezept/`,
+`/fr/la-mouture-cest-la-recette/` in `i18n.ts`. This page has no internal `/guides/` or
+`/grinders/` links at all to route through `translationsFor`; its one outbound link, to the
+author's own company site (Cinder & Cup's English-language grind-size guide, cinderandcup.shop),
+keeps its original URL with a localized "(in English)"-style suffix on the anchor text, same
+convention as batches 34-35. Full translation of all FAQ items, the Faq component's `heading`
+prop, both inline-figure captions, and the author bio.
+
+**No cross-link backfill needed** — `grep -rl "grind-size-is-the-recipe" src/pages/es src/pages/de
+src/pages/fr` matched only the new translation files' own doc comments.
+
+Full check suite green: `npx astro check` → 313 files, 0 errors (up from 310); `npm run build` →
+526 pages (up from 523); `npm run check-links` → 34048 internal links across 527 pages all resolve;
+`npm run check-copy` → 523 pages pass; `npm run check-mobile` → 525 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean. `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`196394d`)
+before commit (`90f80eb`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`196394d..90f80eb`).
+
+**Running total:** 36 of 97 remaining hand-authored English pages translated (adds
+`grind-size-is-the-recipe`). 21 of 67 guides under `/guides/` now translated. `/grinders/` remains
+the large remaining target, still gated behind Phase 2. `best-water-for-coffee` and
+`coffee-drinks-glossary` remain excluded until their `STAGE` dates pass. With both confirmed-live
+fixed-date candidates found this session now translated, the next batch should pick from the
+evergreen "Coffee words" glossary cluster (no `published` prop, unconditionally live):
+`what-is-espresso`, `is-coffee-a-fruit`, the moka-pot pages (`moka-pot-sizes`,
+`moka-pots-compared`, `moka-pot-gaskets`, `how-a-moka-pot-works`), `coffee-bean-and-roast-terms`,
+`coffee-equipment-terms`, `glossary`, `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `whole-bean-to-ground-coffee-ratio`,
+`why-finland-drinks-the-most-coffee` — each should be individually confirmed live (no `published`
+prop, not `STAGE`-gated) via `grep -n "<Article"` before translating, per the batch-32 lesson.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
