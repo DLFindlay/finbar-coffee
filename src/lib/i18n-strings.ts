@@ -3128,3 +3128,57 @@ export const GRINDER_HUB_STRINGS: Record<Locale, GrinderHubStrings> = {
     nextSubmitLinkText: 'parlez-nous d’un moulin qui nous manque',
   },
 };
+
+/** Translated strings for the inline SVG on /grinders/{id}/ (GrinderRangeDiagram.astro, wrapped in
+ * DiagramFigure -- DiagramFigure's own title bar text is GRINDER_PAGE_STRINGS.diagramTitle(); this
+ * covers only the SVG's internal a11y <title>/<desc> and on-chart labels). Reuses
+ * GRINDER_PAGE_STRINGS.rangeLabel for the espresso/filter/coarse band words (capitalized here for
+ * row labels) and BREW_METHOD_I18N for each brew method's own name, same as the rest of the
+ * /grinders/ page family. */
+export interface GrinderRangeDiagramStrings {
+  svgTitle: (name: string) => string;
+  descRange: (label: string, r: { min: number; max: number } | null) => string;
+  noneInDataset: string;
+  descTarget: (name: string, min: number, max: number, withinReach: boolean) => string;
+  withinReach: string;
+  outsideRanges: string;
+  burrsLabel: (mm: number, burrType: string) => string;
+  noRangeInDataset: (label: string) => string;
+  brewMethodTargetsHeading: string;
+}
+
+export const GRINDER_RANGE_DIAGRAM_STRINGS: Record<Locale, GrinderRangeDiagramStrings> = {
+  es: {
+    svgTitle: (name) => `${name}: rangos de molienda en nuestros datos frente a los objetivos por método de preparación`,
+    descRange: (label, r) => `Rango de ${label}: ${r ? `${r.min} a ${r.max} µm` : 'ninguno en nuestros datos'}`,
+    noneInDataset: 'ninguno en nuestros datos',
+    descTarget: (name, min, max, withinReach) => `Objetivo de ${name} ${min} a ${max} µm: ${withinReach ? 'dentro del alcance' : 'fuera de sus rangos'}`,
+    withinReach: 'dentro del alcance',
+    outsideRanges: 'fuera de sus rangos',
+    burrsLabel: (mm, burrType) => `${mm} mm muelas ${burrType}`,
+    noRangeInDataset: (label) => `sin rango de ${label.toLowerCase()} en nuestros datos`,
+    brewMethodTargetsHeading: 'OBJETIVOS POR MÉTODO (TABLA DE TAMAÑO DE MOLIENDA)',
+  },
+  de: {
+    svgTitle: (name) => `${name}: Mahlbereiche in unseren Daten im Vergleich zu den Zielwerten je Brühmethode`,
+    descRange: (label, r) => `${label}-Bereich: ${r ? `${r.min} bis ${r.max} µm` : 'keiner in unseren Daten'}`,
+    noneInDataset: 'keiner in unseren Daten',
+    descTarget: (name, min, max, withinReach) => `${name}-Zielwert ${min} bis ${max} µm: ${withinReach ? 'erreichbar' : 'außerhalb der Bereiche'}`,
+    withinReach: 'erreichbar',
+    outsideRanges: 'außerhalb der Bereiche',
+    burrsLabel: (mm, burrType) => `${mm} mm ${burrType}-Mahlwerk`,
+    noRangeInDataset: (label) => `kein ${label}-Bereich in unseren Daten`,
+    brewMethodTargetsHeading: 'ZIELWERTE JE BRÜHMETHODE (MAHLGRAD-TABELLE)',
+  },
+  fr: {
+    svgTitle: (name) => `${name} : plages de mouture dans nos données par rapport aux cibles par méthode d’infusion`,
+    descRange: (label, r) => `Plage ${label} : ${r ? `${r.min} à ${r.max} µm` : 'aucune dans nos données'}`,
+    noneInDataset: 'aucune dans nos données',
+    descTarget: (name, min, max, withinReach) => `Cible ${name} ${min} à ${max} µm : ${withinReach ? 'à portée' : 'hors de ses plages'}`,
+    withinReach: 'à portée',
+    outsideRanges: 'hors de ses plages',
+    burrsLabel: (mm, burrType) => `${mm} mm meules ${burrType}`,
+    noRangeInDataset: (label) => `aucune plage ${label.toLowerCase()} dans nos données`,
+    brewMethodTargetsHeading: 'CIBLES PAR MÉTHODE (TABLEAU DE TAILLE DE MOUTURE)',
+  },
+};

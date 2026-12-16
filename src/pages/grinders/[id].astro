@@ -181,7 +181,7 @@ const faq = t
   </div>
 
   <DiagramFigure title={t ? t.diagramTitle(name) : `${name} grind ranges`} filename={`${g.id}-grind-ranges`}>
-    <GrinderRangeDiagram grinder={g} name={name} />
+    <GrinderRangeDiagram grinder={g} name={name} locale={locale} />
   </DiagramFigure>
   <p class="small muted">
     {t?.diagramNote ?? 'Bars on top are this grinder’s ranges in our dataset. Underneath are the grind size chart’s target for each brew method: filled where one of this grinder’s ranges overlaps it, outlined where none does.'}

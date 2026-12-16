@@ -8,12 +8,22 @@
 import type { Grinder } from '../lib/grinder-schema';
 import { BREW_METHODS } from '../lib/brew-methods';
 import { reaches } from '../lib/grinder-ranges';
+import type { Locale } from '../lib/i18n';
+import { GRINDER_RANGE_DIAGRAM_STRINGS, GRINDER_PAGE_STRINGS, GRINDER_FILTER_STRINGS } from '../lib/i18n-strings';
+import { BREW_METHOD_I18N } from '../lib/i18n-brew-methods';
 
 interface Props {
   grinder: Grinder;
   name: string;
+  locale?: Locale;
 }
-const { grinder: g, name } = Astro.props;
+const { grinder: g, name, locale } = Astro.props;
+const t = locale ? GRINDER_RANGE_DIAGRAM_STRINGS[locale] : undefined;
+const tp = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "conical"/"flat" lowercased, same pattern as [id].astro's burrTypeWord. */
+const burrTypeWord = locale ? GRINDER_FILTER_STRINGS[locale].burrTypeLabel[g.burr_type].toLowerCase() : g.burr_type;
+const methodName = (id: string, fallback: string) => (locale ? (BREW_METHOD_I18N[locale][id]?.name ?? fallback) : fallback);
 
 const MAX = 1500;
 const W = 480;
@@ -23,9 +33,9 @@ const x = (um: number) => left + (Math.min(um, MAX) / MAX) * (W - left - right);
 const COLOR = { espresso: '#2B1B14', filter: '#B5542D', coarse: '#8F4021' } as const;
 
 const ranges = [
-  { key: 'espresso', label: 'Espresso', r: g.espresso_um },
-  { key: 'filter', label: 'Filter', r: g.filter_um },
-  { key: 'coarse', label: 'Coarse', r: g.coarse_um },
+  { key: 'espresso', label: tp ? capitalize(tp.rangeLabel.espresso) : 'Espresso', r: g.espresso_um },
+  { key: 'filter', label: tp ? capitalize(tp.rangeLabel.filter) : 'Filter', r: g.filter_um },
+  { key: 'coarse', label: tp ? capitalize(tp.rangeLabel.coarse) : 'Coarse', r: g.coarse_um },
 ] as const;
 
 const top = 40;
@@ -37,19 +47,28 @@ const H = axisY + 26;
 const ticks = [0, 250, 500, 750, 1000, 1250, 1500];
 
 const desc = [
-  ...ranges.map((x) => `${x.label} range: ${x.r ? `${x.r.min} to ${x.r.max} microns` : 'none in our dataset'}`),
-  ...BREW_METHODS.map((m) => `${m.name} target ${m.micron.min} to ${m.micron.max} microns: ${reaches(g, m) ? 'within reach' : 'outside its ranges'}`),
+  ...ranges.map((x) =>
+    t ? t.descRange(x.label, x.r) : `${x.label} range: ${x.r ? `${x.r.min} to ${x.r.max} microns` : 'none in our dataset'}`,
+  ),
+  ...BREW_METHODS.map((m) =>
+    t
+      ? t.descTarget(methodName(m.id, m.name), m.micron.min, m.micron.max, reaches(g, m))
+      : `${m.name} target ${m.micron.min} to ${m.micron.max} microns: ${reaches(g, m) ? 'within reach' : 'outside its ranges'}`,
+  ),
 ].join('. ');
 const uid = `grd-${g.id}`;
 // Short row labels so the left gutter fits at 320px; the full names are in <desc> and the page text.
-const short = (n: string) => n.replace(/ \(.*\)/, '').replace('Automatic drip machine', 'Drip machine');
+// Only the English "Automatic drip machine" -> "Drip machine" shortening is applied here -- a
+// translated page shows BREW_METHOD_I18N's full localized name instead, same tradeoff as every
+// other translated page's narrow-gutter labels on this site.
+const short = (n: string) => (locale ? n.replace(/ \(.*\)/, '') : n.replace(/ \(.*\)/, '').replace('Automatic drip machine', 'Drip machine'));
 ---
 <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t ${uid}-d`} xmlns="http://www.w3.org/2000/svg" class="grd">
-  <title id={`${uid}-t`}>{name}: grind ranges in our dataset against brew-method targets</title>
+  <title id={`${uid}-t`}>{t ? t.svgTitle(name) : `${name}: grind ranges in our dataset against brew-method targets`}</title>
   <desc id={`${uid}-d`}>{desc}.</desc>
   <rect x="0" y="0" width={W} height={H} rx="12" fill="#FFFFFF" />
   <text x="14" y="24" font-size="14" font-weight="700" fill="#2B1B14">{name}</text>
-  <text x={W - right} y="24" text-anchor="end" font-size="11" fill="#6B5F53">{g.burr_size_mm} mm {g.burr_type} burrs</text>
+  <text x={W - right} y="24" text-anchor="end" font-size="11" fill="#6B5F53">{t ? t.burrsLabel(g.burr_size_mm, burrTypeWord) : `${g.burr_size_mm} mm ${g.burr_type} burrs`}</text>
 
   {ticks.map((t) => (
     <line x1={x(t)} x2={x(t)} y1={top - 4} y2={axisY} stroke="#D9CCB8" stroke-dasharray="2 4" />
@@ -70,20 +89,20 @@ const short = (n: string) => n.replace(/ \(.*\)/, '').replace('Automatic drip ma
           >{row.r.min}–{row.r.max} µm</text>
         </>
       ) : (
-        <text x={left} y={top + i * rangeH + 19} font-size="11.5" font-style="italic" fill="#6B5F53">no {row.label.toLowerCase()} range in our dataset</text>
+        <text x={left} y={top + i * rangeH + 19} font-size="11.5" font-style="italic" fill="#6B5F53">{t ? t.noRangeInDataset(row.label) : `no ${row.label.toLowerCase()} range in our dataset`}</text>
       )}
     </g>
   ))}
 
   <line x1="14" x2={W - right} y1={methodsTop - 16} y2={methodsTop - 16} stroke="#E5DDD0" />
-  <text x="14" y={methodsTop - 2} font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">BREW-METHOD TARGETS (GRIND SIZE CHART)</text>
+  <text x="14" y={methodsTop - 2} font-size="11" font-weight="700" fill="#6B5F53" letter-spacing="0.5">{t?.brewMethodTargetsHeading ?? 'BREW-METHOD TARGETS (GRIND SIZE CHART)'}</text>
 
   {BREW_METHODS.map((m, i) => {
     const ok = reaches(g, m);
     const yy = methodsTop + 8 + i * methodH;
     return (
       <g>
-        <text x={left - 10} y={yy + 11} text-anchor="end" font-size="11.5" fill={ok ? '#2B1B14' : '#8A7E72'}>{short(m.name)}</text>
+        <text x={left - 10} y={yy + 11} text-anchor="end" font-size="11.5" fill={ok ? '#2B1B14' : '#8A7E72'}>{short(methodName(m.id, m.name))}</text>
         <rect
           x={x(m.micron.min)}
           y={yy}
