@@ -1306,6 +1306,20 @@ antithesis" construction ("X, not Y") that reads as AI-written.
   platform limitation for this pin and make sure the *next* pin (posted after the domain has had
   time to settle as claimed) gets its link at publish time instead of needing a retrofit.
 
+**2026-12-16, four days after the domain claim — second pin, link entered at publish time as
+instructed above:** posted the `how-to-zero-a-grinder-dial` article pin (board "Espresso & Brewing
+Guides"), typing `https://finbarcoffee.com/guides/how-to-zero-a-grinder-dial/` into the Link field
+at creation time rather than retrofitting it after. Same result as the first pin: the field
+immediately showed "This link is blocked because it may not meet our content policies."; cleared
+and retyped once, blocked again, persisting after blur. Published with the Link field empty
+(brand-awareness only, same workaround as the first pin) rather than keep hammering it same-run.
+Two data points four days apart, both blocked at entry time rather than failing to persist after a
+successful-looking save — this reads less like a propagation delay from the domain claim and more
+like a standing Pinterest trust/spam-filter block specific to `finbarcoffee.com`. Open follow-up,
+unchanged: if a future pin's link is ever accepted cleanly, note what else changed (more site
+traffic/age, a different URL shape, manual Pinterest support contact, etc.) so the fix is
+understood rather than assumed to have resolved itself.
+
 **Content pipeline (news/low-hanging-fruit sourcing) and the Ireland+coffee article: no standing
 process exists yet beyond the keyword-research passes already logged above** (the "Day 3"-style
 cadence in the decision logs is staged publishing of already-written content, not live news-jacking).
