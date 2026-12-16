@@ -1,0 +1,215 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/french-press-troubleshooting-hero.jpg';
+
+/**
+ * French translation of /guides/french-press-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 54). `live: STAGE.frenchPressTroubleshooting` = 2026-12-13, already live.
+ * Table and two-panel SVG diagram translated in place. All four cross-links are now confirmed
+ * translated, so all four are routed through `translationsFor`.
+ */
+const title = 'Dépannage de la cafetière à piston : trouble, amer, faible ou difficile à presser';
+const description =
+  'Trouble et amer sont deux problèmes distincts avec deux solutions différentes. Seattle Coffee Gear et Complete Home Barista sur la mouture, la température de l’eau, le temps d’infusion et la vérification du joint du filtre que la plupart des guides omettent.';
+const CHECKED = '2026-12-13';
+const extractionHref = translationsFor('/guides/coffee-extraction-terms/').fr;
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').fr;
+const grinderHref = translationsFor('/guides/best-coffee-grinders/').fr;
+const pourOverHref = translationsFor('/guides/pour-over-troubleshooting/').fr ?? '/guides/pour-over-troubleshooting/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, « Why Are There Grounds in My Coffee? »',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/grounds-in-coffee-or-espresso-cup',
+  },
+  chb: {
+    label: 'Complete Home Barista, « Why Does My French Press Taste Bitter and Muddy? »',
+    url: 'https://completehomebarista.com/faqs/brewing-methods/french-press/french-press-bitter-and-muddy/',
+  },
+};
+
+const rows = [
+  {
+    symptom: 'Texture trouble, granuleuse, avec du dépôt',
+    cause: `Des fines qui passent à travers le filtre à mailles, généralement à cause d’une mouture trop fine ou d’un moulin à lames (${S.chb.label.split(',')[0]})`,
+    fix: 'Moudre un cran plus grossier ; arrêter d’utiliser un moulin à lames si c’est encore le cas',
+  },
+  {
+    symptom: 'Dépôt épais, bien au-delà d’une fine couche de sédiment',
+    cause: `Peut encore venir de la mouture, mais vérifiez aussi que le filtre ferme bien : une grille déformée, un espace sur le bord, ou des pièces mal remontées (${S.scg.label.split(',')[0]})`,
+    fix: 'Démonter le piston et vérifier l’ensemble du filtre avant de réajuster la mouture',
+  },
+  {
+    symptom: 'Arrière-goût amer et âpre',
+    cause: `Surextraction : infusion de plus de 4 minutes, eau trop chaude, ou café laissé dans la cafetière après avoir pressé (${S.chb.label.split(',')[0]})`,
+    fix: 'Infuser exactement 4 minutes, maintenir l’eau entre 90 et 93 °C, et verser tout le café juste après avoir pressé',
+  },
+  {
+    symptom: 'Faible ou acide',
+    cause: 'Mouture trop grossière, trop peu de café pour la proportion, ou eau refroidie avant la préparation',
+    fix: 'Moudre un cran plus fin ou augmenter légèrement la dose ; vérifier votre proportion avec notre guide du ratio café-eau',
+  },
+  {
+    symptom: 'Difficile à presser, forte résistance sur le piston',
+    cause: `Mouture trop fine, qui obstrue la grille (${S.scg.label.split(',')[0]})`,
+    fix: 'Moudre plus grossier ; un piston qui descend sans aucune résistance signale le problème inverse, trop grossier',
+  },
+  {
+    symptom: 'Dépôt fin et constant qui ne gêne pas',
+    cause: `Normal. Une cafetière à piston « laisse toujours un peu de dépôt » par conception (${S.scg.label.split(',')[0]})`,
+    fix: 'Rien à corriger ; arrêtez de verser le dernier fond de tasse si vous voulez le minimiser davantage',
+  },
+];
+
+const faq = [
+  {
+    q: 'Pourquoi mon café en cafetière à piston est-il trouble ou granuleux ?',
+    a: `La turbidité vient des fines, les plus petites particules produites par la mouture, qui passent à travers le filtre à mailles métalliques de la cafetière au lieu d’être retenues. ${S.chb.label.split(',')[0]} cite comme causes principales un moulin à lames (qui produit bien plus de fines qu’un moulin à meules), une mouture trop fine avec un moulin à meules, un pressage trop rapide, et le fait de verser depuis le fond de la cafetière, ce qui remet le dépôt en suspension.`,
+  },
+  {
+    q: 'Un peu de dépôt dans le café en cafetière à piston est-il normal ?',
+    a: `Oui. ${S.scg.label.split(',')[0]} précise explicitement qu’une cafetière à piston « laisse toujours un peu de dépôt » par conception, car son filtre à mailles est fait pour laisser passer les fines, contrairement à un filtre en papier. Une fine couche de sédiment au fond de la tasse fait partie du corps plus plein de cette méthode, ce n’est pas un défaut. Un dépôt épais, bien au-delà de cette fine couche, est le signe qu’il y a vraiment un problème.`,
+  },
+  {
+    q: 'Mon café en cafetière à piston est amer. Que dois-je changer en premier ?',
+    a: `Vérifiez le temps d’infusion et la température de l’eau avant de toucher à la mouture. ${S.chb.label.split(',')[0]} donne des chiffres précis : infuser 4 minutes, chronométrées, et maintenir l’eau entre 90 et 93 °C, pas bouillante. Un détail facile à manquer est aussi signalé : laisser le café infusé dans la cafetière après avoir pressé continue de l’extraire, donc versez tout immédiatement dans une carafe à part.`,
+  },
+  {
+    q: 'J’ai un dépôt épais, pas juste un léger sédiment. Qu’est-ce que ça pourrait être d’autre ?',
+    a: `${S.scg.label.split(',')[0]} pointe une cause que la plupart des conseils centrés sur la mouture omettent : le filtre lui-même qui ne ferme pas correctement. Il est recommandé de démonter le piston et de vérifier l’ensemble du filtre à la recherche d’une grille déformée, d’un espace sur le bord, ou de pièces remontées dans le mauvais ordre, chacun de ces défauts laissant passer du marc qu’une mouture correcte ne laisserait pas passer autrement.`,
+  },
+  {
+    q: 'Faut-il presser vite ou lentement ?',
+    a: `Lentement. ${S.chb.label.split(',')[0]} recommande de presser sur 30 secondes ou plus avec une pression douce et régulière, car pousser fort remet en suspension le marc déposé au lieu de le laisser au fond. ${S.scg.label.split(',')[0]} est d’accord sur le principe, citant « presser trop vite » parmi les habitudes qui aggravent la turbidité.`,
+  },
+  {
+    q: 'Quelle taille de mouture utiliser pour une cafetière à piston ?',
+    a: `Une mouture grossière, à peu près la texture de gros sel de mer ou de chapelure, est le point de départ standard pour les deux sources. Si vous êtes encore en train de régler un moulin à meules pour cela, ${
+      grinderHref
+        ? `consultez notre guide des <a href="${grinderHref}">meilleurs moulins à café</a> pour des options classées par méthode de préparation.`
+        : 'une mouture régulière à meules compte ici plus que pour presque toute autre méthode, car des tailles de particules incohérentes sont précisément ce qui cause la turbidité en premier lieu.'
+    }`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.frenchPressTroubleshooting} eyebrow="Dépannage" author="caitriona" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Dépannage de la cafetière à piston', path: '/fr/depannage-de-la-cafetiere-a-piston/' }]}>
+  <ArticleHero src={heroImage} alt="Une cafetière à piston avec du marc de café en train d’être pressé" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> la turbidité et l’amertume sont deux problèmes différents.
+      La turbidité signifie que des fines passent à travers le filtre à mailles, presque
+      toujours à cause d’une mouture trop fine ou d’un moulin à lames ; l’amertume
+      signifie une surextraction, due à une infusion trop longue, une eau trop chaude, ou un café
+      laissé dans la cafetière après avoir pressé. Seattle Coffee Gear et Complete Home Barista
+      s’accordent sur ces deux causes, et Seattle Coffee Gear ajoute une vérification que la
+      plupart des guides omettent : un filtre qui ne ferme pas correctement peut causer un dépôt
+      épais même avec la bonne mouture.
+    </p>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Symptôme</th><th scope="col">Cause probable</th><th scope="col">Quoi essayer</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <DiagramFigure title="Deux problèmes différents, deux solutions différentes" filename="french-press-muddy-vs-bitter">
+    <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Café trouble en cafetière à piston, un problème de filtration dû aux fines, à la mouture ou au moulin à lames ou à un mauvais joint de filtre, contre amer, un problème d’extraction dû au temps d’infusion, à la température de l’eau ou au café laissé reposer après avoir pressé">
+      <rect x="10" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="160" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Trouble / granuleux</text>
+      <text x="160" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Un problème de filtration</text>
+      <text x="30" y="95" font-size="13" fill="#2B1B14">• Mouture trop fine</text>
+      <text x="30" y="120" font-size="13" fill="#2B1B14">• Moulin à lames utilisé</text>
+      <text x="30" y="145" font-size="13" fill="#2B1B14">• Pressé trop vite</text>
+      <text x="30" y="170" font-size="13" fill="#2B1B14">• Versé depuis le fond</text>
+      <text x="30" y="195" font-size="13" fill="#2B1B14">• Filtre à mailles qui fuit</text>
+      <rect x="20" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="160" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Solution : moudre plus grossier, vérifier la grille</text>
+
+      <rect x="330" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="480" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Amer / âpre</text>
+      <text x="480" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Un problème d’extraction</text>
+      <text x="350" y="95" font-size="13" fill="#2B1B14">• Infusion au-delà de 4 minutes</text>
+      <text x="350" y="120" font-size="13" fill="#2B1B14">• Eau au-delà de 90-93 °C</text>
+      <text x="350" y="145" font-size="13" fill="#2B1B14">• Laissé reposer après avoir pressé</text>
+      <text x="350" y="170" font-size="13" fill="#2B1B14">• Grains rassis ou de qualité médiocre</text>
+      <text x="350" y="195" font-size="13" fill="#2B1B14"> </text>
+      <rect x="340" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="480" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Solution : chronométrer, refroidir l’eau, verser aussitôt</text>
+    </svg>
+  </DiagramFigure>
+
+  <h2>Trouble et amer ne sont pas le même problème</h2>
+  <p>
+    {S.chb.label.split(',')[0]} traite ces deux choses comme des modes de défaillance distincts
+    qui apparaissent souvent ensemble mais ont des causes différentes (
+    <a href={S.chb.url} target="_blank" rel="noopener noreferrer">Complete Home Barista</a>
+    ). L’amertume est une surextraction : infuser plus de 4 minutes, une eau au-delà de
+    90-93 °C, ou laisser le café infusé reposer dans la cafetière après avoir pressé au lieu de
+    le verser directement dans une carafe. La turbidité est un problème de filtration : des
+    particules fines qui passent à travers la grille métallique, que ce soit à cause d’un
+    moulin à lames, d’un réglage à meules trop fin, d’un pressage trop rapide, ou du fait
+    de verser depuis le fond de la cafetière en remettant le dépôt en suspension. Traiter les
+    deux comme un seul problème, en moulant simplement plus grossier pour tout, résout la
+    turbidité mais peut laisser une tasse faible ou acide si le vrai problème venait du temps
+    d’infusion ou de la température.
+  </p>
+
+  <h2>Quand ce n’est pas la mouture : vérifier le filtre lui-même</h2>
+  <p>
+    {S.scg.label.split(',')[0]} soulève un point facile à manquer si chaque guide de dépannage
+    lu jusqu’ici pointe directement vers la taille de mouture (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ) : une cafetière à piston « laisse toujours un peu de dépôt » par conception, puisque son
+    filtre à mailles laisse volontairement passer des particules fines, contrairement à un
+    filtre en papier. Une fine couche de sédiment au fond de la tasse est normale et fait partie
+    du corps plus plein de la méthode. Un dépôt épais, bien au-delà de cela, pointe vers l’une
+    de ces deux choses : une mouture réellement trop fine, ou un filtre qui ne ferme pas
+    correctement. Dans le second cas, démontez le piston et vérifiez l’ensemble du filtre à
+    la recherche d’une grille déformée, d’un espace sur le bord, ou de pièces remontées
+    dans le mauvais ordre.
+  </p>
+
+  <h2>Procéder dans l’ordre</h2>
+  <ol>
+    <li>Goûtez et classez : texture trouble/granuleuse, arrière-goût amer/âpre, ou faible/acide, chacun pointant dans une direction différente.</li>
+    <li>Pour l’amertume, vérifiez le temps d’infusion (4 minutes) et la température de l’eau (90-93 °C) avant de toucher à la mouture.</li>
+    <li>Pour la turbidité, moulez un cran plus grossier et vérifiez que vous n’utilisez plus un moulin à lames.</li>
+    <li>Si la turbidité persiste avec une mouture correctement grossière, démontez le piston et vérifiez le filtre à mailles à la recherche de dommages ou d’un mauvais remontage.</li>
+    <li>Pressez lentement, sur 30 secondes ou plus, et versez tout le café juste après avoir pressé plutôt que de le laisser reposer dans la cafetière.</li>
+  </ol>
+
+  <p>
+    Changez une variable à la fois et refaites une infusion avant d’en changer une deuxième.{' '}
+    {ratioHref && (
+      <>Voir <a href={ratioHref}>le ratio café-eau, expliqué</a> si une tasse faible ou acide s’avère être un problème de dose plutôt que de mouture.</>
+    )}
+    {' '}Pour le même processus centré sur les symptômes avec d’autres méthodes de
+    préparation, voir notre guide de{' '}
+    <a href={pourOverHref}>dépannage du pour-over</a>, et{' '}
+    {extractionHref && <>notre guide des <a href={extractionHref}>termes de préparation et d’extraction</a></>}
+    {!extractionHref && <>notre guide des termes d’extraction</>} pour mieux comprendre ce que signifient la sous- et la surextraction.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.chb, note: 'causes de l’amertume contre la turbidité, température et temps d’infusion exacts, technique de pressage et de versement, en anglais' },
+      { ...S.scg, note: 'dépôt normal contre excessif, vérification mécanique du joint du filtre, note sur le moulin à lames, en anglais' },
+    ]}
+    locale="fr"
+  />
+</Article>

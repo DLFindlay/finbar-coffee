@@ -1,0 +1,212 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/french-press-troubleshooting-hero.jpg';
+
+/**
+ * German translation of /guides/french-press-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 54). `live: STAGE.frenchPressTroubleshooting` = 2026-12-13, already live.
+ * Table and two-panel SVG diagram translated in place. All four cross-links are now confirmed
+ * translated, so all four are routed through `translationsFor`.
+ */
+const title = 'French-Press-Fehlerbehebung: trüb, bitter, schwach oder schwer zu drücken';
+const description =
+  'Trüb und bitter sind zwei getrennte Probleme mit zwei unterschiedlichen Lösungen. Seattle Coffee Gear und Complete Home Barista zu Mahlgrad, Wassertemperatur, Ziehzeit und der Filterdichtung, die die meisten Ratgeber auslassen.';
+const CHECKED = '2026-12-13';
+const extractionHref = translationsFor('/guides/coffee-extraction-terms/').de;
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').de;
+const grinderHref = translationsFor('/guides/best-coffee-grinders/').de;
+const pourOverHref = translationsFor('/guides/pour-over-troubleshooting/').de ?? '/guides/pour-over-troubleshooting/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, „Why Are There Grounds in My Coffee?“',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/grounds-in-coffee-or-espresso-cup',
+  },
+  chb: {
+    label: 'Complete Home Barista, „Why Does My French Press Taste Bitter and Muddy?“',
+    url: 'https://completehomebarista.com/faqs/brewing-methods/french-press/french-press-bitter-and-muddy/',
+  },
+};
+
+const rows = [
+  {
+    symptom: 'Trübe, körnige, schlammige Textur',
+    cause: `Feinanteile rutschen durch das Siebfilter, meist durch einen zu feinen Mahlgrad oder eine Schlagmühle (${S.chb.label.split(',')[0]})`,
+    fix: 'Eine Stufe gröber mahlen; eine Schlagmühle nicht mehr verwenden, falls noch im Einsatz',
+  },
+  {
+    symptom: 'Starker Bodensatz, weit mehr als eine leichte Schlammschicht',
+    cause: `Kann immer noch am Mahlgrad liegen, aber auch prüfen, ob der Filter dicht schließt: ein verbogenes Sieb, ein Spalt am Rand oder falsch zusammengesetzte Teile (${S.scg.label.split(',')[0]})`,
+    fix: 'Den Presskolben auseinandernehmen und die Siebeinheit prüfen, bevor der Mahlgrad erneut angepasst wird',
+  },
+  {
+    symptom: 'Bitterer, harscher Nachgeschmack',
+    cause: `Überextraktion: länger als 4 Minuten gezogen, Wasser zu heiß, oder Kaffee nach dem Drücken in der Kanne stehen gelassen (${S.chb.label.split(',')[0]})`,
+    fix: 'Genau 4 Minuten ziehen lassen, Wasser bei 90-93 °C halten und direkt nach dem Drücken vollständig ausgießen',
+  },
+  {
+    symptom: 'Schwach oder säuerlich',
+    cause: 'Zu grober Mahlgrad, zu wenig Kaffee für das Verhältnis, oder Wasser, das vor dem Brühen abgekühlt ist',
+    fix: 'Eine Stufe feiner mahlen oder die Dosierung leicht erhöhen; das Verhältnis mit unserem Ratgeber zum Kaffee-Wasser-Verhältnis abgleichen',
+  },
+  {
+    symptom: 'Schwer zu drücken, starker Widerstand am Kolben',
+    cause: `Mahlgrad zu fein, verstopft das Sieb (${S.scg.label.split(',')[0]})`,
+    fix: 'Gröber mahlen; ein Kolben, der ohne jeden Widerstand nach unten gleitet, zeigt das Gegenteil an, zu grob',
+  },
+  {
+    symptom: 'Feiner, gleichmäßiger Bodensatz, der nicht stört',
+    cause: `Normal. Eine French Press „hinterlässt konstruktionsbedingt immer etwas Bodensatz“ (${S.scg.label.split(',')[0]})`,
+    fix: 'Nichts zu korrigieren; den letzten Schluck nicht mit eingießen, um es weiter zu minimieren',
+  },
+];
+
+const faq = [
+  {
+    q: 'Warum ist mein French-Press-Kaffee trüb oder körnig?',
+    a: `Trübheit entsteht durch Feinanteile, die kleinsten beim Mahlen entstehenden Partikel, die durch das Metallsieb der French Press rutschen, statt zurückgehalten zu werden. ${S.chb.label.split(',')[0]} nennt als Hauptursachen eine Schlagmühle (die weit mehr Feinanteile erzeugt als eine Kegel- oder Scheibenmühle), zu feines Mahlen mit einer solchen Mühle, zu schnelles Drücken und das Eingießen vom Boden der Kanne, was den Bodensatz wieder aufwirbelt.`,
+  },
+  {
+    q: 'Ist etwas Bodensatz im French-Press-Kaffee normal?',
+    a: `Ja. ${S.scg.label.split(',')[0]} stellt ausdrücklich klar, dass eine French Press „konstruktionsbedingt immer etwas Bodensatz hinterlässt“, da ihr Siebfilter, anders als ein Papierfilter, Feinanteile bewusst durchlässt. Eine dünne Schlammschicht am Boden der Tasse gehört zum volleren Körper dieser Methode und ist kein Fehler. Starker Bodensatz, deutlich über dieser dünnen Schicht, ist das Zeichen, dass tatsächlich etwas nicht stimmt.`,
+  },
+  {
+    q: 'Mein French-Press-Kaffee ist bitter. Was sollte ich zuerst ändern?',
+    a: `Vor dem Mahlgrad erst Ziehzeit und Wassertemperatur prüfen. ${S.chb.label.split(',')[0]} nennt genaue Werte: genau 4 Minuten gestoppt ziehen lassen und das Wasser bei 90-93 °C halten, nicht kochend. Außerdem wird auf eine leicht übersehene Gewohnheit hingewiesen: gebrühten Kaffee nach dem Drücken in der Kanne stehen zu lassen, extrahiert weiter, also sofort alles in eine separate Karaffe gießen.`,
+  },
+  {
+    q: 'Ich habe starken Bodensatz, nicht nur leichten Satz. Was kann es sonst sein?',
+    a: `${S.scg.label.split(',')[0]} weist auf eine Ursache hin, die die meisten auf den Mahlgrad fokussierten Ratschläge auslassen: dass der Filter selbst nicht richtig dichtet. Empfohlen wird, den Kolben auseinanderzunehmen und die Siebeinheit auf ein verbogenes Sieb, einen Spalt am Rand oder falsch zusammengesetzte Teile zu prüfen, wovon jedes Satz durchlässt, der bei korrektem Mahlgrad sonst nicht durchkäme.`,
+  },
+  {
+    q: 'Soll ich schnell oder langsam drücken?',
+    a: `Langsam. ${S.chb.label.split(',')[0]} empfiehlt, über mindestens 30 Sekunden mit sanftem, gleichmäßigem Druck zu drücken, da starkes Drücken abgesetzten Satz wieder in die Flüssigkeit aufwirbelt, statt ihn am Boden zu belassen. ${S.scg.label.split(',')[0]} stimmt grundsätzlich zu und nennt „zu schnelles Drücken“ unter den Gewohnheiten, die Trübheit verschlimmern.`,
+  },
+  {
+    q: 'Welchen Mahlgrad sollte ich für eine French Press verwenden?',
+    a: `Ein grober Mahlgrad, etwa die Textur von grobem Meersalz oder Paniermehl, ist bei beiden Quellen der Standardausgangspunkt. Wer dafür noch an einer Kegel- oder Scheibenmühle feilt, ${
+      grinderHref
+        ? `findet in unserem Ratgeber <a href="${grinderHref}">beste Kaffeemühlen</a> Optionen nach Brühmethode sortiert.`
+        : 'für den zählt ein gleichmäßiger Mahlgrad hier mehr als bei fast jeder anderen Methode, da uneinheitliche Partikelgrößen überhaupt erst Trübheit verursachen.'
+    }`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.frenchPressTroubleshooting} eyebrow="Fehlerbehebung" author="caitriona" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'French-Press-Fehlerbehebung', path: '/de/french-press-fehlerbehebung/' }]}>
+  <ArticleHero src={heroImage} alt="Eine French Press, bei der Kaffeesatz gedrückt wird" />
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> Trübheit und Bitterkeit sind zwei verschiedene Probleme.
+      Trübheit bedeutet, dass Feinanteile durch das Siebfilter rutschen, fast immer durch einen zu
+      feinen Mahlgrad oder eine Schlagmühle; Bitterkeit bedeutet Überextraktion, durch zu langes
+      Ziehen, zu heißes Wasser, oder weil der Kaffee nach dem Drücken in der Kanne stehen bleibt.
+      Seattle Coffee Gear und Complete Home Barista stimmen bei beiden Ursachen überein, und
+      Seattle Coffee Gear ergänzt eine Prüfung, die die meisten Ratgeber auslassen: ein nicht
+      richtig dichtender Filter kann starken Bodensatz verursachen, selbst bei richtigem Mahlgrad.
+    </p>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Wahrscheinliche Ursache</th><th scope="col">Was zu versuchen ist</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <DiagramFigure title="Zwei verschiedene Probleme, zwei verschiedene Lösungen" filename="french-press-muddy-vs-bitter">
+    <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trüber French-Press-Kaffee, ein Filtrationsproblem durch Feinanteile, Mahlgrad oder Schlagmühle oder eine schlechte Filterdichtung, gegenüber bitter, ein Extraktionsproblem durch Ziehzeit, Wassertemperatur oder Kaffee, der nach dem Drücken stehen bleibt">
+      <rect x="10" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="160" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Trüb / körnig</text>
+      <text x="160" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Ein Filtrationsproblem</text>
+      <text x="30" y="95" font-size="13" fill="#2B1B14">• Mahlgrad zu fein</text>
+      <text x="30" y="120" font-size="13" fill="#2B1B14">• Schlagmühle im Einsatz</text>
+      <text x="30" y="145" font-size="13" fill="#2B1B14">• Zu schnell gedrückt</text>
+      <text x="30" y="170" font-size="13" fill="#2B1B14">• Vom Boden eingegossen</text>
+      <text x="30" y="195" font-size="13" fill="#2B1B14">• Siebfilter undicht</text>
+      <rect x="20" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="160" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Lösung: gröber mahlen, Sieb prüfen</text>
+
+      <rect x="330" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="480" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Bitter / harsch</text>
+      <text x="480" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Ein Extraktionsproblem</text>
+      <text x="350" y="95" font-size="13" fill="#2B1B14">• Über 4 Minuten gezogen</text>
+      <text x="350" y="120" font-size="13" fill="#2B1B14">• Wasser über 90-93 °C</text>
+      <text x="350" y="145" font-size="13" fill="#2B1B14">• Nach dem Drücken stehen gelassen</text>
+      <text x="350" y="170" font-size="13" fill="#2B1B14">• Altbackene oder minderwertige Bohnen</text>
+      <text x="350" y="195" font-size="13" fill="#2B1B14"> </text>
+      <rect x="340" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="480" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Lösung: Zeit stoppen, Wasser kühler, direkt ausgießen</text>
+    </svg>
+  </DiagramFigure>
+
+  <h2>Trüb und bitter sind nicht dasselbe Problem</h2>
+  <p>
+    {S.chb.label.split(',')[0]} behandelt dies als zwei getrennte Fehlerarten, die oft zusammen
+    auftreten, aber unterschiedliche Ursachen haben (
+    <a href={S.chb.url} target="_blank" rel="noopener noreferrer">Complete Home Barista</a>
+    ). Bitterkeit ist Überextraktion: länger als 4 Minuten ziehen lassen, Wasser über 90-93 °C,
+    oder gebrühten Kaffee nach dem Drücken in der Kanne lassen statt ihn direkt in eine Karaffe
+    zu gießen. Trübheit ist ein Filtrationsproblem: feine Partikel, die durch das Metallsieb
+    gelangen, sei es durch eine Schlagmühle, einen zu fein eingestellten Kegel- oder
+    Scheibenmahlgrad, zu schnelles Drücken, oder Eingießen vom Boden der Kanne, wodurch
+    Bodensatz wieder aufgewirbelt wird. Beide als ein einziges Problem zu behandeln und für
+    alles einfach gröber zu mahlen, behebt die Trübheit, kann aber eine schwache oder säuerliche
+    Tasse hinterlassen, wenn das eigentliche Problem Ziehzeit oder Temperatur war.
+  </p>
+
+  <h2>Wenn es nicht am Mahlgrad liegt: den Filter selbst prüfen</h2>
+  <p>
+    {S.scg.label.split(',')[0]} macht einen Punkt, der leicht übersehen wird, wenn jeder bisher
+    gelesene Fehlerbehebungs-Ratgeber direkt auf den Mahlgrad zeigt (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ): eine French Press „hinterlässt konstruktionsbedingt immer etwas Bodensatz“, da ihr
+    Siebfilter feine Partikel absichtlich durchlässt, anders als ein Papierfilter. Eine dünne
+    Schlammschicht am Boden der Tasse ist normal und gehört zum volleren Körper der Methode.
+    Starker Bodensatz, deutlich darüber hinaus, weist auf eines von zwei Dingen hin: einen
+    tatsächlich zu feinen Mahlgrad oder einen Filter, der nicht richtig dichtet. Im zweiten Fall
+    den Kolben auseinandernehmen und die Siebeinheit auf ein verbogenes Sieb, einen Spalt am
+    Rand oder falsch zusammengesetzte Teile prüfen.
+  </p>
+
+  <h2>Schritt für Schritt vorgehen</h2>
+  <ol>
+    <li>Probieren und einordnen: trübe/körnige Textur, bitterer/harscher Nachgeschmack oder schwach/säuerlich, da jedes in eine andere Richtung weist.</li>
+    <li>Bei Bitterkeit zuerst Ziehzeit (4 Minuten) und Wassertemperatur (90-93 °C) prüfen, bevor der Mahlgrad angefasst wird.</li>
+    <li>Bei Trübheit eine Stufe gröber mahlen und prüfen, dass keine Schlagmühle mehr verwendet wird.</li>
+    <li>Bleibt die Trübheit bei korrekt grobem Mahlgrad bestehen, den Kolben auseinandernehmen und das Siebfilter auf Schäden oder falschen Zusammenbau prüfen.</li>
+    <li>Langsam drücken, über mindestens 30 Sekunden, und direkt nach dem Drücken vollständig ausgießen, statt den Kaffee in der Kanne stehen zu lassen.</li>
+  </ol>
+
+  <p>
+    Eine Variable nach der anderen ändern und vor einer zweiten Änderung neu aufbrühen.{' '}
+    {ratioHref && (
+      <>Siehe <a href={ratioHref}>das Kaffee-Wasser-Verhältnis, erklärt</a>, falls sich eine schwache oder säuerliche Tasse eher als Dosierungs- denn als Mahlgradproblem herausstellt.</>
+    )}
+    {' '}Für denselben symptomorientierten Ablauf bei anderen Brühmethoden siehe unseren
+    Ratgeber zur{' '}
+    <a href={pourOverHref}>Pour-over-Fehlerbehebung</a>, und{' '}
+    {extractionHref && <>unseren Ratgeber zu <a href={extractionHref}>Brüh- und Extraktionsbegriffen</a></>}
+    {!extractionHref && <>unseren Ratgeber zu Extraktionsbegriffen</>} für eine tiefere Erklärung von Unter- und Überextraktion.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.chb, note: 'Ursachen für Bitterkeit vs. Trübheit, genaue Temperatur und Ziehzeit, Druck- und Gießtechnik, auf Englisch' },
+      { ...S.scg, note: 'normaler vs. starker Bodensatz, mechanische Prüfung der Filterdichtung, Hinweis zur Schlagmühle, auf Englisch' },
+    ]}
+    locale="de"
+  />
+</Article>

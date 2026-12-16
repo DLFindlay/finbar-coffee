@@ -1,0 +1,214 @@
+---
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/french-press-troubleshooting-hero.jpg';
+
+/**
+ * Spanish translation of /guides/french-press-troubleshooting/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 54). `live: STAGE.frenchPressTroubleshooting` = 2026-12-13, already live.
+ * Carries an inline table and a two-panel SVG diagram, both translated in place. All four
+ * cross-links (coffee-extraction-terms, coffee-to-water-ratio, best-coffee-grinders,
+ * pour-over-troubleshooting) are now confirmed translated, so all four are routed through
+ * `translationsFor` rather than the source's own `isLive()` conditionals/unconditional link.
+ */
+const title = 'Solución de problemas de la cafetera de émbolo: turbio, amargo, flojo o difícil de prensar';
+const description =
+  'Turbio y amargo son dos problemas distintos con soluciones distintas. Seattle Coffee Gear y Complete Home Barista sobre molienda, temperatura del agua, tiempo de infusión y la revisión del sello del filtro que la mayoría de guías omite.';
+const CHECKED = '2026-12-13';
+const extractionHref = translationsFor('/guides/coffee-extraction-terms/').es;
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').es;
+const grinderHref = translationsFor('/guides/best-coffee-grinders/').es;
+const pourOverHref = translationsFor('/guides/pour-over-troubleshooting/').es ?? '/guides/pour-over-troubleshooting/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, «Why Are There Grounds in My Coffee?»',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/grounds-in-coffee-or-espresso-cup',
+  },
+  chb: {
+    label: 'Complete Home Barista, «Why Does My French Press Taste Bitter and Muddy?»',
+    url: 'https://completehomebarista.com/faqs/brewing-methods/french-press/french-press-bitter-and-muddy/',
+  },
+};
+
+const rows = [
+  {
+    symptom: 'Textura turbia, granulosa, con posos',
+    cause: `Partículas finas que pasan por el filtro de malla, normalmente por una molienda demasiado fina o un molinillo de cuchillas (${S.chb.label.split(',')[0]})`,
+    fix: 'Muele un punto más grueso; deja de usar un molinillo de cuchillas si todavía usas uno',
+  },
+  {
+    symptom: 'Posos espesos, mucho más que una ligera capa de sedimento',
+    cause: `Puede seguir siendo la molienda, pero comprueba también que el filtro cierre bien: una malla doblada, un hueco en el borde o piezas mal montadas (${S.scg.label.split(',')[0]})`,
+    fix: 'Desmonta el émbolo y revisa el conjunto de la malla antes de volver a ajustar la molienda',
+  },
+  {
+    symptom: 'Regusto amargo y áspero',
+    cause: `Sobreextracción: infusión más larga de 4 minutos, agua demasiado caliente, o café que se queda reposando en la cafetera tras prensar (${S.chb.label.split(',')[0]})`,
+    fix: 'Infusiona exactamente 4 minutos, mantén el agua entre 90 y 93 °C, y vierte todo el café justo después de prensar',
+  },
+  {
+    symptom: 'Flojo o ácido',
+    cause: 'Molienda demasiado gruesa, poco café para la proporción, o agua que se enfrió antes de preparar',
+    fix: 'Muele un punto más fino o aumenta ligeramente la dosis; comprueba tu proporción en nuestra guía de proporción café-agua',
+  },
+  {
+    symptom: 'Cuesta prensar, mucha resistencia en el émbolo',
+    cause: `Molienda demasiado fina, atascando la malla (${S.scg.label.split(',')[0]})`,
+    fix: 'Muele más grueso; un émbolo que baja sin ninguna resistencia indica el problema contrario, demasiado grueso',
+  },
+  {
+    symptom: 'Sedimento fino y constante que no molesta',
+    cause: `Normal. Una cafetera de émbolo «siempre deja algo de sedimento» por diseño (${S.scg.label.split(',')[0]})`,
+    fix: 'No hay nada que corregir; deja de verter el último dedo de café si quieres minimizarlo aún más',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Por qué mi café de cafetera de émbolo sale turbio o granuloso?',
+    a: `La turbidez son partículas finas, las más pequeñas que produce la molienda, que pasan por el filtro de malla metálica de la cafetera en lugar de quedar retenidas. ${S.chb.label.split(',')[0]} enumera como causas principales un molinillo de cuchillas (que produce muchas más partículas finas que uno de muelas), moler demasiado fino con un molinillo de muelas, prensar demasiado rápido y verter desde el fondo de la cafetera, lo que vuelve a remover el sedimento.`,
+  },
+  {
+    q: '¿Es normal que haya algo de sedimento en el café de émbolo?',
+    a: `Sí. ${S.scg.label.split(',')[0]} es explícito en que una cafetera de émbolo «siempre deja algo de sedimento» porque su filtro de malla está diseñado para dejar pasar partículas finas, a diferencia de un filtro de papel. Una ligera capa de sedimento en el fondo de la taza es parte del cuerpo más intenso de este método, no un fallo. Un poso espeso, muy por encima de esa ligera capa, es la señal de que algo va realmente mal.`,
+  },
+  {
+    q: 'Mi café de émbolo sale amargo. ¿Qué debería cambiar primero?',
+    a: `Revisa el tiempo de infusión y la temperatura del agua antes de tocar la molienda. ${S.chb.label.split(',')[0]} da cifras exactas: infusiona 4 minutos, cronometrados, y mantén el agua entre 90 y 93 °C, no hirviendo. También señala un hábito fácil de pasar por alto: dejar el café preparado reposando en la cafetera tras prensar sigue extrayéndolo, así que vierte todo enseguida en una jarra aparte.`,
+  },
+  {
+    q: 'Tengo posos espesos, no solo un ligero sedimento. ¿Qué más puede ser?',
+    a: `${S.scg.label.split(',')[0]} señala una causa que la mayoría de los consejos centrados en la molienda pasan por alto: que el propio filtro no selle correctamente. Recomienda desmontar el émbolo y revisar el conjunto de la malla en busca de una malla doblada, un hueco en el borde o piezas mal montadas, cualquiera de las cuales deja pasar posos que una molienda correcta no debería dejar pasar.`,
+  },
+  {
+    q: '¿Debo prensar rápido o despacio?',
+    a: `Despacio. ${S.chb.label.split(',')[0]} recomienda prensar durante 30 segundos o más con una presión suave y constante, ya que empujar con fuerza vuelve a mezclar el sedimento asentado con el líquido en lugar de dejarlo en el fondo. ${S.scg.label.split(',')[0]} coincide en principio, citando «prensar demasiado rápido» entre los hábitos que empeoran la turbidez.`,
+  },
+  {
+    q: '¿Qué tamaño de molienda debo usar para una cafetera de émbolo?',
+    a: `Una molienda gruesa, aproximadamente la textura de sal marina gruesa o pan rallado, es el punto de partida estándar según ambas fuentes. Si todavía estás ajustando un molinillo de muelas para esto, ${
+      grinderHref
+        ? `consulta nuestra guía de <a href="${grinderHref}">mejores molinillos de café</a> para ver opciones según el método de preparación.`
+        : 'una molienda uniforme con muelas importa aquí más que en casi cualquier otro método, ya que un tamaño de partícula inconsistente es precisamente lo que causa la turbidez.'
+    }`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.frenchPressTroubleshooting} eyebrow="Solución de problemas" author="caitriona" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Solución de problemas de la cafetera de émbolo', path: '/es/solucion-de-problemas-de-la-prensa-francesa/' }]}>
+  <ArticleHero src={heroImage} alt="Una cafetera de émbolo con posos de café siendo prensados" />
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> la turbidez y el amargor son dos problemas distintos. La
+      turbidez significa que partículas finas pasan por el filtro de malla, casi siempre por una
+      molienda demasiado fina o un molinillo de cuchillas; el amargor significa sobreextracción,
+      por infusionar demasiado tiempo, agua demasiado caliente o dejar el café reposando en la
+      cafetera tras prensar. Seattle Coffee Gear y Complete Home Barista coinciden en ambas
+      causas, y Seattle Coffee Gear añade una comprobación que la mayoría de las guías omite: un
+      filtro que no sella bien puede causar posos espesos incluso con la molienda correcta.
+    </p>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Síntoma</th><th scope="col">Causa probable</th><th scope="col">Qué probar</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row">{r.symptom}</th><td>{r.cause}</td><td>{r.fix}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <DiagramFigure title="Dos problemas distintos, dos soluciones distintas" filename="french-press-muddy-vs-bitter">
+    <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Café turbio en cafetera de émbolo, un problema de filtración por partículas finas, molienda o molinillo de cuchillas o un mal sellado del filtro, frente a amargo, un problema de extracción por tiempo de infusión, temperatura del agua o café que queda reposando tras prensar">
+      <rect x="10" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="160" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Turbio / granuloso</text>
+      <text x="160" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Un problema de filtración</text>
+      <text x="30" y="95" font-size="13" fill="#2B1B14">• Molienda demasiado fina</text>
+      <text x="30" y="120" font-size="13" fill="#2B1B14">• Uso de molinillo de cuchillas</text>
+      <text x="30" y="145" font-size="13" fill="#2B1B14">• Prensado demasiado rápido</text>
+      <text x="30" y="170" font-size="13" fill="#2B1B14">• Vertido desde el fondo</text>
+      <text x="30" y="195" font-size="13" fill="#2B1B14">• Filtro de malla sin sellar</text>
+      <rect x="20" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="160" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Solución: muele más grueso, revisa la malla</text>
+
+      <rect x="330" y="10" width="300" height="260" rx="10" fill="#F4EDE1" />
+      <text x="480" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1B14">Amargo / áspero</text>
+      <text x="480" y="60" text-anchor="middle" font-size="12" fill="#2B1B14">Un problema de extracción</text>
+      <text x="350" y="95" font-size="13" fill="#2B1B14">• Infusión más allá de 4 minutos</text>
+      <text x="350" y="120" font-size="13" fill="#2B1B14">• Agua a más de 90-93 °C</text>
+      <text x="350" y="145" font-size="13" fill="#2B1B14">• Café reposando tras prensar</text>
+      <text x="350" y="170" font-size="13" fill="#2B1B14">• Granos rancios o de baja calidad</text>
+      <text x="350" y="195" font-size="13" fill="#2B1B14"> </text>
+      <rect x="340" y="215" width="280" height="40" rx="6" fill="#B5542D" />
+      <text x="480" y="240" text-anchor="middle" font-size="13" fill="#F4EDE1" font-weight="600">Solución: cronometra, enfría el agua, sirve ya</text>
+    </svg>
+  </DiagramFigure>
+
+  <h2>Turbio y amargo no son el mismo problema</h2>
+  <p>
+    {S.chb.label.split(',')[0]} trata estos como dos modos de fallo distintos que a menudo
+    aparecen juntos pero tienen causas diferentes (
+    <a href={S.chb.url} target="_blank" rel="noopener noreferrer">Complete Home Barista</a>
+    ). El amargor es sobreextracción: infusionar más de 4 minutos, agua a más de 90-93 °C, o
+    dejar el café preparado reposando en la cafetera tras prensar en lugar de verterlo
+    directamente en una jarra. La turbidez es un problema de filtración: partículas finas que
+    pasan por la malla metálica, ya sea por un molinillo de cuchillas, una molienda de muelas
+    demasiado fina, prensar demasiado rápido, o verter desde el fondo de la cafetera removiendo
+    el sedimento. Tratar ambos como un solo problema, y simplemente moler más grueso para todo,
+    soluciona la turbidez pero puede dejar una taza floja o ácida si el problema real era el
+    tiempo de infusión o la temperatura.
+  </p>
+
+  <h2>Cuando no es la molienda: revisar el propio filtro</h2>
+  <p>
+    {S.scg.label.split(',')[0]} hace una observación fácil de pasar por alto si cada guía de
+    solución de problemas que has leído apunta directamente al tamaño de molienda (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ): una cafetera de émbolo «siempre deja algo de sedimento» por diseño, ya que su filtro de
+    malla deja pasar partículas finas a propósito, a diferencia de un filtro de papel. Una ligera
+    capa de sedimento en el fondo de la taza es normal y parte del cuerpo más intenso del método.
+    Un poso espeso, muy por encima de eso, apunta a una de dos cosas: una molienda genuinamente
+    demasiado fina, o un filtro que no sella correctamente. Para el segundo caso, desmonta el
+    émbolo y revisa el conjunto de la malla en busca de una malla doblada, un hueco en el borde o
+    piezas mal montadas.
+  </p>
+
+  <h2>Resuélvelo en orden</h2>
+  <ol>
+    <li>Prueba y clasifica: textura turbia/granulosa, regusto amargo/áspero, o flojo/ácido, ya que cada uno apunta en una dirección distinta.</li>
+    <li>Para el amargor, revisa el tiempo de infusión (4 minutos) y la temperatura del agua (90-93 °C) antes de tocar la molienda.</li>
+    <li>Para la turbidez, muele un punto más grueso y comprueba que no sigas usando un molinillo de cuchillas.</li>
+    <li>Si la turbidez persiste con una molienda correctamente gruesa, desmonta el émbolo y revisa el filtro de malla por daños o mal montaje.</li>
+    <li>Prensa despacio, en 30 segundos o más, y vierte todo el café justo después de prensar en lugar de dejarlo reposar en la cafetera.</li>
+  </ol>
+
+  <p>
+    Cambia una variable a la vez y vuelve a preparar antes de cambiar una segunda.{' '}
+    {ratioHref && (
+      <>Consulta <a href={ratioHref}>la proporción café-agua, explicada</a> si una taza floja o ácida resulta ser un problema de dosis más que de molienda.</>
+    )}
+    {' '}Para el mismo proceso centrado en síntomas en otros métodos de preparación, consulta
+    nuestra guía de{' '}
+    <a href={pourOverHref}>solución de problemas de pour-over</a>, y{' '}
+    {extractionHref && <>nuestra guía de <a href={extractionHref}>términos de preparación y extracción</a></>}
+    {!extractionHref && <>nuestra guía de términos de extracción</>} para entender a fondo qué significan la sub- y la sobreextracción.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.chb, note: 'causas del amargor frente a la turbidez, temperatura y tiempo exactos, técnica de prensado y vertido, en inglés' },
+      { ...S.scg, note: 'sedimento normal frente a excesivo, revisión mecánica del sello del filtro, nota sobre el molinillo de cuchillas, en inglés' },
+    ]}
+    locale="es"
+  />
+</Article>

@@ -315,6 +315,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/beste-art-kaffeebohnen-zu-lagern/',
     fr: '/fr/meilleure-facon-de-conserver-les-grains-de-cafe/',
   },
+  '/guides/french-press-troubleshooting/': {
+    es: '/es/solucion-de-problemas-de-la-prensa-francesa/',
+    de: '/de/french-press-fehlerbehebung/',
+    fr: '/fr/depannage-de-la-cafetiere-a-piston/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
