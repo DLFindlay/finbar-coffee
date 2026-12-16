@@ -5302,3 +5302,59 @@ still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 23: conical-vs-flat-burrs translated; its 4 stale cross-links backfilled (commit 894760b)
+
+**Batch 23 (shipped):** Translated `/guides/conical-vs-flat-burrs/` to es/de/fr. Re-grepped for the
+`(en inglés|auf Englisch|en anglais)` fallback-label pattern before picking this batch, as flagged
+at the end of batch 22 — `conical-vs-flat-burrs` had moved up to 4 references after batch 22's own
+three new pages added another mention each, ahead of `water-hardness-by-state` (3) and
+`espresso-vs-pour-over-grind` (3). 158-line English original (author `kevin`, eyebrow "Gear
+explained"), builds two data tables straight from the live grinders dataset (median price/size
+stats comparing conical vs. flat, then named cheapest-first examples per burr type) rather than
+through the shared `GrinderTable` component, which has no locale support yet and was deliberately
+avoided for that reason — its hand-written table headers ("Burr type", "Grinder", "Category", "Price
+checked" etc.) are literal strings in the page itself, so they translate normally, while the
+`brand`/`model`/`category` fields pulled from the dataset stay in English, matching the established
+precedent already used for `category.replace('-', ' ')` strings in `es/buscador-de-muelas.astro`
+and its de/fr counterparts. Registered the three new slugs (`/es/muelas-conicas-frente-a-planas/`,
+`/de/kegel-vs-scheibenmahlwerke/`, `/fr/meules-coniques-contre-plates/`) in `i18n.ts`'s
+`TRANSLATIONS` map.
+
+**Two remaining outbound links stay on fallback labels.** This guide also links
+`best-coffee-grinders` and `/grinders/` (the latter the large Phase-2-gated target), both still
+untranslated, so all three new translations keep the "(en inglés)"/"(auf Englisch)"/"(en anglais)"
+fallback label on those two links — the same treatment any other still-untranslated target gets in
+this rollout.
+
+**Cross-link backfill — all 4 identified stale links retired, across two different page groups.**
+With `conical-vs-flat-burrs` now translated: (1) the 3 original burr-finder-family pages flagged at
+the end of batch 21/22 — `es/buscador-de-muelas.astro`, `de/mahlwerk-finder.astro`,
+`fr/chercheur-de-meules.astro` — each got a `conicalVsFlatBurrsHref` const and had their link's
+fallback label dropped; (2) the 3 `what-is-a-burr-grinder` translations shipped in batch 22
+themselves also linked `conical-vs-flat-burrs` with a fallback label, so those got the same
+treatment plus an update to their top-of-file doc comments noting the link is now resolved
+(`stepped-vs-stepless-grinders` and `burr-grinder-microns-per-step-myth` remain on fallback labels
+there, still untranslated).
+
+Full check suite green (274 files through `astro check`, 0 errors, up from 271; 487 pages built, up
+from 484; 31881 internal links across 488 pages; 484 pages through check-copy; 486 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file, matching only the pre-existing comment lines in `i18n.ts`). `git fetch` confirmed `HEAD`
+matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`c86f196..894760b`).
+
+**Running total:** 23 of 97 remaining hand-authored English pages translated (adds
+`conical-vs-flat-burrs`). Remaining "(en inglés)"-style candidates from the latest sweep, for a
+future batch: `water-hardness-by-state` (3 refs, map/data-heavy), `espresso-vs-pour-over-grind`
+(3 refs, pulls brew-method data and a `GrinderTable` instance — would need either locale support
+added to `GrinderTable.astro` first or a rework to avoid it), `stepped-vs-stepless-grinders`
+(1 ref remaining after this batch, though it's linked from the 3 just-shipped
+`what-is-a-burr-grinder` and `conical-vs-flat-burrs` pages too), `burr-grinder-microns-per-step-myth`
+(same), `coffee-tasting-terms` (1 ref). `/grinders/` remains the large remaining target, still
+gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
