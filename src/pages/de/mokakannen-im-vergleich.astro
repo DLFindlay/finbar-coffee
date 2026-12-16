@@ -1,0 +1,271 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/moka-pots-compared/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 39). No `published` prop on the English source (evergreen, live) and no embedded diagram.
+ * `moka-pot-sizes` (already translated) is routed through `translationsFor`. `moka-pot-gaskets`
+ * keeps its isLive() gate and English fallback href/label, and `how-a-moka-pot-works` (linked
+ * unconditionally, evergreen) keeps its plain English href with a German fallback label.
+ */
+const title = 'Mokakannen im Vergleich: Bialetti gegen Alessi, Merkmal für Merkmal';
+const description =
+  'Sechs Mokakannen von Bialetti und Alessi im direkten Vergleich: Aluminium oder Edelstahl, induktionsgeeignet oder nicht, alle Größen und angegebenen Füllmengen laut Herstellerseiten. Ein Technikvergleich, kein Praxistest.';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/moka-pots-compared-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+const CHECKED = '2026-12-08';
+
+interface Pot {
+  id: string;
+  name: string;
+  maker: string;
+  designer: string;
+  material: string;
+  induction: string;
+  sizes: string;
+  capacity: string;
+  madeIn: string;
+  url: string;
+}
+
+const POTS: Pot[] = [
+  {
+    id: 'moka-express',
+    name: 'Moka Express',
+    maker: 'Bialetti',
+    designer: 'Alfonso Bialetti, 1933 (laut Bialetti)',
+    material: 'Aluminium',
+    induction: 'Nur mit Bialettis Induktionsplatte',
+    sizes: '1, 2, 3, 4, 6, 9, 12, 18 Tassen',
+    capacity: '60 ml (1 Tasse) bis 800 ml (18 Tassen); 130 ml bei der 3-Tassen-Version, 250 ml bei der 6-Tassen-Version',
+    madeIn: 'Italien',
+    url: 'https://www.bialetti.com/it_en/moka-express.html',
+  },
+  {
+    id: 'venus',
+    name: 'Venus',
+    maker: 'Bialetti',
+    designer: 'nicht angegeben',
+    material: '18/10-Edelstahl',
+    induction: 'Ja, außer der 2-Tassen-Version',
+    sizes: '2, 4, 6, 10 Tassen',
+    capacity: 'nicht angegeben',
+    madeIn: 'nicht angegeben',
+    url: 'https://www.bialetti.com/it_en/venus.html',
+  },
+  {
+    id: 'brikka',
+    name: 'Brikka',
+    maker: 'Bialetti',
+    designer: 'nicht angegeben',
+    material: 'Aluminium',
+    induction: 'Nein',
+    sizes: '2, 4 Tassen',
+    capacity: 'nicht angegeben; wird mit dem mitgelieferten Messbecher befüllt',
+    madeIn: 'nicht angegeben',
+    url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html',
+  },
+  {
+    id: '9090',
+    name: '9090',
+    maker: 'Alessi',
+    designer: 'Richard Sapper; Produktion ab 1979 (Alessi nennt für manche Größen 1980)',
+    material: '18/10-Edelstahl, Boden aus magnetischem Stahl',
+    induction: 'Ja (Kochfeld muss einen 90-mm-Boden erkennen)',
+    sizes: '1, 3, 6, 10 Tassen',
+    capacity: '70 ml, 150 ml, 300 ml, 500 ml',
+    madeIn: 'Italien',
+    url: 'https://alessi.com/products/9090-espresso-coffee-maker',
+  },
+  {
+    id: 'pulcina',
+    name: 'Pulcina',
+    maker: 'Alessi',
+    designer: 'Michele De Lucchi, mit illycaffè; vorgestellt 2015',
+    material: 'Gusslegiertes Aluminium',
+    induction: 'Induktionsversion (3 und 6 Tassen) hat einen Boden aus magnetischem Stahl',
+    sizes: '1, 3, 6 Tassen',
+    capacity: '70 ml, 150 ml, 300 ml',
+    madeIn: 'Vietnam',
+    url: 'https://alessi.com/products/pulcina-espresso-coffee-maker',
+  },
+  {
+    id: 'alessi-moka',
+    name: 'Moka',
+    maker: 'Alessi',
+    designer: 'David Chipperfield; Produktion ab 2019',
+    material: 'Gusslegiertes Aluminium, Boden aus magnetischem Stahl',
+    induction: 'Ja (die geprüfte Version)',
+    sizes: '9 Tassen (die geprüfte Version)',
+    capacity: '450 ml',
+    madeIn: 'China',
+    url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction',
+  },
+];
+
+const ROWS: { key: keyof Pot; label: string }[] = [
+  { key: 'material', label: 'Material' },
+  { key: 'induction', label: 'Induktion' },
+  { key: 'sizes', label: 'Größen' },
+  { key: 'capacity', label: 'Füllmenge' },
+  { key: 'designer', label: 'Designer' },
+  { key: 'madeIn', label: 'Hergestellt in' },
+];
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').de ?? '/guides/moka-pot-sizes/';
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+
+const faq = [
+  {
+    q: 'Welche Mokakannen funktionieren auf Induktion?',
+    a: 'Von den sechs hier: die Edelstahl-Venus von Bialetti (außer der 2-Tassen-Version), die Edelstahl-9090 von Alessi, sowie die Induktionsversionen von Alessis Moka und Pulcina, die einen Boden aus magnetischem Stahl haben. Bialettis Aluminium-Moka-Express braucht die separate Induktionsplatte, und die Brikka eignet sich nicht für Induktion.',
+  },
+  {
+    q: 'Was ist bei der Bialetti Brikka anders?',
+    a: 'Bialetti sagt, sie füge dem üblichen Mokadesign eine Silikonmembran hinzu, um ein Ergebnis „ähnlich dem Espresso aus der Bar“ mit anhaltendem Schaum zu erzielen. Befüllt wird sie mit dem mitgelieferten Messbecher statt bis zum Sicherheitsventil.',
+  },
+  {
+    q: 'Ist eine Mokakanne aus Edelstahl besser als eine aus Aluminium?',
+    a: 'Die Hersteller bewerben Stahl vor allem mit Haltbarkeit und Induktionstauglichkeit. Bialetti sagt, die Venus behalte ihren Glanz auch nach längerem Gebrauch und habe eine um 20 % dickere Kesselwand. James Hoffmanns Video „Understanding the Moka Pot“ enthält ein Experiment Aluminium gegen Edelstahl; beim Geschmack verweisen wir lieber darauf, als bei ungetesteten Kannen einen Sieger zu küren.',
+  },
+  {
+    q: 'Warum ist die Alessi 9090 so teuer?',
+    a: 'Alessi sagt, sie werde in Italien in über 120 Arbeitsschritten in der eigenen Werkstatt aus 18/10-Edelstahl gefertigt. Sie war Alessis erste Espressokanne und laut Alessi das erste Alessi-Produkt, das im MoMA in New York ausgestellt wurde.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Mokakanne" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mokakannen im Vergleich', path: '/de/mokakannen-im-vergleich/' }]}>
+  {hero && <ArticleHero src={hero} alt="Eine Mokakanne auf dem Herd" />}
+
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> Die Bialetti Moka Express ist das Original aus Aluminium, in der
+      größten Auswahl an Größen, braucht auf Induktion aber einen Adapter. Für Induktion ohne Adapter
+      funktionieren die Edelstahl-Venus von Bialetti und die 9090 von Alessi direkt, ebenso wie die
+      Induktionsversionen von Alessis Moka und Pulcina. Die Bialetti Brikka ist der Sonderfall: Sie
+      ist für einen cremaartigen Schaum gebaut. Das sind Angaben von den eigenen Herstellerseiten; wir
+      haben die Kannen nicht getestet.
+    </p>
+  </div>
+
+  <h2>Merkmal für Merkmal</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Mokakannen-Spezifikationen (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table class="compare">
+      <caption>Von der Produktseite jedes Herstellers, geprüft am 8. Dezember 2026. „Nicht angegeben“ bedeutet, wir haben den Wert auf der Herstellerseite nicht gefunden.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Merkmal</th>
+          {POTS.map((p) => <th scope="col">{p.maker} {p.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {ROWS.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            {POTS.map((p) => <td>{p[r.key]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="moka-express">Bialetti Moka Express</h2>
+  <p>
+    Die achteckige Aluminiumkanne, die die meisten vor Augen haben. Bialetti sagt, sie werde seit 1933
+    in Italien gefertigt, und führt sie in acht Größen, von 1 bis 18 Tassen. Sie funktioniert auf Gas-
+    und Elektroherd; auf Induktion braucht sie Bialettis separat erhältliche Adapterplatte. Bialettis
+    eigene Methode: den Boden mit zimmerwarmem Wasser bis zum Sicherheitsventil füllen, den Trichter
+    großzügig und ohne Pressen füllen, und sanft erhitzen, bis es gluckert. Gespült wird nur mit
+    Wasser: kein Spülmittel, keine Spülmaschine.
+  </p>
+
+  <h2 id="venus">Bialetti Venus</h2>
+  <p>
+    Bialettis Mokakanne aus Edelstahl, in 18/10-Stahl, der laut Bialetti auch nach längerem Gebrauch
+    seinen Glanz behält. Sie funktioniert in jeder Größe außer der 2-Tassen-Version mit Induktion, und
+    Bialetti sagt, ihre Kesselwand sei um 20 % dicker. Bialetti nennt für sie keine Füllmengen, daher
+    lohnt sich ein Blick auf Verpackung oder Händlerangabe.
+  </p>
+
+  <h2 id="brikka">Bialetti Brikka</h2>
+  <p>
+    Die Brikka fügt dem Mokadesign eine Silikonmembran hinzu, wie Bialetti es nennt, mit dem Ziel
+    „ähnlich dem Espresso aus der Bar: vollmundig, intensiv und mit anhaltender Cremigkeit“. Sie wird
+    anders zubereitet: Man füllt sie mit kaltem Wasser über den mitgelieferten Messbecher und wartet
+    auf das „typische Zischen“, das laut Bialetti die Schaumbildung ankündigt. Sie ist aus Aluminium,
+    gibt es in 2 und 4 Tassen und eignet sich nicht für Induktion.
+  </p>
+
+  <h2 id="9090">Alessi 9090</h2>
+  <p>
+    Richard Sappers 9090 war Alessis erste Espressokanne. Alessi sagt, sie habe den ersten der
+    firmeneigenen Compasso-d'Oro-Preise gewonnen und sei das erste Alessi-Stück gewesen, das im MoMA
+    in New York gezeigt wurde. Statt des üblichen Schraubverschlusses öffnet sie sich über einen
+    Hebelverschluss, und Alessi hebt ihren breiten Boden hervor, der laut Hersteller die Wärme
+    maximiert, sowie einen tropffreien Ausguss. Sie besteht aus 18/10-Edelstahl mit magnetischem Boden
+    für Induktion, wird in Italien gefertigt, in 1, 3, 6 und 10 Tassen.
+  </p>
+
+  <h2 id="pulcina">Alessi Pulcina</h2>
+  <p>
+    Von Michele De Lucchi mit Technologie von illycaffè entworfen, ist die Pulcina darauf ausgelegt,
+    im richtigen Moment mit dem Gießen aufzuhören. Alessi sagt, sie „stellt die Ausgabe des Getränks
+    im richtigen Moment ein, bevor der Kaffee einen bitteren Nachgeschmack bekommt“, und der
+    schnabelförmige Ausguss, der ihr den Namen gibt (<em>pulcina</em> bedeutet Küken), soll das
+    Tropfen verhindern. Sie besteht aus gusslegiertem Aluminium in 1, 3 und 6 Tassen, mit einer
+    Induktionsversion in 3 und 6 Tassen.
+  </p>
+
+  <h2 id="alessi-moka">Alessi Moka</h2>
+  <p>
+    Architekt David Chipperfields Interpretation der klassischen Form, mit einem flachen Deckel, der
+    laut Alessi zum Anwärmen von Tassen dient. Die geprüfte Version ist eine 9-Tassen-Kanne mit 450 ml
+    aus gusslegiertem Aluminium mit magnetischem Stahlboden für Induktion, gefertigt in China, und
+    kommt mit einem Filter für amerikanischen Kaffee.
+  </p>
+
+  <h2>Welche wählen</h2>
+  <ul>
+    <li>Auf Gas oder Elektroherd hat die Moka Express die größte Größenauswahl und Ersatzteile für jede Größe im Handel{gasketsLive && (<> (siehe <a href="/guides/moka-pot-gaskets/">welche Dichtung passt</a>)</>)}.</li>
+    <li>Auf Induktion wähle die Venus oder die 9090 aus Stahl, oder Alessis Induktionsversionen von Moka und Pulcina. Prüfe, ob dein Kochfeld einen kleinen Boden erkennt: Alessi weist darauf hin, dass es für einen 90-mm-Boden aktivieren muss.</li>
+    <li>Für etwas, das dem Espresso-Schaum näherkommt, ist die Brikka genau dafür gebaut.</li>
+    <li>Bei der Größe gilt: Eine Moka-„Tasse“ ist eine Portion in Espressogröße{sizesHref && (<>; unser <a href={sizesHref}>Größenführer</a> zeigt, wie viel jede Größe ergibt</>)}.</li>
+  </ul>
+  <p>
+    Welche Kanne auch immer man wählt, sie funktioniert gleich: siehe <a href="/guides/how-a-moka-pot-works/">wie eine Mokakanne funktioniert</a>.
+  </p>
+
+  <p class="note small">
+    Wir haben diese Kannen nicht getestet, und Finbar Coffee ist nicht mit Bialetti oder Alessi
+    verbunden. Alle Angaben stammen von den eigenen Produktseiten der Hersteller, verlinkt unten. Hat
+    sich ein Wert geändert, <a href="/submit/">sag uns Bescheid</a>.
+  </p>
+
+  <Faq items={faq} heading="Häufig gestellte Fragen" />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { label: 'Bialetti, Produktseite Moka Express', url: 'https://www.bialetti.com/it_en/moka-express.html', note: 'Größen, Materialien, Herdarten, Methode und Pflege' },
+      { label: 'Bialetti Australien, Produktseite Moka Express', url: 'https://www.bialetti.com/au_en/moka-pot-italian-coffee-maker-1.html', note: 'Füllmengen, Induktionsplatte, hergestellt in Italien seit 1933' },
+      { label: 'Bialetti, Produktseite Venus', url: 'https://www.bialetti.com/it_en/venus.html', note: 'Material, Induktion, Größen, Kesselwand' },
+      { label: 'Bialetti, Produktseite Brikka', url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html', note: 'Membran, Methode, Größen, Induktion' },
+      { label: 'Alessi, Espressokanne 9090', url: 'https://alessi.com/products/9090-espresso-coffee-maker', note: 'Spezifikationen je Größe, Geschichte und Designmerkmale' },
+      { label: 'Alessi, Espressokanne Pulcina', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker', note: 'Spezifikationen je Größe und Designer' },
+      { label: 'Alessi, Espressokanne Pulcina – Induktion', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker-induction', note: 'das Tropf-Stopp-Design und illycaffè' },
+      { label: 'Alessi, Espressokanne Moka – Induktion', url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction', note: 'Spezifikationen und Design' },
+      { label: 'James Hoffmann, „Understanding the Moka Pot (Episode #2)“ (Video, 22. Januar 2022)', url: 'https://www.youtube.com/watch?v=zK0F5PqJ1Gk', note: 'das Experiment Aluminium gegen Edelstahl (Kapitelliste), auf Englisch' },
+    ]}
+  />
+</Article>
+
+<style>
+  .compare td, .compare th { min-width: 9rem; vertical-align: top; }
+</style>

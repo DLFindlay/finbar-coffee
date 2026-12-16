@@ -62,6 +62,7 @@ const recipeLive = isLive('/recipes/james-hoffmann-moka-pot/');
 const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
 const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').fr ?? '/moka-pot-ratio-calculator/';
 const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').fr ?? '/guides/moka-pots-compared/';
 
 const faq = [
   {
@@ -153,7 +154,7 @@ const faq = [
   {comparedLive && (
     <p>
       Pour les matériaux, la compatibilité induction et les autres modèles, consultez notre
-      <a href="/guides/moka-pots-compared/">comparatif de cafetières italiennes</a>.
+      <a href={comparedHref}>comparatif de cafetières italiennes</a>.
     </p>
   )}
   {ratioCalcLive && (

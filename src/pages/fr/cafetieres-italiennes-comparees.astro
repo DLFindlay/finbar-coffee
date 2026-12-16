@@ -1,0 +1,273 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/moka-pots-compared/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 39). No `published` prop on the English source (evergreen, live) and no embedded diagram.
+ * `moka-pot-sizes` (already translated) is routed through `translationsFor`. `moka-pot-gaskets`
+ * keeps its isLive() gate and English fallback href/label, and `how-a-moka-pot-works` (linked
+ * unconditionally, evergreen) keeps its plain English href with a French fallback label.
+ */
+const title = 'Cafetières italiennes comparées : Bialetti contre Alessi, caractéristique par caractéristique';
+const description =
+  "Six cafetières italiennes de Bialetti et Alessi côte à côte : aluminium ou acier inoxydable, compatibles induction ou non, toutes les tailles et capacités publiées par les fabricants eux-mêmes. Un comparatif de fiches techniques, pas un test pratique.";
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/moka-pots-compared-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+const CHECKED = '2026-12-08';
+
+interface Pot {
+  id: string;
+  name: string;
+  maker: string;
+  designer: string;
+  material: string;
+  induction: string;
+  sizes: string;
+  capacity: string;
+  madeIn: string;
+  url: string;
+}
+
+const POTS: Pot[] = [
+  {
+    id: 'moka-express',
+    name: 'Moka Express',
+    maker: 'Bialetti',
+    designer: 'Alfonso Bialetti, 1933 (selon Bialetti)',
+    material: 'Aluminium',
+    induction: "Seulement avec l'adaptateur induction de Bialetti",
+    sizes: '1, 2, 3, 4, 6, 9, 12, 18 tasses',
+    capacity: '60 ml (1 tasse) à 800 ml (18 tasses) ; 130 ml pour la 3 tasses, 250 ml pour la 6 tasses',
+    madeIn: 'Italie',
+    url: 'https://www.bialetti.com/it_en/moka-express.html',
+  },
+  {
+    id: 'venus',
+    name: 'Venus',
+    maker: 'Bialetti',
+    designer: 'non précisé',
+    material: 'Acier inoxydable 18/10',
+    induction: 'Oui, sauf la version 2 tasses',
+    sizes: '2, 4, 6, 10 tasses',
+    capacity: 'non publiée',
+    madeIn: 'non précisé',
+    url: 'https://www.bialetti.com/it_en/venus.html',
+  },
+  {
+    id: 'brikka',
+    name: 'Brikka',
+    maker: 'Bialetti',
+    designer: 'non précisé',
+    material: 'Aluminium',
+    induction: 'Non',
+    sizes: '2, 4 tasses',
+    capacity: 'non publiée ; se remplit avec le verre doseur fourni',
+    madeIn: 'non précisé',
+    url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html',
+  },
+  {
+    id: '9090',
+    name: '9090',
+    maker: 'Alessi',
+    designer: 'Richard Sapper ; production lancée en 1979 (Alessi indique 1980 pour certaines tailles)',
+    material: 'Acier inoxydable 18/10, base en acier magnétique',
+    induction: 'Oui (la plaque doit détecter une base de 90 mm)',
+    sizes: '1, 3, 6, 10 tasses',
+    capacity: '70 ml, 150 ml, 300 ml, 500 ml',
+    madeIn: 'Italie',
+    url: 'https://alessi.com/products/9090-espresso-coffee-maker',
+  },
+  {
+    id: 'pulcina',
+    name: 'Pulcina',
+    maker: 'Alessi',
+    designer: 'Michele De Lucchi, avec illycaffè ; présentée en 2015',
+    material: 'Aluminium moulé',
+    induction: 'La version induction (3 et 6 tasses) a une base en acier magnétique',
+    sizes: '1, 3, 6 tasses',
+    capacity: '70 ml, 150 ml, 300 ml',
+    madeIn: 'Vietnam',
+    url: 'https://alessi.com/products/pulcina-espresso-coffee-maker',
+  },
+  {
+    id: 'alessi-moka',
+    name: 'Moka',
+    maker: 'Alessi',
+    designer: 'David Chipperfield ; production lancée en 2019',
+    material: 'Aluminium moulé, base en acier magnétique',
+    induction: 'Oui (la version vérifiée)',
+    sizes: '9 tasses (la version vérifiée)',
+    capacity: '450 ml',
+    madeIn: 'Chine',
+    url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction',
+  },
+];
+
+const ROWS: { key: keyof Pot; label: string }[] = [
+  { key: 'material', label: 'Matériau' },
+  { key: 'induction', label: 'Induction' },
+  { key: 'sizes', label: 'Tailles' },
+  { key: 'capacity', label: 'Capacité' },
+  { key: 'designer', label: 'Designer' },
+  { key: 'madeIn', label: 'Fabriquée en' },
+];
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+
+const faq = [
+  {
+    q: 'Quelles cafetières italiennes fonctionnent sur induction ?',
+    a: "Parmi les six présentées ici : la Venus en acier inoxydable de Bialetti (sauf la version 2 tasses), la 9090 en acier inoxydable d'Alessi, ainsi que les versions induction de la Moka et de la Pulcina d'Alessi, qui ont une base en acier magnétique. La Moka Express en aluminium de Bialetti a besoin de son adaptateur induction séparé, et la Brikka n'est pas adaptée à l'induction.",
+  },
+  {
+    q: 'Qu\'est-ce qui différencie la Bialetti Brikka ?',
+    a: "Bialetti indique qu'elle ajoute une membrane en silicone au design habituel de la cafetière italienne, pour un résultat « proche de l'espresso du bar », avec une crème durable sur le dessus. Elle se remplit avec le verre doseur fourni, plutôt que jusqu'à la soupape de sécurité.",
+  },
+  {
+    q: "Une cafetière italienne en acier inoxydable est-elle meilleure qu'en aluminium ?",
+    a: "Les fabricants mettent surtout en avant l'acier pour sa durabilité et sa compatibilité induction. Bialetti indique que la Venus garde son éclat après un usage prolongé et a une paroi de chaudière 20 % plus épaisse. La vidéo « Understanding the Moka Pot » de James Hoffmann inclut une expérience aluminium contre acier inoxydable ; côté goût, nous préférons renvoyer à cette vidéo plutôt que de trancher entre des cafetières que nous n'avons pas testées.",
+  },
+  {
+    q: "Pourquoi l'Alessi 9090 est-elle si chère ?",
+    a: "Alessi indique qu'elle est fabriquée en Italie en plus de 120 étapes dans son atelier, en acier inoxydable 18/10. Ce fut la première cafetière espresso d'Alessi et, selon Alessi, le premier produit Alessi exposé au MoMA de New York.",
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetière italienne" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Cafetières italiennes comparées', path: '/fr/cafetieres-italiennes-comparees/' }]}>
+  {hero && <ArticleHero src={hero} alt="Une cafetière italienne (moka) sur le feu" />}
+
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> la Bialetti Moka Express est l'originale en aluminium, dans la plus
+      large gamme de tailles, mais elle a besoin d'un adaptateur sur induction. Pour l'induction sans
+      adaptateur, la Venus en acier inoxydable de Bialetti et la 9090 d'Alessi fonctionnent
+      directement, tout comme les versions induction de la Moka et de la Pulcina d'Alessi. La Bialetti
+      Brikka fait figure d'exception : elle est conçue pour donner une mousse proche de la crema. Ce
+      sont des fiches techniques tirées des propres pages des fabricants ; nous n'avons pas testé ces
+      cafetières.
+    </p>
+  </div>
+
+  <h2>Caractéristique par caractéristique</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Spécifications des cafetières italiennes (défilement latéral sur petits écrans)">
+    <table class="compare">
+      <caption>D'après la page produit de chaque fabricant, vérifiée le 8 décembre 2026. « Non publiée » signifie que nous ne l'avons pas trouvée sur le site du fabricant.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Caractéristique</th>
+          {POTS.map((p) => <th scope="col">{p.maker} {p.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {ROWS.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            {POTS.map((p) => <td>{p[r.key]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="moka-express">Bialetti Moka Express</h2>
+  <p>
+    La cafetière en aluminium à huit pans que la plupart des gens imaginent. Bialetti indique qu'elle
+    est fabriquée en Italie depuis 1933 et la propose en huit tailles, de 1 à 18 tasses. Elle fonctionne
+    sur gaz et plaque électrique ; sur induction, elle a besoin de l'adaptateur Bialetti, vendu
+    séparément. La méthode propre à Bialetti consiste à remplir la base d'eau à température ambiante
+    jusqu'à la soupape de sécurité, à remplir l'entonnoir généreusement sans tasser, et à chauffer
+    doucement jusqu'au glouglou. Le rinçage se fait à l'eau seule : pas de détergent, pas de
+    lave-vaisselle.
+  </p>
+
+  <h2 id="venus">Bialetti Venus</h2>
+  <p>
+    La cafetière en acier inoxydable de Bialetti, en acier 18/10, dont la marque indique qu'il garde
+    son éclat après un usage prolongé. Elle fonctionne sur induction dans toutes les tailles sauf la
+    version 2 tasses, et Bialetti indique que sa paroi de chaudière est 20 % plus épaisse. Bialetti
+    n'indique pas de capacités pour cette cafetière, mieux vaut donc vérifier sur la boîte ou chez le
+    revendeur.
+  </p>
+
+  <h2 id="brikka">Bialetti Brikka</h2>
+  <p>
+    La Brikka ajoute ce que Bialetti appelle une membrane en silicone au design classique de la cafetière
+    italienne, pour viser « un résultat proche de l'espresso du bar : corsé, intense et avec une crème
+    durable ». Elle se prépare différemment : on la remplit d'eau froide avec le verre doseur fourni, et
+    on attend le « souffle caractéristique » qui, selon Bialetti, signale la formation de la mousse.
+    Elle est en aluminium, existe en 2 et 4 tasses, et n'est pas adaptée à l'induction.
+  </p>
+
+  <h2 id="9090">Alessi 9090</h2>
+  <p>
+    La 9090 de Richard Sapper fut la première cafetière espresso d'Alessi. Alessi indique qu'elle a
+    remporté le premier de ses prix Compasso d'Oro et qu'elle fut le premier objet Alessi exposé au
+    MoMA de New York. Au lieu du filetage habituel, elle s'ouvre avec un verrou à levier, et Alessi met
+    en avant sa large base, qui selon la marque maximise la chaleur, ainsi qu'un bec anti-goutte. Elle
+    est en acier inoxydable 18/10 avec une base magnétique pour l'induction, fabriquée en Italie, en 1,
+    3, 6 et 10 tasses.
+  </p>
+
+  <h2 id="pulcina">Alessi Pulcina</h2>
+  <p>
+    Conçue par Michele De Lucchi avec la technologie d'illycaffè, la Pulcina est pensée pour arrêter de
+    verser au bon moment. Alessi indique qu'elle « arrête de distribuer la boisson au bon moment, avant
+    que le café ne prenne un arrière-goût amer », et le bec en forme de bec d'oiseau qui lui donne son
+    nom (<em>pulcina</em> signifie poussin) est destiné à empêcher le goutte-à-goutte. Elle est en
+    aluminium moulé, en 1, 3 et 6 tasses, avec une version induction en 3 et 6 tasses.
+  </p>
+
+  <h2 id="alessi-moka">Alessi Moka</h2>
+  <p>
+    La relecture de l'architecte David Chipperfield de la forme classique, avec un couvercle plat qui,
+    selon Alessi, sert à réchauffer les tasses. La version vérifiée est une 9 tasses de 450 ml, en
+    aluminium moulé avec une base en acier magnétique pour l'induction, fabriquée en Chine, et livrée
+    avec un filtre pour café à l'américaine.
+  </p>
+
+  <h2>Laquelle choisir</h2>
+  <ul>
+    <li>Sur gaz ou plaque électrique, la Moka Express offre la plus large gamme de tailles et des pièces détachées vendues pour chaque taille{gasketsLive && (<> (voir <a href="/guides/moka-pot-gaskets/">quel joint convient</a>)</>)}.</li>
+    <li>Sur induction, choisissez la Venus ou la 9090 en acier, ou les versions induction de la Moka et de la Pulcina d'Alessi. Vérifiez que votre plaque détecte une petite base : Alessi précise qu'elle doit s'activer pour une base de 90 mm.</li>
+    <li>Pour quelque chose de plus proche de la mousse d'espresso, la Brikka est celle conçue pour cela.</li>
+    <li>Pour la taille, souvenez-vous qu'une « tasse » de cafetière italienne est une portion taille espresso{sizesHref && (<> ; notre <a href={sizesHref}>guide des tailles</a> montre ce que donne chaque taille</>)}.</li>
+  </ul>
+  <p>
+    Quelle que soit la cafetière choisie, le fonctionnement est le même : voir <a href="/guides/how-a-moka-pot-works/">comment fonctionne une cafetière italienne</a>.
+  </p>
+
+  <p class="note small">
+    Nous n'avons pas testé ces cafetières, et Finbar Coffee n'est affiliée ni à Bialetti ni à Alessi.
+    Tout ce qui précède provient des pages produit des fabricants eux-mêmes, liées ci-dessous. Si une
+    fiche a changé, <a href="/submit/">dites-le-nous</a>.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { label: 'Bialetti, page produit Moka Express', url: 'https://www.bialetti.com/it_en/moka-express.html', note: 'tailles, matériaux, plaques, méthode et entretien' },
+      { label: 'Bialetti Australie, page produit Moka Express', url: 'https://www.bialetti.com/au_en/moka-pot-italian-coffee-maker-1.html', note: 'capacités, adaptateur induction, fabriquée en Italie depuis 1933' },
+      { label: 'Bialetti, page produit Venus', url: 'https://www.bialetti.com/it_en/venus.html', note: 'matériau, induction, tailles, paroi de la chaudière' },
+      { label: 'Bialetti, page produit Brikka', url: 'https://www.bialetti.com/it_en/brikka-coffeemaker-bialetti.html', note: 'membrane, méthode, tailles, induction' },
+      { label: 'Alessi, cafetière espresso 9090', url: 'https://alessi.com/products/9090-espresso-coffee-maker', note: 'fiches par taille, histoire et caractéristiques de design' },
+      { label: 'Alessi, cafetière espresso Pulcina', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker', note: 'fiches par taille et designer' },
+      { label: 'Alessi, cafetière espresso Pulcina – induction', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker-induction', note: 'le design anti-goutte et illycaffè' },
+      { label: 'Alessi, cafetière espresso Moka – induction', url: 'https://alessi.com/products/moka-espresso-coffee-maker-induction', note: 'fiches et design' },
+      { label: 'James Hoffmann, « Understanding the Moka Pot (Episode #2) » (vidéo, 22 janvier 2022)', url: 'https://www.youtube.com/watch?v=zK0F5PqJ1Gk', note: "l'expérience aluminium contre acier inoxydable (sommaire des chapitres), en anglais" },
+    ]}
+  />
+</Article>
+
+<style>
+  .compare td, .compare th { min-width: 9rem; vertical-align: top; }
+</style>
