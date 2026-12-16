@@ -20,14 +20,21 @@ import { hasOffers, offersFor } from '../../lib/affiliate';
 import { faqSchema, grinderProduct } from '../../lib/schema';
 import CupScore from '../../components/CupScore.astro';
 import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
+import type { Locale } from '../../lib/i18n';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS } from '../../lib/i18n-strings';
 
 export function getStaticPaths() {
   return grinders.map((g) => ({ params: { id: g.id }, props: { g } }));
 }
 
-const { g } = Astro.props as { g: Grinder };
+/** Unset `locale` renders exactly as before this prop existed. Set for a translated page
+ * (src/pages/{es,de,fr}/...), which passes it as a prop alongside `g`. */
+const { g, locale } = Astro.props as { g: Grinder; locale?: Locale };
 const name = displayName(g);
 const icon = iconFor(g);
+const t = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
+const tt = locale ? GRINDER_TABLE_STRINGS[locale] : undefined;
 
 const CATEGORY: Record<Grinder['category'], string> = {
   hand: 'hand grinder',
@@ -40,8 +47,14 @@ const ADJUST: Record<Grinder['adjustment_type'], string> = {
   'numbered-dial': 'a numbered dial',
   hybrid: 'hybrid adjustment: stepped settings with a finer stepless or micro adjustment within each',
 };
-const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
+const categoryPhrase = t ? t.categoryPhrase[g.category] : CATEGORY[g.category];
+const adjustmentPhrase = t ? t.adjustmentPhrase[g.adjustment_type] : ADJUST[g.adjustment_type];
+const adjustmentShort = t ? t.adjustmentShort[g.adjustment_type] : ADJUST[g.adjustment_type].split(',')[0].split(':')[0];
+const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString(locale ?? 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const price = new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(
+  g.price_usd,
+);
 
 const RANGES = [
   { label: 'Espresso', r: g.espresso_um },
@@ -58,12 +71,15 @@ const methodPages = reached.flatMap((m) => {
 });
 // Mid-sentence form: "pour-over", "french press", but proper names keep their capitals.
 const methodName = (m: (typeof BREW_METHODS)[number]) => {
-  const n = m.name.replace(/ \(.*\)/, '');
+  const localized = locale ? BREW_METHOD_I18N[locale][m.id]?.name : undefined;
+  const n = (localized ?? m.name).replace(/ \(.*\)/, '');
   return n === 'AeroPress' ? n : n.charAt(0).toLowerCase() + n.slice(1);
 };
 // Dataset best_for tags are slugs; show them as words.
-const tagText = (t: string) => (t === 'aeropress' ? 'AeroPress' : t.replace(/-/g, ' ').replace(/^turkish/, 'Turkish'));
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const tagText = (tag: string) =>
+  t?.bestForTag[tag] ?? (tag === 'aeropress' ? 'AeroPress' : tag.replace(/-/g, ' ').replace(/^turkish/, 'Turkish'));
+const listAnd = t?.listAnd ?? 'and';
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${listAnd} ${xs.at(-1)}`);
 const rangeText = (r: NonNullable<Grinder['espresso_um']>) => `${r.min}–${r.max} µm`;
 
 const offers = offersFor(g.id);
@@ -71,28 +87,49 @@ const alternatives = similar(g, grinders);
 const chartLive = isLive('/grind-size-chart/');
 const scores = scoreFor(g, grinders);
 
-const summary = `The ${name} is a ${CATEGORY[g.category]} with ${g.burr_size_mm} mm ${g.burr_type} burrs and ${ADJUST[g.adjustment_type].split(',')[0].split(':')[0]}. Our dataset lists it at ${price} (price checked ${fmtDate(g.price_checked)}). Its grind ranges reach ${reached.length} of the ${BREW_METHODS.length} brew-method targets on our grind size chart${reached.length ? `: ${list(reached.map(methodName))}` : ''}.`;
+const summary = t
+  ? t.summary({
+      name,
+      category: categoryPhrase,
+      burrSizeMm: g.burr_size_mm,
+      burrType: g.burr_type,
+      adjustmentShort,
+      price,
+      dateChecked: fmtDate(g.price_checked),
+      reachedCount: reached.length,
+      totalMethods: BREW_METHODS.length,
+      reachedList: list(reached.map(methodName)),
+    })
+  : `The ${name} is a ${CATEGORY[g.category]} with ${g.burr_size_mm} mm ${g.burr_type} burrs and ${ADJUST[g.adjustment_type].split(',')[0].split(':')[0]}. Our dataset lists it at ${price} (price checked ${fmtDate(g.price_checked)}). Its grind ranges reach ${reached.length} of the ${BREW_METHODS.length} brew-method targets on our grind size chart${reached.length ? `: ${list(reached.map(methodName))}` : ''}.`;
 
-const faq = [
-  {
-    q: `Can the ${name} grind for espresso?`,
-    a: g.espresso_um
-      ? `Our dataset gives the ${name} an espresso range of ${rangeText(g.espresso_um)}, which overlaps the grind size chart’s espresso target of ${BREW_METHODS.find((m) => m.id === 'espresso')!.micron.min}–${BREW_METHODS.find((m) => m.id === 'espresso')!.micron.max} µm. The ranges are estimates for sorting, not lab measurements.`
-      : `Our dataset doesn’t give the ${name} an espresso range, meaning we don’t list it as suited to espresso.`,
-  },
-  {
-    q: `What burrs does the ${name} have?`,
-    a: `${g.burr_size_mm} mm ${g.burr_type} burrs, according to our dataset.`,
-  },
-  {
-    q: `Is the ${name} stepped or stepless?`,
-    a: `Our dataset lists it with ${ADJUST[g.adjustment_type]}.${g.step_note ? ` Our notes on it: ${g.step_note.replace(/[^.]$/, '$&.')}` : ''}`,
-  },
-  {
-    q: `How much does the ${name} cost?`,
-    a: `${price} when we last checked, on ${fmtDate(g.price_checked)}.${offers.uk?.price ? ` In the UK we found it at ${offers.uk.price}.` : ''} Prices change; the retailer’s page is the current one.`,
-  },
-];
+const espressoTarget = BREW_METHODS.find((m) => m.id === 'espresso')!.micron;
+const faq = t
+  ? [
+      { q: t.faq.espressoQ(name), a: g.espresso_um ? t.faq.espressoYes({ name, range: rangeText(g.espresso_um), targetMin: espressoTarget.min, targetMax: espressoTarget.max }) : t.faq.espressoNo(name) },
+      { q: t.faq.burrsQ(name), a: t.faq.burrsA({ burrSizeMm: g.burr_size_mm, burrType: g.burr_type }) },
+      { q: t.faq.steppedQ(name), a: `${t.faq.steppedA(adjustmentPhrase)}${g.step_note ? t.faq.steppedNote(g.step_note.replace(/[^.]$/, '$&.')) : ''}` },
+      { q: t.faq.costQ(name), a: `${t.faq.costA({ price, dateChecked: fmtDate(g.price_checked) })}${offers.uk?.price ? t.faq.costUk(offers.uk.price) : ''}${t.faq.costTail}` },
+    ]
+  : [
+      {
+        q: `Can the ${name} grind for espresso?`,
+        a: g.espresso_um
+          ? `Our dataset gives the ${name} an espresso range of ${rangeText(g.espresso_um)}, which overlaps the grind size chart’s espresso target of ${espressoTarget.min}–${espressoTarget.max} µm. The ranges are estimates for sorting, not lab measurements.`
+          : `Our dataset doesn’t give the ${name} an espresso range, meaning we don’t list it as suited to espresso.`,
+      },
+      {
+        q: `What burrs does the ${name} have?`,
+        a: `${g.burr_size_mm} mm ${g.burr_type} burrs, according to our dataset.`,
+      },
+      {
+        q: `Is the ${name} stepped or stepless?`,
+        a: `Our dataset lists it with ${ADJUST[g.adjustment_type]}.${g.step_note ? ` Our notes on it: ${g.step_note.replace(/[^.]$/, '$&.')}` : ''}`,
+      },
+      {
+        q: `How much does the ${name} cost?`,
+        a: `${price} when we last checked, on ${fmtDate(g.price_checked)}.${offers.uk?.price ? ` In the UK we found it at ${offers.uk.price}.` : ''} Prices change; the retailer’s page is the current one.`,
+      },
+    ];
 ---
 <Article
   title={`${name}: grind ranges, burrs and adjustment`}
@@ -104,7 +141,7 @@ const faq = [
   <div class="summary">
     <p class="gp-head">
       <img src={icon.src} srcset={icon.srcset} alt="" width="40" height="40" />
-      <span><strong>Short version:</strong> {summary}</span>
+      <span><strong>{t?.shortVersionLabel ?? 'Short version:'}</strong> {summary}</span>
     </p>
   </div>
 
@@ -112,102 +149,103 @@ const faq = [
     <GrinderRangeDiagram grinder={g} name={name} />
   </DiagramFigure>
   <p class="small muted">
-    Bars on top are this grinder’s ranges in our dataset. Underneath are the grind size chart’s target for each brew
-    method: filled where one of this grinder’s ranges overlaps it, outlined where none does.
+    {t?.diagramNote ?? 'Bars on top are this grinder’s ranges in our dataset. Underneath are the grind size chart’s target for each brew method: filled where one of this grinder’s ranges overlaps it, outlined where none does.'}
   </p>
 
-  <h2>Grind ranges</h2>
-  <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} grind ranges (scrolls sideways on small screens)`}>
+  <h2>{t?.headings.gridRanges ?? 'Grind ranges'}</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={t?.gridRangesAria(name) ?? `${name} grind ranges (scrolls sideways on small screens)`}>
     <table>
-      <caption>From our grinder dataset. Approximate, in microns (µm).</caption>
-      <thead><tr><th scope="col">Range</th><th scope="col">Finest</th><th scope="col">Coarsest</th></tr></thead>
+      <caption>{t?.rangesTable.caption ?? 'From our grinder dataset. Approximate, in microns (µm).'}</caption>
+      <thead><tr><th scope="col">{t?.rangesTable.range ?? 'Range'}</th><th scope="col">{t?.rangesTable.finest ?? 'Finest'}</th><th scope="col">{t?.rangesTable.coarsest ?? 'Coarsest'}</th></tr></thead>
       <tbody>
         {RANGES.map((x) => (
           <tr>
-            <th scope="row">{x.label}</th>
-            {x.r ? <><td>{x.r.min} µm</td><td>{x.r.max} µm</td></> : <td colspan="2">Not listed</td>}
+            <th scope="row">{t ? t.rangeLabel[x.label.toLowerCase() as 'espresso' | 'filter' | 'coarse'] : x.label}</th>
+            {x.r ? <><td>{x.r.min} µm</td><td>{x.r.max} µm</td></> : <td colspan="2">{t?.rangesTable.notListed ?? 'Not listed'}</td>}
           </tr>
         ))}
       </tbody>
     </table>
   </div>
   <p>
-    {missing.length
-      ? `We list no ${list(missing.map((x) => x.label.toLowerCase()))} range for the ${name}, so we don’t count it as suited to ${missing.length === 1 ? 'that kind' : 'those kinds'} of brewing. `
-      : `We list all three ranges for the ${name}. `}
-    These ranges are reasoned estimates from the grinder’s published specs, adjustment mechanism and widely reported
-    settings, not readings from one instrument. A 50 µm gap between two grinders doesn’t mean one grinds 50 µm finer;
-    <a href="/how-we-test/#microns">how we build them</a> explains the limits.
+    {t
+      ? (missing.length
+          ? t.rangesParagraphMissing({ missingList: list(missing.map((x) => t.rangeLabel[x.label.toLowerCase() as 'espresso' | 'filter' | 'coarse'])), name, plural: missing.length !== 1 })
+          : t.rangesParagraphAllThree(name))
+      : (missing.length
+          ? `We list no ${list(missing.map((x) => x.label.toLowerCase()))} range for the ${name}, so we don’t count it as suited to ${missing.length === 1 ? 'that kind' : 'those kinds'} of brewing. `
+          : `We list all three ranges for the ${name}. `)}
+    {t?.rangesLimitsText ?? 'These ranges are reasoned estimates from the grinder’s published specs, adjustment mechanism and widely reported settings, not readings from one instrument. A 50 µm gap between two grinders doesn’t mean one grinds 50 µm finer;'}
+    <a href="/how-we-test/#microns">{t?.howWeBuildThemLinkText ?? 'how we build them'}</a>{t ? '.' : ' explains the limits.'}
   </p>
 
-  <h2>Which brew methods it can grind for</h2>
+  <h2>{t?.headings.whichMethods ?? 'Which brew methods it can grind for'}</h2>
   {reached.length > 0 && (
     <p>
-      Its ranges overlap the targets for {list(reached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))}.
+      {t ? t.reachedText(list(reached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))) : <>Its ranges overlap the targets for {list(reached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))}.</>}
     </p>
   )}
   {notReached.length > 0 && (
     <p>
-      They don’t reach the targets for {list(notReached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))}.
+      {t ? t.notReachedText(list(notReached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))) : <>They don’t reach the targets for {list(notReached.map((m) => `${methodName(m)} (${m.micron.min}–${m.micron.max} µm)`))}.</>}
     </p>
   )}
   {methodPages.length > 0 && (
     <>
-      <p>Starting dose, ratio and the grind range to aim for, one page per method:</p>
+      <p>{t?.methodPagesIntro ?? 'Starting dose, ratio and the grind range to aim for, one page per method:'}</p>
       <ul class="method-pages">
-        {methodPages.map(({ href, m }) => <li><a href={href}>{name} for {methodName(m)}</a></li>)}
+        {methodPages.map(({ href, m }) => <li><a href={href}>{t ? t.methodPagesLinkText(name, methodName(m)) : <>{name} for {methodName(m)}</>}</a></li>)}
       </ul>
     </>
   )}
-  {g.best_for.length > 0 && <p>Our dataset tags it as: {g.best_for.map(tagText).join(', ')}.</p>}
+  {g.best_for.length > 0 && <p>{t ? t.bestForIntro(g.best_for.map(tagText).join(', ')) : <>Our dataset tags it as: {g.best_for.map(tagText).join(', ')}.</>}</p>}
   {chartLive && (
     <p>
-      To find the matching setting on another grinder, use the converter on the
-      <a href="/grind-size-chart/">grind size chart</a>.
+      {t?.chartConverterBefore ?? 'To find the matching setting on another grinder, use the converter on the'}
+      <a href="/grind-size-chart/">{t?.chartConverterLinkText ?? 'grind size chart'}</a>.
     </p>
   )}
 
-  <h2>Burrs and adjustment</h2>
+  <h2>{t?.headings.burrsAdjustment ?? 'Burrs and adjustment'}</h2>
   <p>
-    The {name} uses {g.burr_size_mm} mm {g.burr_type} burrs (our guide to
-    <a href="/guides/conical-vs-flat-burrs/">conical vs. flat burrs</a> covers what the shape changes) and has
-    {ADJUST[g.adjustment_type]}.
+    {t ? t.burrsAdjustmentBefore({ name, burrSizeMm: g.burr_size_mm, burrType: g.burr_type }) : <>The {name} uses {g.burr_size_mm} mm {g.burr_type} burrs (our guide to</>}
+    <a href="/guides/conical-vs-flat-burrs/">{t?.conicalVsFlatLinkText ?? 'conical vs. flat burrs'}</a>
+    {t ? t.burrsAdjustmentAfter(adjustmentPhrase) : <>covers what the shape changes) and has {ADJUST[g.adjustment_type]}.</>}
   </p>
   {g.step_note && (
     <>
-      <p>Our dataset’s notes on how it adjusts:</p>
+      <p>{t?.stepNoteIntro ?? 'Our dataset’s notes on how it adjusts:'}</p>
       <blockquote class="gp-note"><p>{g.step_note}</p></blockquote>
     </>
   )}
 
-  <h2 id="scores">Spec scores</h2>
+  <h2 id="scores">{t?.headings.specScores ?? 'Spec scores'}</h2>
   <p>
-    A 0–5 score on three dataset fields, not a review: we haven’t bench-tested the {name}, so these aren’t a
-    taste or build-quality rating. <a href="/how-we-test/#scores">How we compute them</a>.
+    {t?.specScoresIntro(name) ?? <>A 0–5 score on three dataset fields, not a review: we haven’t bench-tested the {name}, so these aren’t a taste or build-quality rating.</>} <a href="/how-we-test/#scores">{t?.howWeComputeLinkText ?? 'How we compute them'}</a>.
   </p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} spec scores (scrolls sideways on small screens)`}>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={t?.specScoresAria(name) ?? `${name} spec scores (scrolls sideways on small screens)`}>
     <table>
-      <thead><tr><th scope="col">Criteria</th><th scope="col">Score</th></tr></thead>
+      <thead><tr><th scope="col">{t?.criteriaColHeader ?? 'Criteria'}</th><th scope="col">{t?.scoreColHeader ?? 'Score'}</th></tr></thead>
       <tbody>
         {SCORE_CRITERIA.map((c) => (
           <tr>
-            <th scope="row">{c.label}<span class="sc-blurb">{c.blurb}</span></th>
-            <td><CupScore score={scores[c.id]} uid={`${g.id}-${c.id}`} label={`${c.label}: ${scores[c.id]} of 5`} /></td>
+            <th scope="row">{tt?.scoreCriteria[c.id as 'coverage' | 'adjustment' | 'burrSize']?.label ?? c.label}<span class="sc-blurb">{tt?.scoreCriteria[c.id as 'coverage' | 'adjustment' | 'burrSize']?.blurb ?? c.blurb}</span></th>
+            <td><CupScore score={scores[c.id]} uid={`${g.id}-${c.id}`} label={`${tt?.scoreCriteria[c.id as 'coverage' | 'adjustment' | 'burrSize']?.label ?? c.label}: ${scores[c.id]} ${tt?.ofFive ?? 'of 5'}`} /></td>
           </tr>
         ))}
         <tr class="sc-overall">
-          <th scope="row">Overall</th>
-          <td><CupScore score={scores.overall} uid={`${g.id}-overall`} label={`Overall: ${scores.overall} of 5`} /></td>
+          <th scope="row">{t?.overallLabel ?? 'Overall'}</th>
+          <td><CupScore score={scores.overall} uid={`${g.id}-overall`} label={`${t?.overallLabel ?? 'Overall'}: ${scores.overall} ${tt?.ofFive ?? 'of 5'}`} /></td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2>Price</h2>
+  <h2>{t?.headings.price ?? 'Price'}</h2>
   <p>
-    {price}, checked {fmtDate(g.price_checked)}{offers.uk?.price ? `. UK price we found: ${offers.uk.price}` : ''}{offers.eu?.price ? `. EU price: ${offers.eu.price}` : ''}.
-    We haven’t published a hands-on review of the {name}; everything on this page comes from our dataset, which
-    <a href="/how-we-test/">how we test</a> describes.
+    {t ? t.pricePrefix({ price, dateChecked: fmtDate(g.price_checked) }) : <>{price}, checked {fmtDate(g.price_checked)}</>}{offers.uk?.price ? (t ? `${t.priceUkPrefix}${offers.uk.price}` : `. UK price we found: ${offers.uk.price}`) : ''}{offers.eu?.price ? (t ? `${t.priceEuPrefix}${offers.eu.price}` : `. EU price: ${offers.eu.price}`) : ''}.
+    {t?.priceSuffix(name) ?? <>We haven’t published a hands-on review of the {name}; everything on this page comes from our dataset, which</>}
+    <a href="/how-we-test/">{t?.howWeTestLinkText ?? 'how we test'}</a>{t ? '.' : ' describes.'}
   </p>
   {hasOffers(g.id) && (
     <>
@@ -216,19 +254,18 @@ const faq = [
     </>
   )}
 
-  <h2>Similar grinders in our dataset</h2>
-  <p>The nearest in price{alternatives.some((o) => o.category === g.category) ? ` among other ${CATEGORY[g.category]}s` : ''}:</p>
+  <h2>{t?.headings.similarGrinders ?? 'Similar grinders in our dataset'}</h2>
+  <p>{t ? t.similarGrindersIntro(alternatives.some((o) => o.category === g.category) ? categoryPhrase : null) : <>The nearest in price{alternatives.some((o) => o.category === g.category) ? ` among other ${CATEGORY[g.category]}s` : ''}:</>}</p>
   <ul class="gp-alt">
     {alternatives.map((o) => (
       <li>
-        <a href={grinderHref(o.id)}>{displayName(o)}</a>: {new Intl.NumberFormat('en-US', { style: 'currency', currency: o.price_currency, maximumFractionDigits: 0 }).format(o.price_usd)},
-        {o.burr_size_mm} mm {o.burr_type}, {o.adjustment_type === 'stepped-clicks' ? 'stepped' : o.adjustment_type.replace('-', ' ')}
+        <a href={grinderHref(o.id)}>{displayName(o)}</a>: {new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: o.price_currency, maximumFractionDigits: 0 }).format(o.price_usd)},
+        {o.burr_size_mm} mm {o.burr_type}, {tt ? tt.adjustmentLabel[o.adjustment_type] : (o.adjustment_type === 'stepped-clicks' ? 'stepped' : o.adjustment_type.replace('-', ' '))}
       </li>
     ))}
   </ul>
   <p>
-    Compare all of them side by side on the <a href={`/grinders/#${g.id}`}>grinder comparison</a>, or answer four
-    questions in the <a href="/grinder-quiz/">grinder quiz</a>.
+    {t?.closingBefore ?? 'Compare all of them side by side on the'} <a href={`/grinders/#${g.id}`}>{t?.compareLinkText ?? 'grinder comparison'}</a>{t?.closingMiddle ?? ', or answer four questions in the'} <a href="/grinder-quiz/">{t?.quizLinkText ?? 'grinder quiz'}</a>.
   </p>
 
   <Faq items={faq} />

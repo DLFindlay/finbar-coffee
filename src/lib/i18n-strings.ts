@@ -2326,6 +2326,9 @@ export interface GrinderPageStrings {
     similarGrinders: string;
   };
   rangesTable: { caption: string; range: string; finest: string; coarsest: string; notListed: string };
+  /** The three range-table row labels ("Espresso"/"Filter"/"Coarse"), also used lowercase in the
+   * "no X range" sentence -- so these are given already lowercase; capitalize for the row header. */
+  rangeLabel: { espresso: string; filter: string; coarse: string };
   gridRangesAria: (name: string) => string;
   specScoresAria: (name: string) => string;
   summary: (p: {
@@ -2460,6 +2463,7 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
       coarsest: 'Más grueso',
       notListed: 'No listado',
     },
+    rangeLabel: { espresso: 'espresso', filter: 'filtro', coarse: 'grueso' },
     gridRangesAria: (name) => `Rangos de molienda de ${name} (se desplaza lateralmente en pantallas pequeñas)`,
     specScoresAria: (name) => `Puntuaciones de ficha técnica de ${name} (se desplaza lateralmente en pantallas pequeñas)`,
     summary: (p) =>
@@ -2589,6 +2593,7 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
       coarsest: 'Gröbste',
       notListed: 'Nicht gelistet',
     },
+    rangeLabel: { espresso: 'Espresso', filter: 'Filter', coarse: 'Grob' },
     gridRangesAria: (name) => `Mahlbereiche von ${name} (lässt sich auf kleinen Bildschirmen seitlich scrollen)`,
     specScoresAria: (name) => `Spezifikations-Scores von ${name} (lässt sich auf kleinen Bildschirmen seitlich scrollen)`,
     summary: (p) =>
@@ -2718,6 +2723,7 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
       coarsest: 'Plus grossier',
       notListed: 'Non répertorié',
     },
+    rangeLabel: { espresso: 'espresso', filter: 'filtre', coarse: 'grossière' },
     gridRangesAria: (name) => `Plages de mouture de ${name} (défile latéralement sur les petits écrans)`,
     specScoresAria: (name) => `Notes de fiche technique de ${name} (défile latéralement sur les petits écrans)`,
     summary: (p) =>
