@@ -7450,3 +7450,34 @@ locale-aware regardless of translation order.
    executed in full) — this is explicitly a multi-session program, not a single pass.
 
 Next: dictionaries for `[id].astro`'s templated prose (step 2 above).
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 3: GRINDER_PAGE_STRINGS wired into [id].astro
+
+Continuing the same approved item. This slice: built and wired in the dictionary for the
+per-grinder page's own templated prose.
+
+- **New `GRINDER_PAGE_STRINGS` dictionary** (`src/lib/i18n-strings.ts`): full es/de/fr translation
+  of every templated string on `src/pages/grinders/[id].astro` -- category/adjustment descriptive
+  phrases (both a full form and a short mid-sentence head), 33 distinct `best_for` tag words found
+  in `data/grinders.json`, the summary sentence, all four FAQ pairs, headings, table
+  captions/labels/aria-labels, and every body paragraph -- as parameterized builder functions, kept
+  free of embedded markup so the template still emits real `<a>` elements around translated link
+  text. Reuses `GRINDER_TABLE_STRINGS` for fields it already covers (score-criteria labels/blurbs,
+  adjustment short labels in the similar-grinders list, "of 5") rather than duplicating them, and
+  `BREW_METHOD_I18N` for brew-method display names via the page's own `methodName()` helper.
+- **`[id].astro`** rewritten with an optional `locale?: Locale` prop (passed alongside `g` in
+  props, ready for the locale-prefixed route files the next slice adds), using the dictionary
+  throughout with `t?.field ?? 'English default'` fallbacks. `fmtDate`/`Intl.NumberFormat` now take
+  `locale ?? 'en-US'` so currency/date formatting follows the page's own language once routed.
+- **Verification beyond the usual check suite:** built the site before and after this change into
+  separate `--outDir`s and diffed every `/grinders/<id>/` page. The only differences were harmless
+  HTML whitespace/line-wrapping (template source reflow) and the always-random diagram-dialog id
+  hash -- no rendered text changed, confirming the unset-`locale` path is unaffected.
+- Checks: `astro check` 379/0/0/0; `build` 592 pages (unchanged); `check-links` 36869/593;
+  `check-copy` 589; `check-mobile` 591; `npm test` 5/5 -- all clean.
+- Commit: `5970d98` (fetched/compared first, no concurrent pushes). Pushed clean.
+
+Next: the matching work for `src/pages/grinders/[id]/[method].astro` (title, summary, 3 FAQ pairs,
+`howTo` schema steps, headings, table labels, cross-link paragraphs), then the locale-prefixed
+routing files (`src/pages/es/molinillos/...` etc.) that actually pass `locale` and make these
+dictionaries live, then the hub page's own prose.
