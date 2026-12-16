@@ -6636,3 +6636,69 @@ and `coffee-bean-and-roast-terms` are translatable), the diagram-locale gap from
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 47: moka-pot-grind-temperature-tamping → es/de/fr
+
+Ran a fresh sweep of `src/pages/guides/*.astro` against `src/lib/i18n.ts`'s translated set (67 total
+guide pages, 34 untranslated before this batch) and checked each untranslated candidate for a
+`published` prop on its `Article` component and any embedded diagram component, per the standing
+batch-32/37 method. Most of the remaining candidates (`affogato`, `best-coffee-for-moka-pot`,
+`best-grinder-for-aeropress`, `cappuccino-vs-macchiato-vs-latte`, `coffee-freshness-15-15-15-rule`,
+`coffee-grinder-gift-guide`, `decaf-grind-size`, `espresso-puck-prep-wdt`, `freezing-coffee`,
+`froth-milk-without-a-frother`, `grind-without-a-grinder`, `grinder-retention-explained`,
+`low-acid-coffee`) carry a `published={STAGE.xxx}` prop and are blocked from translation until each
+clears its own `STAGE` date; several more (`americano-vs-long-black-vs-red-eye`,
+`best-way-to-store-coffee-beans`, `coffee-ratio-by-brew-method`, `french-press-troubleshooting`,
+`how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`, `nitro-vs-regular-cold-brew`,
+`ristretto-vs-lungo-vs-espresso`) embed a `DiagramFigure`-wrapped diagram. Note: `DiagramFigure`
+itself is not the blocker (it already supports `locale`, confirmed translated on `grind-size-chart`,
+`coffee-tasting-terms`, `coffee-extraction-terms` and the water-hardness map); most of these pages
+build their SVG inline inside the `DiagramFigure` block rather than importing a separate component,
+so they are translatable in principle, just not scoped this batch -- only `how-to-zero-a-grinder-dial`
+imports a standalone component (`GrinderZeroDiagram.astro`), which would need the same `locale` prop
+treatment as `CuppingDiagram`/`RoastTimelineDiagram` before translation if it isn't already
+locale-aware (not checked this batch).
+
+`moka-pot-grind-temperature-tamping` was the one candidate clear of both: no `published` prop, no
+diagram. Translated it into Spanish, German and French. Registered three new slugs in
+`src/lib/i18n.ts`: `/es/molienda-temperatura-y-prensado-en-cafetera-moka/`,
+`/de/mokakanne-mahlgrad-temperatur-und-anpressen/`,
+`/fr/mouture-temperature-et-tassage-cafetiere-italienne/`.
+
+Notable find: all four of this page's cross-linked moka-pot-cluster pages (`moka-pot-sizes`,
+`moka-pots-compared`, `moka-pot-gaskets`, `how-a-moka-pot-works`) are now translated as of batches
+38-41, even though the English source itself still gates every one of those links behind an
+`isLive()` check (a leftover from before those pages went live). Rather than copy that now-stale
+gating pattern, all four cross-links in all three translations are routed directly through
+`translationsFor`. Per the batch-34/41/44/45/46 science/sourced-claims convention, every direct
+Bialetti/Alessi quote in the source ("a coarser grind," "must be at room temperature," "a regular,
+gradual and optimal extraction," "Never press it. Just fill the filter gently...") was paraphrased
+into target-language prose in all three translations rather than reproduced as literal English
+quotations. No cross-link backfill needed -- `grep -rl "moka-pot-grind-temperature-tamping"
+src/pages/es src/pages/de src/pages/fr` found no already-shipped page linking to it.
+
+Full check suite green: `npx astro check` → 346 files, 0 errors, 0 warnings, 0 hints (up from 343);
+`npm run build` → 559 pages (up from 556); `npm run check-links` → 35481 internal links across 560
+pages all resolve; `npm run check-copy` → 556 pages pass; `npm run check-mobile` → 558 pages fit
+320px with frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash
+grep across every new file this batch → clean, zero hits. Unicode-escape verification on the French
+file → zero literal `’` sequences, actual apostrophe characters confirmed rendered via a
+follow-up grep. `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`c0d8b91`) before commit
+(`f8959a4`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly (`c0d8b91..f8959a4`).
+
+**Running total:** 47 of 97 remaining hand-authored English pages translated (adds
+`moka-pot-grind-temperature-tamping`). 32 of 67 guides under `/guides/` now translated. `/grinders/`
+remains the large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary`, `brewing-by-roast-level`, `cafe-au-lait` and now the thirteen `STAGE`-gated
+guide pages listed above all remain excluded until their respective `STAGE` dates pass.
+
+Remaining untranslated candidates to check next: the eight `DiagramFigure`-embedding guides listed
+above are the next natural scoping target, since most appear to build their diagrams inline rather
+than via a separate locale-unaware component -- worth a closer per-page check of whether the inline
+SVG has translatable text labels or is purely numeric/decorative. `how-to-zero-a-grinder-dial`'s
+separate `GrinderZeroDiagram.astro` needs a locale-support check before it can be scoped the same
+way. `james-hoffmann-moka-pot` recipe (dynamic `[slug].astro` route, still not investigated) and
+`glossary` hub (deferred) remain open from prior batches.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
