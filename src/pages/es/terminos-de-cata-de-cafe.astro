@@ -1,0 +1,273 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import CuppingDiagram from '../../components/CuppingDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/coffee-tasting-terms/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 29). This batch added `locale?: Locale` support to CuppingDiagram.astro (new
+ * CUPPING_DIAGRAM_STRINGS in lib/i18n-strings.ts, following the DiagramFigure/WaterHardnessMap
+ * pattern), so this page's diagram renders fully localized rather than falling back to English.
+ * Definitions are translated close to the SCA Standards' own wording (paraphrased, as the English
+ * original is), not retranslated from scratch, so a Spanish-speaking cupper recognizes the same
+ * terms used in SCA Spanish-language materials where they overlap. The SCA/WCR source labels,
+ * standard numbers and URLs stay in English/as published, as source citations always do in this
+ * rollout. grind-size-chart is not referenced here (the English page links no translated guide
+ * except coffee-drinks-glossary and coffee-ratio-calculator, both checked below).
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-tasting-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'Términos de cata de café: qué quieren decir los catadores con aroma, acidez, cuerpo y más';
+const description =
+  'Fragancia, aroma, sabor, regusto, acidez, dulzor, sensación en boca y el resto, definidos tal como los definen las normas de cata 2024 de la Specialty Coffee Association, con los números detrás de una puntuación de cata.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  s102: {
+    label: 'Norma SCA 102-2024, Coffee Value Assessment: Sample Preparation and Tasting Mechanics (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-102_Sample-Preparation_281024_Secured.pdf',
+  },
+  s103: {
+    label: 'Norma SCA 103-2024, Coffee Value Assessment: Descriptive Assessment (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-103_Descriptive-Assessment_Sept2024_Secured.pdf',
+  },
+  s104: {
+    label: 'Norma SCA 104-2024, Coffee Value Assessment: Affective Assessment (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-104_Affective-Assessment_Sept2024_Secured.pdf',
+  },
+  wcr: { label: 'World Coffee Research, Sensory Lexicon', url: 'https://worldcoffeeresearch.org/resources/sensory-lexicon' },
+  stds: { label: 'Specialty Coffee Association, Standards', url: 'https://sca.coffee/research/coffee-standards' },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'senses',
+    heading: 'Cómo se huele y se saborea el café',
+    intro: 'Las normas de la SCA dividen la cata por sentido, y estas cinco palabras aparecen en casi cualquier otra definición.',
+    terms: [
+      { id: 'olfactory', name: 'Olfativo', def: 'Relativo al sentido del olfato: la nariz, las cavidades nasales y el bulbo olfativo en el cerebro.' },
+      { id: 'orthonasal', name: 'Ortonasal', def: 'Olor que llega por la nariz al inhalar. Así se huele el café en la taza o en la bolsa.' },
+      { id: 'retronasal', name: 'Retronasal', def: 'Olor que llega desde la parte posterior de la boca al exhalar. La SCA lo llama «el componente olfativo del sabor»: buena parte de lo que la gente llama gusto es en realidad olor retronasal.' },
+      { id: 'gustatory', name: 'Gustativo', def: 'Relativo al sentido del gusto propiamente dicho, captado por las papilas gustativas: salado, agrio, dulce, amargo y umami.' },
+      { id: 'tactile', name: 'Táctil', def: 'Relativo al tacto. En café significa sensación en boca: espesor, textura y sensaciones como la astringencia.' },
+    ],
+  },
+  {
+    id: 'sections',
+    heading: 'Las secciones de la cata',
+    intro:
+      'Un catador puntúa o describe un café por «secciones», cada una una parte de la cata separada por tiempo o por sentido. Estas son las palabras que verás en las notas de cata de una bolsa de café y en cualquier puntuación de cata.',
+    terms: [
+      { id: 'fragrance', name: 'Fragancia', def: 'El olor del café molido en seco, antes de añadir agua. Se huele por la nariz.' },
+      { id: 'aroma', name: 'Aroma', def: 'El olor del café ya preparado, evaluado dos veces en una cata: justo al añadir el agua y al romper la costra.' },
+      { id: 'flavor', name: 'Sabor', def: 'Gusto y olor retronasal juntos, mientras el café está en la boca. La SCA señala que el cerebro los combina en una sola impresión.' },
+      { id: 'aftertaste', name: 'Regusto', def: 'La misma combinación de gusto y olor retronasal, a partir de lo que queda en la boca y la garganta tras escupir o tragar. También tiene una duración en el tiempo.' },
+      { id: 'acidity', name: 'Acidez', def: 'La percepción de gusto agrio en la bebida, que la SCA dice que «puede variar en intensidad y carácter». En una cata describe un gusto, no el pH del café.' },
+      { id: 'sweetness', name: 'Dulzor', def: 'Dulzor que se percibe por gusto o por olfato (retronasal) en la bebida.' },
+      { id: 'mouthfeel', name: 'Sensación en boca (cuerpo)', def: 'Cómo se siente el café en la boca, sin contar la temperatura: su peso y espesor, su textura, y propiedades como la astringencia, la sensación de sequedad en la boca.' },
+      { id: 'overall', name: 'General', def: 'Usado en la evaluación de calidad (afectiva): la impresión general de un café, incluyendo cosas que las demás secciones no captan, como el equilibrio y la preferencia personal. Se puntúa al final.' },
+      { id: 'uniformity', name: 'Uniformidad', def: 'Cuántas de las cinco tazas del mismo café saben notablemente distinto de las demás. La SCA cuenta solo diferencias cualitativas (una característica presente en una taza y no en otra), no que una taza simplemente sepa más fuerte.' },
+      { id: 'defect', name: 'Defecto', def: 'Un sabor ampliamente considerado indeseable. En el formulario de calidad 2024, un catador solo puede marcar una taza como defectuosa por uno de tres defectos nombrados: patata, mohoso o fenólico.' },
+    ],
+  },
+  {
+    id: 'process',
+    heading: 'Palabras para la cata en sí',
+    terms: [
+      { id: 'cupping', name: 'Cata (cupping)', def: 'La forma estándar de saborear café para evaluarlo: varias tazas de cada café, cada una molida y preparada por separado a partir de sus propios granos. La SCA usa cinco tazas por café al puntuar la calidad, para poder juzgar la uniformidad.' },
+      { id: 'cupping-roast', name: 'Tueste de cata', def: 'El tueste usado para las muestras: un tueste medio, que la SCA define como una claridad del café molido (CIELAB L*) de 26–29, aproximadamente la ficha Agtron/SCA #65, o 63 en la escala Agtron «Gourmet». Las muestras reposan de 8 a 24 horas tras el tueste.' },
+      { id: 'crust', name: 'Costra', def: 'La capa de posos húmedos que se forma sobre cada taza al añadir el agua. La SCA la deja sin tocar de 3 a 5 minutos.' },
+      { id: 'break', name: 'Romper la costra', def: 'Remover la costra, unas tres veces, mientras se huelen los vapores que libera. Es la segunda comprobación de aroma.' },
+      { id: 'skimming', name: 'Desnatado', def: 'Retirar los posos flotantes, la espuma y los aceites que quedan tras romper la costra, con una o dos cucharas, para que la taza esté lista para probar.' },
+      { id: 'liquoring', name: 'Liquoring', def: 'Probar la bebida en varias rondas mientras se enfría, normalmente sorbiéndola de una cuchara para que se extienda por la lengua y el paladar, y luego escupiéndola para limitar la cafeína. La SCA empieza alrededor de los 70 °C y exige al menos tres rondas.' },
+    ],
+  },
+  {
+    id: 'scoring',
+    heading: 'Describir y puntuar un café',
+    intro: 'Desde 2024, el Coffee Value Assessment de la SCA separa describir un café de juzgarlo. Sus normas dicen que sustituyen al Protocolo de Cata SCA de 2004.',
+    terms: [
+      { id: 'descriptive', name: 'Evaluación descriptiva', def: 'Perfilar un café de forma objetiva: cuán intensa es cada sección y qué características están presentes, sin juicio de bueno o malo.' },
+      { id: 'intensity', name: 'Intensidad', def: 'Cuán fuerte es una sección, puntuada en una escala de 0 a 15 en la evaluación descriptiva. La SCA es explícita en que la intensidad «no implica calidad ni conveniencia».' },
+      { id: 'cata', name: 'CATA (marca todo lo que corresponda)', def: 'Una lista de descriptores donde el catador marca los que encajan: hasta cinco para fragancia y aroma, hasta cinco descriptores de olor más hasta dos gustos principales para sabor y regusto, y hasta dos para sensación en boca.' },
+      { id: 'affective', name: 'Evaluación afectiva', def: 'Juzgar la calidad de un café: la «impresión de calidad» del catador para cada sección, puntuada en una escala de 9 puntos donde 5 es neutro, 1 extremadamente bajo y 9 extremadamente alto.' },
+      { id: 'cupping-score', name: 'Puntuación de cata', def: 'Un único número construido a partir de las ocho puntuaciones de 9 puntos, menos 2 puntos por cada taza no uniforme y 4 por cada taza defectuosa, redondeado al 0,25 más cercano. La escala está fijada para que todo 9 dé 100 y todo 5 dé 79.' },
+      { id: 'specialty', name: 'Café de especialidad', def: 'En la definición 2024 de la SCA, un café o experiencia cafetera «reconocido por sus atributos distintivos» que, por ellos, tiene un valor extra significativo en el mercado. La definición no fija un umbral de puntuación.' },
+      { id: 'flavor-wheel', name: 'Rueda de sabores', def: 'La Coffee Taster’s Flavor Wheel de la SCA/WCR/UC Davis. Cada descriptor de su anillo interior o medio también funciona como categoría de sabor para los descriptores más finos del anillo exterior a él.' },
+      { id: 'lexicon', name: 'Léxico sensorial', def: 'La lista de World Coffee Research de 110 atributos de sabor, aroma y textura presentes en el café, cada uno con referencias para medir su intensidad, creada en el Sensory Analysis Center de la Universidad Estatal de Kansas. La rueda de sabores actual se construye sobre él.' },
+    ],
+  },
+];
+
+const TASTES = [
+  { name: 'Salado', ref: 'solución al 0,20% de cloruro sódico (sal de mesa refinada)' },
+  { name: 'Agrio', ref: 'solución al 0,04% de ácido cítrico' },
+  { name: 'Dulce', ref: 'solución al 0,52% de sacarosa (azúcar blanco)' },
+  { name: 'Amargo', ref: 'café de tueste oscuro, aproximadamente Agtron #35' },
+  { name: 'Umami', ref: 'solución al 0,10% de glutamato monosódico (GMS)' },
+];
+const MOUTHFEEL = [
+  { name: 'Áspero (granuloso, calcáreo, arenoso)', ref: 'partículas muy pequeñas en la bebida, como en el café ibrik o cezve' },
+  { name: 'Aceitoso', ref: 'café con una pequeña cantidad de mantequilla' },
+  { name: 'Suave (aterciopelado, sedoso, almibarado)', ref: 'un jarabe' },
+  { name: 'Que seca la boca', ref: 'solución de alumbre' },
+  { name: 'Metálico', ref: 'solución de cloruro de potasio; la sensación de latas o papel de aluminio' },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const drinksLive = isLive('/guides/coffee-drinks-glossary/');
+
+const faq = [
+  {
+    q: '¿Cuál es la diferencia entre aroma y fragancia en el café?',
+    a: 'En las normas de cata de la SCA, la fragancia es el olor del café molido en seco antes de prepararlo, y el aroma es el olor del café ya preparado, comprobado una vez al añadir el agua y de nuevo al romper la costra. Ambos se huelen por la nariz (ortonasalmente).',
+  },
+  {
+    q: '¿Qué significa acidez en la cata de café?',
+    a: 'La SCA define la acidez como la percepción de gusto agrio en la bebida, que puede variar en intensidad y carácter. En la evaluación descriptiva se puntúa su intensidad; en la evaluación de calidad (afectiva) el catador puntúa cuán deseable es en una escala de 9 puntos.',
+  },
+  {
+    q: '¿Cómo se calcula una puntuación de cata de café?',
+    a: 'Según la Norma SCA 104-2024, el catador puntúa ocho secciones (fragancia, aroma, sabor, regusto, acidez, dulzor, sensación en boca y general) de 1 a 9. Una ecuación lineal convierte su suma en una puntuación donde todo 9 da 100 y todo 5 da 79. Se restan dos puntos por cada taza no uniforme y cuatro por cada taza defectuosa, y el resultado se redondea al 0,25 más cercano.',
+  },
+  {
+    q: '¿Es «cuerpo» lo mismo que sensación en boca?',
+    a: 'No exactamente. Las normas 2024 de la SCA usan «sensación en boca» para toda la impresión táctil: peso y espesor, textura y propiedades como la astringencia. La Norma 103 describe la puntuación de intensidad de la sensación en boca como «en forma de nivel de cuerpo o espesor», así que el cuerpo es la parte de intensidad, y las palabras de textura (aceitoso, suave, que seca la boca, etc.) describen el resto.',
+  },
+  {
+    q: '¿Qué puntuación hace que un café sea «de especialidad»?',
+    a: 'La definición 2024 de la SCA no fija ninguna. Define el café de especialidad como un café o experiencia cafetera reconocido por sus atributos distintivos, que le dan un valor extra significativo en el mercado.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Palabras del café"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Términos de cata de café', path: '/es/terminos-de-cata-de-cafe/' }]}
+  schema={[definedTermSetSchema({ name: 'Coffee tasting and cupping terms', path: '/guides/coffee-tasting-terms/', terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }), faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Manos con cucharas catando varios boles de café recién preparado durante una sesión de cata" />}
+
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> cuando un catador habla de un café, las palabras vienen de una lista fija. Las
+      normas 2024 de la Specialty Coffee Association dividen la cata en secciones: fragancia (los posos secos), aroma
+      (el café mojado), y luego sabor, regusto, acidez, dulzor y sensación en boca ya en la boca. Describir un café y
+      puntuarlo son ahora dos evaluaciones separadas. Esta página define cada término tal como lo hacen esas normas.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Ir a un grupo de términos">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+    <a href="#references">Gustos de referencia</a>
+  </nav>
+
+  <DiagramFigure title="El método de cata de la SCA" filename="sca-cupping-method" locale="es">
+    <CuppingDiagram locale="es" />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2 id="references">Gustos y texturas de referencia</h2>
+  <p>
+    Para asegurarse de que los catadores quieren decir lo mismo con la misma palabra, la Norma SCA 103 da un ejemplo
+    físico para cada gusto básico y cada término de sensación en boca. Puedes preparar las soluciones de gusto en casa
+    con una báscula de cocina: 0,52% de sacarosa son 5,2 g de azúcar en un litro de agua.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Gustos de referencia de la SCA (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <caption>Gustos de referencia de la Norma SCA 103-2024, sección 5.2.</caption>
+      <thead><tr><th scope="col">Gusto</th><th scope="col">Referencia SCA</th></tr></thead>
+      <tbody>{TASTES.map((t) => <tr><th scope="row">{t.name}</th><td>{t.ref}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Referencias de sensación en boca de la SCA (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <caption>Referencias de sensación en boca de la Norma SCA 103-2024, sección 5.3.</caption>
+      <thead><tr><th scope="col">Término de sensación en boca</th><th scope="col">Ejemplo SCA</th></tr></thead>
+      <tbody>{MOUTHFEEL.map((t) => <tr><th scope="row">{t.name}</th><td>{t.ref}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    «Agrio» y «dulce» pueden describir tanto olores como gustos; la norma reserva las soluciones de arriba para los gustos.
+  </p>
+
+  <h2>Hacer una cata en casa con los números de la SCA</h2>
+  <p>
+    No hace falta un laboratorio para probarlo. La Norma SCA 102 usa 8,25 g de café por cada 150 ml que la taza
+    contenga hasta el borde (mídelo llenando la taza con agua sobre una báscula), molido de modo que el 70–75% pase
+    por un tamiz de malla 20 (850 µm), lo que la SCA describe como ligeramente más grueso que un filtro de goteo de
+    papel. El agua entra a 93 ± 3 °C, llenando hasta el borde. Deja la costra de 3 a 5 minutos, rómpela, desnata, y
+    empieza a probar cuando se haya enfriado a unos 70 °C, enjuagando la cuchara con agua caliente entre tazas. El
+    agua de cata, dentro del rango aceptable de la norma, no tiene cloro, 50–175 ppm de dureza cálcica, una
+    alcalinidad de unos 40–70 ppm y un pH de 6 a 8.
+  </p>
+  <p>
+    Para una cata comparativa de café ya preparado en vez de una cata completa, la misma norma permite filtro o
+    prensa francesa con 55–60 g de café por litro, aproximadamente 1:17 a 1:18{ratioLive && (<>; la <a href={ratioCalcHref}>calculadora de ratio</a> hace las cuentas para cualquier tamaño de lote</>)}.
+  </p>
+  {drinksLive && (
+    <p>
+      Para los nombres de las propias bebidas, ver <a href="/guides/coffee-drinks-glossary/">glosario de bebidas de café (en inglés)</a>.
+    </p>
+  )}
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.s102, note: 'términos de cata, nivel de tueste, dosis, molienda y temperatura del agua y de calidad, tiempos de costra y liquoring' },
+      { ...S.s103, note: 'las secciones de cata, los términos de sentido, la escala de intensidad 0–15, los límites de CATA y las referencias de gusto y sensación en boca' },
+      { ...S.s104, note: 'la escala de calidad de 9 puntos, la puntuación de cata, la uniformidad y los tres defectos' },
+      { ...S.stds, note: 'dónde publica la SCA estas normas' },
+      { ...S.wcr, note: 'los 110 atributos y el origen del léxico en la Universidad Estatal de Kansas' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

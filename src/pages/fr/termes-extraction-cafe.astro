@@ -4,6 +4,8 @@
  * translation", batch 17). Source labels (SCA Standard 310, the named papers) stay untranslated as
  * citation metadata, per established convention. The DiagramFigure + BrewingControlChartDiagram and
  * the Sources component both now take `locale` (this batch's own fix -- see STRATEGY.md).
+ * coffee-tasting-terms is now translated (batch 29) and routes through translationsFor with no
+ * fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
@@ -13,6 +15,7 @@ import BrewingControlChartDiagram from '../../components/BrewingControlChartDiag
 import DiagramFigure from '../../components/DiagramFigure.astro';
 import { faqSchema, definedTermSetSchema } from '../../lib/schema';
 import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 
 const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-extraction-terms-hero.jpg', { eager: true });
 const hero = Object.values(heroFiles)[0]?.default;
@@ -180,6 +183,7 @@ const GROUPS: Group[] = [
 const allTerms = GROUPS.flatMap((g) => g.terms);
 const ratioLive = isLive('/coffee-ratio-calculator/');
 const tastingLive = isLive('/guides/coffee-tasting-terms/');
+const tastingHref = translationsFor('/guides/coffee-tasting-terms/').fr ?? '/guides/coffee-tasting-terms/';
 const grindLive = isLive('/grind-size-chart/');
 
 const faq = [
@@ -266,8 +270,7 @@ const faq = [
   {tastingLive && (
     <p>
       Ces chiffres d'infusion mesurent ce qui est arrivé dans la tasse. Pour savoir comment un dégustateur décrit
-      et note le goût de la tasse une fois faite, voir <a href="/guides/coffee-tasting-terms/">coffee tasting
-      terms (en anglais)</a>.
+      et note le goût de la tasse une fois faite, voir <a href={tastingHref}>termes de dégustation du café</a>.
     </p>
   )}
 

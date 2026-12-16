@@ -1,0 +1,271 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import CuppingDiagram from '../../components/CuppingDiagram.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema, definedTermSetSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/coffee-tasting-terms/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 29). This batch added `locale?: Locale` support to CuppingDiagram.astro (new
+ * CUPPING_DIAGRAM_STRINGS in lib/i18n-strings.ts, following the DiagramFigure/WaterHardnessMap
+ * pattern), so this page's diagram renders fully localized rather than falling back to English.
+ * Definitions are translated close to the SCA Standards' own wording (paraphrased, as the English
+ * original is), not retranslated from scratch. The SCA/WCR source labels, standard numbers and
+ * URLs stay in English/as published, as source citations always do in this rollout.
+ */
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/coffee-tasting-terms-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'Kaffee-Verkostungsbegriffe: was Verkoster mit Aroma, Säure, Körper und mehr meinen';
+const description =
+  'Fragrance, Aroma, Flavor, Nachgeschmack, Säure, Süße, Mundgefühl und der Rest, definiert so, wie es die Cupping-Standards 2024 der Specialty Coffee Association tun, mit den Zahlen hinter einer Cupping-Bewertung.';
+const CHECKED = '2026-12-08';
+
+const S = {
+  s102: {
+    label: 'SCA-Standard 102-2024, Coffee Value Assessment: Sample Preparation and Tasting Mechanics (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-102_Sample-Preparation_281024_Secured.pdf',
+  },
+  s103: {
+    label: 'SCA-Standard 103-2024, Coffee Value Assessment: Descriptive Assessment (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-103_Descriptive-Assessment_Sept2024_Secured.pdf',
+  },
+  s104: {
+    label: 'SCA-Standard 104-2024, Coffee Value Assessment: Affective Assessment (PDF)',
+    url: 'https://sca.coffee/s/AW_SCA-104_Affective-Assessment_Sept2024_Secured.pdf',
+  },
+  wcr: { label: 'World Coffee Research, Sensory Lexicon', url: 'https://worldcoffeeresearch.org/resources/sensory-lexicon' },
+  stds: { label: 'Specialty Coffee Association, Standards', url: 'https://sca.coffee/research/coffee-standards' },
+};
+
+type Term = { id: string; name: string; def: string };
+type Group = { id: string; heading: string; intro?: string; terms: Term[] };
+
+const GROUPS: Group[] = [
+  {
+    id: 'senses',
+    heading: 'Wie man Kaffee riecht und schmeckt',
+    intro: 'Die SCA-Standards teilen das Verkosten nach Sinn auf, und diese fünf Wörter tauchen in fast jeder anderen Definition auf.',
+    terms: [
+      { id: 'olfactory', name: 'Olfaktorisch', def: 'Den Geruchssinn betreffend: die Nase, die Nasenhöhlen und den Riechkolben im Gehirn.' },
+      { id: 'orthonasal', name: 'Orthonasal', def: 'Geruch, der dich beim Einatmen durch die Nase erreicht. So riecht man Kaffee in der Tasse oder im Beutel.' },
+      { id: 'retronasal', name: 'Retronasal', def: 'Geruch, der dich beim Ausatmen von hinten im Mund aus erreicht. Die SCA nennt es „die olfaktorische Komponente des Flavors“: Vieles von dem, was Menschen Geschmack nennen, ist eigentlich retronasaler Geruch.' },
+      { id: 'gustatory', name: 'Gustatorisch', def: 'Den eigentlichen Geschmackssinn betreffend, der von den Geschmacksknospen aufgenommen wird: salzig, sauer, süß, bitter und umami.' },
+      { id: 'tactile', name: 'Taktil', def: 'Den Tastsinn betreffend. Bei Kaffee bedeutet das Mundgefühl: Dicke, Textur und Empfindungen wie Adstringenz.' },
+    ],
+  },
+  {
+    id: 'sections',
+    heading: 'Die Cupping-Sektionen',
+    intro:
+      'Ein Verkoster bewertet oder beschreibt einen Kaffee in „Sektionen“, von denen jede ein nach Zeit oder Sinn abgegrenzter Teil der Verkostung ist. Das sind die Wörter, die du auf den Verkostungsnotizen einer Kaffeetüte und in jeder Cupping-Bewertung findest.',
+    terms: [
+      { id: 'fragrance', name: 'Fragrance', def: 'Der Geruch des trockenen, gemahlenen Kaffees, bevor Wasser dazukommt. Durch die Nase gerochen.' },
+      { id: 'aroma', name: 'Aroma', def: 'Der Geruch des aufgebrühten Kaffees, bei einem Cupping zweimal bewertet: direkt nachdem das Wasser dazukam, und wenn die Kruste aufgebrochen wird.' },
+      { id: 'flavor', name: 'Flavor', def: 'Geschmack und retronasaler Geruch zusammen, während sich der Kaffee im Mund befindet. Die SCA weist darauf hin, dass das Gehirn beide zu einem einzigen Eindruck kombiniert.' },
+      { id: 'aftertaste', name: 'Nachgeschmack', def: 'Dieselbe Kombination aus Geschmack und retronasalem Geruch, aus dem, was nach dem Ausspucken oder Schlucken in Mund und Rachen zurückbleibt. Hat auch eine zeitliche Dauer.' },
+      { id: 'acidity', name: 'Säure', def: 'Die Wahrnehmung von saurem Geschmack im Getränk, die laut SCA „in Intensität und Charakter variieren kann“. In einem Cupping beschreibt sie einen Geschmack, nicht den pH-Wert des Kaffees.' },
+      { id: 'sweetness', name: 'Süße', def: 'Süße, die im Getränk entweder geschmeckt oder (retronasal) gerochen wird.' },
+      { id: 'mouthfeel', name: 'Mundgefühl (Körper)', def: 'Wie sich der Kaffee im Mund anfühlt, ohne Temperatur: sein Gewicht und seine Dicke, seine Textur und Eigenschaften wie Adstringenz, das mundtrocknende Gefühl.' },
+      { id: 'overall', name: 'Gesamteindruck', def: 'Verwendet in der Qualitäts-(affektiven)Bewertung: der allgemeine Eindruck eines Kaffees, einschließlich Dinge, die die anderen Sektionen verfehlen, wie Balance und persönliche Vorliebe. Wird zuletzt bewertet.' },
+      { id: 'uniformity', name: 'Einheitlichkeit', def: 'Wie viele der fünf Tassen desselben Kaffees sich spürbar von den anderen unterscheiden. Die SCA zählt nur qualitative Unterschiede (ein Merkmal, das in einer Tasse vorhanden ist und in einer anderen nicht), nicht, dass eine Tasse einfach stärker schmeckt.' },
+      { id: 'defect', name: 'Fehler', def: 'Ein Geschmack, der weithin als unerwünscht gilt. Auf dem Qualitätsformular von 2024 kann ein Verkoster eine Tasse nur bei einem von drei benannten Fehlern als fehlerhaft markieren: Kartoffel, muffig oder phenolisch.' },
+    ],
+  },
+  {
+    id: 'process',
+    heading: 'Wörter für das Cupping selbst',
+    terms: [
+      { id: 'cupping', name: 'Cupping', def: 'Die Standardmethode, Kaffee zur Bewertung zu verkosten: mehrere Tassen desselben Kaffees, jede separat aus ihren eigenen Bohnen gemahlen und aufgebrüht. Die SCA verwendet fünf Tassen pro Kaffee bei der Qualitätsbewertung, um die Einheitlichkeit beurteilen zu können.' },
+      { id: 'cupping-roast', name: 'Cupping-Röstung', def: 'Die für Proben verwendete Röstung: eine mittlere Röstung, die die SCA als Helligkeit des gemahlenen Kaffees (CIELAB L*) von 26–29 definiert, etwa Agtron/SCA-Kachel #65 oder 63 auf der Agtron-„Gourmet“-Skala. Proben ruhen 8 bis 24 Stunden nach dem Rösten.' },
+      { id: 'crust', name: 'Kruste', def: 'Die Schicht nasser Kaffeesatz, die sich beim Aufgießen auf jeder Tasse bildet. Die SCA lässt sie 3 bis 5 Minuten unberührt.' },
+      { id: 'break', name: 'Die Kruste aufbrechen', def: 'Die Kruste etwa dreimal umrühren, während die freigesetzten Dämpfe gerochen werden. Das ist die zweite Aromaprüfung.' },
+      { id: 'skimming', name: 'Abschöpfen', def: 'Die nach dem Aufbrechen schwimmenden Kaffeesatzreste, den Schaum und die Öle mit ein oder zwei Löffeln abheben, damit die Tasse zum Probieren bereit ist.' },
+      { id: 'liquoring', name: 'Liquoring', def: 'Das Getränk über mehrere Runden probieren, während es abkühlt, meist durch Schlürfen vom Löffel, damit es sich über Zunge und Gaumen verteilt, und dann Ausspucken, um den Koffeinkonsum zu begrenzen. Die SCA beginnt bei etwa 70 °C und verlangt mindestens drei Runden.' },
+    ],
+  },
+  {
+    id: 'scoring',
+    heading: 'Einen Kaffee beschreiben und bewerten',
+    intro: 'Seit 2024 trennt das Coffee Value Assessment der SCA das Beschreiben eines Kaffees von seiner Beurteilung. Ihre Standards besagen, dass sie das SCA Cupping Protocol von 2004 ablösen.',
+    terms: [
+      { id: 'descriptive', name: 'Deskriptive Bewertung', def: 'Einen Kaffee objektiv profilieren: wie intensiv jede Sektion ist und welche Merkmale vorhanden sind, ohne Urteil über gut oder schlecht.' },
+      { id: 'intensity', name: 'Intensität', def: 'Wie stark eine Sektion ist, bewertet auf einer Skala von 0 bis 15 in der deskriptiven Bewertung. Die SCA stellt ausdrücklich klar, dass Intensität „keine Qualität oder Erwünschtheit impliziert“.' },
+      { id: 'cata', name: 'CATA (alles Zutreffende ankreuzen)', def: 'Eine Liste von Deskriptoren, von denen der Verkoster die passenden ankreuzt: bis zu fünf für Fragrance und Aroma, bis zu fünf Geruchsdeskriptoren plus bis zu zwei Hauptgeschmäcker für Flavor und Nachgeschmack, und bis zu zwei für Mundgefühl.' },
+      { id: 'affective', name: 'Affektive Bewertung', def: 'Die Qualität eines Kaffees beurteilen: der „Qualitätseindruck“ des Verkosters für jede Sektion, bewertet auf einer 9-Punkte-Skala, bei der 5 neutral, 1 extrem niedrig und 9 extrem hoch ist.' },
+      { id: 'cupping-score', name: 'Cupping-Bewertung', def: 'Eine einzelne Zahl, gebildet aus den acht 9-Punkte-Bewertungen, minus 2 Punkte pro uneinheitlicher Tasse und 4 pro fehlerhafter Tasse, gerundet auf die nächsten 0,25. Die Skala ist so festgelegt, dass alle 9en 100 und alle 5en 79 ergeben.' },
+      { id: 'specialty', name: 'Specialty Coffee', def: 'In der Definition der SCA von 2024 ein Kaffee oder ein Kaffeeerlebnis, das „für seine unverwechselbaren Eigenschaften anerkannt“ ist und dadurch einen deutlichen Mehrwert auf dem Markt hat. Die Definition nennt keine Punktzahl-Schwelle.' },
+      { id: 'flavor-wheel', name: 'Flavor Wheel', def: 'Das Coffee Taster’s Flavor Wheel von SCA/WCR/UC Davis. Jeder Deskriptor im inneren oder mittleren Ring funktioniert auch als Geschmackskategorie für die feineren Deskriptoren im Ring außerhalb davon.' },
+      { id: 'lexicon', name: 'Sensorisches Lexikon', def: 'Die Liste von World Coffee Research mit 110 Geschmacks-, Aroma- und Texturattributen, die in Kaffee gefunden werden, jedes mit Referenzen zur Messung seiner Intensität, erstellt am Sensory Analysis Center der Kansas State University. Das aktuelle Flavor Wheel baut darauf auf.' },
+    ],
+  },
+];
+
+const TASTES = [
+  { name: 'Salzig', ref: '0,20%ige Natriumchloridlösung (raffiniertes Speisesalz)' },
+  { name: 'Sauer', ref: '0,04%ige Zitronensäurelösung' },
+  { name: 'Süß', ref: '0,52%ige Saccharoselösung (weißer Zucker)' },
+  { name: 'Bitter', ref: 'dunkel gerösteter Kaffee, etwa Agtron #35' },
+  { name: 'Umami', ref: '0,10%ige Mononatriumglutamat-(MSG-)Lösung' },
+];
+const MOUTHFEEL = [
+  { name: 'Rau (grobkörnig, kreidig, sandig)', ref: 'sehr kleine Partikel im Getränk, wie bei Ibrik- oder Cezve-Kaffee' },
+  { name: 'Ölig', ref: 'Kaffee mit einer kleinen Menge Butter darin' },
+  { name: 'Glatt (samtig, seidig, sirupartig)', ref: 'ein Sirup' },
+  { name: 'Mundtrocknend', ref: 'Alaunlösung' },
+  { name: 'Metallisch', ref: 'Kaliumchloridlösung; das Gefühl von Blechdosen oder Folie' },
+];
+
+const allTerms = GROUPS.flatMap((g) => g.terms);
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const ratioLive = isLive('/coffee-ratio-calculator/');
+const drinksLive = isLive('/guides/coffee-drinks-glossary/');
+
+const faq = [
+  {
+    q: 'Was ist der Unterschied zwischen Aroma und Fragrance bei Kaffee?',
+    a: 'In den Cupping-Standards der SCA ist Fragrance der Geruch des trockenen, gemahlenen Kaffees vor dem Aufbrühen, und Aroma ist der Geruch des aufgebrühten Kaffees, geprüft einmal direkt nach dem Aufgießen und erneut beim Aufbrechen der Kruste. Beide werden durch die Nase gerochen (orthonasal).',
+  },
+  {
+    q: 'Was bedeutet Säure beim Kaffee-Verkosten?',
+    a: 'Die SCA definiert Säure als die Wahrnehmung von saurem Geschmack im Getränk, die in Intensität und Charakter variieren kann. In der deskriptiven Bewertung wird ihre Intensität bewertet; in der Qualitäts-(affektiven)Bewertung bewertet der Verkoster, wie erwünscht sie auf einer 9-Punkte-Skala ist.',
+  },
+  {
+    q: 'Wie wird eine Kaffee-Cupping-Bewertung berechnet?',
+    a: 'Nach SCA-Standard 104-2024 bewertet der Verkoster acht Sektionen (Fragrance, Aroma, Flavor, Nachgeschmack, Säure, Süße, Mundgefühl und Gesamteindruck) von 1 bis 9. Eine lineare Gleichung wandelt ihre Summe in eine Bewertung um, bei der alle 9en 100 und alle 5en 79 ergeben. Zwei Punkte werden pro uneinheitlicher Tasse abgezogen und vier pro fehlerhafter Tasse, und das Ergebnis wird auf die nächsten 0,25 gerundet.',
+  },
+  {
+    q: 'Ist „Körper“ dasselbe wie Mundgefühl?',
+    a: 'Nicht ganz. Die SCA-Standards von 2024 verwenden „Mundgefühl“ für den gesamten taktilen Eindruck: Gewicht und Dicke, Textur und Eigenschaften wie Adstringenz. Standard 103 beschreibt die Mundgefühl-Intensitätsbewertung als „in Form von Körperniveau oder Dicke“, sodass Körper der Intensitätsteil ist und die Texturwörter (ölig, glatt, mundtrocknend und so weiter) den Rest beschreiben.',
+  },
+  {
+    q: 'Welche Bewertung macht einen Kaffee zu „Specialty“?',
+    a: 'Die Definition der SCA von 2024 legt keine fest. Sie definiert Specialty Coffee als einen Kaffee oder ein Kaffeeerlebnis, das für seine unverwechselbaren Eigenschaften anerkannt ist, die ihm einen deutlichen Mehrwert auf dem Markt verschaffen.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Kaffee-Wörter"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kaffee-Verkostungsbegriffe', path: '/de/kaffee-verkostungsbegriffe/' }]}
+  schema={[definedTermSetSchema({ name: 'Coffee tasting and cupping terms', path: '/guides/coffee-tasting-terms/', terms: allTerms.map((t) => ({ id: t.id, name: t.name, description: t.def })) }), faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Hände mit Löffeln verkosten mehrere Schalen frisch gebrühten Kaffees während einer Verkostungssitzung" />}
+
+  <div class="summary">
+    <p>
+      <strong>Kurzversion:</strong> Wenn ein Verkoster über einen Kaffee spricht, stammen die Wörter aus einer
+      festen Liste. Die Standards der Specialty Coffee Association von 2024 teilen das Verkosten in Sektionen:
+      Fragrance (der trockene Kaffeesatz), Aroma (der nasse Kaffee), dann Flavor, Nachgeschmack, Säure, Süße und
+      Mundgefühl im Mund. Einen Kaffee zu beschreiben und ihn zu bewerten sind jetzt zwei getrennte Bewertungen.
+      Diese Seite definiert jeden Begriff so, wie es diese Standards tun.
+    </p>
+  </div>
+
+  <nav class="jump" aria-label="Zu einer Begriffsgruppe springen">
+    {GROUPS.map((g) => <a href={`#${g.id}`}>{g.heading}</a>)}
+    <a href="#references">Referenzgeschmäcker</a>
+  </nav>
+
+  <DiagramFigure title="Die SCA-Cupping-Methode" filename="sca-cupping-method" locale="de">
+    <CuppingDiagram locale="de" />
+  </DiagramFigure>
+
+  {GROUPS.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.heading}</h2>
+      {g.intro && <p>{g.intro}</p>}
+      <dl class="terms">
+        {g.terms.map((t) => (
+          <div id={t.id}>
+            <dt>{t.name}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <h2 id="references">Referenzgeschmäcker und -texturen</h2>
+  <p>
+    Damit Verkoster dasselbe mit demselben Wort meinen, gibt der SCA-Standard 103 für jeden Grundgeschmack und jeden
+    Mundgefühl-Begriff ein physisches Beispiel an. Du kannst die Geschmackslösungen zu Hause mit einer Küchenwaage
+    herstellen: 0,52% Saccharose sind 5,2 g Zucker in einem Liter Wasser.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="SCA-Referenzgeschmäcker (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+    <table>
+      <caption>Geschmacksreferenzen aus SCA-Standard 103-2024, Abschnitt 5.2.</caption>
+      <thead><tr><th scope="col">Geschmack</th><th scope="col">SCA-Referenz</th></tr></thead>
+      <tbody>{TASTES.map((t) => <tr><th scope="row">{t.name}</th><td>{t.ref}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="SCA-Mundgefühl-Referenzen (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+    <table>
+      <caption>Mundgefühl-Referenzen aus SCA-Standard 103-2024, Abschnitt 5.3.</caption>
+      <thead><tr><th scope="col">Mundgefühl-Begriff</th><th scope="col">SCA-Beispiel</th></tr></thead>
+      <tbody>{MOUTHFEEL.map((t) => <tr><th scope="row">{t.name}</th><td>{t.ref}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    „Sauer“ und „süß“ können sowohl Gerüche als auch Geschmäcker beschreiben; der Standard reserviert die obigen Lösungen für die Geschmäcker.
+  </p>
+
+  <h2>Zu Hause mit den Zahlen der SCA verkosten</h2>
+  <p>
+    Dafür braucht es kein Labor. SCA-Standard 102 verwendet 8,25 g Kaffee für jede 150 ml, die die Tasse bis zum Rand
+    fasst (miss es, indem du die Tasse mit Wasser auf einer Waage füllst), gemahlen so, dass 70–75% ein 20-Mesh-Sieb
+    (850 µm) passieren, was die SCA als etwas gröber als Papierfilter-Tropfkaffee beschreibt. Das Wasser kommt bei
+    93 ± 3 °C hinzu, bis zum Rand gefüllt. Lass die Kruste 3 bis 5 Minuten stehen, brich sie auf, schöpfe ab und
+    beginne mit dem Probieren, wenn sie auf etwa 70 °C abgekühlt ist, und spüle den Löffel zwischen den Tassen mit
+    heißem Wasser ab. Cupping-Wasser hat, im akzeptablen Bereich des Standards, kein Chlor, 50–175 ppm Kalziumhärte,
+    eine Alkalität von etwa 40–70 ppm und einen pH-Wert von 6 bis 8.
+  </p>
+  <p>
+    Für eine Verkostung von aufgebrühtem Kaffee nebeneinander statt eines vollständigen Cuppings erlaubt derselbe
+    Standard Filter- oder French-Press-Kaffee mit 55–60 g Kaffee pro Liter, etwa 1:17 bis 1:18{ratioLive && (<>; der <a href={ratioCalcHref}>Verhältnisrechner</a> erledigt die Rechnung für jede Chargengröße</>)}.
+  </p>
+  {drinksLive && (
+    <p>
+      Für die Namen der Getränke selbst siehe <a href="/guides/coffee-drinks-glossary/">Kaffeegetränke-Glossar (auf Englisch)</a>.
+    </p>
+  )}
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.s102, note: 'Verkostungsbegriffe, Röstgrad, Dosis, Mahlgrad und Wassertemperatur und -qualität, Krusten- und Liquoring-Zeiten' },
+      { ...S.s103, note: 'die Cupping-Sektionen, die Sinnesbegriffe, die 0–15-Intensitätsskala, die CATA-Grenzen und die Geschmacks- und Mundgefühl-Referenzen' },
+      { ...S.s104, note: 'die 9-Punkte-Qualitätsskala, die Cupping-Bewertung, die Einheitlichkeit und die drei Fehler' },
+      { ...S.stds, note: 'wo die SCA diese Standards veröffentlicht' },
+      { ...S.wcr, note: 'die 110 Attribute und der Ursprung des Lexikons an der Kansas State University' },
+    ]}
+  />
+</Article>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line, #ddd);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .terms { margin: 0 0 1.5rem; }
+  .terms > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line, #e5ddd0); scroll-margin-top: 5rem; }
+  .terms dt { font-weight: 700; color: var(--espresso); }
+  .terms dd { margin: 0.25rem 0 0; }
+</style>

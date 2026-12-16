@@ -190,6 +190,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wasserhaerte-nach-us-bundesstaat/',
     fr: '/fr/durete-de-leau-par-etat-americain/',
   },
+  '/guides/coffee-tasting-terms/': {
+    es: '/es/terminos-de-cata-de-cafe/',
+    de: '/de/kaffee-verkostungsbegriffe/',
+    fr: '/fr/termes-de-degustation-du-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

@@ -4,7 +4,20 @@
  * assesses, the sense each one uses, and how the 9-point ratings become a score. Every label and
  * number is from SCA Standards 102-2024, 103-2024 and 104-2024; nothing here is ours. Drawn as SVG
  * (not an AI image) so the words and numbers are exact and stay sharp at any size.
+ *
+ * Optional locale?: Locale prop, added for batch 29 of the full-site translation (docs/STRATEGY.md),
+ * follows the same pattern as DiagramFigure/WaterHardnessMap: every user-facing string falls back
+ * to the original English when unset, so existing unlocalized usage renders unchanged.
  */
+import type { Locale } from '../lib/i18n';
+import { CUPPING_DIAGRAM_STRINGS } from '../lib/i18n-strings';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale } = Astro.props;
+const t = locale ? CUPPING_DIAGRAM_STRINGS[locale] : undefined;
+
 const E = 'var(--espresso, #2b1b14)';
 const T = 'var(--terracotta, #b5542d)';
 const O = 'var(--oat, #f4ede1)';
@@ -12,21 +25,21 @@ const O = 'var(--oat, #f4ede1)';
 const steps = [
   {
     n: 1,
-    title: 'Smell the dry grounds',
-    detail: '8.25 g per 150 ml of cup, ground fresh',
-    sections: [{ name: 'Fragrance', sense: 'smell, through the nose' }],
+    title: t?.steps[0].title ?? 'Smell the dry grounds',
+    detail: t?.steps[0].detail ?? '8.25 g per 150 ml of cup, ground fresh',
+    sections: t?.steps[0].sections ?? [{ name: 'Fragrance', sense: 'smell, through the nose' }],
   },
   {
     n: 2,
-    title: 'Pour water at 93 ± 3°C to the rim',
-    detail: 'leave the crust 3–5 min, break it, skim',
-    sections: [{ name: 'Aroma', sense: 'smell, at the crust and the break' }],
+    title: t?.steps[1].title ?? 'Pour water at 93 ± 3°C to the rim',
+    detail: t?.steps[1].detail ?? 'leave the crust 3–5 min, break it, skim',
+    sections: t?.steps[1].sections ?? [{ name: 'Aroma', sense: 'smell, at the crust and the break' }],
   },
   {
     n: 3,
-    title: 'Slurp from a spoon as it cools',
-    detail: 'from about 70°C, at least three rounds',
-    sections: [
+    title: t?.steps[2].title ?? 'Slurp from a spoon as it cools',
+    detail: t?.steps[2].detail ?? 'from about 70°C, at least three rounds',
+    sections: t?.steps[2].sections ?? [
       { name: 'Flavor', sense: 'taste + smell from the mouth' },
       { name: 'Aftertaste', sense: 'taste + smell, after the sip' },
       { name: 'Acidity', sense: 'taste (sour)' },
@@ -54,14 +67,14 @@ const H = scoreTop + 128;
 ---
 <figure class="cupdiag">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cupdiag-t cupdiag-d" xmlns="http://www.w3.org/2000/svg">
-    <title id="cupdiag-t">How an SCA cupping works, step by step</title>
+    <title id="cupdiag-t">{t?.svgTitle ?? 'How an SCA cupping works, step by step'}</title>
     <desc id="cupdiag-d">
-      Step 1: smell the dry grounds, which is the fragrance section. Step 2: pour water at 93 plus or minus 3 degrees
-      Celsius to the rim, leave the crust for 3 to 5 minutes, break and skim it; this is the aroma section. Step 3:
-      from about 70 degrees, slurp from a spoon at least three times as it cools, assessing flavor, aftertaste,
-      acidity, sweetness, mouthfeel and overall. Across five cups the cupper also notes uniformity and defects. In the
-      affective assessment each of the eight sections is rated 1 to 9; all 9s give a score of 100 and all 5s give 79,
-      minus 2 points for each non-uniform cup and 4 for each defective cup.
+      {t?.svgDesc ?? 'Step 1: smell the dry grounds, which is the fragrance section. Step 2: pour water at 93 plus or minus 3 degrees ' +
+      'Celsius to the rim, leave the crust for 3 to 5 minutes, break and skim it; this is the aroma section. Step 3: ' +
+      'from about 70 degrees, slurp from a spoon at least three times as it cools, assessing flavor, aftertaste, ' +
+      'acidity, sweetness, mouthfeel and overall. Across five cups the cupper also notes uniformity and defects. In the ' +
+      'affective assessment each of the eight sections is rated 1 to 9; all 9s give a score of 100 and all 5s give 79, ' +
+      'minus 2 points for each non-uniform cup and 4 for each defective cup.'}
     </desc>
     {blocks.map((b) => (
       <g>
@@ -88,15 +101,15 @@ const H = scoreTop + 128;
       </g>
     ))}
     <rect x={X} y={scoreTop} width={BOX} height="116" rx="12" fill={E} />
-    <text x={X + 16} y={scoreTop + 24} class="sh">Across 5 cups: uniformity and defects</text>
-    <text x={X + 16} y={scoreTop + 48} class="sb">Each of the 8 sections is rated 1 to 9</text>
-    <text x={X + 16} y={scoreTop + 68} class="sb">All 9s = 100 · all 5s = 79</text>
-    <text x={X + 16} y={scoreTop + 88} class="sb">−2 per non-uniform cup, −4 per defective cup</text>
-    <text x={X + 16} y={scoreTop + 106} class="sf">SCA Standards 102, 103 and 104 (2024)</text>
+    <text x={X + 16} y={scoreTop + 24} class="sh">{t?.scoreHeading ?? 'Across 5 cups: uniformity and defects'}</text>
+    <text x={X + 16} y={scoreTop + 48} class="sb">{t?.scoreBody[0] ?? 'Each of the 8 sections is rated 1 to 9'}</text>
+    <text x={X + 16} y={scoreTop + 68} class="sb">{t?.scoreBody[1] ?? 'All 9s = 100 · all 5s = 79'}</text>
+    <text x={X + 16} y={scoreTop + 88} class="sb">{t?.scoreBody[2] ?? '−2 per non-uniform cup, −4 per defective cup'}</text>
+    <text x={X + 16} y={scoreTop + 106} class="sf">{t?.scoreSource ?? 'SCA Standards 102, 103 and 104 (2024)'}</text>
   </svg>
   <figcaption>
-    How a cupping runs under the SCA’s 2024 standards, and which term belongs to which step. The scoring box applies to
-    the affective (quality) assessment; the descriptive assessment rates intensity on a 0–15 scale instead.
+    {t?.figcaption ?? 'How a cupping runs under the SCA’s 2024 standards, and which term belongs to which step. The scoring box applies to ' +
+    'the affective (quality) assessment; the descriptive assessment rates intensity on a 0–15 scale instead.'}
   </figcaption>
 </figure>
 

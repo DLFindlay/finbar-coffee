@@ -1560,3 +1560,118 @@ export const WATER_HARDNESS_MAP_STRINGS: Record<Locale, WaterHardnessMapStrings>
     caption: "Un point schématique par État, positionné selon un centroïde approximatif, et non une projection cartographique précise. Survolez ou touchez un point pour voir sa valeur exacte.",
   },
 };
+
+export interface CuppingDiagramStrings {
+  svgTitle: string;
+  svgDesc: string;
+  steps: { title: string; detail: string; sections: { name: string; sense: string }[] }[];
+  scoreHeading: string;
+  scoreBody: [string, string, string];
+  scoreSource: string;
+  figcaption: string;
+}
+
+export const CUPPING_DIAGRAM_STRINGS: Record<Locale, CuppingDiagramStrings> = {
+  es: {
+    svgTitle: 'Cómo funciona una cata SCA, paso a paso',
+    svgDesc:
+      'Paso 1: oler los posos secos, que es la sección de fragancia. Paso 2: verter agua a 93 más o menos 3 grados Celsius hasta el borde, dejar la costra de 3 a 5 minutos, romperla y desnatarla; esto es la sección de aroma. Paso 3: desde unos 70 grados, sorber de una cuchara al menos tres veces mientras se enfría, evaluando sabor, regusto, acidez, dulzor, sensación en boca e impresión general. En las cinco tazas, el catador también anota la uniformidad y los defectos. En la evaluación afectiva, cada una de las ocho secciones se puntúa de 1 a 9; todo 9 da una puntuación de 100 y todo 5 da 79, restando 2 puntos por cada taza no uniforme y 4 por cada taza defectuosa.',
+    steps: [
+      {
+        title: 'Oler los posos secos',
+        detail: '8,25 g por cada 150 ml de taza, molido al momento',
+        sections: [{ name: 'Fragancia', sense: 'olfato, por la nariz' }],
+      },
+      {
+        title: 'Verter agua a 93 ± 3 °C hasta el borde',
+        detail: 'dejar la costra 3–5 min, romperla, desnatarla',
+        sections: [{ name: 'Aroma', sense: 'olfato, con la costra y al romperla' }],
+      },
+      {
+        title: 'Sorber con una cuchara mientras se enfría',
+        detail: 'desde unos 70 °C, al menos tres rondas',
+        sections: [
+          { name: 'Sabor', sense: 'gusto + olfato desde la boca' },
+          { name: 'Regusto', sense: 'gusto + olfato, después del sorbo' },
+          { name: 'Acidez', sense: 'gusto (agrio)' },
+          { name: 'Dulzor', sense: 'gusto u olfato' },
+          { name: 'Sensación en boca', sense: 'tacto' },
+          { name: 'General', sense: 'la impresión de conjunto' },
+        ],
+      },
+    ],
+    scoreHeading: 'En las 5 tazas: uniformidad y defectos',
+    scoreBody: ['Cada una de las 8 secciones se puntúa de 1 a 9', 'Todo 9 = 100 · todo 5 = 79', '−2 por taza no uniforme, −4 por taza defectuosa'],
+    scoreSource: 'Normas SCA 102, 103 y 104 (2024)',
+    figcaption:
+      'Cómo transcurre una cata bajo las normas 2024 de la SCA, y qué término corresponde a cada paso. El recuadro de puntuación se aplica a la evaluación afectiva (de calidad); la evaluación descriptiva puntúa la intensidad en una escala de 0 a 15.',
+  },
+  de: {
+    svgTitle: 'Wie ein SCA-Cupping Schritt für Schritt abläuft',
+    svgDesc:
+      'Schritt 1: den trockenen Kaffeesatz riechen, das ist die Fragrance-Sektion. Schritt 2: Wasser bei 93 plus/minus 3 Grad Celsius bis zum Rand aufgießen, die Kruste 3 bis 5 Minuten stehen lassen, aufbrechen und abschöpfen; das ist die Aroma-Sektion. Schritt 3: ab etwa 70 Grad mindestens dreimal vom Löffel schlürfen, während es abkühlt, und dabei Flavor, Nachgeschmack, Säure, Süße, Mundgefühl und Gesamteindruck bewerten. Über alle fünf Tassen hinweg notiert der Verkoster auch Einheitlichkeit und Fehler. In der affektiven Bewertung wird jede der acht Sektionen von 1 bis 9 bewertet; alle 9en ergeben eine Punktzahl von 100 und alle 5en 79, minus 2 Punkte pro uneinheitlicher Tasse und 4 pro fehlerhafter Tasse.',
+    steps: [
+      {
+        title: 'Den trockenen Kaffeesatz riechen',
+        detail: '8,25 g pro 150 ml Tasse, frisch gemahlen',
+        sections: [{ name: 'Fragrance', sense: 'Geruch, durch die Nase' }],
+      },
+      {
+        title: 'Wasser bei 93 ± 3 °C bis zum Rand aufgießen',
+        detail: 'Kruste 3–5 Min stehen lassen, aufbrechen, abschöpfen',
+        sections: [{ name: 'Aroma', sense: 'Geruch, bei der Kruste und beim Aufbrechen' }],
+      },
+      {
+        title: 'Vom Löffel schlürfen, während es abkühlt',
+        detail: 'ab etwa 70 °C, mindestens drei Runden',
+        sections: [
+          { name: 'Flavor', sense: 'Geschmack + Geruch aus dem Mund' },
+          { name: 'Nachgeschmack', sense: 'Geschmack + Geruch, nach dem Schluck' },
+          { name: 'Säure', sense: 'Geschmack (sauer)' },
+          { name: 'Süße', sense: 'Geschmack oder Geruch' },
+          { name: 'Mundgefühl', sense: 'Tastsinn' },
+          { name: 'Gesamteindruck', sense: 'der Gesamteindruck' },
+        ],
+      },
+    ],
+    scoreHeading: 'Über 5 Tassen: Einheitlichkeit und Fehler',
+    scoreBody: ['Jede der 8 Sektionen wird von 1 bis 9 bewertet', 'Alle 9en = 100 · alle 5en = 79', '−2 pro uneinheitlicher Tasse, −4 pro fehlerhafter Tasse'],
+    scoreSource: 'SCA-Standards 102, 103 und 104 (2024)',
+    figcaption:
+      'Wie ein Cupping nach den SCA-Standards von 2024 abläuft, und welcher Begriff zu welchem Schritt gehört. Das Punktekästchen gilt für die affektive (Qualitäts-)Bewertung; die deskriptive Bewertung bewertet die Intensität stattdessen auf einer Skala von 0 bis 15.',
+  },
+  fr: {
+    svgTitle: 'Comment se déroule un cupping SCA, étape par étape',
+    svgDesc:
+      "Étape 1 : sentir le marc sec, c'est la section fragrance. Étape 2 : verser l'eau à 93 plus ou moins 3 degrés Celsius jusqu'au bord, laisser la croûte 3 à 5 minutes, la rompre et l'écumer ; c'est la section arôme. Étape 3 : à partir d'environ 70 degrés, aspirer à la cuillère au moins trois fois en refroidissant, en évaluant la saveur, l'arrière-goût, l'acidité, la douceur, la sensation en bouche et l'impression générale. Sur les cinq tasses, le dégustateur note aussi l'uniformité et les défauts. Dans l'évaluation affective, chacune des huit sections est notée de 1 à 9 ; tous les 9 donnent un score de 100 et tous les 5 donnent 79, moins 2 points par tasse non uniforme et 4 par tasse défectueuse.",
+    steps: [
+      {
+        title: 'Sentir le marc sec',
+        detail: '8,25 g pour 150 ml de tasse, moulu sur le moment',
+        sections: [{ name: 'Fragrance', sense: "odorat, par le nez" }],
+      },
+      {
+        title: "Verser l'eau à 93 ± 3 °C jusqu'au bord",
+        detail: 'laisser la croûte 3–5 min, la rompre, l’écumer',
+        sections: [{ name: 'Arôme', sense: "odorat, à la croûte et en la rompant" }],
+      },
+      {
+        title: 'Aspirer à la cuillère en refroidissant',
+        detail: "à partir d'environ 70 °C, au moins trois tours",
+        sections: [
+          { name: 'Saveur', sense: 'goût + odorat depuis la bouche' },
+          { name: 'Arrière-goût', sense: 'goût + odorat, après la gorgée' },
+          { name: 'Acidité', sense: 'goût (acide)' },
+          { name: 'Douceur', sense: 'goût ou odorat' },
+          { name: 'Sensation en bouche', sense: 'toucher' },
+          { name: 'Impression générale', sense: "l'impression d'ensemble" },
+        ],
+      },
+    ],
+    scoreHeading: 'Sur les 5 tasses : uniformité et défauts',
+    scoreBody: ['Chacune des 8 sections est notée de 1 à 9', 'Tous les 9 = 100 · tous les 5 = 79', '−2 par tasse non uniforme, −4 par tasse défectueuse'],
+    scoreSource: 'Normes SCA 102, 103 et 104 (2024)',
+    figcaption:
+      "Comment se déroule un cupping selon les normes 2024 de la SCA, et à quelle étape correspond chaque terme. L'encadré de notation s'applique à l'évaluation affective (qualité) ; l'évaluation descriptive note l'intensité sur une échelle de 0 à 15 à la place.",
+  },
+};
