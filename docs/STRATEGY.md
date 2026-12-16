@@ -7201,3 +7201,72 @@ Netlify deploy status: unchanged. Every deploy on this account has shown "Skippe
 credit usage exceeded" across every check run this session and prior sessions, with no change in
 reason or pattern. None of batches 52-58's shipped translation work is live on finbarcoffee.com.
 Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation: queue exhausted for now, scoping notes
+
+After batch 58, scanned the whole site for further live, untranslated guide/tool/recipe candidates
+before starting another batch. Findings:
+
+**Every remaining `/guides/` page is out of scope for now.** Cross-referenced all `.astro` files
+under `src/pages/guides/` against `TRANSLATIONS` in `src/lib/i18n.ts` (23 untranslated slugs found)
+and checked each one's `STAGE` date in `src/lib/pages.ts` against today's build date (2026-12-16).
+Every one is either: still future-`STAGE`'d (`best-grinder-for-aeropress` 2027-01-06,
+`decaf-grind-size` 2026-12-30, `grind-without-a-grinder` 2026-12-29, `espresso-puck-prep-wdt`
+2027-01-13, `grinder-retention-explained` 2027-01-19, `coffee-freshness-15-15-15-rule` 2027-01-21,
+`coffee-grinder-gift-guide` 2026-12-18, `coffee-ratio-by-brew-method` 2027-01-16, `cafe-au-lait`
+2027-01-12, `freezing-coffee` 2027-04-05, `best-water-for-coffee` 2027-04-16,
+`cappuccino-vs-macchiato-vs-latte` 2027-04-19, `brewing-by-roast-level` 2027-04-23,
+`coffee-drinks-glossary` 2027-01-21, and all five `cost-of-a-cup-of-coffee-in-*` region maps,
+2026-12-18 through 2026-12-23); blocked on a diagram locale-prop gap (`what-is-espresso`'s
+`EspressoDiagram`, `coffee-bean-and-roast-terms`' `RoastTimelineDiagram` — now the only two
+remaining diagram components without `locale` support, since batch 56 added it to
+`GrinderZeroDiagram`); or the deliberately deferred `glossary` hub (waiting on both of those).
+`index` is the guides listing page itself, not a content page.
+
+**`james-hoffmann-moka-pot` investigated and found to be future-`STAGE`'d too.** This recipe had
+been flagged across many prior batches (since at least batch 43's notes) as needing investigation,
+with the open questions being the underlying `[slug].astro` dynamic-route rendering, the
+`src/lib/recipes.ts` data structure, and whether a parallel i18n approach (like
+`BREW_METHOD_I18N`/`i18n-brew-methods.ts`) or a per-locale static route would fit. That
+investigation is now done: `[slug].astro` is a single shared template with `getStaticPaths()`
+driven entirely off the `RECIPES` array in `recipes.ts`, with every string (name, creatorNote,
+temp, grind, time, step text, the per-recipe FAQ keyed by path, and seven hardcoded
+`{hoffMoka && (...)}`-style conditional extra-sections for different recipes) in English with zero
+locale awareness anywhere in the template or in `RecipeTimer.svelte`. But `STAGE.hoffmannMoka` is
+`2027-01-07`, still future (confirmed via `grep -n "hoffmannMoka" src/lib/pages.ts`), so the
+English recipe page itself isn't live yet, which means it was never actually a valid translation
+target despite being carried forward as "still open" across several batches' notes. No recipe
+anywhere on the site has been translated yet; if/when a recipe's `STAGE` date passes, the right
+approach is the standalone-hand-authored-page pattern used for every guide in this session (not a
+locale-aware rewrite of the shared `[slug].astro` template, which would touch all eight recipes
+at once for comparatively little payoff), mirroring the relevant `hoffMoka`-style section, FAQ and
+table from the English template by hand per locale, the same as every other translated page this
+session.
+
+**Also checked and still future-`STAGE`'d:** the top-level tool pages `coffee-statistics`
+(2026-12-31) and `brew-timer` (2026-12-17, deliberately timed to ship with the recipes hub per its
+own STAGE comment).
+
+**Legal/about pages are a distinct, deliberately out-of-scope category.** `about`, `terms`,
+`privacy`, `affiliate-disclosure` and `submit` are all live and all untranslated, but they sit
+outside the "guide/tool/recipe" count this log tracks (97 total), and translating a Terms of
+Service or Privacy Policy carries a different risk profile than a coffee guide: a mistranslation
+of legal language has real consequences in a way a coffee-grind explainer doesn't. Flagging this
+rather than translating it autonomously; it should go through its own explicit decision before any
+batch touches it.
+
+**Net effect: the incremental page-by-page translation queue that has driven batches 1 through 58
+is now empty of ready candidates.** The only two ways to generate more batches right now are: (1)
+add `locale` support to `EspressoDiagram.astro` and `RoastTimelineDiagram.astro` (the same
+`CuppingDiagram`/`GrinderZeroDiagram` pattern, small and self-contained) to unblock
+`what-is-espresso` and `coffee-bean-and-roast-terms`, which are both still future-`STAGE`'d anyway
+so this wouldn't itself produce a shippable batch today; or (2) start `/grinders/` Phase 2, the
+204-page programmatic grinder/grinder×brew-method comparison set plus its hub, which this log has
+tracked since early batches as "the large remaining target" and "gated behind Phase 2" without ever
+sizing or scoping it. That is a different kind of effort from a hand-authored guide translation —
+it's a programmatic, data-driven page set — and starting it changes the shape of this whole
+translation project rather than extending the established batch pattern. Flagging it here rather
+than launching into it unscoped.
+
+Netlify deploy status: unchanged, still "Skipped due to account credit usage exceeded" on every
+recent deploy, re-confirmed after batch 58's push.
