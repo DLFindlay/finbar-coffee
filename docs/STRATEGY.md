@@ -6482,3 +6482,53 @@ diagram-locale gap flagged in batch 37 remains open for a future batch and block
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 44: why-finland-drinks-the-most-coffee → es/de/fr
+
+Translated `/guides/why-finland-drinks-the-most-coffee/` (the first "coffee curiosities" piece,
+sourced to finland.fi and PAM) into Spanish, German and French. No `published` prop on the English
+source and no embedded diagram, confirmed clear in batch 43's scoping pass. Registered three new
+slugs in `src/lib/i18n.ts`: `/es/por-que-finlandia-bebe-mas-cafe/`,
+`/de/warum-finnland-am-meisten-kaffee-trinkt/`, `/fr/pourquoi-la-finlande-boit-le-plus-de-cafe/`.
+
+This source leans heavily on direct English quotes from finland.fi and PAM (e.g. "at the top of the
+world," "might even take first place," "breaks the ice," "Every Finn has his or her own reasons for
+loving coffee"). Per the batch-34/41 science-article convention, every one of these was paraphrased
+into target-language prose in all three translations rather than reproduced as literal English
+quotations embedded in translated sentences — the same discipline previously applied to the
+Navarini et al. study quotes in `how-a-moka-pot-works`. Both outbound source links (finland.fi, PAM)
+stay as English URLs with translated "en inglés"/"auf Englisch"/"en anglais" notes in the `Sources`
+block, per CLAUDE.md's outbound-links rule.
+
+`caffeine-half-life-calculator` is already translated and routed through `translationsFor` in all
+three files; `coffee-statistics` is not yet translated and keeps a plain English href with a
+translated anchor label. No cross-link backfill needed — `grep -rl
+"why-finland-drinks-the-most-coffee" src/pages/es src/pages/de src/pages/fr` found no already-shipped
+page linking to it.
+
+Full check suite green: `npx astro check` → 337 files, 0 errors, 0 warnings, 0 hints (up from 334);
+`npm run build` → 550 pages (up from 547); `npm run check-links` → 35091 internal links across 551
+pages all resolve; `npm run check-copy` → 547 pages pass; `npm run check-mobile` → 549 pages fit
+320px with frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash
+grep across every new file this batch → clean, zero hits. Unicode-escape verification on the French
+file → zero literal `’`/`\u201…` sequences, actual apostrophe characters confirmed rendered via
+a follow-up grep. `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`14a75fc`) before commit
+(`036b89d`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly (`14a75fc..036b89d`).
+
+**Running total:** 44 of 97 remaining hand-authored English pages translated (adds
+`why-finland-drinks-the-most-coffee`). 29 of 67 guides under `/guides/` now translated. `/grinders/`
+remains the large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee` (both already checked clear of both prerequisites in batch 43's
+scoping pass, not yet translated), `james-hoffmann-moka-pot` recipe (dynamic `[slug].astro` route
+backed by a data file, needs a different approach than the standing pattern, still not
+investigated), `glossary` hub (deferred until `coffee-drinks-glossary` and
+`coffee-bean-and-roast-terms` are translatable). The diagram-locale gap flagged in batch 37 remains
+open for a future batch and blocks `coffee-bean-and-roast-terms` and `what-is-espresso`.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
