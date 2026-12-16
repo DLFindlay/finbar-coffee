@@ -175,6 +175,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/warum-mikrometer-pro-stufe-angaben-meist-falsch-sind/',
     fr: '/fr/pourquoi-les-chiffres-de-microns-par-cran-sont-generalement-faux/',
   },
+  '/guides/single-dose-vs-hopper-grinders/': {
+    es: '/es/molinillos-de-dosis-unica-frente-a-los-de-tolva/',
+    de: '/de/single-dose-vs-trichtermuehlen/',
+    fr: '/fr/moulins-a-dose-unique-contre-moulins-a-tremie/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

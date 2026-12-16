@@ -1,0 +1,143 @@
+---
+/**
+ * Spanish translation of /guides/single-dose-vs-hopper-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 26). Named grinder models (Baratza Encore, Mahlkönig EK43S, Timemore
+ * Sculptor 064S, DF64 Gen 2) stay untranslated, as product names always do in this rollout.
+ * g.best_for.join(', ') is read raw from the dataset (English tags), matching the established
+ * precedent in es/buscador-de-regalos-de-cafe.astro and es/test-de-molinillo.astro. /grinders/ is
+ * still untranslated (gated behind Phase 2), so it keeps the "(en inglés)" fallback label;
+ * stepped-vs-stepless-grinders is already translated, so it routes through translationsFor with
+ * no fallback label.
+ */
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/es/molinillos-de-dosis-unica-frente-a-los-de-tolva/';
+const title = 'Molinillos de dosis única frente a los de tolva: qué estás sacrificando realmente';
+const description =
+  'Una tolva guarda café para todo un día y alimenta las muelas por gravedad; un molinillo de dosis única toma exactamente lo que pesas, ni un grano más. Qué muestran los campos de precio, retención y best_for de nuestro conjunto de datos para cada uno.';
+const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').es ?? '/guides/stepped-vs-stepless-grinders/';
+
+const singleDose = grinders.filter((g) => g.category === 'single-dose');
+const hopper = grinders.filter((g) => g.category === 'hopper-electric');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestSingleDose = [...singleDose].sort(byPrice).slice(0, 3);
+const cheapestHopper = [...hopper].sort(byPrice).slice(0, 3);
+const tagShare = (list: typeof grinders, tag: string) =>
+  list.length ? Math.round((list.filter((g) => g.best_for.includes(tag)).length / list.length) * 100) : null;
+
+const faq = [
+  {
+    q: '¿Un molinillo de tolva desperdicia café entre dosis?',
+    a: 'Parte sí queda retenida en el conducto y alrededor de las muelas en lugar de llegar a cada taza, por eso existen los molinillos de dosis única: su camino más corto y directo de la muela a la taza receptora está diseñado específicamente para minimizar ese arrastre. Cuánto retiene un molinillo de tolva concreto varía según el modelo y no es algo que probemos directamente; trátalo como una diferencia de diseño, no como una cifra fija.',
+  },
+  {
+    q: '¿Puedo usar en dosis única un molinillo de tolva simplemente sin llenarla?',
+    a: 'En parte. Mucha gente vierte una sola dosis en una tolva que por lo demás está vacía. No limpiará el café retenido en el conducto como sí hace el camino más corto de un molinillo diseñado para dosis única, así que, de todos modos, cabe esperar que parte del café de la dosis anterior pase a la siguiente taza.',
+  },
+  {
+    q: '¿Por qué cuestan más de media en este conjunto de datos los molinillos de dosis única?',
+    a: `Los molinillos de dosis única que seguimos van desde ${money(singleDose.length ? Math.min(...singleDose.map((g) => g.price_usd)) : 0)} hasta ${money(singleDose.length ? Math.max(...singleDose.map((g) => g.price_usd)) : 0)}, con una media de ${money(avg(singleDose.map((g) => g.price_usd)) ?? 0)}. En general están construidos en torno a minimizar la retención y maximizar la precisión de las muelas en lugar de la velocidad o la capacidad de la tolva, lo que suele destinar más presupuesto al propio conjunto de muelas.`,
+  },
+  {
+    q: '¿Es mejor un molinillo de tolva para un hogar que comparte un solo molinillo?',
+    a: 'Normalmente sí, por comodidad: llenas la tolva una vez y cualquiera puede moler sin pesar grano antes. La contrapartida es que el grano queda expuesto al aire y la luz en la tolva en lugar de molerse fresco de una bolsa sellada cada vez; la <a href="https://sca.coffee/sca-news/2012/02/15/what-is-the-shelf-life-of-roasted-coffee-a-literature-review-on-coffee-staling-bjcx7">revisión de la literatura de la Specialty Coffee Association sobre el envejecimiento del café</a> señala la exposición al oxígeno y a la humedad como factores clave, lo que puede importar más para un café de tueste claro y más delicado que para uno más oscuro.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.singleDoseVsHopper}
+  eyebrow="Consejos de compra"
+  author="laura"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Molinillos de dosis única frente a los de tolva', path }]}
+  schema={[faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Granos de café pesados en una báscula digital junto a una taza de dosis única, pesados antes de moler" />}
+
+  <p>
+    Las dos etiquetas describen cómo llega el grano a las muelas. Un molinillo de tolva tiene un
+    depósito de grano montado encima que alimenta las muelas por gravedad, así que el grano queda
+    cargado y listo. Un molinillo de dosis única no tiene almacenamiento de grano alguno. Pesas
+    exactamente lo que quieres moler y lo echas justo antes de moler. Nuestra{' '}
+    <a href="/grinders/">comparación de molinillos (en inglés)</a> etiqueta cada modelo con una de
+    tres categorías: manual, dosis única o eléctrico de tolva.
+  </p>
+
+  <h2>Eléctrico de tolva: cargas una vez, mueles cuando quieras</h2>
+  <p>
+    De los {hopper.length} molinillos eléctricos de tolva de nuestro conjunto de datos, el{' '}
+    {tagShare(hopper, 'beginner') ?? 0}% están etiquetados para un montaje de principiante y el{' '}
+    {tagShare(hopper, 'espresso') ?? 0}% tienen rango de espresso. Los precios van desde{' '}
+    {money(hopper.length ? Math.min(...hopper.map((g) => g.price_usd)) : 0)} (el{' '}
+    <a href={grinderHref('baratza-encore')}>Baratza Encore</a>) hasta{' '}
+    {money(hopper.length ? Math.max(...hopper.map((g) => g.price_usd)) : 0)} (el{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a>), que también funciona como
+    molinillo de volumen de cafetería y no solo doméstico. Una tolva llena significa menos trabajo
+    cada mañana (pulsas el botón y mueles), a costa de que el grano quede expuesto en la tolva en
+    lugar de sellado en su bolsa, y de que algo de café molido se quede en el conducto entre dosis.
+  </p>
+
+  <h2>Dosis única: nada sobra, más manipulación cada vez</h2>
+  <p>
+    Los {singleDose.length} molinillos de dosis única de nuestro conjunto de datos están
+    construidos en torno a la contrapartida opuesta: un camino corto y directo de la muela a la
+    taza receptora que minimiza cuánto café se queda retenido, a costa de pesar el grano antes de
+    cada molienda en lugar de sacarlo de una tolva. El {tagShare(singleDose, 'espresso') ?? 0}%
+    tienen rango de espresso, y varios, incluidos el{' '}
+    <a href={grinderHref('timemore-sculptor-064s')}>Timemore Sculptor 064S</a> y el{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a>, están etiquetados como{' '}
+    <code>single-dose</code> directamente en su propio campo <code>best_for</code>, lo que
+    significa que el fabricante los diseñó y los comercializa específicamente en torno a ese flujo
+    de trabajo y no como un efecto secundario incidental.
+  </p>
+
+  {(cheapestSingleDose.length > 0 || cheapestHopper.length > 0) && (
+    <>
+      <h2>Ejemplos concretos en cada rango de precio</h2>
+      <p>El más barato primero en cada categoría, extraído en vivo de nuestro conjunto de datos.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+        <table>
+          <thead><tr><th scope="col">Categoría</th><th scope="col">Molinillo</th><th scope="col">Precio comprobado</th><th scope="col">Ideal para</th></tr></thead>
+          <tbody>
+            {cheapestSingleDose.map((g) => (
+              <tr><th scope="row">Dosis única</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+            {cheapestHopper.map((g) => (
+              <tr><th scope="row">Eléctrico de tolva</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Cuál comprar</h2>
+  <ul>
+    <li>Una o dos personas, dispuestas a pesar el grano cada vez, que quieren mínima retención: dosis única.</li>
+    <li>Un hogar que comparte un molinillo y quiere pulsar un botón e irse: eléctrico de tolva.</li>
+    <li>Volumen de cafetería o un molinillo que también sirva para filtro, pour-over y molienda turca en una sola máquina: un molinillo de tolva más grande como el EK43S.</li>
+  </ul>
+
+  <p>
+    Filtra la <a href="/grinders/">comparación de molinillos (en inglés)</a> por categoría para
+    comparar ambos grupos lado a lado, o lee{' '}
+    <a href={steppedVsSteplessHref}>molinillos de ajuste escalonado frente a continuo</a> para ver
+    la otra gran división en cómo se construyen los molinillos.
+  </p>
+
+  <Faq items={faq} />
+</Article>

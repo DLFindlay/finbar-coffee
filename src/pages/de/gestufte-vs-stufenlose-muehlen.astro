@@ -6,10 +6,12 @@
  * Mignon Specialità, Baratza Sette 270/270Wi, Mazzer Philos, Mahlkönig EK43S) stay untranslated,
  * as product names always do in this rollout. g.step_note is read raw from the dataset (English),
  * matching the established precedent in de/muehlen-quiz.astro and de/wie-wir-testen.astro.
- * /grinders/ and single-dose-vs-hopper-grinders are both still untranslated (the former gated
- * behind Phase 2), so they keep the "(auf Englisch)" fallback label.
+ * /grinders/ is still untranslated (gated behind Phase 2), so it keeps the "(auf Englisch)"
+ * fallback label; single-dose-vs-hopper-grinders is now translated (batch 26), so it routes
+ * through translationsFor with no fallback label.
  */
 import { grinderHref, STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -24,6 +26,7 @@ const path = '/de/gestufte-vs-stufenlose-muehlen/';
 const title = 'Gestufte vs. stufenlose Mühlen: was dir der Klick wirklich bringt';
 const description =
   'Gestufte Mühlen bewegen sich in festen Klicks, die du wiederholen kannst; stufenlose Mühlen bewegen sich kontinuierlich und brauchen deine eigenen Notizen. Was adjustment_type und die Schrittgröße jedes Datensatzeintrags in der Praxis bedeuten.';
+const singleDoseVsHopperHref = translationsFor('/guides/single-dose-vs-hopper-grinders/').de ?? '/guides/single-dose-vs-hopper-grinders/';
 
 const stepped = grinders.filter((g) => g.adjustment_type === 'stepped-clicks');
 const stepless = grinders.filter((g) => g.adjustment_type === 'stepless');
@@ -160,8 +163,8 @@ const faq = [
   <p>
     Sieh dir den Verstellungstyp, die Mahlwerksgröße und den Preis jeder Mühle im{' '}
     <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> an, oder lies{' '}
-    <a href="/guides/single-dose-vs-hopper-grinders/">Single-Dose- vs. trichterbetriebene Mühlen
-    (auf Englisch)</a> für die andere große Unterscheidung bei der Bauweise von Mühlen.
+    <a href={singleDoseVsHopperHref}>Single-Dose- vs. trichterbetriebene Mühlen</a> für die
+    andere große Unterscheidung bei der Bauweise von Mühlen.
   </p>
 
   <Faq items={faq} />

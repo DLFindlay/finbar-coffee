@@ -1,0 +1,143 @@
+---
+/**
+ * French translation of /guides/single-dose-vs-hopper-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 26). Named grinder models (Baratza Encore, Mahlkönig EK43S, Timemore
+ * Sculptor 064S, DF64 Gen 2) stay untranslated, as product names always do in this rollout.
+ * g.best_for.join(', ') is read raw from the dataset (English tags), matching the established
+ * precedent in fr/chercheur-de-cadeaux-cafe.astro and fr/quiz-moulin.astro. /grinders/ is still
+ * untranslated (gated behind Phase 2), so it keeps the "(en anglais)" fallback label;
+ * stepped-vs-stepless-grinders is already translated, so it routes through translationsFor with
+ * no fallback label.
+ */
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/fr/moulins-a-dose-unique-contre-moulins-a-tremie/';
+const title = 'Moulins à dose unique contre moulins à trémie : ce que vous sacrifiez vraiment';
+const description =
+  "Une trémie contient les grains pour toute une journée et alimente les meules par gravité ; un moulin à dose unique prend exactement ce que vous pesez, pas un grain de plus. Ce que montrent les champs prix, rétention et best_for de notre jeu de données pour chacun.";
+const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').fr ?? '/guides/stepped-vs-stepless-grinders/';
+
+const singleDose = grinders.filter((g) => g.category === 'single-dose');
+const hopper = grinders.filter((g) => g.category === 'hopper-electric');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestSingleDose = [...singleDose].sort(byPrice).slice(0, 3);
+const cheapestHopper = [...hopper].sort(byPrice).slice(0, 3);
+const tagShare = (list: typeof grinders, tag: string) =>
+  list.length ? Math.round((list.filter((g) => g.best_for.includes(tag)).length / list.length) * 100) : null;
+
+const faq = [
+  {
+    q: 'Un moulin à trémie gaspille-t-il du café entre les doses ?',
+    a: "Une partie reste effectivement retenue dans la goulotte et autour des meules plutôt que d'atteindre chaque tasse, c'est pourquoi les moulins à dose unique existent : leur trajet plus court et plus direct de la meule au récipient est conçu spécifiquement pour minimiser ce report. La quantité retenue par un moulin à trémie donné varie selon le modèle et n'est pas quelque chose que nous testons directement ; considérez-le comme une différence de conception, pas un chiffre fixe.",
+  },
+  {
+    q: 'Puis-je utiliser un moulin à trémie en dose unique en ne la remplissant simplement pas ?',
+    a: "En partie. Beaucoup de gens versent une dose unique dans une trémie par ailleurs vide. Cela ne videra pas les résidus retenus dans la goulotte comme le fait le trajet plus court d'un moulin conçu pour la dose unique, donc attendez-vous quand même à ce qu'une partie de la dose précédente se retrouve dans la tasse suivante.",
+  },
+  {
+    q: 'Pourquoi les moulins à dose unique coûtent-ils plus cher en moyenne dans ce jeu de données ?',
+    a: `Les moulins à dose unique que nous suivons vont de ${money(singleDose.length ? Math.min(...singleDose.map((g) => g.price_usd)) : 0)} à ${money(singleDose.length ? Math.max(...singleDose.map((g) => g.price_usd)) : 0)}, avec une moyenne de ${money(avg(singleDose.map((g) => g.price_usd)) ?? 0)}. Ils sont généralement conçus pour minimiser la rétention et maximiser la précision des meules plutôt que la vitesse ou la capacité de la trémie, ce qui tend à concentrer davantage le budget sur l'ensemble de meules lui-même.`,
+  },
+  {
+    q: 'Un moulin à trémie est-il préférable pour un foyer qui partage un seul moulin ?',
+    a: "Généralement oui, par commodité : on remplit la trémie une fois et n'importe qui peut moudre sans peser de grains au préalable. Le compromis est que les grains restent exposés à l'air et à la lumière dans la trémie au lieu d'être moulus frais à partir d'un sachet scellé à chaque fois ; la <a href=\"https://sca.coffee/sca-news/2012/02/15/what-is-the-shelf-life-of-roasted-coffee-a-literature-review-on-coffee-staling-bjcx7\">revue de littérature de la Specialty Coffee Association sur le vieillissement du café</a> cite l'exposition à l'oxygène et à l'humidité comme facteurs clés, ce qui peut compter davantage pour un café à torréfaction claire et plus délicat que pour un café plus foncé.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.singleDoseVsHopper}
+  eyebrow="Conseils d'achat"
+  author="laura"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Moulins à dose unique contre moulins à trémie', path }]}
+  schema={[faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Grains de café pesés sur une balance numérique à côté d'une tasse de dose unique, pesés avant la mouture" />}
+
+  <p>
+    Les deux étiquettes décrivent comment les grains parviennent aux meules. Un moulin à trémie a
+    un réservoir à grains monté au-dessus qui alimente les meules par gravité, si bien que les
+    grains restent chargés et prêts. Un moulin à dose unique n'a aucun stockage de grains. Vous
+    pesez exactement ce que vous voulez moudre et le versez juste avant de moudre. Notre{' '}
+    <a href="/grinders/">comparatif de moulins (en anglais)</a> étiquette chaque modèle avec l'une
+    de trois catégories : manuel, dose unique ou électrique à trémie.
+  </p>
+
+  <h2>Électrique à trémie : on charge une fois, on moud à la demande</h2>
+  <p>
+    Sur les {hopper.length} moulins électriques à trémie de notre jeu de données,{' '}
+    {tagShare(hopper, 'beginner') ?? 0}% sont étiquetés pour une configuration débutant et{' '}
+    {tagShare(hopper, 'espresso') ?? 0}% ont une plage espresso. Les prix vont de{' '}
+    {money(hopper.length ? Math.min(...hopper.map((g) => g.price_usd)) : 0)} (le{' '}
+    <a href={grinderHref('baratza-encore')}>Baratza Encore</a>) à{' '}
+    {money(hopper.length ? Math.max(...hopper.map((g) => g.price_usd)) : 0)} (le{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a>), qui sert aussi bien de moulin de
+    volume pour café que d'usage strictement domestique. Une trémie pleine signifie moins de
+    travail chaque matin (appuyer sur le bouton et moudre), au prix de grains exposés dans la
+    trémie plutôt que scellés dans leur sachet, et d'une partie du café moulu qui reste dans la
+    goulotte entre les doses.
+  </p>
+
+  <h2>Dose unique : rien ne reste, plus de manipulation à chaque fois</h2>
+  <p>
+    Les {singleDose.length} moulins à dose unique de notre jeu de données sont construits autour
+    du compromis opposé : un trajet court et direct de la meule au récipient qui minimise la
+    quantité de café retenue, au prix de peser les grains avant chaque mouture plutôt que de
+    puiser dans une trémie. {tagShare(singleDose, 'espresso') ?? 0}% ont une plage espresso, et
+    plusieurs, dont le <a href={grinderHref('timemore-sculptor-064s')}>Timemore Sculptor 064S</a>{' '}
+    et le <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a>, sont étiquetés{' '}
+    <code>single-dose</code> directement dans leur propre champ <code>best_for</code>, ce qui
+    signifie que le fabricant les a conçus et les commercialise spécifiquement autour de ce flux
+    de travail plutôt que comme un effet secondaire accidentel.
+  </p>
+
+  {(cheapestSingleDose.length > 0 || cheapestHopper.length > 0) && (
+    <>
+      <h2>Exemples concrets à chaque gamme de prix</h2>
+      <p>Le moins cher d'abord dans chaque catégorie, extrait en direct de notre jeu de données.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Catégorie</th><th scope="col">Moulin</th><th scope="col">Prix vérifié</th><th scope="col">Idéal pour</th></tr></thead>
+          <tbody>
+            {cheapestSingleDose.map((g) => (
+              <tr><th scope="row">Dose unique</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+            {cheapestHopper.map((g) => (
+              <tr><th scope="row">Électrique à trémie</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Lequel acheter</h2>
+  <ul>
+    <li>Une ou deux personnes, prêtes à peser les grains à chaque fois, qui veulent une rétention minimale : dose unique.</li>
+    <li>Un foyer qui partage un moulin et veut appuyer sur un bouton et c'est tout : électrique à trémie.</li>
+    <li>Volume de cafétéria ou un moulin qui servira aussi le filtre, le pour-over et la mouture turque dans une seule machine : un plus grand moulin à trémie comme l'EK43S.</li>
+  </ul>
+
+  <p>
+    Filtrez le <a href="/grinders/">comparatif de moulins (en anglais)</a> par catégorie pour
+    comparer les deux groupes côte à côte, ou lisez{' '}
+    <a href={steppedVsSteplessHref}>moulins à réglage étagé contre continu</a> pour l'autre grande
+    distinction dans la façon dont les moulins sont construits.
+  </p>
+
+  <Faq items={faq} />
+</Article>

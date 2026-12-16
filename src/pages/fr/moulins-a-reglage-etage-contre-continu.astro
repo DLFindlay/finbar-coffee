@@ -6,10 +6,12 @@
  * Mignon Specialità, Baratza Sette 270/270Wi, Mazzer Philos, Mahlkönig EK43S) stay untranslated,
  * as product names always do in this rollout. g.step_note is read raw from the dataset (English),
  * matching the established precedent in fr/quiz-moulin.astro and fr/comment-nous-testons.astro.
- * /grinders/ and single-dose-vs-hopper-grinders are both still untranslated (the former gated
- * behind Phase 2), so they keep the "(en anglais)" fallback label.
+ * /grinders/ is still untranslated (gated behind Phase 2), so it keeps the "(en anglais)" fallback
+ * label; single-dose-vs-hopper-grinders is now translated (batch 26), so it routes through
+ * translationsFor with no fallback label.
  */
 import { grinderHref, STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -24,6 +26,7 @@ const path = '/fr/moulins-a-reglage-etage-contre-continu/';
 const title = 'Moulins à réglage étagé contre continu : ce que le clic vous apporte vraiment';
 const description =
   'Les moulins à réglage étagé se déplacent par clics fixes que vous pouvez répéter ; les moulins continus se déplacent sans à-coups et demandent vos propres repères. Ce que l’adjustment_type et la taille de pas de chaque entrée du jeu de données signifient en pratique.';
+const singleDoseVsHopperHref = translationsFor('/guides/single-dose-vs-hopper-grinders/').fr ?? '/guides/single-dose-vs-hopper-grinders/';
 
 const stepped = grinders.filter((g) => g.adjustment_type === 'stepped-clicks');
 const stepless = grinders.filter((g) => g.adjustment_type === 'stepless');
@@ -160,8 +163,8 @@ const faq = [
   <p>
     Consultez le type de réglage, la taille de meule et le prix de chaque moulin dans le{' '}
     <a href="/grinders/">comparatif de moulins (en anglais)</a>, ou lisez{' '}
-    <a href="/guides/single-dose-vs-hopper-grinders/">moulins à dose unique contre moulins à
-    trémie (en anglais)</a> pour l’autre grande distinction dans la façon dont les moulins sont
+    <a href={singleDoseVsHopperHref}>moulins à dose unique contre moulins à
+    trémie</a> pour l’autre grande distinction dans la façon dont les moulins sont
     construits.
   </p>
 

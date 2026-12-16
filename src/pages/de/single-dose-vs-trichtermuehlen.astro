@@ -1,0 +1,144 @@
+---
+/**
+ * German translation of /guides/single-dose-vs-hopper-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 26). Named grinder models (Baratza Encore, Mahlkönig EK43S, Timemore
+ * Sculptor 064S, DF64 Gen 2) stay untranslated, as product names always do in this rollout.
+ * g.best_for.join(', ') is read raw from the dataset (English tags), matching the established
+ * precedent in de/kaffee-geschenkefinder.astro and de/muehlen-quiz.astro. /grinders/ is still
+ * untranslated (gated behind Phase 2), so it keeps the "(auf Englisch)" fallback label;
+ * stepped-vs-stepless-grinders is already translated, so it routes through translationsFor with
+ * no fallback label.
+ */
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/de/single-dose-vs-trichtermuehlen/';
+const title = 'Single-Dose- vs. trichterbetriebene Mühlen: was du dabei wirklich abwägst';
+const description =
+  'Ein Trichter fasst Bohnen für einen ganzen Tag und speist die Mahlwerke per Schwerkraft; eine Single-Dose-Mühle nimmt genau das, was du abwiegst, nicht mehr. Was Preis, Rückhaltung und best_for in unserem Datensatz für beide zeigen.';
+const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').de ?? '/guides/stepped-vs-stepless-grinders/';
+
+const singleDose = grinders.filter((g) => g.category === 'single-dose');
+const hopper = grinders.filter((g) => g.category === 'hopper-electric');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestSingleDose = [...singleDose].sort(byPrice).slice(0, 3);
+const cheapestHopper = [...hopper].sort(byPrice).slice(0, 3);
+const tagShare = (list: typeof grinders, tag: string) =>
+  list.length ? Math.round((list.filter((g) => g.best_for.includes(tag)).length / list.length) * 100) : null;
+
+const faq = [
+  {
+    q: 'Verschwendet eine Trichtermühle Kaffee zwischen den Dosen?',
+    a: 'Ein Teil bleibt tatsächlich im Schacht und um die Mahlwerke hängen, statt in jede Tasse zu gelangen – deshalb gibt es Single-Dose-Mühlen: Ihr kürzerer, direkterer Weg vom Mahlwerk zum Auffangbehälter ist gezielt darauf ausgelegt, diesen Übertrag zu minimieren. Wie viel eine bestimmte Trichtermühle zurückhält, variiert je nach Modell und wird von uns nicht direkt getestet; betrachte es als Konstruktionsunterschied, nicht als feste Zahl.',
+  },
+  {
+    q: 'Kann ich eine Trichtermühle einfach durch Nicht-Befüllen im Single-Dose-Modus nutzen?',
+    a: 'Teilweise. Viele Leute schütten eine einzelne Dosis in einen ansonsten leeren Trichter. Das befreit den Schacht nicht von zurückgehaltenem Mahlgut so, wie es der kürzere Weg einer speziell für Single-Dose gebauten Mühle tut, also ist trotzdem damit zu rechnen, dass etwas vom vorherigen Mahlgut in die nächste Tasse übergeht.',
+  },
+  {
+    q: 'Warum kosten Single-Dose-Mühlen im Schnitt mehr in diesem Datensatz?',
+    a: `Die von uns erfassten Single-Dose-Mühlen reichen von ${money(singleDose.length ? Math.min(...singleDose.map((g) => g.price_usd)) : 0)} bis ${money(singleDose.length ? Math.max(...singleDose.map((g) => g.price_usd)) : 0)}, im Schnitt ${money(avg(singleDose.map((g) => g.price_usd)) ?? 0)}. Sie sind generell darauf ausgelegt, Rückhaltung zu minimieren und Mahlwerkspräzision zu maximieren statt auf Geschwindigkeit oder Trichterkapazität, was tendenziell mehr vom Budget in das Mahlwerk selbst fließen lässt.`,
+  },
+  {
+    q: 'Ist eine Trichtermühle besser für einen Haushalt, der sich eine Mühle teilt?',
+    a: 'Meist ja, der Bequemlichkeit halber: einmal den Trichter füllen, und jeder kann mahlen, ohne vorher Bohnen abzuwiegen. Der Nachteil ist, dass Bohnen im Trichter Luft und Licht ausgesetzt sind, statt jedes Mal frisch aus einer versiegelten Tüte gemahlen zu werden; der <a href="https://sca.coffee/sca-news/2012/02/15/what-is-the-shelf-life-of-roasted-coffee-a-literature-review-on-coffee-staling-bjcx7">Literaturüberblick der Specialty Coffee Association zur Kaffeealterung</a> nennt Sauerstoff- und Feuchtigkeitseinwirkung als Schlüsselfaktoren, was bei einem hell gerösteten, zarteren Kaffee mehr ins Gewicht fallen kann als bei einem dunkleren.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.singleDoseVsHopper}
+  eyebrow="Kaufberatung"
+  author="laura"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Single-Dose- vs. trichterbetriebene Mühlen', path }]}
+  schema={[faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Kaffeebohnen auf einer digitalen Waage neben einer Single-Dose-Tasse, vor dem Mahlen abgewogen" />}
+
+  <p>
+    Die beiden Bezeichnungen beschreiben, wie Bohnen zum Mahlwerk gelangen. Eine Trichtermühle hat
+    oben einen Bohnenbehälter montiert, der das Mahlwerk per Schwerkraft speist, sodass Bohnen
+    geladen und bereit liegen. Eine Single-Dose-Mühle hat überhaupt keine Bohnenlagerung. Du wiegst
+    genau das ab, was du mahlen willst, und gibst es direkt vor dem Mahlen hinein. Unser{' '}
+    <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> kennzeichnet jedes Modell mit einer von
+    drei Kategorien: Hand, Single-Dose oder elektrische Trichtermühle.
+  </p>
+
+  <h2>Elektrische Trichtermühle: einmal laden, nach Bedarf mahlen</h2>
+  <p>
+    Von den {hopper.length} elektrischen Trichtermühlen in unserem Datensatz sind{' '}
+    {tagShare(hopper, 'beginner') ?? 0}% für ein Einsteiger-Setup gekennzeichnet und{' '}
+    {tagShare(hopper, 'espresso') ?? 0}% haben einen Espressobereich. Die Preise reichen von{' '}
+    {money(hopper.length ? Math.min(...hopper.map((g) => g.price_usd)) : 0)} (der{' '}
+    <a href={grinderHref('baratza-encore')}>Baratza Encore</a>) bis{' '}
+    {money(hopper.length ? Math.max(...hopper.map((g) => g.price_usd)) : 0)} (die{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a>), die zugleich auch als Mühle für
+    Café-Volumen dient und nicht nur für den Hausgebrauch. Ein voller Trichter bedeutet weniger zu
+    tun an jedem Morgen (Knopf drücken und mahlen), auf Kosten von Bohnen, die im Trichter
+    ausgesetzt liegen statt versiegelt in ihrer Tüte, und davon, dass etwas gemahlener Kaffee
+    zwischen den Dosen im Schacht zurückbleibt.
+  </p>
+
+  <h2>Single-Dose: nichts bleibt übrig, mehr Handgriffe pro Mal</h2>
+  <p>
+    Die {singleDose.length} Single-Dose-Mühlen in unserem Datensatz sind um den entgegengesetzten
+    Kompromiss herum gebaut: ein kurzer, direkter Weg vom Mahlwerk zum Auffangbehälter, der
+    minimiert, wie viel Kaffee zurückbleibt, auf Kosten des Abwiegens von Bohnen vor jedem
+    Mahlvorgang statt des Schöpfens aus einem Trichter. {tagShare(singleDose, 'espresso') ?? 0}%
+    haben einen Espressobereich, und mehrere, darunter die{' '}
+    <a href={grinderHref('timemore-sculptor-064s')}>Timemore Sculptor 064S</a> und die{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a>, sind direkt in ihrem eigenen{' '}
+    <code>best_for</code>-Feld als <code>single-dose</code> gekennzeichnet, was bedeutet, dass der
+    Hersteller sie gezielt um diesen Arbeitsablauf herum entworfen und vermarktet hat, statt dass
+    es ein beiläufiger Nebeneffekt wäre.
+  </p>
+
+  {(cheapestSingleDose.length > 0 || cheapestHopper.length > 0) && (
+    <>
+      <h2>Konkrete Beispiele in jeder Preisklasse</h2>
+      <p>Günstigste zuerst in jeder Kategorie, live aus unserem Datensatz gezogen.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <thead><tr><th scope="col">Kategorie</th><th scope="col">Mühle</th><th scope="col">Preis geprüft</th><th scope="col">Ideal für</th></tr></thead>
+          <tbody>
+            {cheapestSingleDose.map((g) => (
+              <tr><th scope="row">Single-Dose</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+            {cheapestHopper.map((g) => (
+              <tr><th scope="row">Elektrische Trichtermühle</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.best_for.join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Welche solltest du kaufen</h2>
+  <ul>
+    <li>Ein oder zwei Personen, bereit, jedes Mal Bohnen abzuwiegen, wollen minimale Rückhaltung: Single-Dose.</li>
+    <li>Ein Haushalt, der sich eine Mühle teilt und einfach einen Knopf drücken und loslegen will: elektrische Trichtermühle.</li>
+    <li>Café-Volumen oder eine Mühle, die auch Filter-, Pour-over- und türkischen Mahlgrad in einer Maschine bedienen soll: eine größere Trichtermühle wie die EK43S.</li>
+  </ul>
+
+  <p>
+    Filtere den <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> nach Kategorie, um beide
+    Gruppen nebeneinander zu vergleichen, oder lies{' '}
+    <a href={steppedVsSteplessHref}>gestufte vs. stufenlose Mühlen</a> für die andere große
+    Unterscheidung bei der Bauweise von Mühlen.
+  </p>
+
+  <Faq items={faq} />
+</Article>
