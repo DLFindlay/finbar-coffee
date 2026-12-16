@@ -22,7 +22,7 @@ import CupScore from '../../components/CupScore.astro';
 import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
 import type { Locale } from '../../lib/i18n';
 import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
-import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS } from '../../lib/i18n-strings';
+import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS, GRINDER_FILTER_STRINGS } from '../../lib/i18n-strings';
 
 export function getStaticPaths() {
   return grinders.map((g) => ({ params: { id: g.id }, props: { g } }));
@@ -35,6 +35,10 @@ const name = displayName(g);
 const icon = iconFor(g);
 const t = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
 const tt = locale ? GRINDER_TABLE_STRINGS[locale] : undefined;
+/** "conical"/"flat" translated for mid-sentence use (GRINDER_FILTER_STRINGS' labels are
+ * capitalized for a filter legend, so lowercase them here). Unset locale keeps the raw English
+ * dataset value, exactly as before this existed. */
+const burrTypeWord = (bt: Grinder['burr_type']) => (locale ? GRINDER_FILTER_STRINGS[locale].burrTypeLabel[bt].toLowerCase() : bt);
 
 const CATEGORY: Record<Grinder['category'], string> = {
   hand: 'hand grinder',
@@ -92,7 +96,7 @@ const summary = t
       name,
       category: categoryPhrase,
       burrSizeMm: g.burr_size_mm,
-      burrType: g.burr_type,
+      burrType: burrTypeWord(g.burr_type),
       adjustmentShort,
       price,
       dateChecked: fmtDate(g.price_checked),
@@ -106,7 +110,7 @@ const espressoTarget = BREW_METHODS.find((m) => m.id === 'espresso')!.micron;
 const faq = t
   ? [
       { q: t.faq.espressoQ(name), a: g.espresso_um ? t.faq.espressoYes({ name, range: rangeText(g.espresso_um), targetMin: espressoTarget.min, targetMax: espressoTarget.max }) : t.faq.espressoNo(name) },
-      { q: t.faq.burrsQ(name), a: t.faq.burrsA({ burrSizeMm: g.burr_size_mm, burrType: g.burr_type }) },
+      { q: t.faq.burrsQ(name), a: t.faq.burrsA({ burrSizeMm: g.burr_size_mm, burrType: burrTypeWord(g.burr_type) }) },
       { q: t.faq.steppedQ(name), a: `${t.faq.steppedA(adjustmentPhrase)}${g.step_note ? t.faq.steppedNote(g.step_note.replace(/[^.]$/, '$&.')) : ''}` },
       { q: t.faq.costQ(name), a: `${t.faq.costA({ price, dateChecked: fmtDate(g.price_checked) })}${offers.uk?.price ? t.faq.costUk(offers.uk.price) : ''}${t.faq.costTail}` },
     ]
@@ -132,7 +136,7 @@ const faq = t
     ];
 ---
 <Article
-  title={`${name}: grind ranges, burrs and adjustment`}
+  title={t ? t.pageTitle(name) : `${name}: grind ranges, burrs and adjustment`}
   description={summary}
   author="finbar"
   eyebrow="Grinder"
@@ -145,7 +149,7 @@ const faq = t
     </p>
   </div>
 
-  <DiagramFigure title={`${name} grind ranges`} filename={`${g.id}-grind-ranges`}>
+  <DiagramFigure title={t ? t.diagramTitle(name) : `${name} grind ranges`} filename={`${g.id}-grind-ranges`}>
     <GrinderRangeDiagram grinder={g} name={name} />
   </DiagramFigure>
   <p class="small muted">
@@ -208,7 +212,7 @@ const faq = t
 
   <h2>{t?.headings.burrsAdjustment ?? 'Burrs and adjustment'}</h2>
   <p>
-    {t ? t.burrsAdjustmentBefore({ name, burrSizeMm: g.burr_size_mm, burrType: g.burr_type }) : <>The {name} uses {g.burr_size_mm} mm {g.burr_type} burrs (our guide to</>}
+    {t ? t.burrsAdjustmentBefore({ name, burrSizeMm: g.burr_size_mm, burrType: burrTypeWord(g.burr_type) }) : <>The {name} uses {g.burr_size_mm} mm {g.burr_type} burrs (our guide to</>}
     <a href="/guides/conical-vs-flat-burrs/">{t?.conicalVsFlatLinkText ?? 'conical vs. flat burrs'}</a>
     {t ? t.burrsAdjustmentAfter(adjustmentPhrase) : <>covers what the shape changes) and has {ADJUST[g.adjustment_type]}.</>}
   </p>
@@ -260,7 +264,7 @@ const faq = t
     {alternatives.map((o) => (
       <li>
         <a href={grinderHref(o.id)}>{displayName(o)}</a>: {new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: o.price_currency, maximumFractionDigits: 0 }).format(o.price_usd)},
-        {o.burr_size_mm} mm {o.burr_type}, {tt ? tt.adjustmentLabel[o.adjustment_type] : (o.adjustment_type === 'stepped-clicks' ? 'stepped' : o.adjustment_type.replace('-', ' '))}
+        {o.burr_size_mm} mm {t ? burrTypeWord(o.burr_type) : o.burr_type}, {tt ? tt.adjustmentLabel[o.adjustment_type] : (o.adjustment_type === 'stepped-clicks' ? 'stepped' : o.adjustment_type.replace('-', ' '))}
       </li>
     ))}
   </ul>

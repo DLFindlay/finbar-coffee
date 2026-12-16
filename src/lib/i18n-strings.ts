@@ -2307,6 +2307,8 @@ export const GRINDER_FILTER_STRINGS: Record<Locale, GrinderFilterStrings> = {
  * Z"). Same optional-locale-prop pattern as every other component: unset renders English, unchanged.
  */
 export interface GrinderPageStrings {
+  pageTitle: (name: string) => string;
+  diagramTitle: (name: string) => string;
   categoryPhrase: Record<'hand' | 'single-dose' | 'hopper-electric', string>;
   /** Short head used mid-sentence (summary, similar-grinders list) -- the part before the first
    * comma/colon in adjustmentPhrase, kept separate so it doesn't have to be re-split per locale. */
@@ -2392,6 +2394,8 @@ export interface GrinderPageStrings {
 
 export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
   es: {
+    pageTitle: (name) => `${name}: rangos de molienda, muelas y ajuste`,
+    diagramTitle: (name) => `Rangos de molienda del ${name}`,
     categoryPhrase: {
       hand: 'molinillo manual',
       'single-dose': 'molinillo eléctrico de dosis única',
@@ -2522,6 +2526,8 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
     },
   },
   de: {
+    pageTitle: (name) => `${name}: Mahlbereiche, Mahlwerk und Einstellung`,
+    diagramTitle: (name) => `Mahlbereiche der ${name}`,
     categoryPhrase: {
       hand: 'Handmühle',
       'single-dose': 'elektrische Single-Dose-Mühle',
@@ -2652,6 +2658,8 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
     },
   },
   fr: {
+    pageTitle: (name) => `${name} : plages de mouture, meules et réglage`,
+    diagramTitle: (name) => `Plages de mouture du ${name}`,
     categoryPhrase: {
       hand: 'moulin manuel',
       'single-dose': 'moulin électrique à dose unique',
