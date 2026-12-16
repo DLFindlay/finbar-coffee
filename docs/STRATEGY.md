@@ -6209,3 +6209,58 @@ batch.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 39: moka-pots-compared translated into es/de/fr, plus cross-link backfill
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Next moka-pot-cluster candidate from the batch-38 list, checked for both prerequisites first:
+`moka-pots-compared.astro` has no `published` prop on its `<Article>` tag (evergreen, live) and
+embeds no hand-coded diagram component, so it cleared both the live/evergreen check (batch-32
+lesson) and the diagram-locale gap check (batch-37 lesson). Registered
+`/es/cafeteras-moka-comparadas/`, `/de/mokakannen-im-vergleich/`,
+`/fr/cafetieres-italiennes-comparees/` in `i18n.ts`.
+
+The page is a spec-comparison table of six moka pots (Bialetti and Alessi models) with translated
+column headers, row labels and table caption; the pot names, materials-as-model-identifiers and
+numeric specs (capacities in ml, induction-base millimetres) stay as given in the English source,
+since they're maker-stated figures rather than prose to translate. It links to `moka-pot-sizes`
+(already translated as of batch 38) via `translationsFor`, to `moka-pot-gaskets` (still
+untranslated) with its `isLive()` gate and a translated fallback label kept, and to
+`how-a-moka-pot-works` (linked unconditionally, evergreen, no `published` prop) with a plain
+English href and a translated fallback label, same convention as every prior batch.
+
+**Cross-link backfill needed, and done** — `grep -rl "moka-pots-compared" src/pages/es src/pages/de
+src/pages/fr` found the three batch-38 `moka-pot-sizes` translations linking to this page's
+still-English path. Each got a new `const comparedHref = translationsFor('/guides/moka-pots-compared/').<locale> ?? '/guides/moka-pots-compared/';` and its href swapped from the plain English path to
+`{comparedHref}`, label text left as already translated (already correct from batch 38). This is
+the first backfill needed since batch 34 (the last several batches' targets had no inbound links
+from already-shipped translations).
+
+Full check suite green: `npx astro check` → 322 files, 0 errors (up from 319); `npm run build` →
+535 pages (up from 532); `npm run check-links` → 34429 internal links across 536 pages all resolve;
+`npm run check-copy` → 532 pages pass; `npm run check-mobile` → 534 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean (the only hits are pre-existing doc-comment em-dashes in
+`i18n.ts`, unrelated to this batch). `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`ce1489f`)
+before commit (`e4ae0f0`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`ce1489f..e4ae0f0`).
+
+**Running total:** 39 of 97 remaining hand-authored English pages translated (adds
+`moka-pots-compared`). 24 of 67 guides under `/guides/` now translated. `/grinders/` remains the
+large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated moka/glossary-cluster candidates to check next, each individually for a
+`published` prop and any embedded diagram, per the batch-32/37 lessons: `moka-pot-gaskets`,
+`coffee-bean-and-roast-terms`, `coffee-equipment-terms`, `glossary`, `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `whole-bean-to-ground-coffee-ratio`,
+`why-finland-drinks-the-most-coffee`. The `how-a-moka-pot-works` and `james-hoffmann-moka-pot`
+(recipe) pages, both linked unconditionally/conditionally from multiple already-translated pages,
+are also worth prioritizing soon since translating them would close out several outstanding
+fallback-label cross-links at once. The diagram-locale gap flagged in batch 37
+(`EspressoDiagram.astro` and similar hand-coded SVG components needing a `locale` prop before
+`what-is-espresso` and friends can be translated) remains open for a future batch.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
