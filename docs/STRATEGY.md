@@ -5812,3 +5812,59 @@ still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 31: best-coffee-grinders translated, exercising buy/scores/RegionSwitch for the first time; 6 stale cross-links backfilled (commit 6f5ff34)
+
+**First translated page to exercise the `buy`/`scores`/`RegionSwitch` paths batch 30 added.**
+`espresso-vs-pour-over-grind` (batch 30) only called `GrinderTable` without `buy`/`scores`, so it
+exercised only the column-header/category-label path. `best-coffee-grinders` calls `RegionSwitch`
+once and `GrinderTable buy scores` six times across its espresso/filter/hand/single-dose/hopper/
+under-$200 sections, so this batch is the first real test of the `AffiliateLink` locale prop, the
+score-criteria/footnote translations, and `RegionSwitch`'s strings in production content. No
+further component work was needed — batch 30's `locale?: Locale` additions to `GrinderTable.astro`,
+`AffiliateLink.astro` and `RegionSwitch.astro` covered every string this page needs.
+
+**Translation of `/guides/best-coffee-grinders/` into es/de/fr.** Registered
+`/es/mejores-molinillos-de-cafe/`, `/de/beste-kaffeemuehlen/`, `/fr/meilleurs-moulins-a-cafe/` in
+`i18n.ts`'s `TRANSLATIONS` map. All section headings, intro/summary prose, the "what we look at"
+list, and the `grinder-quiz`/`cost-per-cup-calculator` call-out boxes are fully translated; the
+dataset-driven grinder names/brands/models and raw USD prices stay English/unchanged, per the
+dataset convention (the `money()` formatter is left as `$X,XXX` in all three languages since the
+underlying data is USD-only). `grinder-quiz`, `cost-per-cup-calculator`, `conical-vs-flat-burrs`,
+`how-we-test` and `grind-size-chart` (all already translated) are routed through `translationsFor`
+with no fallback label; `/grinders/` and `hand-grinder-vs-electric` (still untranslated, the former
+gated behind Phase 2) keep their "(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback label.
+
+**Cross-link backfill: 6 refs, 2 per language, found inside the already-shipped
+`conical-vs-flat-burrs` and `cost-per-cup-calculator` translations** (`es/muelas-conicas-frente-a-
+planas.astro`, `es/calculadora-de-coste-por-taza.astro`, `de/kegel-vs-scheibenmahlwerke.astro`,
+`de/kaffeekosten-pro-tasse-rechner.astro`, `fr/meules-coniques-contre-plates.astro`,
+`fr/calculateur-cout-par-tasse.astro`). The `conical-vs-flat-burrs` pair used the usual English-
+title-plus-fallback-label pattern ("les meilleurs moulins à café... (en anglais)"); the
+`cost-per-cup-calculator` pair linked the raw English path with an already-translated title and no
+fallback label (a small inconsistency worth noting for future sweeps: not every stale cross-link
+carries a fallback label to grep for, so a plain `grep -rl "best-coffee-grinders"` across all three
+locale folders caught both styles). All 6 now route through `translationsFor` with real translated
+titles and, where one existed, no fallback label; each file's doc comment was updated accordingly.
+
+Full check suite green: `npx astro check` → 298 files, 0 errors (up from 295); `npm run build` →
+511 pages (up from 508); `npm run check-links` → 33410 internal links across 512 pages all resolve;
+`npm run check-copy` → 508 pages pass; `npm run check-mobile` → 510 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch (`i18n.ts`, all 3 new translations, all 6 backfilled files) → clean
+(remaining `—` hits are only pre-existing `i18n.ts` doc-comment lines, none of it new prose). `git
+fetch` confirmed `HEAD` matched `FETCH_HEAD` (`4532d92`) before commit (`6f5ff34`) and `HEAD^`
+matched `FETCH_HEAD` before push; pushed cleanly (`4532d92..6f5ff34`).
+
+**Running total:** 31 of 97 remaining hand-authored English pages translated (adds
+`best-coffee-grinders`). The `GrinderTable`/`AffiliateLink`/`RegionSwitch` locale-support feature
+added in batch 30 is now proven end-to-end in production content (column headers, category/
+adjustment labels, buy links, score criteria, footnote, and region switching all render fully
+localized). `/grinders/` and `hand-grinder-vs-electric` remain untranslated and are the next
+natural targets that still carry fallback labels from this batch's own cross-links; `/grinders/`
+remains the large remaining target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
