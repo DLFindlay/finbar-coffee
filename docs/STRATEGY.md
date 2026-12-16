@@ -6972,3 +6972,37 @@ it can be translated, not yet confirmed by inspection.
 Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
 entire effort — unresolved, no free workaround. None of the shipped translation work, batch 53
 included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation, batch 54: french-press-troubleshooting
+
+Translated `/guides/french-press-troubleshooting/` into es/de/fr (Seattle Coffee Gear/Complete
+Home Barista-sourced French press guide, `live: STAGE.frenchPressTroubleshooting` = 2026-12-13,
+already live). Carries an inline table (six symptom/cause/fix rows) and a two-panel inline SVG
+diagram contrasting "muddy" (filtration problem) against "bitter" (extraction problem), both
+translated in place.
+
+All four of this page's cross-links — `coffee-extraction-terms`, `coffee-to-water-ratio`,
+`best-coffee-grinders`, `pour-over-troubleshooting` — are now confirmed already translated (all
+four were in `TRANSLATIONS` before this batch started), so all four were routed through
+`translationsFor` in the new translations, replacing the source's own stale `isLive()`
+conditionals and the unconditional `pour-over-troubleshooting` link. This is the same
+already-translated-cluster pattern used in batch 49 for the moka-pot cross-links.
+
+Checks: `astro check` 367 files/0 errors/0 warnings/0 hints; `build` 580 pages; `check-links`
+36361 links/581 pages; `check-copy` 577 pages; `check-mobile` 579 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on
+the French file: 61 real curly apostrophes, 0 literal backslash-escape sequences.
+
+Commit: `4e8e067` (translation, includes the `i18n.ts` registration).
+
+Running total: 40 of 97 guide/tool/recipe pages now have es/de/fr translations.
+
+Remaining untranslated candidates to check next (per the corrected `isLive()` test):
+`how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`, `nitro-vs-regular-cold-brew`,
+`ristretto-vs-lungo-vs-espresso`. `how-to-zero-a-grinder-dial`'s `GrinderZeroDiagram.astro` still
+looks the most likely to need a `locale` prop addition before it can be translated, not yet
+confirmed by inspection.
+
+Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
+entire effort — unresolved, no free workaround. None of the shipped translation work, batch 54
+included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
