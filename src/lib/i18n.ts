@@ -381,6 +381,12 @@ function reachesRaw(g: RawGrinderRanges, m: (typeof BREW_METHODS)[number]): bool
   });
 }
 
+TRANSLATIONS['/grinders/'] = {
+  es: `/es/${GRINDER_HUB_SLUG.es}/`,
+  de: `/de/${GRINDER_HUB_SLUG.de}/`,
+  fr: `/fr/${GRINDER_HUB_SLUG.fr}/`,
+};
+
 for (const g of rawGrinders) {
   TRANSLATIONS[`/grinders/${g.id}/`] = {
     es: `/es/${GRINDER_HUB_SLUG.es}/${g.id}/`,

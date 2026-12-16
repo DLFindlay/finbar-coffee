@@ -3003,3 +3003,128 @@ export const GRINDER_COMBO_PAGE_STRINGS: Record<Locale, GrinderComboPageStrings>
     },
   },
 };
+
+/** Translated prose for the /grinders/ hub page (src/pages/grinders/index.astro and its
+ * locale-prefixed siblings). The interactive filter's own strings live in GRINDER_FILTER_STRINGS /
+ * GRINDER_TABLE_STRINGS; this covers only the surrounding page copy. */
+export interface GrinderHubStrings {
+  eyebrow: string;
+  title: string;
+  description: string;
+  heroAlt: string;
+  lede: string;
+  pricesLastChecked: (date: string) => string;
+  quizPrompt: string;
+  quizLinkText: string;
+  readingTheTable: string;
+  category: { label: string; text: string };
+  burrs: { label: string; text: string; guideLinkText: string };
+  micronRanges: { label: string; text: string; howWeTestLinkText: string };
+  price: { label: string; text: string };
+  nextIntro: string;
+  nextGrindChartLinkText: string;
+  nextBestGrindersLinkText: string;
+  nextSubmitLinkText: string;
+}
+
+export const GRINDER_HUB_STRINGS: Record<Locale, GrinderHubStrings> = {
+  es: {
+    eyebrow: 'Herramienta',
+    title: 'Comparador de molinillos de café',
+    description: 'Filtra y compara molinillos de café por categoría, tipo de muelas, ajuste, precio y método de preparación. Cada entrada está fechada y documentada.',
+    heroAlt: 'Ilustración abstracta de molinillos de distintos tamaños colocados para comparar lado a lado',
+    lede: 'Acota la lista según cómo preparas tu café y cuánto quieres gastar, y luego marca hasta tres molinillos para compararlos lado a lado.',
+    pricesLastChecked: (date) => ` Precios revisados por última vez el ${date}.`,
+    quizPrompt: '¿No sabes qué filtrar? ',
+    quizLinkText: 'Haz el test de 30 segundos para encontrar molinillo',
+    readingTheTable: 'Cómo leer la tabla',
+    category: {
+      label: 'Categoría.',
+      text: 'Los molinillos manuales se giran con la mano y son la vía más barata hacia un buen juego de muelas. Los eléctricos de dosis única están pensados para moler exactamente lo que pesas, dejando poco café dentro. Los eléctricos con tolva guardan una bolsa de granos y son ideales para hogares que preparan varias tazas al día.',
+    },
+    burrs: {
+      label: 'Muelas.',
+      text: 'Cónicas y planas son las dos geometrías de muelas. Ninguna es mejor en general; producen distribuciones distintas de tamaños de partícula. Nuestra',
+      guideLinkText: 'guía de muelas cónicas frente a planas',
+    },
+    micronRanges: {
+      label: 'Rangos en micras.',
+      text: 'Un guion significa que el molinillo no es adecuado para ese rango, por ejemplo un molinillo de nivel básico que no muele lo bastante fino para espresso. Los números son categorías aproximadas para filtrar, calculadas por separado para cada molinillo en lugar de medidas con un solo instrumento, así que una diferencia de 50 µm entre dos molinillos no es significativa.',
+      howWeTestLinkText: 'Más sobre cómo llegamos a estas cifras',
+    },
+    price: {
+      label: 'Precio.',
+      text: 'El precio que encontramos en la fecha indicada. Los precios cambian, así que confirma con la tienda antes de comprar.',
+    },
+    nextIntro: 'Siguiente paso: encuentra tu ajuste en la ',
+    nextGrindChartLinkText: 'tabla de tamaño de molienda',
+    nextBestGrindersLinkText: 'lee nuestra guía de los mejores molinillos de café',
+    nextSubmitLinkText: 'cuéntanos sobre un molinillo que nos falte',
+  },
+  de: {
+    eyebrow: 'Werkzeug',
+    title: 'Kaffeemühlen-Vergleich',
+    description: 'Filtere und vergleiche Kaffeemühlen nach Kategorie, Mahlwerkstyp, Einstellung, Preis und Brühmethode. Jeder Eintrag ist datiert und belegt.',
+    heroAlt: 'Abstrakte Illustration von unterschiedlich großen Mühlen, zum direkten Vergleich nebeneinander angeordnet',
+    lede: 'Grenze die Liste danach ein, wie du brühst und wie viel du ausgeben möchtest, und hake dann bis zu drei Mühlen zum direkten Vergleich an.',
+    pricesLastChecked: (date) => ` Preise zuletzt geprüft am ${date}.`,
+    quizPrompt: 'Nicht sicher, wonach du filtern sollst? ',
+    quizLinkText: 'Mach das 30-Sekunden-Mühlen-Quiz',
+    readingTheTable: 'Die Tabelle lesen',
+    category: {
+      label: 'Kategorie.',
+      text: 'Handmühlen werden mit der Hand gekurbelt und sind der günstigste Weg zu einem guten Mahlwerk. Single-Dose-Elektromühlen sind darauf ausgelegt, genau die abgewogene Menge zu mahlen, mit wenig Kaffee, der innen zurückbleibt. Trichtermühlen fassen eine Tüte Bohnen und eignen sich für Haushalte, die mehrere Tassen am Tag brühen.',
+    },
+    burrs: {
+      label: 'Mahlwerk.',
+      text: 'Konisch und flach sind die beiden Mahlwerksgeometrien. Keines ist grundsätzlich besser; sie erzeugen unterschiedliche Verteilungen der Partikelgrößen. Unser',
+      guideLinkText: 'Leitfaden zu konischen vs. flachen Mahlwerken',
+    },
+    micronRanges: {
+      label: 'Mikrometerbereiche.',
+      text: 'Ein Strich bedeutet, dass die Mühle für diesen Bereich nicht geeignet ist, etwa eine Einsteigermühle, die nicht fein genug für Espresso mahlt. Die Zahlen sind grobe Kategorien zum Filtern, für jede Mühle einzeln eingeschätzt statt mit einem einzigen Messgerät erfasst, daher ist ein Unterschied von 50 µm zwischen zwei Mühlen nicht aussagekräftig.',
+      howWeTestLinkText: 'Mehr dazu, wie wir auf diese Zahlen kommen',
+    },
+    price: {
+      label: 'Preis.',
+      text: 'Der Preis, den wir am angegebenen Datum gefunden haben. Preise ändern sich, prüfe also vor dem Kauf beim Händler nach.',
+    },
+    nextIntro: 'Als Nächstes: finde deine Einstellung in der ',
+    nextGrindChartLinkText: 'Mahlgrad-Tabelle',
+    nextBestGrindersLinkText: 'lies unseren Leitfaden zu den besten Kaffeemühlen',
+    nextSubmitLinkText: 'sag uns Bescheid, wenn eine Mühle bei uns fehlt',
+  },
+  fr: {
+    eyebrow: 'Outil',
+    title: 'Comparateur de moulins à café',
+    description: 'Filtrez et comparez les moulins à café par catégorie, type de meules, réglage, prix et méthode d’infusion. Chaque entrée est datée et sourcée.',
+    heroAlt: 'Illustration abstraite de moulins de tailles différentes disposés pour une comparaison côte à côte',
+    lede: 'Affinez la liste selon votre méthode d’infusion et votre budget, puis cochez jusqu’à trois moulins pour les comparer côte à côte.',
+    pricesLastChecked: (date) => ` Prix vérifiés pour la dernière fois le ${date}.`,
+    quizPrompt: 'Vous ne savez pas quoi filtrer ? ',
+    quizLinkText: 'Faites le quiz de 30 secondes pour trouver un moulin',
+    readingTheTable: 'Comment lire le tableau',
+    category: {
+      label: 'Catégorie.',
+      text: 'Les moulins manuels se manient à la main et sont la voie la moins chère vers un bon jeu de meules. Les moulins électriques à dose unique sont conçus pour moudre exactement ce que vous pesez, en laissant peu de café à l’intérieur. Les moulins à trémie contiennent un sac de grains et conviennent aux foyers qui préparent plusieurs tasses par jour.',
+    },
+    burrs: {
+      label: 'Meules.',
+      text: 'Coniques et plates sont les deux géométries de meules. Aucune n’est meilleure dans l’absolu ; elles produisent des répartitions différentes de tailles de particules. Notre',
+      guideLinkText: 'guide meules coniques contre plates',
+    },
+    micronRanges: {
+      label: 'Plages en microns.',
+      text: 'Un tiret signifie que le moulin ne convient pas à cette plage, par exemple un moulin d’entrée de gamme qui ne moud pas assez fin pour l’espresso. Les chiffres sont des catégories approximatives pour le filtrage, évaluées séparément pour chaque moulin plutôt que mesurées avec un seul instrument, donc un écart de 50 µm entre deux moulins n’est pas significatif.',
+      howWeTestLinkText: 'Plus de détails sur la façon dont nous obtenons ces chiffres',
+    },
+    price: {
+      label: 'Prix.',
+      text: 'Le prix que nous avons trouvé à la date indiquée. Les prix changent, vérifiez donc chez le revendeur avant d’acheter.',
+    },
+    nextIntro: 'Ensuite : trouvez votre réglage sur le ',
+    nextGrindChartLinkText: 'tableau des tailles de mouture',
+    nextBestGrindersLinkText: 'lisez notre guide des meilleurs moulins à café',
+    nextSubmitLinkText: 'parlez-nous d’un moulin qui nous manque',
+  },
+};

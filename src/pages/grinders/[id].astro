@@ -21,7 +21,7 @@ import { faqSchema, grinderProduct } from '../../lib/schema';
 import CupScore from '../../components/CupScore.astro';
 import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
 import type { Locale } from '../../lib/i18n';
-import { GRINDER_HUB_SLUG } from '../../lib/i18n';
+import { GRINDER_HUB_SLUG, translationsFor } from '../../lib/i18n';
 import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
 import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS, GRINDER_FILTER_STRINGS, CHROME_STRINGS } from '../../lib/i18n-strings';
 
@@ -58,14 +58,16 @@ const burrTypeWord = (bt: Grinder['burr_type']) => (locale ? GRINDER_FILTER_STRI
  * exists yet, tracked in docs/STRATEGY.md), only its label is translated.
  */
 const ownPath = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${g.id}/` : `/grinders/${g.id}/`;
+const hubPath = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/` : '/grinders/';
 const chrome = locale ? CHROME_STRINGS[locale] : undefined;
 const breadcrumbs = locale
   ? [
       { name: chrome!.home, path: `/${locale}/` },
-      { name: chrome!.nav.grinders, path: '/grinders/' },
+      { name: chrome!.nav.grinders, path: hubPath },
       { name, path: ownPath },
     ]
   : undefined;
+const quizHref = locale ? (translationsFor('/grinder-quiz/')[locale] ?? '/grinder-quiz/') : '/grinder-quiz/';
 
 const CATEGORY: Record<Grinder['category'], string> = {
   hand: 'hand grinder',
@@ -298,7 +300,7 @@ const faq = t
     ))}
   </ul>
   <p>
-    {t?.closingBefore ?? 'Compare all of them side by side on the'} <a href={`/grinders/#${g.id}`}>{t?.compareLinkText ?? 'grinder comparison'}</a>{t?.closingMiddle ?? ', or answer four questions in the'} <a href="/grinder-quiz/">{t?.quizLinkText ?? 'grinder quiz'}</a>.
+    {t?.closingBefore ?? 'Compare all of them side by side on the'} <a href={`${hubPath}#${g.id}`}>{t?.compareLinkText ?? 'grinder comparison'}</a>{t?.closingMiddle ?? ', or answer four questions in the'} <a href={quizHref}>{t?.quizLinkText ?? 'grinder quiz'}</a>.
   </p>
 
   <Faq items={faq} />

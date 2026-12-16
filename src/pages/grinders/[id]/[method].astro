@@ -85,10 +85,11 @@ const path = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${g.id}/${m.id}/` 
  * auto-derivation only matches English canonical paths in PAGE_BY_PATH, so a translated page needs
  * these spelled out by hand like every other translated page on the site. */
 const chrome = locale ? CHROME_STRINGS[locale] : undefined;
+const hubPath = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/` : '/grinders/';
 const breadcrumbs = locale
   ? [
       { name: chrome!.home, path: `/${locale}/` },
-      { name: chrome!.nav.grinders, path: '/grinders/' },
+      { name: chrome!.nav.grinders, path: hubPath },
       { name, path: grinderHref(g.id, undefined, locale) },
       { name: methodName, path },
     ]
@@ -181,11 +182,13 @@ const howTo = t
   description={summary}
   author="finbar"
   eyebrow="Grinder"
-  schema={[howTo, faqSchema(faq), breadcrumbSchema([
-    { name: 'Grinders', path: '/grinders/' },
-    { name, path: grinderHref(g.id, undefined, locale) },
-    { name: methodName, path },
-  ])]}
+  schema={[howTo, faqSchema(faq), breadcrumbSchema(
+    breadcrumbs ?? [
+      { name: 'Grinders', path: '/grinders/' },
+      { name, path: grinderHref(g.id, undefined, locale) },
+      { name: methodName, path },
+    ],
+  )]}
   locale={locale}
   breadcrumbs={breadcrumbs}
 >
