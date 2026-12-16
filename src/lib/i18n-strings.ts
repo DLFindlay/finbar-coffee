@@ -2782,3 +2782,216 @@ export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
     },
   },
 };
+
+/**
+ * src/pages/grinders/[id]/[method].astro locale support (/grinders/ Phase 2, slice 4). Covers the
+ * grinder x brew-method combo page's templated prose: title, summary, three FAQ pairs, the howTo
+ * schema step texts, headings, table captions/labels, and cross-link paragraphs. Reuses
+ * GRINDER_PAGE_STRINGS.rangeLabel (espresso/filter/coarse, already lowercase) for `m.band` rather
+ * than duplicating it, and BREW_METHOD_I18N for the method's own name/grindLabel/note via the
+ * page's existing methodMid-style helpers. Link text stays separate from surrounding prose so the
+ * template still emits real <a> elements. Same optional-locale-prop pattern: unset renders English.
+ */
+export interface GrinderComboPageStrings {
+  title: (name: string, methodMid: string) => string;
+  tempText: (min: number, max: number) => string;
+  /** Just "at X-Y°F" (no leading comma or "water"), for the howTo step text. */
+  tempAt: (min: number, max: number) => string;
+  shortVersionLabel: string;
+  summaryWithRange: (p: { name: string; bandLabel: string; range: string; methodMid: string; target: string; doseG: number; waterG: number; ratioLabel: string; tempText: string; time: string }) => string;
+  summaryNoRange: (p: { name: string; bandLabel: string; methodMid: string; doseG: number; waterG: number; ratioLabel: string; tempText: string; time: string }) => string;
+  headings: {
+    startingPoint: (methodMid: string) => string;
+    gridRange: string;
+    otherMethods: (name: string) => string;
+    otherGrinders: (methodMid: string) => string;
+  };
+  startingPointCaption: (p: { methodMid: string; name: string }) => string;
+  startingPointTable: { coffee: string; water: string; ratio: string; waterTemp: string; time: string };
+  openCalculatorLinkText: string;
+  gridRangeTable: { caption: string; rangeColHeader: (bandLabel: string) => string; targetColHeader: (methodName: string) => string; notPublished: string };
+  rangeNoteText: string;
+  faq: {
+    gradeQ: (p: { name: string; methodMid: string }) => string;
+    gradeYes: (p: { name: string; bandLabel: string; range: string; methodMid: string; target: string }) => string;
+    gradeNo: (p: { name: string; methodMid: string }) => string;
+    ratioQ: (methodMid: string) => string;
+    ratioABefore: (p: { doseG: number; waterG: number; ratioLabel: string; methodMid: string }) => string;
+    calculatorLinkText: string;
+    costQ: (name: string) => string;
+    costA: (p: { price: string; dateChecked: string }) => string;
+    costUk: (ukPrice: string) => string;
+    costTail: string;
+  };
+  siblingLinkText: (name: string, method: string) => string;
+  othersIntro: (methodMid: string) => string;
+  backToFullPageLinkText: (name: string) => string;
+  seeChartLinkText: string;
+  howTo: {
+    setGrindRange: (p: { name: string; bandLabel: string; range: string; methodMid: string }) => string;
+    setGrindNoRange: (p: { name: string; grindLabel: string }) => string;
+    dose: (doseG: number) => string;
+    addWater: (p: { waterG: number; tempText: string; ratioLabel: string }) => string;
+    brew: (time: string) => string;
+    stepNames: { setGrind: string; dose: string; addWater: string; brew: string };
+  };
+}
+
+export const GRINDER_COMBO_PAGE_STRINGS: Record<Locale, GrinderComboPageStrings> = {
+  es: {
+    title: (name, methodMid) => `${name} para ${methodMid}: ajuste de molienda, ratio y dosis`,
+    tempText: (min, max) => `, agua a ${min}–${max}°F`,
+    tempAt: (min, max) => ` a ${min}–${max}°F`,
+    shortVersionLabel: 'Versión corta:',
+    summaryWithRange: (p) =>
+      `Nuestro conjunto de datos da al ${p.name} un rango de ${p.bandLabel} de ${p.range}, que se solapa con el objetivo de ${p.methodMid} de ${p.target}. Un punto de partida típico para ${p.methodMid} es ${p.doseG} g de café por ${p.waterG} g de agua (${p.ratioLabel})${p.tempText}, durante unos ${p.time}.`,
+    summaryNoRange: (p) =>
+      `Nuestro conjunto de datos no da al ${p.name} un rango publicado de ${p.bandLabel}, por eso aparece aquí a través de uno de sus otros rangos. Un punto de partida típico para ${p.methodMid} es ${p.doseG} g de café por ${p.waterG} g de agua (${p.ratioLabel})${p.tempText}, durante unos ${p.time}.`,
+    headings: {
+      startingPoint: (methodMid) => `Punto de partida para ${methodMid}`,
+      gridRange: 'Rango de molienda',
+      otherMethods: (name) => `El ${name} para otros métodos de preparación`,
+      otherGrinders: (methodMid) => `Otros molinillos para ${methodMid}`,
+    },
+    startingPointCaption: (p) => `Un punto de partida para ${p.methodMid}, no específico del ${p.name}. Ajusta al gusto.`,
+    startingPointTable: { coffee: 'Café', water: 'Agua', ratio: 'Ratio', waterTemp: 'Temperatura del agua', time: 'Tiempo' },
+    openCalculatorLinkText: 'Abrir esto en la calculadora de ratio →',
+    gridRangeTable: {
+      caption: 'De nuestro conjunto de datos de molinillos. Aproximado, en micras (µm).',
+      rangeColHeader: (bandLabel) => `Rango ${bandLabel}`,
+      targetColHeader: (methodName) => `Objetivo de ${methodName}`,
+      notPublished: 'No publicado',
+    },
+    rangeNoteText: 'Los rangos son estimaciones para clasificar molinillos frente a métodos de preparación, no mediciones de laboratorio.',
+    faq: {
+      gradeQ: (p) => `¿Qué ajuste de molienda debo usar en el ${p.name} para ${p.methodMid}?`,
+      gradeYes: (p) =>
+        `Nuestro conjunto de datos da al ${p.name} un rango de ${p.bandLabel} de ${p.range}, que se solapa con el rango objetivo de ${p.methodMid} de ${p.target} en nuestra tabla de tamaños de molienda. Empieza en el medio de ese solape y ajusta al gusto: la posición exacta del dial varía según el aparato y no es algo que nuestro conjunto de datos asocie a un número de micras.`,
+      gradeNo: (p) =>
+        `Nuestro conjunto de datos no da al ${p.name} un rango publicado para ${p.methodMid}; alcanza este método a través de uno de sus otros rangos. Consulta la página propia del molinillo para ver sus tres rangos.`,
+      ratioQ: (methodMid) => `¿Con qué ratio y dosis debo empezar para ${methodMid}?`,
+      ratioABefore: (p) => `${p.doseG} g de café por ${p.waterG} g de agua, un ratio de ${p.ratioLabel}: el punto de partida típico de ${p.methodMid}, no específico de este molinillo. Ábrelo ya rellenado en la`,
+      calculatorLinkText: 'calculadora de ratio',
+      costQ: (name) => `¿Cuánto cuesta el ${name}?`,
+      costA: (p) => `${p.price} la última vez que lo comprobamos, el ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` En el Reino Unido lo encontramos a ${ukPrice}.`,
+      costTail: ' Los precios cambian; la página del vendedor es la actual.',
+    },
+    siblingLinkText: (name, method) => `${name} para ${method}`,
+    othersIntro: (methodMid) => `Todos los demás molinillos de nuestro conjunto de datos cuyo rango alcanza ${methodMid}, del más barato al más caro.`,
+    backToFullPageLinkText: (name) => `← Página completa del ${name} (los tres rangos, muelas, ajuste, precio)`,
+    seeChartLinkText: 'Ver todos los métodos de preparación en la tabla de tamaños de molienda →',
+    howTo: {
+      setGrindRange: (p) => `Ajusta el ${p.name} dentro de su rango de ${p.bandLabel} (${p.range}), hacia el medio de donde se solapa con el objetivo de ${p.methodMid}.`,
+      setGrindNoRange: (p) => `Ajusta el ${p.name} a una molienda ${p.grindLabel}.`,
+      dose: (doseG) => `Pesa ${doseG} g de café.`,
+      addWater: (p) => `Añade ${p.waterG} g de agua${p.tempText} (un ratio de ${p.ratioLabel}).`,
+      brew: (time) => `Prepara durante unos ${time}, luego prueba y ajusta la molienda más fina o más gruesa la próxima vez.`,
+      stepNames: { setGrind: 'Ajustar la molienda', dose: 'Dosificar', addWater: 'Añadir agua', brew: 'Preparar' },
+    },
+  },
+  de: {
+    title: (name, methodMid) => `${name} für ${methodMid}: Mahlgradeinstellung, Verhältnis und Dosis`,
+    tempText: (min, max) => `, Wasser bei ${min}–${max}°F`,
+    tempAt: (min, max) => ` bei ${min}–${max}°F`,
+    shortVersionLabel: 'Kurzfassung:',
+    summaryWithRange: (p) =>
+      `Unser Datensatz gibt der ${p.name} einen ${p.bandLabel}-Bereich von ${p.range}, der sich mit dem ${p.methodMid}-Zielwert von ${p.target} überschneidet. Ein typischer Startpunkt für ${p.methodMid} sind ${p.doseG} g Kaffee auf ${p.waterG} g Wasser (${p.ratioLabel})${p.tempText}, für etwa ${p.time}.`,
+    summaryNoRange: (p) =>
+      `Unser Datensatz gibt der ${p.name} keinen veröffentlichten ${p.bandLabel}-Bereich, daher steht sie hier über einen ihrer anderen Bereiche. Ein typischer Startpunkt für ${p.methodMid} sind ${p.doseG} g Kaffee auf ${p.waterG} g Wasser (${p.ratioLabel})${p.tempText}, für etwa ${p.time}.`,
+    headings: {
+      startingPoint: (methodMid) => `Startpunkt für ${methodMid}`,
+      gridRange: 'Mahlbereich',
+      otherMethods: (name) => `Die ${name} für andere Brühmethoden`,
+      otherGrinders: (methodMid) => `Andere Mühlen für ${methodMid}`,
+    },
+    startingPointCaption: (p) => `Ein Startpunkt für ${p.methodMid}, nicht spezifisch für die ${p.name}. Nach Geschmack anpassen.`,
+    startingPointTable: { coffee: 'Kaffee', water: 'Wasser', ratio: 'Verhältnis', waterTemp: 'Wassertemperatur', time: 'Zeit' },
+    openCalculatorLinkText: 'In der Verhältnis-Rechner öffnen →',
+    gridRangeTable: {
+      caption: 'Aus unserem Mühlen-Datensatz. Ungefähr, in Mikrometern (µm).',
+      rangeColHeader: (bandLabel) => `${bandLabel}-Bereich`,
+      targetColHeader: (methodName) => `${methodName}-Zielwert`,
+      notPublished: 'Nicht veröffentlicht',
+    },
+    rangeNoteText: 'Bereiche sind Schätzungen, um Mühlen gegen Brühmethoden einzuordnen, keine Labormessungen.',
+    faq: {
+      gradeQ: (p) => `Welche Mahlgradeinstellung sollte ich bei der ${p.name} für ${p.methodMid} verwenden?`,
+      gradeYes: (p) =>
+        `Unser Datensatz gibt der ${p.name} einen ${p.bandLabel}-Bereich von ${p.range}, der sich mit dem Zielbereich von ${p.methodMid} von ${p.target} in unserer Mahlgrad-Tabelle überschneidet. Starte in der Mitte dieser Überschneidung und passe nach Geschmack an -- die genaue Reglerposition variiert je nach Gerät und wird in unserem Datensatz keiner Mikrometerzahl zugeordnet.`,
+      gradeNo: (p) =>
+        `Unser Datensatz gibt der ${p.name} keinen veröffentlichten Bereich für ${p.methodMid}; sie erreicht diese Methode über einen ihrer anderen Bereiche. Die eigene Seite der Mühle zeigt alle drei ihrer Bereiche.`,
+      ratioQ: (methodMid) => `Mit welchem Verhältnis und welcher Dosis sollte ich bei ${methodMid} starten?`,
+      ratioABefore: (p) => `${p.doseG} g Kaffee auf ${p.waterG} g Wasser, ein Verhältnis von ${p.ratioLabel} -- der typische Startpunkt für ${p.methodMid}, nicht spezifisch für diese Mühle. Öffne ihn vorausgefüllt im`,
+      calculatorLinkText: 'Verhältnis-Rechner',
+      costQ: (name) => `Was kostet die ${name}?`,
+      costA: (p) => `${p.price} bei unserer letzten Prüfung am ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` In Großbritannien haben wir sie für ${ukPrice} gefunden.`,
+      costTail: ' Preise ändern sich; die aktuelle Seite ist die des Händlers.',
+    },
+    siblingLinkText: (name, method) => `${name} für ${method}`,
+    othersIntro: (methodMid) => `Jede andere Mühle in unserem Datensatz, deren Bereich ${methodMid} erreicht, günstigste zuerst.`,
+    backToFullPageLinkText: (name) => `← Vollständige ${name}-Seite (alle drei Bereiche, Mahlwerk, Einstellung, Preis)`,
+    seeChartLinkText: 'Alle Brühmethoden in der Mahlgrad-Tabelle ansehen →',
+    howTo: {
+      setGrindRange: (p) => `Stelle die ${p.name} innerhalb ihres ${p.bandLabel}-Bereichs ein (${p.range}), zur Mitte hin, wo sie sich mit dem Zielwert von ${p.methodMid} überschneidet.`,
+      setGrindNoRange: (p) => `Stelle die ${p.name} auf einen ${p.grindLabel} Mahlgrad ein.`,
+      dose: (doseG) => `Wiege ${doseG} g Kaffee ab.`,
+      addWater: (p) => `Gib ${p.waterG} g Wasser${p.tempText} hinzu (ein Verhältnis von ${p.ratioLabel}).`,
+      brew: (time) => `Brühe etwa ${time}, probiere dann und stelle den Mahlgrad das nächste Mal feiner oder gröber ein.`,
+      stepNames: { setGrind: 'Mahlgrad einstellen', dose: 'Dosieren', addWater: 'Wasser hinzufügen', brew: 'Brühen' },
+    },
+  },
+  fr: {
+    title: (name, methodMid) => `${name} pour ${methodMid} : réglage de mouture, ratio et dose`,
+    tempText: (min, max) => `, eau à ${min}–${max}°F`,
+    tempAt: (min, max) => ` à ${min}–${max}°F`,
+    shortVersionLabel: 'Version courte :',
+    summaryWithRange: (p) =>
+      `Notre jeu de données donne au ${p.name} une plage ${p.bandLabel} de ${p.range}, qui recouvre la cible de ${p.methodMid} de ${p.target}. Un point de départ typique pour ${p.methodMid} est ${p.doseG} g de café pour ${p.waterG} g d'eau (${p.ratioLabel})${p.tempText}, pendant environ ${p.time}.`,
+    summaryNoRange: (p) =>
+      `Notre jeu de données ne donne pas de plage ${p.bandLabel} publiée au ${p.name}, c'est pourquoi il apparaît ici via l'une de ses autres plages. Un point de départ typique pour ${p.methodMid} est ${p.doseG} g de café pour ${p.waterG} g d'eau (${p.ratioLabel})${p.tempText}, pendant environ ${p.time}.`,
+    headings: {
+      startingPoint: (methodMid) => `Point de départ pour ${methodMid}`,
+      gridRange: 'Plage de mouture',
+      otherMethods: (name) => `Le ${name} pour d'autres méthodes d'infusion`,
+      otherGrinders: (methodMid) => `Autres moulins pour ${methodMid}`,
+    },
+    startingPointCaption: (p) => `Un point de départ pour ${p.methodMid}, non spécifique au ${p.name}. Ajustez au goût.`,
+    startingPointTable: { coffee: 'Café', water: 'Eau', ratio: 'Ratio', waterTemp: "Température de l'eau", time: 'Temps' },
+    openCalculatorLinkText: 'Ouvrir dans le calculateur de ratio →',
+    gridRangeTable: {
+      caption: 'Issu de notre jeu de données de moulins. Approximatif, en microns (µm).',
+      rangeColHeader: (bandLabel) => `Plage ${bandLabel}`,
+      targetColHeader: (methodName) => `Cible ${methodName}`,
+      notPublished: 'Non publié',
+    },
+    rangeNoteText: "Les plages sont des estimations pour classer les moulins par méthode d'infusion, pas des mesures de laboratoire.",
+    faq: {
+      gradeQ: (p) => `Quel réglage de mouture dois-je utiliser sur le ${p.name} pour ${p.methodMid} ?`,
+      gradeYes: (p) =>
+        `Notre jeu de données donne au ${p.name} une plage ${p.bandLabel} de ${p.range}, qui recouvre la plage cible de ${p.methodMid} de ${p.target} sur notre tableau des tailles de mouture. Commencez au milieu de ce recouvrement et ajustez au goût : la position exacte de la molette varie selon l'appareil et n'est pas associée à un nombre de microns dans notre jeu de données.`,
+      gradeNo: (p) =>
+        `Notre jeu de données ne donne pas de plage publiée au ${p.name} pour ${p.methodMid} ; il atteint cette méthode via l'une de ses autres plages. Voir la page propre du moulin pour ses trois plages.`,
+      ratioQ: (methodMid) => `Avec quel ratio et quelle dose dois-je commencer pour ${methodMid} ?`,
+      ratioABefore: (p) => `${p.doseG} g de café pour ${p.waterG} g d'eau, un ratio de ${p.ratioLabel} : le point de départ typique de ${p.methodMid}, non spécifique à ce moulin. Ouvrez-le pré-rempli dans le`,
+      calculatorLinkText: 'calculateur de ratio',
+      costQ: (name) => `Combien coûte le ${name} ?`,
+      costA: (p) => `${p.price} lors de notre dernière vérification, le ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` Au Royaume-Uni, nous l'avons trouvé à ${ukPrice}.`,
+      costTail: " Les prix changent ; la page du vendeur fait foi.",
+    },
+    siblingLinkText: (name, method) => `${name} pour ${method}`,
+    othersIntro: (methodMid) => `Tous les autres moulins de notre jeu de données dont la plage atteint ${methodMid}, du moins cher au plus cher.`,
+    backToFullPageLinkText: (name) => `← Page complète du ${name} (les trois plages, meules, réglage, prix)`,
+    seeChartLinkText: "Voir toutes les méthodes d'infusion sur le tableau des tailles de mouture →",
+    howTo: {
+      setGrindRange: (p) => `Réglez le ${p.name} dans sa plage ${p.bandLabel} (${p.range}), vers le milieu de son recouvrement avec la cible de ${p.methodMid}.`,
+      setGrindNoRange: (p) => `Réglez le ${p.name} sur une mouture ${p.grindLabel}.`,
+      dose: (doseG) => `Pesez ${doseG} g de café.`,
+      addWater: (p) => `Ajoutez ${p.waterG} g d'eau${p.tempText} (un ratio de ${p.ratioLabel}).`,
+      brew: (time) => `Infusez pendant environ ${time}, puis goûtez et ajustez la mouture plus fine ou plus grossière la prochaine fois.`,
+      stepNames: { setGrind: 'Régler la mouture', dose: 'Doser', addWater: "Ajouter l'eau", brew: 'Infuser' },
+    },
+  },
+};

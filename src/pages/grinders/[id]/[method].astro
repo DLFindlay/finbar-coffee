@@ -25,6 +25,9 @@ import { reaches } from '../../../lib/grinder-ranges';
 import { grinderHref, comboHref } from '../../../lib/pages';
 import { offersFor } from '../../../lib/affiliate';
 import { faqSchema, howToSchema, breadcrumbSchema } from '../../../lib/schema';
+import type { Locale } from '../../../lib/i18n';
+import { BREW_METHOD_I18N } from '../../../lib/i18n-brew-methods';
+import { GRINDER_COMBO_PAGE_STRINGS, GRINDER_PAGE_STRINGS } from '../../../lib/i18n-strings';
 
 export function getStaticPaths() {
   return grinders.flatMap((g) =>
@@ -32,18 +35,30 @@ export function getStaticPaths() {
   );
 }
 
-const { g, m } = Astro.props as { g: Grinder; m: BrewMethod };
+/** Unset `locale` renders exactly as before this prop existed. Set for a translated page, which
+ * passes it as a prop alongside `g` and `m`. */
+const { g, m, locale } = Astro.props as { g: Grinder; m: BrewMethod; locale?: Locale };
 const name = displayName(g);
-const methodName = m.name.replace(/ \(.*\)/, '');
+const t = locale ? GRINDER_COMBO_PAGE_STRINGS[locale] : undefined;
+const tp = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
+const localizedMethodName = locale ? (BREW_METHOD_I18N[locale][m.id]?.name ?? m.name) : m.name;
+const localizedGrindLabel = locale ? (BREW_METHOD_I18N[locale][m.id]?.grindLabel ?? m.grindLabel) : m.grindLabel;
+const localizedNote = locale ? (BREW_METHOD_I18N[locale][m.id]?.note ?? m.note) : m.note;
+const methodName = localizedMethodName.replace(/ \(.*\)/, '');
 // Mid-sentence form: "pour-over", "french press" lowercase, but AeroPress keeps its capital.
 const methodMid = methodName === 'AeroPress' ? methodName : methodName.charAt(0).toLowerCase() + methodName.slice(1);
+const bandLabel = tp ? tp.rangeLabel[m.band] : m.band;
 
 const BAND_FIELD = { espresso: 'espresso_um', filter: 'filter_um', coarse: 'coarse_um' } as const;
 const range = g[BAND_FIELD[m.band]];
 const rangeText = (r: NonNullable<Grinder['espresso_um']>) => `${r.min}–${r.max} µm`;
 
-const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
+const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString(locale ?? 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const price = new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(
+  g.price_usd,
+);
+const tempText = m.tempF ? (t ? t.tempText(m.tempF.min, m.tempF.max) : `, water at ${m.tempF.min}–${m.tempF.max}°F`) : '';
 
 const doseG = m.defaultDoseG;
 const waterG = Math.round(doseG * m.ratio.default * 10) / 10;
@@ -55,7 +70,8 @@ const path = `/grinders/${g.id}/${m.id}/`;
 
 /** Same grinder, other methods it reaches; and other grinders that reach this method, cheapest first. */
 const midName = (b: BrewMethod) => {
-  const n = b.name.replace(/ \(.*\)/, '');
+  const localized = locale ? BREW_METHOD_I18N[locale][b.id]?.name : undefined;
+  const n = (localized ?? b.name).replace(/ \(.*\)/, '');
   return n === 'AeroPress' ? n : n.charAt(0).toLowerCase() + n.slice(1);
 };
 const siblings = BREW_METHODS.filter((b) => b.id !== m.id && reaches(g, b)).flatMap((b) => {
@@ -70,42 +86,68 @@ const others = grinders
     return href ? [{ href, label: displayName(o) }] : [];
   });
 
-const title = `${name} for ${methodMid}: grind setting, ratio and dose`;
-const summary = `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${range ? rangeText(range) : 'no published range'} – ${
-  range ? `overlapping ${methodMid}'s ${rangeText(m.micron)} target` : `which is why it's listed here`
-}. A typical ${methodMid} starting point is ${doseG} g of coffee to ${waterG} g of water (${ratioLabel})${m.tempF ? `, water at ${m.tempF.min}–${m.tempF.max}°F` : ''}, for about ${m.time}.`;
+const title = t ? t.title(name, methodMid) : `${name} for ${methodMid}: grind setting, ratio and dose`;
+const tempAt = m.tempF ? (t ? t.tempAt(m.tempF.min, m.tempF.max) : ` at ${m.tempF.min}–${m.tempF.max}°F`) : '';
+const summary = t
+  ? (range
+      ? t.summaryWithRange({ name, bandLabel, range: rangeText(range), methodMid, target: rangeText(m.micron), doseG, waterG, ratioLabel, tempText, time: m.time })
+      : t.summaryNoRange({ name, bandLabel, methodMid, doseG, waterG, ratioLabel, tempText, time: m.time }))
+  : `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${range ? rangeText(range) : 'no published range'} – ${
+      range ? `overlapping ${methodMid}'s ${rangeText(m.micron)} target` : `which is why it's listed here`
+    }. A typical ${methodMid} starting point is ${doseG} g of coffee to ${waterG} g of water (${ratioLabel})${m.tempF ? `, water at ${m.tempF.min}–${m.tempF.max}°F` : ''}, for about ${m.time}.`;
 
-const faq = [
-  {
-    q: `What grind setting should I use on the ${name} for ${methodMid}?`,
-    a: range
-      ? `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${rangeText(range)}, which overlaps ${methodMid}'s target range of ${rangeText(m.micron)} on our grind size chart. Start in the middle of that overlap and adjust by taste – the exact dial position varies by unit and isn't something our dataset maps to a micron number.`
-      : `Our dataset doesn't give the ${name} a published range for ${methodMid}; it reaches this method through one of its other ranges instead. See the grinder's own page for all three of its ranges.`,
-  },
-  {
-    q: `What ratio and dose should I start with for ${methodMid}?`,
-    a: `${doseG} g of coffee to ${waterG} g of water, a ${ratioLabel} ratio – ${methodMid}'s typical starting point, not specific to this grinder. Open it pre-filled in the <a href="${calcHref}">ratio calculator</a> to adjust the dose or ratio.`,
-  },
-  {
-    q: `How much does the ${name} cost?`,
-    a: `${price} when we last checked, on ${fmtDate(g.price_checked)}.${offers.uk?.price ? ` In the UK we found it at ${offers.uk.price}.` : ''} Prices change; the retailer's page is the current one.`,
-  },
-];
+const faq = t
+  ? [
+      { q: t.faq.gradeQ({ name, methodMid }), a: range ? t.faq.gradeYes({ name, bandLabel, range: rangeText(range), methodMid, target: rangeText(m.micron) }) : t.faq.gradeNo({ name, methodMid }) },
+      { q: t.faq.ratioQ(methodMid), a: `${t.faq.ratioABefore({ doseG, waterG, ratioLabel, methodMid })} <a href="${calcHref}">${t.faq.calculatorLinkText}</a>.` },
+      { q: t.faq.costQ(name), a: `${t.faq.costA({ price, dateChecked: fmtDate(g.price_checked) })}${offers.uk?.price ? t.faq.costUk(offers.uk.price) : ''}${t.faq.costTail}` },
+    ]
+  : [
+      {
+        q: `What grind setting should I use on the ${name} for ${methodMid}?`,
+        a: range
+          ? `Our dataset gives the ${name} a${m.band === 'espresso' ? 'n' : ''} ${m.band} range of ${rangeText(range)}, which overlaps ${methodMid}'s target range of ${rangeText(m.micron)} on our grind size chart. Start in the middle of that overlap and adjust by taste – the exact dial position varies by unit and isn't something our dataset maps to a micron number.`
+          : `Our dataset doesn't give the ${name} a published range for ${methodMid}; it reaches this method through one of its other ranges instead. See the grinder's own page for all three of its ranges.`,
+      },
+      {
+        q: `What ratio and dose should I start with for ${methodMid}?`,
+        a: `${doseG} g of coffee to ${waterG} g of water, a ${ratioLabel} ratio – ${methodMid}'s typical starting point, not specific to this grinder. Open it pre-filled in the <a href="${calcHref}">ratio calculator</a> to adjust the dose or ratio.`,
+      },
+      {
+        q: `How much does the ${name} cost?`,
+        a: `${price} when we last checked, on ${fmtDate(g.price_checked)}.${offers.uk?.price ? ` In the UK we found it at ${offers.uk.price}.` : ''} Prices change; the retailer's page is the current one.`,
+      },
+    ];
 
-const howTo = howToSchema({
-  name: title,
-  description: summary,
-  path,
-  totalTime: m.time.match(/\d+/) ? `PT${m.time.match(/\d+/)![0]}M` : undefined,
-  supply: [`${doseG} g coffee`, `${waterG} g water`],
-  tool: [name],
-  steps: [
-    { name: 'Set the grind', text: range ? `Set the ${name} within its ${m.band} range (${rangeText(range)}), toward the middle of where it overlaps ${methodMid}'s target.` : `Set the ${name} to a ${m.grindLabel.toLowerCase()} grind.` },
-    { name: 'Dose', text: `Weigh out ${doseG} g of coffee.` },
-    { name: 'Add water', text: `Add ${waterG} g of water${m.tempF ? ` at ${m.tempF.min}–${m.tempF.max}°F` : ''} (a ${ratioLabel} ratio).` },
-    { name: 'Brew', text: `Brew for about ${m.time}, then taste and adjust the grind finer or coarser next time.` },
-  ],
-});
+const howTo = t
+  ? howToSchema({
+      name: title,
+      description: summary,
+      path,
+      totalTime: m.time.match(/\d+/) ? `PT${m.time.match(/\d+/)![0]}M` : undefined,
+      supply: [`${doseG} g coffee`, `${waterG} g water`],
+      tool: [name],
+      steps: [
+        { name: t.howTo.stepNames.setGrind, text: range ? t.howTo.setGrindRange({ name, bandLabel, range: rangeText(range), methodMid }) : t.howTo.setGrindNoRange({ name, grindLabel: localizedGrindLabel.toLowerCase() }) },
+        { name: t.howTo.stepNames.dose, text: t.howTo.dose(doseG) },
+        { name: t.howTo.stepNames.addWater, text: t.howTo.addWater({ waterG, tempText: tempAt, ratioLabel }) },
+        { name: t.howTo.stepNames.brew, text: t.howTo.brew(m.time) },
+      ],
+    })
+  : howToSchema({
+      name: title,
+      description: summary,
+      path,
+      totalTime: m.time.match(/\d+/) ? `PT${m.time.match(/\d+/)![0]}M` : undefined,
+      supply: [`${doseG} g coffee`, `${waterG} g water`],
+      tool: [name],
+      steps: [
+        { name: 'Set the grind', text: range ? `Set the ${name} within its ${m.band} range (${rangeText(range)}), toward the middle of where it overlaps ${methodMid}'s target.` : `Set the ${name} to a ${m.grindLabel.toLowerCase()} grind.` },
+        { name: 'Dose', text: `Weigh out ${doseG} g of coffee.` },
+        { name: 'Add water', text: `Add ${waterG} g of water${tempAt} (a ${ratioLabel} ratio).` },
+        { name: 'Brew', text: `Brew for about ${m.time}, then taste and adjust the grind finer or coarser next time.` },
+      ],
+    });
 ---
 
 <Article
@@ -119,60 +161,60 @@ const howTo = howToSchema({
     { name: methodName, path },
   ])]}
 >
-  <p class="gp-head"><strong>Short version:</strong> {summary}</p>
+  <p class="gp-head"><strong>{t?.shortVersionLabel ?? 'Short version:'}</strong> {summary}</p>
 
-  <h2>Starting point for {methodMid}</h2>
+  <h2>{t?.headings.startingPoint(methodMid) ?? `Starting point for ${methodMid}`}</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} ${methodMid} starting point (scrolls sideways on small screens)`}>
     <table>
-      <caption>A {methodMid} starting point, not specific to the {name}. Adjust by taste.</caption>
+      <caption>{t ? t.startingPointCaption({ methodMid, name }) : <>A {methodMid} starting point, not specific to the {name}. Adjust by taste.</>}</caption>
       <tbody>
-        <tr><th scope="row">Coffee</th><td>{doseG} g</td></tr>
-        <tr><th scope="row">Water</th><td>{waterG} g</td></tr>
-        <tr><th scope="row">Ratio</th><td>{ratioLabel}</td></tr>
-        {m.tempF && <tr><th scope="row">Water temperature</th><td>{m.tempF.min}–{m.tempF.max}°F</td></tr>}
-        <tr><th scope="row">Time</th><td>{m.time}</td></tr>
+        <tr><th scope="row">{t?.startingPointTable.coffee ?? 'Coffee'}</th><td>{doseG} g</td></tr>
+        <tr><th scope="row">{t?.startingPointTable.water ?? 'Water'}</th><td>{waterG} g</td></tr>
+        <tr><th scope="row">{t?.startingPointTable.ratio ?? 'Ratio'}</th><td>{ratioLabel}</td></tr>
+        {m.tempF && <tr><th scope="row">{t?.startingPointTable.waterTemp ?? 'Water temperature'}</th><td>{m.tempF.min}–{m.tempF.max}°F</td></tr>}
+        <tr><th scope="row">{t?.startingPointTable.time ?? 'Time'}</th><td>{m.time}</td></tr>
       </tbody>
     </table>
   </div>
-  <p><a href={calcHref}>Open this in the ratio calculator →</a></p>
+  <p><a href={calcHref}>{t?.openCalculatorLinkText ?? 'Open this in the ratio calculator →'}</a></p>
 
-  <h2>Grind range</h2>
+  <h2>{t?.headings.gridRange ?? 'Grind range'}</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} ${m.band} range (scrolls sideways on small screens)`}>
     <table>
-      <caption>From our grinder dataset. Approximate, in microns (µm).</caption>
-      <thead><tr><th scope="col">{m.band.charAt(0).toUpperCase() + m.band.slice(1)} range</th><th scope="col">{methodName} target</th></tr></thead>
+      <caption>{t?.gridRangeTable.caption ?? 'From our grinder dataset. Approximate, in microns (µm).'}</caption>
+      <thead><tr><th scope="col">{t ? t.gridRangeTable.rangeColHeader(bandLabel) : `${m.band.charAt(0).toUpperCase() + m.band.slice(1)} range`}</th><th scope="col">{t ? t.gridRangeTable.targetColHeader(methodName) : `${methodName} target`}</th></tr></thead>
       <tbody>
         <tr>
-          <td>{range ? rangeText(range) : 'Not published'}</td>
+          <td>{range ? rangeText(range) : (t?.gridRangeTable.notPublished ?? 'Not published')}</td>
           <td>{rangeText(m.micron)}</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">Ranges are estimates for sorting grinders against brew methods, not lab measurements. {m.note}</p>
+  <p class="small muted">{t?.rangeNoteText ?? 'Ranges are estimates for sorting grinders against brew methods, not lab measurements.'} {localizedNote}</p>
 
   <Faq items={faq} />
 
   {siblings.length > 0 && (
     <>
-      <h2>The {name} for other brew methods</h2>
+      <h2>{t?.headings.otherMethods(name) ?? `The ${name} for other brew methods`}</h2>
       <ul class="combo-links">
-        {siblings.map((x) => <li><a href={x.href}>{name} for {x.label}</a></li>)}
+        {siblings.map((x) => <li><a href={x.href}>{t ? t.siblingLinkText(name, x.label) : <>{name} for {x.label}</>}</a></li>)}
       </ul>
     </>
   )}
   {others.length > 0 && (
     <>
-      <h2>Other grinders for {methodMid}</h2>
-      <p class="small muted">Every other grinder in our dataset whose range reaches {methodMid}, cheapest first.</p>
+      <h2>{t?.headings.otherGrinders(methodMid) ?? `Other grinders for ${methodMid}`}</h2>
+      <p class="small muted">{t?.othersIntro(methodMid) ?? <>Every other grinder in our dataset whose range reaches {methodMid}, cheapest first.</>}</p>
       <ul class="combo-links combo-links--cols">
         {others.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
       </ul>
     </>
   )}
 
-  <p><a href={grinderHref(g.id)}>← Full {name} page (all three ranges, burrs, adjustment, price)</a></p>
-  <p><a href="/grind-size-chart/">See every brew method on the grind size chart →</a></p>
+  <p><a href={grinderHref(g.id)}>{t?.backToFullPageLinkText(name) ?? `← Full ${name} page (all three ranges, burrs, adjustment, price)`}</a></p>
+  <p><a href="/grind-size-chart/">{t?.seeChartLinkText ?? 'See every brew method on the grind size chart →'}</a></p>
 </Article>
 
 <style>
