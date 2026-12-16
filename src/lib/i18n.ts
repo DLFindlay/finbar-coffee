@@ -260,6 +260,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kaffeeausruestung-begriffe/',
     fr: '/fr/termes-du-materiel-a-cafe/',
   },
+  '/guides/whole-bean-to-ground-coffee-ratio/': {
+    es: '/es/ratio-de-cafe-en-grano-a-molido/',
+    de: '/de/kaffeebohnen-zu-mahlgut-verhaeltnis/',
+    fr: '/fr/ratio-grains-entiers-vers-cafe-moulu/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

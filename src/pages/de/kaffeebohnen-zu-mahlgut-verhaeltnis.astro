@@ -1,0 +1,148 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/whole-bean-to-ground-coffee-ratio/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 43). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked pages are already translated, so every link is routed
+ * through `translationsFor`. Method names come from `BREW_METHOD_I18N`, same pattern as the
+ * translated coffee-ratio-calculator page.
+ */
+const title = 'Verhältnis von Kaffeebohnen zu Mahlgut: wie viel pro Tasse mahlen';
+const description =
+  'Ganze Bohnen vor dem Mahlen wiegen, nicht gemahlenen Kaffee danach: Mahlen ändert das Volumen, aber nicht das Gewicht. Dosierungen nach Zubereitungsart, von 18 g für Espresso bis etwa 60 g pro Liter für Filterkaffee.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, Heritage Cupping Standards',
+    url: 'https://www.sca.coffee/heritage-coffee-standards',
+  },
+};
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.de[id]?.name ?? fallback;
+const rows = BREW_METHODS.map((m) => ({ name: methodName(m.id, m.name), doseG: doseForOneServingG(m), ratio: m.ratio }));
+
+const staticHref = translationsFor('/guides/static-in-grounds/').de ?? '/guides/static-in-grounds/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+const beanWeightHref = translationsFor('/bean-weight-to-volume-calculator/').de ?? '/bean-weight-to-volume-calculator/';
+
+const faq = [
+  {
+    q: 'Sollte ich Kaffee als ganze Bohnen oder nach dem Mahlen wiegen?',
+    a: 'Die ganzen Bohnen vor dem Mahlen wiegen. Das Gewicht ändert sich beim Mahlen nicht (es wird nichts hinzugefügt oder entfernt), sodass zuerst wiegen und nach Bedarf mahlen dieselbe Dosis ergibt wie nachträgliches Wiegen, ohne die Unordnung, feines Mahlgut zu wiegen.',
+  },
+  {
+    q: 'Ändert der Mahlgrad, wie viel ein Löffel Kaffee wiegt?',
+    a: 'Ja. Volumenmaße wie Löffel und Esslöffel sind aus diesem Grund unzuverlässig. Ein gröberer Mahlgrad packt mehr Luft zwischen die Partikel als ein feiner, sodass derselbe Löffel bei grobem Mahlgrad weniger Kaffee enthält als bei feinem, selbst von denselben Bohnen.',
+  },
+  {
+    q: 'Was ist ein Standard-Verhältnis von Kaffee zu Wasser?',
+    a: 'Das hängt von der Zubereitungsart ab (siehe Tabelle unten), aber als Referenz: Der Cupping-Standard der Specialty Coffee Association verwendet 8,25 g ganze Kaffeebohnen pro 150 ml Wasser, was etwa 55 g pro Liter entspricht.',
+  },
+  {
+    q: 'Wie viel Kaffee brauche ich pro Dosis, je nach Methode?',
+    a: 'Von etwa 18 g für einen einzelnen Espresso-Shot bis zu rund 60 g pro Liter Wasser für Filterkaffee. Die Tabelle auf dieser Seite gibt eine typische Dosis pro Portion für jede von uns behandelte Methode an.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="anya"
+  eyebrow="Anleitung"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Verhältnis von Kaffeebohnen zu Mahlgut', path: '/de/kaffeebohnen-zu-mahlgut-verhaeltnis/' }]}
+>
+  <ArticleHero src={heroImage} alt="Ganze Kaffeebohnen werden auf einer digitalen Küchenwaage gewogen" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> ganze Bohnen auf einer Waage wiegen, bevor gemahlen wird, in
+      Gramm. Mahlen ändert das Volumen einer Bohne (sie nimmt mehr Platz ein, sobald sie in Stücken
+      vorliegt), aber nicht ihr Gewicht, also gibt es keine Umrechnung zwischen „Gewicht als ganze
+      Bohne“ und „gemahlenem Gewicht“: Es ist dieselbe Zahl. Die einzige wirkliche Frage ist, wie
+      viel Kaffee pro Tasse abgewogen wird, was von der Zubereitungsart abhängt.
+    </p>
+  </div>
+
+  <h2>Warum Gewicht und nicht Volumen</h2>
+  <p>
+    Ein Esslöffel grob gemahlener Kaffee und ein Esslöffel fein gemahlener Kaffee aus derselben Tüte
+    wiegen nicht gleich viel: Der feine Mahlgrad packt mehr Partikel, und weniger Luft, in denselben
+    Löffel. Das gilt gleichermaßen für einen Esslöffel, einen Schöpfer oder eine ganze Tüte: Volumen
+    ist ein bewegliches Ziel, weil der Mahlgrad verändert, wie dicht sich der Kaffee packt, während
+    sich das Gewicht überhaupt nicht ändert. Das ist auch der Grund, warum vorgedruckte
+    „Löffel“-Maße auf Kaffeetüten immer nur eine grobe Richtschnur sind: Sie setzen einen bestimmten
+    Mahlgrad voraus, den die eigene Mühle möglicherweise nicht trifft.
+  </p>
+  <p>
+    Die ganzen Bohnen vor dem Mahlen zu wiegen umgeht all das. Bohnen auf die Waage, nullen, auf das
+    Ziel mahlen, und die Dosis steht bereits fest, ohne danach klebriges, statisch aufgeladenes
+    Mahlgut wiegen zu müssen. Zur Physik, warum Mahlgut an der Mühle haften bleibt und wie man das
+    verhindert, siehe <a href={staticHref}>Statik im Kaffeemehl</a>.
+  </p>
+
+  <h2>Dosierungen nach Zubereitungsart</h2>
+  <p>
+    Das sind dieselben Werte pro Portion, die hinter unserem <a href={coffeeRatioHref}>Kaffee-Wasser-Verhältnis-Rechner</a>
+    stehen, hier als schnelle Referenz aufgeführt.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Kaffeedosis nach Zubereitungsart (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <thead><tr><th scope="col">Methode</th><th scope="col">Typische Dosis pro Portion</th><th scope="col">Verhältnisbereich (Wasser : Kaffee)</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{Math.round(r.doseG * 10) / 10} g</td>
+            <td>1 : {r.ratio.min}–{r.ratio.max} (typischerweise 1 : {r.ratio.default})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Für eine vollständige Aufschlüsselung mit Wassertemperatur und Brühzeit siehe den
+    <a href={coffeeRatioHref}>Kaffee-Wasser-Verhältnis-Rechner</a> und die <a href={grindChartHref}>Mahlgrad-Tabelle</a>.
+  </p>
+
+  <h2>Ein veröffentlichter Referenzwert</h2>
+  <p>
+    Wo ein veröffentlichter Standard existiert, lohnt es sich, ihn zu kennen: Die <a href={S.sca.url}>Heritage
+    Cupping Standards der Specialty Coffee Association</a> legen Cupping-Kaffee auf 8,25 g ganze
+    Kaffeebohnen (± 0,25 g) pro 150 ml Wasser fest, etwa 55 g pro Liter oder ungefähr 1,63 g pro
+    Flüssigunze. Cupping ist eine standardisierte Verkostungsmethode, keine Brühempfehlung für eine
+    Tasse zu Hause, aber ein nützlicher, unabhängig veröffentlichter Ankerpunkt, um das eigene
+    Verhältnis zu überprüfen.
+  </p>
+
+  <h2>Wer noch keine Waage hat</h2>
+  <p>
+    Eine Küchen- oder Kaffeewaage mit einer Genauigkeit von 0,1 g beseitigt die größte Quelle von
+    Unstimmigkeiten zwischen Tassen. Bis eine vorhanden ist, gilt als grobe Faustregel etwa 6,5 g
+    gemahlener Kaffee pro gestrichenem Esslöffel, aber diese Zahl schwankt mit Mahlgrad und
+    Bohnendichte genau wie oben beschrieben, also als Ausgangspunkt behandeln, nicht als Ersatz
+    fürs Wiegen. Unser <a href={beanWeightHref}>Kaffee-Gewicht-zu-Volumen-Rechner</a> schlüsselt
+    das nach Röstgrad weiter auf.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.sca, note: 'das Cupping-Verhältnis von 8,25 g pro 150 ml, auf Englisch' },
+    ]}
+  />
+</Article>

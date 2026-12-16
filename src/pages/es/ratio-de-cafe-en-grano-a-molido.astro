@@ -1,0 +1,149 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/whole-bean-to-ground-coffee-ratio/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 43). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked pages (`static-in-grounds`, `coffee-ratio-calculator`,
+ * `grind-size-chart`, `bean-weight-to-volume-calculator`) are already translated, so every link is
+ * routed through `translationsFor`. Method names come from `BREW_METHOD_I18N`, same pattern as the
+ * translated coffee-ratio-calculator page.
+ */
+const title = 'Ratio de café en grano a molido: cuánto moler por taza';
+const description =
+  'Pesa el grano entero antes de moler, no el café molido después: moler cambia el volumen pero no el peso. Dosis por método de preparación, desde 18 g para espresso hasta unos 60 g por litro para filtro.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, Heritage Cupping Standards',
+    url: 'https://www.sca.coffee/heritage-coffee-standards',
+  },
+};
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.es[id]?.name ?? fallback;
+const rows = BREW_METHODS.map((m) => ({ name: methodName(m.id, m.name), doseG: doseForOneServingG(m), ratio: m.ratio }));
+
+const staticHref = translationsFor('/guides/static-in-grounds/').es ?? '/guides/static-in-grounds/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+const beanWeightHref = translationsFor('/bean-weight-to-volume-calculator/').es ?? '/bean-weight-to-volume-calculator/';
+
+const faq = [
+  {
+    q: '¿Debo pesar el café en grano entero o después de molerlo?',
+    a: 'Pesa el grano entero antes de moler. El peso no cambia al moler (no se añade ni se quita nada), así que pesar primero y moler a medida da la misma dosis que pesar después, sin el lío de pesar café molido fino.',
+  },
+  {
+    q: '¿La molienda cambia cuánto pesa una cucharada de café?',
+    a: 'Sí. Las medidas de volumen, como cucharadas o cucharaditas, no son fiables por esta razón. Una molienda más gruesa deja más aire entre partículas que una fina, así que la misma cucharada contiene menos café en peso cuando está molido grueso que cuando está molido fino, aunque sea del mismo grano.',
+  },
+  {
+    q: '¿Cuál es un ratio estándar de café y agua?',
+    a: 'Depende del método de preparación (ver la tabla abajo), pero como referencia, el estándar de cata de la Specialty Coffee Association usa 8,25 g de café en grano entero por 150 ml de agua, lo que equivale a unos 55 g por litro.',
+  },
+  {
+    q: '¿Cuánto café necesito por dosis, según el método?',
+    a: 'Desde unos 18 g para un shot de espresso individual hasta unos 60 g por litro de agua para filtro. La tabla de esta página da una dosis típica por ración para cada método que cubrimos.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="anya"
+  eyebrow="Guía"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Ratio de café en grano a molido', path: '/es/ratio-de-cafe-en-grano-a-molido/' }]}
+>
+  <ArticleHero src={heroImage} alt="Granos de café enteros pesándose en una báscula digital de cocina" />
+  <div class="summary">
+    <p>
+      <strong>Resumen:</strong> pesa el grano entero en una báscula antes de moler, en gramos. Moler
+      cambia el volumen de un grano (ocupa más espacio una vez hecho pedazos) pero no su peso, así
+      que no hay conversión que hacer entre «peso en grano» y «peso molido»: son el mismo número. La
+      única pregunta real es cuánto café pesar por taza, lo que depende del método de preparación.
+    </p>
+  </div>
+
+  <h2>Por qué peso y no volumen</h2>
+  <p>
+    Una cucharada de café molido grueso y una cucharada de café molido fino de la misma bolsa no
+    pesan lo mismo: el molido fino concentra más partículas, y menos aire, en la misma cucharada.
+    Eso es cierto tanto si se compara una cucharada, un cazo o una bolsa entera: el volumen es un
+    blanco móvil porque el tamaño de molienda cambia cuánto se compacta el café, mientras que el
+    peso no se mueve en absoluto. Por eso las medidas de «cucharada» preimpresas en las bolsas de
+    café son siempre solo una guía aproximada: asumen un tamaño de molienda concreto que tu propio
+    molinillo puede no igualar.
+  </p>
+  <p>
+    Pesar el grano entero antes de moler evita todo esto. Pon los granos en la báscula, ponla a
+    cero, muele hasta tu objetivo, y ya sabes la dosis, sin necesidad de pesar después café molido
+    pegajoso y propenso a la estática. Para la física de por qué el molido se pega al molinillo y
+    cómo evitarlo, consulta <a href={staticHref}>estática en el café molido</a>.
+  </p>
+
+  <h2>Dosis por método de preparación</h2>
+  <p>
+    Son las mismas cifras por ración que hay detrás de nuestra <a href={coffeeRatioHref}>calculadora
+    de ratio de café</a>, presentadas aquí como referencia rápida.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Dosis de café por método de preparación (desplazamiento lateral en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col">Método</th><th scope="col">Dosis típica por ración</th><th scope="col">Rango de ratio (agua : café)</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{Math.round(r.doseG * 10) / 10} g</td>
+            <td>1 : {r.ratio.min}–{r.ratio.max} (normalmente 1 : {r.ratio.default})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Para un desglose completo con temperatura del agua y tiempo de preparación, consulta la
+    <a href={coffeeRatioHref}>calculadora de ratio de café</a> y la <a href={grindChartHref}>tabla
+    de tamaño de molienda</a>.
+  </p>
+
+  <h2>Un punto de referencia publicado</h2>
+  <p>
+    Donde existe un estándar publicado, vale la pena conocerlo: los <a href={S.sca.url}>Heritage
+    Cupping Standards de la Specialty Coffee Association</a> fijan el café de cata en 8,25 g de café
+    en grano entero (± 0,25 g) por 150 ml de agua, unos 55 g por litro, o aproximadamente 1,63 g por
+    onza líquida. La cata es un método de degustación estandarizado, no una recomendación de
+    preparación para una taza en casa, pero es un punto de referencia útil y publicado de forma
+    independiente si quieres contrastar tu propio ratio.
+  </p>
+
+  <h2>Si todavía no tienes báscula</h2>
+  <p>
+    Una báscula de cocina o de café con precisión de 0,1 g elimina la mayor fuente de
+    inconsistencia entre tazas. Hasta que tengas una, una regla aproximada es unos 6,5 g de café
+    molido por cucharada rasa, pero esa cifra varía con el tamaño de molienda y la densidad del
+    grano exactamente como se describe arriba, así que trátala como punto de partida, no como
+    sustituto de pesar. Nuestra <a href={beanWeightHref}>calculadora de peso a volumen de café</a>
+    lo desglosa más a fondo según el nivel de tueste.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.sca, note: 'el ratio de cata de 8,25 g por 150 ml, en inglés' },
+    ]}
+  />
+</Article>

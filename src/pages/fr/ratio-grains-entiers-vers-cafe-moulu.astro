@@ -1,0 +1,151 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/whole-bean-to-ground-coffee-ratio-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { BREW_METHODS, doseForOneServingG } from '../../lib/brew-methods';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/whole-bean-to-ground-coffee-ratio/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 43). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked pages are already translated, so every link is routed
+ * through `translationsFor`. Method names come from `BREW_METHOD_I18N`, same pattern as the
+ * translated coffee-ratio-calculator page.
+ */
+const title = 'Ratio grains entiers vers café moulu : combien moudre par tasse';
+const description =
+  'Pesez les grains entiers avant de moudre, pas le café moulu après : moudre change le volume mais pas le poids. Doses par méthode de préparation, de 18 g pour l’espresso à environ 60 g par litre pour le filtre.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, Heritage Cupping Standards',
+    url: 'https://www.sca.coffee/heritage-coffee-standards',
+  },
+};
+
+const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.fr[id]?.name ?? fallback;
+const rows = BREW_METHODS.map((m) => ({ name: methodName(m.id, m.name), doseG: doseForOneServingG(m), ratio: m.ratio }));
+
+const staticHref = translationsFor('/guides/static-in-grounds/').fr ?? '/guides/static-in-grounds/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+const beanWeightHref = translationsFor('/bean-weight-to-volume-calculator/').fr ?? '/bean-weight-to-volume-calculator/';
+
+const faq = [
+  {
+    q: 'Dois-je peser le café en grains entiers ou après mouture ?',
+    a: 'Pesez les grains entiers avant de moudre. Le poids ne change pas à la mouture (rien n’est ajouté ni retiré), donc peser d’abord et moudre à la demande donne la même dose que peser après, sans le désordre de peser du café moulu fin.',
+  },
+  {
+    q: 'La taille de mouture change-t-elle le poids d’une cuillère de café ?',
+    a: 'Oui. Les mesures de volume comme les cuillères sont peu fiables pour cette raison. Une mouture plus grossière emprisonne plus d’air entre les particules qu’une mouture fine, donc la même cuillère contient moins de café en poids lorsqu’elle est moulue grossièrement que finement, même à partir des mêmes grains.',
+  },
+  {
+    q: 'Quel est un ratio standard de café et d’eau ?',
+    a: 'Cela dépend de la méthode de préparation (voir le tableau ci-dessous), mais à titre de référence, la norme de dégustation de la Specialty Coffee Association utilise 8,25 g de café en grains entiers pour 150 ml d’eau, soit environ 55 g par litre.',
+  },
+  {
+    q: 'De combien de café ai-je besoin par dose, selon la méthode ?',
+    a: 'D’environ 18 g pour un shot d’espresso simple à environ 60 g par litre d’eau pour le filtre. Le tableau de cette page donne une dose type par portion pour chaque méthode que nous couvrons.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="anya"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Ratio grains entiers vers café moulu', path: '/fr/ratio-grains-entiers-vers-cafe-moulu/' }]}
+>
+  <ArticleHero src={heroImage} alt="Des grains de café entiers pesés sur une balance de cuisine numérique" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> pesez les grains entiers sur une balance avant de moudre, en
+      grammes. Moudre change le volume d’un grain (il occupe plus d’espace une fois en
+      morceaux) mais pas son poids, il n’y a donc aucune conversion à faire entre « poids en
+      grain entier » et « poids moulu » : c’est le même chiffre. La seule vraie question est
+      combien de café peser par tasse, ce qui dépend de la méthode de préparation.
+    </p>
+  </div>
+
+  <h2>Pourquoi le poids et pas le volume</h2>
+  <p>
+    Une cuillère à soupe de café moulu grossièrement et une cuillère à soupe de café moulu finement
+    du même sachet ne pèsent pas la même chose : la mouture fine concentre plus de particules, et
+    moins d’air, dans la même cuillère. C’est vrai qu’il s’agisse d’une
+    cuillère, d’une dose ou d’un sachet entier : le volume est une cible mouvante parce que
+    la taille de mouture change la densité de tassement du café, alors que le poids ne bouge pas du
+    tout. C’est aussi pourquoi les mesures « cuillère » préimprimées sur les sachets de café ne
+    sont jamais qu’un guide approximatif : elles supposent une taille de mouture précise que
+    votre propre moulin peut ne pas égaler.
+  </p>
+  <p>
+    Peser les grains entiers avant de moudre évite tout cela. Posez les grains sur la balance,
+    tarez, moulez jusqu’à votre objectif, et vous connaissez déjà la dose, sans avoir besoin de
+    peser ensuite une mouture collante et sujette à l’électricité statique. Pour la physique de
+    pourquoi la mouture colle au moulin et comment l’éviter, voir
+    <a href={staticHref}>électricité statique dans la mouture</a>.
+  </p>
+
+  <h2>Doses par méthode de préparation</h2>
+  <p>
+    Ce sont les mêmes chiffres par portion que ceux derrière notre <a href={coffeeRatioHref}>calculateur
+    de ratio café</a>, présentés ici comme référence rapide.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Dose de café par méthode de préparation (défilement latéral sur petits écrans)">
+    <table>
+      <thead><tr><th scope="col">Méthode</th><th scope="col">Dose type par portion</th><th scope="col">Plage de ratio (eau : café)</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{Math.round(r.doseG * 10) / 10} g</td>
+            <td>1 : {r.ratio.min}–{r.ratio.max} (généralement 1 : {r.ratio.default})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Pour une décomposition complète incluant température de l’eau et temps d’infusion, voir
+    le <a href={coffeeRatioHref}>calculateur de ratio café</a> et le <a href={grindChartHref}>tableau
+    de taille de mouture</a>.
+  </p>
+
+  <h2>Un point de référence publié</h2>
+  <p>
+    Lorsqu’une norme publiée existe, elle vaut la peine d’être connue : les <a href={S.sca.url}>Heritage
+    Cupping Standards de la Specialty Coffee Association</a> fixent le café de dégustation à 8,25 g
+    de café en grains entiers (± 0,25 g) pour 150 ml d’eau, soit environ 55 g par litre, ou
+    environ 1,63 g par once liquide. La dégustation (cupping) est une méthode de dégustation
+    normalisée plutôt qu’une recommandation de préparation pour une tasse à la maison, mais
+    c’est un point de référence utile et publié indépendamment pour vérifier votre propre ratio.
+  </p>
+
+  <h2>Si vous n’avez pas encore de balance</h2>
+  <p>
+    Une balance de cuisine ou à café précise à 0,1 g près élimine la plus grande source
+    d’incohérence entre les tasses. En attendant d’en avoir une, une règle approximative
+    est d’environ 6,5 g de café moulu par cuillère à soupe rase, mais ce chiffre varie avec la
+    taille de mouture et la densité du grain exactement comme décrit ci-dessus, donc à traiter
+    comme un point de départ, pas un substitut à la pesée. Notre <a href={beanWeightHref}>calculateur
+    de poids vers volume café</a> détaille cela davantage selon le niveau de torréfaction.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.sca, note: 'le ratio de dégustation de 8,25 g pour 150 ml, en anglais' },
+    ]}
+  />
+</Article>
