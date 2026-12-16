@@ -2296,3 +2296,483 @@ export const GRINDER_FILTER_STRINGS: Record<Locale, GrinderFilterStrings> = {
     compareBtn: 'Comparer',
   },
 };
+
+/**
+ * src/pages/grinders/[id].astro locale support (/grinders/ Phase 2, slice 2). Covers the page's
+ * templated prose: the CATEGORY/ADJUST descriptive phrases, the summary sentence, the four FAQ
+ * pairs, best_for tag words, headings, table captions/labels, and the body paragraphs. Link text
+ * is kept separate from its surrounding sentence fragments so the .astro template can still emit
+ * real <a> elements (the dictionary never embeds markup). `listAnd` is the conjunction a locale's
+ * list() helper joins the last two items with ("X, Y and Z" / "X, Y y Z" / "X, Y und Z" / "X, Y et
+ * Z"). Same optional-locale-prop pattern as every other component: unset renders English, unchanged.
+ */
+export interface GrinderPageStrings {
+  categoryPhrase: Record<'hand' | 'single-dose' | 'hopper-electric', string>;
+  /** Short head used mid-sentence (summary, similar-grinders list) -- the part before the first
+   * comma/colon in adjustmentPhrase, kept separate so it doesn't have to be re-split per locale. */
+  adjustmentShort: Record<'stepless' | 'stepped-clicks' | 'numbered-dial' | 'hybrid', string>;
+  /** Full descriptive phrase, as used in the burrs-and-adjustment paragraph and the FAQ. */
+  adjustmentPhrase: Record<'stepless' | 'stepped-clicks' | 'numbered-dial' | 'hybrid', string>;
+  bestForTag: Record<string, string>;
+  listAnd: string;
+  shortVersionLabel: string;
+  diagramNote: string;
+  headings: {
+    gridRanges: string;
+    whichMethods: string;
+    burrsAdjustment: string;
+    specScores: string;
+    price: string;
+    similarGrinders: string;
+  };
+  rangesTable: { caption: string; range: string; finest: string; coarsest: string; notListed: string };
+  gridRangesAria: (name: string) => string;
+  specScoresAria: (name: string) => string;
+  summary: (p: {
+    name: string;
+    category: string;
+    burrSizeMm: number;
+    burrType: string;
+    adjustmentShort: string;
+    price: string;
+    dateChecked: string;
+    reachedCount: number;
+    totalMethods: number;
+    reachedList: string;
+  }) => string;
+  rangesParagraphMissing: (p: { missingList: string; name: string; plural: boolean }) => string;
+  rangesParagraphAllThree: (name: string) => string;
+  rangesLimitsText: string;
+  howWeBuildThemLinkText: string;
+  reachedText: (list: string) => string;
+  notReachedText: (list: string) => string;
+  methodPagesIntro: string;
+  methodPagesLinkText: (name: string, method: string) => string;
+  bestForIntro: (tags: string) => string;
+  chartConverterBefore: string;
+  chartConverterLinkText: string;
+  burrsAdjustmentBefore: (p: { name: string; burrSizeMm: number; burrType: string }) => string;
+  conicalVsFlatLinkText: string;
+  burrsAdjustmentAfter: (adjustmentPhrase: string) => string;
+  stepNoteIntro: string;
+  specScoresIntro: (name: string) => string;
+  howWeComputeLinkText: string;
+  criteriaColHeader: string;
+  scoreColHeader: string;
+  overallLabel: string;
+  pricePrefix: (p: { price: string; dateChecked: string }) => string;
+  priceUkPrefix: string;
+  priceEuPrefix: string;
+  priceSuffix: (name: string) => string;
+  howWeTestLinkText: string;
+  similarGrindersIntro: (categoryPhrase: string | null) => string;
+  altItemSeparator: string;
+  closingBefore: string;
+  compareLinkText: string;
+  closingMiddle: string;
+  quizLinkText: string;
+  faq: {
+    espressoQ: (name: string) => string;
+    espressoYes: (p: { name: string; range: string; targetMin: number; targetMax: number }) => string;
+    espressoNo: (name: string) => string;
+    burrsQ: (name: string) => string;
+    burrsA: (p: { burrSizeMm: number; burrType: string }) => string;
+    steppedQ: (name: string) => string;
+    steppedA: (adjustmentPhrase: string) => string;
+    steppedNote: (note: string) => string;
+    costQ: (name: string) => string;
+    costA: (p: { price: string; dateChecked: string }) => string;
+    costUk: (ukPrice: string) => string;
+    costTail: string;
+  };
+}
+
+export const GRINDER_PAGE_STRINGS: Record<Locale, GrinderPageStrings> = {
+  es: {
+    categoryPhrase: {
+      hand: 'molinillo manual',
+      'single-dose': 'molinillo eléctrico de dosis única',
+      'hopper-electric': 'molinillo eléctrico con tolva',
+    },
+    adjustmentShort: {
+      stepless: 'ajuste sin escalones',
+      'stepped-clicks': 'ajuste con clics fijos',
+      'numbered-dial': 'un dial numerado',
+      hybrid: 'ajuste híbrido',
+    },
+    adjustmentPhrase: {
+      stepless: 'ajuste sin escalones, sin clics fijos entre posiciones',
+      'stepped-clicks': 'ajuste por clics, moviéndose entre posiciones fijas',
+      'numbered-dial': 'un dial numerado',
+      hybrid: 'ajuste híbrido: posiciones fijas con un ajuste más fino sin escalones dentro de cada una',
+    },
+    bestForTag: {
+      aeropress: 'AeroPress',
+      'all-purpose': 'todo uso',
+      'batch-brew': 'lote grande',
+      beginner: 'principiantes',
+      budget: 'económico',
+      'budget-enthusiast': 'aficionado con presupuesto ajustado',
+      'budget-flat-burr': 'muelas planas económicas',
+      cafe: 'cafetería',
+      clarity: 'claridad en taza',
+      drip: 'goteo',
+      'dual-burr': 'doble muela',
+      electric: 'eléctrico',
+      enthusiast: 'aficionados',
+      espresso: 'espresso',
+      'fast-workflow': 'flujo de trabajo rápido',
+      filter: 'filtro',
+      'flat-burr-enthusiast': 'aficionado a muelas planas',
+      'french-press': 'prensa francesa',
+      'grind-by-weight': 'molienda por peso',
+      'hand-grinder': 'molinillo manual',
+      'home-barista': 'barista doméstico',
+      'home-cafe': 'cafetería en casa',
+      'milk-drinks': 'bebidas con leche',
+      moddable: 'modificable',
+      modular: 'modular',
+      'moka-pot': 'cafetera moka',
+      'pour-over': 'pour-over',
+      precision: 'precisión',
+      premium: 'gama alta',
+      'single-dose': 'dosis única',
+      travel: 'viajes',
+      'turkish-to-cold-brew': 'desde café turco hasta cold brew',
+      'variable-rpm': 'RPM variables',
+    },
+    listAnd: 'y',
+    shortVersionLabel: 'Versión corta:',
+    diagramNote:
+      'Las barras de arriba son los rangos de este molinillo en nuestro conjunto de datos. Debajo está el objetivo de la tabla de tamaños de molienda para cada método de preparación: relleno donde uno de los rangos de este molinillo lo cubre, en contorno donde ninguno lo hace.',
+    headings: {
+      gridRanges: 'Rangos de molienda',
+      whichMethods: 'Para qué métodos de preparación sirve',
+      burrsAdjustment: 'Muelas y ajuste',
+      specScores: 'Puntuaciones de ficha técnica',
+      price: 'Precio',
+      similarGrinders: 'Molinillos similares en nuestro conjunto de datos',
+    },
+    rangesTable: {
+      caption: 'De nuestro conjunto de datos de molinillos. Aproximado, en micras (µm).',
+      range: 'Rango',
+      finest: 'Más fino',
+      coarsest: 'Más grueso',
+      notListed: 'No listado',
+    },
+    gridRangesAria: (name) => `Rangos de molienda de ${name} (se desplaza lateralmente en pantallas pequeñas)`,
+    specScoresAria: (name) => `Puntuaciones de ficha técnica de ${name} (se desplaza lateralmente en pantallas pequeñas)`,
+    summary: (p) =>
+      `El ${p.name} es un ${p.category} con muelas de ${p.burrSizeMm} mm ${p.burrType} y ${p.adjustmentShort}. Nuestro conjunto de datos lo lista a ${p.price} (precio comprobado el ${p.dateChecked}). Sus rangos de molienda alcanzan ${p.reachedCount} de los ${p.totalMethods} objetivos por método de preparación de nuestra tabla de tamaños de molienda${p.reachedCount ? `: ${p.reachedList}` : ''}.`,
+    rangesParagraphMissing: (p) =>
+      `No listamos rango de ${p.missingList} para el ${p.name}, así que no lo consideramos apto para ${p.plural ? 'esos tipos' : 'ese tipo'} de preparación. `,
+    rangesParagraphAllThree: (name) => `Listamos los tres rangos para el ${name}. `,
+    rangesLimitsText:
+      'Estos rangos son estimaciones razonadas a partir de las especificaciones publicadas del molinillo, su mecanismo de ajuste y ajustes ampliamente reportados, no lecturas de un instrumento. Una diferencia de 50 µm entre dos molinillos no significa que uno muela 50 µm más fino;',
+    howWeBuildThemLinkText: 'cómo las construimos',
+    reachedText: (list) => `Sus rangos cubren los objetivos de ${list}.`,
+    notReachedText: (list) => `No alcanzan los objetivos de ${list}.`,
+    methodPagesIntro: 'Dosis inicial, ratio y el rango de molienda a buscar, una página por método:',
+    methodPagesLinkText: (name, method) => `${name} para ${method}`,
+    bestForIntro: (tags) => `Nuestro conjunto de datos lo etiqueta como: ${tags}.`,
+    chartConverterBefore: 'Para encontrar el ajuste equivalente en otro molinillo, usa el conversor de la',
+    chartConverterLinkText: 'tabla de tamaños de molienda',
+    burrsAdjustmentBefore: (p) => `El ${p.name} usa muelas de ${p.burrSizeMm} mm ${p.burrType} (nuestra guía sobre`,
+    conicalVsFlatLinkText: 'muelas cónicas frente a planas',
+    burrsAdjustmentAfter: (adjustmentPhrase) => `cubre lo que cambia la forma) y tiene ${adjustmentPhrase}.`,
+    stepNoteIntro: 'Las notas de nuestro conjunto de datos sobre cómo ajusta:',
+    specScoresIntro: (name) =>
+      `Una puntuación de 0 a 5 en tres campos del conjunto de datos, no una reseña: no hemos probado el ${name} de forma práctica, así que esto no es una valoración de sabor ni de calidad de construcción.`,
+    howWeComputeLinkText: 'Cómo las calculamos',
+    criteriaColHeader: 'Criterio',
+    scoreColHeader: 'Puntuación',
+    overallLabel: 'General',
+    pricePrefix: (p) => `${p.price}, comprobado el ${p.dateChecked}`,
+    priceUkPrefix: '. Precio en el Reino Unido que encontramos: ',
+    priceEuPrefix: '. Precio en la UE: ',
+    priceSuffix: (name) =>
+      `. No hemos publicado una reseña práctica del ${name}; todo en esta página viene de nuestro conjunto de datos, que`,
+    howWeTestLinkText: 'cómo probamos',
+    similarGrindersIntro: (categoryPhrase) =>
+      categoryPhrase ? `Los más cercanos en precio entre otros ${categoryPhrase}:` : 'Los más cercanos en precio:',
+    altItemSeparator: ', ',
+    closingBefore: 'Compáralos todos lado a lado en el',
+    compareLinkText: 'comparador de molinillos',
+    closingMiddle: ', o responde cuatro preguntas en el',
+    quizLinkText: 'cuestionario de molinillos',
+    faq: {
+      espressoQ: (name) => `¿Puede el ${name} moler para espresso?`,
+      espressoYes: (p) =>
+        `Nuestro conjunto de datos da al ${p.name} un rango de espresso de ${p.range}, que se solapa con el objetivo de espresso de la tabla de tamaños de molienda de ${p.targetMin}–${p.targetMax} µm. Los rangos son estimaciones para clasificar, no mediciones de laboratorio.`,
+      espressoNo: (name) =>
+        `Nuestro conjunto de datos no da al ${name} un rango de espresso, lo que significa que no lo listamos como apto para espresso.`,
+      burrsQ: (name) => `¿Qué muelas tiene el ${name}?`,
+      burrsA: (p) => `Muelas de ${p.burrSizeMm} mm ${p.burrType}, según nuestro conjunto de datos.`,
+      steppedQ: (name) => `¿El ${name} es con clics o sin escalones?`,
+      steppedA: (adjustmentPhrase) => `Nuestro conjunto de datos lo lista con ${adjustmentPhrase}.`,
+      steppedNote: (note) => ` Nuestras notas sobre él: ${note}`,
+      costQ: (name) => `¿Cuánto cuesta el ${name}?`,
+      costA: (p) => `${p.price} la última vez que lo comprobamos, el ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` En el Reino Unido lo encontramos a ${ukPrice}.`,
+      costTail: ' Los precios cambian; la página del vendedor es la actual.',
+    },
+  },
+  de: {
+    categoryPhrase: {
+      hand: 'Handmühle',
+      'single-dose': 'elektrische Single-Dose-Mühle',
+      'hopper-electric': 'elektrische Mühle mit Bohnenbehälter',
+    },
+    adjustmentShort: {
+      stepless: 'stufenloser Einstellung',
+      'stepped-clicks': 'gestufter Einstellung mit festen Klicks',
+      'numbered-dial': 'einem nummerierten Drehregler',
+      hybrid: 'hybrider Einstellung',
+    },
+    adjustmentPhrase: {
+      stepless: 'stufenloser Einstellung, ohne feste Klicks zwischen den Stufen',
+      'stepped-clicks': 'gestufter Einstellung, die sich zwischen festen Stufen bewegt',
+      'numbered-dial': 'einem nummerierten Drehregler',
+      hybrid: 'hybrider Einstellung: feste Stufen mit einer feineren stufenlosen Feineinstellung innerhalb jeder Stufe',
+    },
+    bestForTag: {
+      aeropress: 'AeroPress',
+      'all-purpose': 'Allzweck',
+      'batch-brew': 'Großansätze',
+      beginner: 'Einsteiger',
+      budget: 'günstig',
+      'budget-enthusiast': 'Enthusiasten mit kleinem Budget',
+      'budget-flat-burr': 'günstige Flachmahlwerke',
+      cafe: 'Café-Betrieb',
+      clarity: 'Klarheit in der Tasse',
+      drip: 'Tropfkaffee',
+      'dual-burr': 'Doppelmahlwerk',
+      electric: 'elektrisch',
+      enthusiast: 'Enthusiasten',
+      espresso: 'Espresso',
+      'fast-workflow': 'schneller Arbeitsablauf',
+      filter: 'Filterkaffee',
+      'flat-burr-enthusiast': 'Enthusiasten für Flachmahlwerke',
+      'french-press': 'French Press',
+      'grind-by-weight': 'Mahlen nach Gewicht',
+      'hand-grinder': 'Handmühle',
+      'home-barista': 'Barista zuhause',
+      'home-cafe': 'Café-Flair zuhause',
+      'milk-drinks': 'Milchgetränke',
+      moddable: 'modifizierbar',
+      modular: 'modular',
+      'moka-pot': 'Mokkakanne',
+      'pour-over': 'Pour-over',
+      precision: 'Präzision',
+      premium: 'Premium',
+      'single-dose': 'Einzelportion',
+      travel: 'Reisen',
+      'turkish-to-cold-brew': 'von türkischem Kaffee bis Cold Brew',
+      'variable-rpm': 'variable Drehzahl',
+    },
+    listAnd: 'und',
+    shortVersionLabel: 'Kurzfassung:',
+    diagramNote:
+      'Die Balken oben sind die Mahlbereiche dieser Mühle in unserem Datensatz. Darunter steht der Zielwert der Mahlgrad-Tabelle für jede Brühmethode: gefüllt, wo einer der Bereiche dieser Mühle ihn abdeckt, umrandet, wo keiner das tut.',
+    headings: {
+      gridRanges: 'Mahlbereiche',
+      whichMethods: 'Für welche Brühmethoden sie geeignet ist',
+      burrsAdjustment: 'Mahlwerk und Einstellung',
+      specScores: 'Spezifikations-Scores',
+      price: 'Preis',
+      similarGrinders: 'Ähnliche Mühlen in unserem Datensatz',
+    },
+    rangesTable: {
+      caption: 'Aus unserem Mühlen-Datensatz. Ungefähr, in Mikrometern (µm).',
+      range: 'Bereich',
+      finest: 'Feinste',
+      coarsest: 'Gröbste',
+      notListed: 'Nicht gelistet',
+    },
+    gridRangesAria: (name) => `Mahlbereiche von ${name} (lässt sich auf kleinen Bildschirmen seitlich scrollen)`,
+    specScoresAria: (name) => `Spezifikations-Scores von ${name} (lässt sich auf kleinen Bildschirmen seitlich scrollen)`,
+    summary: (p) =>
+      `Die ${p.name} ist eine ${p.category} mit ${p.burrSizeMm} mm ${p.burrType}-Mahlwerk und ${p.adjustmentShort}. Unser Datensatz listet sie mit ${p.price} (Preis geprüft am ${p.dateChecked}). Ihre Mahlbereiche erreichen ${p.reachedCount} von ${p.totalMethods} Brühmethoden-Zielwerten unserer Mahlgrad-Tabelle${p.reachedCount ? `: ${p.reachedList}` : ''}.`,
+    rangesParagraphMissing: (p) =>
+      `Wir listen für die ${p.name} keinen ${p.missingList}-Bereich, daher stufen wir sie nicht als geeignet für ${p.plural ? 'diese Brüharten' : 'diese Brühart'} ein. `,
+    rangesParagraphAllThree: (name) => `Wir listen alle drei Bereiche für die ${name}. `,
+    rangesLimitsText:
+      'Diese Bereiche sind begründete Schätzungen anhand der veröffentlichten Spezifikationen der Mühle, ihres Einstellmechanismus und vielfach berichteter Einstellungen, keine Messwerte eines Instruments. Ein Unterschied von 50 µm zwischen zwei Mühlen bedeutet nicht, dass eine 50 µm feiner mahlt;',
+    howWeBuildThemLinkText: 'wie wir sie erstellen',
+    reachedText: (list) => `Ihre Bereiche decken die Zielwerte für ${list} ab.`,
+    notReachedText: (list) => `Sie erreichen die Zielwerte für ${list} nicht.`,
+    methodPagesIntro: 'Startdosis, Verhältnis und der anzustrebende Mahlbereich, eine Seite pro Methode:',
+    methodPagesLinkText: (name, method) => `${name} für ${method}`,
+    bestForIntro: (tags) => `Unser Datensatz markiert sie als: ${tags}.`,
+    chartConverterBefore: 'Um die passende Einstellung an einer anderen Mühle zu finden, nutze den Umrechner der',
+    chartConverterLinkText: 'Mahlgrad-Tabelle',
+    burrsAdjustmentBefore: (p) => `Die ${p.name} verwendet ein ${p.burrSizeMm} mm ${p.burrType}-Mahlwerk (unser Ratgeber zu`,
+    conicalVsFlatLinkText: 'konischen vs. flachen Mahlwerken',
+    burrsAdjustmentAfter: (adjustmentPhrase) => `erklärt, was die Form ändert) und hat ${adjustmentPhrase}.`,
+    stepNoteIntro: 'Unsere Datensatz-Notizen dazu, wie sie eingestellt wird:',
+    specScoresIntro: (name) =>
+      `Ein Score von 0 bis 5 anhand dreier Datensatzfelder, keine Rezension: Wir haben die ${name} nicht im praktischen Test geprüft, daher ist dies keine Bewertung von Geschmack oder Verarbeitungsqualität.`,
+    howWeComputeLinkText: 'Wie wir sie berechnen',
+    criteriaColHeader: 'Kriterium',
+    scoreColHeader: 'Score',
+    overallLabel: 'Gesamt',
+    pricePrefix: (p) => `${p.price}, geprüft am ${p.dateChecked}`,
+    priceUkPrefix: '. UK-Preis, den wir gefunden haben: ',
+    priceEuPrefix: '. EU-Preis: ',
+    priceSuffix: (name) =>
+      `. Wir haben noch keinen praktischen Test der ${name} veröffentlicht; alles auf dieser Seite stammt aus unserem Datensatz, den`,
+    howWeTestLinkText: 'wie wir testen',
+    similarGrindersIntro: (categoryPhrase) =>
+      categoryPhrase ? `Preislich am nächsten unter anderen ${categoryPhrase}n:` : 'Preislich am nächsten:',
+    altItemSeparator: ', ',
+    closingBefore: 'Vergleiche alle nebeneinander im',
+    compareLinkText: 'Mühlenvergleich',
+    closingMiddle: ', oder beantworte vier Fragen im',
+    quizLinkText: 'Mühlen-Quiz',
+    faq: {
+      espressoQ: (name) => `Kann die ${name} für Espresso mahlen?`,
+      espressoYes: (p) =>
+        `Unser Datensatz gibt der ${p.name} einen Espresso-Bereich von ${p.range}, der sich mit dem Espresso-Zielwert der Mahlgrad-Tabelle von ${p.targetMin}–${p.targetMax} µm überschneidet. Die Bereiche sind Schätzungen zur Einordnung, keine Labormessungen.`,
+      espressoNo: (name) =>
+        `Unser Datensatz gibt der ${name} keinen Espresso-Bereich, das heißt, wir listen sie nicht als für Espresso geeignet.`,
+      burrsQ: (name) => `Welches Mahlwerk hat die ${name}?`,
+      burrsA: (p) => `${p.burrSizeMm} mm ${p.burrType}-Mahlwerk, laut unserem Datensatz.`,
+      steppedQ: (name) => `Ist die ${name} gestuft oder stufenlos?`,
+      steppedA: (adjustmentPhrase) => `Unser Datensatz listet sie mit ${adjustmentPhrase}.`,
+      steppedNote: (note) => ` Unsere Notizen dazu: ${note}`,
+      costQ: (name) => `Was kostet die ${name}?`,
+      costA: (p) => `${p.price} bei unserer letzten Prüfung am ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` In Großbritannien haben wir sie für ${ukPrice} gefunden.`,
+      costTail: ' Preise ändern sich; die aktuelle Seite ist die des Händlers.',
+    },
+  },
+  fr: {
+    categoryPhrase: {
+      hand: 'moulin manuel',
+      'single-dose': 'moulin électrique à dose unique',
+      'hopper-electric': 'moulin électrique à trémie',
+    },
+    adjustmentShort: {
+      stepless: 'réglage sans crans',
+      'stepped-clicks': 'réglage à crans fixes',
+      'numbered-dial': 'une molette numérotée',
+      hybrid: 'réglage hybride',
+    },
+    adjustmentPhrase: {
+      stepless: 'réglage sans crans, sans positions fixes entre les réglages',
+      'stepped-clicks': 'réglage à crans, se déplaçant entre des positions fixes',
+      'numbered-dial': 'une molette numérotée',
+      hybrid: 'réglage hybride : des positions fixes avec un réglage plus fin sans crans à l’intérieur de chacune',
+    },
+    bestForTag: {
+      aeropress: 'AeroPress',
+      'all-purpose': 'tout usage',
+      'batch-brew': 'grandes quantités',
+      beginner: 'débutants',
+      budget: 'petit budget',
+      'budget-enthusiast': 'passionné à petit budget',
+      'budget-flat-burr': 'meules plates économiques',
+      cafe: 'café (commerce)',
+      clarity: 'clarté en tasse',
+      drip: 'filtre goutte-à-goutte',
+      'dual-burr': 'double meule',
+      electric: 'électrique',
+      enthusiast: 'passionnés',
+      espresso: 'espresso',
+      'fast-workflow': 'flux de travail rapide',
+      filter: 'filtre',
+      'flat-burr-enthusiast': 'passionné de meules plates',
+      'french-press': 'presse française',
+      'grind-by-weight': 'mouture au poids',
+      'hand-grinder': 'moulin manuel',
+      'home-barista': 'barista à la maison',
+      'home-cafe': 'café à la maison',
+      'milk-drinks': 'boissons lactées',
+      moddable: 'modifiable',
+      modular: 'modulaire',
+      'moka-pot': 'cafetière moka',
+      'pour-over': 'pour-over',
+      precision: 'précision',
+      premium: 'haut de gamme',
+      'single-dose': 'dose unique',
+      travel: 'voyage',
+      'turkish-to-cold-brew': 'du café turc au cold brew',
+      'variable-rpm': 'vitesse de rotation variable',
+    },
+    listAnd: 'et',
+    shortVersionLabel: 'Version courte :',
+    diagramNote:
+      "Les barres du haut sont les plages de ce moulin dans notre jeu de données. En dessous se trouve la cible du tableau des tailles de mouture pour chaque méthode d'infusion : remplie là où l'une des plages de ce moulin la recouvre, en contour là où aucune ne le fait.",
+    headings: {
+      gridRanges: 'Plages de mouture',
+      whichMethods: "Pour quelles méthodes d'infusion il convient",
+      burrsAdjustment: 'Meules et réglage',
+      specScores: 'Notes de fiche technique',
+      price: 'Prix',
+      similarGrinders: 'Moulins similaires dans notre jeu de données',
+    },
+    rangesTable: {
+      caption: 'Issu de notre jeu de données de moulins. Approximatif, en microns (µm).',
+      range: 'Plage',
+      finest: 'Plus fin',
+      coarsest: 'Plus grossier',
+      notListed: 'Non répertorié',
+    },
+    gridRangesAria: (name) => `Plages de mouture de ${name} (défile latéralement sur les petits écrans)`,
+    specScoresAria: (name) => `Notes de fiche technique de ${name} (défile latéralement sur les petits écrans)`,
+    summary: (p) =>
+      `Le ${p.name} est un ${p.category} avec des meules de ${p.burrSizeMm} mm ${p.burrType} et un ${p.adjustmentShort}. Notre jeu de données l'indique à ${p.price} (prix vérifié le ${p.dateChecked}). Ses plages de mouture atteignent ${p.reachedCount} des ${p.totalMethods} cibles par méthode d'infusion de notre tableau des tailles de mouture${p.reachedCount ? `: ${p.reachedList}` : ''}.`,
+    rangesParagraphMissing: (p) =>
+      `Nous ne répertorions aucune plage de ${p.missingList} pour le ${p.name}, nous ne le considérons donc pas adapté à ${p.plural ? 'ces types' : 'ce type'} d'infusion. `,
+    rangesParagraphAllThree: (name) => `Nous répertorions les trois plages pour le ${name}. `,
+    rangesLimitsText:
+      "Ces plages sont des estimations raisonnées à partir des spécifications publiées du moulin, de son mécanisme de réglage et de réglages largement rapportés, pas des relevés d'un instrument. Un écart de 50 µm entre deux moulins ne signifie pas que l'un moud 50 µm plus fin ;",
+    howWeBuildThemLinkText: 'comment nous les établissons',
+    reachedText: (list) => `Ses plages recouvrent les cibles de ${list}.`,
+    notReachedText: (list) => `Elles n'atteignent pas les cibles de ${list}.`,
+    methodPagesIntro: 'Dose de départ, ratio et plage de mouture visée, une page par méthode :',
+    methodPagesLinkText: (name, method) => `${name} pour ${method}`,
+    bestForIntro: (tags) => `Notre jeu de données le classe comme : ${tags}.`,
+    chartConverterBefore: 'Pour trouver le réglage équivalent sur un autre moulin, utilisez le convertisseur du',
+    chartConverterLinkText: 'tableau des tailles de mouture',
+    burrsAdjustmentBefore: (p) => `Le ${p.name} utilise des meules de ${p.burrSizeMm} mm ${p.burrType} (notre guide sur les`,
+    conicalVsFlatLinkText: 'meules coniques et plates',
+    burrsAdjustmentAfter: (adjustmentPhrase) => `explique ce que la forme change) et dispose d'un ${adjustmentPhrase}.`,
+    stepNoteIntro: 'Les notes de notre jeu de données sur son réglage :',
+    specScoresIntro: (name) =>
+      `Une note de 0 à 5 sur trois champs du jeu de données, pas un avis : nous n'avons pas testé le ${name} en pratique, ce n'est donc pas une évaluation du goût ni de la qualité de fabrication.`,
+    howWeComputeLinkText: 'Comment nous les calculons',
+    criteriaColHeader: 'Critère',
+    scoreColHeader: 'Note',
+    overallLabel: 'Globale',
+    pricePrefix: (p) => `${p.price}, vérifié le ${p.dateChecked}`,
+    priceUkPrefix: '. Prix au Royaume-Uni que nous avons trouvé : ',
+    priceEuPrefix: '. Prix dans l’UE : ',
+    priceSuffix: (name) =>
+      `. Nous n'avons pas publié d'avis pratique sur le ${name} ; tout sur cette page provient de notre jeu de données, que`,
+    howWeTestLinkText: 'comment nous testons',
+    similarGrindersIntro: (categoryPhrase) =>
+      categoryPhrase ? `Les plus proches en prix parmi les autres ${categoryPhrase}s :` : 'Les plus proches en prix :',
+    altItemSeparator: ', ',
+    closingBefore: 'Comparez-les tous côte à côte sur le',
+    compareLinkText: 'comparateur de moulins',
+    closingMiddle: ', ou répondez à quatre questions dans le',
+    quizLinkText: 'quiz des moulins',
+    faq: {
+      espressoQ: (name) => `Le ${name} peut-il moudre pour l'espresso ?`,
+      espressoYes: (p) =>
+        `Notre jeu de données donne au ${p.name} une plage espresso de ${p.range}, qui recouvre la cible espresso du tableau des tailles de mouture de ${p.targetMin}–${p.targetMax} µm. Les plages sont des estimations de classement, pas des mesures de laboratoire.`,
+      espressoNo: (name) =>
+        `Notre jeu de données ne donne pas de plage espresso au ${name}, ce qui signifie que nous ne le répertorions pas comme adapté à l'espresso.`,
+      burrsQ: (name) => `Quelles meules a le ${name} ?`,
+      burrsA: (p) => `Des meules de ${p.burrSizeMm} mm ${p.burrType}, selon notre jeu de données.`,
+      steppedQ: (name) => `Le ${name} est-il à crans ou sans crans ?`,
+      steppedA: (adjustmentPhrase) => `Notre jeu de données l'indique avec un ${adjustmentPhrase}.`,
+      steppedNote: (note) => ` Nos notes à son sujet : ${note}`,
+      costQ: (name) => `Combien coûte le ${name} ?`,
+      costA: (p) => `${p.price} lors de notre dernière vérification, le ${p.dateChecked}.`,
+      costUk: (ukPrice) => ` Au Royaume-Uni, nous l'avons trouvé à ${ukPrice}.`,
+      costTail: " Les prix changent ; la page du vendeur fait foi.",
+    },
+  },
+};
