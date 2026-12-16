@@ -5970,3 +5970,57 @@ highest-reference-count live page from the original keyword-gap/cross-link audit
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 34: espresso-pressure-why-lower-can-taste-better translated, no cross-link backfill needed (commit 9b2c40c)
+
+**Scoping note:** the reference-count scan that drove batches 31–33 came up empty this round — a
+fresh `grep -rohP '(?<=href=")/guides/[a-z0-9-]+/(?=")' src/pages/es src/pages/de src/pages/fr`
+found only `best-water-for-coffee` (6), `coffee-drinks-glossary` (3) and `brewing-by-roast-level`
+(3), all three future-`STAGE`'d and excluded per the batch-32 lesson. Rescoped instead by listing
+every live (non-`STAGE`-gated) guide under `src/pages/guides/` not yet in `i18n.ts`'s
+`TRANSLATIONS` map (18 of 67 guides translated so far) and picking a strong standalone candidate:
+`espresso-pressure-why-lower-can-taste-better`, confirmed live via `published="2026-12-07"`. It is
+also the canonical pattern page CLAUDE.md names for the "Outbound links for science-backed
+articles" rule (DOI + reputable science-journalism writeup, direct `<a>` at the point of each
+claim), so translating it is a useful test that the rule survives translation.
+
+**Translation of `/guides/espresso-pressure-why-lower-can-taste-better/` into es/de/fr.**
+Registered `/es/presion-del-espresso-por-que-menos-puede-saber-mejor/`,
+`/de/espressodruck-warum-weniger-besser-schmecken-kann/`,
+`/fr/pression-espresso-pourquoi-moins-peut-mieux-gouter/` in `i18n.ts`. Full translation of the
+study summary, the "What this changes, practically" list and the FAQ. Per CLAUDE.md's science-
+article rule, the DOI link (`https://doi.org/10.1063/5.0319611`) and the BBC Science Focus writeup
+link stay the same direct outbound URLs in all three languages — only the surrounding link text
+("(en inglés)"/"(auf Englisch)"/"(en anglais)") is translated, since the sources themselves are
+English-language. `why-is-my-coffee-sour-or-bitter` (batch 33) and `grind-size-chart` (batch 30,
+both already translated) are routed through `translationsFor` with no fallback label.
+
+**No cross-link backfill needed** — this is a newly-translated page with no prior stale
+cross-links pointing to it (`grep -rl "espresso-pressure-why-lower-can-taste-better" src/pages/es
+src/pages/de src/pages/fr` matched only the three new translation files' own doc comments).
+
+Full check suite green: `npx astro check` → 307 files, 0 errors (up from 304); `npm run build` →
+520 pages (up from 517); `npm run check-links` → 33809 internal links across 521 pages all resolve;
+`npm run check-copy` → 517 pages pass; `npm run check-mobile` → 519 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean (only pre-existing `i18n.ts` doc-comment lines). `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`9037b03`) before commit (`9b2c40c`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`9037b03..9b2c40c`).
+
+**Running total:** 34 of 97 remaining hand-authored English pages translated (adds
+`espresso-pressure-why-lower-can-taste-better`). 19 of 67 guides under `/guides/` now translated.
+`/grinders/` remains untranslated and the large remaining target, still gated behind Phase 2.
+`best-water-for-coffee` and `coffee-drinks-glossary` remain excluded until their `STAGE` dates
+pass. **Scoping method going forward:** with the cross-link reference-count signal now exhausted
+(every remaining stale `/guides/` reference points to a future-staged page), future batches should
+pick from the list of live, untranslated guides directly — `brew-ratio-maths-without-the-guesswork`
+(published 2026-12-11) and `grind-size-is-the-recipe` (published 2026-12-16, today) are the next
+two confirmed-live candidates with fixed (non-`STAGE`) publish dates; the "Coffee words" glossary
+cluster pages (`what-is-espresso`, `is-coffee-a-fruit`, moka-pot cluster, etc.) carry no `published`
+date at all and should be double-checked for live status before translating, but are evergreen
+content per earlier site-structure notes and are likely safe candidates too.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
