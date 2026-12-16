@@ -7349,3 +7349,35 @@ query-diversity expansion, not a single spike.
 
 No code changes made this run — the only two "issues" surfaced (stale GSC canonical flags) were
 confirmed non-bugs via live inspection, and the Netlify problem is account-level, not code.
+
+## 2026-12-16 — Diagram locale-prop additions: EspressoDiagram, RoastTimelineDiagram
+
+With the page-by-page translation queue empty (per the 2026-12-16 scoping entry above), David
+approved both flagged next steps ("yes to all"). This entry covers the first: adding `locale`
+support to the two remaining diagram components that had none, closing the gap first flagged
+after batch 37 (`GrinderZeroDiagram` was the other one, closed in batch 56).
+
+- **`EspressoDiagram.astro`** (used on `what-is-espresso`) and **`RoastTimelineDiagram.astro`**
+  (used on `coffee-bean-and-roast-terms`) now take an optional `locale?: Locale` prop, same pattern
+  as `GrinderZeroDiagram`/`CuppingDiagram`: every string falls back to its English default when
+  `locale` is unset, so both existing English pages render byte-for-byte unchanged.
+- New `ESPRESSO_DIAGRAM_STRINGS` and `ROAST_TIMELINE_DIAGRAM_STRINGS` dictionaries added to
+  `src/lib/i18n-strings.ts` with full es/de/fr translations of every label. The WBC rule
+  figures/units (8.5–9.5 bar, 90.5–96°C, ≈30 ml) and the academic citation on the roast diagram
+  (Münchow, Alstrup, Steen & Giacalone, Beverages 6(2):29, 2020) are left untranslated, matching
+  the convention already used for sourced numbers and citations elsewhere.
+- **This does not itself produce a shippable translation batch**: `what-is-espresso`
+  (`STAGE.whatIsEspresso: '2027-02-08'`) and `coffee-bean-and-roast-terms`
+  (`STAGE.beanRoastTerms: '2027-02-11'`) are both still future-staged, so neither page is live yet
+  regardless of its diagram now supporting locales. This was flagged clearly before starting, and
+  David approved it anyway as groundwork — when either `STAGE` date passes, that guide becomes
+  translatable with no diagram-side blocker left.
+- Checks: `astro check` 379 files/0 errors/0 warnings/0 hints; `build` 592 pages (unchanged count —
+  confirms no new/missing pages); `check-links` 36869 links/593 pages; `check-copy` 589 pages;
+  `check-mobile` 591 pages — all identical to batch 58's figures, as expected since no page content
+  changed, only component internals. `npm test` 5/5.
+- Commit: `fb70be5` (rebased onto `FETCH_HEAD` first — another concurrent session had pushed two
+  `docs/STRATEGY.md`-only commits in the interim; no conflict). Pushed clean.
+
+Next: scoping and, per David's approval, starting `/grinders/` Phase 2 (logged separately below once
+scoping is complete).
