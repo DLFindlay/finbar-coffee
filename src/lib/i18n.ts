@@ -310,6 +310,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/americano-vs-long-black-vs-red-eye/',
     fr: '/fr/americano-vs-long-black-vs-red-eye/',
   },
+  '/guides/best-way-to-store-coffee-beans/': {
+    es: '/es/mejor-forma-de-guardar-el-cafe-en-grano/',
+    de: '/de/beste-art-kaffeebohnen-zu-lagern/',
+    fr: '/fr/meilleure-facon-de-conserver-les-grains-de-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

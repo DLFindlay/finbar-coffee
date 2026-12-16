@@ -1,0 +1,190 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/best-way-to-store-coffee-beans-hero.jpg';
+
+/**
+ * Spanish translation of /guides/best-way-to-store-coffee-beans/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 53). `live: STAGE.bestWayToStoreCoffeeBeans` = 2026-12-13, already live.
+ * The inline SVG bar chart is translated in place, no separate diagram component involved. All
+ * three cross-links (freezing-coffee, coffee-grinder-gift-guide,
+ * coffee-freshness-15-15-15-rule) stay genuinely future-`STAGE`'d, so the source's own `isLive()`
+ * conditionals are kept with no fallback, matching the English source's behavior.
+ */
+const title = 'La mejor forma de guardar el café en grano (y si hace falta un bote de vacío)';
+const description =
+  'Seattle Coffee Gear y Clive Coffee coinciden: hermético, opaco, lejos de la nevera. Donde difieren es en el congelador. Qué hace realmente una válvula unidireccional y cuándo merece la pena un bote de vacío.';
+const CHECKED = '2026-12-13';
+const freshnessLive = isLive('/guides/coffee-freshness-15-15-15-rule/');
+const freezingLive = isLive('/guides/freezing-coffee/');
+const giftGuideLive = isLive('/guides/coffee-grinder-gift-guide/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, «How to Store Coffee Beans (So They Actually Stay Fresh)»',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/how-to-store-coffee-beans-so-they-actually-stay-fresh',
+  },
+  clive: {
+    label: 'Clive Coffee, «How to Store Coffee Correctly»',
+    url: 'https://clivecoffee.com/blogs/learn/how-to-store-coffee-correctly',
+  },
+};
+
+const OPTIONS = [
+  { name: 'Bolsa original, pinza suelta', exposure: 85, note: 'lo que ambas fuentes dicen que hay que evitar' },
+  { name: 'Bolsa original, válvula resellada', exposure: 55, note: 'bien a corto plazo, Clive Coffee' },
+  { name: 'Tarro de vidrio transparente, en la encimera', exposure: 70, note: 'exposición a la luz, ambas fuentes lo desaconsejan' },
+  { name: 'Bote opaco hermético', exposure: 30, note: 'recomendación base de ambas fuentes' },
+  { name: 'Bote de vacío o válvula unidireccional', exposure: 12, note: 'Airscape/Fellow Atmos, ambas fuentes' },
+];
+const MAXE = 100;
+const W = 640;
+const left = 260;
+const rowH = 44;
+const barMax = W - left - 70;
+const Hd = OPTIONS.length * rowH + 20;
+
+const faq = [
+  {
+    q: '¿Cuál es la mejor forma de guardar el café en grano?',
+    a: `Seattle Coffee Gear y Clive Coffee coinciden en la misma respuesta de base: un recipiente sólido, opaco y hermético, guardado en un sitio fresco y oscuro, lejos de la cocina o de una ventana soleada (${S.scg.label.split(',')[0]}; ${S.clive.label.split(',')[0]}). Ambas señalan botes específicos de Airscape y Fellow como las mejores opciones, con una válvula unidireccional o un sellado al vacío que va más allá de un simple tarro hermético.`,
+  },
+  {
+    q: '¿Qué hace realmente una válvula unidireccional?',
+    a: `${S.clive.label.split(',')[0]} llama al calor, la luz, el agua y el aire los «cuatro enemigos» del café tostado, y una válvula unidireccional actúa específicamente sobre el aire: deja escapar el CO2 que los granos recién tostados liberan de forma natural, sin dejar que entre aire de fuera para sustituirlo. Ninguna fuente detalla el mecanismo exacto, pero los productos que recomiendan lo logran de forma distinta: la tapa interior de Airscape presiona hacia abajo para expulsar el aire al cerrarla, mientras que el Fellow Atmos bombea el aire hacia fuera con un pistón integrado para crear un vacío real.`,
+  },
+  {
+    q: '¿Debería guardar el café en grano en la nevera?',
+    a: `No. Ambas fuentes coinciden en esto. ${S.scg.label.split(',')[0]} dice que los olores y la humedad de la nevera dañan los granos porque los absorben; ${S.clive.label.split(',')[0]} tampoco lo recomienda, por la misma razón: el café es higroscópico y absorbe con facilidad la humedad y los olores de lo que tenga cerca.`,
+  },
+  {
+    q: '¿Congelar el café en grano realmente ayuda?',
+    a: freezingLive
+      ? `Las dos fuentes difieren aquí. Seattle Coffee Gear considera que congelar es poco práctico para el día a día, pero no lo descarta: puede funcionar para un lote especial que se guarde uno o dos años, almacenado herméticamente y porcionado para no tener que volver a congelarlo. Clive Coffee es más escéptico y dice que no se ha demostrado que congelar prolongue el frescor, señalando el mismo riesgo de humedad por los ciclos de congelación y descongelación. Para la respuesta completa, respaldada por investigación, incluido un estudio universitario y una cata a ciegas de larga duración, consulta nuestra guía sobre si congelar el café realmente funciona.`
+      : `Las dos fuentes difieren aquí. Seattle Coffee Gear considera que congelar es poco práctico para el día a día, pero no lo descarta: puede funcionar para un lote especial que se guarde uno o dos años, almacenado herméticamente y porcionado para no tener que volver a congelarlo. Clive Coffee es más escéptico y dice que no se ha demostrado que congelar prolongue el frescor, señalando el mismo riesgo de humedad por los ciclos de congelación y descongelación.`,
+  },
+  {
+    q: '¿Sirve la bolsa en la que llegó mi café para guardarlo?',
+    a: `Depende de la bolsa. ${S.clive.label.split(',')[0]} dice que una bolsa bien sellada con nitrógeno y con una válvula unidireccional que funcione, como la que usan la mayoría de los tostadores especializados, sirve perfectamente mientras se use, siempre que se cierre bien y se compre un tamaño que se vaya a terminar en un tiempo razonable. ${S.scg.label.split(',')[0]} es más cauteloso y menciona específicamente «la bolsa original con una pinza suelta» entre lo que hay que evitar, lo que apunta a la distinción real: una bolsa que todavía cierra bien es distinta de una cuya pinza o doblez ya no sella.`,
+  },
+  {
+    q: '¿Cuánto dura el café molido comparado con el grano entero?',
+    a: `Mucho menos. ${S.scg.label.split(',')[0]} dice que el grano entero alcanza su mejor sabor entre dos y cuatro semanas después del tueste y se conserva razonablemente bien en un recipiente hermético durante meses después, mientras que el café molido debería usarse en aproximadamente una semana, sea cual sea el recipiente. Moler justo antes de preparar el café es la palanca de frescor más importante de todas, por delante del bote que se compre.`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.bestWayToStoreCoffeeBeans} eyebrow="Frescor" author="kevin" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'La mejor forma de guardar el café en grano', path: '/es/mejor-forma-de-guardar-el-cafe-en-grano/' }]}>
+  <ArticleHero src={heroImage} alt="Granos de café en un bote hermético de almacenamiento" />
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> un recipiente opaco y hermético en un sitio fresco y oscuro,
+      lejos de la nevera. Seattle Coffee Gear y Clive Coffee señalan ambas los botes específicos
+      con válvula unidireccional o sellado al vacío, como Airscape o el Fellow Atmos, como el claro
+      siguiente paso frente a un simple tarro. Donde difieren es en el congelador: una fuente lo
+      permite para un lote especial a largo plazo tratado con cuidado, la otra dice que no se ha
+      demostrado que ayude en absoluto.
+    </p>
+  </div>
+
+  <h2>Por qué el recipiente importa más de lo que parece</h2>
+  <p>
+    {S.clive.label.split(',')[0]} lo plantea como cuatro enemigos que actúan a la vez contra el
+    café tostado: calor, luz, humedad y aire (
+    <a href={S.clive.url} target="_blank" rel="noopener noreferrer">Clive Coffee</a>
+    ). El café es higroscópico, es decir, absorbe con facilidad la humedad y los olores de lo que
+    le rodea, que es también por lo que {S.scg.label.split(',')[0]} incluye guardar el café cerca
+    de la cocina, de la máquina o de una ventana soleada entre lo que hay que evitar (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). Un buen recipiente no es cuestión de estética: está trabajando activamente contra esos
+    cuatro factores a la vez.
+  </p>
+
+  <DiagramFigure title="Exposición al aire relativa según el recipiente" filename="coffee-storage-air-exposure">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exposición al aire ilustrativa para formas habituales de guardar el café, desde una bolsa con pinza suelta en el extremo alto hasta un bote de vacío o válvula unidireccional en el extremo bajo">
+      {OPTIONS.map((o, i) => {
+        const y = 10 + i * rowH;
+        const barW = (o.exposure / MAXE) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="13" fill="#2B1B14" font-weight="600">{o.name}</text>
+            <rect x={left} y={y + 6} width={barMax} height="20" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="20" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 21} font-size="12" fill="#2B1B14">{o.note}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Clasificación ilustrativa, no una cifra medida; exposición relativa al aire según la forma
+    habitual de guardar el café, basada en las recomendaciones y advertencias de ambas fuentes.
+    Fuente: {S.scg.label}; {S.clive.label}.
+  </p>
+
+  <h2>Qué hace realmente una válvula unidireccional</h2>
+  <p>
+    Los granos recién tostados siguen liberando dióxido de carbono durante días después del
+    tueste. Una válvula unidireccional deja escapar ese gas sin dejar que entre aire de fuera para
+    ocupar su lugar, según {S.clive.label.split(',')[0]}, que señala el Airscape y el Fellow Atmos
+    como los dos productos que recomienda para esto. {S.scg.label.split(',')[0]} coincide en
+    ambos productos y añade un detalle sobre cómo difieren mecánicamente: la tapa interior de
+    Airscape presiona físicamente sobre los granos para expulsar el aire al girarla hasta
+    cerrarla, mientras que el Fellow Atmos usa un pistón integrado para extraer el aire y crear un
+    vacío real. Cualquiera de los dos supera a un simple tarro hermético sin válvula, que sigue
+    atrapando el aire que había dentro al cerrarlo.
+  </p>
+
+  <h2>En lo que coinciden ambas fuentes</h2>
+  <ul>
+    <li><strong>Opaco, no transparente.</strong> Ambas fuentes advierten específicamente contra los tarros de vidrio transparente en la encimera: aparte del aspecto, la luz acelera el envejecimiento del café.</li>
+    <li><strong>Fresco y oscuro, lejos del calor.</strong> Mantén el recipiente lejos de la cocina, el horno, una ventana soleada o cualquier sitio que se caliente durante el día.</li>
+    <li><strong>No en la nevera.</strong> El aire de la nevera transporta humedad y olores de todo lo demás guardado allí, y el café absorbe ambos con facilidad.</li>
+    <li><strong>Moler justo antes de preparar.</strong> {S.scg.label.split(',')[0]} lo concreta con una cifra: el café molido debería usarse en aproximadamente una semana, por buen recipiente que tenga, mientras que el grano entero en un buen recipiente puede aguantar meses.</li>
+  </ul>
+
+  <h2>Donde difieren: el congelador</h2>
+  <p>
+    {S.scg.label.split(',')[0]} considera el congelador poco práctico para el uso diario, pero no
+    lo descarta del todo: puede funcionar para un lote especial que se quiera guardar uno o dos
+    años, siempre que se almacene herméticamente, se porcione en raciones individuales y nunca se
+    vuelva a congelar una vez descongelado.
+    {' '}{S.clive.label.split(',')[0]} adopta una postura más estricta y dice que no se ha
+    demostrado que congelar prolongue el frescor, señalando el mismo riesgo de humedad por los
+    ciclos de congelación y descongelación como razón para evitarlo por completo.
+    {freezingLive && (
+      <> Hemos tratado con más profundidad la investigación detrás de esa discrepancia, incluido un estudio universitario y una cata a ciegas de larga duración, en <a href="/guides/freezing-coffee/">si congelar el café realmente funciona</a>.</>
+    )}
+  </p>
+
+  <h2>¿Sirve tu bolsa actual?</h2>
+  <p>
+    No todas las bolsas son iguales. {S.clive.label.split(',')[0]} dice que una bolsa bien
+    sellada con nitrógeno y con una válvula unidireccional que funcione, como las que usan la
+    mayoría de los tostadores especializados, sirve perfectamente mientras se use, siempre que
+    cierre bien y se compre un tamaño que se vaya a terminar en un tiempo razonable.
+    {S.scg.label.split(',')[0]} es más cauteloso y menciona específicamente «la bolsa original con
+    una pinza suelta» como algo que evitar, lo que apunta a la distinción real: una bolsa que
+    todavía cierra bien es distinta de una cuya pinza o doblez ya no sella.
+    {giftGuideLive && (
+      <> Si vas a comprar un equipo de almacenamiento como regalo en lugar de para ti, consulta nuestra <a href="/guides/coffee-grinder-gift-guide/">guía de regalos para amantes del café</a> para ver dónde encaja un bote junto con otras franjas de presupuesto.</>
+    )}
+    {freshnessLive && (
+      <> Para el aspecto del tiempo en todo esto, cuánto dura realmente el grano en su mejor momento y cuál de las cifras de la «regla 15-15-15» importa más, consulta <a href="/guides/coffee-freshness-15-15-15-rule/">la regla 15-15-15 del café, explicada</a>.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'recomendaciones de recipiente, pautas sobre nevera/congelador, tiempos de frescor, qué evitar, en inglés' },
+      { ...S.clive, note: 'el planteamiento de los cuatro enemigos, el mecanismo de la válvula, reutilización de bolsas, escepticismo sobre el congelador, en inglés' },
+    ]}
+    locale="es"
+  />
+</Article>

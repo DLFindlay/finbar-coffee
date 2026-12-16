@@ -1,0 +1,192 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/best-way-to-store-coffee-beans-hero.jpg';
+
+/**
+ * French translation of /guides/best-way-to-store-coffee-beans/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 53). `live: STAGE.bestWayToStoreCoffeeBeans` = 2026-12-13, already live.
+ * Inline SVG bar chart translated in place. All three cross-links stay future-`STAGE`'d, so the
+ * source's own `isLive()` conditionals are kept with no fallback.
+ */
+const title = 'La meilleure façon de conserver les grains de café (et faut-il un bocal sous vide)';
+const description =
+  'Seattle Coffee Gear et Clive Coffee s’accordent : hermétique, opaque, loin du réfrigérateur. Elles divergent sur le congélateur. Ce que fait vraiment une valve unidirectionnelle et quand un bocal sous vide en vaut la peine.';
+const CHECKED = '2026-12-13';
+const freshnessLive = isLive('/guides/coffee-freshness-15-15-15-rule/');
+const freezingLive = isLive('/guides/freezing-coffee/');
+const giftGuideLive = isLive('/guides/coffee-grinder-gift-guide/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, « How to Store Coffee Beans (So They Actually Stay Fresh) »',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/how-to-store-coffee-beans-so-they-actually-stay-fresh',
+  },
+  clive: {
+    label: 'Clive Coffee, « How to Store Coffee Correctly »',
+    url: 'https://clivecoffee.com/blogs/learn/how-to-store-coffee-correctly',
+  },
+};
+
+const OPTIONS = [
+  { name: 'Sachet d’origine, pince lâche', exposure: 85, note: 'ce que les deux sources déconseillent' },
+  { name: 'Sachet d’origine, valve refermée', exposure: 55, note: 'correct à court terme, Clive Coffee' },
+  { name: 'Bocal en verre transparent, sur le plan de travail', exposure: 70, note: 'exposition à la lumière, les deux sources le déconseillent' },
+  { name: 'Contenant opaque hermétique', exposure: 30, note: 'recommandation de base des deux sources' },
+  { name: 'Bocal sous vide ou à valve unidirectionnelle', exposure: 12, note: 'Airscape/Fellow Atmos, les deux sources' },
+];
+const MAXE = 100;
+const W = 640;
+const left = 260;
+const rowH = 44;
+const barMax = W - left - 70;
+const Hd = OPTIONS.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'Quelle est la meilleure façon de conserver les grains de café ?',
+    a: `Seattle Coffee Gear et Clive Coffee s’accordent sur la même réponse de base : un contenant solide, opaque et hermétique, conservé dans un endroit frais et sombre, loin de la cuisinière ou d’une fenêtre ensoleillée (${S.scg.label.split(',')[0]} ; ${S.clive.label.split(',')[0]}). Les deux citent des bocaux spécialement conçus d’Airscape et de Fellow comme meilleures options, une valve unidirectionnelle ou un joint sous vide faisant encore mieux qu’un simple bocal hermétique.`,
+  },
+  {
+    q: 'Que fait vraiment une valve unidirectionnelle ?',
+    a: `${S.clive.label.split(',')[0]} appelle la chaleur, la lumière, l’eau et l’air les « quatre ennemis » du café torréfié, et une valve unidirectionnelle agit spécifiquement sur l’air : elle laisse s’échapper le CO2 que les grains fraîchement torréfiés libèrent naturellement, sans laisser l’air extérieur entrer à sa place. Aucune des deux sources ne détaille précisément le mécanisme, mais les produits qu’elles recommandent y parviennent différemment : le couvercle intérieur d’Airscape s’abaisse pour chasser l’air à la fermeture, tandis que le Fellow Atmos pompe l’air avec un piston intégré pour créer un véritable vide.`,
+  },
+  {
+    q: 'Faut-il conserver les grains de café au réfrigérateur ?',
+    a: `Non. Les deux sources s’accordent ici. ${S.scg.label.split(',')[0]} affirme que les odeurs et l’humidité du réfrigérateur nuisent aux grains parce qu’ils absorbent les deux ; ${S.clive.label.split(',')[0]} le déconseille aussi, pour la même raison : le café est hygroscopique et absorbe facilement l’humidité et les odeurs de ce qui l’entoure.`,
+  },
+  {
+    q: 'Congeler les grains de café aide-t-il vraiment ?',
+    a: freezingLive
+      ? `Les deux sources divergent ici. Seattle Coffee Gear juge la congélation globalement peu pratique au quotidien, mais ne l’exclut pas : elle peut fonctionner pour un lot particulier conservé un an ou deux, stocké hermétiquement et portionné pour ne jamais avoir à le recongeler. Clive Coffee est plus sceptique, affirmant qu’il n’a pas été démontré que la congélation prolonge la fraîcheur, et pointant le même risque d’humidité lié aux cycles de congélation-décongélation. Pour la réponse complète, étayée par la recherche, avec une étude universitaire et un test à l’aveugle mené sur la durée, voir notre guide sur la question de savoir si congeler le café fonctionne vraiment.`
+      : `Les deux sources divergent ici. Seattle Coffee Gear juge la congélation globalement peu pratique au quotidien, mais ne l’exclut pas : elle peut fonctionner pour un lot particulier conservé un an ou deux, stocké hermétiquement et portionné pour ne jamais avoir à le recongeler. Clive Coffee est plus sceptique, affirmant qu’il n’a pas été démontré que la congélation prolonge la fraîcheur, et pointant le même risque d’humidité lié aux cycles de congélation-décongélation.`,
+  },
+  {
+    q: 'Le sachet dans lequel mon café est arrivé suffit-il pour le conserver ?',
+    a: `Cela dépend du sachet. ${S.clive.label.split(',')[0]} affirme qu’un sachet correctement purgé à l’azote et muni d’une valve unidirectionnelle fonctionnelle, comme ceux utilisés par la plupart des torréfacteurs spécialisés, convient très bien tant qu’on continue à l’utiliser, à condition de bien le refermer et d’acheter une taille que l’on finira dans un délai raisonnable. ${S.scg.label.split(',')[0]} est plus prudent et cite spécifiquement « le sachet d’origine avec une pince lâche » parmi les choses à éviter, ce qui pointe la vraie distinction : un sachet qui ferme encore bien n’a rien à voir avec un sachet dont la pince ou le pli ne tient plus.`,
+  },
+  {
+    q: 'Combien de temps se conserve le café moulu comparé aux grains entiers ?',
+    a: `Beaucoup moins longtemps. ${S.scg.label.split(',')[0]} affirme que les grains entiers atteignent leur apogée aromatique deux à quatre semaines après la torréfaction et se conservent raisonnablement bien dans un contenant hermétique pendant des mois ensuite, tandis que le café moulu devrait être utilisé en environ une semaine, quel que soit le contenant. Moudre juste avant de préparer le café est le levier de fraîcheur le plus important de tous, devant le choix du contenant.`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.bestWayToStoreCoffeeBeans} eyebrow="Fraîcheur" author="kevin" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'La meilleure façon de conserver les grains de café', path: '/fr/meilleure-facon-de-conserver-les-grains-de-cafe/' }]}>
+  <ArticleHero src={heroImage} alt="Grains de café dans un bocal de conservation hermétique" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> un contenant opaque et hermétique dans un endroit frais et
+      sombre, loin du réfrigérateur. Seattle Coffee Gear et Clive Coffee citent toutes deux les
+      bocaux spécialement conçus avec valve unidirectionnelle ou joint sous vide, comme Airscape
+      ou le Fellow Atmos, comme une nette amélioration par rapport à un simple bocal. Elles
+      divergent sur le congélateur : l’une l’autorise pour un lot spécial à long terme
+      traité avec soin, l’autre affirme qu’il n’a jamais été démontré que cela aide.
+    </p>
+  </div>
+
+  <h2>Pourquoi le contenant compte plus qu’on ne le pense</h2>
+  <p>
+    {S.clive.label.split(',')[0]} présente la chose comme quatre ennemis agissant à la fois
+    contre le café torréfié : la chaleur, la lumière, l’humidité et l’air (
+    <a href={S.clive.url} target="_blank" rel="noopener noreferrer">Clive Coffee</a>
+    ). Le café est hygroscopique, c’est-à-dire qu’il absorbe facilement l’humidité
+    et les odeurs de ce qui l’entoure, ce qui explique aussi pourquoi {S.scg.label.split(',')[0]}
+    inclut le fait de conserver les grains près de la cuisinière, de la machine ou d’une
+    fenêtre ensoleillée parmi les choses à éviter (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). Un bon contenant n’est pas une question d’esthétique ; il agit activement contre
+    ces quatre facteurs à la fois.
+  </p>
+
+  <DiagramFigure title="Exposition relative à l’air selon le mode de conservation" filename="coffee-storage-air-exposure">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exposition à l’air illustrative pour les modes de conservation courants du café, du sachet à pince lâche en haut de l’échelle jusqu’au bocal sous vide ou à valve unidirectionnelle en bas">
+      {OPTIONS.map((o, i) => {
+        const y = 10 + i * rowH;
+        const barW = (o.exposure / MAXE) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="13" fill="#2B1B14" font-weight="600">{o.name}</text>
+            <rect x={left} y={y + 6} width={barMax} height="20" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="20" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 21} font-size="12" fill="#2B1B14">{o.note}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Classement illustratif uniquement, pas une mesure ; exposition relative à l’air selon le
+    mode de conservation courant, établie à partir des recommandations et mises en garde des deux
+    sources. Source : {S.scg.label} ; {S.clive.label}.
+  </p>
+
+  <h2>Ce qu’une valve unidirectionnelle fait vraiment</h2>
+  <p>
+    Les grains fraîchement torréfiés continuent à libérer du dioxyde de carbone pendant des jours
+    après la torréfaction. Une valve unidirectionnelle laisse ce gaz s’échapper sans laisser
+    l’air extérieur entrer à sa place, selon {S.clive.label.split(',')[0]}, qui cite
+    l’Airscape et le Fellow Atmos comme les deux produits qu’elle recommande pour cela.
+    {S.scg.label.split(',')[0]} est d’accord sur les deux produits et ajoute un détail sur la
+    façon dont ils diffèrent mécaniquement : le couvercle intérieur de l’Airscape appuie
+    physiquement sur les grains pour chasser l’air en le tournant pour le fermer, tandis que
+    le Fellow Atmos utilise une pompe à piston intégrée pour extraire l’air et créer un
+    véritable vide. L’une ou l’autre approche surpasse un simple bocal hermétique sans
+    valve, qui continue de piéger l’air présent au moment de la fermeture.
+  </p>
+
+  <h2>Ce sur quoi les deux sources s’accordent</h2>
+  <ul>
+    <li><strong>Opaque, pas transparent.</strong> Les deux sources déconseillent spécifiquement les bocaux en verre transparent sur le plan de travail : esthétique mise à part, la lumière accélère le rassissement.</li>
+    <li><strong>Frais et sombre, loin de la chaleur.</strong> Garder le contenant loin de la cuisinière, du four, d’un rebord de fenêtre ensoleillé, ou de tout endroit qui chauffe en journée.</li>
+    <li><strong>Pas le réfrigérateur.</strong> L’air du réfrigérateur transporte l’humidité et les odeurs de tout ce qui y est stocké, et le café absorbe facilement les deux.</li>
+    <li><strong>Moudre juste avant de préparer.</strong> {S.scg.label.split(',')[0]} chiffre la chose : le café moulu devrait être utilisé en environ une semaine, quel que soit le contenant, alors que les grains entiers dans un bon contenant peuvent tenir des mois.</li>
+  </ul>
+
+  <h2>Là où elles divergent : le congélateur</h2>
+  <p>
+    {S.scg.label.split(',')[0]} juge le congélateur globalement peu pratique pour un usage
+    quotidien, sans l’exclure pour autant : il peut fonctionner pour un lot particulier que
+    l’on souhaite conserver un an ou deux, à condition de le stocker hermétiquement, de le
+    portionner en rations individuelles et de ne jamais le recongeler une fois décongelé.
+    {' '}{S.clive.label.split(',')[0]} adopte une position plus tranchée, affirmant qu’il
+    n’a pas été démontré que la congélation prolonge la fraîcheur, et pointant le même risque
+    d’humidité lié aux cycles de congélation-décongélation comme raison de l’éviter
+    totalement.
+    {freezingLive && (
+      <> Nous avons traité plus en profondeur la recherche derrière ce désaccord, avec une étude universitaire et un test à l’aveugle mené sur la durée, dans notre guide sur la question de savoir <a href="/guides/freezing-coffee/">si congeler le café fonctionne vraiment</a>.</>
+    )}
+  </p>
+
+  <h2>Votre sachet actuel suffit-il ?</h2>
+  <p>
+    Tous les sachets ne se valent pas. {S.clive.label.split(',')[0]} affirme qu’un sachet
+    correctement purgé à l’azote et muni d’une valve unidirectionnelle fonctionnelle,
+    comme ceux utilisés par la plupart des torréfacteurs spécialisés, convient très bien tant
+    qu’on continue à l’utiliser, à condition de bien le refermer et d’acheter une
+    taille que l’on finira dans un délai raisonnable. {S.scg.label.split(',')[0]} est plus
+    prudent et cite spécifiquement « le sachet d’origine avec une pince lâche » parmi les
+    choses à éviter, ce qui pointe la vraie distinction : un sachet qui ferme encore bien n’a
+    rien à voir avec un sachet dont la pince ou le pli ne tient plus.
+    {giftGuideLive && (
+      <> Pour acheter du matériel de conservation en cadeau plutôt que pour soi, consultez notre <a href="/guides/coffee-grinder-gift-guide/">guide des cadeaux pour amateurs de café</a> pour voir où se situe un bocal parmi les autres gammes de budget.</>
+    )}
+    {freshnessLive && (
+      <> Pour l’aspect temporel de tout cela, combien de temps les grains restent réellement au top de leur forme et laquelle des valeurs du « règle du 15-15-15 » compte le plus, voir <a href="/guides/coffee-freshness-15-15-15-rule/">la règle du 15-15-15 du café, expliquée</a>.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'recommandations de contenants, conseils réfrigérateur/congélateur, durées de fraîcheur, ce qu’il faut éviter, en anglais' },
+      { ...S.clive, note: 'l’approche des quatre ennemis, le mécanisme de la valve, la réutilisation des sachets, le scepticisme sur le congélateur, en anglais' },
+    ]}
+    locale="fr"
+  />
+</Article>

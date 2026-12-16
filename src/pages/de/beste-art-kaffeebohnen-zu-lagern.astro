@@ -1,0 +1,188 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/best-way-to-store-coffee-beans-hero.jpg';
+
+/**
+ * German translation of /guides/best-way-to-store-coffee-beans/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 53). `live: STAGE.bestWayToStoreCoffeeBeans` = 2026-12-13, already live.
+ * Inline SVG bar chart translated in place. All three cross-links stay future-`STAGE`'d, so the
+ * source's own `isLive()` conditionals are kept with no fallback.
+ */
+const title = 'Die beste Art, Kaffeebohnen zu lagern (und ob man eine Vakuumdose braucht)';
+const description =
+  'Seattle Coffee Gear und Clive Coffee sind sich einig: luftdicht, lichtundurchlässig, nicht im Kühlschrank. Uneinig sind sie sich beim Gefrierfach. Was ein Einwegventil wirklich bewirkt und wann sich eine Vakuumdose lohnt.';
+const CHECKED = '2026-12-13';
+const freshnessLive = isLive('/guides/coffee-freshness-15-15-15-rule/');
+const freezingLive = isLive('/guides/freezing-coffee/');
+const giftGuideLive = isLive('/guides/coffee-grinder-gift-guide/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, „How to Store Coffee Beans (So They Actually Stay Fresh)“',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/how-to-store-coffee-beans-so-they-actually-stay-fresh',
+  },
+  clive: {
+    label: 'Clive Coffee, „How to Store Coffee Correctly“',
+    url: 'https://clivecoffee.com/blogs/learn/how-to-store-coffee-correctly',
+  },
+};
+
+const OPTIONS = [
+  { name: 'Originalbeutel, lose Klammer', exposure: 85, note: 'wovon beide Quellen abraten' },
+  { name: 'Originalbeutel, wiederverschlossenes Ventil', exposure: 55, note: 'kurzfristig in Ordnung, Clive Coffee' },
+  { name: 'Klarglas-Glas, auf der Arbeitsplatte', exposure: 70, note: 'Lichteinwirkung, beide Quellen raten davon ab' },
+  { name: 'Lichtundurchlässiger luftdichter Behälter', exposure: 30, note: 'Basisempfehlung beider Quellen' },
+  { name: 'Vakuum- oder Einwegventil-Dose', exposure: 12, note: 'Airscape/Fellow Atmos, beide Quellen' },
+];
+const MAXE = 100;
+const W = 640;
+const left = 260;
+const rowH = 44;
+const barMax = W - left - 70;
+const Hd = OPTIONS.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'Was ist die beste Art, Kaffeebohnen zu lagern?',
+    a: `Seattle Coffee Gear und Clive Coffee sind sich in der Grundaussage einig: ein stabiler, lichtundurchlässiger, luftdichter Behälter, aufbewahrt an einem kühlen, dunklen Ort, fern vom Herd oder einem sonnigen Fenster (${S.scg.label.split(',')[0]}; ${S.clive.label.split(',')[0]}). Beide nennen eigens dafür gebaute Dosen von Airscape und Fellow als beste Optionen, wobei ein Einwegventil oder eine Vakuumdichtung besser abschneidet als ein einfaches luftdichtes Glas.`,
+  },
+  {
+    q: 'Was bewirkt ein Einwegventil tatsächlich?',
+    a: `${S.clive.label.split(',')[0]} nennt Hitze, Licht, Wasser und Luft die „vier Feinde“ von geröstetem Kaffee, und ein Einwegventil wirkt gezielt gegen die Luft: Es lässt das CO2 entweichen, das frisch gerösteter Kaffee natürlich abgibt, ohne dass Außenluft nachströmt. Keine der beiden Quellen beschreibt den genauen Mechanismus im Detail, aber die empfohlenen Produkte erreichen das auf unterschiedliche Weise: Der Innendeckel von Airscape drückt beim Schließen nach unten, um Luft herauszupressen, während der Fellow Atmos mit einem eingebauten Kolben Luft absaugt und so ein echtes Vakuum erzeugt.`,
+  },
+  {
+    q: 'Sollte ich Kaffeebohnen im Kühlschrank aufbewahren?',
+    a: `Nein. Beide Quellen stimmen hier überein. ${S.scg.label.split(',')[0]} sagt, Kühlschrankgerüche und Feuchtigkeit schaden den Bohnen, weil sie beides aufnehmen; ${S.clive.label.split(',')[0]} rät aus demselben Grund davon ab, Kaffee ist hygroskopisch und nimmt leicht Feuchtigkeit und Gerüche aus der Umgebung auf.`,
+  },
+  {
+    q: 'Hilft das Einfrieren von Kaffeebohnen tatsächlich?',
+    a: freezingLive
+      ? `Hier gehen die beiden Quellen auseinander. Seattle Coffee Gear hält das Einfrieren für den Alltag generell für unpraktisch, schließt es aber nicht aus: Es kann für eine besondere Menge funktionieren, die ein bis zwei Jahre aufbewahrt wird, luftdicht gelagert und portioniert, sodass man sie nie wieder einfrieren muss. Clive Coffee ist skeptischer und sagt, Einfrieren habe sich nicht nachweislich positiv auf den Frischegrad ausgewirkt, und verweist auf dasselbe Feuchtigkeitsrisiko durch Gefrier-Tau-Zyklen. Die ausführlichere, forschungsgestützte Antwort, inklusive einer Universitätsstudie und eines lang laufenden Blindtests, findet sich in unserem Ratgeber dazu, ob Einfrieren von Kaffee tatsächlich funktioniert.`
+      : `Hier gehen die beiden Quellen auseinander. Seattle Coffee Gear hält das Einfrieren für den Alltag generell für unpraktisch, schließt es aber nicht aus: Es kann für eine besondere Menge funktionieren, die ein bis zwei Jahre aufbewahrt wird, luftdicht gelagert und portioniert, sodass man sie nie wieder einfrieren muss. Clive Coffee ist skeptischer und sagt, Einfrieren habe sich nicht nachweislich positiv auf den Frischegrad ausgewirkt, und verweist auf dasselbe Feuchtigkeitsrisiko durch Gefrier-Tau-Zyklen.`,
+  },
+  {
+    q: 'Ist der Beutel, in dem mein Kaffee geliefert wurde, gut genug zur Aufbewahrung?',
+    a: `Das kommt auf den Beutel an. ${S.clive.label.split(',')[0]} sagt, ein mit Stickstoff gespülter Beutel mit funktionierendem Einwegventil vom Röster, wie ihn die meisten Spezialitätenröster verwenden, sei völlig in Ordnung, solange man ihn richtig verschließt und eine Größe kauft, die man in angemessener Zeit aufbraucht. ${S.scg.label.split(',')[0]} ist vorsichtiger und führt „den Originalbeutel mit loser Klammer“ ausdrücklich unter den Dingen auf, die man vermeiden sollte, was auf den eigentlichen Unterschied hinweist: Ein Beutel, der noch dicht schließt, ist etwas anderes als einer, dessen Klammer oder Falz nicht mehr hält.`,
+  },
+  {
+    q: 'Wie lange hält sich gemahlener Kaffee im Vergleich zu ganzen Bohnen?',
+    a: `Deutlich kürzer. ${S.scg.label.split(',')[0]} sagt, ganze Bohnen erreichen ihren geschmacklichen Höhepunkt zwei bis vier Wochen nach der Röstung und halten sich in einem luftdichten Behälter danach noch monatelang vernünftig, während gemahlener Kaffee unabhängig vom Behälter innerhalb von etwa einer Woche verwendet werden sollte. Erst kurz vor dem Brühen zu mahlen ist der mit Abstand wichtigste Hebel für die Frische, noch vor der Wahl des Behälters.`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.bestWayToStoreCoffeeBeans} eyebrow="Frische" author="kevin" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Die beste Art, Kaffeebohnen zu lagern', path: '/de/beste-art-kaffeebohnen-zu-lagern/' }]}>
+  <ArticleHero src={heroImage} alt="Kaffeebohnen in einer luftdichten Aufbewahrungsdose" />
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> ein lichtundurchlässiger, luftdichter Behälter an einem kühlen,
+      dunklen Ort, nicht im Kühlschrank. Seattle Coffee Gear und Clive Coffee verweisen beide auf
+      eigens dafür gebaute Dosen mit Einwegventil oder Vakuumdichtung, etwa Airscape oder den
+      Fellow Atmos, als klaren nächsten Schritt gegenüber einem einfachen Glas. Uneinig sind sie
+      sich beim Gefrierfach: Die eine Quelle erlaubt es für eine sorgfältig behandelte
+      Spezial-Langzeitmenge, die andere sagt, es habe sich überhaupt nicht als hilfreich erwiesen.
+    </p>
+  </div>
+
+  <h2>Warum der Behälter wichtiger ist, als man denkt</h2>
+  <p>
+    {S.clive.label.split(',')[0]} beschreibt es als vier Feinde, die gleichzeitig gegen
+    gerösteten Kaffee wirken: Hitze, Licht, Feuchtigkeit und Luft (
+    <a href={S.clive.url} target="_blank" rel="noopener noreferrer">Clive Coffee</a>
+    ). Kaffee ist hygroskopisch, nimmt also leicht Feuchtigkeit und Gerüche aus der Umgebung auf,
+    weshalb {S.scg.label.split(',')[0]} auch die Lagerung der Bohnen in der Nähe von Herd,
+    Maschine oder einem sonnigen Fenster zu den Dingen zählt, die man vermeiden sollte (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). Ein guter Behälter ist keine Optikfrage; er arbeitet aktiv gegen alle vier Faktoren
+    gleichzeitig.
+  </p>
+
+  <DiagramFigure title="Relative Luftexposition je nach Lagerungsart" filename="coffee-storage-air-exposure">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Veranschaulichende Luftexposition für gängige Kaffeelagerungsarten, vom lose geklammerten Beutel am oberen Ende bis zur Vakuum- oder Einwegventil-Dose am unteren Ende">
+      {OPTIONS.map((o, i) => {
+        const y = 10 + i * rowH;
+        const barW = (o.exposure / MAXE) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="13" fill="#2B1B14" font-weight="600">{o.name}</text>
+            <rect x={left} y={y + 6} width={barMax} height="20" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="20" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 21} font-size="12" fill="#2B1B14">{o.note}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Nur veranschaulichende Einordnung, keine gemessene Größe; relative Luftexposition je nach
+    gängiger Lagerungsart, abgeleitet aus den Empfehlungen und Warnungen beider Quellen. Quelle:
+    {S.scg.label}; {S.clive.label}.
+  </p>
+
+  <h2>Was ein Einwegventil tatsächlich bewirkt</h2>
+  <p>
+    Frisch geröstete Bohnen geben tagelang weiter Kohlendioxid ab. Ein Einwegventil lässt dieses
+    Gas entweichen, ohne dass Außenluft an seine Stelle nachströmt, so {S.clive.label.split(',')[0]},
+    die den Airscape und den Fellow Atmos als die beiden dafür empfohlenen Produkte nennt.
+    {S.scg.label.split(',')[0]} stimmt bei beiden Produkten zu und ergänzt eine Einzelheit dazu,
+    wie sie mechanisch funktionieren: Der Innendeckel von Airscape drückt beim Zudrehen physisch
+    auf die Bohnen, um Luft herauszupressen, während der Fellow Atmos mit einem eingebauten
+    Kolben Luft absaugt und ein echtes Vakuum erzeugt. Beide Ansätze schlagen ein einfaches
+    luftdichtes Glas ohne Ventil, das weiterhin die Luft einschließt, die beim Verschließen darin
+    war.
+  </p>
+
+  <h2>Worin sich die beiden Quellen einig sind</h2>
+  <ul>
+    <li><strong>Lichtundurchlässig, nicht durchsichtig.</strong> Beide Quellen warnen ausdrücklich vor Klarglasgläsern auf der Arbeitsplatte: Optik beiseite, Licht beschleunigt das Altern.</li>
+    <li><strong>Kühl und dunkel, nicht in Herdnähe.</strong> Den Behälter fern von Herd, Backofen, einem sonnigen Fensterbrett oder jedem Ort halten, der tagsüber warm wird.</li>
+    <li><strong>Nicht im Kühlschrank.</strong> Kühlschrankluft trägt Feuchtigkeit und Gerüche von allem anderen, was dort gelagert wird, und Kaffee nimmt beides leicht auf.</li>
+    <li><strong>Erst kurz vor dem Brühen mahlen.</strong> {S.scg.label.split(',')[0]} nennt eine konkrete Zahl: Gemahlener Kaffee sollte unabhängig vom Behälter innerhalb von etwa einer Woche verwendet werden, während ganze Bohnen in einem guten Behälter monatelang durchhalten können.</li>
+  </ul>
+
+  <h2>Uneinigkeit: das Gefrierfach</h2>
+  <p>
+    {S.scg.label.split(',')[0]} betrachtet das Gefrierfach für den Alltag als generell
+    unpraktisch, schließt es aber nicht aus: Es kann für eine besondere Menge funktionieren, die
+    man ein oder zwei Jahre aufbewahren möchte, sofern sie luftdicht gelagert, in Einzelportionen
+    aufgeteilt und nach dem Auftauen nie wieder eingefroren wird.
+    {' '}{S.clive.label.split(',')[0]} vertritt eine härtere Linie und sagt, Einfrieren habe sich
+    nicht nachweislich positiv auf den Frischegrad ausgewirkt, und verweist auf dasselbe
+    Feuchtigkeitsrisiko durch Gefrier-Tau-Zyklen als Grund, ganz darauf zu verzichten.
+    {freezingLive && (
+      <> Die Forschung hinter dieser Uneinigkeit, inklusive einer Universitätsstudie und eines lang laufenden Blindtests, haben wir ausführlicher behandelt in <a href="/guides/freezing-coffee/">ob Einfrieren von Kaffee tatsächlich funktioniert</a>.</>
+    )}
+  </p>
+
+  <h2>Reicht dein aktueller Beutel aus?</h2>
+  <p>
+    Nicht jeder Beutel ist gleich. {S.clive.label.split(',')[0]} sagt, ein ordentlich mit
+    Stickstoff gespülter Beutel mit funktionierendem Einwegventil, wie ihn die meisten
+    Spezialitätenröster verwenden, sei völlig in Ordnung, solange man ihn richtig verschließt und
+    eine Größe kauft, die man in angemessener Zeit aufbraucht. {S.scg.label.split(',')[0]} ist
+    vorsichtiger und führt „den Originalbeutel mit loser Klammer“ ausdrücklich als etwas auf, das
+    man vermeiden sollte, was auf den eigentlichen Unterschied hinweist: Ein Beutel, der noch
+    dicht schließt, ist etwas anderes als einer, dessen Klammer oder Falz nicht mehr hält.
+    {giftGuideLive && (
+      <> Wer Lagerungszubehör als Geschenk kauft statt für sich selbst, findet in unserem <a href="/guides/coffee-grinder-gift-guide/">Geschenkführer für Kaffee-Fans</a>, wo eine Dose zwischen den anderen Budgetstufen passt.</>
+    )}
+    {freshnessLive && (
+      <> Zur zeitlichen Seite der Sache, wie lange Bohnen tatsächlich ihre beste Qualität behalten und welche der „15-15-15“-Zahlen am wichtigsten ist, siehe <a href="/guides/coffee-freshness-15-15-15-rule/">die 15-15-15-Kaffeeregel, erklärt</a>.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'Behälterempfehlungen, Kühlschrank-/Gefrierfachhinweise, Frischezeiten, was zu vermeiden ist, auf Englisch' },
+      { ...S.clive, note: 'das Konzept der vier Feinde, der Ventilmechanismus, Wiederverwendung von Beuteln, Skepsis gegenüber dem Gefrierfach, auf Englisch' },
+    ]}
+    locale="de"
+  />
+</Article>
