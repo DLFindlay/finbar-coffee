@@ -6702,3 +6702,69 @@ way. `james-hoffmann-moka-pot` recipe (dynamic `[slug].astro` route, still not i
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 48: affogato → es/de/fr, plus a correction to the scoping method
+
+**Correction to the batch-43/47 scoping shortcut:** the "any `published` prop present means skip"
+rule used to filter candidates in batches 43-47 was too blunt. A `published={STAGE.xxx}` prop on
+`<Article>` only sets the byline/schema publish date — it does not gate whether the page is live.
+Live/discoverable status is controlled separately by each page's own `live: STAGE.xxx` entry in
+`src/lib/pages.ts`, read through `isLive(path)`. Re-checking the eight `DiagramFigure`-embedding
+guides flagged at the end of batch 47 (`americano-vs-long-black-vs-red-eye`,
+`best-way-to-store-coffee-beans`, `coffee-ratio-by-brew-method`, `french-press-troubleshooting`,
+`how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`, `nitro-vs-regular-cold-brew`,
+`ristretto-vs-lungo-vs-espresso`) found every one of them *does* carry a `published` prop (missed by
+the batch-47 grep because it sits inline on the same line as the opening `<Article ...>` tag rather
+than on its own line) -- but cross-referencing each one's `live: STAGE.xxx` value in `pages.ts`
+against today's 2026-12-16 build date shows `americanoVsLongBlackVsRedEye`, `nitroVsRegularColdBrew`,
+`ristrettoVsLungoVsEspresso` (all `2026-12-13`) and `howOftenToCleanAGrinder`,
+`bestWayToStoreCoffeeBeans`, `frenchPressTroubleshooting` (also all `2026-12-13`) and
+`zeroGrinderDial` (`2026-12-11`) are all already live -- only `coffee-ratio-by-brew-method`
+(`live: 2027-01-16`) is genuinely still future-gated. The correct test going forward is
+`isLive(path)` against the page's own `live` STAGE value, not the mere presence of a `published`
+prop. This also surfaced four more live, no-`published`-blocker-that-actually-blocks, no-diagram
+candidates that the batch-47 sweep wrongly set aside: `affogato` (`live: 2026-12-14`),
+`best-coffee-for-moka-pot` (`live: 2026-12-15`), `low-acid-coffee` (`live: 2026-12-13`), and
+`froth-milk-without-a-frother` (`live: 2026-12-16`, today).
+
+Translated `affogato` this batch (Merriam-Webster/Sprudge-sourced dessert guide): no `DiagramFigure`,
+no genuine live-gating. Registered three new slugs in `src/lib/i18n.ts`:
+`/es/affogato/`, `/de/affogato/`, `/fr/affogato/` -- "affogato" is an Italian loanword kept
+unchanged across all three locales, like "espresso" or "latte", so the slug needed no translation.
+Both cross-links (`coffee-ratio-calculator`, `caffeine-calculator`) are already translated and
+routed through `translationsFor` directly, replacing the English source's own `isLive()` fallback
+pattern (both targets are confirmed live and translated, so the conditional gating is unnecessary
+in the translations even though the English source still carries it for its own reasons). No
+cross-link backfill needed -- `grep -rl "guides/affogato" src/pages/es src/pages/de src/pages/fr`
+found nothing pointing to it yet.
+
+Full check suite green: `npx astro check` → 349 files, 0 errors, 0 warnings, 0 hints; `npm run
+build` → 562 pages (up from 559); `npm run check-links` → 35608 internal links across 563 pages all
+resolve; `npm run check-copy` → 559 pages pass; `npm run check-mobile` → 561 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+all three new files → clean, zero hits. Unicode-escape verification on the French file → zero
+literal `’`/`\u201x` sequences; confirmed 50 real curly apostrophes rendered via a direct
+Python UTF-8 read. `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`76c1f76`) before commit
+(`3d24c54`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly (`76c1f76..3d24c54`).
+
+**Running total:** 48 of 97 remaining hand-authored English pages translated (adds `affogato`). 33
+of 67 guides under `/guides/` now translated.
+
+Remaining untranslated candidates to check next, re-scoped with the corrected `isLive()` test:
+`best-coffee-for-moka-pot`, `low-acid-coffee`, and `froth-milk-without-a-frother` are confirmed
+live, no-diagram, and ready for the next three batches. The seven live `DiagramFigure`-embedding
+guides (`americano-vs-long-black-vs-red-eye`, `best-way-to-store-coffee-beans`,
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`) are next after those, pending the
+per-page inline-SVG-vs-separate-component check flagged in batch 47 (only
+`how-to-zero-a-grinder-dial`'s `GrinderZeroDiagram.astro` looks like it needs a locale-prop check).
+Genuinely still future-gated and excluded: `coffee-ratio-by-brew-method` (2027-01-16),
+`grind-without-a-grinder` (2026-12-29), `decaf-grind-size` (2026-12-30), `best-grinder-for-aeropress`
+(2027-01-06), `espresso-puck-prep-wdt` (2027-01-13), `grinder-retention-explained` (2027-01-19),
+`coffee-freshness-15-15-15-rule` (2027-01-21), `freezing-coffee` (2027-04-05),
+`cappuccino-vs-macchiato-vs-latte` (2027-04-19), `coffee-grinder-gift-guide` (2026-12-18).
+`james-hoffmann-moka-pot` recipe (dynamic `[slug].astro` route) and `glossary` hub remain open from
+prior batches.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
