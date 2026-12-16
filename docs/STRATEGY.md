@@ -5484,3 +5484,60 @@ need either locale support added to `GrinderTable.astro` first or a rework to av
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 26: single-dose-vs-hopper-grinders translated; its 3 stale cross-links backfilled (commit 96f7581)
+
+**Batch 26 (shipped):** Translated `/guides/single-dose-vs-hopper-grinders/` to es/de/fr. From the
+corrected sweep's remaining candidates (`water-hardness-by-state` 3, `single-dose-vs-hopper-grinders`
+3, `espresso-vs-pour-over-grind` 3, `descale-by-water-hardness` 3, `best-coffee-grinders` 3,
+`coffee-tasting-terms` 2), checked imports before choosing: `best-coffee-grinders.astro` pulls in
+`GrinderTable` and `RegionSwitch` (still avoided, per established precedent — `GrinderTable.astro`
+has no locale support); `descale-by-water-hardness.astro` and `water-hardness-by-state.astro` both
+depend on `HARDNESS_BANDS`/`HARDNESS_SOURCE` from `src/lib/water-hardness`, and the latter also
+imports `DiagramFigure`/`WaterHardnessMap` (locale support not checked this round).
+`single-dose-vs-hopper-grinders.astro` has neither dependency — just `grinderHref`/`grinders`/
+`displayName` — and it directly pairs with the already-translated `stepped-vs-stepless-grinders`
+(both "Buying advice" grinder-mechanism guides by author `laura`, already cross-linking each
+other), so it was the simplest, lowest-risk pick.
+
+127-line English original: hand-rolled cheapest-first table from `grinders` filtered by `category`
+(`single-dose` / `hopper-electric`), raw `g.best_for.join(', ')` (precedent confirmed via
+`grep -rln "best_for" src/pages/es src/pages/de src/pages/fr`, 6 existing hits), named grinders
+Baratza Encore, Mahlkönig EK43S, Timemore Sculptor 064S, DF64 Gen 2 left untranslated as product
+names always are, and a Specialty Coffee Association literature-review citation with its URL
+unchanged. Registered the three new slugs
+(`/es/molinillos-de-dosis-unica-frente-a-los-de-tolva/`, `/de/single-dose-vs-trichtermuehlen/`,
+`/fr/moulins-a-dose-unique-contre-moulins-a-tremie/`) in `i18n.ts`'s `TRANSLATIONS` map, reusing the
+exact title phrasing already in use on the batch-24 `stepped-vs-stepless-grinders` pages' existing
+fallback-labeled links to this guide. `/grinders/` (the large Phase-2-gated target) keeps its
+"(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback label in both new-page occurrences, same
+treatment any other still-untranslated target gets.
+
+**Cross-link backfill — all 3 identified stale links retired.** The 3
+`stepped-vs-stepless-grinders` translations from batch 24
+(`es/molinillos-de-ajuste-escalonado-frente-a-continuo.astro`,
+`de/gestufte-vs-stufenlose-muehlen.astro`, `fr/moulins-a-reglage-etage-contre-continu.astro`) each
+got a `singleDoseVsHopperHref` const, had the fallback label dropped from their link, and had their
+top-of-file doc comments rewritten to reflect that `single-dose-vs-hopper-grinders` now routes
+through `translationsFor` with no fallback label (only `/grinders/` remains on a fallback label on
+those three pages).
+
+Full check suite green (283 files through `astro check`, 0 errors, up from 280; 496 pages built, up
+from 493; 32349 internal links across 497 pages; 493 pages through check-copy; 495 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file). `git fetch` confirmed `HEAD` matched `FETCH_HEAD` before commit and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`47058eb..96f7581`).
+
+**Running total:** 26 of 97 remaining hand-authored English pages translated (adds
+`single-dose-vs-hopper-grinders`). Remaining "(en inglés)"-style candidates from the corrected,
+line-join-tolerant sweep, for a future batch: `water-hardness-by-state` (3 refs, map/data-heavy,
+locale support of `DiagramFigure`/`WaterHardnessMap` not yet checked), `espresso-vs-pour-over-grind`
+(3 refs, pulls brew-method data and a `GrinderTable` instance — would need either locale support
+added to `GrinderTable.astro` first or a rework to avoid it), `descale-by-water-hardness` (3 refs),
+`best-coffee-grinders` (3 refs), `coffee-tasting-terms` (2 refs). `/grinders/` remains the large
+remaining target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
