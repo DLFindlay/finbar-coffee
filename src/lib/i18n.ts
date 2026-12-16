@@ -215,6 +215,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/nitro-vs-normaler-cold-brew/',
     fr: '/fr/cold-brew-nitro-contre-cold-brew-classique/',
   },
+  '/guides/ristretto-vs-lungo-vs-espresso/': {
+    es: '/es/ristretto-frente-a-lungo-frente-a-espresso/',
+    de: '/de/ristretto-vs-lungo-vs-espresso/',
+    fr: '/fr/ristretto-contre-lungo-contre-espresso/',
+  },
   '/guides/hand-grinder-vs-electric/': {
     es: '/es/molinillo-manual-frente-a-electrico/',
     de: '/de/handmuehle-vs-elektrisch/',

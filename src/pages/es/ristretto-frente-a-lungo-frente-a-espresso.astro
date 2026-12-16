@@ -1,0 +1,129 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/ristretto-vs-lungo-vs-espresso-hero.jpg';
+
+/**
+ * Spanish translation of /guides/ristretto-vs-lungo-vs-espresso/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 58). `live: STAGE.ristrettoVsLungoVsEspresso` = 2026-12-13, already live.
+ * what-is-espresso (2027-02-08), dial-in-espresso (2027-01-05) and coffee-drinks-glossary are all
+ * still future-STAGE'd (confirmed via grep on src/lib/pages.ts), so all three `isLive()` gates are
+ * kept exactly as the English source has them. Inline SVG shot-volume bar chart translated in place.
+ */
+const title = 'Ristretto frente a lungo frente a espresso: qué significan realmente los nombres';
+const description =
+  'Ristretto, espresso y lungo son el mismo trago servido con menos, la cantidad estándar o más agua a través de la misma dosis, no tres bebidas distintas. Qué significa cada nombre y cómo se comparan los volúmenes.';
+const CHECKED = '2026-12-13';
+const whatIsEspressoLive = isLive('/guides/what-is-espresso/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
+const glossaryLive = isLive('/guides/coffee-drinks-glossary/');
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, «Ristretto vs Lungo: How Yield Changes an Espresso Shot»',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/ristretto-vs-lungo',
+  },
+};
+
+const SHOTS = [
+  { name: 'Ristretto', min: 15, max: 25, note: 'misma dosis, menos agua' },
+  { name: 'Espresso', min: 25, max: 40, note: 'el trago estándar' },
+  { name: 'Lungo', min: 45, max: 70, note: 'misma dosis, más agua' },
+];
+const MAXV = 75;
+const W = 640;
+const left = 110;
+const rowH = 44;
+const x = (v: number) => left + (v / MAXV) * (W - left - 20);
+const Hd = SHOTS.length * rowH + 30;
+
+const faq = [
+  {
+    q: '¿Es un ristretto más fuerte que un espresso?',
+    a: `En concentración, sí: ${S.scg.label.split(',')[0]} explica que un ristretto usa la misma dosis de café que un trago estándar pero deja pasar menos agua, por lo que es más concentrado por mililitro. No tiene más cafeína en total, ya que la cafeína se disuelve pronto en el trago y la dosis es la misma.`,
+  },
+  {
+    q: '¿Es un lungo lo mismo que un espresso doble?',
+    a: `No. ${S.scg.label.split(',')[0]} es explícito en que un doble usa aproximadamente el doble de café para hacer aproximadamente el doble de espresso, mientras que un lungo mantiene una dosis sencilla normal y simplemente deja pasar más agua, dando un trago más grande pero más suave.`,
+  },
+  {
+    q: '¿Tiene un lungo más cafeína que un espresso?',
+    a: 'Un poco más, no el doble. La cafeína se extrae pronto en un trago, así que alargar el agua añade sobre todo volumen y amargor en lugar de una cantidad proporcional de cafeína.',
+  },
+  {
+    q: '¿Cualquier cafetera de espresso puede preparar un ristretto o un lungo?',
+    a: 'Cualquier máquina que prepare un trago normal puede hacer cualquiera de los dos cambiando la molienda, la dosis o el tiempo del trago; algunas máquinas también tienen un botón dedicado de ristretto o lungo preconfigurado para una extracción más corta o más larga.',
+  },
+  {
+    q: '¿Cuál debería pedir o preparar?',
+    a: whatIsEspressoLive
+      ? 'Ristretto para un trago más pequeño, más concentrado y a menudo más dulce; lungo para uno más grande y suave; el espresso estándar se sitúa en medio. Nuestra guía de ajuste cubre cómo cambiar la molienda y la dosis para llegar al objetivo que quieras.'
+      : 'Ristretto para un trago más pequeño, más concentrado y a menudo más dulce; lungo para uno más grande y suave; el espresso estándar se sitúa en medio.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.ristrettoVsLungoVsEspresso} eyebrow="Espresso" author="kevin" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Ristretto frente a lungo frente a espresso', path: '/es/ristretto-frente-a-lungo-frente-a-espresso/' }]}>
+  <ArticleHero src={heroImage} alt="Tres tragos de espresso de distintos volúmenes, ristretto, espresso y lungo, uno al lado del otro" />
+  <div class="summary">
+    <p>
+      Ristretto, espresso y lungo no son tres bebidas distintas: son la misma dosis de café,
+      servida con menos, la cantidad estándar o más agua. La diferencia está por completo en
+      cuánto líquido sale, lo que cambia la concentración, la fuerza y lo amargo que sabe el trago.
+    </p>
+  </div>
+
+  <h2>El mismo café, distinta agua</h2>
+  <p>
+    Los tres parten de la misma cesta de café molido con la misma dosis. Lo que cambia es cuánta
+    agua se deja pasar, ya sea por la molienda, un ajuste de dosis o simplemente deteniendo el
+    trago antes o después:
+  </p>
+  <ul>
+    <li><strong>Ristretto</strong> («restringido» en italiano): el trago se detiene pronto, así que pasa menos agua a través de la misma dosis, produciendo una extracción más pequeña y concentrada.</li>
+    <li><strong>Espresso</strong>: el trago estándar{whatIsEspressoLive ? <> ‑ consulta <a href="/guides/what-is-espresso/">nuestro desglose completo de la definición oficial</a> para el volumen, la presión y la temperatura exactos que usa un trago de nivel competición</> : null}.</li>
+    <li><strong>Lungo</strong> («largo»): la misma dosis se deja correr más tiempo, con más agua pasando a través, dando un trago más grande pero más diluido y a menudo más amargo.</li>
+  </ul>
+
+  <DiagramFigure title="Volumen relativo del trago: ristretto, espresso y lungo" filename="ristretto-lungo-espresso-volumes" locale="es">
+    <svg viewBox={`0 0 ${W} ${Hd}`} role="img" aria-labelledby="shot-spectrum-title-es shot-spectrum-desc-es">
+      <title id="shot-spectrum-title-es">Volumen del trago según el nombre</title>
+      <desc id="shot-spectrum-desc-es">
+        {SHOTS.map((s) => `${s.name}: aproximadamente ${s.min}–${s.max} ml`).join('; ')}, rangos ilustrativos de Seattle Coffee Gear.
+      </desc>
+      {[0, 25, 50, 75].map((t) => (
+        <g>
+          <line x1={x(t)} x2={x(t)} y1="8" y2={Hd - 20} stroke="#D9CCB8" stroke-dasharray="2 4" />
+          <text x={x(t)} y={Hd - 6} text-anchor="middle" font-size="12" fill="#6B5F53">{t} ml</text>
+        </g>
+      ))}
+      {SHOTS.map((s, i) => (
+        <g>
+          <text x={left - 10} y={i * rowH + 24} text-anchor="end" font-size="13" fill="#2B1B14">{s.name}</text>
+          <rect x={x(0)} y={i * rowH + 8} width={x(s.max) - x(0)} height="20" rx="10" fill={i === 0 ? '#2B1B14' : i === 1 ? '#B5542D' : '#8F4021'} opacity={i === 2 ? 0.75 : 1} />
+          <rect x={x(0)} y={i * rowH + 8} width={x(s.min) - x(0)} height="20" rx="10" fill="#2B1B14" opacity="0.15" />
+        </g>
+      ))}
+    </svg>
+    <figcaption class="small muted">Rangos de volumen ilustrativos, no un estándar fijo; los volúmenes reales varían según la máquina, la cesta y la receta.</figcaption>
+  </DiagramFigure>
+
+  <h2>Sabor y fuerza</h2>
+  <p>
+    Un ristretto tiende a saber más dulce y menos amargo, ya que detener la extracción pronto deja
+    atrás más de los compuestos amargos y astringentes que se extraen más tarde. Un lungo avanza
+    más en esa extracción tardía, por lo que a menudo se describe como más suave en cuerpo pero más
+    amargo en sabor que un trago estándar.
+    {dialInLive ? <> Nuestra <a href="/guides/dial-in-espresso/">guía de ajuste</a> cubre cómo cambiar la molienda y la dosis para llegar a una proporción objetivo, el mismo mecanismo detrás de los tres tragos.</> : null}
+  </p>
+
+  <Faq items={faq} />
+  <Sources items={[{ ...S.scg, note: 'volúmenes de ristretto/lungo mencionados y la distinción del doble, usados para los rangos ilustrativos anteriores, en inglés' }]} checked={CHECKED} locale="es" />
+  <p class="small muted">
+    {glossaryLive ? <>Para las bebidas con leche construidas sobre un trago de espresso, consulta nuestro <a href="/guides/coffee-drinks-glossary/">glosario de bebidas de café</a>.</> : null}
+  </p>
+</Article>
