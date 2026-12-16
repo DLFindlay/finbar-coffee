@@ -7736,3 +7736,43 @@ Remaining outstanding from slice 6, unchanged by this one:
 - **`data/grinders.json`'s `step_note` field** (free-text per-grinder prose) is still untranslated
   and renders in English on translated pages, inside the FAQ JSON-LD. A separate, larger
   undertaking (32 grinders × 3 locales) not yet scoped.
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 8: step_note translated — Phase 2 complete
+
+Closes the second and last gap slice 6/7 flagged as outstanding, and with it the whole originally
+approved /grinders/ Phase 2 scope (translating the 204 combo pages, the 32 per-grinder pages, and
+the hub into es/de/fr).
+
+- **New `src/lib/i18n-step-notes.ts`**: `STEP_NOTE_I18N`, a `Record<Locale, Record<grinderId,
+  string>>` holding a translated version of every one of the 40 grinders in `data/grinders.json`
+  that has a `step_note` (free-text prose on how that specific grinder's adjustment ring/dial
+  works, e.g. "12.5 microns per click (200 total clicks)" up to multi-sentence notes on hybrid
+  macro/micro mechanisms, burr-set swaps, or known reviewer caveats). Translated line by line with
+  every number, unit, model name and brand name preserved exactly — this is translated prose, not
+  paraphrase or summary, since the English original is itself a factual spec, not marketing copy.
+  A grinder/locale pair not in the dictionary falls back to the English `step_note` string from
+  the data file, the same fallback pattern used everywhere else on this site for an
+  as-yet-untranslated field.
+- **`src/pages/grinders/[id].astro`** now resolves `const stepNote = locale ?
+  (STEP_NOTE_I18N[locale][g.id] ?? g.step_note) : g.step_note` and uses `stepNote` in both places
+  it previously hardcoded `g.step_note` on the translated-page branch: the FAQ JSON-LD's "stepped
+  or stepless" answer, and the visible `<blockquote class="gp-note">` under "Burrs and
+  adjustment". The English (no-`t`) branch's own FAQ answer is untouched, since it was already
+  correctly using the raw English `g.step_note`.
+- **Verification**: `tsc --noEmit` clean; `astro check` 389 files/0/0/0; full `build` 1480 pages
+  (unchanged count); `check-links` 110203 links/1481 pages; `check-copy` 1477 pages; `check-mobile`
+  1479 pages; `check-creatives` clean; `npm test` 5/5 — all pass. Spot-checked the rendered
+  blockquote text for `baratza-sette-270` (one of the longer, hybrid-mechanism notes) in all three
+  locales and confirmed the translated text matches the dictionary and the English page is
+  byte-for-byte unchanged except the FAQ copy. Diffed the full English `/grinders/` tree
+  before/after this slice: every page differed only in the already-known random
+  `diagram-<hash>-dialog` id — no content regression.
+- Commit: `64df075` (fetched/compared first against `FETCH_HEAD`, matched, no concurrent pushes).
+  Pushed clean.
+
+**`/grinders/` Phase 2 is now complete.** Every one of the 204 grinder×brew-method combo pages,
+all 32 per-grinder pages (including their inline SVG diagrams and step_note prose), and the
+`/grinders/` hub itself are translated and cross-linked correctly in es/de/fr, with working
+hreflang in both directions, translated breadcrumbs throughout, and no known remaining English-only
+reader-facing text on any of the 708+ translated pages in this family. No further outstanding items
+from this gap list remain.
