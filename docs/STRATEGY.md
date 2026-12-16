@@ -6580,3 +6580,59 @@ next natural candidate to scope and translate.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 46: lesser-known-coffee-drinks → es/de/fr
+
+Translated `/guides/lesser-known-coffee-drinks/` (the companion drinks glossary covering café
+cubano, kaffeost, mazagran, caffè shakerato, breve, and the "eye" family) into Spanish, German and
+French. No `published` prop on the English source and no embedded diagram, confirmed clear in
+batch 43's scoping pass. Registered three new slugs in `src/lib/i18n.ts`:
+`/es/bebidas-de-cafe-poco-conocidas/`, `/de/wenig-bekannte-kaffeegetraenke/`,
+`/fr/boissons-au-cafe-peu-connues/`.
+
+Two of this page's three cross-links are still STAGE-gated, not translated: `coffee-drinks-glossary`
+(the standing exclusion) keeps a plain English href with a translated anchor label, and
+`cafe-au-lait` (`STAGE.cafeAuLaitGlossary = 2027-01-12`, still after today's build date) is wrapped
+in an `isLive('/guides/cafe-au-lait/')` check with an English href inside, the same `hoffmannLive`
+pattern used for the still-untranslated moka-pot recipe in batch 41 -- this is a new instance of
+that pattern against a different gated page, worth watching for when `cafe-au-lait` itself goes
+live and needs a `translationsFor` swap plus its own translation. `caffeine-calculator` is already
+translated and routed through `translationsFor` in all three files. The Canadiano-omission rationale
+and every sourced term definition were translated faithfully, with no softening or rewording of the
+sourcing discipline. No cross-link backfill needed -- `grep -rl "lesser-known-coffee-drinks"
+src/pages/es src/pages/de src/pages/fr` found no already-shipped page linking to it.
+
+One slip caught by `astro check` before commit: all three files initially carried a leftover,
+unused `PATH` const copied from the English source (superseded by each file's own locale-specific
+path const used in `definedTermSetSchema` and breadcrumbs) -- `ts(6133)` flagged it as a hint in
+all three files; removed from each. Also caught and fixed: three German em dashes in prose
+(`check-copy`'s no-em-dash rule), reworded as commas rather than left in.
+
+Full check suite green: `npx astro check` → 343 files, 0 errors, 0 warnings, 0 hints (up from 340);
+`npm run build` → 556 pages (up from 553); `npm run check-links` → 35348 internal links across 557
+pages all resolve; `npm run check-copy` → 553 pages pass; `npm run check-mobile` → 555 pages fit
+320px with frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash
+grep across every new file this batch → clean after the German fix, zero hits. Unicode-escape
+verification on the French file → zero literal `’` sequences, actual apostrophe characters
+confirmed rendered via a follow-up grep. `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`eecd790`) before commit (`980b482`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`eecd790..980b482`).
+
+**Running total:** 46 of 97 remaining hand-authored English pages translated (adds
+`lesser-known-coffee-drinks`). 31 of 67 guides under `/guides/` now translated. `/grinders/` remains
+the large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary`, `brewing-by-roast-level` and now also `cafe-au-lait` remain excluded until
+their respective `STAGE` dates pass.
+
+All three "already scoped clear" candidates from batch 43's pass (`lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `why-finland-drinks-the-most-coffee`) are now translated. Next
+candidates to scope: no specific pages pre-identified this batch -- the next step is a fresh sweep
+of `src/pages/guides/*.astro` for untranslated pages clear of a `published` prop and any embedded
+diagram, per the standing batch-32/37 scoping method. Known still-open items: `james-hoffmann-moka-pot`
+recipe (dynamic `[slug].astro` route backed by a data file, needs a different approach than the
+standing pattern, still not investigated), `glossary` hub (deferred until `coffee-drinks-glossary`
+and `coffee-bean-and-roast-terms` are translatable), the diagram-locale gap from batch 37 (blocks
+`coffee-bean-and-roast-terms` and `what-is-espresso`).
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
