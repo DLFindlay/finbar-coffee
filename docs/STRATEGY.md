@@ -5541,3 +5541,61 @@ remaining target, still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 27: descale-by-water-hardness translated; its 3 stale cross-links backfilled (commit 32ae0c7)
+
+**Batch 27 (shipped):** Translated `/guides/descale-by-water-hardness/` to es/de/fr. Checked
+`WaterHardnessMap.astro` and `DiagramFigure.astro` while scoping: `DiagramFigure` already has
+locale support (`locale?: Locale` prop), but `WaterHardnessMap` has none — hardcoded English legend
+labels ("Soft", "Moderately hard", "Hard", "Very hard") and tooltip text baked into the SVG, so
+`water-hardness-by-state` still needs that component's locale support added before it can be
+translated (deferred to a future batch). `descale-by-water-hardness.astro` has neither dependency —
+only `HARDNESS_BANDS`/`HARDNESS_SOURCE` from `src/lib/water-hardness` and no map/diagram import — so
+it was translated directly without blocking on `WaterHardnessMap`.
+
+127-line English original (author `finbar`, eyebrow "Coffee statistics"): sourced guide citing
+Nespresso, Seattle Coffee Gear (two separate articles) and De'Longhi, with their URLs and citation
+labels left untranslated as publication/brand names always are in this rollout. `HARDNESS_BANDS`
+carries a `label: HardnessClass` field ('Soft' | 'Moderately hard' | 'Hard' | 'Very hard') rendered
+as the main table's row headers — a closed four-item vocabulary, unlike the open-ended `step_note`/
+`best_for` fields that stay raw elsewhere in this rollout. Since it is small, closed and prominent
+(not a supplementary annotation), each locale page translates it via a small local `bandLabel: Record<HardnessClass, string>`
+map rather than reading it raw (ES: Blanda/Moderadamente dura/Dura/Muy dura; DE: Weich/Mittelhart/
+Hart/Sehr hart; FR: Douce/Moyennement dure/Dure/Très dure) — no existing precedent covered this
+field, so this is a judgment call for future batches touching the same dataset to follow.
+`descale-schedule-generator` (already translated) routes through `translationsFor` with no
+fallback label; `water-hardness-by-state` and `best-water-for-coffee` (both still untranslated)
+keep their "(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback labels. Registered the three new
+slugs (`/es/con-que-frecuencia-descalcificar-segun-la-dureza-del-agua/`,
+`/de/wie-oft-entkalken-je-nach-wasserhaerte/`,
+`/fr/a-quelle-frequence-detartrer-selon-la-durete-de-leau/`) in `i18n.ts`'s `TRANSLATIONS` map,
+reusing the exact title phrasing already in use on the three `descale-schedule-generator`
+translations' existing fallback-labeled links to this guide.
+
+**Cross-link backfill — all 3 identified stale links retired.** The 3 `descale-schedule-generator`
+translations (`es/generador-de-calendario-de-descalcificacion.astro`,
+`de/entkalkungskalender-generator.astro`, `fr/generateur-calendrier-detartrage.astro`) each got a
+`descaleByHardnessHref` const, had the fallback label dropped from their link, and had their
+top-of-file doc comments extended with a sentence noting `descale-by-water-hardness` is now
+translated and routes through `translationsFor` with no fallback label.
+
+Full check suite green (286 files through `astro check`, 0 errors, up from 283; 499 pages built, up
+from 496; 32479 internal links across 500 pages; 496 pages through check-copy; 498 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file). `git fetch` confirmed `HEAD` matched `FETCH_HEAD` before commit and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`1addb10..32ae0c7`).
+
+**Running total:** 27 of 97 remaining hand-authored English pages translated (adds
+`descale-by-water-hardness`). Remaining "(en inglés)"-style candidates from the corrected,
+line-join-tolerant sweep, for a future batch: `water-hardness-by-state` (3 refs — now blocked
+specifically on adding locale support to `WaterHardnessMap.astro`, since `DiagramFigure` itself is
+already locale-ready), `espresso-vs-pour-over-grind` (3 refs, pulls brew-method data and a
+`GrinderTable` instance — would need either locale support added to `GrinderTable.astro` first or a
+rework to avoid it), `best-coffee-grinders` (3 refs, same `GrinderTable`/`RegionSwitch` blocker),
+`coffee-tasting-terms` (2 refs). `/grinders/` remains the large remaining target, still gated
+behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
