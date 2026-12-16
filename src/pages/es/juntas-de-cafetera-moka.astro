@@ -1,0 +1,187 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-gaskets-hero.jpg';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/moka-pot-gaskets/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 40). No `published` prop on the English source (evergreen, live) and no embedded diagram.
+ * `moka-pot-sizes` and `moka-pots-compared` (both already translated) are routed through
+ * `translationsFor`. Part codes, SKUs and product URLs are copied verbatim from the English
+ * source (Bialetti's own US-store URLs and codes; these aren't translatable content).
+ */
+const title = 'Juntas de cafetera moka: qué recambio Bialetti encaja en tu cafetera';
+const description =
+  'Bialetti vende las juntas de sus cafeteras moka por tamaño y modelo, no por diámetro. Cada juego de juntas Bialetti, su referencia y las cafeteras a las que encaja, más los consejos de Bialetti para limpiar el sello y la válvula.';
+const CHECKED = '2026-12-08';
+const US = 'https://www.bialetti.com/us_en/';
+
+const ALUMINIUM = [
+  { size: '1 taza', name: '3 juntas de goma y 1 placa filtro', sku: '0800031/NP', fits: 'no se indica más allá de «Moka de 1 taza»', url: `${US}set-of-1-gasket-and-1-filter-holder-for-mokina-2.html` },
+  { size: '2 tazas', name: '3 juntas y 1 placa filtro', sku: '0800002', fits: 'Moka Express, Moka Elettrika, Dama, Mini Express', url: `${US}bialetti-2-cup-gasket-filter-plate-set-0800002.html` },
+  { size: '3 y 4 tazas', name: '3 juntas de goma y 1 placa filtro', sku: '0800033/NP', fits: 'no se indica más allá de «cafetera Bialetti»', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-3-4-cup-moka-pots.html` },
+  { size: '6 tazas', name: '3 juntas de goma y 1 placa filtro', sku: '0800034/NP', fits: 'no se indica más allá de «cafetera moka de 6 tazas»', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-6-cup-moka-pots.html` },
+  { size: '9 tazas', name: '3 juntas de goma y 1 filtro', sku: '0800035/NP', fits: 'Moka Express, Dama (la tienda italiana añade Junior y Morenita)', url: `${US}3-rubber-gaskets-1-filter-for-9-cup-moka-pots.html` },
+  { size: '12 tazas', name: '3 juntas y 1 placa filtro', sku: '0800036/NP', fits: 'Moka Express', url: `${US}12-cup-moka-express-gasket-filter-set-0800036-bialetti.html` },
+  { size: '18 tazas', name: 'Junta de goma (la placa filtro se vende aparte, 0800008)', sku: '0800007', fits: 'Moka Express', url: `${US}set-of-3-gaskets-and-1-filter-holder-for-18-cup.html` },
+];
+const STEEL = [
+  { size: '4 tazas', sku: '0800411/CN', url: `${US}bialetti-4-cup-gasket-filter-plate-0800411-cn.html` },
+  { size: '6 tazas', sku: '0800412/CN', url: `${US}bialetti-6-cup-gasket-filter-plate-0800412-cn.html` },
+  { size: '10 tazas', sku: '0800413/CN', url: `${US}bialetti-10-cup-gasket-filter-plate-0800413-cn.html` },
+];
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').es ?? '/guides/moka-pot-sizes/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').es ?? '/guides/moka-pots-compared/';
+
+const faq = [
+  {
+    q: '¿Cómo sé qué junta encaja en mi cafetera moka?',
+    a: 'Guíate por el fabricante, el modelo y el tamaño en tazas. Bialetti vende sus juntas por tamaño en tazas e indica los modelos que encajan en cada juego: por ejemplo, el juego de 2 tazas encaja en la Moka Express, la Moka Elettrika, la Dama y la Mini Express. Las cafeteras de aluminio y las de acero inoxidable usan juegos distintos.',
+  },
+  {
+    q: '¿Las juntas de Bialetti son de goma o de silicona?',
+    a: 'Depende de la cafetera. Bialetti indica juntas de goma para sus cafeteras de aluminio como la Moka Express (la tienda italiana especifica goma natural) y juntas de silicona para sus cafeteras de acero inoxidable, la Venus, la Kitty, la Musa y la Class.',
+  },
+  {
+    q: '¿Por qué los juegos de juntas de Bialetti incluyen una placa filtro?',
+    a: 'La junta sujeta la placa filtro en la parte superior de la cafetera, y Bialetti las vende juntas. La marca dice que renovar las juntas desgastadas y la placa filtro ayuda a mantener un sello correcto entre las cámaras superior e inferior.',
+  },
+  {
+    q: '¿Cómo se limpia la junta de una cafetera moka?',
+    a: 'Bialetti recomienda sacar la junta y limpiar toda su superficie con un paño humedecido en agua. También indica lavar la cafetera solo con agua, nunca con jabón ni en el lavavajillas, y comprobar que los orificios de la placa filtro no estén obstruidos.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetera italiana" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Juntas de cafetera moka', path: '/es/juntas-de-cafetera-moka/' }]}>
+  <ArticleHero src={heroImage} alt="Una cafetera moka desmontada mostrando su junta de goma y la placa filtro" />
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> compra la junta para el fabricante, modelo y tamaño en tazas de tu
+      cafetera. Así es como las vende Bialetti, normalmente como tres juntas con una placa filtro
+      nueva, e indica qué cafeteras encajan en cada juego. No publica los diámetros de las juntas, así
+      que tampoco lo hacemos nosotros. Las cafeteras de aluminio como la Moka Express usan juntas de
+      goma; las de acero inoxidable de Bialetti usan un juego de silicona aparte.
+    </p>
+  </div>
+
+  <h2>Qué hace la junta</h2>
+  <p>
+    La junta es el anillo que va en la mitad superior de la cafetera, sujetando la placa filtro en su
+    sitio y sellando la unión cuando se enroscan las dos mitades. Bialetti describe sus juegos de
+    recambio como una ayuda para «mantener un sello correcto entre las cámaras superior e inferior y
+    favorecer un rendimiento de extracción constante». Ese sello es lo que permite que se genere
+    presión en la base. Su propia guía sobre cómo funciona la moka señala la junta y la válvula como
+    los componentes importantes más allá de las cámaras básicas.
+  </p>
+
+  <h2>Cafeteras de aluminio Bialetti (Moka Express y otras)</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Juegos de juntas Bialetti para cafeteras de aluminio (desplazamiento lateral en pantallas pequeñas)">
+    <table>
+      <caption>De las páginas de recambios de Bialetti, comprobado el 8 de diciembre de 2026. «Encaja en» usa las propias palabras de Bialetti.</caption>
+      <thead>
+        <tr><th scope="col">Tamaño de la cafetera</th><th scope="col">Qué incluye el juego</th><th scope="col">Referencia Bialetti</th><th scope="col">Encaja en</th></tr>
+      </thead>
+      <tbody>
+        {ALUMINIUM.map((g) => (
+          <tr>
+            <th scope="row">{g.size}</th>
+            <td><a href={g.url} rel="noopener">{g.name}</a></td>
+            <td>{g.sku}</td>
+            <td>{g.fits}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cafeteras de acero inoxidable Bialetti (Venus, Kitty, Musa, Class)</h2>
+  <p>
+    Las cafeteras de acero de Bialetti llevan un juego distinto: una junta de silicona y una placa
+    filtro de acero inoxidable. Bialetti indica que cada una de ellas es compatible con la Venus, la
+    Kitty, la Musa y la Class.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Juegos de juntas Bialetti para cafeteras de acero inoxidable (desplazamiento lateral en pantallas pequeñas)">
+    <table>
+      <caption>De la tienda estadounidense de Bialetti, comprobado el 8 de diciembre de 2026.</caption>
+      <thead>
+        <tr><th scope="col">Tamaño de la cafetera</th><th scope="col">Referencia Bialetti</th></tr>
+      </thead>
+      <tbody>
+        {STEEL.map((g) => (
+          <tr><th scope="row">{g.size}</th><td><a href={g.url} rel="noopener">{g.sku}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    La tienda australiana de Bialetti también indica un juego aparte de filtro y junta para la
+    Brikka Induction de 4 tazas, y para cafeteras de acero inoxidable de 2 y 4 tazas. Otros
+    fabricantes, como Alessi, usan sus propios recambios; consulta con ellos para encontrar la pieza
+    correcta.
+  </p>
+
+  <h2>Cuidar la junta y la válvula</h2>
+  <p>La propia guía de cuidado de Bialetti cubre ambas:</p>
+  <ul>
+    <li>
+      Solo agua. Enjuaga la cafetera con agua después de cada uso. Bialetti dice que nunca se use
+      jabón ni el lavavajillas, ya que podría dejar un sabor desagradable o alterar la superficie del
+      metal.
+    </li>
+    <li>
+      Limpia la junta. Para limpiarla, sácala de la cafetera y pasa un paño humedecido en agua por
+      toda su superficie.
+    </li>
+    <li>
+      Seca antes de montar de nuevo. Bialetti dice que no se vuelva a montar la cafetera hasta que
+      cada pieza esté completamente seca, para evitar la oxidación.
+    </li>
+    <li>
+      Revisa la placa filtro. Comprueba que sus orificios no estén obstruidos; Bialetti sugiere usar
+      un cepillo de dientes suave o la punta de una aguja.
+    </li>
+    <li>
+      Mantén la válvula en movimiento. Limpia la válvula de seguridad con agua caliente y, al
+      lavarla, mueve a lo largo de su eje el pequeño pistón que sobresale, para que la cal no la
+      bloquee. Bialetti recomienda agua filtrada o embotellada para frenar la acumulación de cal.
+    </li>
+    <li>
+      Descalcifica de vez en cuando. Llena la base con agua y dos cucharaditas de ácido cítrico o
+      vinagre, haz que pase sin café, tira ese líquido y enjuaga.
+    </li>
+  </ul>
+  <p>
+    Para una cafetera nueva, Bialetti sugiere enjuagarla, pasar un ciclo solo con agua, y después
+    hacer al menos tres cafés que se tirarán antes de beber uno, para que los aceites del café cubran
+    el interior.
+  </p>
+
+  <h2>Señales de que toca cambiarla</h2>
+  <p>
+    Bialetti no da un calendario de sustitución. Sus juegos se venden para «sustituir juntas
+    desgastadas o dañadas», así que cambia la junta cuando se vea desgastada o dañada, o cuando la
+    cafetera ya no selle bien entre las dos mitades. Asegúrate siempre de acertar con el tamaño
+    {sizesHref && (<> (nuestra <a href={sizesHref}>guía de tamaños</a> indica cuánto da cada tamaño de Bialetti)</>)}.
+    {comparedHref && (<> Si lo que quieres es comprar una cafetera nueva, consulta <a href={comparedHref}>cafeteras moka comparadas</a>.</>)}
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { label: 'Tienda estadounidense de Bialetti, recambios', url: `${US}shop/spare-parts.html`, note: 'cada juego de juntas, su referencia y compatibilidad (páginas de cada juego enlazadas en las tablas)' },
+      { label: 'Bialetti, juego de 3 juntas y 1 soporte filtro para el modelo de 9 tazas (tienda italiana)', url: 'https://www.bialetti.com/it_en/set-of-3-gaskets-and-1-filter-holder-for-9-cup-model.html', note: 'goma natural; compatibilidad con Junior y Morenita' },
+      { label: 'Bialetti Australia, recambio de filtro y junta', url: 'https://www.bialetti.com/au_en/shop/accessories/spare-parts/filter-gasket.html', note: 'juegos para la Brikka y cafeteras de acero inoxidable' },
+      { label: 'Bialetti, «Cómo limpiar la cafetera en casa: remedios naturales y eficaces»', url: 'https://www.bialetti.com/it_en/inspiration/post/how-to-clean-the-coffee-pot-at-home-natural-and-effective-remedies', note: 'limpieza de la cafetera, la junta y la placa filtro; descalcificación; curado de una cafetera nueva, en inglés' },
+      { label: 'Bialetti, «La válvula de la moka: un pequeño componente de notable importancia»', url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance', note: 'limpieza de la válvula y cal, en inglés' },
+      { label: 'Bialetti, «Cómo funciona la Moka: levanta la tapa y descubre todos sus secretos»', url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works', note: 'la junta y la válvula como componentes clave, en inglés' },
+    ]}
+  />
+</Article>

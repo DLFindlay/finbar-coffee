@@ -4,7 +4,6 @@ import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
-import { isLive } from '../../lib/pages';
 import { translationsFor } from '../../lib/i18n';
 
 /**
@@ -119,7 +118,7 @@ const ROWS: { key: keyof Pot; label: string }[] = [
 ];
 
 const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
-const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').fr ?? '/guides/moka-pot-gaskets/';
 
 const faq = [
   {
@@ -234,7 +233,7 @@ const faq = [
 
   <h2>Laquelle choisir</h2>
   <ul>
-    <li>Sur gaz ou plaque électrique, la Moka Express offre la plus large gamme de tailles et des pièces détachées vendues pour chaque taille{gasketsLive && (<> (voir <a href="/guides/moka-pot-gaskets/">quel joint convient</a>)</>)}.</li>
+    <li>Sur gaz ou plaque électrique, la Moka Express offre la plus large gamme de tailles et des pièces détachées vendues pour chaque taille (voir <a href={gasketsHref}>quel joint convient</a>).</li>
     <li>Sur induction, choisissez la Venus ou la 9090 en acier, ou les versions induction de la Moka et de la Pulcina d'Alessi. Vérifiez que votre plaque détecte une petite base : Alessi précise qu'elle doit s'activer pour une base de 90 mm.</li>
     <li>Pour quelque chose de plus proche de la mousse d'espresso, la Brikka est celle conçue pour cela.</li>
     <li>Pour la taille, souvenez-vous qu'une « tasse » de cafetière italienne est une portion taille espresso{sizesHref && (<> ; notre <a href={sizesHref}>guide des tailles</a> montre ce que donne chaque taille</>)}.</li>

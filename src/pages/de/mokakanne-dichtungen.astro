@@ -1,0 +1,186 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-gaskets-hero.jpg';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/moka-pot-gaskets/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 40). No `published` prop on the English source (evergreen, live) and no embedded diagram.
+ * `moka-pot-sizes` and `moka-pots-compared` (both already translated) are routed through
+ * `translationsFor`. Part codes, SKUs and product URLs are copied verbatim from the English
+ * source (Bialetti's own US-store URLs and codes; these aren't translatable content).
+ */
+const title = 'Mokakannen-Dichtungen: welches Bialetti-Ersatzteil zu welcher Kanne passt';
+const description =
+  'Bialetti verkauft Dichtungen für Mokakannen nach Kannengröße und Modell, nicht nach Durchmesser. Jedes Bialetti-Dichtungsset, seine Teilenummer und die passenden Kannen, dazu Bialettis eigene Tipps zur Pflege von Dichtung und Ventil.';
+const CHECKED = '2026-12-08';
+const US = 'https://www.bialetti.com/us_en/';
+
+const ALUMINIUM = [
+  { size: '1 Tasse', name: '3 Gummidichtungen und 1 Filterplatte', sku: '0800031/NP', fits: 'nicht näher angegeben als „1-Tassen-Moka“', url: `${US}set-of-1-gasket-and-1-filter-holder-for-mokina-2.html` },
+  { size: '2 Tassen', name: '3 Dichtungen und 1 Filterplatte', sku: '0800002', fits: 'Moka Express, Moka Elettrika, Dama, Mini Express', url: `${US}bialetti-2-cup-gasket-filter-plate-set-0800002.html` },
+  { size: '3 und 4 Tassen', name: '3 Gummidichtungen und 1 Filterplatte', sku: '0800033/NP', fits: 'nicht näher angegeben als „Bialetti-Kaffeekanne“', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-3-4-cup-moka-pots.html` },
+  { size: '6 Tassen', name: '3 Gummidichtungen und 1 Filterplatte', sku: '0800034/NP', fits: 'nicht näher angegeben als „6-Tassen-Mokakanne“', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-6-cup-moka-pots.html` },
+  { size: '9 Tassen', name: '3 Gummidichtungen und 1 Filter', sku: '0800035/NP', fits: 'Moka Express, Dama (der italienische Shop ergänzt Junior und Morenita)', url: `${US}3-rubber-gaskets-1-filter-for-9-cup-moka-pots.html` },
+  { size: '12 Tassen', name: '3 Dichtungen und 1 Filterplatte', sku: '0800036/NP', fits: 'Moka Express', url: `${US}12-cup-moka-express-gasket-filter-set-0800036-bialetti.html` },
+  { size: '18 Tassen', name: 'Gummidichtung (Filterplatte separat erhältlich, 0800008)', sku: '0800007', fits: 'Moka Express', url: `${US}set-of-3-gaskets-and-1-filter-holder-for-18-cup.html` },
+];
+const STEEL = [
+  { size: '4 Tassen', sku: '0800411/CN', url: `${US}bialetti-4-cup-gasket-filter-plate-0800411-cn.html` },
+  { size: '6 Tassen', sku: '0800412/CN', url: `${US}bialetti-6-cup-gasket-filter-plate-0800412-cn.html` },
+  { size: '10 Tassen', sku: '0800413/CN', url: `${US}bialetti-10-cup-gasket-filter-plate-0800413-cn.html` },
+];
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').de ?? '/guides/moka-pot-sizes/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').de ?? '/guides/moka-pots-compared/';
+
+const faq = [
+  {
+    q: 'Woher weiß ich, welche Dichtung zu meiner Mokakanne passt?',
+    a: 'Nach Hersteller, Modell und Tassengröße gehen. Bialetti verkauft seine Dichtungen nach Tassengröße und listet die Modelle, zu denen jedes Set passt: Das 2-Tassen-Set passt etwa zur Moka Express, Moka Elettrika, Dama und Mini Express. Aluminiumkannen und Edelstahlkannen verwenden unterschiedliche Sets.',
+  },
+  {
+    q: 'Sind Bialetti-Dichtungen aus Gummi oder Silikon?',
+    a: 'Beides, je nach Kanne. Bialetti nennt Gummidichtungen für seine Aluminiumkannen wie die Moka Express (der italienische Shop gibt das Material als Naturkautschuk an) und Silikondichtungen für seine Edelstahlkannen, die Venus, Kitty, Musa und Class.',
+  },
+  {
+    q: 'Warum liegt den Bialetti-Dichtungssets eine Filterplatte bei?',
+    a: 'Die Dichtung hält die Filterplatte im oberen Teil der Kanne, und Bialetti verkauft sie zusammen. Der Hersteller sagt, das Erneuern von abgenutzten Dichtungen und der Filterplatte helfe, eine korrekte Abdichtung zwischen oberer und unterer Kammer zu erhalten.',
+  },
+  {
+    q: 'Wie reinige ich die Dichtung einer Mokakanne?',
+    a: 'Bialetti empfiehlt, die Dichtung herauszunehmen und ihre gesamte Oberfläche mit einem in Wasser getränkten Tuch abzuwischen. Außerdem solle die Kanne nur mit Wasser gereinigt werden, nie mit Spülmittel oder in der Spülmaschine, und die Löcher der Filterplatte sollten auf Verstopfung geprüft werden.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Mokakanne" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mokakanne-Dichtungen', path: '/de/mokakanne-dichtungen/' }]}>
+  <ArticleHero src={heroImage} alt="Eine zerlegte Mokakanne mit Gummidichtung und Filterplatte" />
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> Kaufe die Dichtung passend zu Hersteller, Modell und Tassengröße
+      deiner Kanne. So verkauft Bialetti sie, meist als drei Dichtungen mit einer neuen Filterplatte,
+      und nennt dazu, zu welchen Kannen jedes Set passt. Durchmesser gibt der Hersteller nicht an,
+      daher tun wir es auch nicht. Aluminiumkannen wie die Moka Express verwenden Gummidichtungen;
+      Bialettis Edelstahlkannen nutzen ein eigenes Silikonset.
+    </p>
+  </div>
+
+  <h2>Was die Dichtung leistet</h2>
+  <p>
+    Die Dichtung ist der Ring in der oberen Kannenhälfte, der die Filterplatte an ihrem Platz hält
+    und die Verbindung abdichtet, wenn beide Hälften zusammengeschraubt werden. Bialetti beschreibt
+    seine Ersatzsets als Hilfe, um „eine korrekte Abdichtung zwischen oberer und unterer Kammer zu
+    erhalten und eine gleichbleibende Brühleistung zu unterstützen“. Diese Abdichtung ist es, die den
+    Druckaufbau im Unterteil ermöglicht. Die eigene Anleitung des Herstellers zur Funktionsweise der
+    Moka nennt Dichtung und Ventil als wichtige Bauteile über die Grundkammern hinaus.
+  </p>
+
+  <h2>Bialetti-Aluminiumkannen (Moka Express und andere)</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bialetti-Dichtungssets für Aluminiumkannen (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <caption>Von Bialettis Ersatzteilseiten, geprüft am 8. Dezember 2026. „Passt zu“ ist Bialettis eigene Formulierung.</caption>
+      <thead>
+        <tr><th scope="col">Kannengröße</th><th scope="col">Setinhalt</th><th scope="col">Bialetti-Code</th><th scope="col">Passt zu</th></tr>
+      </thead>
+      <tbody>
+        {ALUMINIUM.map((g) => (
+          <tr>
+            <th scope="row">{g.size}</th>
+            <td><a href={g.url} rel="noopener">{g.name}</a></td>
+            <td>{g.sku}</td>
+            <td>{g.fits}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Bialetti-Edelstahlkannen (Venus, Kitty, Musa, Class)</h2>
+  <p>
+    Bialettis Stahlkannen verwenden ein anderes Set: eine Silikondichtung und eine Filterplatte aus
+    Edelstahl. Bialetti führt diese als kompatibel mit Venus, Kitty, Musa und Class.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bialetti-Dichtungssets für Edelstahlkannen (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <caption>Vom US-Shop von Bialetti, geprüft am 8. Dezember 2026.</caption>
+      <thead>
+        <tr><th scope="col">Kannengröße</th><th scope="col">Bialetti-Code</th></tr>
+      </thead>
+      <tbody>
+        {STEEL.map((g) => (
+          <tr><th scope="row">{g.size}</th><td><a href={g.url} rel="noopener">{g.sku}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Bialettis australischer Shop führt zudem ein separates Filter-und-Dichtungs-Set für die
+    4-Tassen-Brikka Induction sowie für Edelstahlkannen mit 2 und 4 Tassen. Andere Hersteller wie
+    Alessi verwenden eigene Teile; bei diesen direkt nach der passenden Dichtung fragen.
+  </p>
+
+  <h2>Pflege von Dichtung und Ventil</h2>
+  <p>Bialettis eigene Pflegeanleitung deckt beides ab:</p>
+  <ul>
+    <li>
+      Nur Wasser. Die Kanne nach jedem Gebrauch mit Wasser ausspülen. Bialetti rät von Spülmittel und
+      Spülmaschine ab, da dies einen unangenehmen Geschmack hinterlassen oder die Metalloberfläche
+      verändern könne.
+    </li>
+    <li>
+      Dichtung abwischen. Zum Reinigen aus der Kanne nehmen und ihre gesamte Oberfläche mit einem in
+      Wasser getränkten Tuch abwischen.
+    </li>
+    <li>
+      Vor dem Zusammenbau trocknen lassen. Bialetti rät, die Kanne erst wieder zusammenzusetzen, wenn
+      jedes Teil vollständig trocken ist, um Oxidation zu vermeiden.
+    </li>
+    <li>
+      Filterplatte prüfen. Sicherstellen, dass ihre Löcher nicht verstopft sind; Bialetti empfiehlt
+      eine weiche Zahnbürste oder eine Nadelspitze.
+    </li>
+    <li>
+      Ventil beweglich halten. Das Sicherheitsventil mit heißem Wasser reinigen und dabei den kleinen
+      herausragenden Stift entlang seiner Achse bewegen, damit sich kein Kalk festsetzt. Bialetti
+      empfiehlt gefiltertes oder abgefülltes Wasser, um die Kalkbildung zu verlangsamen.
+    </li>
+    <li>
+      Gelegentlich entkalken. Das Unterteil mit Wasser und zwei Teelöffeln Zitronensäure oder Essig
+      füllen, einmal ohne Kaffee durchlaufen lassen, die Flüssigkeit wegschütten, dann ausspülen.
+    </li>
+  </ul>
+  <p>
+    Bei einer neuen Kanne empfiehlt Bialetti, sie auszuspülen, einmal nur mit Wasser durchlaufen zu
+    lassen und danach mindestens drei Kannen Kaffee zuzubereiten, die weggeschüttet werden, bevor man
+    selbst trinkt, damit sich die Kaffeeöle im Inneren absetzen.
+  </p>
+
+  <h2>Anzeichen für einen Austausch</h2>
+  <p>
+    Bialetti gibt keinen festen Austauschrhythmus vor. Die Sets werden zum „Ersetzen abgenutzter oder
+    beschädigter Dichtungen“ verkauft, also die Dichtung austauschen, sobald sie abgenutzt oder
+    beschädigt aussieht oder die Kanne zwischen den beiden Hälften nicht mehr richtig abdichtet.
+    Dabei immer auf die passende Größe achten
+    {sizesHref && (<> (unser <a href={sizesHref}>Größenführer</a> listet, wie viel jede Bialetti-Größe fasst)</>)}.
+    {comparedHref && (<> Wer stattdessen eine neue Kanne kaufen möchte, findet mehr unter <a href={comparedHref}>Mokakannen im Vergleich</a>.</>)}
+  </p>
+
+  <Faq items={faq} heading="Häufig gestellte Fragen" />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { label: 'Bialetti US-Shop, Ersatzteile', url: `${US}shop/spare-parts.html`, note: 'jedes Dichtungsset, seine Teilenummer und Kompatibilität (einzelne Set-Seiten in den Tabellen verlinkt)' },
+      { label: 'Bialetti, Set aus 3 Dichtungen und 1 Filterhalter für das 9-Tassen-Modell (italienischer Shop)', url: 'https://www.bialetti.com/it_en/set-of-3-gaskets-and-1-filter-holder-for-9-cup-model.html', note: 'Naturkautschuk; Kompatibilität mit Junior und Morenita' },
+      { label: 'Bialetti Australien, Filter- und Dichtungs-Ersatz', url: 'https://www.bialetti.com/au_en/shop/accessories/spare-parts/filter-gasket.html', note: 'Sets für die Brikka und Edelstahlkannen' },
+      { label: 'Bialetti, „How to clean the coffee pot at home: natural and effective remedies“', url: 'https://www.bialetti.com/it_en/inspiration/post/how-to-clean-the-coffee-pot-at-home-natural-and-effective-remedies', note: 'Reinigung von Kanne, Dichtung und Filterplatte; Entkalken; Einbrennen einer neuen Kanne, auf Englisch' },
+      { label: 'Bialetti, „The Moka valve: a tiny component of remarkable importance“', url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance', note: 'Ventilreinigung und Kalk, auf Englisch' },
+      { label: 'Bialetti, „How the Moka works: lift the lid and discover all its secrets“', url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works', note: 'Dichtung und Ventil als Schlüsselkomponenten, auf Englisch' },
+    ]}
+  />
+</Article>

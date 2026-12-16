@@ -4,7 +4,6 @@ import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
-import { isLive } from '../../lib/pages';
 import { translationsFor } from '../../lib/i18n';
 
 /**
@@ -119,7 +118,7 @@ const ROWS: { key: keyof Pot; label: string }[] = [
 ];
 
 const sizesHref = translationsFor('/guides/moka-pot-sizes/').es ?? '/guides/moka-pot-sizes/';
-const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').es ?? '/guides/moka-pot-gaskets/';
 
 const faq = [
   {
@@ -229,7 +228,7 @@ const faq = [
 
   <h2>Cuál elegir</h2>
   <ul>
-    <li>En vitrocerámica o gas, la Moka Express tiene la gama de tamaños más amplia y repuestos a la venta para cada tamaño{gasketsLive && (<> (ver <a href="/guides/moka-pot-gaskets/">qué junta encaja</a>)</>)}.</li>
+    <li>En vitrocerámica o gas, la Moka Express tiene la gama de tamaños más amplia y repuestos a la venta para cada tamaño (ver <a href={gasketsHref}>qué junta encaja</a>).</li>
     <li>En inducción, elige la Venus o la 9090 de acero, o las versiones para inducción de la Moka y la Pulcina de Alessi. Comprueba que tu placa detecta una base pequeña: Alessi avisa de que debe activarse con una de 90 mm.</li>
     <li>Para algo más cercano a la espuma del espresso, la Brikka es la pensada para ello.</li>
     <li>En cuanto al tamaño, recuerda que una «taza» de moka es una porción tamaño espresso{sizesHref && (<>; nuestra <a href={sizesHref}>guía de tamaños</a> muestra cuánto da cada una</>)}.</li>

@@ -1,0 +1,191 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-gaskets-hero.jpg';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/moka-pot-gaskets/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 40). No `published` prop on the English source (evergreen, live) and no embedded diagram.
+ * `moka-pot-sizes` and `moka-pots-compared` (both already translated) are routed through
+ * `translationsFor`. Part codes, SKUs and product URLs are copied verbatim from the English
+ * source (Bialetti's own US-store URLs and codes; these aren't translatable content).
+ */
+const title = "Joints de cafetière italienne : quel joint Bialetti correspond à votre cafetière";
+const description =
+  "Bialetti vend les joints de ses cafetières italiennes par taille et modèle de cafetière, pas par diamètre. Chaque kit de joints Bialetti, sa référence et les cafetières qu'il équipe, plus les conseils de Bialetti pour l'entretien du joint et de la soupape.";
+const CHECKED = '2026-12-08';
+const US = 'https://www.bialetti.com/us_en/';
+
+const ALUMINIUM = [
+  { size: '1 tasse', name: '3 joints en caoutchouc et 1 plaque filtre', sku: '0800031/NP', fits: 'non précisé au-delà de « Moka 1 tasse »', url: `${US}set-of-1-gasket-and-1-filter-holder-for-mokina-2.html` },
+  { size: '2 tasses', name: '3 joints et 1 plaque filtre', sku: '0800002', fits: 'Moka Express, Moka Elettrika, Dama, Mini Express', url: `${US}bialetti-2-cup-gasket-filter-plate-set-0800002.html` },
+  { size: '3 et 4 tasses', name: '3 joints en caoutchouc et 1 plaque filtre', sku: '0800033/NP', fits: 'non précisé au-delà de « cafetière Bialetti »', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-3-4-cup-moka-pots.html` },
+  { size: '6 tasses', name: '3 joints en caoutchouc et 1 plaque filtre', sku: '0800034/NP', fits: 'non précisé au-delà de « cafetière italienne 6 tasses »', url: `${US}3-rubber-gaskets-and-1-filter-plate-for-6-cup-moka-pots.html` },
+  { size: '9 tasses', name: '3 joints en caoutchouc et 1 filtre', sku: '0800035/NP', fits: 'Moka Express, Dama (le site italien ajoute Junior et Morenita)', url: `${US}3-rubber-gaskets-1-filter-for-9-cup-moka-pots.html` },
+  { size: '12 tasses', name: '3 joints et 1 plaque filtre', sku: '0800036/NP', fits: 'Moka Express', url: `${US}12-cup-moka-express-gasket-filter-set-0800036-bialetti.html` },
+  { size: '18 tasses', name: 'Joint en caoutchouc (plaque filtre vendue séparément, 0800008)', sku: '0800007', fits: 'Moka Express', url: `${US}set-of-3-gaskets-and-1-filter-holder-for-18-cup.html` },
+];
+const STEEL = [
+  { size: '4 tasses', sku: '0800411/CN', url: `${US}bialetti-4-cup-gasket-filter-plate-0800411-cn.html` },
+  { size: '6 tasses', sku: '0800412/CN', url: `${US}bialetti-6-cup-gasket-filter-plate-0800412-cn.html` },
+  { size: '10 tasses', sku: '0800413/CN', url: `${US}bialetti-10-cup-gasket-filter-plate-0800413-cn.html` },
+];
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').fr ?? '/guides/moka-pots-compared/';
+
+const faq = [
+  {
+    q: 'Comment savoir quel joint correspond à ma cafetière italienne ?',
+    a: "Il faut se fier au fabricant, au modèle et à la taille en tasses. Bialetti vend ses joints par taille en tasses et indique les modèles compatibles avec chaque kit : par exemple, le kit 2 tasses convient à la Moka Express, la Moka Elettrika, la Dama et la Mini Express. Les cafetières en aluminium et en acier inoxydable utilisent des kits différents.",
+  },
+  {
+    q: 'Les joints Bialetti sont-ils en caoutchouc ou en silicone ?',
+    a: "Les deux, selon la cafetière. Bialetti indique des joints en caoutchouc pour ses cafetières en aluminium comme la Moka Express (le site italien précise qu'il s'agit de caoutchouc naturel) et des joints en silicone pour ses cafetières en acier inoxydable, la Venus, la Kitty, la Musa et la Class.",
+  },
+  {
+    q: 'Pourquoi les kits de joints Bialetti incluent-ils une plaque filtre ?',
+    a: "Le joint maintient la plaque filtre en haut de la cafetière, et Bialetti les vend ensemble. La marque indique que remplacer les joints usés et la plaque filtre aide à conserver une bonne étanchéité entre les chambres supérieure et inférieure.",
+  },
+  {
+    q: "Comment nettoyer le joint d'une cafetière italienne ?",
+    a: "Bialetti recommande de retirer le joint et d'essuyer toute sa surface avec un chiffon imbibé d'eau. La marque indique aussi de laver la cafetière à l'eau seule, jamais au produit vaisselle ni au lave-vaisselle, et de vérifier que les trous de la plaque filtre ne sont pas bouchés.",
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetière italienne" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Joints de cafetière italienne', path: '/fr/joints-de-cafetiere-italienne/' }]}>
+  <ArticleHero src={heroImage} alt="Une cafetière italienne démontée montrant son joint en caoutchouc et sa plaque filtre" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> achetez le joint correspondant au fabricant, au modèle et à la
+      taille en tasses de votre cafetière. C'est ainsi que Bialetti les vend, généralement sous forme
+      de trois joints avec une plaque filtre neuve, en indiquant quelles cafetières chaque kit
+      équipe. La marque ne publie pas les diamètres des joints, donc nous non plus. Les cafetières en
+      aluminium comme la Moka Express utilisent des joints en caoutchouc ; les cafetières en acier
+      inoxydable de Bialetti utilisent un kit en silicone à part.
+    </p>
+  </div>
+
+  <h2>Le rôle du joint</h2>
+  <p>
+    Le joint est l'anneau situé dans la moitié supérieure de la cafetière, qui maintient la plaque
+    filtre en place et assure l'étanchéité de la jonction lorsque les deux moitiés sont vissées
+    ensemble. Bialetti décrit ses kits de rechange comme aidant à « maintenir une bonne étanchéité
+    entre les chambres supérieure et inférieure et soutenir une extraction régulière ». C'est cette
+    étanchéité qui permet à la pression de monter dans la base. Son propre guide sur le
+    fonctionnement de la cafetière italienne cite le joint et la soupape comme les composants
+    importants au-delà des chambres de base.
+  </p>
+
+  <h2>Cafetières en aluminium Bialetti (Moka Express et autres)</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Kits de joints Bialetti pour cafetières en aluminium (défilement latéral sur petits écrans)">
+    <table>
+      <caption>D'après les pages de pièces détachées de Bialetti, vérifié le 8 décembre 2026. « Équipe » reprend les termes mêmes de Bialetti.</caption>
+      <thead>
+        <tr><th scope="col">Taille de la cafetière</th><th scope="col">Contenu du kit</th><th scope="col">Référence Bialetti</th><th scope="col">Équipe</th></tr>
+      </thead>
+      <tbody>
+        {ALUMINIUM.map((g) => (
+          <tr>
+            <th scope="row">{g.size}</th>
+            <td><a href={g.url} rel="noopener">{g.name}</a></td>
+            <td>{g.sku}</td>
+            <td>{g.fits}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cafetières en acier inoxydable Bialetti (Venus, Kitty, Musa, Class)</h2>
+  <p>
+    Les cafetières en acier de Bialetti utilisent un kit différent : un joint en silicone et une
+    plaque filtre en acier inoxydable. Bialetti les indique comme compatibles avec la Venus, la
+    Kitty, la Musa et la Class.
+  </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Kits de joints Bialetti pour cafetières en acier inoxydable (défilement latéral sur petits écrans)">
+    <table>
+      <caption>D'après le site américain de Bialetti, vérifié le 8 décembre 2026.</caption>
+      <thead>
+        <tr><th scope="col">Taille de la cafetière</th><th scope="col">Référence Bialetti</th></tr>
+      </thead>
+      <tbody>
+        {STEEL.map((g) => (
+          <tr><th scope="row">{g.size}</th><td><a href={g.url} rel="noopener">{g.sku}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Le site australien de Bialetti indique aussi un kit filtre-et-joint séparé pour la Brikka
+    Induction 4 tasses, et pour les cafetières en acier inoxydable 2 et 4 tasses. D'autres
+    fabricants, comme Alessi, utilisent leurs propres pièces ; vérifiez directement auprès d'eux pour
+    trouver la bonne référence.
+  </p>
+
+  <h2>Entretenir le joint et la soupape</h2>
+  <p>Le propre guide d'entretien de Bialetti couvre les deux :</p>
+  <ul>
+    <li>
+      Eau seule. Rincez la cafetière à l'eau après chaque utilisation. Bialetti déconseille le
+      produit vaisselle et le lave-vaisselle, qui pourraient selon la marque laisser un goût
+      désagréable ou altérer la surface du métal.
+    </li>
+    <li>
+      Essuyez le joint. Pour le nettoyer, retirez-le de la cafetière et essuyez toute sa surface avec
+      un chiffon imbibé d'eau.
+    </li>
+    <li>
+      Séchez avant de remonter. Bialetti recommande de ne pas remonter la cafetière tant que chaque
+      pièce n'est pas complètement sèche, pour éviter l'oxydation.
+    </li>
+    <li>
+      Vérifiez la plaque filtre. Assurez-vous que ses trous ne sont pas bouchés ; Bialetti suggère
+      une brosse à dents souple ou la pointe d'une aiguille.
+    </li>
+    <li>
+      Gardez la soupape mobile. Nettoyez la soupape de sécurité à l'eau chaude et, en la lavant,
+      faites coulisser le petit piston qui en dépasse le long de son axe, pour éviter que le calcaire
+      ne la bloque. Bialetti recommande une eau filtrée ou en bouteille pour ralentir
+      l'entartrage.
+    </li>
+    <li>
+      Détartrez de temps en temps. Remplissez la base d'eau et de deux cuillères à café d'acide
+      citrique ou de vinaigre, faites-la passer sans café, jetez ce liquide, puis rincez.
+    </li>
+  </ul>
+  <p>
+    Pour une cafetière neuve, Bialetti suggère de la rincer, de la faire fonctionner une fois à l'eau
+    seule, puis de préparer au moins trois cafés à jeter avant d'en boire un, pour que les huiles du
+    café enrobent l'intérieur.
+  </p>
+
+  <h2>Les signes qu'il est temps d'en changer</h2>
+  <p>
+    Bialetti ne donne pas de calendrier de remplacement. Ses kits sont vendus pour « remplacer les
+    joints usés ou endommagés », donc remplacez le joint lorsqu'il paraît usé ou endommagé, ou
+    lorsque la cafetière ne scelle plus correctement les deux moitiés. Veillez toujours à bien
+    choisir la taille
+    {sizesHref && (<> (notre <a href={sizesHref}>guide des tailles</a> indique ce que contient chaque taille Bialetti)</>)}.
+    {comparedHref && (<> Si vous préférez acheter une cafetière neuve, consultez <a href={comparedHref}>cafetières italiennes comparées</a>.</>)}
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { label: 'Site américain de Bialetti, pièces détachées', url: `${US}shop/spare-parts.html`, note: 'chaque kit de joints, sa référence et sa compatibilité (pages de chaque kit liées dans les tableaux)' },
+      { label: 'Bialetti, kit de 3 joints et 1 porte-filtre pour le modèle 9 tasses (site italien)', url: 'https://www.bialetti.com/it_en/set-of-3-gaskets-and-1-filter-holder-for-9-cup-model.html', note: 'caoutchouc naturel ; compatibilité Junior et Morenita' },
+      { label: 'Bialetti Australie, remplacement filtre et joint', url: 'https://www.bialetti.com/au_en/shop/accessories/spare-parts/filter-gasket.html', note: 'kits pour la Brikka et les cafetières en acier inoxydable' },
+      { label: '« How to clean the coffee pot at home: natural and effective remedies » de Bialetti', url: 'https://www.bialetti.com/it_en/inspiration/post/how-to-clean-the-coffee-pot-at-home-natural-and-effective-remedies', note: "nettoyage de la cafetière, du joint et de la plaque filtre ; détartrage ; culottage d'une cafetière neuve, en anglais" },
+      { label: '« The Moka valve: a tiny component of remarkable importance » de Bialetti', url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance', note: 'nettoyage de la soupape et calcaire, en anglais' },
+      { label: '« How the Moka works: lift the lid and discover all its secrets » de Bialetti', url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works', note: 'le joint et la soupape comme composants clés, en anglais' },
+    ]}
+  />
+</Article>

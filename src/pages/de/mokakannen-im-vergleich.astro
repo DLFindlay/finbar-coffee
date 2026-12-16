@@ -4,7 +4,6 @@ import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Sources from '../../components/Sources.astro';
 import { faqSchema } from '../../lib/schema';
-import { isLive } from '../../lib/pages';
 import { translationsFor } from '../../lib/i18n';
 
 /**
@@ -119,7 +118,7 @@ const ROWS: { key: keyof Pot; label: string }[] = [
 ];
 
 const sizesHref = translationsFor('/guides/moka-pot-sizes/').de ?? '/guides/moka-pot-sizes/';
-const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').de ?? '/guides/moka-pot-gaskets/';
 
 const faq = [
   {
@@ -232,7 +231,7 @@ const faq = [
 
   <h2>Welche wählen</h2>
   <ul>
-    <li>Auf Gas oder Elektroherd hat die Moka Express die größte Größenauswahl und Ersatzteile für jede Größe im Handel{gasketsLive && (<> (siehe <a href="/guides/moka-pot-gaskets/">welche Dichtung passt</a>)</>)}.</li>
+    <li>Auf Gas oder Elektroherd hat die Moka Express die größte Größenauswahl und Ersatzteile für jede Größe im Handel (siehe <a href={gasketsHref}>welche Dichtung passt</a>).</li>
     <li>Auf Induktion wähle die Venus oder die 9090 aus Stahl, oder Alessis Induktionsversionen von Moka und Pulcina. Prüfe, ob dein Kochfeld einen kleinen Boden erkennt: Alessi weist darauf hin, dass es für einen 90-mm-Boden aktivieren muss.</li>
     <li>Für etwas, das dem Espresso-Schaum näherkommt, ist die Brikka genau dafür gebaut.</li>
     <li>Bei der Größe gilt: Eine Moka-„Tasse“ ist eine Portion in Espressogröße{sizesHref && (<>; unser <a href={sizesHref}>Größenführer</a> zeigt, wie viel jede Größe ergibt</>)}.</li>
