@@ -1,0 +1,130 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/espresso-pressure-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/espresso-pressure-why-lower-can-taste-better/
+ * (docs/STRATEGY.md -> "Full-site translation", batch 34). A science-article page; per
+ * CLAUDE.md's "Outbound links for science-backed articles" rule the DOI link and the BBC
+ * Science Focus writeup stay as the same direct outbound URLs in every language, untranslated
+ * (only their surrounding link text is translated). `why-is-my-coffee-sour-or-bitter` and
+ * `grind-size-chart` (both already translated) are routed through `translationsFor` with no
+ * fallback label.
+ */
+const title = 'Espressodruck: Warum 9 bar eine Obergrenze ist, kein Ziel';
+const description =
+  'Eine Studie der Universität Warschau fand heraus, dass der Wasserfluss durch einen Espresso-Puck sich bei etwa 5–6 bar einpendelt. Das bedeutet das für deine Shots.';
+const sourOrBitterHref =
+  translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').de ?? '/guides/why-is-my-coffee-sour-or-bitter/';
+const grindChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: 'Bedeutet das, ich sollte eine Maschine mit einstellbarem Druck kaufen?',
+    a: 'Nicht unbedingt. Wenn deine Maschine eine Pumpe mit festem Druck hat (der häufigste Typ), ist der Befund trotzdem nützlicher Hintergrund, aber es gibt nichts einzustellen. Es zählt am meisten, wenn du bereits eine Hebel-, Feder- oder Flow-Profiling-Maschine besitzt, die dir erlaubt, den Druck einzustellen, oder wenn du zwischen Maschinen wählst und wissen willst, dass die Obergrenze nicht so viel bewirkt, wie es scheint.',
+  },
+  {
+    q: 'Macht niedrigerer Druck meinen Espresso schwächer?',
+    a: 'Nicht von sich aus. Die Studie fand, dass sich die Durchflussrate durch den Puck oberhalb von etwa 5–6 bar kaum ändert, sodass ein bei 6 bar gezogener Shot bei gleichem Mahlgrad und gleicher Dosis ähnlich extrahieren kann wie einer bei 9 bar. Die Stärke wird hauptsächlich durch Dosis, Mahlgrad und Shot-Zeit bestimmt, nicht durch die Kraft, mit der du Wasser durch den Puck drückst.',
+  },
+  {
+    q: 'Was ist Channeling, und warum verschlimmert höherer Druck es?',
+    a: 'Channeling tritt auf, wenn das Wasser sich einen einfachen Weg mit wenig Widerstand durch den Puck sucht, statt gleichmäßig hindurchzufließen, wodurch Geschmack ungleichmäßig extrahiert wird und meist ein scharfer oder hohler Geschmack entsteht. Die Studie beschreibt Kaffeemehl als poroelastisch: Der Puck wird unter Druck wie ein Schwamm zusammengedrückt, und sobald er so weit zusammengedrückt ist, wie es geht, hat zusätzlicher Druck keinen anderen Weg mehr als durch bereits vorhandene Lücken, was diese weiter aufreißt.',
+  },
+];
+---
+<Article title={title} seoTitle="Espressodruck: Warum 9 bar eine Obergrenze ist" description={description} published="2026-12-07" eyebrow="Kaffeewissenschaft" locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Espressodruck', path: '/de/espressodruck-warum-weniger-besser-schmecken-kann/' }]} schema={[faqSchema(faq)]}>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration eines Espresso-Siebträgers im Querschnitt, mit Dampf und einer Druckanzeige" />
+
+  <div class="summary">
+    <p>
+      Eine Physikstudie von 2026 zu Espresso-Pucks fand heraus, dass der Wasserfluss nur bis etwa 5–6 bar mit dem
+      Druck ansteigt und sich dann einpendelt, während der Puck sich zusammendrückt. Die bei den meisten
+      Maschinen standardmäßige Einstellung von 9 bar ist eine Obergrenze, die der Kaffee verträgt, keine Zahl,
+      die er braucht. Darüber hinauszugehen bringt wenig zusätzlichen Extraktionsvorteil und ein echtes Risiko
+      für Channeling. Wenn deine Maschine es erlaubt, den Druck einzustellen, behandle ihn als eine weitere
+      Variable zum Austarieren neben Mahlgrad und Dosis, nicht als feste Konstante.
+    </p>
+  </div>
+
+  <h2>Was die Studie tatsächlich fand</h2>
+  <p>
+    Der Befund stammt von einer Forschungsgruppe der Universität Warschau unter der Leitung von Dr. Maciej
+    Lisicki, veröffentlicht als
+    <a href="https://doi.org/10.1063/5.0319611" target="_blank" rel="noopener noreferrer">
+      "Under pressure: poroelastic regulation of flow in espresso brewing" (auf Englisch)
+    </a> in der Zeitschrift <em>Physics of Fluids</em> (Phys. Fluids 38, 063113, 2026). Mit einem Drucksensor,
+    einer Präzisionswaage und Hunderten gebrühter Shots modellierte das Team Kaffeemehl als
+    <strong>poroelastisches Material</strong>: eines, das sich unter Druck wie ein Schwamm verhält, sich
+    zusammendrückt und dabei die Größe seiner eigenen Poren mit steigender Kraft verringert.
+  </p>
+
+  <StockImage
+    photo="articles/espresso-pressure-tamping"
+    caption="Das Tampen ist die erste Kompression, die der Puck erfährt. Dasselbe poroelastische Verhalten, das die Studie gemessen hat, setzt sich fort, sobald Wasser hindurchzufließen beginnt."
+  />
+
+  <p>
+    Diese Kompression ist der Schlüsselmechanismus. Der Wasserfluss durch den Puck steigt zunächst erwartungsgemäß
+    mit dem Druck, aber nur bis etwa 5–6 bar. Darüber hinaus hat sich der Puck bereits so weit zusammengedrückt,
+    wie er es tun wird, sodass zusätzlicher Druck nicht nennenswert mehr Wasser hindurchdrückt. Er hat nur
+    weniger Raum, um gleichmäßig zu fließen, was die Wahrscheinlichkeit von <strong>Channeling</strong> erhöht:
+    Wasser, das sich einen Weg mit wenig Widerstand durch das Kaffeemehl bahnt, statt gleichmäßig hindurchzufließen,
+    was einen Shot ergibt, der an manchen Stellen unter- und an anderen überextrahiert ist. Barista und Autor
+    James Hoffmann hat unabhängig auf dasselbe Risiko hingewiesen und festgestellt, dass höherer Druck
+    problematische Kanäle eher wahrscheinlicher macht, nicht weniger.
+  </p>
+
+  <h2>Was das praktisch ändert</h2>
+  <p>
+    Das ist ein nützlicher Datenpunkt, aber leicht überzuinterpretieren. Vier Dinge, bei denen man genau sein
+    sollte:
+  </p>
+  <ul>
+    <li>
+      Die meisten Heimmaschinen haben überhaupt kein Druckrad. Standard-Pumpmaschinen sind so gebaut, dass sie
+      bei festen ~9 bar laufen, und können ohne Hardware-Änderungen nicht eingestellt werden. Für diese Mehrheit
+      ist das interessanter Hintergrund, kein Handlungspunkt.
+    </li>
+    <li>
+      Wenn du einstellbaren Druck hast (eine Hebelmaschine, ein Feder-Hebel-Design oder eine Maschine mit
+      Flow-/Druck-Profiling), ist die praktische Konsequenz, 9 bar nicht länger als heilig zu behandeln.
+      Versuche, einen Shot bei 6 bar mit demselben Mahlgrad und derselben Dosis zu ziehen, die du normalerweise
+      verwendest, und vergleiche. Die eigenen Daten der Studie legen nahe, dass du kaum Extraktion verlieren
+      solltest, wenn überhaupt, und möglicherweise etwas von der Schärfe verlierst.
+    </li>
+    <li>
+      Druck ist nicht der einzige Hebel, und auch nicht der erste, an dem man ziehen sollte. Wenn ein Shot sauer
+      oder bitter schmeckt, leisten Mahlgrad, Dosis und Shot-Zeit immer noch den größten Teil der Arbeit; siehe
+      unsere <a href={sourOrBitterHref}>Checkliste zur Fehlerbehebung</a> für die Reihenfolge, in der du sie
+      durchgehen solltest. Dieser Druckbefund steht neben dieser Liste als sekundäre Variable, die es wert ist,
+      ausprobiert zu werden, sobald die Grundlagen stimmen, nicht an deren Stelle.
+    </li>
+    <li>
+      Der Mahlgrad wirkt weiterhin mit dem Druck zusammen. Ein Puck, der für den eingestellten Druck zu fein ist,
+      komprimiert sich stärker und channelt leichter, unabhängig von der Bar-Einstellung; unsere
+      <a href={grindChartHref}>Mahlgrad-Tabelle</a> hat einen Ausgangspunkt für Einstellungen im Espresso-Bereich,
+      wenn du beides zugleich anpasst.
+    </li>
+  </ul>
+
+  <h2>Warum wir das aufgreifen</h2>
+  <p>
+    Dieses Ergebnis wurde zuerst von
+    <a href="https://www.sciencefocus.com/science/one-change-home-coffee-taste-better" target="_blank" rel="noopener noreferrer">
+      <em>BBC Science Focus (auf Englisch)</em>
+    </a> berichtet, als Zusammenfassung der Arbeit des Teams der Universität Warschau. Wir haben die
+    zugrundeliegende Studie gelesen statt nur die Zusammenfassung, weil das Detail, das für ein Zuhause-Setup
+    wirklich zählt, wo das Plateau liegt und warum es Channeling verursacht statt nur „kein zusätzlicher
+    Nutzen“, vom Mechanismus abhängt, nicht nur von der Schlagzeile. Wenn deine Maschine dir ein Druckrad gibt,
+    ist das etwas Weiteres, das es wert ist, bewusst auszuprobieren, genauso wie man Mahlgrad oder Verhältnis
+    testen würde.
+  </p>
+
+  <Faq items={faq} />
+</Article>

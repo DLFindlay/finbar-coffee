@@ -215,6 +215,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/warum-ist-mein-kaffee-sauer-oder-bitter/',
     fr: '/fr/pourquoi-mon-cafe-est-il-acide-ou-amer/',
   },
+  '/guides/espresso-pressure-why-lower-can-taste-better/': {
+    es: '/es/presion-del-espresso-por-que-menos-puede-saber-mejor/',
+    de: '/de/espressodruck-warum-weniger-besser-schmecken-kann/',
+    fr: '/fr/pression-espresso-pourquoi-moins-peut-mieux-gouter/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

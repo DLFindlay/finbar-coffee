@@ -1,0 +1,128 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/espresso-pressure-hero.jpg';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/espresso-pressure-why-lower-can-taste-better/
+ * (docs/STRATEGY.md -> "Full-site translation", batch 34). A science-article page; per
+ * CLAUDE.md's "Outbound links for science-backed articles" rule the DOI link and the BBC
+ * Science Focus writeup stay as the same direct outbound URLs in every language, untranslated
+ * (only their surrounding link text is translated). `why-is-my-coffee-sour-or-bitter` and
+ * `grind-size-chart` (both already translated) are routed through `translationsFor` with no
+ * fallback label.
+ */
+const title = "Pression de l'espresso : pourquoi 9 bar est un plafond, pas un objectif";
+const description =
+  "Une étude de l'Université de Varsovie a montré que le débit d'eau à travers une galette d'espresso se stabilise autour de 5 à 6 bar. Voici ce que cela change pour vos shots.";
+const sourOrBitterHref =
+  translationsFor('/guides/why-is-my-coffee-sour-or-bitter/').fr ?? '/guides/why-is-my-coffee-sour-or-bitter/';
+const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: "Cela signifie-t-il que je devrais acheter une machine à pression réglable ?",
+    a: "Pas nécessairement. Si votre machine a une pompe à pression fixe (le type le plus courant), le résultat reste un contexte utile, mais il n'y a rien à régler. C'est surtout pertinent si vous possédez déjà une machine à levier, à ressort, ou à profilage de débit qui permet de régler la pression, ou si vous choisissez entre plusieurs machines et voulez savoir que le plafond ne fait pas autant de travail qu'il y paraît.",
+  },
+  {
+    q: "Une pression plus basse rendra-t-elle mon espresso plus faible ?",
+    a: "Pas en soi. L'étude a montré que le débit à travers la galette change à peine au-delà d'environ 5 à 6 bar, donc un shot tiré à 6 bar peut extraire de façon similaire à un shot tiré à 9, pour la même mouture et la même dose. La force est déterminée surtout par la dose, la taille de mouture et le temps du shot, pas par la force avec laquelle vous poussez l'eau à travers la galette.",
+  },
+  {
+    q: "Qu'est-ce que le chenalage, et pourquoi une pression plus élevée l'aggrave-t-elle ?",
+    a: "Le chenalage se produit quand l'eau trouve un chemin facile, à faible résistance, à travers la galette au lieu de la traverser uniformément, extrayant la saveur de façon inégale et donnant généralement un goût tranchant ou creux. L'étude décrit le marc de café comme poroélastique : la galette se comprime sous la pression comme une éponge, et une fois comprimée au maximum, la pression supplémentaire n'a nulle part où aller sinon à travers les brèches déjà existantes, ce qui les élargit.",
+  },
+];
+---
+<Article title={title} seoTitle="Pression de l'espresso : pourquoi 9 bar est un plafond" description={description} published="2026-12-07" eyebrow="Science du café" locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "Pression de l'espresso", path: '/fr/pression-espresso-pourquoi-moins-peut-mieux-gouter/' }]} schema={[faqSchema(faq)]}>
+  <ArticleHero src={heroImage} alt="Illustration abstraite d'un porte-filtre espresso en coupe, avec de la vapeur et un cadran de pression" />
+
+  <div class="summary">
+    <p>
+      Une étude de physique de 2026 sur les galettes d'espresso a montré que le débit d'eau augmente avec la
+      pression seulement jusqu'à environ 5 à 6 bar, puis se stabilise à mesure que la galette se comprime. Le
+      réglage standard de 9 bar que la plupart des machines utilisent par défaut est un plafond que le café peut
+      tolérer, pas un chiffre dont il a besoin. Dépasser ce point apporte peu de bénéfice d'extraction et un
+      risque réel de chenalage. Si votre machine permet de régler la pression, traitez-la comme une variable de
+      plus à ajuster aux côtés de la mouture et de la dose, pas comme une constante fixe.
+    </p>
+  </div>
+
+  <h2>Ce que l'étude a réellement trouvé</h2>
+  <p>
+    Le résultat vient d'un groupe de recherche de l'Université de Varsovie, dirigé par le Dr Maciej Lisicki,
+    publié sous le titre
+    <a href="https://doi.org/10.1063/5.0319611" target="_blank" rel="noopener noreferrer">
+      « Under pressure: poroelastic regulation of flow in espresso brewing » (en anglais)
+    </a> dans la revue <em>Physics of Fluids</em> (Phys. Fluids 38, 063113, 2026). À l'aide d'un capteur de
+    pression, d'une balance de précision et de centaines de shots préparés, l'équipe a modélisé le marc de café
+    comme un <strong>matériau poroélastique</strong> : un matériau qui se comporte comme une éponge sous
+    pression, se comprimant et réduisant la taille de ses propres pores à mesure que la force augmente.
+  </p>
+
+  <StockImage
+    photo="articles/espresso-pressure-tamping"
+    caption="Le tassage est la première compression que subit la galette. Le même comportement poroélastique mesuré par l'étude se poursuit dès que l'eau commence à la traverser."
+  />
+
+  <p>
+    Cette compression est le mécanisme clé. Le débit d'eau à travers la galette augmente d'abord avec la
+    pression comme prévu, mais seulement jusqu'à environ 5 à 6 bar. Au-delà de ce point, la galette s'est déjà
+    comprimée presque autant qu'elle le fera, donc ajouter de la pression ne pousse pas significativement plus
+    d'eau. Elle a simplement moins d'espace pour s'écouler uniformément, ce qui augmente les risques de
+    <strong>chenalage</strong> : l'eau se frayant un chemin à faible résistance à travers le marc au lieu de le
+    traverser uniformément, produisant un shot à la fois sous-extrait par endroits et sur-extrait ailleurs. Le
+    barista et auteur James Hoffmann a signalé ce même risque de façon indépendante, notant qu'une pression plus
+    élevée tend à rendre les canaux problématiques plus susceptibles de se former, pas moins.
+  </p>
+
+  <h2>Ce que cela change, concrètement</h2>
+  <p>
+    C'est un point de données utile, mais facile à surinterpréter. Quatre choses à préciser :
+  </p>
+  <ul>
+    <li>
+      La plupart des machines domestiques n'ont aucun cadran de pression. Les machines à pompe standard sont
+      conçues pour fonctionner à environ 9 bar fixes et ne peuvent pas être ajustées sans modification matérielle.
+      Pour cette majorité, c'est un contexte intéressant, pas une action à entreprendre.
+    </li>
+    <li>
+      Si vous avez une pression réglable (une machine à levier, un design à ressort-levier, ou une machine à
+      profilage de débit/pression), la conclusion pratique est d'arrêter de traiter les 9 bar comme sacrés.
+      Essayez de tirer un shot à 6 bar avec la même mouture et la même dose que vous utiliseriez normalement, et
+      comparez. Les propres données de l'étude suggèrent que vous ne devriez pas perdre beaucoup d'extraction,
+      si tant est que vous en perdiez, et que vous pourriez perdre un peu d'âpreté.
+    </li>
+    <li>
+      La pression n'est pas le seul levier, et ce n'est pas le premier à actionner. Si un shot a un goût acide
+      ou amer, la mouture, la dose et le temps du shot font toujours l'essentiel du travail ; consultez notre
+      <a href={sourOrBitterHref}>liste de vérification pour corriger</a> afin de connaître l'ordre dans lequel
+      les passer en revue. Ce résultat sur la pression vient s'ajouter à cette liste comme variable secondaire,
+      à essayer une fois les bases réglées, pas à la place.
+    </li>
+    <li>
+      La taille de mouture continue d'interagir avec la pression. Une galette trop fine pour la pression utilisée
+      se comprime plus fort et chenale plus facilement, quel que soit le réglage en bar ; notre
+      <a href={grindChartHref}>tableau des tailles de mouture</a> propose un point de départ pour les réglages
+      dans la plage espresso si vous ajustez les deux à la fois.
+    </li>
+  </ul>
+
+  <h2>Pourquoi nous traitons ce sujet</h2>
+  <p>
+    Ce résultat a d'abord été rapporté par
+    <a href="https://www.sciencefocus.com/science/one-change-home-coffee-taste-better" target="_blank" rel="noopener noreferrer">
+      <em>BBC Science Focus (en anglais)</em>
+    </a>, résumant les travaux de l'équipe de l'Université de Varsovie. Nous avons lu l'étude elle-même plutôt
+    que le seul résumé, car le détail qui compte vraiment pour une installation domestique, où se situe le
+    plateau et pourquoi il cause du chenalage plutôt que seulement « pas de bénéfice supplémentaire », dépend du
+    mécanisme, pas seulement du titre. Si votre machine vous donne un cadran de pression, c'est une chose de
+    plus qui mérite d'être testée délibérément, de la même façon que vous testeriez la mouture ou le ratio.
+  </p>
+
+  <Faq items={faq} />
+</Article>
