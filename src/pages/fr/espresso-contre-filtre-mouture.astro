@@ -1,0 +1,151 @@
+---
+import { isLive } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
+import GrinderTable from '../../components/GrinderTable.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders } from '../../lib/grinders';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/espresso-vs-pour-over-grind/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 30). See the Spanish translation's doc comment for the batch-30 GrinderTable/
+ * AffiliateLink/RegionSwitch locale-support background. Grinder names/brands/models stay English,
+ * as does the raw numeric brew-method data. `why-is-my-coffee-sour-or-bitter` stays untranslated
+ * (fallback label); `grind-size-chart`, `coffee-ratio-calculator`, `caffeine-calculator` and
+ * `conical-vs-flat-burrs` are already translated and routed through `translationsFor`.
+ */
+const title = 'Espresso contre filtre : ce qui change vraiment dans la mouture';
+const description =
+  "L'espresso a besoin d'une mouture environ deux fois plus fine que le filtre. Voici pourquoi, comment les distinguer au toucher, et quels moulins peuvent faire les deux.";
+const e = METHOD_BY_ID['espresso'];
+const p = METHOD_BY_ID['pour-over'];
+const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price_usd - b.price_usd);
+const grindChartConverterHref = (translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/') + '#converter';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').fr ?? '/guides/conical-vs-flat-burrs/';
+
+const faq = [
+  {
+    q: "Puis-je utiliser une mouture espresso pour le filtre ?",
+    a: "Vous pouvez, mais l'eau s'écoulera très lentement, surextraira et donnera un goût amer et dur. Certains filtres papier se bouchent complètement. Moulez plus grossièrement pour le filtre.",
+  },
+  {
+    q: "Puis-je utiliser une mouture filtre pour l'espresso ?",
+    a: "Pas dans un panier standard. L'eau traverse une mouture filtre en quelques secondes, donnant un shot fin et acide. Les paniers pressurisés masquent une partie de cela, mais le goût reste meilleur avec une mouture plus fine.",
+  },
+  {
+    q: "Combien de crans séparent l'espresso du filtre ?",
+    a: `Cela dépend entièrement du moulin, car la taille des crans n'est pas standardisée. Utilisez le <a href="${grindChartConverterHref}">convertisseur de mouture</a> pour voir où se situe chaque plage sur votre propre moulin.`,
+  },
+  {
+    q: 'Dois-je purger le moulin en passant de l’un à l’autre ?',
+    a: "Sur un moulin à trémie ou à dose unique, oui : il reste généralement quelques grammes de l'ancienne mouture dans la goulotte ou autour des meules, et ils se mélangeront à votre prochaine dose si vous ne purgez pas ou ne pesez pas au-delà. Les moulins à dose unique avec soufflet ou goulotte directe demandent moins de purge que les moulins à trémie, une raison pour laquelle ceux qui changent souvent les préfèrent.",
+  },
+  {
+    q: "Pourquoi mon shot a-t-il un goût différent au même réglage qu'hier ?",
+    a: "La cause la plus fréquente n'est pas du tout le moulin : la fraîcheur des grains change d'une semaine à l'autre, l'humidité modifie la vitesse à laquelle la mouture se tasse, et un jeu de meules s'use lentement, nécessitant un réglage plus fin au fil des mois. Éliminez d'abord l'évident (dose, rendement, temps) avant de supposer que le réglage du moulin lui-même a dérivé.",
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Bases de l'infusion" author="jason" locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Espresso contre filtre : mouture', path: '/fr/espresso-contre-filtre-mouture/' }]} schema={[faqSchema(faq)]} wide>
+  <ArticleHero src={heroImage} alt="Illustration abstraite comparant une mouture fine d'espresso à une mouture plus grossière de filtre" />
+
+  <div class="summary">
+    <p>
+      L'espresso utilise une mouture fine, environ {e.micron.min}–{e.micron.max} µm. Le filtre utilise une
+      mouture moyenne, environ {p.micron.min}–{p.micron.max} µm, soit environ le double de la taille des
+      particules. La raison est le temps : un espresso s'extrait en {e.time}, tandis qu'un filtre prend {p.time}.
+    </p>
+  </div>
+
+  <div class="photo-pair">
+    <StockImage photo="brew-methods/espresso" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Espresso : mouture fine, ${e.time}.`} />
+    <StockImage photo="brew-methods/v60" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Filtre : mouture moyenne, ${p.time}.`} />
+  </div>
+
+  <h2>Côte à côte</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Espresso</th><th scope="col">Filtre</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Taille des particules</th><td>~{e.micron.min}–{e.micron.max} µm</td><td>~{p.micron.min}–{p.micron.max} µm</td></tr>
+        <tr><th scope="row">Au toucher</th><td>Plus fin que le sel de table, s'agglomère quand on le pince</td><td>Sable grossier</td></tr>
+        <tr><th scope="row">Temps de contact</th><td>{e.time}</td><td>{p.time}</td></tr>
+        <tr><th scope="row">Ce qui pousse l'eau</th><td>Environ 9 bars de pression de pompe</td><td>La gravité</td></tr>
+        <tr><th scope="row">Ratio</th><td>1:{e.ratio.min}–1:{e.ratio.max} (café pour liquide obtenu)</td><td>1:{p.ratio.min}–1:{p.ratio.max} (café pour eau versée)</td></tr>
+        <tr><th scope="row">Sensibilité à un cran de mouture</th><td>Élevée : peut décaler un shot de 5–10 secondes</td><td>Modérée : décale le temps d'écoulement de quelques secondes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pourquoi l'espresso doit être si fin</h2>
+  <p>
+    Une machine à espresso force l'eau à travers une galette de café fortement tassée à environ 9 bars. La
+    résistance de la galette est ce qui retient l'eau assez longtemps pour extraire quoi que ce soit. Une mouture
+    trop grossière laisse l'eau trouver un chemin facile, le shot s'écoule en 15 secondes et a un goût acide. La
+    mouture fine fait deux choses à la fois : elle crée la résistance, et sa grande surface permet à beaucoup de
+    saveur de se dissoudre en très peu de temps.
+  </p>
+  <p>
+    Le filtre n'a pas de pompe. La gravité tire l'eau à travers un lit de café dans un filtre papier, et la taille
+    de mouture contrôle surtout la vitesse à laquelle cela se produit. Avec une mouture espresso dans un V60, les
+    particules fines se tassent et bouchent le filtre. L'infusion stagne, reste bien trop longtemps sur le marc et
+    ressort amère.
+  </p>
+
+  <h2>Pourquoi un seul moulin ne peut souvent pas bien faire les deux</h2>
+  <p>
+    L'écart entre les deux plages est large, et l'espresso a besoin de pas petits et précis dans sa bande étroite.
+    Les moulins conçus pour le filtre utilisent souvent des pas plus grands qui sautent directement le réglage
+    dont a besoin un bon shot. Les moulins conçus pour l'espresso peuvent généralement aussi atteindre le filtre,
+    mais passer de l'un à l'autre signifie régler à nouveau à chaque fois, et sur certains modèles, cela
+    représente plusieurs tours complets de la bague.
+  </p>
+  <p>
+    Les meules comptent aussi. Beaucoup trouvent que les meules plates donnent un filtre plus net et plus séparé,
+    tandis que les meules coniques donnent un espresso plus corsé, même si de nombreux moulins font bien les deux.
+    Notre <a href={conicalFlatHref}>guide meules coniques contre plates</a> traite ce compromis.
+  </p>
+
+  <h3>Moulins de notre jeu de données avec les deux plages</h3>
+  <GrinderTable locale="fr" list={both} caption="Moulins indiquant à la fois une plage espresso et une plage filtre dans notre jeu de données, du moins cher au plus cher." />
+
+  {isLive('/caffeine-calculator/') && (
+    <>
+      <h2>Lequel a le plus de caféine ?</h2>
+      <p>
+        Par once, l'espresso de loin ; par portion, généralement le filtre. <a href={SOURCES.mayo.url}>{SOURCES.mayo.label}</a> situe
+        un shot d'espresso de 1 fl oz à environ 63 mg et une tasse de filtre de 8 fl oz à environ 96 mg, et la
+        plupart des filtres font plus de 8 fl oz. Notre <a href={translationsFor('/caffeine-calculator/').fr ?? '/caffeine-calculator/'}>calculateur de caféine</a> le calcule pour la taille de votre propre tasse.
+      </p>
+    </>
+  )}
+
+  <h2>Régler chacun des deux</h2>
+  <p>
+    <strong>Espresso :</strong> fixez votre dose (disons 18 g) et votre rendement cible (disons 36 g, ratio 1:2),
+    puis ajustez uniquement la mouture jusqu'à ce que le shot prenne environ 25–32 secondes. Plus court et acide
+    signifie moudre plus fin ; plus long et amer signifie moudre plus grossier.
+  </p>
+  <p>
+    <strong>Filtre :</strong> fixez votre dose et votre ratio (20 g pour 320 g d'eau est un bon point de départ),
+    puis ajustez la mouture jusqu'à ce que le temps total d'infusion se situe autour de 3 minutes pour un V60.
+    Acide et rapide : moulez plus fin. Amer, sec et lent : moulez plus grossier. Le
+    <a href="/guides/why-is-my-coffee-sour-or-bitter/">guide du café acide ou amer (en anglais)</a> propose une
+    liste de vérification plus complète, et le <a href={ratioCalcHref}>calculateur de ratio</a> adaptera la
+    recette à n'importe quelle taille de tasse.
+  </p>
+
+  <Faq items={faq} />
+</Article>
+
+<style>
+  .photo-pair { display: grid; gap: 0 1rem; }
+  @media (min-width: 48rem) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+  .photo-pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+</style>

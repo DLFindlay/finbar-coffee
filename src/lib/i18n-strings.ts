@@ -9,6 +9,7 @@
  */
 import type { Locale } from './i18n';
 import type { HardnessClass } from './water-hardness';
+import type { Grinder } from './grinder-schema';
 
 export interface ChromeStrings {
   skipToContent: string;
@@ -1674,4 +1675,197 @@ export const CUPPING_DIAGRAM_STRINGS: Record<Locale, CuppingDiagramStrings> = {
     figcaption:
       "Comment se déroule un cupping selon les normes 2024 de la SCA, et à quelle étape correspond chaque terme. L'encadré de notation s'applique à l'évaluation affective (qualité) ; l'évaluation descriptive note l'intensité sur une échelle de 0 à 15 à la place.",
   },
+};
+
+/**
+ * GrinderTable.astro, AffiliateLink.astro and RegionSwitch.astro locale support (batch 30), added
+ * to unblock espresso-vs-pour-over-grind and best-coffee-grinders. Same pattern as the other
+ * component dictionaries above: an optional `locale?: Locale` prop, unset renders exactly as
+ * before. Grinder names, brands, models, categories' raw dataset ids and `step_note`/`best_for`
+ * free text stay in English throughout, per the standing convention (raw dataset fields are never
+ * translated); only this component's own chrome (column headers, the fixed category/adjustment
+ * label map, the score-criteria labels/blurbs, the "where to buy"/"no store link" text and the
+ * score footnote) is translated here.
+ */
+export interface GrinderTableStrings {
+  columns: {
+    grinder: string;
+    price: string;
+    ukPrice: string;
+    euPrice: string;
+    type: string;
+    burrs: string;
+    espressoUm: string;
+    filterUm: string;
+    coarseUm: string;
+    overall: string;
+    whereToBuy: string;
+  };
+  notARatingNote: string;
+  categoryLabel: Record<Grinder['category'], string>;
+  adjustmentLabel: Record<Grinder['adjustment_type'], string>;
+  noStoreLink: string;
+  emptyDefault: string;
+  scoreCriteria: Record<'coverage' | 'adjustment' | 'burrSize', { label: string; blurb: string }>;
+  overallScoreLabel: string;
+  scoreFootnote: { text: string; linkText: string };
+  /** "of 5" as used in a cup-score aria-label, e.g. "Burr size: 4 {ofFive}". */
+  ofFive: string;
+}
+
+export const GRINDER_TABLE_STRINGS: Record<Locale, GrinderTableStrings> = {
+  es: {
+    columns: {
+      grinder: 'Molinillo',
+      price: 'Precio',
+      ukPrice: 'Precio en el Reino Unido',
+      euPrice: 'Precio en la UE',
+      type: 'Tipo',
+      burrs: 'Muelas',
+      espressoUm: 'Espresso µm',
+      filterUm: 'Filtro µm',
+      coarseUm: 'Grueso µm',
+      overall: 'General',
+      whereToBuy: 'Dónde comprar',
+    },
+    notARatingNote: 'no es una reseña',
+    categoryLabel: { hand: 'Manual', 'single-dose': 'Dosis única', 'hopper-electric': 'Eléctrico con tolva' },
+    adjustmentLabel: { stepless: 'Sin escalones', 'stepped-clicks': 'Con clics', 'numbered-dial': 'Dial numerado', hybrid: 'Híbrido' },
+    noStoreLink: 'Aún sin enlace de tienda',
+    emptyDefault: 'Ningún molinillo del conjunto de datos actual coincide con este grupo todavía.',
+    scoreCriteria: {
+      coverage: {
+        label: 'Cobertura de rango de molienda',
+        blurb: 'Cuántos de los objetivos por método de preparación de nuestra tabla de tamaños de molienda cubren los rangos de este molinillo.',
+      },
+      adjustment: {
+        label: 'Precisión de ajuste',
+        blurb:
+          'Según el mecanismo: los molinillos sin escalones e híbridos pueden ajustarse entre posiciones fijas; los de dial numerado y de clics solo se mueven entre ellas.',
+      },
+      burrSize: {
+        label: 'Tamaño de muela',
+        blurb: 'Diámetro de muela en escala frente a la muela más pequeña y más grande de nuestro conjunto de datos.',
+      },
+    },
+    overallScoreLabel: 'Puntuación general de ficha técnica',
+    scoreFootnote: {
+      text: 'La puntuación es una puntuación de ficha técnica de 0 a 5 calculada a partir de campos del conjunto de datos (cobertura de rango de molienda, mecanismo de ajuste, tamaño de muela). No es una reseña práctica.',
+      linkText: 'Cómo la calculamos',
+    },
+    ofFive: 'de 5',
+  },
+  de: {
+    columns: {
+      grinder: 'Mühle',
+      price: 'Preis',
+      ukPrice: 'Preis in UK',
+      euPrice: 'Preis in der EU',
+      type: 'Typ',
+      burrs: 'Mahlwerk',
+      espressoUm: 'Espresso µm',
+      filterUm: 'Filter µm',
+      coarseUm: 'Grob µm',
+      overall: 'Gesamt',
+      whereToBuy: 'Wo kaufen',
+    },
+    notARatingNote: 'keine Rezension',
+    categoryLabel: { hand: 'Handmühle', 'single-dose': 'Single-Dose', 'hopper-electric': 'Elektrisch mit Bohnenbehälter' },
+    adjustmentLabel: { stepless: 'Stufenlos', 'stepped-clicks': 'Gestuft (Klicks)', 'numbered-dial': 'Nummerierter Drehregler', hybrid: 'Hybrid' },
+    noStoreLink: 'Noch kein Shop-Link',
+    emptyDefault: 'Keine Mühle im aktuellen Datensatz passt bisher zu dieser Gruppe.',
+    scoreCriteria: {
+      coverage: {
+        label: 'Mahlbereichsabdeckung',
+        blurb: 'Wie viele der Brühmethoden-Zielwerte aus unserer Mahlgrad-Tabelle die Bereiche dieser Mühle abdecken.',
+      },
+      adjustment: {
+        label: 'Einstellpräzision',
+        blurb:
+          'Nach Mechanismus: Stufenlose und hybride Mühlen lassen sich zwischen festen Positionen einstellen; Mühlen mit nummeriertem Drehregler oder Klick-Stufen bewegen sich nur zwischen ihnen.',
+      },
+      burrSize: {
+        label: 'Mahlwerksgröße',
+        blurb: 'Mahlwerksdurchmesser skaliert gegen das kleinste und größte Mahlwerk in unserem Datensatz.',
+      },
+    },
+    overallScoreLabel: 'Gesamter Spezifikations-Score',
+    scoreFootnote: {
+      text: 'Der Score ist ein aus Datensatzfeldern berechneter Spezifikations-Score von 0 bis 5 (Mahlbereichsabdeckung, Einstellmechanismus, Mahlwerksgröße). Er ist kein praktischer Test.',
+      linkText: 'Wie wir ihn berechnen',
+    },
+    ofFive: 'von 5',
+  },
+  fr: {
+    columns: {
+      grinder: 'Moulin',
+      price: 'Prix',
+      ukPrice: 'Prix au Royaume-Uni',
+      euPrice: 'Prix dans l’UE',
+      type: 'Type',
+      burrs: 'Meules',
+      espressoUm: 'Espresso µm',
+      filterUm: 'Filtre µm',
+      coarseUm: 'Grossier µm',
+      overall: 'Note globale',
+      whereToBuy: 'Où acheter',
+    },
+    notARatingNote: "pas un avis",
+    categoryLabel: { hand: 'Manuel', 'single-dose': 'Dose unique', 'hopper-electric': 'Électrique à trémie' },
+    adjustmentLabel: { stepless: 'Sans crans', 'stepped-clicks': 'À crans', 'numbered-dial': 'Molette numérotée', hybrid: 'Hybride' },
+    noStoreLink: 'Pas encore de lien boutique',
+    emptyDefault: "Aucun moulin du jeu de données actuel ne correspond encore à ce groupe.",
+    scoreCriteria: {
+      coverage: {
+        label: 'Couverture de la plage de mouture',
+        blurb: "Combien des cibles par méthode d'infusion de notre tableau des tailles de mouture les plages de ce moulin couvrent.",
+      },
+      adjustment: {
+        label: "Précision de réglage",
+        blurb:
+          "Selon le mécanisme : les moulins sans crans et hybrides peuvent se régler entre des positions fixes ; les moulins à molette numérotée et à crans ne se déplacent qu'entre elles.",
+      },
+      burrSize: {
+        label: 'Taille des meules',
+        blurb: "Diamètre des meules mis à l'échelle entre la plus petite et la plus grande meule de notre jeu de données.",
+      },
+    },
+    overallScoreLabel: 'Note globale de fiche technique',
+    scoreFootnote: {
+      text: "La note est une note de fiche technique de 0 à 5 calculée à partir de champs du jeu de données (couverture de plage de mouture, mécanisme de réglage, taille des meules). Ce n'est pas un essai pratique.",
+      linkText: 'Comment nous la calculons',
+    },
+    ofFive: 'sur 5',
+  },
+};
+
+export interface AffiliateLinkStrings {
+  mark: string;
+  markTitle: string;
+}
+
+export const AFFILIATE_LINK_STRINGS: Record<Locale, AffiliateLinkStrings> = {
+  es: {
+    mark: '(afiliado)',
+    markTitle: 'Es posible que ganemos una comisión si compras a través de este enlace. Nunca cambia lo que recomendamos.',
+  },
+  de: {
+    mark: '(Partnerlink)',
+    markTitle: 'Wir erhalten möglicherweise eine Provision, wenn du über diesen Link kaufst. Das ändert nie, was wir empfehlen.',
+  },
+  fr: {
+    mark: '(affilié)',
+    markTitle: 'Nous pouvons toucher une commission si vous achetez via ce lien. Cela ne change jamais ce que nous recommandons.',
+  },
+};
+
+export interface RegionSwitchStrings {
+  storeLinksAreFor: string;
+  switchTo: string;
+}
+
+export const REGION_SWITCH_STRINGS: Record<Locale, RegionSwitchStrings> = {
+  es: { storeLinksAreFor: 'Los enlaces de tienda son para', switchTo: 'Cambiar a' },
+  de: { storeLinksAreFor: 'Shop-Links gelten für', switchTo: 'Wechseln zu' },
+  fr: { storeLinksAreFor: 'Les liens boutique concernent', switchTo: 'Passer à' },
 };

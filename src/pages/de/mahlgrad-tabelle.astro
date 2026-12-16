@@ -1,11 +1,13 @@
 ---
 /**
  * German translation of /grind-size-chart/ (docs/STRATEGY.md -> "Full-site translation").
- * Cross-links to pages that aren't translated yet (grinder comparison, the
- * espresso-vs-pour-over-grind and brewing-by-roast-level guides) point to the English page and are
- * labeled "(auf Englisch)" -- same convention as de/anleitungen/kaffee-wasser-verhaeltnis.astro.
+ * Cross-links to pages that aren't translated yet (grinder comparison and the
+ * brewing-by-roast-level guide) point to the English page and are labeled "(auf Englisch)" -- same
+ * convention as de/anleitungen/kaffee-wasser-verhaeltnis.astro. `espresso-vs-pour-over-grind` is
+ * now translated (batch 30) and routes through `translationsFor` with no fallback label.
  */
 import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import StockImage from '../../components/StockImage.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/grind-size-chart-hero.jpg';
@@ -46,6 +48,7 @@ const faq = [
     a: 'Jede Mühle erzeugt eine Streuung von Partikelgrößen, keine einzelne Größe, und kein Mühlenhersteller veröffentlicht Labor-Mikrometerwerte in dieser Auflösung. Die Bereiche hier sind grobe Richtwerte zur Orientierung. <a href="/de/wie-wir-testen/#microns">Wie wir sie ermitteln</a>.',
   },
 ];
+const espressoVsPourOverHref = translationsFor('/guides/espresso-vs-pour-over-grind/').de ?? '/guides/espresso-vs-pour-over-grind/';
 const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
 const methodPhotos = BREW_METHODS.map((m) => ({
   method: m,
@@ -159,7 +162,7 @@ const methodPhotos = BREW_METHODS.map((m) => ({
   </p>
   <p>
     Für einen direkten Vergleich der beiden gängigsten Einstellungen lies
-    <a href="/guides/espresso-vs-pour-over-grind/">Espresso- vs. Handfilter-Mahlgrad (auf Englisch)</a>. Wenn du eine
+    <a href={espressoVsPourOverHref}>Espresso vs. Filterkaffee: Mahlgrad</a>. Wenn du eine
     Mühle auswählst, <a href="/grinders/">vergleiche alle Mühlen, die wir erfassen (auf Englisch)</a> nach
     Mahlwerktyp, Preis und Zubereitungsmethode.
   </p>

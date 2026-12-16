@@ -1,11 +1,13 @@
 ---
 /**
  * French translation of /grind-size-chart/ (docs/STRATEGY.md -> "Full-site translation").
- * Cross-links to pages that aren't translated yet (grinder comparison, the
- * espresso-vs-pour-over-grind and brewing-by-roast-level guides) point to the English page and are
- * labeled "(en anglais)" -- same convention as fr/guides/ratio-cafe-eau.astro.
+ * Cross-links to pages that aren't translated yet (grinder comparison and the
+ * brewing-by-roast-level guide) point to the English page and are labeled "(en anglais)" -- same
+ * convention as fr/guides/ratio-cafe-eau.astro. `espresso-vs-pour-over-grind` is now translated
+ * (batch 30) and routes through `translationsFor` with no fallback label.
  */
 import { LIVE_GRINDER_IDS, LIVE_COMBO_PATHS } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import StockImage from '../../components/StockImage.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/grind-size-chart-hero.jpg';
@@ -46,6 +48,7 @@ const faq = [
     a: "Chaque moulin produit une dispersion de tailles de particules, pas une taille unique, et aucun fabricant de moulin ne publie de chiffres de laboratoire en microns à cette résolution. Les plages ici sont des cibles approximatives pour vous orienter. <a href=\"/fr/comment-nous-testons/#microns\">Comment nous les obtenons</a>.",
   },
 ];
+const espressoVsPourOverHref = translationsFor('/guides/espresso-vs-pour-over-grind/').fr ?? '/guides/espresso-vs-pour-over-grind/';
 const SLOT_OVERRIDE: Partial<Record<string, StockSlot>> = { 'pour-over': 'brew-methods/v60' };
 const methodPhotos = BREW_METHODS.map((m) => ({
   method: m,
@@ -160,7 +163,7 @@ const methodPhotos = BREW_METHODS.map((m) => ({
   </p>
   <p>
     Pour une comparaison directe des deux réglages les plus courants, lisez
-    <a href="/guides/espresso-vs-pour-over-grind/">mouture espresso contre filtre manuel (en anglais)</a>. Si vous
+    <a href={espressoVsPourOverHref}>mouture espresso contre filtre</a>. Si vous
     choisissez un moulin, <a href="/grinders/">comparez tous les moulins que nous suivons (en anglais)</a> par type
     de meule, prix et méthode de préparation.
   </p>

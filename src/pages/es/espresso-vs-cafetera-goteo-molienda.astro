@@ -1,0 +1,157 @@
+---
+import { isLive } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
+import GrinderTable from '../../components/GrinderTable.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders } from '../../lib/grinders';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/espresso-vs-pour-over-grind/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 30). This batch added `locale?: Locale` support to GrinderTable.astro,
+ * AffiliateLink.astro and RegionSwitch.astro (new GRINDER_TABLE_STRINGS/AFFILIATE_LINK_STRINGS/
+ * REGION_SWITCH_STRINGS in lib/i18n-strings.ts), so this page's grinder table renders fully
+ * localized. This page itself uses GrinderTable without `buy`/`scores`, so only the column headers
+ * and the category/adjustment labels are exercised here; `best-coffee-grinders` (batch 31) will
+ * exercise the buy/scores/RegionSwitch/AffiliateLink paths. Grinder names/brands/models stay
+ * English, as does the raw numeric brew-method data (micron ranges, ratios, times). `coffee-drinks-
+ * glossary`'s sibling untranslated guide `why-is-my-coffee-sour-or-bitter` keeps its "(en inglés)"
+ * fallback label; `grind-size-chart`, `coffee-ratio-calculator`, `caffeine-calculator` and `conical-
+ * vs-flat-burrs` are already translated and routed through `translationsFor` with no fallback.
+ */
+const title = 'Espresso frente a cafetera de filtro: qué cambia realmente en la molienda';
+const description =
+  'El espresso necesita una molienda de aproximadamente la mitad del tamaño de partícula que el filtro. Aquí tienes el porqué, cómo distinguirlos al tacto y qué molinillos pueden hacer ambos.';
+const e = METHOD_BY_ID['espresso'];
+const p = METHOD_BY_ID['pour-over'];
+const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price_usd - b.price_usd);
+const grindChartConverterHref = (translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/') + '#converter';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').es ?? '/guides/conical-vs-flat-burrs/';
+
+const faq = [
+  {
+    q: '¿Puedo usar molienda de espresso para la cafetera de filtro?',
+    a: 'Puedes, pero el agua drenará muy lentamente, sobreextraerá y sabrá amargo y áspero. Algunos filtros de papel se obstruyen por completo. Muele más grueso para el filtro.',
+  },
+  {
+    q: '¿Puedo usar molienda de filtro para el espresso?',
+    a: 'No en una canasta estándar. El agua atraviesa una molienda de filtro en pocos segundos, dando un espresso aguado y ácido. Las canastas presurizadas disimulan parte de esto, pero aun así saben mejor con una molienda más fina.',
+  },
+  {
+    q: '¿Cuántos clics de diferencia hay entre el espresso y el filtro?',
+    a: `Depende por completo del molinillo, ya que el tamaño de los clics no está estandarizado. Usa el <a href="${grindChartConverterHref}">conversor de molienda</a> para ver dónde cae cada rango en tu propio molinillo.`,
+  },
+  {
+    q: '¿Tengo que purgar el molinillo al cambiar entre ambos?',
+    a: 'En un molinillo con tolva o de dosis única, sí: normalmente quedan unos gramos de la molienda anterior en el conducto o alrededor de las muelas, y se mezclarán con tu siguiente dosis si no purgas o pesas más allá de ellos. Los molinillos de dosis única con fuelle o conducto recto necesitan menos purgado que los de tolva, una de las razones por las que quienes cambian a menudo los prefieren.',
+  },
+  {
+    q: '¿Por qué mi café sabe distinto con el mismo ajuste de molienda que ayer?',
+    a: 'La causa más común no es el molinillo en absoluto: la frescura del grano cambia semana a semana, la humedad afecta a la rapidez con que se compacta la molienda, y un juego de muelas se desgasta lentamente, necesitando un ajuste más fino con los meses. Descarta primero lo obvio (dosis, rendimiento, tiempo) antes de asumir que el ajuste del molinillo se ha desviado.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Fundamentos de preparación" author="jason" locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Espresso frente a cafetera de filtro: molienda', path: '/es/espresso-vs-cafetera-goteo-molienda/' }]} schema={[faqSchema(faq)]} wide>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta que compara una molienda fina de espresso con una molienda más gruesa de filtro" />
+
+  <div class="summary">
+    <p>
+      El espresso usa una molienda fina, de alrededor de {e.micron.min}–{e.micron.max} µm. El filtro usa una
+      molienda media, de alrededor de {p.micron.min}–{p.micron.max} µm, es decir, aproximadamente el doble de
+      tamaño de partícula. La razón es el tiempo: un espresso se extrae en {e.time}, mientras que un filtro
+      tarda {p.time}.
+    </p>
+  </div>
+
+  <div class="photo-pair">
+    <StockImage photo="brew-methods/espresso" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Espresso: molienda fina, ${e.time}.`} />
+    <StockImage photo="brew-methods/v60" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Filtro: molienda media, ${p.time}.`} />
+  </div>
+
+  <h2>Lado a lado</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se puede desplazar lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Espresso</th><th scope="col">Filtro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tamaño de partícula</th><td>~{e.micron.min}–{e.micron.max} µm</td><td>~{p.micron.min}–{p.micron.max} µm</td></tr>
+        <tr><th scope="row">Al tacto</th><td>Más fino que la sal de mesa, se apelmaza al pellizcarlo</td><td>Arena gruesa</td></tr>
+        <tr><th scope="row">Tiempo de contacto</th><td>{e.time}</td><td>{p.time}</td></tr>
+        <tr><th scope="row">Qué empuja el agua</th><td>Unos 9 bares de presión de bomba</td><td>La gravedad</td></tr>
+        <tr><th scope="row">Ratio</th><td>1:{e.ratio.min}–1:{e.ratio.max} (café a líquido obtenido)</td><td>1:{p.ratio.min}–1:{p.ratio.max} (café a agua de entrada)</td></tr>
+        <tr><th scope="row">Sensibilidad a un paso de molienda</th><td>Alta: puede cambiar un espresso en 5–10 segundos</td><td>Moderada: cambia el tiempo de drenaje en unos segundos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Por qué el espresso tiene que ser tan fino</h2>
+  <p>
+    Una máquina de espresso fuerza el agua a través de un puck de café compactado a unos 9 bares. La resistencia
+    del puck es lo que retiene el agua el tiempo suficiente para extraer algo. Si la molienda es demasiado gruesa,
+    el agua encuentra un camino fácil, el espresso sale en 15 segundos y sabe ácido. La molienda fina hace dos
+    cosas a la vez: crea la resistencia y su gran superficie permite que se disuelva mucho sabor en muy poco
+    tiempo.
+  </p>
+  <p>
+    El filtro no tiene bomba. La gravedad empuja el agua a través de un lecho de café en un filtro de papel, y el
+    tamaño de molienda controla sobre todo la rapidez con que eso ocurre. Si usas una molienda de espresso en una
+    V60, las partículas finas se compactan y obstruyen el filtro. La preparación se estanca, permanece demasiado
+    tiempo sobre el café molido y sale amarga.
+  </p>
+
+  <h2>Por qué un solo molinillo a menudo no puede hacer ambas cosas bien</h2>
+  <p>
+    La brecha entre ambos rangos es amplia, y el espresso necesita pasos pequeños y precisos dentro de su banda
+    estrecha. Los molinillos pensados para filtro suelen usar pasos más grandes que se saltan directamente el
+    ajuste que necesita un buen espresso. Los molinillos pensados para espresso suelen poder llegar al filtro,
+    pero cambiar de uno a otro significa reajustar cada vez, y en algunos modelos eso son varias vueltas completas
+    del collar.
+  </p>
+  <p>
+    Las muelas también importan. Muchas personas encuentran que las muelas planas dan un filtro más limpio y
+    separado, mientras que las muelas cónicas dan un espresso más corpulento, aunque muchos molinillos hacen bien
+    ambas cosas. Nuestra <a href={conicalFlatHref}>guía de muelas cónicas frente a planas</a> cubre esa disyuntiva.
+  </p>
+
+  <h3>Molinillos de nuestro conjunto de datos con ambos rangos</h3>
+  <GrinderTable locale="es" list={both} caption="Molinillos que indican tanto un rango de espresso como de filtro en nuestro conjunto de datos, del más barato al más caro." />
+
+  {isLive('/caffeine-calculator/') && (
+    <>
+      <h2>¿Cuál tiene más cafeína?</h2>
+      <p>
+        Por onza, el espresso con mucha diferencia; por ración, normalmente el filtro. <a href={SOURCES.mayo.url}>{SOURCES.mayo.label}</a> sitúa
+        un espresso de 1 fl oz en unos 63 mg y una taza de filtro de 8 fl oz en unos 96 mg, y la mayoría de los
+        filtros son más grandes que 8 fl oz. Nuestra <a href={translationsFor('/caffeine-calculator/').es ?? '/caffeine-calculator/'}>calculadora de cafeína</a> lo calcula para el tamaño de tu propia taza.
+      </p>
+    </>
+  )}
+
+  <h2>Ajustando cada uno</h2>
+  <p>
+    <strong>Espresso:</strong> fija tu dosis (digamos 18 g) y tu rendimiento objetivo (digamos 36 g, ratio 1:2), y
+    luego ajusta solo la molienda hasta que el espresso tarde unos 25–32 segundos. Más corto y ácido significa
+    moler más fino; más largo y amargo significa moler más grueso.
+  </p>
+  <p>
+    <strong>Filtro:</strong> fija tu dosis y ratio (20 g por 320 g de agua es un buen punto de partida), y luego
+    ajusta la molienda hasta que el tiempo total de preparación ronde los 3 minutos para una V60. Si sale ácido y
+    rápido, muele más fino. Si sale amargo, seco y lento, muele más grueso. El
+    <a href="/guides/why-is-my-coffee-sour-or-bitter/">guía de café ácido o amargo (en inglés)</a> tiene una lista
+    de comprobación más completa, y la <a href={ratioCalcHref}>calculadora de ratio</a> escalará la receta a
+    cualquier tamaño de taza.
+  </p>
+
+  <Faq items={faq} />
+</Article>
+
+<style>
+  .photo-pair { display: grid; gap: 0 1rem; }
+  @media (min-width: 48rem) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+  .photo-pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+</style>

@@ -1,0 +1,152 @@
+---
+import { isLive } from '../../lib/pages';
+import StockImage from '../../components/StockImage.astro';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/espresso-vs-pour-over-grind-hero.jpg';
+import GrinderTable from '../../components/GrinderTable.astro';
+import Faq from '../../components/Faq.astro';
+import { grinders } from '../../lib/grinders';
+import { METHOD_BY_ID, SOURCES } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/espresso-vs-pour-over-grind/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 30). See the Spanish translation's doc comment for the batch-30 GrinderTable/
+ * AffiliateLink/RegionSwitch locale-support background. Grinder names/brands/models stay English,
+ * as does the raw numeric brew-method data. `why-is-my-coffee-sour-or-bitter` stays untranslated
+ * (fallback label); `grind-size-chart`, `coffee-ratio-calculator`, `caffeine-calculator` and
+ * `conical-vs-flat-burrs` are already translated and routed through `translationsFor`.
+ */
+const title = 'Espresso vs. Filterkaffee: Was sich beim Mahlgrad wirklich ändert';
+const description =
+  'Espresso braucht einen Mahlgrad von etwa der halben Partikelgröße wie Filterkaffee. Hier ist, warum, wie man sie fühlbar unterscheidet und welche Mühlen beides können.';
+const e = METHOD_BY_ID['espresso'];
+const p = METHOD_BY_ID['pour-over'];
+const both = grinders.filter((g) => g.espresso_um && g.filter_um).sort((a, b) => a.price_usd - b.price_usd);
+const grindChartConverterHref = (translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/') + '#converter';
+const ratioCalcHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
+
+const faq = [
+  {
+    q: 'Kann ich Espressomahlgrad für Filterkaffee verwenden?',
+    a: 'Du kannst, aber das Wasser läuft sehr langsam durch, überextrahiert und schmeckt bitter und hart. Manche Papierfilter verstopfen komplett. Mahle für Filterkaffee gröber.',
+  },
+  {
+    q: 'Kann ich Filtermahlgrad für Espresso verwenden?',
+    a: 'Nicht in einem Standardsieb. Wasser läuft bei Filtermahlgrad in wenigen Sekunden durch und ergibt einen dünnen, sauren Shot. Drucksiebe kaschieren das teilweise, schmecken aber trotzdem mit feinerem Mahlgrad besser.',
+  },
+  {
+    q: 'Wie viele Klicks liegen zwischen Espresso- und Filtermahlgrad?',
+    a: `Das hängt ganz von der Mühle ab, da Klickgrößen nicht standardisiert sind. Nutze den <a href="${grindChartConverterHref}">Mahlgrad-Umrechner</a>, um zu sehen, wo jeder Bereich auf deiner eigenen Mühle liegt.`,
+  },
+  {
+    q: 'Muss ich die Mühle beim Wechsel zwischen beiden purgen?',
+    a: 'Bei einer Mühle mit Bohnenbehälter oder Single-Dose: ja. Meist bleiben einige Gramm des alten Mahlguts im Auswurf oder um die Mahlwerke, und die mischen sich in deine nächste Dosis, wenn du nicht purgest oder darüber hinaus abwiegst. Single-Dose-Mühlen mit Balg oder geradem Auswurf brauchen weniger Purgen als Mühlen mit Bohnenbehälter, ein Grund, warum Leute, die oft wechseln, sie bevorzugen.',
+  },
+  {
+    q: 'Warum schmeckt mein Shot bei derselben Mahlgrad-Einstellung anders als gestern?',
+    a: 'Die häufigste Ursache ist gar nicht die Mühle: Die Bohnenfrische ändert sich von Woche zu Woche, die Luftfeuchtigkeit beeinflusst, wie schnell sich der Mahlgrad verdichtet, und ein Mahlwerksatz nutzt sich langsam ab und braucht über Monate eine feinere Einstellung. Schließe zuerst das Offensichtliche aus (Dosis, Ausbeute, Zeit), bevor du annimmst, die Mühleneinstellung selbst sei verrutscht.',
+  },
+];
+---
+<Article title={title} description={description} published="2026-12-07" eyebrow="Brüh-Grundlagen" author="jason" locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Espresso vs. Filterkaffee: Mahlgrad', path: '/de/espresso-vs-filterkaffee-mahlgrad/' }]} schema={[faqSchema(faq)]} wide>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration, die feinen Espressomahlgrad mit gröberem Filtermahlgrad vergleicht" />
+
+  <div class="summary">
+    <p>
+      Espresso nutzt einen feinen Mahlgrad, etwa {e.micron.min}–{e.micron.max} µm. Filterkaffee nutzt einen
+      mittleren Mahlgrad, etwa {p.micron.min}–{p.micron.max} µm, also etwa die doppelte Partikelgröße. Der Grund
+      ist die Zeit: Ein Espresso extrahiert in {e.time}, während ein Filterkaffee {p.time} braucht.
+    </p>
+  </div>
+
+  <div class="photo-pair">
+    <StockImage photo="brew-methods/espresso" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Espresso: feiner Mahlgrad, ${e.time}.`} />
+    <StockImage photo="brew-methods/v60" sizes="(min-width: 48rem) 24rem, 100vw" caption={`Filterkaffee: mittlerer Mahlgrad, ${p.time}.`} />
+  </div>
+
+  <h2>Nebeneinander</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Espresso</th><th scope="col">Filterkaffee</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Partikelgröße</th><td>~{e.micron.min}–{e.micron.max} µm</td><td>~{p.micron.min}–{p.micron.max} µm</td></tr>
+        <tr><th scope="row">Fühlt sich an wie</th><td>Feiner als Tafelsalz, klumpt beim Zusammendrücken</td><td>Grober Sand</td></tr>
+        <tr><th scope="row">Kontaktzeit</th><td>{e.time}</td><td>{p.time}</td></tr>
+        <tr><th scope="row">Was das Wasser drückt</th><td>Etwa 9 bar Pumpendruck</td><td>Schwerkraft</td></tr>
+        <tr><th scope="row">Verhältnis</th><td>1:{e.ratio.min}–1:{e.ratio.max} (Kaffee zu Flüssigkeit im Auslauf)</td><td>1:{p.ratio.min}–1:{p.ratio.max} (Kaffee zu Wasser beim Aufguss)</td></tr>
+        <tr><th scope="row">Empfindlichkeit gegenüber einer Mahlgrad-Stufe</th><td>Hoch: kann einen Shot um 5–10 Sekunden verschieben</td><td>Moderat: verschiebt die Durchlaufzeit um wenige Sekunden</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Warum Espresso so fein sein muss</h2>
+  <p>
+    Eine Espressomaschine presst Wasser mit etwa 9 bar durch einen fest verdichteten Kaffeepuck. Der Widerstand
+    des Pucks hält das Wasser lange genug zurück, um überhaupt etwas zu extrahieren. Ist der Mahlgrad zu grob,
+    findet das Wasser einen leichten Weg, der Shot läuft in 15 Sekunden durch und schmeckt sauer. Der feine
+    Mahlgrad erledigt zwei Dinge gleichzeitig: Er erzeugt den Widerstand, und seine große Oberfläche lässt in
+    sehr kurzer Zeit viel Geschmack lösen.
+  </p>
+  <p>
+    Filterkaffee hat keine Pumpe. Die Schwerkraft zieht das Wasser durch ein Kaffeebett in einem Papierfilter, und
+    der Mahlgrad steuert vor allem, wie schnell das passiert. Bei Espressomahlgrad in einem V60 verdichten sich
+    die feinen Partikel und verstopfen den Filter. Der Brühvorgang stockt, liegt viel zu lange auf dem Satz und
+    kommt bitter heraus.
+  </p>
+
+  <h2>Warum eine Mühle oft nicht beides gut kann</h2>
+  <p>
+    Die Lücke zwischen beiden Bereichen ist groß, und Espresso braucht kleine, präzise Schritte innerhalb seines
+    engen Bands. Für Filterkaffee gebaute Mühlen nutzen oft größere Schritte, die genau an der Einstellung
+    vorbeispringen, die ein guter Shot braucht. Für Espresso gebaute Mühlen erreichen meist auch Filterkaffee,
+    aber das Hin- und Herwechseln bedeutet jedes Mal neu einzustellen, und bei manchen Modellen sind das mehrere
+    volle Umdrehungen des Rings.
+  </p>
+  <p>
+    Auch die Mahlwerke spielen eine Rolle. Viele finden, dass flache Mahlwerke einen klareren, getrennteren
+    Filterkaffee ergeben, während konische Mahlwerke einen vollmundigeren Espresso ergeben, auch wenn viele Mühlen
+    beides gut können. Unsere <a href={conicalFlatHref}>Anleitung konische vs. flache Mahlwerke</a> behandelt
+    diesen Kompromiss.
+  </p>
+
+  <h3>Mühlen aus unserem Datensatz mit beiden Bereichen</h3>
+  <GrinderTable locale="de" list={both} caption="Mühlen, die sowohl einen Espresso- als auch einen Filterbereich in unserem Datensatz angeben, günstigste zuerst." />
+
+  {isLive('/caffeine-calculator/') && (
+    <>
+      <h2>Was hat mehr Koffein?</h2>
+      <p>
+        Pro Unze mit großem Abstand Espresso; pro Portion meist der Filterkaffee. <a href={SOURCES.mayo.url}>{SOURCES.mayo.label}</a> gibt
+        für einen Espresso-Shot von 1 fl oz etwa 63 mg und für eine 8-fl-oz-Tasse Filterkaffee etwa 96 mg an, und
+        die meisten Filterkaffees sind größer als 8 fl oz. Unser <a href={translationsFor('/caffeine-calculator/').de ?? '/caffeine-calculator/'}>Koffeinrechner</a> berechnet es für deine eigene Tassengröße.
+      </p>
+    </>
+  )}
+
+  <h2>Jeden einzelnen einstellen</h2>
+  <p>
+    <strong>Espresso:</strong> Lege deine Dosis fest (etwa 18 g) und deine Zielausbeute (etwa 36 g, Verhältnis
+    1:2), und passe dann nur den Mahlgrad an, bis der Shot etwa 25–32 Sekunden braucht. Kürzer und sauer bedeutet
+    feiner mahlen; länger und bitter bedeutet gröber mahlen.
+  </p>
+  <p>
+    <strong>Filterkaffee:</strong> Lege Dosis und Verhältnis fest (20 g auf 320 g Wasser ist ein guter Start), und
+    passe dann den Mahlgrad an, bis die Gesamtbrühzeit für einen V60 bei etwa 3 Minuten landet. Sauer und schnell:
+    feiner mahlen. Bitter, trocken und langsam: gröber mahlen. Die
+    <a href="/guides/why-is-my-coffee-sour-or-bitter/">Anleitung zu saurem oder bitterem Kaffee (auf Englisch)</a> hat
+    eine ausführlichere Checkliste, und der <a href={ratioCalcHref}>Verhältnisrechner</a> skaliert das Rezept auf
+    jede Tassengröße.
+  </p>
+
+  <Faq items={faq} />
+</Article>
+
+<style>
+  .photo-pair { display: grid; gap: 0 1rem; }
+  @media (min-width: 48rem) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+  .photo-pair :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+</style>

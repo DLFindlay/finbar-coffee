@@ -16,11 +16,14 @@
  */
 import { offersFor } from '../lib/affiliate';
 import { DEFAULT_REGION } from '../lib/regions';
+import type { Locale } from '../lib/i18n';
+import { AFFILIATE_LINK_STRINGS } from '../lib/i18n-strings';
 
 type Props =
-  | { product: string; href?: never; retailer?: never }
-  | { href: string; retailer: string; product?: string };
+  | { product: string; href?: never; retailer?: never; locale?: Locale }
+  | { href: string; retailer: string; product?: string; locale?: Locale };
 const props = Astro.props as Props;
+const t = props.locale ? AFFILIATE_LINK_STRINGS[props.locale] : undefined;
 
 let href: string | undefined;
 let store: string | undefined;
@@ -57,7 +60,7 @@ if (show) Astro.locals.affiliateMarked = true;
       data-product={props.product}
       data-region={offersJson ? DEFAULT_REGION : undefined}
       data-offers={offersJson}
-    >{hasSlot ? <slot /> : <span data-aff-store>{store}</span>}<span class="aff__price" data-aff-price hidden={!price}>{price ? ` ${price}` : ''}</span><span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title="We may earn a commission if you buy through this link. It never changes what we recommend.">(affiliate)</a></>}
+    >{hasSlot ? <slot /> : <span data-aff-store>{store}</span>}<span class="aff__price" data-aff-price hidden={!price}>{price ? ` ${price}` : ''}</span><span class="aff__arrow" aria-hidden="true">↗</span></a>{first && <> <a class="aff__mark" href="/affiliate-disclosure/" title={t?.markTitle ?? 'We may earn a commission if you buy through this link. It never changes what we recommend.'}>{t?.mark ?? '(affiliate)'}</a></>}
   </span>
 )}
 <script>

@@ -7,6 +7,9 @@ import { hasOffers, offersFor } from '../lib/affiliate';
 import AffiliateLink from './AffiliateLink.astro';
 import CupScore from './CupScore.astro';
 import { scoreFor, SCORE_CRITERIA } from '../lib/grinder-scores';
+import type { Locale } from '../lib/i18n';
+import { translationsFor } from '../lib/i18n';
+import { GRINDER_TABLE_STRINGS } from '../lib/i18n-strings';
 interface Props {
   list: Grinder[];
   caption?: string;
@@ -15,15 +18,33 @@ interface Props {
   buy?: boolean;
   /** Add an overall spec-score column (grinder-scores.ts) — a 0-5 cup rating from dataset fields, not a review. */
   scores?: boolean;
+  /** Localizes the table's own chrome (headers, category/adjustment labels, score text). Grinder names, brands and raw dataset text stay English. Unset renders exactly as before. */
+  locale?: Locale;
 }
 const {
   list,
   caption,
-  empty = 'No grinders in the current dataset match this group yet.',
+  empty,
   buy = false,
   scores = false,
+  locale,
 } = Astro.props;
+const t = locale ? GRINDER_TABLE_STRINGS[locale] : undefined;
+const emptyMessage = empty ?? t?.emptyDefault ?? 'No grinders in the current dataset match this group yet.';
 const showBuy = buy && list.some((g) => hasOffers(g.id));
+const CATEGORY_LABEL_DEFAULT: Record<string, string> = {
+  hand: 'Hand',
+  'single-dose': 'Single-dose',
+  'hopper-electric': 'Hopper electric',
+};
+const ADJUSTMENT_LABEL_DEFAULT: Record<string, string> = {
+  stepless: 'Stepless',
+  'stepped-clicks': 'Stepped',
+  'numbered-dial': 'Numbered dial',
+  hybrid: 'Hybrid',
+};
+const categoryLabel = (g: Grinder) => t?.categoryLabel[g.category] ?? CATEGORY_LABEL_DEFAULT[g.category];
+const adjustmentLabel = (g: Grinder) => t?.adjustmentLabel[g.adjustment_type] ?? ADJUSTMENT_LABEL_DEFAULT[g.adjustment_type];
 /**
  * UK and EU retail prices (manually checked, from data/affiliate-links.json), shown alongside the
  * US price_usd. Skipped when `buy` is set: the "Where to buy" column already shows this price
@@ -34,39 +55,40 @@ const ukPrice = (g: Grinder) => offersFor(g.id).uk?.price;
 const euPrice = (g: Grinder) => offersFor(g.id).eu?.price;
 const showUkPrice = !buy && list.some((g) => ukPrice(g));
 const showEuPrice = !buy && list.some((g) => euPrice(g));
-const LABEL: Record<string, string> = {
-  hand: 'Hand',
-  'single-dose': 'Single-dose',
-  'hopper-electric': 'Hopper electric',
-  stepless: 'Stepless',
-  'stepped-clicks': 'Stepped',
-  'numbered-dial': 'Numbered dial',
-  hybrid: 'Hybrid',
-};
 const money = (g: Grinder) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: g.price_currency, maximumFractionDigits: 0 }).format(g.price_usd);
 const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
+const criterionText = (id: 'coverage' | 'adjustment' | 'burrSize') => {
+  const c = SCORE_CRITERIA.find((x) => x.id === id)!;
+  return t?.scoreCriteria[id] ?? { label: c.label, blurb: c.blurb };
+};
+const ofFive = t?.ofFive ?? 'of 5';
+const noStoreLinkText = t?.noStoreLink ?? 'No store link yet';
+const howWeTestHref = locale ? (translationsFor('/how-we-test/')[locale] ?? '/how-we-test/') + '#scores' : '/how-we-test/#scores';
 ---
 {list.length === 0 ? (
-  <p class="note">{empty}</p>
+  <p class="note">{emptyMessage}</p>
 ) : (
   <div class="table-scroll full" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
     <table>
       {caption && <caption>{caption}</caption>}
       <thead>
         <tr>
-          <th scope="col">Grinder</th>
-          <th scope="col">Price</th>
-          {showUkPrice && <th scope="col">UK price</th>}
-          {showEuPrice && <th scope="col">EU price</th>}
-          <th scope="col">Type</th>
-          <th scope="col">Burrs</th>
-          <th scope="col">Espresso µm</th>
-          <th scope="col">Filter µm</th>
-          <th scope="col">Coarse µm</th>
-          {scores && SCORE_CRITERIA.map((c) => <th scope="col" title={c.blurb}>{c.label}<span class="gt-score-note">not a review</span></th>)}
-          {scores && <th scope="col">Overall<span class="gt-score-note">not a review</span></th>}
-          {showBuy && <th scope="col">Where to buy</th>}
+          <th scope="col">{t?.columns.grinder ?? 'Grinder'}</th>
+          <th scope="col">{t?.columns.price ?? 'Price'}</th>
+          {showUkPrice && <th scope="col">{t?.columns.ukPrice ?? 'UK price'}</th>}
+          {showEuPrice && <th scope="col">{t?.columns.euPrice ?? 'EU price'}</th>}
+          <th scope="col">{t?.columns.type ?? 'Type'}</th>
+          <th scope="col">{t?.columns.burrs ?? 'Burrs'}</th>
+          <th scope="col">{t?.columns.espressoUm ?? 'Espresso µm'}</th>
+          <th scope="col">{t?.columns.filterUm ?? 'Filter µm'}</th>
+          <th scope="col">{t?.columns.coarseUm ?? 'Coarse µm'}</th>
+          {scores && SCORE_CRITERIA.map((c) => {
+            const ct = criterionText(c.id);
+            return <th scope="col" title={ct.blurb}>{ct.label}<span class="gt-score-note">{t?.notARatingNote ?? 'not a review'}</span></th>;
+          })}
+          {scores && <th scope="col">{t?.columns.overall ?? 'Overall'}<span class="gt-score-note">{t?.notARatingNote ?? 'not a review'}</span></th>}
+          {showBuy && <th scope="col">{t?.columns.whereToBuy ?? 'Where to buy'}</th>}
         </tr>
       </thead>
       <tbody>
@@ -76,7 +98,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
             <td>{money(g)}</td>
             {showUkPrice && <td>{ukPrice(g) ?? '—'}</td>}
             {showEuPrice && <td>{euPrice(g) ?? '—'}</td>}
-            <td>{LABEL[g.category]} · {LABEL[g.adjustment_type]}</td>
+            <td>{categoryLabel(g)} · {adjustmentLabel(g)}</td>
             <td>{g.burr_size_mm} mm {g.burr_type}</td>
             <td>{um(g.espresso_um)}</td>
             <td>{um(g.filter_um)}</td>
@@ -86,7 +108,7 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
                 <CupScore
                   score={scoreFor(g, allGrinders)[c.id]}
                   uid={`gt-${g.id}-${c.id}`}
-                  label={`${c.label}: ${scoreFor(g, allGrinders)[c.id]} of 5`}
+                  label={`${criterionText(c.id).label}: ${scoreFor(g, allGrinders)[c.id]} ${ofFive}`}
                   size={14}
                 />
               </td>
@@ -96,12 +118,12 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
                 <CupScore
                   score={scoreFor(g, allGrinders).overall}
                   uid={`gt-${g.id}-overall`}
-                  label={`Overall spec score: ${scoreFor(g, allGrinders).overall} of 5`}
+                  label={`${t?.overallScoreLabel ?? 'Overall spec score'}: ${scoreFor(g, allGrinders).overall} ${ofFive}`}
                   size={14}
                 />
               </td>
             )}
-            {showBuy && <td class="gt-buy">{hasOffers(g.id) ? <AffiliateLink product={g.id} /> : <span aria-label="No store link yet">—</span>}</td>}
+            {showBuy && <td class="gt-buy">{hasOffers(g.id) ? <AffiliateLink product={g.id} locale={locale} /> : <span aria-label={noStoreLinkText}>—</span>}</td>}
           </tr>
         ))}
       </tbody>
@@ -110,8 +132,8 @@ const um = (r: Grinder['espresso_um']) => (r ? `${r.min}–${r.max}` : '—');
 )}
 {scores && list.length > 0 && (
   <p class="small muted gt-score-foot">
-    Score is a 0–5 spec score computed from dataset fields (grind range coverage, adjustment mechanism, burr size).
-    It is not a hands-on review. <a href="/how-we-test/#scores">How we compute it</a>.
+    {t?.scoreFootnote.text ?? 'Score is a 0–5 spec score computed from dataset fields (grind range coverage, adjustment mechanism, burr size). It is not a hands-on review.'}{' '}
+    <a href={howWeTestHref}>{t?.scoreFootnote.linkText ?? 'How we compute it'}</a>.
   </p>
 )}
 

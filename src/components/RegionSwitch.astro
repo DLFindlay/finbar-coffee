@@ -7,13 +7,20 @@
  * line length either way so nothing shifts.
  */
 import { REGION_IDS, REGIONS, DEFAULT_REGION } from '../lib/regions';
+import type { Locale } from '../lib/i18n';
+import { REGION_SWITCH_STRINGS } from '../lib/i18n-strings';
+interface Props {
+  locale?: Locale;
+}
+const { locale } = Astro.props;
+const t = locale ? REGION_SWITCH_STRINGS[locale] : undefined;
 const other = REGION_IDS.filter((r) => r !== DEFAULT_REGION);
 ---
 <p class="region small" data-region-switch>
-  Store links are for the <strong data-region-current>{REGIONS[DEFAULT_REGION].label}</strong>.
+  {t?.storeLinksAreFor ?? 'Store links are for the'} <strong data-region-current>{REGIONS[DEFAULT_REGION].label}</strong>.
   {REGION_IDS.map((r) => (
     <button type="button" class="region__btn" data-set-region={r} hidden={!other.includes(r)}>
-      Switch to {REGIONS[r].label}
+      {t?.switchTo ?? 'Switch to'} {REGIONS[r].label}
     </button>
   ))}
 </p>
