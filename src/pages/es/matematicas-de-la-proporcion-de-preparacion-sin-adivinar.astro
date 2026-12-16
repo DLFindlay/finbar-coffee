@@ -1,0 +1,111 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/brew-ratio-maths-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/brew-ratio-maths-without-the-guesswork/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 35). `coffee-to-water-ratio` (already translated) is routed
+ * through `translationsFor` with no fallback label. The SCA Golden Cup Standard link and the
+ * ToolifyHub percentage-calculator link (including in the author bio) are external English-
+ * language tools/sources and keep their original URLs with an "(en inglés)" label on the link
+ * text, matching the science-article convention from batch 34. Percentages and gram figures in
+ * the prose and the data table use Spanish decimal commas (6,25%, 15,6 g), matching the existing
+ * precedent in `es/calculadora-de-coste-por-taza.astro`.
+ */
+const title = 'Matemáticas de la proporción de preparación, sin adivinar';
+const description =
+  'Convertir una receta de café en un porcentaje del peso del agua, para que escalar una preparación hacia arriba o hacia abajo mantenga la misma fuerza en lugar de ser una suposición.';
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').es ?? '/guides/coffee-to-water-ratio/';
+---
+<Article title={title} description={description} published="2026-12-11" eyebrow="Fundamentos de preparación" author="ali-gohar" locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Matemáticas de la proporción de preparación', path: '/es/matematicas-de-la-proporcion-de-preparacion-sin-adivinar/' }]}>
+  <ArticleHero src={heroImage} alt="Un barista vertiendo agua desde una tetera de cuello de cisne sobre un preparador pour-over" />
+
+  <p>
+    Si puedes pesar tu café y tu agua, ya tienes todo lo necesario para repetir una buena preparación. Una
+    proporción de preparación como 1:16 dice lo mismo que un porcentaje: el café supone el 6,25% del peso total
+    del agua. Escribir una receta como porcentaje en lugar de un número fijo de gramos es lo que permite
+    escalarla de una sola taza a una jarra completa sin cambiar la fuerza.
+  </p>
+
+  <h2>Qué significa realmente una proporción de preparación</h2>
+  <p>
+    Una proporción de 1:16 significa una parte de café por dieciséis partes de agua, en peso. La propia
+    <a href={ratioHref}>guía de proporción café-agua</a> de Finbar Coffee explica de dónde viene ese número y cómo
+    varía según el método de preparación. Lo que añade este artículo es la conversión que la mayoría de las
+    recetas se saltan: convertir esa proporción en un porcentaje, de modo que el café sea siempre una parte fija
+    del agua, sea cual sea el tamaño del lote.
+  </p>
+  <p>
+    Para convertir una proporción en un porcentaje, divide 1 entre el segundo número. 1:16 se convierte en 1 ÷
+    16, o 6,25%. 1:15 se convierte en 6,67%. Una vez tienes ese porcentaje, el peso de café para cualquier lote
+    es simplemente el peso del agua multiplicado por él, el mismo cálculo que ejecuta una
+    <a href="https://toolifyhub.tools/tools/percentage-calculator">calculadora de porcentajes (en inglés)</a>:
+    introduces el peso del agua y el porcentaje, y te da el peso del café directamente, mostrando el cálculo.
+  </p>
+
+  <h2>Por dónde empezar: ¿1:15, 1:16 o 1:18?</h2>
+  <p>
+    El <a href={SOURCES.sca.url}>Golden Cup Standard de la Specialty Coffee Association (en inglés)</a> se centra
+    en 55 gramos de café por litro de agua, lo que equivale al 5,5%, o aproximadamente 1:18. La mayoría de las
+    recetas de filtro caseras van algo más cargadas que eso, más cerca de 1:15 o 1:16 (6,25%–6,67%), y el punto
+    de partida correcto es cuestión de gusto más que una regla fija. La tabla de abajo alinea las proporciones de
+    partida más habituales como porcentajes, para que puedas ver lo cerca que están realmente unas de otras.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se puede desplazar lateralmente en pantallas pequeñas)">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Proporción</th>
+          <th scope="col">Como porcentaje</th>
+          <th scope="col">Café para una taza de 250 ml</th>
+          <th scope="col">Café para un lote de 1 litro</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1:15</td><td>6,67%</td><td>16,7 g</td><td>66,7 g</td></tr>
+        <tr><td>1:16</td><td>6,25%</td><td>15,6 g</td><td>62,5 g</td></tr>
+        <tr><td>1:16,7</td><td>6,0%</td><td>15,0 g</td><td>60,0 g</td></tr>
+        <tr><td>1:17</td><td>5,88%</td><td>14,7 g</td><td>58,8 g</td></tr>
+        <tr><td>1:18</td><td>5,56%</td><td>13,9 g</td><td>55,6 g</td></tr>
+        <tr><td>SCA Golden Cup (55 g/L)</td><td>5,5%</td><td>13,8 g</td><td>55,0 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Escalar una receta sin cambiar su fuerza</h2>
+  <p>
+    Una vez que una receta es un porcentaje, escalarla es una sola multiplicación. Una receta del 6,25% para un
+    pour-over de 300 g y la misma receta del 6,25% para un lote de 1.500 g son la misma preparación, solo que de
+    tamaños distintos: 300 × 0,0625 = 18,75 g de café para la taza pequeña, 1.500 × 0,0625 = 93,75 g para el
+    lote grande. Escrita en gramos para un solo tamaño de lote, como hacen la mayoría de las recetas, esa
+    relación es fácil de perder; escrita como porcentaje, sigue siendo visible.
+  </p>
+
+  <h2>Ajustar la fuerza a propósito</h2>
+  <p>
+    El mismo enfoque hace fácil de repetir un cambio de fuerza deliberado. Pasar del 6,25% al 6,67% no es "un
+    poco más de café"; es un cambio concreto y con nombre que puedes anotar y al que puedes volver, en lugar de
+    una suposición en la siguiente preparación. A lo largo de varias preparaciones, un registro de porcentajes
+    muestra si realmente has ido derivando hacia más fuerte o más floja, algo que una página de gramos para
+    lotes de distintos tamaños no muestra de un vistazo.
+  </p>
+
+  <h2>Una receta de post-it</h2>
+  <p>
+    Todo el método cabe en un post-it: elige un porcentaje (empieza por 6,25% si no estás seguro), pesa tu agua,
+    multiplica por el porcentaje, y esa es tu dosis de café. Todo lo demás, la molienda, el vertido, el tiempo de
+    preparación, sigue dependiendo del método y el equipo. El porcentaje solo responde a una pregunta, cuánto
+    café para cuánta agua, pero la responde de la misma manera a cualquier tamaño.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>Sobre el autor:</strong> Ali Gohar es el fundador y desarrollador principal de
+    <a href="https://toolifyhub.tools">ToolifyHub (en inglés)</a>, una biblioteca de herramientas gratuitas
+    basadas en navegador, y creó la calculadora de porcentajes enlazada arriba.
+  </p>
+</Article>

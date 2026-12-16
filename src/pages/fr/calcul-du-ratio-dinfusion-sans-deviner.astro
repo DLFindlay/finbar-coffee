@@ -1,0 +1,114 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/brew-ratio-maths-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/brew-ratio-maths-without-the-guesswork/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 35). `coffee-to-water-ratio` (already translated) is routed
+ * through `translationsFor` with no fallback label. The SCA Golden Cup Standard link and the
+ * ToolifyHub percentage-calculator link (including in the author bio) are external English-
+ * language tools/sources and keep their original URLs with an "(en anglais)" label on the link
+ * text, matching the science-article convention from batch 34. Percentages and gram figures in
+ * the prose and the data table use French decimal commas (6,25 %, 15,6 g), matching the existing
+ * precedent in `fr/calculateur-cout-par-tasse.astro`.
+ */
+const title = "Calcul du ratio d'infusion sans deviner";
+const description =
+  "Transformer une recette de café en pourcentage du poids de l'eau, pour que faire varier la taille d'une infusion conserve la même force plutôt qu'une supposition.";
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').fr ?? '/guides/coffee-to-water-ratio/';
+---
+<Article title={title} description={description} published="2026-12-11" eyebrow="Bases de l'infusion" author="ali-gohar" locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "Calcul du ratio d'infusion", path: '/fr/calcul-du-ratio-dinfusion-sans-deviner/' }]}>
+  <ArticleHero src={heroImage} alt="Un barista versant de l'eau depuis une bouilloire à col de cygne sur un dispositif pour filtre" />
+
+  <p>
+    Si vous pouvez peser votre café et votre eau, vous avez déjà tout ce qu'il faut pour reproduire une bonne
+    infusion. Un ratio d'infusion comme 1:16 dit la même chose qu'un pourcentage : le café représente 6,25 % du
+    poids total de l'eau. Écrire une recette en pourcentage plutôt qu'en grammage fixe est ce qui permet de la
+    faire passer d'une simple tasse à une pleine cafetière sans changer la force.
+  </p>
+
+  <h2>Ce que signifie vraiment un ratio d'infusion</h2>
+  <p>
+    Un ratio de 1:16 signifie une part de café pour seize parts d'eau, en poids. Le propre
+    <a href={ratioHref}>guide du ratio café-eau</a> de Finbar Coffee explique d'où vient ce chiffre et comment il
+    varie selon la méthode de préparation. Ce que cet article ajoute, c'est la conversion que la plupart des
+    recettes sautent : transformer ce ratio en pourcentage, pour que le café représente toujours une part fixe
+    de l'eau, quelle que soit la taille du lot.
+  </p>
+  <p>
+    Pour convertir un ratio en pourcentage, divisez 1 par le second nombre. 1:16 devient 1 ÷ 16, soit 6,25 %.
+    1:15 devient 6,67 %. Une fois ce pourcentage obtenu, le poids de café pour n'importe quel lot est simplement
+    le poids de l'eau multiplié par ce pourcentage, le même calcul qu'effectue un
+    <a href="https://toolifyhub.tools/tools/percentage-calculator">calculateur de pourcentage (en anglais)</a> :
+    vous entrez le poids de l'eau et le pourcentage, et il vous donne directement le poids de café, avec le
+    détail du calcul.
+  </p>
+
+  <h2>Par où commencer : 1:15, 1:16 ou 1:18 ?</h2>
+  <p>
+    Le <a href={SOURCES.sca.url}>Golden Cup Standard de la Specialty Coffee Association (en anglais)</a> se
+    base sur 55 grammes de café par litre d'eau, ce qui équivaut à 5,5 %, soit environ 1:18. La plupart des
+    recettes filtre maison sont un peu plus corsées que cela, plus proches de 1:15 ou 1:16 (6,25 %–6,67 %), et le
+    bon point de départ est affaire de goût plutôt qu'une règle fixe. Le tableau ci-dessous aligne les ratios de
+    départ les plus courants en pourcentage, pour que vous puissiez voir à quel point ils sont en réalité
+    proches les uns des autres.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ratio</th>
+          <th scope="col">En pourcentage</th>
+          <th scope="col">Café pour une tasse de 250 ml</th>
+          <th scope="col">Café pour un lot de 1 litre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1:15</td><td>6,67 %</td><td>16,7 g</td><td>66,7 g</td></tr>
+        <tr><td>1:16</td><td>6,25 %</td><td>15,6 g</td><td>62,5 g</td></tr>
+        <tr><td>1:16,7</td><td>6,0 %</td><td>15,0 g</td><td>60,0 g</td></tr>
+        <tr><td>1:17</td><td>5,88 %</td><td>14,7 g</td><td>58,8 g</td></tr>
+        <tr><td>1:18</td><td>5,56 %</td><td>13,9 g</td><td>55,6 g</td></tr>
+        <tr><td>SCA Golden Cup (55 g/L)</td><td>5,5 %</td><td>13,8 g</td><td>55,0 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Faire varier une recette sans en changer la force</h2>
+  <p>
+    Une fois qu'une recette est un pourcentage, la faire varier est une simple multiplication. Une recette à
+    6,25 % pour un pour-over de 300 g et la même recette à 6,25 % pour un lot de 1 500 g sont la même infusion,
+    juste de tailles différentes : 300 × 0,0625 = 18,75 g de café pour la petite tasse, 1 500 × 0,0625 = 93,75 g
+    pour le grand lot. Écrite en grammes pour une seule taille de lot, comme le sont la plupart des recettes,
+    cette relation se perd facilement ; écrite en pourcentage, elle reste visible.
+  </p>
+
+  <h2>Ajuster la force délibérément</h2>
+  <p>
+    La même approche rend facile à reproduire un changement de force délibéré. Passer de 6,25 % à 6,67 % n'est
+    pas « un peu plus de café » ; c'est un changement précis et nommable que vous pouvez noter et retrouver, au
+    lieu de deviner à la prochaine infusion. Sur plusieurs infusions, un journal de pourcentages montre si vous
+    avez réellement dérivé vers plus de force ou moins, ce qu'une page de grammages pour des lots de tailles
+    différentes ne montre pas d'un coup d'œil.
+  </p>
+
+  <h2>Une recette sur un post-it</h2>
+  <p>
+    Toute la méthode tient sur un post-it : choisissez un pourcentage (commencez à 6,25 % si vous n'êtes pas
+    sûr), pesez votre eau, multipliez par le pourcentage, et voilà votre dose de café. Tout le reste, la
+    mouture, le versement, le temps d'infusion, dépend toujours de la méthode et du matériel. Le pourcentage ne
+    répond qu'à une seule question, combien de café pour combien d'eau, mais il y répond de la même façon quelle
+    que soit la taille.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>À propos de l'auteur :</strong> Ali Gohar est le fondateur et développeur principal de
+    <a href="https://toolifyhub.tools">ToolifyHub (en anglais)</a>, une bibliothèque d'outils gratuits basés sur
+    navigateur, et a créé le calculateur de pourcentage lié ci-dessus.
+  </p>
+</Article>

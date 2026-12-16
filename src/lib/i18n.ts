@@ -220,6 +220,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/espressodruck-warum-weniger-besser-schmecken-kann/',
     fr: '/fr/pression-espresso-pourquoi-moins-peut-mieux-gouter/',
   },
+  '/guides/brew-ratio-maths-without-the-guesswork/': {
+    es: '/es/matematicas-de-la-proporcion-de-preparacion-sin-adivinar/',
+    de: '/de/brauverhaeltnis-mathe-ohne-raten/',
+    fr: '/fr/calcul-du-ratio-dinfusion-sans-deviner/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

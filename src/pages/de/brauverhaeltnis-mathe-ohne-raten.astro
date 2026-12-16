@@ -1,0 +1,113 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/brew-ratio-maths-hero.jpg';
+import { SOURCES } from '../../lib/brew-methods';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/brew-ratio-maths-without-the-guesswork/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 35). `coffee-to-water-ratio` (already translated) is routed
+ * through `translationsFor` with no fallback label. The SCA Golden Cup Standard link and the
+ * ToolifyHub percentage-calculator link (including in the author bio) are external English-
+ * language tools/sources and keep their original URLs with an "(auf Englisch)" label on the link
+ * text, matching the science-article convention from batch 34. Percentages and gram figures in
+ * the prose and the data table use German decimal commas (6,25 %, 15,6 g), matching the existing
+ * precedent in `de/kaffeekosten-pro-tasse-rechner.astro`.
+ */
+const title = 'Brauverhältnis-Mathe ohne Raten';
+const description =
+  'Ein Kaffeerezept in einen Prozentsatz des Wassergewichts umwandeln, damit das Hoch- oder Herunterskalieren eines Aufgusses die gleiche Stärke behält statt zu raten.';
+const ratioHref = translationsFor('/guides/coffee-to-water-ratio/').de ?? '/guides/coffee-to-water-ratio/';
+---
+<Article title={title} description={description} published="2026-12-11" eyebrow="Brüh-Grundlagen" author="ali-gohar" locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Brauverhältnis-Mathe', path: '/de/brauverhaeltnis-mathe-ohne-raten/' }]}>
+  <ArticleHero src={heroImage} alt="Ein Barista gießt Wasser aus einer Schwanenhalskanne über einen Pour-over-Brüher" />
+
+  <p>
+    Wenn du deinen Kaffee und dein Wasser wiegen kannst, hast du bereits alles, was du brauchst, um einen guten
+    Aufguss zu wiederholen. Ein Brauverhältnis wie 1:16 sagt dasselbe wie ein Prozentsatz: Kaffee macht 6,25 %
+    des gesamten Wassergewichts aus. Ein Rezept als Prozentsatz statt als feste Grammzahl zu schreiben, ist das,
+    was es erlaubt, von einer einzelnen Tasse auf eine ganze Kanne zu skalieren, ohne die Stärke zu ändern.
+  </p>
+
+  <h2>Was ein Brauverhältnis tatsächlich bedeutet</h2>
+  <p>
+    Ein Verhältnis von 1:16 bedeutet ein Teil Kaffee auf sechzehn Teile Wasser, nach Gewicht. Finbar Coffees
+    eigener <a href={ratioHref}>Leitfaden zum Kaffee-Wasser-Verhältnis</a> behandelt, woher diese Zahl kommt und
+    wie sie sich je nach Brühmethode unterscheidet. Was dieser Artikel hinzufügt, ist die Umrechnung, die die
+    meisten Rezepte auslassen: dieses Verhältnis in einen Prozentsatz umzuwandeln, sodass der Kaffee immer einen
+    festen Anteil des Wassers ausmacht, egal wie groß die Charge ist.
+  </p>
+  <p>
+    Um ein Verhältnis in einen Prozentsatz umzuwandeln, teile 1 durch die zweite Zahl. 1:16 wird zu 1 ÷ 16, oder
+    6,25 %. 1:15 wird zu 6,67 %. Sobald du diesen Prozentsatz hast, ist das Kaffeegewicht für jede Charge einfach
+    das Wassergewicht multipliziert damit, dieselbe Rechnung, die ein
+    <a href="https://toolifyhub.tools/tools/percentage-calculator">Prozentrechner (auf Englisch)</a> ausführt:
+    Du gibst das Wassergewicht und den Prozentsatz ein, und er gibt dir das Kaffeegewicht direkt, mit
+    angezeigtem Rechenweg.
+  </p>
+
+  <h2>Womit anfangen: 1:15, 1:16 oder 1:18?</h2>
+  <p>
+    Der <a href={SOURCES.sca.url}>Golden Cup Standard der Specialty Coffee Association (auf Englisch)</a> zielt
+    auf 55 Gramm Kaffee pro Liter Wasser, was 5,5 % entspricht, oder etwa 1:18. Die meisten Heim-Filterrezepte
+    laufen etwas stärker als das, näher an 1:15 oder 1:16 (6,25 %–6,67 %), und der richtige Ausgangspunkt ist
+    eher Geschmackssache als eine feste Regel. Die Tabelle unten reiht die gängigsten Startverhältnisse als
+    Prozentsätze auf, sodass du sehen kannst, wie nah sie sich tatsächlich sind.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (seitlich scrollbar auf kleinen Bildschirmen)">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Verhältnis</th>
+          <th scope="col">Als Prozentsatz</th>
+          <th scope="col">Kaffee für eine 250-ml-Tasse</th>
+          <th scope="col">Kaffee für eine 1-Liter-Charge</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1:15</td><td>6,67 %</td><td>16,7 g</td><td>66,7 g</td></tr>
+        <tr><td>1:16</td><td>6,25 %</td><td>15,6 g</td><td>62,5 g</td></tr>
+        <tr><td>1:16,7</td><td>6,0 %</td><td>15,0 g</td><td>60,0 g</td></tr>
+        <tr><td>1:17</td><td>5,88 %</td><td>14,7 g</td><td>58,8 g</td></tr>
+        <tr><td>1:18</td><td>5,56 %</td><td>13,9 g</td><td>55,6 g</td></tr>
+        <tr><td>SCA Golden Cup (55 g/L)</td><td>5,5 %</td><td>13,8 g</td><td>55,0 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ein Rezept skalieren, ohne die Stärke zu ändern</h2>
+  <p>
+    Sobald ein Rezept ein Prozentsatz ist, ist das Skalieren eine einzige Multiplikation. Ein 6,25-%-Rezept für
+    einen 300-g-Pour-over und dasselbe 6,25-%-Rezept für eine 1.500-g-Charge sind derselbe Aufguss, nur in
+    unterschiedlichen Größen: 300 × 0,0625 = 18,75 g Kaffee für den kleinen Aufguss, 1.500 × 0,0625 = 93,75 g
+    für den großen. In Gramm für nur eine Chargengröße geschrieben, wie es die meisten Rezepte tun, geht dieser
+    Zusammenhang leicht verloren; als Prozentsatz geschrieben, bleibt er sichtbar.
+  </p>
+
+  <h2>Stärke gezielt anpassen</h2>
+  <p>
+    Derselbe Ansatz macht eine bewusste Stärkeänderung leicht wiederholbar. Von 6,25 % auf 6,67 % zu wechseln ist
+    nicht „etwas mehr Kaffee“; es ist eine konkrete, benennbare Änderung, die du notieren und später wieder
+    aufgreifen kannst, statt beim nächsten Aufguss zu raten. Über mehrere Aufgüsse hinweg zeigt ein
+    Prozentprotokoll, ob du tatsächlich stärker oder schwächer abgedriftet bist, was eine Seite voller
+    Grammzahlen für unterschiedlich große Chargen nicht auf einen Blick zeigt.
+  </p>
+
+  <h2>Ein Post-it-Rezept</h2>
+  <p>
+    Die gesamte Methode passt auf einen Post-it: Wähle einen Prozentsatz (fang bei 6,25 % an, wenn du unsicher
+    bist), wiege dein Wasser, multipliziere mit dem Prozentsatz, und das ist deine Kaffeedosis. Alles andere,
+    der Mahlgrad, der Aufguss, die Brühzeit, hängt immer noch von der Methode und der Ausrüstung ab. Der
+    Prozentsatz beantwortet nur eine Frage, wie viel Kaffee für wie viel Wasser, aber er beantwortet sie bei
+    jeder Größe auf dieselbe Weise.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>Über den Autor:</strong> Ali Gohar ist der Gründer und leitende Entwickler von
+    <a href="https://toolifyhub.tools">ToolifyHub (auf Englisch)</a>, einer Bibliothek kostenloser
+    browserbasierter Werkzeuge, und hat den oben verlinkten Prozentrechner gebaut.
+  </p>
+</Article>
