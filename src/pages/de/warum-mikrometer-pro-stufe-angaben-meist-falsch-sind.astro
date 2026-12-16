@@ -1,0 +1,149 @@
+---
+/**
+ * German translation of /guides/burr-grinder-microns-per-step-myth/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 25). Standalone sourced mythbusting piece, no shared data file.
+ * Citation labels (Mahlkönig, Clive Coffee, Uman et al./Scientific Reports, Coffee Review) stay
+ * untranslated, as publication/author names always do in this rollout. /grinders/ is still
+ * untranslated (gated behind Phase 2), so it keeps the "(auf Englisch)" fallback label;
+ * /grind-size-chart/ and /how-we-test/ are both already translated, so they route through
+ * translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-grinder-microns-per-step-myth-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/de/warum-mikrometer-pro-stufe-angaben-meist-falsch-sind/';
+const title = 'Warum "Mikrometer pro Stufe"-Angaben auf dem Datenblatt einer Mühle nicht die ganze Geschichte erzählen';
+const description =
+  'Eine einzelne "Mikrometer pro Stufe"-Angabe beschreibt eine durchschnittliche Spaltänderung, nicht das, was aus der Mühle kommt. Mahlwerke erzeugen eine Streuung von Partikelgrößen, keine einzige Größe, und genau diese Streuung kann ein Datenblatt nicht zeigen.';
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+const howWeTestHref = translationsFor('/how-we-test/').de ?? '/how-we-test/';
+
+const S = {
+  mahlkoenig: {
+    label: 'Mahlkönig, "Microns & Grind Consistency: The Science Behind Better Coffee"',
+    url: 'https://www.mahlkoenig.com/blogs/news/microns-grind-consistency',
+  },
+  clive: {
+    label: 'Clive Coffee, "What is Particle Size?"',
+    url: 'https://clivecoffee.com/blogs/learn/what-is-particle-size',
+  },
+  nature: {
+    label: 'Uman et al., "The effect of bean origin and temperature on grinding roasted coffee", Scientific Reports 6, 24483 (2016)',
+    url: 'https://doi.org/10.1038/srep24483',
+  },
+  coffeereview: {
+    label: 'Coffee Review, "Minding the Grinds: Our Approach to Sampling and Judging Grind Consistency"',
+    url: 'https://www.coffeereview.com/minding-the-grinds-our-approach-to-sampling-and-judging-grind-consistency/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Was bedeutet "Mikrometer pro Stufe" bei einer Mühle?',
+    a: 'Das ist die vom Hersteller angegebene Änderung des Mahlwerksabstands von einer Verstellstufe zur nächsten, in Mikrometern (µm). Sie beschreibt den Mechanismus, nicht den Kaffee: Sie sagt nichts darüber, welchen Bereich an Partikelgrößen diese Stufe tatsächlich erzeugt.',
+  },
+  {
+    q: 'Warum kann eine einzelne Mikrometerzahl eine Mahlgradeinstellung nicht beschreiben?',
+    a: 'Weil ein Mahlwerk keine Partikel einer einheitlichen Größe erzeugt: Es erzeugt eine Streuung, oder Verteilung, von Größen um einen Zielwert herum. Clive Coffees Erklärung weist darauf hin, dass flache Mahlwerke zu einem einzigen gebündelten Gipfel tendieren (monomodal), während kegelförmige Mahlwerke typischerweise zwei Gipfel erzeugen (bimodal) – selbst dieselbe Einstellung zeigt je nach Mahlwerksgeometrie eine andere Form der Verteilung.',
+  },
+  {
+    q: 'Beeinflusst außer dem Mahlwerksabstand noch etwas anderes den Mahlgrad?',
+    a: 'Ja. Eine 2016 begutachtete Studie in Scientific Reports fand, dass die Bohnentemperatur die Partikelgrößenverteilung bei einer festen Mühleneinstellung verändert: Das Mahlen kalter Bohnen erzeugte eine engere Verteilung und eine kleinere mittlere Partikelgröße als das Mahlen bei Raumtemperatur.',
+  },
+  {
+    q: 'Wie messen professionelle Tester die Mahlkonsistenz tatsächlich?',
+    a: 'Mit Laborgeräten, nicht mit einem Datenblatt. Coffee Review schickt gemahlene Proben an ein unabhängiges Instrumentenlabor zur Laserbeugungsanalyse der Partikelgröße, gerade weil vom Hersteller vorgeschlagene Einstellungen, in den eigenen Worten, "zu vage und oft spezifisch für die Leistung einer einzelnen Maschine" sind.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="caitriona"
+  eyebrow="Ratgeber"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Warum "Mikrometer pro Stufe"-Angaben meist falsch sind', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Das Digitaldisplay einer Mühle zeigt die Mahlwerksabstandseinstellung in Millimetern" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> Eine "Mikrometer pro Stufe"-Angabe auf einem Datenblatt ist eine Messung des
+      Mahlwerksmechanismus, genauer gesagt, wie stark sich der Abstand zwischen den Mahlwerken pro Klick ändert,
+      nicht eine Messung des Kaffees, der herauskommt. Was eine Mühle bei jeder Einstellung tatsächlich erzeugt,
+      ist eine Streuung von Partikelgrößen, und diese Streuung wird von Mahlwerksgeometrie, Material und sogar
+      der Temperatur der Bohnen selbst geformt – nichts davon erfasst eine einzelne Mikrometerzahl.
+    </p>
+  </div>
+
+  <h2>Eine Mühle erzeugt keine einzige Partikelgröße</h2>
+  <p>
+    <a href={S.mahlkoenig.url}>Mahlkönigs eigene Erklärung zu Mikrometern und Mahlkonsistenz</a>, veröffentlicht
+    von einem Mahlwerksmühlen-Hersteller und nicht von einem außenstehenden Kritiker, macht den zugrunde
+    liegenden Punkt deutlich: Selbst wenn alles andere stimmt, warnt sie, kann "eine inkonsistente
+    Partikelverteilung alles durcheinanderbringen". Das entscheidende Wort dabei ist <em>Verteilung</em>. Keine
+    Mühle erzeugt Partikel einer einzigen exakten Größe; sie erzeugt einen Bereich, der sich um einen Zielwert
+    gruppiert, und wie eng oder breit dieser Bereich ist, zählt genauso wie dessen Mittelpunkt.
+  </p>
+
+  <h2>Flache und kegelförmige Mahlwerke erzeugen nicht einmal dieselbe Form der Streuung</h2>
+  <p>
+    <a href={S.clive.url}>Clive Coffees Erklärung zur Partikelgröße</a> beschreibt einen strukturellen
+    Unterschied zwischen Mahlwerkstypen: Flache Mahlwerke tendieren dazu, Partikel um eine einzige Größe zu
+    bündeln, während kegelförmige typischerweise "eine bimodale Verteilung mit zwei deutlichen
+    Partikelgrößen-Gipfeln" erzeugen. Werben zwei Mühlen mit unterschiedlicher Mahlwerksform beide, sagen wir,
+    mit "15 µm pro Stufe", beschreibt diese Zahl bei beiden dieselbe mechanische Abstandsänderung, sagt aber
+    nichts darüber, ob sich das tatsächliche Mahlgut eng um eine Größe bündelt oder sich auf zwei aufteilt – und
+    genau das ist der Unterschied, der sich in der Tasse zeigt.
+  </p>
+
+  <h2>Sogar die Bohnentemperatur verschiebt die Verteilung</h2>
+  <p>
+    Eine 2016 in <em>Scientific Reports</em> veröffentlichte Studie, <a href={S.nature.url}>"The effect of bean
+    origin and temperature on grinding roasted coffee"</a> (Uman, Colonna-Dashwood, Colonna-Dashwood, Perger und
+    Klatt), mahlte Bohnen aus mehreren Ländern bei unterschiedlichen Temperaturen und maß die resultierenden
+    Partikelgrößen direkt. Sie fand, dass die Partikelgrößenverteilung über Bohnenursprünge und
+    Aufbereitungsmethoden hinweg konsistent war, aber dass das Mahlen kälterer Bohnen eine engere Verteilung und
+    eine kleinere mittlere Partikelgröße erzeugte als das Mahlen bei Raumtemperatur, mit der größten
+    Verschiebung zwischen Raumtemperatur und etwa −19 °C. Gleiche Mühle, gleiche Einstellung, gleiche
+    Mahlwerke: Eine andere Bohnentemperatur verschob das Ergebnis trotzdem. Das ist eine Variable, die keine
+    Mikrometer-pro-Stufe-Angabe berücksichtigen kann, weil sie überhaupt nichts mit der Mühle zu tun hat.
+  </p>
+
+  <h2>Wie das tatsächlich korrekt gemessen wird</h2>
+  <p>
+    <a href={S.coffeereview.url}>Coffee Reviews eigene Methodikbeschreibung</a> erklärt, warum sie gemahlene
+    Proben zur Laserbeugungsanalyse an ein externes Labor schickt, statt sich auf Herstellerangaben zu
+    verlassen: Diese Angaben seien, wie es dort heißt, "zu vage und oft spezifisch für die Leistung einer
+    einzelnen Maschine". Das ist der ehrliche Stand der Beweislage. Eine Datenblattzahl ist eine grobe
+    mechanische Beschreibung, und eine tatsächliche Partikelgrößenverteilungskurve ist die einzige Möglichkeit
+    zu sehen, was eine Mühle erzeugt.
+  </p>
+
+  <p>
+    Wir haben keine eigenen Laserbeugungstests an den Mühlen in unserem{' '}
+    <a href="/grinders/">Vergleich (auf Englisch)</a> durchgeführt, deshalb veröffentlichen wir keine eigenen
+    Mikrometer-pro-Stufe-Angaben pro Mühle; unsere <a href={grindSizeChartHref}>Mahlgrad-Tabelle</a> geht
+    stattdessen von veröffentlichten Bereichen nach Zubereitungsmethode aus. Siehe{' '}
+    <a href={howWeTestHref}>wie wir testen</a> für das, was wir unabhängig überprüfen und was nicht.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.mahlkoenig, note: 'Herstellersicht auf die Partikelverteilung, keine einzelne Mikrometerzahl' },
+      { ...S.clive, note: 'monomodale vs. bimodale Verteilungen je nach Mahlwerksform' },
+      { ...S.nature, note: 'Bohnentemperatur verändert die Partikelgrößenverteilung bei fester Einstellung' },
+      { ...S.coffeereview, note: 'warum Herstellereinstellungen/-angaben ein unzuverlässiger Indikator für die gemessene Partikelgröße sind' },
+    ]}
+  />
+</Article>

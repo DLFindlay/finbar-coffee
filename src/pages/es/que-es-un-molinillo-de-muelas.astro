@@ -3,11 +3,9 @@
  * Spanish translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram.
  * Author and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. burr-grinder-microns-per-step-myth is still
- * untranslated, so it keeps the existing "(en inglés)" fallback label precedent from
- * es/buscador-de-muelas.astro. conical-vs-flat-burrs, grind-size-chart and (as of batch 24)
- * stepped-vs-stepless-grinders are all already translated, so they route through translationsFor
- * with no fallback label.
+ * publication names always do in this rollout. conical-vs-flat-burrs, grind-size-chart,
+ * stepped-vs-stepless-grinders (batch 24) and burr-grinder-microns-per-step-myth (batch 25) are
+ * all now translated, so every cross-link routes through translationsFor with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -25,6 +23,7 @@ const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
 const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').es ?? '/guides/conical-vs-flat-burrs/';
 const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').es ?? '/guides/stepped-vs-stepless-grinders/';
+const micronsMythHref = translationsFor('/guides/burr-grinder-microns-per-step-myth/').es ?? '/guides/burr-grinder-microns-per-step-myth/';
 
 const S = {
   scg: {
@@ -107,8 +106,8 @@ const faq = [
     Un molinillo de muelas te da un ajuste de molienda repetible y ajustable. Por sí solo no garantiza que dos
     molinillos distintos produzcan exactamente el mismo tamaño de partícula en el "ajuste 12", y las cifras de
     micras por paso que indican los fabricantes suelen ser optimistas. Consulta{' '}
-    <a href="/guides/burr-grinder-microns-per-step-myth/">por qué las cifras de "micras por paso" suelen estar
-    equivocadas (en inglés)</a> para saber por qué, y <a href={conicalVsFlatBurrsHref}>muelas cónicas
+    <a href={micronsMythHref}>por qué las cifras de "micras por paso" suelen estar
+    equivocadas</a> para saber por qué, y <a href={conicalVsFlatBurrsHref}>muelas cónicas
     frente a planas</a> y <a href={steppedVsSteplessHref}>molinillos de ajuste escalonado frente a
     continuo</a> para ver cómo la forma de la muela y el tipo de ajuste cambian lo
     que realmente obtienes.

@@ -1,0 +1,151 @@
+---
+/**
+ * French translation of /guides/burr-grinder-microns-per-step-myth/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 25). Standalone sourced mythbusting piece, no shared data file.
+ * Citation labels (Mahlkönig, Clive Coffee, Uman et al./Scientific Reports, Coffee Review) stay
+ * untranslated, as publication/author names always do in this rollout. /grinders/ is still
+ * untranslated (gated behind Phase 2), so it keeps the "(en anglais)" fallback label;
+ * /grind-size-chart/ and /how-we-test/ are both already translated, so they route through
+ * translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-grinder-microns-per-step-myth-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/fr/pourquoi-les-chiffres-de-microns-par-cran-sont-generalement-faux/';
+const title = "Pourquoi les chiffres de « microns par cran » d'une fiche technique de moulin ne disent pas tout";
+const description =
+  "Un seul chiffre de « microns par cran » décrit un changement moyen d'écartement, pas ce qui sort du moulin. Les meules produisent un éventail de tailles de particules, pas une seule, et c'est cet éventail qu'une fiche technique ne peut pas montrer.";
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+const howWeTestHref = translationsFor('/how-we-test/').fr ?? '/how-we-test/';
+
+const S = {
+  mahlkoenig: {
+    label: 'Mahlkönig, "Microns & Grind Consistency: The Science Behind Better Coffee"',
+    url: 'https://www.mahlkoenig.com/blogs/news/microns-grind-consistency',
+  },
+  clive: {
+    label: 'Clive Coffee, "What is Particle Size?"',
+    url: 'https://clivecoffee.com/blogs/learn/what-is-particle-size',
+  },
+  nature: {
+    label: 'Uman et al., "The effect of bean origin and temperature on grinding roasted coffee", Scientific Reports 6, 24483 (2016)',
+    url: 'https://doi.org/10.1038/srep24483',
+  },
+  coffeereview: {
+    label: 'Coffee Review, "Minding the Grinds: Our Approach to Sampling and Judging Grind Consistency"',
+    url: 'https://www.coffeereview.com/minding-the-grinds-our-approach-to-sampling-and-judging-grind-consistency/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Que signifie « microns par cran » sur un moulin ?',
+    a: "C'est le changement d'écartement des meules déclaré par le fabricant d'un cran de réglage au suivant, en microns (µm). Cela décrit le mécanisme, pas le café : cela ne dit pas quelle plage de tailles de particules ce cran produit réellement.",
+  },
+  {
+    q: 'Pourquoi un seul chiffre en microns ne peut-il pas décrire un réglage de mouture ?',
+    a: "Parce qu'une meule ne produit pas des particules d'une taille uniforme : elle produit un éventail, ou une distribution, de tailles autour d'une cible. L'explication de Clive Coffee note que les meules plates tendent vers un seul pic groupé (monomodal) tandis que les meules coniques produisent typiquement deux pics (bimodal), si bien que même le même réglage montre une forme de distribution différente selon la géométrie de la meule.",
+  },
+  {
+    q: "Autre chose que l'écartement des meules affecte-t-il la taille de mouture ?",
+    a: "Oui. Une étude de 2016 évaluée par les pairs dans Scientific Reports a montré que la température des grains modifie la distribution de taille des particules à un réglage fixe du moulin : moudre des grains froids a produit une distribution plus étroite et une taille moyenne de particule plus petite que moudre à température ambiante.",
+  },
+  {
+    q: 'Comment les testeurs professionnels mesurent-ils réellement la consistance de mouture ?',
+    a: "Avec du matériel de laboratoire, pas une fiche technique. Coffee Review envoie des échantillons moulus à un laboratoire d'instruments indépendant pour une analyse par diffraction laser de la taille des particules, précisément parce que les réglages suggérés par les fabricants sont, selon leurs propres termes, « trop vagues et souvent spécifiques à la performance d'une seule machine ».",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="caitriona"
+  eyebrow="Guide"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Pourquoi les chiffres de « microns par cran » sont généralement faux', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="L'écran numérique d'un moulin affichant son réglage d'écartement des meules en millimètres" />
+  <div class="summary">
+    <p>
+      <strong>Version courte :</strong> un chiffre de « microns par cran » sur une fiche technique est une
+      mesure du mécanisme des meules, précisément de combien l'écartement entre les meules change par clic, pas
+      une mesure du café qui en sort. Ce qu'un moulin produit réellement à n'importe quel réglage, c'est un
+      éventail de tailles de particules, et cet éventail est façonné par la géométrie des meules, le matériau et
+      même la température des grains eux-mêmes, rien de tout cela n'étant capté par un seul chiffre en microns.
+    </p>
+  </div>
+
+  <h2>Un moulin ne produit pas une seule taille de particule</h2>
+  <p>
+    <a href={S.mahlkoenig.url}>L'explication de Mahlkönig sur les microns et la consistance de mouture</a>,
+    publiée par un fabricant de moulins à meules plutôt que par un critique extérieur, énonce clairement l'idée
+    de fond : même avec tout le reste correct, elle avertit qu'« une distribution de particules incohérente peut
+    tout gâcher ». Le mot clé ici est <em>distribution</em>. Aucun moulin ne produit des particules d'une taille
+    exacte unique ; il produit une plage groupée autour d'une cible, et la finesse ou l'étalement de cette plage
+    comptent autant que son centre.
+  </p>
+
+  <h2>Les meules plates et coniques ne produisent même pas la même forme de dispersion</h2>
+  <p>
+    <a href={S.clive.url}>L'explication de Clive Coffee sur la taille des particules</a> décrit une différence
+    structurelle entre types de meules : les meules plates tendent à regrouper les particules autour d'une
+    seule taille, tandis que les coniques produisent typiquement « une distribution bimodale avec deux pics de
+    taille de particule distincts ». Si deux moulins avec des formes de meules différentes annoncent tous deux,
+    disons, « 15 µm par cran », ce chiffre décrit le même changement mécanique d'écartement dans les deux cas,
+    mais ne dit rien sur si la mouture réelle se regroupe étroitement autour d'une taille ou se divise en deux,
+    ce qui est justement la différence qui se ressent dans la tasse.
+  </p>
+
+  <h2>Même la température des grains déplace la distribution</h2>
+  <p>
+    Une étude de 2016 publiée dans <em>Scientific Reports</em>, <a href={S.nature.url}>« The effect of bean
+    origin and temperature on grinding roasted coffee »</a> (Uman, Colonna-Dashwood, Colonna-Dashwood, Perger et
+    Klatt), a moulu des grains de plusieurs pays à différentes températures et mesuré directement les tailles
+    de particules obtenues. Elle a trouvé que la distribution de taille des particules était cohérente entre
+    origines et méthodes de traitement des grains, mais que moudre des grains plus froids produisait une
+    distribution plus étroite et une taille moyenne de particule plus petite que moudre à température ambiante,
+    avec le plus grand écart entre la température ambiante et environ −19 °C. Même moulin, même réglage, mêmes
+    meules : une température de grain différente a quand même déplacé le résultat. C'est une variable
+    qu'aucune spécification de microns par cran ne peut prendre en compte, parce qu'elle n'a rien à voir avec
+    le moulin.
+  </p>
+
+  <h2>Comment cela se mesure réellement avec rigueur</h2>
+  <p>
+    <a href={S.coffeereview.url}>L'explication de méthodologie de Coffee Review</a> explique pourquoi elle
+    envoie des échantillons moulus à un laboratoire externe pour une analyse par diffraction laser plutôt que
+    de se fier aux spécifications du fabricant : selon leurs propres mots, ces spécifications sont « trop
+    vagues et souvent spécifiques à la performance d'une seule machine ». C'est l'état honnête des preuves. Un
+    chiffre de fiche technique est une description mécanique approximative, et une véritable courbe de
+    distribution de taille de particule est la seule façon de voir ce qu'un moulin produit.
+  </p>
+
+  <p>
+    Nous n'avons pas effectué nos propres tests par diffraction laser sur les moulins de notre{' '}
+    <a href="/grinders/">comparatif (en anglais)</a>, donc nous ne publions pas nos propres chiffres de microns
+    par cran pour chaque moulin ; notre <a href={grindSizeChartHref}>tableau des tailles de mouture</a> part au
+    contraire des plages publiées par méthode de préparation. Consultez{' '}
+    <a href={howWeTestHref}>comment nous testons</a> pour voir ce que nous vérifions de façon indépendante et
+    ce que nous ne vérifions pas.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.mahlkoenig, note: 'point de vue du fabricant sur la distribution des particules, pas un seul chiffre en microns' },
+      { ...S.clive, note: 'distributions monomodale vs bimodale selon la forme de la meule' },
+      { ...S.nature, note: 'la température des grains change la distribution de taille des particules à réglage fixe' },
+      { ...S.coffeereview, note: 'pourquoi les réglages/spécifications du fabricant sont un indicateur peu fiable de la taille de particule mesurée' },
+    ]}
+  />
+</Article>

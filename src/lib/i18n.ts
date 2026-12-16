@@ -170,6 +170,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/gestufte-vs-stufenlose-muehlen/',
     fr: '/fr/moulins-a-reglage-etage-contre-continu/',
   },
+  '/guides/burr-grinder-microns-per-step-myth/': {
+    es: '/es/por-que-las-cifras-de-micras-por-paso-suelen-estar-equivocadas/',
+    de: '/de/warum-mikrometer-pro-stufe-angaben-meist-falsch-sind/',
+    fr: '/fr/pourquoi-les-chiffres-de-microns-par-cran-sont-generalement-faux/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

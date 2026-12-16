@@ -1,0 +1,149 @@
+---
+/**
+ * Spanish translation of /guides/burr-grinder-microns-per-step-myth/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 25). Standalone sourced mythbusting piece, no shared data file.
+ * Citation labels (Mahlkönig, Clive Coffee, Uman et al./Scientific Reports, Coffee Review) stay
+ * untranslated, as publication/author names always do in this rollout. /grinders/ is still
+ * untranslated (gated behind Phase 2), so it keeps the "(en inglés)" fallback label;
+ * /grind-size-chart/ and /how-we-test/ are both already translated, so they route through
+ * translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/burr-grinder-microns-per-step-myth-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/es/por-que-las-cifras-de-micras-por-paso-suelen-estar-equivocadas/';
+const title = 'Por qué las cifras de "micras por paso" de la ficha técnica de un molinillo no cuentan toda la historia';
+const description =
+  'Una sola cifra de "micras por paso" describe un cambio promedio de separación, no lo que sale del molinillo. Las muelas producen un abanico de tamaños de partícula, no uno solo, y ese abanico es lo que una ficha técnica no puede mostrar.';
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+const howWeTestHref = translationsFor('/how-we-test/').es ?? '/how-we-test/';
+
+const S = {
+  mahlkoenig: {
+    label: 'Mahlkönig, "Microns & Grind Consistency: The Science Behind Better Coffee"',
+    url: 'https://www.mahlkoenig.com/blogs/news/microns-grind-consistency',
+  },
+  clive: {
+    label: 'Clive Coffee, "What is Particle Size?"',
+    url: 'https://clivecoffee.com/blogs/learn/what-is-particle-size',
+  },
+  nature: {
+    label: 'Uman et al., "The effect of bean origin and temperature on grinding roasted coffee", Scientific Reports 6, 24483 (2016)',
+    url: 'https://doi.org/10.1038/srep24483',
+  },
+  coffeereview: {
+    label: 'Coffee Review, "Minding the Grinds: Our Approach to Sampling and Judging Grind Consistency"',
+    url: 'https://www.coffeereview.com/minding-the-grinds-our-approach-to-sampling-and-judging-grind-consistency/',
+  },
+};
+
+const faq = [
+  {
+    q: '¿Qué significa "micras por paso" en un molinillo?',
+    a: 'Es el cambio declarado por el fabricante en la separación entre muelas de un paso de ajuste al siguiente, en micras (µm). Describe el mecanismo, no el café: no dice qué rango de tamaños de partícula produce realmente ese paso.',
+  },
+  {
+    q: '¿Por qué una sola cifra en micras no puede describir un ajuste de molienda?',
+    a: 'Porque una muela no produce partículas de un tamaño uniforme: produce un abanico, o distribución, de tamaños alrededor de un objetivo. La guía de Clive Coffee señala que las muelas planas tienden a un único pico agrupado (monomodal), mientras que las cónicas suelen producir dos picos (bimodal), así que incluso el mismo ajuste muestra una forma de distribución distinta según la geometría de la muela.',
+  },
+  {
+    q: '¿Algo más además de la separación de las muelas afecta al tamaño de molienda?',
+    a: 'Sí. Un estudio de 2016 revisado por pares en Scientific Reports descubrió que la temperatura del grano cambia la distribución del tamaño de partícula con un ajuste fijo del molinillo: moler granos fríos produjo una distribución más estrecha y un tamaño medio de partícula menor que moler a temperatura ambiente.',
+  },
+  {
+    q: '¿Cómo miden realmente la consistencia de molienda los revisores profesionales?',
+    a: 'Con equipo de laboratorio, no con una ficha técnica. Coffee Review envía muestras molidas a un laboratorio instrumental independiente para análisis por difracción láser del tamaño de partícula, precisamente porque los ajustes sugeridos por el fabricante son, en sus propias palabras, "demasiado vagos y a menudo específicos del rendimiento de una sola máquina".',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="caitriona"
+  eyebrow="Guía"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Por qué las cifras de "micras por paso" suelen estar equivocadas', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="La pantalla digital de un molinillo mostrando su ajuste de separación de muelas en milímetros" />
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> una cifra de "micras por paso" en una ficha técnica es una medida del
+      mecanismo de las muelas, concretamente cuánto cambia la separación entre ellas por clic, no una medida
+      del café que sale. Lo que un molinillo produce realmente en cualquier ajuste es un abanico de tamaños de
+      partícula, y ese abanico está moldeado por la geometría de la muela, el material e incluso la temperatura
+      del propio grano, nada de lo cual capta una sola cifra en micras.
+    </p>
+  </div>
+
+  <h2>Un molinillo no produce un único tamaño de partícula</h2>
+  <p>
+    <a href={S.mahlkoenig.url}>La propia guía de Mahlkönig sobre micras y consistencia de molienda</a>, publicada
+    por un fabricante de molinillos de muelas y no por un crítico externo, deja clara la idea de fondo: incluso
+    con todo lo demás correcto, advierte que "una distribución de partículas inconsistente puede estropearlo
+    todo". La palabra clave ahí es <em>distribución</em>. Ningún molinillo produce partículas de un tamaño exacto
+    único; produce un rango agrupado en torno a un objetivo, y lo ajustado o disperso que sea ese rango importa
+    tanto como dónde se centra.
+  </p>
+
+  <h2>Las muelas planas y cónicas ni siquiera producen la misma forma de dispersión</h2>
+  <p>
+    <a href={S.clive.url}>La guía de Clive Coffee sobre el tamaño de partícula</a> describe una diferencia
+    estructural entre tipos de muela: las planas tienden a agrupar las partículas en torno a un único tamaño,
+    mientras que las cónicas suelen producir "una distribución bimodal con dos picos de tamaño de partícula
+    distintos". Si dos molinillos con formas de muela distintas anuncian ambos, digamos, "15 µm por paso", esa
+    cifra describe el mismo cambio mecánico de separación en ambos, pero no dice nada sobre si el café molido
+    realmente se agrupa de forma estrecha en torno a un tamaño o se divide en dos, que es la diferencia que se
+    nota en la taza.
+  </p>
+
+  <h2>Incluso la temperatura del grano mueve la distribución</h2>
+  <p>
+    Un estudio de 2016 publicado en <em>Scientific Reports</em>, <a href={S.nature.url}>"The effect of bean
+    origin and temperature on grinding roasted coffee"</a> (Uman, Colonna-Dashwood, Colonna-Dashwood, Perger y
+    Klatt), molió granos de varios países a distintas temperaturas y midió directamente los tamaños de
+    partícula resultantes. Encontró que la distribución del tamaño de partícula era consistente entre orígenes
+    y métodos de procesado del grano, pero que moler granos más fríos produjo una distribución más estrecha y
+    un tamaño medio de partícula menor que moler a temperatura ambiente, con el mayor salto entre la temperatura
+    ambiente y unos −19 °C. Mismo molinillo, mismo ajuste, mismas muelas: una temperatura del grano distinta
+    igualmente movió el resultado. Esa es una variable que ninguna especificación de micras por paso puede
+    contemplar, porque no tiene nada que ver con el molinillo.
+  </p>
+
+  <h2>Cómo se mide esto realmente de forma rigurosa</h2>
+  <p>
+    <a href={S.coffeereview.url}>La propia explicación de metodología de Coffee Review</a> cuenta por qué envía
+    muestras molidas a un laboratorio externo para análisis por difracción láser en lugar de confiar en las
+    especificaciones del fabricante: como dicen, esas especificaciones son "demasiado vagas y a menudo
+    específicas del rendimiento de una sola máquina". Ese es el estado honesto de la evidencia. Una cifra de
+    ficha técnica es una descripción mecánica aproximada, y una curva real de distribución de tamaño de
+    partícula es la única forma de ver lo que produce un molinillo.
+  </p>
+
+  <p>
+    No hemos realizado nuestras propias pruebas por difracción láser en los molinillos de nuestra{' '}
+    <a href="/grinders/">comparación (en inglés)</a>, así que no publicamos cifras propias de micras por paso
+    para cada molinillo; nuestra <a href={grindSizeChartHref}>tabla de tamaños de molienda</a> parte en cambio
+    de los rangos publicados por método de preparación. Consulta{' '}
+    <a href={howWeTestHref}>cómo probamos</a> para ver qué verificamos de forma independiente y qué no.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.mahlkoenig, note: 'planteamiento del fabricante sobre la distribución de partículas, no una sola cifra en micras' },
+      { ...S.clive, note: 'distribuciones monomodal frente a bimodal según la forma de la muela' },
+      { ...S.nature, note: 'la temperatura del grano cambia la distribución del tamaño de partícula con un ajuste fijo' },
+      { ...S.coffeereview, note: 'por qué los ajustes o especificaciones del fabricante son un indicador poco fiable del tamaño de partícula medido' },
+    ]}
+  />
+</Article>

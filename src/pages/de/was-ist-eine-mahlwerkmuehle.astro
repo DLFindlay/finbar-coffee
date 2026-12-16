@@ -3,11 +3,9 @@
  * German translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
  * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. burr-grinder-microns-per-step-myth is still
- * untranslated, so it keeps the existing "(auf Englisch)" fallback label precedent from
- * de/mahlwerk-finder.astro. conical-vs-flat-burrs, grind-size-chart and (as of batch 24)
- * stepped-vs-stepless-grinders are all already translated, so they route through translationsFor
- * with no fallback label.
+ * publication names always do in this rollout. conical-vs-flat-burrs, grind-size-chart,
+ * stepped-vs-stepless-grinders (batch 24) and burr-grinder-microns-per-step-myth (batch 25) are
+ * all now translated, so every cross-link routes through translationsFor with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -25,6 +23,7 @@ const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
 const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
 const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').de ?? '/guides/stepped-vs-stepless-grinders/';
+const micronsMythHref = translationsFor('/guides/burr-grinder-microns-per-step-myth/').de ?? '/guides/burr-grinder-microns-per-step-myth/';
 
 const S = {
   scg: {
@@ -107,8 +106,8 @@ const faq = [
     Eine Mahlwerkmühle gibt dir eine wiederholbare, einstellbare Mahlgradeinstellung. Sie garantiert für sich allein
     nicht, dass zwei verschiedene Mühlen bei "Einstellung 12" exakt die gleiche Partikelgröße erzeugen, und von
     Herstellern angegebene Mikrometerwerte pro Klick oder Stufe sind oft optimistisch. Siehe{' '}
-    <a href="/guides/burr-grinder-microns-per-step-myth/">warum "Mikrometer pro Stufe"-Angaben meist falsch sind
-    (auf Englisch)</a> für die Gründe, und <a href={conicalVsFlatBurrsHref}>Kegel- vs. Scheibenmahlwerke</a>
+    <a href={micronsMythHref}>warum "Mikrometer pro Stufe"-Angaben meist falsch sind</a>
+    für die Gründe, und <a href={conicalVsFlatBurrsHref}>Kegel- vs. Scheibenmahlwerke</a>
     sowie <a href={steppedVsSteplessHref}>gestufte vs. stufenlose Mühlen</a> dafür, wie
     Mahlwerksform und Einstellungsart das tatsächliche Ergebnis verändern.
   </p>
