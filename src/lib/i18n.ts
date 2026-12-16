@@ -15,8 +15,25 @@
  * to show in the picker.
  */
 
+import rawGrinderData from '../../data/grinders.json';
+import { BREW_METHODS } from './brew-methods';
+
+
 export const LOCALES = ['es', 'de', 'fr'] as const;
 export type Locale = (typeof LOCALES)[number];
+
+/**
+ * The translated hub-folder segment for the /grinders/ family, used by the locale-prefixed
+ * dynamic routes (src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,moulins}/[id].astro and
+ * [id]/[method].astro) and by grinderHref()/comboHref() in src/lib/pages.ts to build a translated
+ * page's own cross-links. A genuinely translated segment, not "grinders" under a locale prefix --
+ * same reasoning as every other entry in TRANSLATIONS below.
+ */
+export const GRINDER_HUB_SLUG: Record<Locale, string> = {
+  es: 'molinillos',
+  de: 'kaffeemuehlen',
+  fr: 'moulins',
+};
 /** English is the default/canonical locale and is never path-prefixed. */
 export const DEFAULT_LOCALE = 'en' as const;
 export type AnyLocale = Locale | typeof DEFAULT_LOCALE;
@@ -341,6 +358,44 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     fr: '/fr/a-quelle-frequence-nettoyer-un-moulin-a-cafe/',
   },
 };
+
+/**
+ * The /grinders/ family's per-grinder and per-grinder-per-brew-method pages (/grinders/ Phase 2,
+ * routing slice): 32 per-grinder pages plus every reached grinder x brew-method combo, x3
+ * locales, registered here by computation rather than by hand (the 1:1 naming convention --
+ * commercial grinder ids and brew-method ids are never translated, only the hub-folder segment
+ * and the surrounding prose are -- makes every path mechanically derivable from
+ * GRINDER_HUB_SLUG). Reads data/grinders.json directly, not src/lib/grinders.ts, because that
+ * module imports `astro:assets` (for its grinder-icon images), which only resolves inside Astro's
+ * own build; src/lib/pages.ts has the same constraint and does the same thing for the same
+ * reason. Can't import src/lib/pages.ts here either: it imports GRINDER_HUB_SLUG from this file,
+ * so importing back would be a cycle.
+ */
+type RawGrinderId = { id: string };
+type RawGrinderRanges = RawGrinderId & { espresso_um: [number, number] | null; filter_um: [number, number] | null; coarse_um: [number, number] | null };
+const rawGrinders = (rawGrinderData as RawGrinderId[]) as RawGrinderRanges[];
+function reachesRaw(g: RawGrinderRanges, m: (typeof BREW_METHODS)[number]): boolean {
+  return (['espresso_um', 'filter_um', 'coarse_um'] as const).some((k) => {
+    const r = g[k];
+    return r != null && r[0] <= m.micron.max && r[1] >= m.micron.min;
+  });
+}
+
+for (const g of rawGrinders) {
+  TRANSLATIONS[`/grinders/${g.id}/`] = {
+    es: `/es/${GRINDER_HUB_SLUG.es}/${g.id}/`,
+    de: `/de/${GRINDER_HUB_SLUG.de}/${g.id}/`,
+    fr: `/fr/${GRINDER_HUB_SLUG.fr}/${g.id}/`,
+  };
+  for (const m of BREW_METHODS) {
+    if (!reachesRaw(g, m)) continue;
+    TRANSLATIONS[`/grinders/${g.id}/${m.id}/`] = {
+      es: `/es/${GRINDER_HUB_SLUG.es}/${g.id}/${m.id}/`,
+      de: `/de/${GRINDER_HUB_SLUG.de}/${g.id}/${m.id}/`,
+      fr: `/fr/${GRINDER_HUB_SLUG.fr}/${g.id}/${m.id}/`,
+    };
+  }
+}
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
 export function translationsFor(enPath: string): Partial<Record<Locale, string>> {

@@ -21,16 +21,25 @@ import { faqSchema, grinderProduct } from '../../lib/schema';
 import CupScore from '../../components/CupScore.astro';
 import { scoreFor, SCORE_CRITERIA } from '../../lib/grinder-scores';
 import type { Locale } from '../../lib/i18n';
+import { GRINDER_HUB_SLUG } from '../../lib/i18n';
 import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
-import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS, GRINDER_FILTER_STRINGS } from '../../lib/i18n-strings';
+import { GRINDER_PAGE_STRINGS, GRINDER_TABLE_STRINGS, GRINDER_FILTER_STRINGS, CHROME_STRINGS } from '../../lib/i18n-strings';
 
 export function getStaticPaths() {
   return grinders.map((g) => ({ params: { id: g.id }, props: { g } }));
 }
 
-/** Unset `locale` renders exactly as before this prop existed. Set for a translated page
- * (src/pages/{es,de,fr}/...), which passes it as a prop alongside `g`. */
-const { g, locale } = Astro.props as { g: Grinder; locale?: Locale };
+/** Explicit so the locale-prefixed routing files (src/pages/{es,de,fr}/{molinillos,
+ * kaffeemuehlen,moulins}/[id].astro), which import this file and render it as a component, get
+ * `locale` in this component's inferred Props type -- a bare `Astro.props as {...}` cast alone
+ * isn't picked up by `astro check` for an externally-imported page. Unset `locale` renders
+ * exactly as before this prop existed. */
+export interface Props {
+  g: Grinder;
+  locale?: Locale;
+}
+
+const { g, locale } = Astro.props as Props;
 const name = displayName(g);
 const icon = iconFor(g);
 const t = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
@@ -39,6 +48,24 @@ const tt = locale ? GRINDER_TABLE_STRINGS[locale] : undefined;
  * capitalized for a filter legend, so lowercase them here). Unset locale keeps the raw English
  * dataset value, exactly as before this existed. */
 const burrTypeWord = (bt: Grinder['burr_type']) => (locale ? GRINDER_FILTER_STRINGS[locale].burrTypeLabel[bt].toLowerCase() : bt);
+
+/**
+ * Explicit, translated breadcrumbs -- the house convention every hand-authored translated page
+ * already follows (see e.g. src/pages/de/pour-over-fehlerbehebung.astro): Article/Base's own
+ * auto-derivation (lib/pages.ts's breadcrumbs()) looks the current URL up in PAGE_BY_PATH, which
+ * is keyed by English canonical paths only, so it silently falls back to just "Home" on a
+ * translated route. The "Grinders" crumb still points at the English hub (no translated hub page
+ * exists yet, tracked in docs/STRATEGY.md), only its label is translated.
+ */
+const ownPath = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${g.id}/` : `/grinders/${g.id}/`;
+const chrome = locale ? CHROME_STRINGS[locale] : undefined;
+const breadcrumbs = locale
+  ? [
+      { name: chrome!.home, path: `/${locale}/` },
+      { name: chrome!.nav.grinders, path: '/grinders/' },
+      { name, path: ownPath },
+    ]
+  : undefined;
 
 const CATEGORY: Record<Grinder['category'], string> = {
   hand: 'hand grinder',
@@ -70,7 +97,7 @@ const reached = BREW_METHODS.filter((m) => reaches(g, m));
 const notReached = BREW_METHODS.filter((m) => !reaches(g, m));
 /** Live per-method setup pages for this grinder (/grinders/{id}/{method}/). */
 const methodPages = reached.flatMap((m) => {
-  const href = comboHref(g.id, m.id);
+  const href = comboHref(g.id, m.id, undefined, locale);
   return href ? [{ href, m }] : [];
 });
 // Mid-sentence form: "pour-over", "french press", but proper names keep their capitals.
@@ -141,6 +168,8 @@ const faq = t
   author="finbar"
   eyebrow="Grinder"
   schema={[{ '@context': 'https://schema.org', ...grinderProduct(g) }, faqSchema(faq)]}
+  locale={locale}
+  breadcrumbs={breadcrumbs}
 >
   <div class="summary">
     <p class="gp-head">
@@ -263,7 +292,7 @@ const faq = t
   <ul class="gp-alt">
     {alternatives.map((o) => (
       <li>
-        <a href={grinderHref(o.id)}>{displayName(o)}</a>: {new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: o.price_currency, maximumFractionDigits: 0 }).format(o.price_usd)},
+        <a href={grinderHref(o.id, undefined, locale)}>{displayName(o)}</a>: {new Intl.NumberFormat(locale ?? 'en-US', { style: 'currency', currency: o.price_currency, maximumFractionDigits: 0 }).format(o.price_usd)},
         {o.burr_size_mm} mm {t ? burrTypeWord(o.burr_type) : o.burr_type}, {tt ? tt.adjustmentLabel[o.adjustment_type] : (o.adjustment_type === 'stepped-clicks' ? 'stepped' : o.adjustment_type.replace('-', ' '))}
       </li>
     ))}

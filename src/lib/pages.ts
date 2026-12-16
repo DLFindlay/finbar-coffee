@@ -6,6 +6,8 @@
 import { AUTHORS } from './authors';
 import grinderData from '../../data/grinders.json';
 import { BREW_METHODS } from './brew-methods';
+import type { Locale } from './i18n';
+import { GRINDER_HUB_SLUG } from './i18n';
 
 export type Section = 'home' | 'tool' | 'guide' | 'grinder' | 'about' | 'legal';
 
@@ -1424,15 +1426,24 @@ export function breadcrumbs(path: string): { name: string; path: string }[] {
 /** Cornerstone reading list shown on the homepage and /guides/: the chart page plus every guide. */
 export const READING_LIST: PageMeta[] = [PAGE_BY_PATH['/grind-size-chart/'], ...GUIDE_PAGES];
 
-/** Where a link to a grinder goes: its own page once live, its row in the /grinders/ table before. */
-export function grinderHref(id: string, on: string = BUILD_DATE): string {
-  return isLive(`/grinders/${id}/`, on) ? `/grinders/${id}/` : `/grinders/#${id}`;
+/**
+ * Where a link to a grinder goes: its own page once live, its row in the /grinders/ table before.
+ * With `locale` set, points at that language's own /{es,de,fr}/{molinillos,kaffeemuehlen,moulins}/
+ * page instead of the English one -- a translated page must link within its own language, never
+ * back to English. Liveness is still checked against the English path, since the English page is
+ * what actually ships first; a translated sibling route only exists once the English one does.
+ */
+export function grinderHref(id: string, on: string = BUILD_DATE, locale?: Locale): string {
+  if (!isLive(`/grinders/${id}/`, on)) return locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/#${id}` : `/grinders/#${id}`;
+  return locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${id}/` : `/grinders/${id}/`;
 }
 
-/** A grinder × brew method page (/grinders/{id}/{method}/) if it exists and is live, else null. */
-export function comboHref(grinderId: string, methodId: string, on: string = BUILD_DATE): string | null {
+/** A grinder × brew method page (/grinders/{id}/{method}/, or its translated sibling with
+ * `locale` set) if it exists and is live, else null. */
+export function comboHref(grinderId: string, methodId: string, on: string = BUILD_DATE, locale?: Locale): string | null {
   const path = `/grinders/${grinderId}/${methodId}/`;
-  return PAGE_BY_PATH[path] && isLive(path, on) ? path : null;
+  if (!(PAGE_BY_PATH[path] && isLive(path, on))) return null;
+  return locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${grinderId}/${methodId}/` : path;
 }
 
 /** Every live grinder × brew method path (passed to client components). */

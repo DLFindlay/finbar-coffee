@@ -1,0 +1,20 @@
+---
+/**
+ * German sibling of src/pages/grinders/[id]/[method].astro (/grinders/ Phase 2, routing slice).
+ * See src/pages/es/molinillos/[id]/[method].astro's header comment.
+ */
+import GrinderMethodPage from '../../../grinders/[id]/[method].astro';
+import { grinders } from '../../../../lib/grinders';
+import type { Grinder } from '../../../../lib/grinder-schema';
+import { BREW_METHODS, type BrewMethod } from '../../../../lib/brew-methods';
+import { reaches } from '../../../../lib/grinder-ranges';
+
+export function getStaticPaths() {
+  return grinders.flatMap((g) =>
+    BREW_METHODS.filter((m) => reaches(g, m)).map((m) => ({ params: { id: g.id, method: m.id }, props: { g, m } })),
+  );
+}
+
+const { g, m } = Astro.props as { g: Grinder; m: BrewMethod };
+---
+<GrinderMethodPage g={g} m={m} locale="de" />

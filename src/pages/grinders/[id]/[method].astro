@@ -26,8 +26,9 @@ import { grinderHref, comboHref } from '../../../lib/pages';
 import { offersFor } from '../../../lib/affiliate';
 import { faqSchema, howToSchema, breadcrumbSchema } from '../../../lib/schema';
 import type { Locale } from '../../../lib/i18n';
+import { translationsFor, GRINDER_HUB_SLUG } from '../../../lib/i18n';
 import { BREW_METHOD_I18N } from '../../../lib/i18n-brew-methods';
-import { GRINDER_COMBO_PAGE_STRINGS, GRINDER_PAGE_STRINGS } from '../../../lib/i18n-strings';
+import { GRINDER_COMBO_PAGE_STRINGS, GRINDER_PAGE_STRINGS, CHROME_STRINGS } from '../../../lib/i18n-strings';
 
 export function getStaticPaths() {
   return grinders.flatMap((g) =>
@@ -35,9 +36,16 @@ export function getStaticPaths() {
   );
 }
 
-/** Unset `locale` renders exactly as before this prop existed. Set for a translated page, which
- * passes it as a prop alongside `g` and `m`. */
-const { g, m, locale } = Astro.props as { g: Grinder; m: BrewMethod; locale?: Locale };
+/** Explicit so the locale-prefixed routing files, which import this page and render it as a
+ * component, get `locale` in this component's inferred Props type (see [id].astro's matching
+ * comment). Unset `locale` renders exactly as before this prop existed. */
+export interface Props {
+  g: Grinder;
+  m: BrewMethod;
+  locale?: Locale;
+}
+
+const { g, m, locale } = Astro.props as Props;
 const name = displayName(g);
 const t = locale ? GRINDER_COMBO_PAGE_STRINGS[locale] : undefined;
 const tp = locale ? GRINDER_PAGE_STRINGS[locale] : undefined;
@@ -63,10 +71,28 @@ const tempText = m.tempF ? (t ? t.tempText(m.tempF.min, m.tempF.max) : `, water 
 const doseG = m.defaultDoseG;
 const waterG = Math.round(doseG * m.ratio.default * 10) / 10;
 const ratioLabel = `1:${m.ratio.default}`;
-const calcHref = `/coffee-ratio-calculator/?method=${m.id}&dose=${doseG}&ratio=${m.ratio.default}`;
+/** The ratio calculator is already translated (src/lib/i18n.ts's TRANSLATIONS); link to that
+ * locale's own page, with the query string unchanged, rather than back to the English one. */
+const calcHref = `${locale ? (translationsFor('/coffee-ratio-calculator/')[locale] ?? '/coffee-ratio-calculator/') : '/coffee-ratio-calculator/'}?method=${m.id}&dose=${doseG}&ratio=${m.ratio.default}`;
 
 const offers = offersFor(g.id);
-const path = `/grinders/${g.id}/${m.id}/`;
+/** This page's own canonical path -- the translated one once `locale` is set, since the
+ * locale-prefixed routing files (src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,moulins}/
+ * [id]/[method].astro) render this component for that path. */
+const path = locale ? `/${locale}/${GRINDER_HUB_SLUG[locale]}/${g.id}/${m.id}/` : `/grinders/${g.id}/${m.id}/`;
+
+/** Explicit, translated breadcrumbs -- see [id].astro's matching comment. Article/Base's own
+ * auto-derivation only matches English canonical paths in PAGE_BY_PATH, so a translated page needs
+ * these spelled out by hand like every other translated page on the site. */
+const chrome = locale ? CHROME_STRINGS[locale] : undefined;
+const breadcrumbs = locale
+  ? [
+      { name: chrome!.home, path: `/${locale}/` },
+      { name: chrome!.nav.grinders, path: '/grinders/' },
+      { name, path: grinderHref(g.id, undefined, locale) },
+      { name: methodName, path },
+    ]
+  : undefined;
 
 /** Same grinder, other methods it reaches; and other grinders that reach this method, cheapest first. */
 const midName = (b: BrewMethod) => {
@@ -75,14 +101,14 @@ const midName = (b: BrewMethod) => {
   return n === 'AeroPress' ? n : n.charAt(0).toLowerCase() + n.slice(1);
 };
 const siblings = BREW_METHODS.filter((b) => b.id !== m.id && reaches(g, b)).flatMap((b) => {
-  const href = comboHref(g.id, b.id);
+  const href = comboHref(g.id, b.id, undefined, locale);
   return href ? [{ href, label: midName(b) }] : [];
 });
 const others = grinders
   .filter((o) => o.id !== g.id && reaches(o, m))
   .sort((a, b) => a.price_usd - b.price_usd)
   .flatMap((o) => {
-    const href = comboHref(o.id, m.id);
+    const href = comboHref(o.id, m.id, undefined, locale);
     return href ? [{ href, label: displayName(o) }] : [];
   });
 
@@ -157,9 +183,11 @@ const howTo = t
   eyebrow="Grinder"
   schema={[howTo, faqSchema(faq), breadcrumbSchema([
     { name: 'Grinders', path: '/grinders/' },
-    { name, path: grinderHref(g.id) },
+    { name, path: grinderHref(g.id, undefined, locale) },
     { name: methodName, path },
   ])]}
+  locale={locale}
+  breadcrumbs={breadcrumbs}
 >
   <p class="gp-head"><strong>{t?.shortVersionLabel ?? 'Short version:'}</strong> {summary}</p>
 
@@ -213,7 +241,7 @@ const howTo = t
     </>
   )}
 
-  <p><a href={grinderHref(g.id)}>{t?.backToFullPageLinkText(name) ?? `← Full ${name} page (all three ranges, burrs, adjustment, price)`}</a></p>
+  <p><a href={grinderHref(g.id, undefined, locale)}>{t?.backToFullPageLinkText(name) ?? `← Full ${name} page (all three ranges, burrs, adjustment, price)`}</a></p>
   <p><a href="/grind-size-chart/">{t?.seeChartLinkText ?? 'See every brew method on the grind size chart →'}</a></p>
 </Article>
 

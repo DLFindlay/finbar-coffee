@@ -1,0 +1,16 @@
+---
+/**
+ * German sibling of src/pages/grinders/[id].astro (/grinders/ Phase 2, routing slice). See
+ * src/pages/es/molinillos/[id].astro's header comment for the reuse-by-import approach.
+ */
+import GrinderPage from '../../grinders/[id].astro';
+import { grinders } from '../../../lib/grinders';
+import type { Grinder } from '../../../lib/grinder-schema';
+
+export function getStaticPaths() {
+  return grinders.map((g) => ({ params: { id: g.id }, props: { g } }));
+}
+
+const { g } = Astro.props as { g: Grinder };
+---
+<GrinderPage g={g} locale="de" />
