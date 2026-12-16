@@ -6024,3 +6024,44 @@ content per earlier site-structure notes and are likely safe candidates too.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 35: brew-ratio-maths-without-the-guesswork translated, no cross-link backfill needed (commit 8262e07)
+
+**Translation of `/guides/brew-ratio-maths-without-the-guesswork/` into es/de/fr.** Confirmed live
+via `published="2026-12-11"` before starting. Registered
+`/es/matematicas-de-la-proporcion-de-preparacion-sin-adivinar/`,
+`/de/brauverhaeltnis-mathe-ohne-raten/`, `/fr/calcul-du-ratio-dinfusion-sans-deviner/` in `i18n.ts`.
+`coffee-to-water-ratio` (already translated) is routed through `translationsFor` with no fallback.
+
+Two external sources in this article — the SCA Golden Cup Standard page and the ToolifyHub
+percentage-calculator tool (linked twice: in the body and in the author bio) — are English-language
+and keep their original URLs across all three languages, with the anchor text getting a localized
+"(in English)"-style suffix ("(en inglés)"/"(auf Englisch)"/"(en anglais)"), same convention as
+batch 34's DOI/BBC Science Focus links. Percentages and gram figures in the prose and the ratio
+table use each language's own decimal-comma convention (6,25 % / 15,6 g), matching the existing
+precedent in each language's cost-per-cup calculator page.
+
+**No cross-link backfill needed** — `grep -rl "brew-ratio-maths-without-the-guesswork" src/pages/es
+src/pages/de src/pages/fr` matched only the new translation files' own doc comments.
+
+Full check suite green: `npx astro check` → 310 files, 0 errors (up from 307); `npm run build` →
+523 pages (up from 520); `npm run check-links` → 33930 internal links across 524 pages all resolve;
+`npm run check-copy` → 520 pages pass; `npm run check-mobile` → 522 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean (only pre-existing `i18n.ts` doc-comment lines). `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`051e2f9`) before commit (`8262e07`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`051e2f9..8262e07`).
+
+**Running total:** 35 of 97 remaining hand-authored English pages translated (adds
+`brew-ratio-maths-without-the-guesswork`). 20 of 67 guides under `/guides/` now translated.
+`/grinders/` remains the large remaining target, still gated behind Phase 2. `best-water-for-coffee`
+and `coffee-drinks-glossary` remain excluded until their `STAGE` dates pass. Next candidates:
+`grind-size-is-the-recipe` (published 2026-12-16, today, confirmed live) is the next confirmed-live
+fixed-date guide; the evergreen "Coffee words" glossary cluster (`what-is-espresso`,
+`is-coffee-a-fruit`, the moka-pot pages, `coffee-bean-and-roast-terms`, `coffee-equipment-terms`,
+`glossary`, `lesser-known-coffee-drinks`, `japanese-vending-machine-coffee`,
+`whole-bean-to-ground-coffee-ratio`, `why-finland-drinks-the-most-coffee`) carries no `published`
+prop at all and is evergreen/live, worth picking from next once the fixed-date candidates run out.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
