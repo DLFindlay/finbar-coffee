@@ -7620,3 +7620,69 @@ correctly cross-linked, with working hreflang both directions. Still outstanding
   on translated pages — confirmed in an earlier slice's prototype build, inside the FAQ JSON-LD.
   Translating free-text notes for all 32 grinders × 3 locales is a separate, larger undertaking,
   not yet scoped.
+
+## 2026-12-16 (continued) — /grinders/ Phase 2, slice 6: hub page translated, interim English-hub links closed
+
+Continuing the same approved item. This slice translates `src/pages/grinders/index.astro` itself
+(title, description, lede, "Reading the table" section, closing links) and closes out the two
+interim English-hub links slice 5 documented as deliberately left open.
+
+- **New `GRINDER_HUB_STRINGS` dictionary** (`src/lib/i18n-strings.ts`): es/de/fr for the hub's own
+  eyebrow, title, description, hero alt text, lede, the "prices last checked" sentence, the quiz
+  prompt, the "Reading the table" heading and its four `<strong>`-labeled paragraphs (Category /
+  Burrs / Micron ranges / Price), and the closing "Next:" paragraph's three link texts.
+- **`src/pages/grinders/index.astro`** given the same `export interface Props { locale?: Locale }`
+  treatment as `[id].astro`/`[id]/[method].astro` (needed for the same externally-imported-page
+  type-inference reason), wired throughout with `t?.field ?? 'English default'` fallbacks.
+  `ToolMeta`, `RegionSwitch`, `GrinderFilter` and `PageFeedback` are all already locale-aware from
+  earlier slices, so they just get `locale={locale}` passed through. `SupportLink` and
+  `RelatedLinks` are left out on translated pages — the same choice the translated ratio-calculator
+  page already made, since both are English-only-copy widgets not yet internationalized, and the
+  house preference (see that page's own header comment) is to omit rather than show a page
+  half-translated. Internal guide links (grind-size chart, conical-vs-flat-burrs, how-we-test,
+  best-coffee-grinders, grinder-quiz) resolve through `translationsFor()` to each guide's own
+  translated sibling — all five already had es/de/fr siblings from earlier translation batches;
+  only `/submit/` has none yet, so that one closing link stays in English prose but points at the
+  (untranslated) English `/submit/` page, same treatment Base.astro's nav gives any as-yet-untranslated
+  page.
+- **Three new locale-prefixed routing files**: `src/pages/{es,de,fr}/{molinillos,kaffeemuehlen,
+  moulins}/index.astro`, each importing and rendering `grinders/index.astro` with its locale —
+  same pattern as the `[id].astro`/`[id]/[method].astro` routing files from slice 5.
+- **`'/grinders/'` registered in `i18n.ts`'s `TRANSLATIONS`** map alongside the per-grinder/combo
+  entries already added in slice 5.
+- **Closed the two interim English-hub links** slice 5 flagged: `[id].astro`'s "compare side by
+  side" link and its grinder-quiz link (now resolves through `translationsFor('/grinder-quiz/')`
+  like the hub page does) now point at the translated hub (`hubPath`) instead of English
+  `/grinders/`; the "Grinders" breadcrumb crumb on both `[id].astro` and `[id]/[method].astro` now
+  points at `hubPath` too. Also caught, while touching this, that `[id]/[method].astro`'s
+  `breadcrumbSchema(...)` call (the JSON-LD breadcrumb, separate from the visible breadcrumb nav)
+  still hardcoded an English-only `{ name: 'Grinders', path: '/grinders/' }` array that had
+  drifted out of sync with the visible, locale-aware `breadcrumbs` variable sitting right above it
+  in the same file — fixed by having the schema reuse that same `breadcrumbs` array (falling back
+  to the original English-only array when `locale` is unset, so the schema for the English page is
+  unchanged) rather than maintaining two breadcrumb lists that could silently diverge again.
+- **Verification**: `tsc --noEmit` clean; `astro check` 388 files/0/0/0; full `build` 1480 pages (up
+  from 1477 — the three new hub pages); `check-links` 110203 links/1481 pages, all resolve;
+  `check-copy` 1477 pages; `check-mobile` 1479 pages; `check-creatives` clean; `npm test` 5/5 — all
+  pass. Spot-checked all three hub pages' rendered HTML directly (title, h1, `<html lang>`,
+  breadcrumb nav, quiz-link href) and confirmed the "compare side by side"/quiz-link/breadcrumb
+  fixes landed correctly on a grinder page in all three locales (es: `/es/molinillos/#timemore-c2`
+  + `/es/test-de-molinillo/`; de: `/de/kaffeemuehlen/#timemore-c2` +
+  `/de/muehlen-quiz/`; fr: `/fr/moulins/#timemore-c2` + `/fr/quiz-moulin/`). Diffed the full
+  English `/grinders/` tree before/after this slice: the only differences on any English page were
+  already-expected (new hreflang/language-switcher entries from the hub now being registered in
+  `TRANSLATIONS`, plus the known random diagram-dialog-id noise) — no regression to English page
+  content from the cross-link changes.
+- Commit: `f412a4b` (fetched/compared first against `FETCH_HEAD`, matched both before and after
+  committing, no concurrent pushes). Pushed clean.
+
+/grinders/ Phase 2 is now substantially complete: every per-grinder page, every grinder×brew-method
+combo page, and the hub itself are translated and correctly cross-linked in es/de/fr, with working
+hreflang both directions and no remaining English-pointing interior links from slice 5's list.
+Still outstanding, tracked from slice 5 and unchanged by this one:
+- **`GrinderRangeDiagram.astro`**'s inline SVG still has no locale support — a translated grinder
+  page's diagram shows English axis/band labels. Comparable in scope to the earlier
+  `EspressoDiagram`/`RoastTimelineDiagram` locale work.
+- **`data/grinders.json`'s `step_note` field** (free-text per-grinder prose) is not translated and
+  still renders in English on translated pages, inside the FAQ JSON-LD. A separate, larger
+  undertaking (32 grinders × 3 locales) not yet scoped.
