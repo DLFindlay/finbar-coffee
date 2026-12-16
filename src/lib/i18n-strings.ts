@@ -1920,3 +1920,170 @@ export const GRINDER_ZERO_DIAGRAM_STRINGS: Record<Locale, GrinderZeroDiagramStri
     coarser: 'Plus grossier',
   },
 };
+
+/**
+ * EspressoDiagram.astro locale support, added to unblock what-is-espresso. Same pattern: an
+ * optional `locale?: Locale` prop, unset renders exactly as before. The underlying WBC rule
+ * numbers/units are not translated (they're the cited standard's own figures); the chrome and
+ * section labels are.
+ */
+export interface EspressoDiagramStrings {
+  svgTitle: string;
+  svgDesc: string;
+  brewingLabel: string;
+  pressureValue: string;
+  pressureLabel: string;
+  tempValue: string;
+  tempLabel: string;
+  portafilterLabel: string;
+  oneSide: [string, string, string];
+  otherSide: [string, string, string];
+  inCupLabel: string;
+  cremaLabel: string;
+  cremaSub: [string, string];
+  volume: string;
+  volumeSub: string;
+  doseNote: [string, string];
+  milkLabel: string;
+  singleShot: [string, string];
+  steamedMilk: [string, string];
+  latteArt: [string, string, string];
+  source: string;
+}
+
+export const ESPRESSO_DIAGRAM_STRINGS: Record<Locale, EspressoDiagramStrings> = {
+  es: {
+    svgTitle: 'Qué cuenta como un espresso según las reglas del Campeonato Mundial de Barismo 2026',
+    svgDesc:
+      'El agua a entre 90,5 y 96 grados Celsius (195 a 205 Fahrenheit) y entre 8,5 y 9,5 bar pasa por el café molido en un lado de un portafiltro doble, en una extracción continua. El resultado son unos 30 ml (1 onza líquida) de espresso, con crema presente y sin cortes en su cobertura. Las reglas no fijan la dosis. Una bebida con leche es un solo shot de ese espresso más leche vaporizada. Las alturas de las capas no están a escala.',
+    brewingLabel: '1 · EXTRACCIÓN',
+    pressureValue: '8,5–9,5 bar',
+    pressureLabel: 'presión de extracción de la máquina',
+    tempValue: '90,5–96 °C',
+    tempLabel: 'temp. de extracción (195–205 °F)',
+    portafilterLabel: 'portafiltro doble',
+    oneSide: ['un lado,', 'una extracción', 'continua'],
+    otherSide: ['el otro lado:', 'no forma parte', 'de este shot'],
+    inCupLabel: '2 · EN LA TAZA',
+    cremaLabel: 'Crema',
+    cremaSub: ['presente, sin cortes', 'en la cobertura'],
+    volume: '≈30 ml',
+    volumeSub: '(aprox. 1 oz líquida)',
+    doseNote: ['La dosis no está fija: «El espresso puede prepararse', 'con distintas cantidades de café».'],
+    milkLabel: '3 · LA BEBIDA CON LECHE',
+    singleShot: ['1 shot', 'simple'],
+    steamedMilk: ['leche', 'vaporizada'],
+    latteArt: ['arte latte o un', 'círculo blanco', 'central permitido'],
+    source: 'Fuente: Reglas Oficiales WBC 2026, secciones 3.1–3.2. Las capas no están a escala.',
+  },
+  de: {
+    svgTitle: 'Was nach den Regeln der World Barista Championship 2026 als Espresso zählt',
+    svgDesc:
+      'Wasser mit 90,5 bis 96 Grad Celsius (195 bis 205 Fahrenheit) und 8,5 bis 9,5 bar fließt in einer durchgehenden Extraktion durch gemahlenen Kaffee auf einer Seite eines doppelten Siebträgers. Das Ergebnis sind etwa 30 ml (1 Flüssigunze) Espresso mit vorhandener Crema ohne Unterbrechung. Die Dosierung ist nicht festgelegt. Ein Milchgetränk besteht aus einem einzelnen Shot dieses Espressos plus aufgeschäumter Milch. Die Schichthöhen sind nicht maßstabsgetreu.',
+    brewingLabel: '1 · EXTRAKTION',
+    pressureValue: '8,5–9,5 bar',
+    pressureLabel: 'Brühdruck der Maschine',
+    tempValue: '90,5–96 °C',
+    tempLabel: 'Brühtemperatur (195–205 °F)',
+    portafilterLabel: 'doppelter Siebträger',
+    oneSide: ['eine Seite,', 'eine durchgehende', 'Extraktion'],
+    otherSide: ['andere Seite:', 'nicht Teil', 'dieses Shots'],
+    inCupLabel: '2 · IN DER TASSE',
+    cremaLabel: 'Crema',
+    cremaSub: ['vorhanden, ohne', 'Unterbrechung'],
+    volume: '≈30 ml',
+    volumeSub: '(ca. 1 fl oz)',
+    doseNote: ['Die Dosierung ist nicht festgelegt: „Espresso kann mit', 'unterschiedlichen Kaffeemengen zubereitet werden."'],
+    milkLabel: '3 · DAS MILCHGETRÄNK',
+    singleShot: ['1 einzelner', 'Shot'],
+    steamedMilk: ['aufgeschäumte', 'Milch'],
+    latteArt: ['Latte Art oder ein', 'weißer zentraler', 'Kreis erlaubt'],
+    source: 'Quelle: WBC Official Rules 2026, Abschnitte 3.1–3.2. Schichthöhen nicht maßstabsgetreu.',
+  },
+  fr: {
+    svgTitle: "Ce qui compte comme un espresso selon les règles du Championnat du monde de barista 2026",
+    svgDesc:
+      "L'eau à 90,5–96 degrés Celsius (195–205 Fahrenheit) et 8,5–9,5 bar traverse le café moulu d'un côté d'un porte-filtre double, en une extraction continue. Le résultat est environ 30 ml (1 once liquide) d'espresso, avec de la crema présente et sans rupture dans sa couverture. Les règles ne fixent pas la dose. Une boisson lactée est un shot simple de cet espresso plus du lait vapeur. Les hauteurs des couches ne sont pas à l'échelle.",
+    brewingLabel: '1 · EXTRACTION',
+    pressureValue: '8,5–9,5 bar',
+    pressureLabel: "pression d'extraction de la machine",
+    tempValue: '90,5–96 °C',
+    tempLabel: "température d'extraction (195–205 °F)",
+    portafilterLabel: 'porte-filtre double',
+    oneSide: ['un côté,', 'une extraction', 'continue'],
+    otherSide: ['autre côté :', 'ne fait pas partie', 'de ce shot'],
+    inCupLabel: '2 · DANS LA TASSE',
+    cremaLabel: 'Crema',
+    cremaSub: ['présente, sans rupture', 'de couverture'],
+    volume: '≈30 ml',
+    volumeSub: '(environ 1 once liquide)',
+    doseNote: ["La dose n'est pas fixée : « L'espresso peut être préparé", 'avec différentes quantités de café ».'],
+    milkLabel: '3 · LA BOISSON LACTÉE',
+    singleShot: ['1 shot', 'simple'],
+    steamedMilk: ['lait', 'vapeur'],
+    latteArt: ['latte art ou un', 'cercle blanc', 'central autorisé'],
+    source: 'Source : WBC Official Rules 2026, sections 3.1–3.2. Hauteurs des couches non à l\'échelle.',
+  },
+};
+
+/**
+ * RoastTimelineDiagram.astro locale support, added to unblock coffee-bean-and-roast-terms. Same
+ * pattern. The academic citation (author names, journal, year) is not translated.
+ */
+export interface RoastTimelineDiagramStrings {
+  svgTitle: string;
+  svgDesc: string;
+  heading1: string;
+  body1: [string, string];
+  heading2: string;
+  body2: [string, string];
+  startLabel: string;
+  crackLabel: string;
+  endLabel: string;
+  figcaption: string;
+}
+
+export const ROAST_TIMELINE_DIAGRAM_STRINGS: Record<Locale, RoastTimelineDiagramStrings> = {
+  es: {
+    svgTitle: 'Las dos fases con nombre de un tueste de café',
+    svgDesc:
+      'Una línea de tiempo vertical con tres puntos: el inicio del tueste, el primer crack y el final del tueste. El segmento desde el inicio hasta el primer crack se llama «tiempo hasta el primer crack». El segmento desde el primer crack hasta el final del tueste se llama «tiempo de desarrollo». Fuente: Münchow, Alstrup, Steen y Giacalone, Beverages 6(2):29, 2020.',
+    heading1: 'Tiempo hasta el primer crack',
+    body1: ['Desde el inicio del tueste hasta el momento en que la presión', 'de vapor acumulada agrieta el grano.'],
+    heading2: 'Tiempo de desarrollo',
+    body2: ['Desde el primer crack hasta el final del', 'proceso de tueste.'],
+    startLabel: 'Inicio del tueste',
+    crackLabel: 'Primer crack',
+    endLabel: 'Final del tueste',
+    figcaption:
+      'Las dos fases en las que suele dividirse un perfil de tueste. Ninguna fase tiene una duración fija: un tostador puede llegar al mismo color final con cualquier combinación de las dos, por lo que dos cafés con el mismo color de tueste aún pueden saber distinto.',
+  },
+  de: {
+    svgTitle: 'Die zwei benannten Phasen einer Kaffeeröstung',
+    svgDesc:
+      'Eine vertikale Zeitlinie mit drei Punkten: Beginn der Röstung, erster Knack (First Crack) und Ende der Röstung. Der Abschnitt vom Beginn bis zum ersten Knack heißt „Zeit bis zum ersten Knack". Der Abschnitt vom ersten Knack bis zum Ende der Röstung heißt „Entwicklungszeit". Quelle: Münchow, Alstrup, Steen und Giacalone, Beverages 6(2):29, 2020.',
+    heading1: 'Zeit bis zum ersten Knack',
+    body1: ['Vom Beginn der Röstung bis zu dem Moment, in dem', 'angesammelter Dampfdruck die Bohne aufplatzen lässt.'],
+    heading2: 'Entwicklungszeit',
+    body2: ['Vom ersten Knack bis zum Ende des', 'Röstvorgangs.'],
+    startLabel: 'Beginn der Röstung',
+    crackLabel: 'Erster Knack',
+    endLabel: 'Ende der Röstung',
+    figcaption:
+      'Die zwei Phasen, in die ein Röstprofil meist unterteilt wird. Keine der beiden Phasen hat eine feste Länge: Ein Röster kann dieselbe Endfarbe durch jede Kombination der beiden erreichen, weshalb zwei Kaffees mit derselben Röstfarbe trotzdem unterschiedlich schmecken können.',
+  },
+  fr: {
+    svgTitle: "Les deux phases nommées d'une torréfaction de café",
+    svgDesc:
+      "Une chronologie verticale avec trois points : le début de la torréfaction, le premier crack et la fin de la torréfaction. Le segment du début au premier crack s'appelle « temps jusqu'au premier crack ». Le segment du premier crack à la fin de la torréfaction s'appelle « temps de développement ». Source : Münchow, Alstrup, Steen et Giacalone, Beverages 6(2):29, 2020.",
+    heading1: 'Temps jusqu\'au premier crack',
+    body1: ['Du début de la torréfaction jusqu\'au moment où la pression', 'de vapeur accumulée fait craquer le grain.'],
+    heading2: 'Temps de développement',
+    body2: ['Du premier crack jusqu\'à la fin du', 'processus de torréfaction.'],
+    startLabel: 'Début de la torréfaction',
+    crackLabel: 'Premier crack',
+    endLabel: 'Fin de la torréfaction',
+    figcaption:
+      "Les deux phases dans lesquelles un profil de torréfaction est généralement divisé. Aucune des deux phases n'a une durée fixe : un torréfacteur peut atteindre la même couleur finale avec n'importe quelle combinaison des deux, ce qui explique pourquoi deux cafés de la même couleur de torréfaction peuvent quand même avoir un goût différent.",
+  },
+};
