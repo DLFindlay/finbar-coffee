@@ -1,0 +1,126 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
+import { isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * German translation of /guides/froth-milk-without-a-frother/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 51). `live: STAGE.frothMilkWithoutFrother` = 2026-12-16 (today's build
+ * date), already live. No embedded diagram. `cappuccino-vs-macchiato-vs-latte` stays future-gated
+ * (STAGE.milkDrinkDifference = 2027-04-19), so that cross-link keeps the source's own `isLive()`
+ * conditional with a plain translated-label fallback.
+ */
+const title = 'Wie man Milch ohne Aufschäumer aufschäumt';
+const description =
+  'Die Methoden mit Schüttelglas, French-Press-Pumpe und Schneebesen, erklärt, und warum der Fettgehalt der Milch, nicht das Werkzeug, tatsächlich darüber entscheidet, ob der Schaum hält.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  difford: {
+    label: 'Difford’s Guide, „The science of milk in coffee“',
+    url: 'https://www.diffordsguide.com/g/1113/coffee/science-of-milk',
+  },
+  springer: {
+    label: 'Food Engineering Reviews, Studie zu Milchprotein, Fett und Schaumbildung',
+    url: 'https://link.springer.com/article/10.1007/s11947-024-03407-y',
+  },
+};
+
+const latteArtLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
+
+const faq = [
+  {
+    q: 'Warum fällt meine aufgeschäumte Milch innerhalb weniger Minuten zusammen?',
+    a: 'Jeder Milchschaum fällt irgendwann zusammen, mit oder ohne Maschine: Die Schwerkraft entzieht den Bläschen mit der Zeit die Flüssigkeit, unabhängig davon, wie die Luft eingebracht wurde. Eine Methode für zu Hause hält meist für einige Minuten einen brauchbaren Schaum, weniger als der feinere Microfoam einer Dampflanze, was reicht, um einzugießen, aber nicht, um ihn stehen zu lassen.',
+  },
+  {
+    q: 'Kann ich Pflanzenmilch ohne Aufschäumer aufschäumen?',
+    a: 'Manche Pflanzenmilchsorten schäumen von Hand recht gut, besonders solche mit zugesetzten Stabilisatoren oder höherem Proteingehalt (auf der Packung nachsehen), aber die Ergebnisse variieren stark nach Marke und sind generell weniger verlässlich als bei Kuhmilch, die sich markenübergreifend berechenbar verhält, weil ihr Protein- und Fettgehalt gut charakterisiert ist.',
+  },
+  {
+    q: 'Muss die Milch vor dem Aufschäumen kalt oder heiß sein?',
+    a: 'Kalte Milch nimmt beim Schütteln oder Schlagen leichter Luft auf, also kalt beginnen bei der Schüttelglas- oder Schneebesen-Methode und erst danach erhitzen. Die French-Press-Pumpmethode funktioniert mit bereits heißer Milch, da die Pumpbewegung die Luft einbringt.',
+  },
+  {
+    q: 'Ist ein batteriebetriebener Handaufschäumer dasselbe wie „kein Aufschäumer“?',
+    a: 'Nein. Ein handgehaltener Schneebesen-Aufschäumer ist immer noch ein Aufschäumer, nur ein günstiger, und schäumt Milch zuverlässiger auf als die drei werkzeugfreien Methoden unten. Dieser Leitfaden behandelt Methoden mit Küchenutensilien, die man bereits besitzt, für den Fall, dass gar kein Aufschäumer verfügbar ist.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Technik"
+  author="jason"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wie man Milch ohne Aufschäumer aufschäumt', path: '/de/milch-ohne-aufschaeumer-aufschaeumen/' }]}
+>
+  <ArticleHero src={heroImage} alt="Von Hand aufgeschlagene Milch in einem Glaskrug" />
+  <p>
+    Eine Dampflanze oder ein elektrischer Aufschäumer macht den feinsten, langlebigsten Schaum, aber
+    drei Methoden mit Küchenutensilien liefern auch ohne beides brauchbaren Schaum: ein
+    verschließbares, schüttelbares Glas, der Stempel einer French Press oder ein Schneebesen. Was
+    am besten funktioniert, hängt weniger vom Werkzeug ab als von der Milch selbst.
+  </p>
+
+  <h2>Warum Milchfett dem Schaum entgegenwirkt, egal welche Methode man verwendet</h2>
+  <p>
+    Milchschaum entsteht, weil sich Proteinmoleküle entfalten und Luftbläschen umschließen, sie
+    einfangen und sich mit benachbarten Bläschen zur Stabilisierung verbinden.{' '}
+    <a href={S.difford.url}>{S.difford.label}</a> erklärt, dass Fett dem entgegenwirkt: Es
+    destabilisiert den Schaum, den das Protein sonst halten würde. Eine lebensmittelwissenschaftliche
+    Studie in <a href={S.springer.url}>{S.springer.label}</a> maß dies direkt und fand, dass Milch
+    mit höherem Fettgehalt messbar schlechter aufschäumbar ist und weniger stabilen Schaum bildet
+    als fettärmere Milch, unabhängig davon, welche Methode die Luft einbringt. In der Praxis
+    schäumt entrahmte oder teilentrahmte Milch von Hand höher auf und hält länger als Vollmilch,
+    dasselbe Muster, das auch bei der Dampflanze zu beobachten ist.
+  </p>
+
+  <h2>Drei Methoden, erklärt</h2>
+  <p>
+    <strong>Schüttelglas-Methode:</strong> ein Glas höchstens zu einem Drittel mit kalter Milch
+    füllen, fest verschließen und 30 bis 60 Sekunden kräftig schütteln, bis sich das Volumen etwa
+    verdoppelt hat und die Milch durchgehend schaumig aussieht. Das verschlossene Glas 30 Sekunden
+    in der Mikrowelle erhitzen (Deckel vorher abnehmen), oder auf dem Herd erhitzen, bevor man
+    schüttelt.
+  </p>
+  <p>
+    <strong>French-Press-Pumpmethode:</strong> Milch in einem Topf oder der Mikrowelle erhitzen, in
+    eine French Press (höchstens zur Hälfte gefüllt) gießen und den Stempel 30 bis 60 Sekunden
+    schnell auf und ab pumpen. Das Siebfilter zerteilt die Milch mit jedem Pumpstoß in Bläschen.
+  </p>
+  <p>
+    <strong>Schneebesen-Methode:</strong> Milch in einer breiten, flachen Pfanne erhitzen, dann etwa
+    eine Minute kräftig aufschlagen (sowohl ein Milchaufschäumer-Aufsatz als auch ein gewöhnlicher
+    Ballonschneebesen funktionieren), bis sich an der Oberfläche Schaum bildet. Diese Methode liefert
+    von den dreien das geringste Schaumvolumen, braucht aber kein verschließbares Gefäß.
+  </p>
+
+  <h2>Den Schaum in die Tasse bekommen</h2>
+  <p>
+    Bei allen drei Methoden trennt sich die flüssige Milch beim Stehen vom Schaum, also den Schaum
+    löffelweise auf die eingegossene Milch geben, statt alles in einem Zug einzugießen. Keine dieser
+    Methoden erzeugt den feinen, gießfähigen Microfoam einer Dampflanze, also ist{' '}
+    {latteArtLive ? (
+      <>freihändig gegossene <a href="/guides/cappuccino-vs-macchiato-vs-latte/">Latte Art</a> mit keiner davon realistisch</>
+    ) : (
+      'freihändig gegossene Latte Art mit keiner davon realistisch'
+    )}
+    ; stattdessen Schaumtupfen obenauf löffeln, so wird ein klassischer Cappuccino ohnehin fertiggestellt.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.difford, note: 'Protein- und Fettmechanismus hinter der Bildung und Stabilität von Milchschaum, auf Englisch' },
+      { ...S.springer, note: 'gemessene Wirkung des Fettgehalts auf Aufschäumbarkeit und Schaumstabilität, auf Englisch' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

@@ -300,6 +300,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/saeurearmer-kaffee/',
     fr: '/fr/cafe-faible-en-acidite/',
   },
+  '/guides/froth-milk-without-a-frother/': {
+    es: '/es/espumar-leche-sin-espumador/',
+    de: '/de/milch-ohne-aufschaeumer-aufschaeumen/',
+    fr: '/fr/faire-mousser-le-lait-sans-mousseur/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

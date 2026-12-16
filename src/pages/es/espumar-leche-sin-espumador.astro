@@ -1,0 +1,128 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
+import { isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Spanish translation of /guides/froth-milk-without-a-frother/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 51). `live: STAGE.frothMilkWithoutFrother` = 2026-12-16 (today's build
+ * date), so already live per isLive()'s `<=` comparison. No embedded diagram.
+ * `cappuccino-vs-macchiato-vs-latte` (STAGE.milkDrinkDifference = 2027-04-19) is still genuinely
+ * future-gated, so that one cross-link keeps the source's own `isLive()` conditional with a plain
+ * translated-label fallback, matching the batch-32 lesson on unpublished pages.
+ */
+const title = 'Cómo espumar leche sin espumador';
+const description =
+  'Los métodos del tarro agitado, la prensa francesa y el batidor, explicados, y por qué el porcentaje de grasa de la leche, no la herramienta, es lo que realmente determina si la espuma aguanta.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  difford: {
+    label: 'Difford’s Guide, «The science of milk in coffee»',
+    url: 'https://www.diffordsguide.com/g/1113/coffee/science-of-milk',
+  },
+  springer: {
+    label: 'Food Engineering Reviews, estudio sobre proteína láctea, grasa y formación de espuma',
+    url: 'https://link.springer.com/article/10.1007/s11947-024-03407-y',
+  },
+};
+
+const latteArtLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
+
+const faq = [
+  {
+    q: '¿Por qué mi leche espumada se desinfla en pocos minutos?',
+    a: 'Toda espuma de leche acaba desinflándose, con o sin máquina: la gravedad drena el líquido de las burbujas con el tiempo, sin importar cómo se introdujo el aire. Un método casero suele mantener una espuma aprovechable durante unos minutos, menos que la microespuma más fina de una lanza de vapor, lo que basta para servir pero no para dejarla reposar.',
+  },
+  {
+    q: '¿Puedo espumar leche vegetal sin espumador?',
+    a: 'Algunas leches vegetales espuman razonablemente bien a mano, especialmente las formuladas con estabilizantes añadidos o un contenido de proteína más alto (revisa el envase), pero los resultados varían mucho según la marca y en general son menos consistentes que la leche de vaca, que se comporta de forma predecible entre marcas porque sus niveles de proteína y grasa están bien caracterizados.',
+  },
+  {
+    q: '¿La leche debe estar fría o caliente antes de espumar?',
+    a: 'La leche fría atrapa el aire más fácilmente al agitarla o batirla, así que empieza en frío para el método del tarro agitado o el batidor, y calienta después. El método de la prensa francesa funciona con leche ya caliente, ya que el movimiento de bombeo es lo que introduce el aire.',
+  },
+  {
+    q: '¿Un espumador de mano con pilas es lo mismo que «sin espumador»?',
+    a: 'No. Un espumador de mano tipo varilla sigue siendo un espumador, solo que barato, y espuma la leche de forma más fiable que los tres métodos sin herramientas de abajo. Esta guía cubre métodos que usan utensilios de cocina que ya tienes, para cuando no hay ningún espumador disponible.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Técnica"
+  author="jason"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cómo espumar leche sin espumador', path: '/es/espumar-leche-sin-espumador/' }]}
+>
+  <ArticleHero src={heroImage} alt="Leche batida a mano en una jarra de cristal" />
+  <p>
+    Una lanza de vapor o un espumador eléctrico produce la espuma más fina y duradera, pero tres
+    métodos con utensilios de cocina consiguen espuma aprovechable sin ninguno de los dos: un tarro
+    que se pueda cerrar y agitar, el émbolo de una prensa francesa, o un batidor. Cuál funciona mejor
+    depende menos de la herramienta que de la propia leche.
+  </p>
+
+  <h2>Por qué la grasa de la leche dificulta la espuma, sea cual sea el método</h2>
+  <p>
+    La espuma de leche se forma porque las moléculas de proteína se despliegan y envuelven las
+    burbujas de aire, atrapándolas y uniéndose a las burbujas vecinas para dar estabilidad.{' '}
+    <a href={S.difford.url}>{S.difford.label}</a> explica que la grasa juega en contra de esto:
+    desestabiliza la espuma que la proteína mantendría de otro modo. Un estudio de ciencia
+    alimentaria en <a href={S.springer.url}>{S.springer.label}</a> midió esto directamente y
+    encontró que la leche con mayor contenido graso tiene una capacidad de espumado medible peor y
+    una espuma menos estable que la leche con menos grasa, sea cual sea el método que introduzca el
+    aire. En la práctica, la leche desnatada o semidesnatada espuma más y aguanta más tiempo a mano
+    que la leche entera, el mismo patrón que se observa con una lanza de vapor.
+  </p>
+
+  <h2>Tres métodos, explicados</h2>
+  <p>
+    <strong>Método del tarro agitado:</strong> llena un tarro no más de un tercio con leche fría,
+    ciérralo bien, y agita con fuerza durante 30 a 60 segundos hasta que el volumen se duplique
+    aproximadamente y la leche se vea espumosa por todas partes. Calienta el tarro cerrado en el
+    microondas durante 30 segundos (quitando primero la tapa), o calienta en el fuego antes de
+    agitar.
+  </p>
+  <p>
+    <strong>Método del émbolo de la prensa francesa:</strong> calienta la leche en un cazo o en el
+    microondas, viértela en una prensa francesa (llenándola no más de la mitad), y bombea el émbolo
+    arriba y abajo rápidamente durante 30 a 60 segundos. El filtro de malla rompe la leche en
+    burbujas con cada bombeo.
+  </p>
+  <p>
+    <strong>Método del batidor:</strong> calienta la leche en un cazo ancho y poco profundo, luego
+    bate con energía (sirve tanto un accesorio espumador como un batidor de varillas normal) durante
+    un minuto más o menos hasta que se forme espuma en la superficie. Es el método que menos volumen
+    de espuma da de los tres, pero no necesita un recipiente cerrado.
+  </p>
+
+  <h2>Llevar la espuma a la taza</h2>
+  <p>
+    Los tres métodos separan la leche líquida de la espuma al reposar, así que pon la espuma encima
+    con una cuchara en lugar de verter todo de una vez. Ninguno de estos métodos produce la
+    microespuma fina y vertible que hace una lanza de vapor, así que{' '}
+    {latteArtLive ? (
+      <>el <a href="/guides/cappuccino-vs-macchiato-vs-latte/">latte art</a> servido directamente no es realista con ninguno de ellos</>
+    ) : (
+      'el latte art servido directamente no es realista con ninguno de ellos'
+    )}
+    ; pon la espuma con cuchara encima en su lugar, que es como se termina un capuchino tradicional de todos modos.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.difford, note: 'mecanismo de proteína y grasa detrás de la formación y estabilidad de la espuma de leche, en inglés' },
+      { ...S.springer, note: 'efecto medido del contenido graso en la capacidad de espumado y la estabilidad de la espuma, en inglés' },
+    ]}
+    checked={CHECKED}
+    locale="es"
+  />
+</Article>

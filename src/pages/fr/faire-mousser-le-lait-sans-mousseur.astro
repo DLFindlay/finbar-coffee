@@ -1,0 +1,131 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/froth-milk-without-a-frother-hero.jpg';
+import { isLive } from '../../lib/pages';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * French translation of /guides/froth-milk-without-a-frother/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 51). `live: STAGE.frothMilkWithoutFrother` = 2026-12-16 (today's build
+ * date), already live. No embedded diagram. `cappuccino-vs-macchiato-vs-latte` stays future-gated
+ * (STAGE.milkDrinkDifference = 2027-04-19), so that cross-link keeps the source's own `isLive()`
+ * conditional with a plain translated-label fallback.
+ */
+const title = 'Comment faire mousser le lait sans mousseur';
+const description =
+  'Les méthodes du bocal secoué, du piston de la cafetière à piston et du fouet, expliquées, et pourquoi le pourcentage de matière grasse du lait, pas l’outil, détermine vraiment si la mousse tient.';
+const CHECKED = '2026-12-13';
+
+const S = {
+  difford: {
+    label: 'Difford’s Guide, « The science of milk in coffee »',
+    url: 'https://www.diffordsguide.com/g/1113/coffee/science-of-milk',
+  },
+  springer: {
+    label: 'Food Engineering Reviews, étude sur les protéines laitières, les matières grasses et la formation de mousse',
+    url: 'https://link.springer.com/article/10.1007/s11947-024-03407-y',
+  },
+};
+
+const latteArtLive = isLive('/guides/cappuccino-vs-macchiato-vs-latte/');
+
+const faq = [
+  {
+    q: 'Pourquoi mon lait mousseux retombe-t-il en quelques minutes ?',
+    a: 'Toute mousse de lait finit par retomber, avec ou sans machine : la gravité draine le liquide hors des bulles avec le temps, quelle que soit la façon dont l’air a été introduit. Une méthode maison tient généralement une mousse utilisable pendant quelques minutes, moins que la micromousse plus fine d’une buse vapeur, ce qui suffit pour servir mais pas pour attendre.',
+  },
+  {
+    q: 'Puis-je faire mousser un lait végétal sans mousseur ?',
+    a: 'Certains laits végétaux moussent raisonnablement bien à la main, en particulier ceux formulés avec des stabilisants ajoutés ou une teneur en protéines plus élevée (vérifiez l’emballage), mais les résultats varient beaucoup selon la marque et sont généralement moins constants que le lait de vache, qui se comporte de manière prévisible d’une marque à l’autre parce que ses taux de protéines et de matières grasses sont bien caractérisés.',
+  },
+  {
+    q: 'Le lait doit-il être froid ou chaud avant de le faire mousser ?',
+    a: 'Le lait froid retient plus facilement l’air quand on le secoue ou le fouette, donc commencez froid pour la méthode du bocal secoué ou du fouet, puis chauffez ensuite. La méthode du piston de cafetière fonctionne avec du lait déjà chaud, puisque le mouvement de pompage est ce qui introduit l’air.',
+  },
+  {
+    q: 'Un mousseur à piles portatif, est-ce la même chose que « sans mousseur » ?',
+    a: 'Non. Un mousseur à main de type fouet reste un mousseur, juste bon marché, et fait mousser le lait plus efficacement que les trois méthodes sans outil ci-dessous. Ce guide couvre des méthodes utilisant des ustensiles de cuisine déjà possédés, pour les cas où aucun mousseur n’est disponible.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Technique"
+  author="jason"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Comment faire mousser le lait sans mousseur', path: '/fr/faire-mousser-le-lait-sans-mousseur/' }]}
+>
+  <ArticleHero src={heroImage} alt="Du lait fouetté à la main dans un pichet en verre" />
+  <p>
+    Une buse vapeur ou un mousseur électrique produit la mousse la plus fine et la plus durable,
+    mais trois méthodes avec des ustensiles de cuisine permettent d’obtenir une mousse
+    utilisable sans l’un ni l’autre : un bocal qui se ferme et se secoue, le piston d’une
+    cafetière à piston, ou un fouet. Celle qui fonctionne le mieux dépend moins de l’outil que
+    du lait lui-même.
+  </p>
+
+  <h2>Pourquoi la matière grasse du lait nuit à la mousse, quelle que soit la méthode</h2>
+  <p>
+    La mousse de lait se forme parce que les molécules de protéines se déploient et enveloppent les
+    bulles d’air, les piégeant et se liant aux bulles voisines pour plus de stabilité.{' '}
+    <a href={S.difford.url}>{S.difford.label}</a> explique que la matière grasse agit contre cela :
+    elle déstabilise la mousse que la protéine maintiendrait sinon. Une étude en sciences
+    alimentaires dans <a href={S.springer.url}>{S.springer.label}</a> a mesuré cela directement et a
+    trouvé qu’un lait à teneur en matière grasse plus élevée a une capacité moussante mesurablement
+    moins bonne et une mousse moins stable qu’un lait plus pauvre en matière grasse, quelle que
+    soit la méthode utilisée pour introduire l’air. En pratique, le lait écrémé ou demi-écrémé
+    mousse plus haut et tient plus longtemps à la main que le lait entier, le même schéma observé
+    avec une buse vapeur.
+  </p>
+
+  <h2>Trois méthodes, expliquées</h2>
+  <p>
+    <strong>Méthode du bocal secoué :</strong> remplissez un bocal au maximum au tiers de lait froid,
+    fermez-le bien, et secouez fort pendant 30 à 60 secondes jusqu’à ce que le volume double
+    environ et que le lait paraisse mousseux partout. Passez le bocal fermé 30 secondes au
+    micro-ondes (en retirant d’abord le couvercle) pour le chauffer, ou chauffez sur la
+    cuisinière avant de secouer.
+  </p>
+  <p>
+    <strong>Méthode du piston de cafetière à piston :</strong> chauffez le lait dans une casserole ou
+    au micro-ondes, versez-le dans une cafetière à piston (remplie au maximum à moitié), et pompez le
+    piston rapidement de haut en bas pendant 30 à 60 secondes. Le filtre à mailles brise le lait en
+    bulles à chaque pompage.
+  </p>
+  <p>
+    <strong>Méthode au fouet :</strong> chauffez le lait dans une poêle large et peu profonde, puis
+    fouettez vigoureusement (un embout mousseur à lait ou un fouet ballon classique conviennent tous
+    les deux) pendant environ une minute jusqu’à ce que de la mousse se forme en surface. C’est
+    la méthode qui donne le moins de volume de mousse des trois, mais elle ne nécessite pas de
+    récipient fermé.
+  </p>
+
+  <h2>Transférer la mousse dans la tasse</h2>
+  <p>
+    Les trois méthodes séparent le lait liquide de la mousse en reposant, donc déposez la mousse à
+    la cuillère sur le lait versé plutôt que de tout verser d’un seul geste. Aucune de ces
+    méthodes ne produit la micromousse fine et versable d’une buse vapeur, donc{' '}
+    {latteArtLive ? (
+      <>le <a href="/guides/cappuccino-vs-macchiato-vs-latte/">latte art</a> versé à main levée n’est réaliste avec aucune d’entre elles</>
+    ) : (
+      'le latte art versé à main levée n’est réaliste avec aucune d’entre elles'
+    )}
+    ; déposez plutôt des touches de mousse à la cuillère sur le dessus, ce qui est de toute façon
+    comment se termine un cappuccino traditionnel.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.difford, note: 'mécanisme protéine-matière grasse derrière la formation et la stabilité de la mousse de lait, en anglais' },
+      { ...S.springer, note: 'effet mesuré de la teneur en matière grasse sur la capacité moussante et la stabilité de la mousse, en anglais' },
+    ]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>
