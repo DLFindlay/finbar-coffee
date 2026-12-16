@@ -1,0 +1,143 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-grind-temperature-tamping-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/moka-pot-grind-temperature-tamping/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 47). No `published` prop on the English source and no embedded
+ * diagram. All four cross-linked moka-pot-cluster pages are already translated (batches 38-41), so
+ * every cross-link is routed through `translationsFor`. Per the batch-34/41/44/45/46 convention,
+ * the source's several direct Bialetti/Alessi quotes are paraphrased into French prose rather than
+ * reproduced as literal English quotations.
+ */
+const title = 'Cafetière italienne : mouture, température de l’eau, tassage et induction';
+const description =
+  'Ce que disent réellement les instructions de Bialetti et Alessi : moulez plus gros que pour l’espresso, commencez avec de l’eau à température ambiante, ne tassez jamais le café, et vérifiez avant de poser une cafetière italienne en aluminium sur une plaque à induction.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  bialettiHow: {
+    label: 'Bialetti, « How the Moka works: lift the lid and discover all its secrets »',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works',
+  },
+  alessi: {
+    label: 'Alessi, « Design icons for your coffee ritual »',
+    url: 'https://alessi.com/blogs/news/design-icons-for-your-coffee-ritual',
+  },
+};
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
+const mokaHowHref = translationsFor('/guides/how-a-moka-pot-works/').fr ?? '/guides/how-a-moka-pot-works/';
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').fr ?? '/guides/moka-pot-gaskets/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').fr ?? '/guides/moka-pots-compared/';
+
+const faq = [
+  {
+    q: 'Quelle taille de mouture utiliser pour une cafetière italienne ?',
+    a: 'Plus grosse que pour l’espresso. Le propre guide de Bialetti sur le fonctionnement de la moka indique que le café destiné à la moka doit avoir une mouture plus grossière que pour une machine à espresso, et qu’une mouture spécialement faite pour la moka donne un résultat plus corsé et plus crémeux.',
+  },
+  {
+    q: 'L’eau d’une cafetière italienne doit-elle être chaude ou froide au départ ?',
+    a: 'À température ambiante, selon les propres instructions de Bialetti, qui relient cette température de départ à une extraction régulière, progressive et optimale à mesure que la cafetière chauffe sur le feu.',
+  },
+  {
+    q: 'Faut-il tasser le café dans une cafetière italienne ?',
+    a: 'Non. Le propre guide d’Alessi est direct : ne jamais le presser, il suffit de remplir le filtre délicatement et de niveler le café avec une légère secousse si besoin. Il précise que presser le café le compacte, ralentit l’extraction et peut provoquer des saveurs amères.',
+  },
+  {
+    q: 'Peut-on utiliser une cafetière italienne sur une plaque à induction ?',
+    a: 'Seulement une cafetière italienne conçue pour cela. Une Moka Express classique en aluminium n’est pas compatible induction car l’aluminium n’est pas magnétique ; Bialetti propose pour cela une gamme dédiée « Moka Induction » avec une base en acier inoxydable, et Alessi propose des modèles compatibles induction aux côtés d’autres explicitement signalés comme non adaptés. Le facteur décisif est le modèle précis, pas la marque.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="chris"
+  eyebrow="Guide"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Cafetière italienne : mouture, température et tassage', path: '/fr/mouture-temperature-et-tassage-cafetiere-italienne/' }]}
+>
+  <ArticleHero src={heroImage} alt="Une cafetière italienne en préparation sur une plaque à induction, chambre ouverte pour montrer la mouture" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> moulez plus gros que pour l’espresso, commencez avec de l’eau
+      à température ambiante, ne pressez jamais le café, et ne posez une cafetière italienne sur une
+      plaque à induction que si elle est spécialement conçue pour cela. Ces quatre points viennent
+      directement des instructions de Bialetti et d’Alessi, pas d’un consensus général sur
+      internet.
+    </p>
+  </div>
+
+  <h2>Taille de mouture</h2>
+  <p>
+    L’<a href={S.bialettiHow.url}>explication fournie par Bialetti elle-même sur le
+    fonctionnement de la moka</a> est précise sur ce point : contrairement aux machines à espresso,
+    le café pour la moka doit avoir une mouture plus grossière. Elle note aussi qu’une mouture
+    faite spécialement pour la moka, plutôt qu’une mouture espresso réutilisée, donne une tasse
+    plus corsée et plus crémeuse. En pratique, cela se situe entre une mouture fine d’espresso
+    et une mouture moyenne de filtre : assez fine pour résister facilement à l’eau, assez grosse
+    pour ne pas étouffer le panier ni sur-extraire.
+    {' '}Notre guide <a href={mokaHowHref}>comment fonctionne une cafetière italienne</a> détaille la
+    pression et la physique qui expliquent pourquoi cela compte.
+  </p>
+
+  <h2>Température de l’eau</h2>
+  <p>
+    Les instructions de Bialetti précisent aussi l’eau à verser dans la chambre inférieure :
+    elle doit être à température ambiante, ce que l’entreprise relie directement à une
+    extraction régulière, progressive et optimale à mesure que la cafetière chauffe sur le feu.
+    Commencer avec de l’eau bouillante est un raccourci courant que certains utilisent pour
+    réduire le temps d’infusion, mais c’est un écart par rapport aux indications du
+    fabricant lui-même, pas une confirmation de Bialetti que cela fonctionne tout aussi bien.
+  </p>
+
+  <h2>Tassage : à éviter</h2>
+  <p>
+    Le <a href={S.alessi.url}>propre guide d’Alessi sur le rituel de la moka</a> répond à cela
+    sans détour : ne jamais presser le café, il suffit de remplir le filtre délicatement et de
+    niveler le café avec une légère secousse si besoin, car presser compacte le café, ralentit
+    l’extraction et peut provoquer des saveurs amères. Cela rejoint les conseils généraux de
+    Bialetti ailleurs, qui recommande aussi de ne pas presser le café : les deux fabricants des
+    marques de moka les plus connues s’accordent sur ce point précis, ce qui est plus rare
+    qu’il n’y paraît entre deux entreprises concurrentes.
+  </p>
+
+  <h2>Plaques à induction : vérifier le modèle précis</h2>
+  <p>
+    Une Moka Express classique en aluminium n’est pas compatible induction, car l’aluminium
+    n’est pas ferromagnétique et ne réagit pas à un champ d’induction. C’est pourquoi
+    il existe des cafetières italiennes spécifiques à l’induction comme gamme à part entière :
+    la ligne « Moka Induction » de Bialetti utilise une base en acier inoxydable associée à un
+    intérieur en aluminium précisément pour fonctionner sur induction, et Alessi propose à la fois
+    des modèles de moka conçus pour l’induction et d’autres explicitement signalés comme
+    non adaptés. Le facteur décisif est la fiche technique du modèle précis, pas le nom de la
+    marque, donc mieux vaut vérifier avant d’acheter si votre plaque est à induction.
+    {' '}Voir <a href={sizesHref}>tailles de cafetière italienne</a> pour savoir comment « 4 tasses »
+    et « 6 tasses » se traduisent en volume réel une fois un modèle compatible choisi.
+    {' '}<a href={comparedHref}>Cafetières italiennes comparées</a> met côte à côte les modèles
+    Bialetti et Alessi, fiche par fiche.
+  </p>
+
+  <p>
+    Rien de tout cela ne résout un joint usé ou une préparation qui crachote et siffle : pour cela,
+    voir <a href={gasketsHref}>joints de cafetière italienne</a>.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.bialettiHow, note: 'mouture plus grossière que pour l’espresso, eau de départ à température ambiante, en anglais' },
+      { ...S.alessi, note: 'ne jamais presser/tasser le café, en anglais' },
+    ]}
+  />
+</Article>

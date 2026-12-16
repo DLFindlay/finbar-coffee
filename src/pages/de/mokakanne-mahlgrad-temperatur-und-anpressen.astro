@@ -1,0 +1,141 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/moka-pot-grind-temperature-tamping-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/moka-pot-grind-temperature-tamping/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 47). No `published` prop on the English source and no embedded
+ * diagram. All four cross-linked moka-pot-cluster pages are already translated (batches 38-41), so
+ * every cross-link is routed through `translationsFor`. Per the batch-34/41/44/45/46 convention,
+ * the source's several direct Bialetti/Alessi quotes are paraphrased into German prose rather than
+ * reproduced as literal English quotations.
+ */
+const title = 'Mokakanne: Mahlgrad, Wassertemperatur, Anpressen und Induktion';
+const description =
+  'Was Bialettis und Alessis eigene Anleitungen tatsächlich sagen: gröber mahlen als für Espresso, mit zimmerwarmem Wasser beginnen, niemals anpressen, und vor der Induktionsplatte bei einer Aluminium-Mokakanne nachprüfen.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  bialettiHow: {
+    label: 'Bialetti, „How the Moka works: lift the lid and discover all its secrets“',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/how-the-moka-works',
+  },
+  alessi: {
+    label: 'Alessi, „Design icons for your coffee ritual“',
+    url: 'https://alessi.com/blogs/news/design-icons-for-your-coffee-ritual',
+  },
+};
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').de ?? '/guides/moka-pot-sizes/';
+const mokaHowHref = translationsFor('/guides/how-a-moka-pot-works/').de ?? '/guides/how-a-moka-pot-works/';
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').de ?? '/guides/moka-pot-gaskets/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').de ?? '/guides/moka-pots-compared/';
+
+const faq = [
+  {
+    q: 'Welchen Mahlgrad sollte ich für eine Mokakanne verwenden?',
+    a: 'Gröber als für Espresso. Bialettis eigene Anleitung zur Funktionsweise der Moka besagt, dass Kaffee für die Moka gröber gemahlen sein sollte als für eine Espressomaschine, und dass speziell für die Moka gemahlener Kaffee ein vollmundigeres, cremigeres Ergebnis liefert.',
+  },
+  {
+    q: 'Sollte das Wasser in einer Mokakanne heiß oder kalt sein, wenn man beginnt?',
+    a: 'Zimmertemperatur, laut Bialettis eigenen Anweisungen, die diese Starttemperatur mit einer gleichmäßigen, allmählichen und optimalen Extraktion verknüpfen, während die Kanne auf dem Herd erhitzt wird.',
+  },
+  {
+    q: 'Sollte man den Kaffee in einer Mokakanne andrücken (tampen)?',
+    a: 'Nein. Alessis eigene Anleitung ist direkt: Nie andrücken. Einfach den Filter sanft füllen und den Kaffee bei Bedarf mit einem leichten Rütteln glätten. Ergänzt wird, dass Andrücken den Kaffee verdichtet, die Extraktion verlangsamt und bittere Aromen verursachen kann.',
+  },
+  {
+    q: 'Kann man eine Mokakanne auf einem Induktionsherd benutzen?',
+    a: 'Nur eine speziell dafür gebaute Mokakanne. Eine klassische Aluminium-Moka-Express ist nicht induktionskompatibel, weil Aluminium nicht magnetisch ist; Bialetti verkauft dafür eine eigene Linie „Moka Induction“ mit Edelstahlboden, und Alessi bietet induktionskompatible Designs neben Kannen an, die ausdrücklich als nicht induktionsgeeignet gekennzeichnet sind. Entscheidend ist das jeweilige Modell, nicht die Marke.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="chris"
+  eyebrow="Ratgeber"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Mokakanne: Mahlgrad, Temperatur und Anpressen', path: '/de/mokakanne-mahlgrad-temperatur-und-anpressen/' }]}
+>
+  <ArticleHero src={heroImage} alt="Eine Mokakanne brüht auf einem Induktionsherd, die Kammer geöffnet, um das Kaffeemehl zu zeigen" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> gröber mahlen als für Espresso, mit zimmerwarmem Wasser
+      beginnen, den Kaffee niemals andrücken, und eine Mokakanne nur dann auf eine Induktionsplatte
+      stellen, wenn sie speziell dafür gebaut ist. Alle vier Punkte stammen direkt aus Bialettis und
+      Alessis eigenen Anleitungen, nicht aus allgemeinem Internetkonsens.
+    </p>
+  </div>
+
+  <h2>Mahlgrad</h2>
+  <p>
+    <a href={S.bialettiHow.url}>Bialettis eigener Erklärtext zur Funktionsweise der Moka</a> ist in
+    diesem Punkt konkret: Anders als für Espressomaschinen sei der Kaffee für die Moka gröber zu
+    mahlen. Außerdem wird festgehalten, dass speziell für die Moka gemahlener statt
+    wiederverwendeter Espressomahlung eine vollmundigere, cremigere Tasse ergibt. In der Praxis
+    liegt das zwischen einem feinen Espressomahlgrad und einem mittleren Filtermahlgrad: fein genug,
+    um dem Wasser leicht Widerstand zu bieten, grob genug, um den Siebträger nicht zu verstopfen und
+    überzuextrahieren.
+    {' '}Unser Ratgeber <a href={mokaHowHref}>Wie eine Mokakanne funktioniert</a> erklärt den Druck
+    und die Physik dahinter, warum das wichtig ist.
+  </p>
+
+  <h2>Wassertemperatur</h2>
+  <p>
+    Bialettis Anleitung spezifiziert auch das Wasser, das in die untere Kammer kommt: Es solle
+    Zimmertemperatur haben, was das Unternehmen direkt mit einer gleichmäßigen, allmählichen und
+    optimalen Extraktion verknüpft, während die Kanne auf dem Herd erhitzt wird. Mit kochendem
+    Wasser zu beginnen, ist eine gängige Abkürzung, mit der manche die Brühzeit verkürzen, aber das
+    weicht von der eigenen Anleitung des Herstellers ab und ist keine Bestätigung von Bialetti, dass
+    es ebenso gut funktioniert.
+  </p>
+
+  <h2>Andrücken: lieber nicht</h2>
+  <p>
+    <a href={S.alessi.url}>Alessis eigene Anleitung zum Moka-Ritual</a> beantwortet das klar: Nie
+    andrücken, einfach den Filter sanft füllen und den Kaffee bei Bedarf mit einem leichten Rütteln
+    glätten, denn Andrücken verdichtet den Kaffee, verlangsamt die Extraktion und kann bittere
+    Aromen verursachen. Das deckt sich mit Bialettis allgemeinem Rat an anderer Stelle, den Kaffee
+    nicht anzudrücken: Beide Hersteller der zwei bekanntesten Moka-Marken stimmen in diesem
+    konkreten Punkt überein, was bei zwei konkurrierenden Unternehmen seltener ist, als es klingt.
+  </p>
+
+  <h2>Induktionsherde: die jeweilige Kanne prüfen</h2>
+  <p>
+    Eine klassische Aluminium-Moka-Express ist nicht induktionskompatibel, weil Aluminium nicht
+    ferromagnetisch ist und nicht auf ein Induktionsfeld reagiert. Deshalb gibt es
+    induktionsspezifische Mokakannen als eigene Produktlinie: Bialettis „Moka Induction“-Reihe
+    verwendet einen mit Aluminium verbundenen Edelstahlboden eigens dafür, dass sie auf Induktion
+    funktioniert, und Alessi verkauft sowohl für Induktion gebaute Moka-Designs als auch solche, die
+    ausdrücklich als nicht geeignet dafür gekennzeichnet sind. Entscheidend ist die Spezifikation
+    der jeweiligen Kanne, nicht der Markenname, also vor dem Kauf prüfen, wenn der eigene Herd
+    Induktion ist.
+    {' '}Siehe <a href={sizesHref}>Mokakanne-Größen</a> dafür, wie sich „4 Tassen“ und „6 Tassen“ in
+    tatsächliches Volumen übersetzen, sobald eine kompatible Kanne gewählt ist.
+    {' '}<a href={comparedHref}>Mokakannen im Vergleich</a> stellt Bialetti- und Alessi-Modelle
+    Spezifikation für Spezifikation gegenüber.
+  </p>
+
+  <p>
+    Nichts davon behebt eine abgenutzte Dichtung oder ein zischendes, spuckendes Brühergebnis: dafür
+    siehe <a href={gasketsHref}>Mokakanne-Dichtungen</a>.
+  </p>
+
+  <Faq items={faq} />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.bialettiHow, note: 'gröberer Mahlgrad als für Espresso, zimmerwarmes Startwasser, auf Englisch' },
+      { ...S.alessi, note: 'den Kaffee niemals andrücken, auf Englisch' },
+    ]}
+  />
+</Article>

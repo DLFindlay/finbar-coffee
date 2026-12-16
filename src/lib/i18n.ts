@@ -280,6 +280,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wenig-bekannte-kaffeegetraenke/',
     fr: '/fr/boissons-au-cafe-peu-connues/',
   },
+  '/guides/moka-pot-grind-temperature-tamping/': {
+    es: '/es/molienda-temperatura-y-prensado-en-cafetera-moka/',
+    de: '/de/mokakanne-mahlgrad-temperatur-und-anpressen/',
+    fr: '/fr/mouture-temperature-et-tassage-cafetiere-italienne/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
