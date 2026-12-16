@@ -3,9 +3,11 @@
  * German translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
  * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
  * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
- * rather than shown half-translated. Everything shown is fully translated.
+ * rather than shown half-translated. Everything shown is fully translated. `best-coffee-grinders`
+ * is now translated (batch 31) and routes through `translationsFor` with no fallback label.
  */
 import Base from '../../layouts/Base.astro';
+import { translationsFor } from '../../lib/i18n';
 import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
 import Faq from '../../components/Faq.astro';
 import ToolMeta from '../../components/ToolMeta.astro';
@@ -20,6 +22,7 @@ const description =
   'Berechne, was eine Tasse Kaffee wirklich kostet, ausgehend von Packungspreis und -gewicht, und vergleiche zwei Packungen direkt pro Tasse und pro 100 g.';
 
 const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.de[id]?.name ?? fallback;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').de ?? '/guides/best-coffee-grinders/';
 
 const faq = [
   {
@@ -120,7 +123,7 @@ const faq = [
         letzten Tassen die Ersparnis womöglich nicht.
       </p>
       <p>
-        Wenn du auch über eine Mühle nachdenkst, listet unsere <a href="/guides/best-coffee-grinders/">Anleitung zu den besten Kaffeemühlen</a>
+        Wenn du auch über eine Mühle nachdenkst, listet unsere <a href={bestGrindersHref}>Anleitung zu den besten Kaffeemühlen</a>
         datierte Preise für jede Empfehlung, von günstigen Handmühlen aufwärts.
       </p>
 

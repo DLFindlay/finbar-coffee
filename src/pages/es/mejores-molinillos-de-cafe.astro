@@ -1,0 +1,163 @@
+---
+import { isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import GrinderTable from '../../components/GrinderTable.astro';
+import RegionSwitch from '../../components/RegionSwitch.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { grinderItemList } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/best-coffee-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 31). This is the first translated page to call GrinderTable with
+ * `buy`/`scores`, and to use RegionSwitch, so it exercises the AffiliateLink/score-criteria/
+ * footnote locale paths that batch 30's `espresso-vs-pour-over-grind` translation did not.
+ * Grinder names/brands/models and raw dataset prices stay English/unchanged. `/grinders/` and
+ * `hand-grinder-vs-electric` are not yet translated and keep their "(en inglés)" fallback label;
+ * `grinder-quiz`, `cost-per-cup-calculator`, `conical-vs-flat-burrs` and `how-we-test` are already
+ * translated and routed through `translationsFor` with no fallback.
+ */
+const title = 'Los mejores molinillos de café, según cómo prepares tu café';
+const description =
+  'Listas de molinillos de café para espresso, pour-over, prensa francesa y cualquier presupuesto, generadas a partir de nuestro conjunto de datos fechado, con las decisiones que realmente importan.';
+
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const espresso = grinders.filter((g) => g.espresso_um).sort(byPrice);
+const filterOnly = grinders.filter((g) => !g.espresso_um && g.filter_um).sort(byPrice);
+const hand = grinders.filter((g) => g.category === 'hand').sort(byPrice);
+const singleDose = grinders.filter((g) => g.category === 'single-dose').sort(byPrice);
+const hopper = grinders.filter((g) => g.category === 'hopper-electric').sort(byPrice);
+const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price_usd < 200).sort(byPrice);
+const prices = grinders.map((g) => g.price_usd);
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const grinderQuizHref = translationsFor('/grinder-quiz/').es ?? '/grinder-quiz/';
+const costPerCupHref = translationsFor('/cost-per-cup-calculator/').es ?? '/cost-per-cup-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').es ?? '/guides/conical-vs-flat-burrs/';
+const howWeTestHref = translationsFor('/how-we-test/').es ?? '/how-we-test/';
+const grindChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  eyebrow="Guía de compra"
+  author="mark"
+  wide
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Los mejores molinillos de café', path: '/es/mejores-molinillos-de-cafe/' }]}
+  schema={grinders.length ? [grinderItemList(grinders, title)] : []}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta de un molinillo de muelas cónicas junto a un montón de café molido" />
+
+  <div class="summary">
+    <p>
+      No existe un único mejor molinillo. El adecuado depende de si necesitas espresso, de cuántas tazas preparas
+      al día y de si te importa dar vueltas a una manivela. Cada lista de abajo está construida a partir de nuestro
+      <a href="/grinders/">conjunto de datos de molinillos (en inglés)</a>
+      {grinders.length > 0 && (
+        <>
+          ({grinders.length} molinillos, de {money(Math.min(...prices))} a {money(Math.max(...prices))})
+        </>
+      )}, así que cuando un precio o una especificación cambia allí, también cambia aquí.
+    </p>
+  </div>
+
+  {isLive('/grinder-quiz/') && (
+    <p class="note">
+      <strong>¿Vas con prisa?</strong> El <a href={grinderQuizHref}>test de molinillo de 30 segundos</a> te
+      pregunta cómo preparas tu café, tu presupuesto y qué es lo más importante para ti, y te compara con el
+      mismo conjunto de datos que usa esta guía.
+    </p>
+  )}
+
+  <h2>Empieza por una pregunta: ¿preparas espresso?</h2>
+  <p>
+    El espresso es lo más exigente que puedes pedirle a un molinillo. Necesita partículas finas y pasos de ajuste
+    muy pequeños, porque un cambio que nunca notarías en un pour-over puede llevar un espresso de 25 a 40 segundos.
+    Muchos buenos molinillos de filtro no pueden hacerlo en absoluto. Si solo preparas pour-over, goteo, AeroPress
+    o prensa francesa, ignora por completo la capacidad de espresso y pon el dinero en la calidad de las muelas y
+    la consistencia en ajustes medios a gruesos.
+  </p>
+
+  <h3>Molinillos que pueden con el espresso</h3>
+  <RegionSwitch locale="es" />
+  <GrinderTable buy scores locale="es" list={espresso} caption="Molinillos con un rango de espresso en nuestro conjunto de datos, del más barato al más caro." />
+
+  <h3>Molinillos pensados para filtro</h3>
+  <p>
+    Estos molinillos no tienen rango de espresso en nuestros datos, normalmente porque sus pasos de ajuste son
+    demasiado gruesos para afinar un espresso. Es una contrapartida razonable si nunca preparas uno: no estás
+    pagando por una precisión que no vas a usar.
+  </p>
+  <GrinderTable buy scores locale="es" list={filterOnly} caption="Sin rango de espresso indicado; del más barato al más caro." />
+
+  <h2>¿Manual, de dosis única o con tolva?</h2>
+  <p>
+    Un molinillo manual te da un mejor juego de muelas por el mismo dinero que cualquier eléctrico al mismo
+    precio, porque no hay motor que pagar. El coste es el esfuerzo: moler 20 g para un pour-over le lleva a la
+    mayoría de la gente entre 30 y 60 segundos, y moler fino para espresso lleva más tiempo. Lee
+    <a href="/guides/hand-grinder-vs-electric/">molinillo manual frente a eléctrico (en inglés)</a> para la
+    comparación completa.
+  </p>
+
+  <h3>Molinillos manuales</h3>
+  <GrinderTable buy scores locale="es" list={hand} />
+
+  <h3>Molinillos eléctricos de dosis única</h3>
+  <p>
+    Los molinillos de dosis única están pensados para cargarse con una dosis pesada cada vez y dejar muy poco
+    café atrás. Son ideales para quienes cambian de grano a menudo o preparan tanto espresso como filtro.
+  </p>
+  <GrinderTable buy scores locale="es" list={singleDose} />
+
+  <h3>Molinillos eléctricos con tolva</h3>
+  <p>
+    Una tolva mantiene el grano listo para usar, lo cual es cómodo en un hogar que prepara varias cafeteras al
+    día. El problema habitual es la retención: parte del café molido se queda en el conducto y sale rancio en la
+    siguiente dosis, así que purga unos gramos después de cambiar el ajuste.
+  </p>
+  <GrinderTable buy scores locale="es" list={hopper} />
+
+  <StockImage
+    photo="guides/electric-grinder"
+    caption="Un molinillo eléctrico con tolva en funcionamiento: cómodo para varias cafeteras al día, pero purga unos gramos después de cambiar el ajuste."
+  />
+
+  <h2>Por menos de 200 $</h2>
+  <p>
+    Esta es la franja más concurrida y donde debería empezar la mayoría de la gente. Por debajo de ella, los
+    molinillos eléctricos tienden a recortar en la calidad de las muelas, así que un molinillo manual suele ser
+    la mejor compra en la parte más baja del mercado.
+  </p>
+  <GrinderTable buy scores locale="es" list={under200} />
+  {isLive('/cost-per-cup-calculator/') && (
+    <p>
+      ¿Estás sopesando un molinillo frente a lo que gastas en grano? La
+      <a href={costPerCupHref}>calculadora de coste por taza</a> muestra lo que te cuesta cada taza ahora mismo, y
+      qué tamaño de bolsa te conviene más.
+    </p>
+  )}
+
+  <h2>Qué miramos, y qué ignoramos</h2>
+  <ul>
+    <li><strong>Cobertura de rango.</strong> Cuáles de los rangos de espresso, filtro y grueso puede alcanzar un molinillo.</li>
+    <li><strong>Ajuste.</strong> Los diales continuos te dejan fijar cualquier punto; los molinillos escalonados saltan entre ajustes fijos. Los pasos pequeños importan más para el espresso.</li>
+    <li><strong>Tamaño y tipo de muelas.</strong> Las muelas más grandes generalmente muelen más rápido y se calientan menos. La geometría (cónica o plana) cambia el perfil de sabor, explicado en <a href={conicalFlatHref}>muelas cónicas frente a planas</a>.</li>
+    <li><strong>Precio fechado.</strong> Cada precio lleva la fecha en que lo comprobamos.</li>
+  </ul>
+  <p>
+    Ignoramos la potencia en vatios, las afirmaciones de marketing sobre «precisión» y el número de ajustes
+    impresos en el dial. Un molinillo con 40 ajustes demasiado separados entre sí es menos útil para espresso que
+    uno con 30 bien distribuidos. Nuestro proceso completo está en la página <a href={howWeTestHref}>cómo
+    probamos</a>.
+  </p>
+  <p>
+    Una vez que tengas un molinillo, encuentra tu ajuste de partida en la <a href={grindChartHref}>tabla de
+    tamaño de molienda</a>.
+  </p>
+</Article>

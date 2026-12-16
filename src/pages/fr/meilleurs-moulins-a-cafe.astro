@@ -1,0 +1,165 @@
+---
+import { isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import GrinderTable from '../../components/GrinderTable.astro';
+import RegionSwitch from '../../components/RegionSwitch.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { grinderItemList } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/best-coffee-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 31). This is the first translated page to call GrinderTable with
+ * `buy`/`scores`, and to use RegionSwitch, so it exercises the AffiliateLink/score-criteria/
+ * footnote locale paths that batch 30's `espresso-vs-pour-over-grind` translation did not.
+ * Grinder names/brands/models and raw dataset prices stay English/unchanged. `/grinders/` and
+ * `hand-grinder-vs-electric` are not yet translated and keep their "(en anglais)" fallback label;
+ * `grinder-quiz`, `cost-per-cup-calculator`, `conical-vs-flat-burrs` and `how-we-test` are already
+ * translated and routed through `translationsFor` with no fallback.
+ */
+const title = 'Les meilleurs moulins à café, selon votre méthode de préparation';
+const description =
+  'Des listes de moulins à café pour l’espresso, le filtre, la presse française et tous les budgets, générées à partir de notre jeu de données daté, avec les compromis qui comptent vraiment.';
+
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const espresso = grinders.filter((g) => g.espresso_um).sort(byPrice);
+const filterOnly = grinders.filter((g) => !g.espresso_um && g.filter_um).sort(byPrice);
+const hand = grinders.filter((g) => g.category === 'hand').sort(byPrice);
+const singleDose = grinders.filter((g) => g.category === 'single-dose').sort(byPrice);
+const hopper = grinders.filter((g) => g.category === 'hopper-electric').sort(byPrice);
+const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price_usd < 200).sort(byPrice);
+const prices = grinders.map((g) => g.price_usd);
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const grinderQuizHref = translationsFor('/grinder-quiz/').fr ?? '/grinder-quiz/';
+const costPerCupHref = translationsFor('/cost-per-cup-calculator/').fr ?? '/cost-per-cup-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').fr ?? '/guides/conical-vs-flat-burrs/';
+const howWeTestHref = translationsFor('/how-we-test/').fr ?? '/how-we-test/';
+const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  eyebrow="Guide d'achat"
+  author="mark"
+  wide
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Les meilleurs moulins à café', path: '/fr/meilleurs-moulins-a-cafe/' }]}
+  schema={grinders.length ? [grinderItemList(grinders, title)] : []}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite d'un moulin à meules coniques à côté d'un tas de café moulu" />
+
+  <div class="summary">
+    <p>
+      Il n'existe pas un seul meilleur moulin. Le bon dépend de si vous avez besoin d'espresso, du nombre de
+      tasses que vous préparez par jour et si tourner une manivelle vous dérange. Chaque liste ci-dessous est
+      construite à partir de notre <a href="/grinders/">jeu de données de moulins (en anglais)</a>
+      {grinders.length > 0 && (
+        <>
+          ({grinders.length} moulins, de {money(Math.min(...prices))} à {money(Math.max(...prices))})
+        </>
+      )}, donc quand un prix ou une spécification change là-bas, il change ici aussi.
+    </p>
+  </div>
+
+  {isLive('/grinder-quiz/') && (
+    <p class="note">
+      <strong>Peu de temps ?</strong> Le <a href={grinderQuizHref}>quiz moulin de 30 secondes</a> vous demande
+      comment vous préparez votre café, votre budget et ce qui compte le plus pour vous, et vous compare au même
+      jeu de données que ce guide utilise.
+    </p>
+  )}
+
+  <h2>Commencez par une question : préparez-vous de l'espresso ?</h2>
+  <p>
+    L'espresso est ce qu'on peut demander de plus exigeant à un moulin. Il nécessite des particules fines et des
+    pas de réglage très petits, car un changement que vous ne remarqueriez jamais en filtre peut faire passer un
+    shot de 25 à 40 secondes. Beaucoup de bons moulins à filtre ne peuvent tout simplement pas le faire. Si vous ne
+    préparez que du filtre, du café goutte à goutte, de l'AeroPress ou de la presse française, ignorez entièrement
+    la capacité espresso et mettez l'argent dans la qualité des meules et la régularité aux réglages moyens à
+    grossiers.
+  </p>
+
+  <h3>Moulins capables de faire de l'espresso</h3>
+  <RegionSwitch locale="fr" />
+  <GrinderTable buy scores locale="fr" list={espresso} caption="Moulins avec une plage espresso dans notre jeu de données, du moins cher au plus cher." />
+
+  <h3>Moulins dédiés au filtre</h3>
+  <p>
+    Ces moulins n'ont pas de plage espresso dans nos données, généralement parce que leurs pas de réglage sont
+    trop grossiers pour régler un shot. C'est un compromis raisonnable si vous n'en tirez jamais : vous ne payez
+    pas pour une précision que vous n'utiliserez pas.
+  </p>
+  <GrinderTable buy scores locale="fr" list={filterOnly} caption="Aucune plage espresso indiquée ; du moins cher au plus cher." />
+
+  <h2>Manuel, à dose unique ou à trémie ?</h2>
+  <p>
+    Un moulin manuel vous offre un meilleur jeu de meules pour le prix que n'importe quel électrique au même
+    tarif, car il n'y a pas de moteur à payer. Le coût, c'est l'effort : moudre 20 g pour un filtre prend à la
+    plupart des gens 30 à 60 secondes, et moudre fin pour l'espresso prend plus de temps. Lisez
+    <a href="/guides/hand-grinder-vs-electric/">moulin manuel contre électrique (en anglais)</a> pour la
+    comparaison complète.
+  </p>
+
+  <h3>Moulins manuels</h3>
+  <GrinderTable buy scores locale="fr" list={hand} />
+
+  <h3>Moulins électriques à dose unique</h3>
+  <p>
+    Les moulins à dose unique sont conçus pour être chargés avec une dose pesée à la fois et laisser très peu de
+    café derrière eux. Ils conviennent à ceux qui changent souvent de grain ou préparent à la fois de l'espresso
+    et du filtre.
+  </p>
+  <GrinderTable buy scores locale="fr" list={singleDose} />
+
+  <h3>Moulins électriques à trémie</h3>
+  <p>
+    Une trémie garde le grain prêt à l'emploi, ce qui est pratique pour un foyer préparant plusieurs cafetières
+    par jour. Le problème habituel, c'est la rétention : un peu de café moulu reste dans la goulotte et ressort
+    rassis dans la dose suivante, donc purgez quelques grammes après avoir changé le réglage.
+  </p>
+  <GrinderTable buy scores locale="fr" list={hopper} />
+
+  <StockImage
+    photo="guides/electric-grinder"
+    caption="Un moulin électrique à trémie en action : pratique pour plusieurs cafetières par jour, mais purgez quelques grammes après avoir changé le réglage."
+  />
+
+  <h2>Moins de 200 $</h2>
+  <p>
+    C'est la tranche la plus encombrée et celle par laquelle la plupart des gens devraient commencer. En dessous,
+    les moulins électriques ont tendance à rogner sur la qualité des meules, donc un moulin manuel est
+    généralement le meilleur achat tout en bas du marché.
+  </p>
+  <GrinderTable buy scores locale="fr" list={under200} />
+  {isLive('/cost-per-cup-calculator/') && (
+    <p>
+      Vous pesez un moulin face à ce que vous dépensez en grains ? Le
+      <a href={costPerCupHref}>calculateur de coût par tasse</a> montre ce que chaque tasse vous coûte
+      actuellement, et quelle taille de sachet est le meilleur rapport qualité-prix.
+    </p>
+  )}
+
+  <h2>Ce que nous regardons, et ce que nous ignorons</h2>
+  <ul>
+    <li><strong>Couverture de plage.</strong> Lesquelles des plages espresso, filtre et grossière un moulin peut atteindre.</li>
+    <li><strong>Réglage.</strong> Les molettes continues permettent de fixer n'importe quel point ; les moulins à crans passent entre des réglages fixes. Les petits pas comptent le plus pour l'espresso.</li>
+    <li><strong>Taille et type de meules.</strong> Les meules plus grandes moulent généralement plus vite et chauffent moins. La géométrie (conique ou plate) change le profil aromatique, expliqué dans <a href={conicalFlatHref}>meules coniques contre plates</a>.</li>
+    <li><strong>Prix daté.</strong> Chaque prix porte la date à laquelle nous l'avons vérifié.</li>
+  </ul>
+  <p>
+    Nous ignorons la puissance en watts, les affirmations marketing sur la « précision » et le nombre de
+    réglages imprimés sur la molette. Un moulin avec 40 réglages trop espacés est moins utile pour l'espresso
+    qu'un moulin avec 30 réglages bien répartis. Notre méthode complète est sur la page
+    <a href={howWeTestHref}>comment nous testons</a>.
+  </p>
+  <p>
+    Une fois que vous avez un moulin, trouvez votre réglage de départ dans le <a href={grindChartHref}>tableau
+    de taille de mouture</a>.
+  </p>
+</Article>

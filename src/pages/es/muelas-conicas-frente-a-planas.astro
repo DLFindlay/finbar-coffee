@@ -5,11 +5,13 @@
  * (median price/size stats, then named cheapest examples per burr type) rather than the shared
  * GrinderTable component, which has no locale support yet -- so this page's hand-written table
  * headers translate normally while brand/model/category fields stay in English, matching the
- * established precedent (see es/buscador-de-muelas.astro, which does the same). best-coffee-grinders
- * and /grinders/ are both still untranslated (the latter gated behind Phase 2), so they keep the
- * "(en inglés)" fallback label.
+ * established precedent (see es/buscador-de-muelas.astro, which does the same). `best-coffee-
+ * grinders` is now translated (batch 31) and routes through `translationsFor` with no fallback
+ * label; `/grinders/` is still untranslated (gated behind Phase 2), so it keeps the "(en inglés)"
+ * fallback label.
  */
 import { grinderHref } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import Article from '../../layouts/Article.astro';
 import Faq from '../../components/Faq.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -26,6 +28,7 @@ const flat = grinders.filter((g) => g.burr_type === 'flat');
 const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
 const cheapestConical = [...conical].sort(byPrice).slice(0, 3);
 const cheapestFlat = [...flat].sort(byPrice).slice(0, 3);
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').es ?? '/guides/best-coffee-grinders/';
 
 const faq = [
   {
@@ -168,8 +171,8 @@ const f = stat(flat);
 
   <p>
     Filtra la <a href="/grinders/">comparación de molinillos (en inglés)</a> por tipo de muela para ver todas las
-    opciones que seguimos, o lee <a href="/guides/best-coffee-grinders/">los mejores molinillos de café por método
-    de preparación (en inglés)</a>.
+    opciones que seguimos, o lee <a href={bestGrindersHref}>los mejores molinillos de café por método
+    de preparación</a>.
   </p>
 
   <Faq items={faq} />

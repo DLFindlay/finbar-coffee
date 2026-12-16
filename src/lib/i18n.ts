@@ -200,6 +200,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/espresso-vs-filterkaffee-mahlgrad/',
     fr: '/fr/espresso-contre-filtre-mouture/',
   },
+  '/guides/best-coffee-grinders/': {
+    es: '/es/mejores-molinillos-de-cafe/',
+    de: '/de/beste-kaffeemuehlen/',
+    fr: '/fr/meilleurs-moulins-a-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

@@ -3,9 +3,11 @@
  * French translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
  * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
  * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
- * rather than shown half-translated. Everything shown is fully translated.
+ * rather than shown half-translated. Everything shown is fully translated. `best-coffee-grinders`
+ * is now translated (batch 31) and routes through `translationsFor` with no fallback label.
  */
 import Base from '../../layouts/Base.astro';
+import { translationsFor } from '../../lib/i18n';
 import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
 import Faq from '../../components/Faq.astro';
 import ToolMeta from '../../components/ToolMeta.astro';
@@ -20,6 +22,7 @@ const description =
   "Calculez ce que coûte vraiment chaque tasse de café à partir du prix et du poids du paquet, et comparez deux paquets côte à côte par tasse et pour 100 g.";
 
 const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.fr[id]?.name ?? fallback;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').fr ?? '/guides/best-coffee-grinders/';
 
 const faq = [
   {
@@ -120,7 +123,7 @@ const faq = [
         mois à terminer, les dernières tasses ne valent peut-être pas l'économie.
       </p>
       <p>
-        Si vous envisagez aussi d'acheter un moulin, notre <a href="/guides/best-coffee-grinders/">guide des meilleurs moulins à café</a>
+        Si vous envisagez aussi d'acheter un moulin, notre <a href={bestGrindersHref}>guide des meilleurs moulins à café</a>
         liste des prix datés pour chaque sélection, des moulins manuels économiques aux modèles haut de gamme.
       </p>
 

@@ -3,9 +3,11 @@
  * Spanish translation of /cost-per-cup-calculator/ (docs/STRATEGY.md → "Full-site translation").
  * Same deliberate scope as the ratio-calculator translation: SaveSetup, EmailCapture, SupportLink
  * and RelatedLinks are English-only widgets not yet internationalized, so they're left out here
- * rather than shown half-translated. Everything shown is fully translated.
+ * rather than shown half-translated. Everything shown is fully translated. `best-coffee-grinders`
+ * is now translated (batch 31) and routes through `translationsFor` with no fallback label.
  */
 import Base from '../../layouts/Base.astro';
+import { translationsFor } from '../../lib/i18n';
 import CostPerCupCalculator from '../../components/CostPerCupCalculator.svelte';
 import Faq from '../../components/Faq.astro';
 import ToolMeta from '../../components/ToolMeta.astro';
@@ -20,6 +22,7 @@ const description =
   'Calcula cuánto cuesta realmente cada taza de café a partir del precio y el peso de la bolsa, y compara dos bolsas a la vez por taza y por 100 g.';
 
 const methodName = (id: string, fallback: string) => BREW_METHOD_I18N.es[id]?.name ?? fallback;
+const bestGrindersHref = translationsFor('/guides/best-coffee-grinders/').es ?? '/guides/best-coffee-grinders/';
 
 const faq = [
   {
@@ -120,7 +123,7 @@ const faq = [
         bolsa grande, puede que las últimas tazas no compensen el ahorro.
       </p>
       <p>
-        Si también estás valorando comprar un molinillo, nuestra <a href="/guides/best-coffee-grinders/">guía de los mejores molinillos de café</a>
+        Si también estás valorando comprar un molinillo, nuestra <a href={bestGrindersHref}>guía de los mejores molinillos de café</a>
         incluye precios fechados para cada recomendación, desde molinillos manuales económicos en adelante.
       </p>
 

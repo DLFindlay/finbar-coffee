@@ -1,0 +1,164 @@
+---
+import { isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import GrinderTable from '../../components/GrinderTable.astro';
+import RegionSwitch from '../../components/RegionSwitch.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import StockImage from '../../components/StockImage.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-grinders-hero.jpg';
+import { grinders, datasetModified } from '../../lib/grinders';
+import { grinderItemList } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/best-coffee-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 31). This is the first translated page to call GrinderTable with
+ * `buy`/`scores`, and to use RegionSwitch, so it exercises the AffiliateLink/score-criteria/
+ * footnote locale paths that batch 30's `espresso-vs-pour-over-grind` translation did not.
+ * Grinder names/brands/models and raw dataset prices stay English/unchanged. `/grinders/` and
+ * `hand-grinder-vs-electric` are not yet translated and keep their "(auf Englisch)" fallback
+ * label; `grinder-quiz`, `cost-per-cup-calculator`, `conical-vs-flat-burrs` and `how-we-test` are
+ * already translated and routed through `translationsFor` with no fallback.
+ */
+const title = 'Die besten Kaffeemühlen, sortiert nach Zubereitungsart';
+const description =
+  'Shortlists von Kaffeemühlen für Espresso, Pour-over, French Press und jedes Budget, erstellt aus unserem datierten Mühlen-Datensatz, mit den Kompromissen, die wirklich zählen.';
+
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const espresso = grinders.filter((g) => g.espresso_um).sort(byPrice);
+const filterOnly = grinders.filter((g) => !g.espresso_um && g.filter_um).sort(byPrice);
+const hand = grinders.filter((g) => g.category === 'hand').sort(byPrice);
+const singleDose = grinders.filter((g) => g.category === 'single-dose').sort(byPrice);
+const hopper = grinders.filter((g) => g.category === 'hopper-electric').sort(byPrice);
+const under200 = grinders.filter((g) => g.price_currency === 'USD' && g.price_usd < 200).sort(byPrice);
+const prices = grinders.map((g) => g.price_usd);
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const grinderQuizHref = translationsFor('/grinder-quiz/').de ?? '/grinder-quiz/';
+const costPerCupHref = translationsFor('/cost-per-cup-calculator/').de ?? '/cost-per-cup-calculator/';
+const conicalFlatHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
+const howWeTestHref = translationsFor('/how-we-test/').de ?? '/how-we-test/';
+const grindChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+---
+<Article
+  title={title}
+  description={description}
+  published="2026-12-07"
+  updated={datasetModified && datasetModified > '2026-12-07' ? datasetModified : undefined}
+  eyebrow="Kaufratgeber"
+  author="mark"
+  wide
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Die besten Kaffeemühlen', path: '/de/beste-kaffeemuehlen/' }]}
+  schema={grinders.length ? [grinderItemList(grinders, title)] : []}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration einer Kegelmahlwerk-Mühle neben einem Haufen Kaffeemehl" />
+
+  <div class="summary">
+    <p>
+      Es gibt nicht die eine beste Mühle. Welche richtig ist, hängt davon ab, ob du Espresso brauchst, wie viele
+      Tassen du am Tag zubereitest und ob dir das Kurbeln etwas ausmacht. Jede Liste unten basiert auf unserem
+      <a href="/grinders/">Mühlen-Datensatz (auf Englisch)</a>
+      {grinders.length > 0 && (
+        <>
+          ({grinders.length} Mühlen, {money(Math.min(...prices))} bis {money(Math.max(...prices))})
+        </>
+      )}, sodass sich ein Preis oder eine Spezifikation hier mit ändert, sobald sie sich dort ändert.
+    </p>
+  </div>
+
+  {isLive('/grinder-quiz/') && (
+    <p class="note">
+      <strong>Wenig Zeit?</strong> Das <a href={grinderQuizHref}>30-Sekunden-Mühlen-Quiz</a> fragt, wie du
+      zubereitest, dein Budget und was dir am wichtigsten ist, und gleicht das mit demselben Datensatz ab, den
+      dieser Ratgeber nutzt.
+    </p>
+  )}
+
+  <h2>Fang mit einer Frage an: Machst du Espresso?</h2>
+  <p>
+    Espresso ist das Anspruchsvollste, was man von einer Mühle verlangen kann. Er braucht feine Partikel und sehr
+    kleine Einstellschritte, weil eine Änderung, die du beim Pour-over nie bemerken würdest, einen Shot von 25 auf
+    40 Sekunden bringen kann. Viele gute Filtermühlen können das überhaupt nicht. Wenn du nur Pour-over, Filter,
+    AeroPress oder French Press zubereitest, ignoriere die Espressofähigkeit komplett und stecke das Geld in
+    Mahlwerkqualität und Konsistenz bei mittleren bis groben Einstellungen.
+  </p>
+
+  <h3>Mühlen, die Espresso können</h3>
+  <RegionSwitch locale="de" />
+  <GrinderTable buy scores locale="de" list={espresso} caption="Mühlen mit Espresso-Bereich in unserem Datensatz, günstigste zuerst." />
+
+  <h3>Reine Filtermühlen</h3>
+  <p>
+    Diese Mühlen haben keinen Espresso-Bereich in unseren Daten, meist weil ihre Einstellschritte zu grob sind, um
+    einen Shot einzustellen. Das ist ein fairer Kompromiss, wenn du nie einen Espresso ziehst: Du zahlst nicht für
+    Präzision, die du nicht nutzt.
+  </p>
+  <GrinderTable buy scores locale="de" list={filterOnly} caption="Kein Espresso-Bereich angegeben; günstigste zuerst." />
+
+  <h2>Handmühle, Einzeldosierer oder mit Bohnenbehälter?</h2>
+  <p>
+    Eine Handmühle bietet dir für das Geld ein besseres Mahlwerk als jede Elektrische zum gleichen Preis, weil kein
+    Motor bezahlt werden muss. Der Preis dafür ist Aufwand: 20 g für einen Pour-over zu mahlen dauert bei den
+    meisten 30 bis 60 Sekunden, und feines Mahlen für Espresso dauert länger. Lies
+    <a href="/guides/hand-grinder-vs-electric/">Handmühle vs. elektrische Mühle (auf Englisch)</a> für den
+    vollständigen Vergleich.
+  </p>
+
+  <h3>Handmühlen</h3>
+  <GrinderTable buy scores locale="de" list={hand} />
+
+  <h3>Elektrische Einzeldosierer</h3>
+  <p>
+    Einzeldosierer sind dafür gemacht, jeweils mit einer abgewogenen Dosis beladen zu werden, und hinterlassen
+    sehr wenig Kaffee. Sie passen zu Leuten, die oft die Bohnensorte wechseln oder sowohl Espresso als auch
+    Filterkaffee zubereiten.
+  </p>
+  <GrinderTable buy scores locale="de" list={singleDose} />
+
+  <h3>Elektrische Mühlen mit Bohnenbehälter</h3>
+  <p>
+    Ein Bohnenbehälter hält Bohnen griffbereit, was praktisch ist, wenn ein Haushalt mehrere Kannen am Tag
+    zubereitet. Das übliche Problem ist Rückstand: Etwas gemahlener Kaffee bleibt im Auslauf und kommt in der
+    nächsten Dosis abgestanden heraus, also nach dem Ändern der Einstellung ein paar Gramm durchlaufen lassen.
+  </p>
+  <GrinderTable buy scores locale="de" list={hopper} />
+
+  <StockImage
+    photo="guides/electric-grinder"
+    caption="Eine elektrische Mühle mit Bohnenbehälter bei der Arbeit: praktisch für mehrere Kannen am Tag, aber nach dem Ändern der Einstellung ein paar Gramm durchlaufen lassen."
+  />
+
+  <h2>Unter 200 $</h2>
+  <p>
+    Das ist das meistbesetzte Preissegment, und hier sollten die meisten Leute anfangen. Darunter sparen
+    elektrische Mühlen tendenziell bei der Mahlwerkqualität, sodass eine Handmühle am untersten Ende des Marktes
+    meist der bessere Kauf ist.
+  </p>
+  <GrinderTable buy scores locale="de" list={under200} />
+  {isLive('/cost-per-cup-calculator/') && (
+    <p>
+      Wägst du eine Mühle gegen das ab, was du für Bohnen ausgibst? Der
+      <a href={costPerCupHref}>Kaffeekosten-pro-Tasse-Rechner</a> zeigt, was dich jede Tasse jetzt kostet, und
+      welche Packungsgröße das bessere Preis-Leistungs-Verhältnis bietet.
+    </p>
+  )}
+
+  <h2>Worauf wir achten, und was wir ignorieren</h2>
+  <ul>
+    <li><strong>Bereichsabdeckung.</strong> Welche der Bereiche Espresso, Filter und grob eine Mühle erreichen kann.</li>
+    <li><strong>Einstellung.</strong> Stufenlose Einstellringe lassen jeden Punkt zu; gestufte Mühlen rasten zwischen festen Einstellungen ein. Kleine Schritte zählen am meisten für Espresso.</li>
+    <li><strong>Mahlwerkgröße und -typ.</strong> Größere Mahlwerke mahlen generell schneller und bleiben kühler. Die Geometrie (kegelförmig oder flach) ändert das Geschmacksprofil, erklärt in <a href={conicalFlatHref}>Kegel- vs. Flachmahlwerke</a>.</li>
+    <li><strong>Datierter Preis.</strong> Jeder Preis trägt das Datum, an dem wir ihn geprüft haben.</li>
+  </ul>
+  <p>
+    Wir ignorieren die Wattzahl, Marketing-Behauptungen über „Präzision" und die Anzahl der auf dem Einstellring
+    aufgedruckten Stufen. Eine Mühle mit 40 Stufen, die zu weit auseinanderliegen, ist für Espresso weniger
+    nützlich als eine mit 30 gut verteilten. Unser vollständiger Prozess steht auf der Seite
+    <a href={howWeTestHref}>So testen wir</a>.
+  </p>
+  <p>
+    Sobald du eine Mühle hast, findest du deine Starteinstellung in der <a href={grindChartHref}>Mahlgrad-
+    Tabelle</a>.
+  </p>
+</Article>
