@@ -5599,3 +5599,85 @@ behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 28: water-hardness-by-state translated; new WaterHardnessMap locale-support feature added; all 6 stale cross-links backfilled (commit 386555e)
+
+**New reusable feature, not just a translation: `WaterHardnessMap.astro` now supports
+`locale?: Locale`.** Rather than continue deferring `water-hardness-by-state` (as batch 27 left
+it, pending this work), added full locale support to the component itself, following the exact
+pattern `DiagramFigure.astro`/`DIAGRAM_FIGURE_STRINGS` already established: a new
+`WaterHardnessMapStrings` interface and `WATER_HARDNESS_MAP_STRINGS: Record<Locale,
+WaterHardnessMapStrings>` dictionary in `src/lib/i18n-strings.ts` (requiring a new `import type {
+HardnessClass } from './water-hardness';` there), covering `mapTitle` (the SVG `<title>`),
+`tooltip` (a function building each state dot's `<title>` text), `bandLabel` (the same closed
+4-item `HardnessClass` vocabulary translated in batch 27, reused here for the map's legend and
+tooltips), and `caption` (the figure's explanatory paragraph below the SVG). The component takes
+an optional `locale?: Locale` prop; unset, it renders exactly as before (verified via `astro
+check` immediately after the edit — 286 files, 0 errors, confirming the optional prop breaks
+nothing for any existing unlocalized usage). State names (`s.state`) stay raw/English throughout,
+consistent with the no-precedent-for-translating-US-state-names decision below.
+
+This was a deliberate scope choice: `WaterHardnessMap.astro` is 57 lines with no cross-file
+dependencies beyond the `HardnessClass` type, versus `GrinderTable.astro` (160 lines, touches
+`grinder-scores.ts`'s `SCORE_CRITERIA.label`, `CupScore` aria-labels, `AffiliateLink`/"Where to
+buy" text, `en-US` currency formatting) which remains deliberately deferred — the pages that
+depend on it (`best-coffee-grinders`, `espresso-vs-pour-over-grind`) are still blocked.
+
+**Self-caught style slip during this edit:** an initial pass hardcoded a Spanish-only fallback
+caption string directly into the component (ignoring `de`/`fr`) and it contained an em-dash,
+violating house style. Caught before running any check and fixed by properly adding the `caption`
+field to `WaterHardnessMapStrings`/`WATER_HARDNESS_MAP_STRINGS` (one correct, em-dash-free string
+per locale) instead of a component-level hardcode.
+
+**Translation of `/guides/water-hardness-by-state/` into es/de/fr.** Registered
+`/es/dureza-del-agua-por-estado-de-ee-uu/`, `/de/wasserhaerte-nach-us-bundesstaat/`,
+`/fr/durete-de-leau-par-etat-americain/` in `i18n.ts`'s `TRANSLATIONS` map. Each translated page
+passes `locale` into both `DiagramFigure` and `WaterHardnessMap` (the first site page to do so for
+`WaterHardnessMap`), reuses the batch-27 `bandLabel` pattern for the `HARDNESS_BANDS` table and the
+full 50-state table's classification column, and keeps `grind-size-chart`/`coffee-ratio-calculator`
+(already translated) routed through `translationsFor` with no fallback label, alongside the newly
+translated `descale-by-water-hardness`/`descale-schedule-generator` cross-links. `best-water-for-
+coffee` (still untranslated) keeps its "(en inglés)"/"(auf Englisch)"/"(en anglais)" fallback
+label. State names stay English throughout (an unprecedented 50-item proper-noun translation task,
+consistent with other raw per-item dataset text, like `step_note`/`best_for`, staying untranslated
+elsewhere in this rollout).
+
+**Cross-link backfill — found 6 stale-reference files, not the 3 the earlier sweep reported.**
+Translating `descale-by-water-hardness` in batch 27 added new cross-links to `water-hardness-by-
+state` inside its own 3 new pages (on top of the 3 already-shipped `descale-schedule-generator`
+pages that already linked it), so a fresh targeted grep at the start of this batch found 8 total
+occurrences across 6 files, not the stale "3" the line-join-tolerant sweep had reported. All 6 are
+now backfilled with a `waterHardnessByStateHref` const (via `translationsFor('/guides/water-
+hardness-by-state/').<locale> ?? '/guides/water-hardness-by-state/'`) and the fallback label
+dropped from every occurrence: `es/con-que-frecuencia-descalcificar-segun-la-dureza-del-agua.astro`
+(3 links), `de/wie-oft-entkalken-je-nach-wasserhaerte.astro` (3 links), `fr/a-quelle-frequence-
+detartrer-selon-la-durete-de-leau.astro` (3 links), `es/generador-de-calendario-de-
+descalcificacion.astro` (1 link), `de/entkalkungskalender-generator.astro` (1 link), `fr/
+generateur-calendrier-detartrage.astro` (1 link). Each file's top-of-file doc comment was updated
+in the same edit to reflect `water-hardness-by-state` now being translated. **Lesson for future
+batches:** when scoping a translation target's stale-reference count from the standing sweep,
+re-grep fresh rather than trusting the sweep's count if any page linking to it has been translated
+since the sweep was last run — translating a linking page can itself add new references.
+
+Full check suite green: `npx astro check` → 289 files, 0 errors (up from 286); `npm run build` →
+502 pages (up from 499); `npm run check-links` → 32603 internal links across 503 pages all resolve;
+`npm run check-copy` → 499 pages pass; `npm run check-mobile` → 501 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch (`WaterHardnessMap.astro`, `i18n-strings.ts`, `i18n.ts`, all 3 new
+translations, all 6 backfilled files) → clean (remaining `—` hits are only pre-existing comment-
+block lines, none in new prose). `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`bf863ed`)
+before commit (`386555e`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`bf863ed..386555e`).
+
+**Running total:** 28 of 97 remaining hand-authored English pages translated (adds `water-hardness-
+by-state`). Remaining "(en inglés)"-style candidates from the standing sweep, for a future batch:
+`espresso-vs-pour-over-grind` (3 refs, pulls brew-method data and a `GrinderTable` instance — still
+blocked on `GrinderTable.astro` locale support or a rework to avoid it), `best-coffee-grinders` (3
+refs, same `GrinderTable`/`RegionSwitch` blocker), `coffee-tasting-terms` (2 refs, blocked on
+`CuppingDiagram.astro` locale support). `/grinders/` remains the large remaining target, still
+gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
