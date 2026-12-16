@@ -1,0 +1,204 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-often-to-clean-a-coffee-grinder-hero.jpg';
+
+/**
+ * German translation of /guides/how-often-to-clean-a-coffee-grinder/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 55). `live: STAGE.howOftenToCleanAGrinder` = 2026-12-13, already
+ * live. Inline SVG cadence bar chart translated in place. `burr-replacement-timing` and
+ * `static-in-grounds` are now confirmed translated, so both are routed through `translationsFor`;
+ * `grinder-retention-explained` is still genuinely future-`STAGE`'d, so it keeps the source's own
+ * `isLive()` gate.
+ */
+const title = 'Wie oft eine Kaffeemühle reinigen (und wie geht das)';
+const description =
+  'Breville und Seattle Coffee Gear empfehlen beide eine monatliche Reinigung für eine Heim-Kegel-/Scheibenmühle, bei starker Nutzung öfter. Die Bürsten-und-Grindz-Methode, was man weglassen sollte, und warum keine der beiden Quellen Reis empfiehlt.';
+const CHECKED = '2026-12-13';
+const burrReplacementHref = translationsFor('/guides/burr-replacement-timing/').de;
+const retentionLive = isLive('/guides/grinder-retention-explained/');
+const staticHref = translationsFor('/guides/static-in-grounds/').de;
+
+const S = {
+  breville: {
+    label: 'Breville, „How to Clean a Coffee Grinder“',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-clean-a-coffee-grinder',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, „Ask The Experts: How Should I Clean My Grinder?“',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/ask-the-experts-how-should-i-clean-my-grinder',
+  },
+};
+
+const CADENCE = [
+  { task: 'Trichter abwischen', freq: 'Alle paar Tage', note: 'ölige Bohnenrückstände können ranzig werden, wenn man sie lässt', w: 20 },
+  { task: 'Schacht/Kammer ausbürsten', freq: 'Wöchentlich bei starker/Café-Nutzung', note: 'Seattle Coffee Gear', w: 45 },
+  { task: 'Vollständige Mahlwerksreinigung (Bürste oder Grindz)', freq: 'Monatlich, Heimnutzung', note: 'Breville und Seattle Coffee Gear stimmen überein', w: 70 },
+  { task: 'Tiefenreinigung (verstopftes/öliges Mahlwerk)', freq: 'Nach Bedarf', note: 'Breville', w: 95 },
+];
+const MAXW = 100;
+const W = 640;
+const left = 280;
+const rowH = 46;
+const barMax = W - left - 90;
+const Hd = CADENCE.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'Wie oft sollte ich meine Kaffeemühle reinigen?',
+    a: `Breville und Seattle Coffee Gear kommen beide auf ungefähr dieselbe Antwort für eine Heim-Kegel-/Scheibenmühle: etwa einmal im Monat, öfter bei viel dunklem Röstkaffee oder starker Nutzung (${S.breville.label}; ${S.scg.label}). Seattle Coffee Gear ergänzt, dass Mühlen im Café-Volumen wöchentlich statt monatlich Aufmerksamkeit brauchen.`,
+  },
+  {
+    q: 'Kann ich Reis durch meine Mühle laufen lassen, um sie zu reinigen?',
+    a: `Die beiden Quellen widersprechen sich hier vorsichtig. Breville sagt, Reis könne bei Schlagmühlen funktionieren, warnt aber ausdrücklich davor bei Kegel-/Scheibenmühlen, da er das Mahlwerk beschädigen und die Garantie erlöschen lassen kann (${S.breville.label}). Seattle Coffee Gear merkt an, dass manche Leute rohen Reis oder Weizen bei Kegel-/Scheibenmühlen verwenden, der Autor habe es aber nicht getestet und könne nicht garantieren, ob es sicher oder wirksam ist (${S.scg.label}). Angesichts dieser Uneinigkeit gilt Reis besser nur als Trick für Schlagmühlen, nicht für Kegel-/Scheibenmühlen.`,
+  },
+  {
+    q: 'Was ist Grindz und brauche ich es?',
+    a: `Grindz ist eine harte, stärkehaltige Reinigungstablette, die wie Kaffee gemahlen wird und dabei Öle und festsitzende Partikel aus der Mahlwerkskammer löst. Seattle Coffee Gear empfiehlt es speziell für Mühlen, bei denen sich das Mahlwerk nicht leicht von Hand entfernen lässt (${S.scg.label}); lässt sich das Mahlwerk deiner Mühle leicht herausnehmen, beschreiben beide Quellen das direkte Ausbürsten als die einfachere Option.`,
+  },
+  {
+    q: 'Müssen Schlagmühlen häufiger gereinigt werden als Kegel-/Scheibenmühlen?',
+    a: `Ja, laut Breville: Es wird wöchentliche Reinigung für Schlagmühlen gegenüber monatlicher für Kegel-/Scheibenmühlen empfohlen (${S.breville.label}). Schlagmühlen vertragen auch den Reistrick, den Breville bei einer Kegel-/Scheibenmühle vermeiden möchte.`,
+  },
+  {
+    q: 'Hängt die Reinigungshäufigkeit von der Mühle selbst ab, nicht nur davon, wie viel ich mahle?',
+    a: 'Beide Quellen koppeln die Häufigkeit hauptsächlich daran, wie viel und wie oft gemahlen wird, statt an einen festen Zeitplan für jede Mühle. Eine Mühle, die mehr Mahlgut in Ecken und Winkeln zurückhält, oder eine, die täglich mit öligen dunkel gerösteten Bohnen gefüttert wird, braucht häufigere Aufmerksamkeit als eine Mühle mit geringer Retention, die gelegentlich mit helleren Röstungen verwendet wird.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.howOftenToCleanAGrinder} eyebrow="Wartung" author="kevin" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wie oft eine Kaffeemühle reinigen', path: '/de/wie-oft-eine-kaffeemuehle-reinigen/' }]}>
+  <ArticleHero src={heroImage} alt="Ausbürsten der Mahlwerkskammer einer Kaffeemühle" />
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> etwa einmal im Monat für eine Heim-Kegel-/Scheibenmühle,
+      sowohl nach Brevilles eigenem Reinigungsleitfaden als auch nach Seattle Coffee Gear, öfter
+      bei starker Nutzung oder überwiegend dunklen Röstungen. Bürste ab, was du direkt erreichst;
+      verwende ein Produkt wie Grindz, wenn sich das Mahlwerk nicht leicht entfernen lässt. Den
+      Reistrick bei einer Kegel-/Scheibenmühle vermeiden: Breville warnt ausdrücklich davor, und
+      selbst die Quelle, die ihn erwähnt, hat nicht überprüft, ob er sicher ist.
+    </p>
+  </div>
+
+  <h2>Eine Reinigungsfrequenz, kein einziger fester Zeitplan</h2>
+  <p>
+    Keine der beiden Quellen nennt eine einzige Zahl, die für jede Mühle gilt. Beide koppeln die
+    Häufigkeit daran, wie viel tatsächlich gemahlen wird: {S.breville.label.split(',')[0]}
+    empfiehlt monatlich für Kegel-/Scheibenmühlen und wöchentlich für Schlagmühlen, mit
+    häufigerer Reinigung bei viel dunkel geröstetem Mahlgut (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ). {S.scg.label.split(',')[0]} kommt für Heimmühlen auf dieselbe monatliche Zahl, weist aber
+    separat auf wöchentlich für Maschinen im Café-Volumen hin (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ).
+  </p>
+
+  <DiagramFigure title="Reinigungshäufigkeit der Kaffeemühle nach Aufgabe" filename="grinder-cleaning-cadence">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reinigungshäufigkeit für eine Heim-Kaffeemühle, vom Abwischen des Trichters alle paar Tage bis zur Tiefenreinigung nur nach Bedarf">
+      {CADENCE.map((c, i) => {
+        const y = 10 + i * rowH;
+        const barW = (c.w / MAXW) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="14" fill="#2B1B14" font-weight="600">{c.task}</text>
+            <rect x={left} y={y + 6} width={barMax} height="22" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="22" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 22} font-size="13" fill="#2B1B14">{c.freq}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Nur veranschaulichende Frequenz, nicht maßstäblich mit einer einzigen Zahl; die Balkenlänge
+    spiegelt wider, wie häufig jede Aufgabe in beiden Quellen vorkommt, kein präzises Intervall.
+    Quelle: {S.breville.label}; {S.scg.label}.
+  </p>
+
+  <h2>Worin sich die Quellen einig sind</h2>
+  <ul>
+    <li>
+      <strong>Trichter vor der Reinigung leeren.</strong> Die Mühle leer laufen lassen, um
+      übrige ganze Bohnen zu entfernen, dann den Stecker ziehen, bevor irgendetwas
+      auseinandergenommen wird ({S.breville.label.split(',')[0]}).
+    </li>
+    <li>
+      <strong>Ausbürsten, was erreichbar ist.</strong> Eine weiche Bürste oder eine alte
+      Zahnbürste entfernt loses Mahlgut und Staub aus Schacht und Kammer; beide Quellen
+      beschreiben dies als ersten und einfachsten Schritt.
+    </li>
+    <li>
+      <strong>Öligen Rückstand abwischen, dann vollständig trocknen.</strong> Ein feuchtes Tuch
+      entfernt den öligen Film, der sich auf Mahlwerk und Trichter bildet; beide Quellen betonen,
+      alles vollständig trocknen zu lassen, bevor wieder zusammengebaut wird, damit eingeschlossene
+      Feuchtigkeit kein Verklumpen oder Korrosion verursacht.
+    </li>
+    <li>
+      <strong>Den Trichter öfter abwischen als man tiefenreinigt.</strong>
+      {S.scg.label.split(',')[0]} nennt ausdrücklich regelmäßiges Abwischen des Trichters,
+      getrennt von der monatlichen Mahlwerksreinigung, da im Trichter verbleibende Bohnenöle
+      ranzig werden können.
+    </li>
+  </ul>
+
+  <h2>Uneinigkeit: Reis, und welches Werkzeug greifen</h2>
+  <p>
+    {S.breville.label.split(',')[0]} stellt ausdrücklich klar, dass der Trick mit ungekochtem
+    Reis, bei dem eine kleine Menge Reis gemahlen wird, um eingeschlossene Öle aufzunehmen, bei
+    Schlagmühlen in Ordnung ist, bei Kegel-/Scheibenmühlen aber vermieden werden sollte, wo er das
+    Mahlwerk beschädigen und die Garantie erlöschen lassen kann. {S.scg.label.split(',')[0]} nimmt
+    eine mildere Haltung ein: Es wird erwähnt, dass manche Leute rohen Reis oder Weizen bei
+    Kegel-/Scheibenmühlen verwenden, der Autor sagt aber, er habe es nicht getestet und könne
+    nicht garantieren, ob es sicher oder wirksam ist. Da eine Quelle aktiv davor warnt und die
+    andere nur mit den Schultern zuckt, ist die sicherere Lesart für eine Kegel-/Scheibenmühle,
+    Reis als reinen Schlagmühlen-Trick zu behandeln und hier zu vermeiden.
+  </p>
+  <p>
+    Für das Mahlwerk selbst schlägt {S.scg.label.split(',')[0]} zwei Wege vor, je nach Mühle: Lässt
+    sich das Mahlwerk leicht herausnehmen, herausnehmen und das angesammelte Mahlgut direkt
+    ausbürsten; ist es nicht erreichbar, ist eine harte, stärkehaltige Reinigungstablette wie
+    Grindz speziell dafür gemacht, durch die Kammer gemahlen zu werden, um Öle und festsitzende
+    Partikel zu lösen, die eine Bürste nicht erreicht.
+  </p>
+
+  <h2>Schritt für Schritt (Kegel-/Scheibenmühlen)</h2>
+  <ol>
+    <li>Den Trichter leeren und die Mühle laufen lassen, bis keine Bohnen mehr kommen, dann den Stecker ziehen.</li>
+    <li>Ist sie verstopft oder fällig für eine Tiefenreinigung, das Mahlwerk gemäß der Anleitung der Mühle zerlegen.</li>
+    <li>Größere Partikel und Kaffeestaub mit einer weichen Bürste oder einer alten Zahnbürste ausbürsten, oder eine Grindz-Tablette durchlaufen lassen, wenn sich das Mahlwerk nicht leicht entfernen lässt.</li>
+    <li>Öligen Rückstand von Mahlwerk und Trichter mit einem trockenen oder kaum feuchten Tuch abwischen.</li>
+    <li>Alle Teile vollständig trocknen lassen, bevor wieder zusammengebaut wird.</li>
+    <li>Wieder zusammenbauen, dann eine kleine Menge Bohnen durchlaufen lassen und wegwerfen, um das Mahlwerk vor dem nächsten Brühgang zu „einfahren“.</li>
+  </ol>
+
+  <p>
+    Reinigung ist ein eigenes Thema gegenüber zwei anderen Mühlenfragen, die oft gleichzeitig
+    gestellt werden:{' '}
+    {burrReplacementHref && (
+      <>wie lange das <a href={burrReplacementHref}>Mahlwerk selbst</a> tatsächlich hält</>
+    )}
+    {burrReplacementHref && retentionLive && ', und '}
+    {retentionLive && (
+      <>wie viel gemahlenen Kaffee eine bestimmte Mühle <a href="/guides/grinder-retention-explained/">zwischen Dosierungen zurückhält</a></>
+    )}
+    {(burrReplacementHref || retentionLive) && ", und keines von beidem wird durch eine routinemäßige Reinigung behoben, auch wenn eine saubere Mühle beides leichter beurteilbar macht."}
+    {staticHref && (
+      <> Haftet und verklumpt das Mahlgut, statt nur schmutzig zu sitzen, siehe stattdessen <a href={staticHref}>warum Kaffeemahlgut an allem haftet</a>; das ist ein elektrostatisches Problem, das RDT löst, keine Reinigungsfrage.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'Frequenz nach Mühlentyp, Schritt-für-Schritt-Methode, die Reiswarnung für Kegel-/Scheibenmühlen, auf Englisch' },
+      { ...S.scg, note: 'monatlich vs. wöchentlich nach Nutzung, Grindz, Trichterreinigung, vorsichtiger Hinweis zu Reis, auf Englisch' },
+    ]}
+    locale="de"
+  />
+</Article>

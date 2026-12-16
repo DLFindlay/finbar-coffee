@@ -1,0 +1,205 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-often-to-clean-a-coffee-grinder-hero.jpg';
+
+/**
+ * French translation of /guides/how-often-to-clean-a-coffee-grinder/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 55). `live: STAGE.howOftenToCleanAGrinder` = 2026-12-13, already
+ * live. Inline SVG cadence bar chart translated in place. `burr-replacement-timing` and
+ * `static-in-grounds` are now confirmed translated, so both are routed through `translationsFor`;
+ * `grinder-retention-explained` is still genuinely future-`STAGE`'d, so it keeps the source's own
+ * `isLive()` gate.
+ */
+const title = 'À quelle fréquence nettoyer un moulin à café (et comment faire)';
+const description =
+  'Breville et Seattle Coffee Gear recommandent tous deux un nettoyage mensuel pour un moulin à meules domestique, plus souvent en cas d’usage intensif. La méthode brosse-et-Grindz, ce qu’il faut éviter, et pourquoi aucune des deux sources ne recommande le riz.';
+const CHECKED = '2026-12-13';
+const burrReplacementHref = translationsFor('/guides/burr-replacement-timing/').fr;
+const retentionLive = isLive('/guides/grinder-retention-explained/');
+const staticHref = translationsFor('/guides/static-in-grounds/').fr;
+
+const S = {
+  breville: {
+    label: 'Breville, « How to Clean a Coffee Grinder »',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-clean-a-coffee-grinder',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, « Ask The Experts: How Should I Clean My Grinder? »',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/ask-the-experts-how-should-i-clean-my-grinder',
+  },
+};
+
+const CADENCE = [
+  { task: 'Essuyer la trémie', freq: 'Tous les quelques jours', note: 'les résidus huileux de grains peuvent rancir si on les laisse', w: 20 },
+  { task: 'Brosser le conduit/la chambre', freq: 'Hebdomadaire, usage intensif/café', note: 'Seattle Coffee Gear', w: 45 },
+  { task: 'Nettoyage complet des meules (brosse ou Grindz)', freq: 'Mensuel, usage domestique', note: 'Breville et Seattle Coffee Gear s’accordent', w: 70 },
+  { task: 'Démontage complet (meules obstruées/grasses)', freq: 'Selon le besoin', note: 'Breville', w: 95 },
+];
+const MAXW = 100;
+const W = 640;
+const left = 280;
+const rowH = 46;
+const barMax = W - left - 90;
+const Hd = CADENCE.length * rowH + 20;
+
+const faq = [
+  {
+    q: 'À quelle fréquence dois-je nettoyer mon moulin à café ?',
+    a: `Breville et Seattle Coffee Gear arrivent tous deux à peu près à la même réponse pour un moulin à meules domestique : environ une fois par mois, plus souvent si vous moulez beaucoup de torréfactions foncées ou l’utilisez intensivement (${S.breville.label} ; ${S.scg.label}). Seattle Coffee Gear ajoute que les moulins à volume de café ont besoin d’une attention hebdomadaire plutôt que mensuelle.`,
+  },
+  {
+    q: 'Puis-je faire passer du riz dans mon moulin pour le nettoyer ?',
+    a: `Les deux sources divergent, avec prudence. Breville dit que le riz peut convenir aux moulins à lames mais déconseille explicitement cette pratique dans les moulins à meules, où il peut endommager les meules et annuler la garantie (${S.breville.label}). Seattle Coffee Gear note que certains utilisent du riz ou du blé cru sur des moulins à meules, mais son auteur dit ne pas l’avoir testé et ne peut garantir que c’est sûr ou efficace (${S.scg.label}). Vu cette divergence, mieux vaut traiter le riz comme une astuce réservée aux moulins à lames et l’éviter ici.`,
+  },
+  {
+    q: 'Qu’est-ce que Grindz et en ai-je besoin ?',
+    a: `Grindz est une pastille de nettoyage dure et amylacée conçue pour être moulue comme du café, retirant les huiles et particules coincées de la chambre des meules au passage. Seattle Coffee Gear le suggère spécifiquement pour les moulins où l’on ne peut pas retirer facilement les meules à la main (${S.scg.label}) ; si les meules de votre moulin se retirent facilement, les deux sources décrivent le brossage direct comme l’option la plus simple.`,
+  },
+  {
+    q: 'Les moulins à lames ont-ils besoin d’être nettoyés plus souvent que les moulins à meules ?',
+    a: `Oui, selon Breville : un nettoyage hebdomadaire est recommandé pour les moulins à lames contre mensuel pour les moulins à meules (${S.breville.label}). Les moulins à lames tolèrent aussi l’astuce du riz que Breville déconseille pour un moulin à meules.`,
+  },
+  {
+    q: 'La fréquence de nettoyage dépend-elle du moulin lui-même, pas seulement de la quantité moulue ?',
+    a: 'Les deux sources rattachent la fréquence principalement à la quantité et à la régularité de mouture plutôt qu’à un calendrier fixe unique pour chaque moulin. Un moulin qui retient plus de mouture dans les recoins, ou que l’on alimente quotidiennement avec des grains huileux de torréfaction foncée, demande une attention plus fréquente qu’un moulin à faible rétention utilisé occasionnellement avec des torréfactions plus claires.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.howOftenToCleanAGrinder} eyebrow="Entretien" author="kevin" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'À quelle fréquence nettoyer un moulin à café', path: '/fr/a-quelle-frequence-nettoyer-un-moulin-a-cafe/' }]}>
+  <ArticleHero src={heroImage} alt="Brossage de la chambre des meules d’un moulin à café" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> environ une fois par mois pour un moulin à meules domestique,
+      selon à la fois le propre guide de nettoyage de Breville et Seattle Coffee Gear, plus
+      souvent en cas d’usage intensif ou de torréfactions majoritairement foncées. Brossez ce
+      que vous pouvez atteindre directement ; utilisez un produit comme Grindz si les meules ne
+      se retirent pas facilement. Évitez l’astuce du riz sur un moulin à meules : Breville le
+      déconseille explicitement, et même la source qui le mentionne n’a pas vérifié que c’est
+      sûr.
+    </p>
+  </div>
+
+  <h2>Une fréquence de nettoyage, pas un calendrier fixe unique</h2>
+  <p>
+    Aucune des deux sources ne donne un chiffre unique applicable à tous les moulins. Les deux
+    rattachent la fréquence à la quantité réellement moulue : {S.breville.label.split(',')[0]}
+    recommande un rythme mensuel pour les moulins à meules et hebdomadaire pour les moulins à
+    lames, avec un nettoyage plus fréquent en cas de mouture intensive de torréfaction foncée (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ). {S.scg.label.split(',')[0]} arrive au même chiffre mensuel pour les moulins domestiques
+    mais signale séparément un rythme hebdomadaire pour les machines à volume de café (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ).
+  </p>
+
+  <DiagramFigure title="Fréquence de nettoyage du moulin à café par tâche" filename="grinder-cleaning-cadence">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fréquence de nettoyage pour un moulin à café domestique, de l’essuyage de la trémie tous les quelques jours à un démontage complet seulement selon le besoin">
+      {CADENCE.map((c, i) => {
+        const y = 10 + i * rowH;
+        const barW = (c.w / MAXW) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="14" fill="#2B1B14" font-weight="600">{c.task}</text>
+            <rect x={left} y={y + 6} width={barMax} height="22" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="22" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 22} font-size="13" fill="#2B1B14">{c.freq}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Fréquence illustrative uniquement, non à l’échelle d’un chiffre précis ; la longueur
+    de la barre reflète la fréquence d’apparition de chaque tâche dans les deux sources, pas
+    un intervalle exact. Source : {S.breville.label} ; {S.scg.label}.
+  </p>
+
+  <h2>Ce sur quoi les sources s’accordent</h2>
+  <ul>
+    <li>
+      <strong>Vider la trémie avant de nettoyer.</strong> Faites tourner le moulin à vide pour
+      évacuer les grains entiers restants, puis débranchez-le avant de démonter quoi que ce soit
+      ({S.breville.label.split(',')[0]}).
+    </li>
+    <li>
+      <strong>Brossez ce que vous pouvez atteindre.</strong> Une brosse souple ou une vieille
+      brosse à dents retire la mouture et la poussière libres du conduit et de la chambre ; les
+      deux sources décrivent cette étape comme la première et la plus simple.
+    </li>
+    <li>
+      <strong>Essuyez les résidus huileux, puis séchez entièrement.</strong> Un chiffon humide
+      retire le film huileux qui s’accumule sur les meules et la trémie ; les deux sources
+      insistent pour tout laisser sécher complètement avant de remonter, afin que l’humidité
+      piégée ne provoque pas d’agglomération ou de corrosion.
+    </li>
+    <li>
+      <strong>Essuyez la trémie plus souvent que vous ne nettoyez en profondeur.</strong>
+      {S.scg.label.split(',')[0]} mentionne spécifiquement l’essuyage régulier de la trémie,
+      séparément du nettoyage mensuel des meules, car les huiles de grain laissées dans la trémie
+      peuvent rancir.
+    </li>
+  </ul>
+
+  <h2>Là où elles divergent : le riz, et quel outil utiliser</h2>
+  <p>
+    {S.breville.label.split(',')[0]} précise explicitement que l’astuce du riz cru, faire
+    passer une petite quantité de riz pour absorber les huiles piégées, convient aux moulins à
+    lames mais devrait être évitée dans les moulins à meules, où elle peut endommager les meules
+    et annuler la garantie. {S.scg.label.split(',')[0]} adopte une position plus souple : il note
+    que certains utilisent du riz ou du blé cru sur des moulins à meules, mais son auteur dit ne
+    pas l’avoir testé et ne peut garantir que c’est sûr ou efficace. Étant donné qu’une
+    source le déconseille activement et que l’autre se contente d’hésiter, la lecture la
+    plus prudente pour un moulin à meules est de traiter le riz comme une astuce réservée aux
+    moulins à lames et de l’éviter ici.
+  </p>
+  <p>
+    Pour les meules elles-mêmes, {S.scg.label.split(',')[0]} suggère deux options selon votre
+    moulin : si les meules se retirent facilement, les sortir et brosser directement la mouture
+    accumulée ; si elles ne sont pas accessibles, une pastille de nettoyage dure et amylacée
+    comme Grindz est conçue pour être moulue à travers la chambre spécifiquement pour retirer les
+    huiles et particules coincées qu’une brosse ne peut atteindre.
+  </p>
+
+  <h2>Étape par étape (moulins à meules)</h2>
+  <ol>
+    <li>Videz la trémie et faites tourner le moulin jusqu’à ce qu’il n’y ait plus de grains, puis débranchez-le.</li>
+    <li>S’il est obstrué ou dû pour un nettoyage en profondeur, démontez le mécanisme des meules selon le manuel de votre moulin.</li>
+    <li>Brossez les particules plus grosses et la poussière de café avec une brosse souple ou une vieille brosse à dents, ou faites passer une pastille Grindz si les meules ne se retirent pas facilement.</li>
+    <li>Essuyez les résidus huileux des meules et de la trémie avec un chiffon sec ou à peine humide.</li>
+    <li>Laissez toutes les pièces sécher complètement avant de remonter.</li>
+    <li>Remontez, puis faites passer une petite quantité de grains et jetez-la pour « conditionner » les meules avant de préparer le prochain lot.</li>
+  </ol>
+
+  <p>
+    Le nettoyage est un sujet distinct de deux autres questions sur les moulins souvent posées en
+    même temps :{' '}
+    {burrReplacementHref && (
+      <>combien de temps durent réellement <a href={burrReplacementHref}>les meules elles-mêmes</a></>
+    )}
+    {burrReplacementHref && retentionLive && ', et '}
+    {retentionLive && (
+      <>combien de café moulu un moulin donné <a href="/guides/grinder-retention-explained/">retient entre les doses</a></>
+    )}
+    {(burrReplacementHref || retentionLive) && ", et aucune des deux n’est réglée par un nettoyage de routine, même si un moulin propre facilite l’évaluation des deux."}
+    {staticHref && (
+      <> Si la mouture colle et s’agglomère plutôt que d’être simplement sale, consultez plutôt <a href={staticHref}>pourquoi la mouture de café colle à tout</a> ; c’est un problème électrostatique que résout le RDT, pas une question de nettoyage.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'fréquence par type de moulin, méthode étape par étape, la mise en garde sur le riz pour les moulins à meules, en anglais' },
+      { ...S.scg, note: 'mensuel contre hebdomadaire selon l’usage, Grindz, essuyage de la trémie, note prudente sur le riz, en anglais' },
+    ]}
+    locale="fr"
+  />
+</Article>

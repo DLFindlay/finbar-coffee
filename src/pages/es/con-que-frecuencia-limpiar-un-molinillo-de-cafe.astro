@@ -1,0 +1,203 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/how-often-to-clean-a-coffee-grinder-hero.jpg';
+
+/**
+ * Spanish translation of /guides/how-often-to-clean-a-coffee-grinder/ (docs/STRATEGY.md ->
+ * "Full-site translation", batch 55). `live: STAGE.howOftenToCleanAGrinder` = 2026-12-13, already
+ * live. Inline SVG cadence bar chart translated in place. `burr-replacement-timing` and
+ * `static-in-grounds` are now confirmed translated, so both are routed through `translationsFor`;
+ * `grinder-retention-explained` is still genuinely future-`STAGE`'d (2027-01-19), so it keeps the
+ * source's own `isLive()` gate.
+ */
+const title = 'Con qué frecuencia limpiar un molinillo de café (y cómo hacerlo)';
+const description =
+  'Breville y Seattle Coffee Gear recomiendan ambos una limpieza mensual para un molinillo de muelas doméstico, más a menudo con uso intenso. El método del cepillo y las pastillas Grindz, qué omitir y por qué ninguna fuente recomienda el arroz.';
+const CHECKED = '2026-12-13';
+const burrReplacementHref = translationsFor('/guides/burr-replacement-timing/').es;
+const retentionLive = isLive('/guides/grinder-retention-explained/');
+const staticHref = translationsFor('/guides/static-in-grounds/').es;
+
+const S = {
+  breville: {
+    label: 'Breville, «How to Clean a Coffee Grinder»',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-clean-a-coffee-grinder',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, «Ask The Experts: How Should I Clean My Grinder?»',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/ask-the-experts-how-should-i-clean-my-grinder',
+  },
+};
+
+const CADENCE = [
+  { task: 'Limpiar la tolva', freq: 'Cada pocos días', note: 'los residuos de aceite de los granos pueden enranciarse si se dejan' , w: 20 },
+  { task: 'Cepillar el conducto/la cámara', freq: 'Semanal, uso intenso/cafetería', note: 'Seattle Coffee Gear', w: 45 },
+  { task: 'Limpieza completa de muelas (cepillo o Grindz)', freq: 'Mensual, uso doméstico', note: 'Breville y Seattle Coffee Gear coinciden', w: 70 },
+  { task: 'Desmontaje a fondo (muelas atascadas/aceitosas)', freq: 'Según necesidad', note: 'Breville', w: 95 },
+];
+const MAXW = 100;
+const W = 640;
+const left = 280;
+const rowH = 46;
+const barMax = W - left - 90;
+const Hd = CADENCE.length * rowH + 20;
+
+const faq = [
+  {
+    q: '¿Con qué frecuencia debo limpiar mi molinillo de café?',
+    a: `Breville y Seattle Coffee Gear llegan ambos a aproximadamente la misma respuesta para un molinillo de muelas doméstico: alrededor de una vez al mes, más a menudo si mueles muchos tuestes oscuros o le das un uso intenso (${S.breville.label}; ${S.scg.label}). Seattle Coffee Gear añade que los molinillos con volumen de cafetería necesitan atención semanal en lugar de mensual.`,
+  },
+  {
+    q: '¿Puedo pasar arroz por mi molinillo para limpiarlo?',
+    a: `Las dos fuentes discrepan, con matices. Breville dice que el arroz puede funcionar en molinillos de cuchillas pero advierte explícitamente en contra en molinillos de muelas, señalando que puede dañar las muelas y anular la garantía (${S.breville.label}). Seattle Coffee Gear señala que algunas personas usan arroz o trigo crudo en molinillos de muelas, pero su autor dice que no lo ha probado y no puede confirmar si es seguro o eficaz (${S.scg.label}). Dada esa discrepancia, trata el arroz como un truco solo para molinillos de cuchillas y evítalo aquí.`,
+  },
+  {
+    q: '¿Qué es Grindz y lo necesito?',
+    a: `Grindz es una pastilla de limpieza dura y almidonada pensada para molerse como café, que arrastra aceites y partículas atascadas de la cámara de muelas a su paso. Seattle Coffee Gear lo sugiere específicamente para molinillos donde no se pueden extraer fácilmente las muelas a mano (${S.scg.label}); si las muelas de tu molinillo salen con facilidad, ambas fuentes describen cepillarlas directamente como la opción más sencilla.`,
+  },
+  {
+    q: '¿Los molinillos de cuchillas necesitan limpieza más a menudo que los de muelas?',
+    a: `Sí, según Breville: recomienda limpieza semanal para molinillos de cuchillas frente a mensual para los de muelas (${S.breville.label}). Los molinillos de cuchillas también toleran el truco del arroz que Breville dice evitar en un molinillo de muelas.`,
+  },
+  {
+    q: '¿La frecuencia de limpieza depende del propio molinillo, no solo de cuánto muelo?',
+    a: 'Ambas fuentes vinculan la frecuencia principalmente a cuánto y con qué regularidad mueles, más que a un calendario fijo único para todos los molinillos. Un molinillo que retiene más café molido en recovecos, o uno al que alimentas diariamente con granos de tueste oscuro y aceitosos, necesita más atención que un molinillo de baja retención usado ocasionalmente con tuestes más claros.',
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.howOftenToCleanAGrinder} eyebrow="Mantenimiento" author="kevin" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Con qué frecuencia limpiar un molinillo de café', path: '/es/con-que-frecuencia-limpiar-un-molinillo-de-cafe/' }]}>
+  <ArticleHero src={heroImage} alt="Cepillando la cámara de muelas de un molinillo de café" />
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> aproximadamente una vez al mes para un molinillo de muelas
+      doméstico, según tanto la propia guía de limpieza de Breville como Seattle Coffee Gear, más
+      a menudo si mueles intensamente o mayormente tuestes oscuros. Cepilla lo que puedas
+      alcanzar directamente; usa un producto como Grindz si las muelas no se extraen fácilmente.
+      Evita el truco del arroz en un molinillo de muelas: Breville lo desaconseja explícitamente,
+      e incluso la fuente que lo menciona no ha verificado que sea seguro.
+    </p>
+  </div>
+
+  <h2>Una frecuencia de limpieza, no un único calendario fijo</h2>
+  <p>
+    Ninguna fuente da una cifra única que se aplique a todos los molinillos. Ambas vinculan la
+    frecuencia a cuánto mueles realmente: {S.breville.label.split(',')[0]} recomienda mensual
+    para molinillos de muelas y semanal para molinillos de cuchillas, con limpieza más frecuente
+    para moler mucho tueste oscuro (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ). {S.scg.label.split(',')[0]} llega a la misma cifra mensual para molinillos domésticos pero
+    señala por separado la semanal para máquinas con volumen de cafetería (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ).
+  </p>
+
+  <DiagramFigure title="Frecuencia de limpieza del molinillo de café por tarea" filename="grinder-cleaning-cadence">
+    <svg viewBox={`0 0 ${W} ${Hd}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frecuencia de limpieza para un molinillo de café doméstico, desde limpiar la tolva cada pocos días hasta un desmontaje a fondo solo según necesidad">
+      {CADENCE.map((c, i) => {
+        const y = 10 + i * rowH;
+        const barW = (c.w / MAXW) * barMax;
+        return (
+          <g>
+            <text x={left - 12} y={y + 20} text-anchor="end" font-size="14" fill="#2B1B14" font-weight="600">{c.task}</text>
+            <rect x={left} y={y + 6} width={barMax} height="22" rx="4" fill="#F4EDE1" />
+            <rect x={left} y={y + 6} width={barW} height="22" rx="4" fill="#B5542D" />
+            <text x={left + barW + 10} y={y + 22} font-size="13" fill="#2B1B14">{c.freq}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </DiagramFigure>
+  <p class="small muted">
+    Frecuencia solo ilustrativa, no a escala con ninguna cifra única; la longitud de la barra
+    refleja con qué frecuencia aparece cada tarea en ambas fuentes, no un intervalo preciso.
+    Fuente: {S.breville.label}; {S.scg.label}.
+  </p>
+
+  <h2>En qué coinciden las fuentes</h2>
+  <ul>
+    <li>
+      <strong>Vacía la tolva antes de limpiar.</strong> Haz funcionar el molinillo vacío para
+      retirar los granos enteros sobrantes, y luego desenchúfalo antes de desmontar nada
+      ({S.breville.label.split(',')[0]}).
+    </li>
+    <li>
+      <strong>Cepilla lo que puedas alcanzar.</strong> Un cepillo suave o un cepillo de dientes
+      viejo retira el café molido suelto y el polvo del conducto y la cámara; ambas fuentes lo
+      describen como el primer paso y el más sencillo.
+    </li>
+    <li>
+      <strong>Limpia los residuos aceitosos y luego seca por completo.</strong> Un paño húmedo
+      retira la película aceitosa que se acumula en las muelas y la tolva; ambas fuentes insisten
+      en dejar que todo se seque por completo antes de volver a montar, para que la humedad
+      atrapada no cause apelmazamiento o corrosión.
+    </li>
+    <li>
+      <strong>Limpia la tolva más a menudo que la limpieza a fondo.</strong>
+      {S.scg.label.split(',')[0]} señala específicamente limpiar la tolva con regularidad, por
+      separado de la limpieza mensual de las muelas, ya que los aceites de los granos que quedan
+      en la tolva pueden enranciarse.
+    </li>
+  </ul>
+
+  <h2>Donde discrepan: el arroz, y qué herramienta usar</h2>
+  <p>
+    {S.breville.label.split(',')[0]} es explícito en que el truco del arroz crudo, pasar un
+    pequeño lote de arroz para absorber los aceites atrapados, está bien para molinillos de
+    cuchillas pero debe evitarse en molinillos de muelas, donde puede dañar las muelas y anular
+    la garantía. {S.scg.label.split(',')[0]} adopta una postura más suave: señala que algunas
+    personas usan arroz o trigo crudo en molinillos de muelas, pero su autor dice que no lo ha
+    probado y no puede confirmar si es seguro o eficaz. Dado que una fuente lo desaconseja
+    activamente y la otra solo se encoge de hombros, la lectura más segura para un molinillo de
+    muelas es tratar el arroz como un truco exclusivo de molinillos de cuchillas y evitarlo aquí.
+  </p>
+  <p>
+    Para las muelas en sí, {S.scg.label.split(',')[0]} sugiere dos vías según tu molinillo: si
+    las muelas salen con facilidad, sácalas y cepilla directamente el café molido acumulado; si
+    no puedes alcanzarlas, una pastilla de limpieza dura y almidonada como Grindz está pensada
+    para molerse a través de la cámara específicamente para arrastrar aceites y partículas
+    atascadas que un cepillo no puede alcanzar.
+  </p>
+
+  <h2>Paso a paso (molinillos de muelas)</h2>
+  <ol>
+    <li>Vacía la tolva y haz funcionar el molinillo hasta que no salgan más granos, y luego desenchúfalo.</li>
+    <li>Si está atascado o toca una limpieza a fondo, desmonta el mecanismo de muelas según el manual de tu molinillo.</li>
+    <li>Cepilla las partículas más grandes y el polvo de café con un cepillo suave o un cepillo de dientes viejo, o pasa una pastilla Grindz si las muelas no se extraen fácilmente.</li>
+    <li>Limpia los residuos aceitosos de las muelas y la tolva con un paño seco o apenas húmedo.</li>
+    <li>Deja que todas las piezas se sequen por completo antes de volver a montar.</li>
+    <li>Vuelve a montar, luego pasa un pequeño lote de granos y deséchalo para «sazonar» las muelas antes de preparar con el siguiente lote.</li>
+  </ol>
+
+  <p>
+    La limpieza es un asunto distinto de otras dos preguntas sobre molinillos que la gente suele
+    hacer junto con ella:{' '}
+    {burrReplacementHref && (
+      <>cuánto duran realmente las <a href={burrReplacementHref}>propias muelas</a></>
+    )}
+    {burrReplacementHref && retentionLive && ', y '}
+    {retentionLive && (
+      <>cuánto café molido retiene un molinillo dado <a href="/guides/grinder-retention-explained/">entre dosis</a></>
+    )}
+    {(burrReplacementHref || retentionLive) && ", y ninguna de las dos se resuelve con una limpieza rutinaria, aunque un molinillo limpio facilita juzgar ambas."}
+    {staticHref && (
+      <> Si el café molido se pega y se apelmaza en lugar de estar simplemente sucio, consulta <a href={staticHref}>por qué el café molido se pega a todo</a> en su lugar; eso es un problema electrostático que resuelve el RDT, no de limpieza.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'frecuencia por tipo de molinillo, método paso a paso, advertencia sobre el arroz en molinillos de muelas, en inglés' },
+      { ...S.scg, note: 'mensual frente a semanal según el uso, Grindz, limpieza de la tolva, nota cautelosa sobre el arroz, en inglés' },
+    ]}
+    locale="es"
+  />
+</Article>

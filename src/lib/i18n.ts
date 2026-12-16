@@ -320,6 +320,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/french-press-fehlerbehebung/',
     fr: '/fr/depannage-de-la-cafetiere-a-piston/',
   },
+  '/guides/how-often-to-clean-a-coffee-grinder/': {
+    es: '/es/con-que-frecuencia-limpiar-un-molinillo-de-cafe/',
+    de: '/de/wie-oft-eine-kaffeemuehle-reinigen/',
+    fr: '/fr/a-quelle-frequence-nettoyer-un-moulin-a-cafe/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
