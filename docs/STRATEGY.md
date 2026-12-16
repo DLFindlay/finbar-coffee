@@ -5425,3 +5425,62 @@ still gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 25: burr-grinder-microns-per-step-myth translated, completing the burr-grinder beginner cluster; its 3 stale cross-links backfilled (commit 40d7938)
+
+**Batch 25 (shipped):** Translated `/guides/burr-grinder-microns-per-step-myth/` to es/de/fr. The
+batch-24 log flagged that the fallback-label sweep's regex undercounts when a link's text wraps
+across a line break; re-ran the sweep with a line-join-tolerant version (joining each file's lines
+before matching) and got a materially different, more complete picture: `water-hardness-by-state`
+(3), `single-dose-vs-hopper-grinders` (3), `espresso-vs-pour-over-grind` (3),
+`descale-by-water-hardness` (3), `burr-grinder-microns-per-step-myth` (3, up from the stale "1"),
+`best-coffee-grinders` (3), `coffee-tasting-terms` (2). Chose
+`burr-grinder-microns-per-step-myth` over the other 3-reference candidates because it completes the
+four-page burr-grinder beginner cluster — `what-is-a-burr-grinder` (batch 22),
+`conical-vs-flat-burrs` (batch 23) and `stepped-vs-stepless-grinders` (batch 24) all already
+cross-link it, so every link inside that cluster is now translated end to end.
+
+135-line English original (author `caitriona`, eyebrow "Guide"), a standalone sourced mythbusting
+piece with no shared data file, dataset or diagram. Citation/author labels (Mahlkönig, Clive
+Coffee, Uman et al./*Scientific Reports*, Coffee Review) stay untranslated, as publication and
+author names always do in this rollout; their URLs are unchanged. `/grind-size-chart/` and
+`/how-we-test/`, both already translated, route through `translationsFor` with no fallback label;
+`/grinders/` (the large Phase-2-gated target) keeps its "(en inglés)"/"(auf Englisch)"/"(en
+anglais)" fallback label, same treatment any other still-untranslated target gets. Registered the
+three new slugs (`/es/por-que-las-cifras-de-micras-por-paso-suelen-estar-equivocadas/`,
+`/de/warum-mikrometer-pro-stufe-angaben-meist-falsch-sind/`,
+`/fr/pourquoi-les-chiffres-de-microns-par-cran-sont-generalement-faux/`) in `i18n.ts`'s
+`TRANSLATIONS` map, reusing the exact title phrasing already in use on the batch-22
+`what-is-a-burr-grinder` pages' existing fallback-labeled links to this guide, rather than
+inventing new wording.
+
+**Cross-link backfill — all 3 identified stale links retired, and the cluster is now fully
+closed.** The 3 `what-is-a-burr-grinder` translations from batch 22
+(`es/que-es-un-molinillo-de-muelas.astro`, `de/was-ist-eine-mahlwerkmuehle.astro`,
+`fr/quest-ce-quun-moulin-a-meules.astro`) each got a `micronsMythHref` const, had the fallback
+label dropped from their link, and had their top-of-file doc comments rewritten: all four
+cross-links inside the burr-grinder beginner cluster (`conical-vs-flat-burrs`,
+`grind-size-chart`, `stepped-vs-stepless-grinders`, `burr-grinder-microns-per-step-myth`) now
+route through `translationsFor` with no fallback label.
+
+Full check suite green (280 files through `astro check`, 0 errors, up from 277; 493 pages built, up
+from 490; 32192 internal links across 494 pages; 490 pages through check-copy; 492 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file, matching only the pre-existing comment lines in `i18n.ts`). `git fetch` confirmed `HEAD`
+matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`2d8e9e3..40d7938`).
+
+**Running total:** 25 of 97 remaining hand-authored English pages translated (adds
+`burr-grinder-microns-per-step-myth`; the entire burr-grinder beginner cluster of 4 pages is now
+fully translated and fully cross-linked in all three locales). Remaining "(en
+inglés)"-style candidates from the corrected, line-join-tolerant sweep, for a future batch:
+`water-hardness-by-state` (3 refs, map/data-heavy), `single-dose-vs-hopper-grinders` (3 refs),
+`espresso-vs-pour-over-grind` (3 refs, pulls brew-method data and a `GrinderTable` instance — would
+need either locale support added to `GrinderTable.astro` first or a rework to avoid it),
+`descale-by-water-hardness` (3 refs), `best-coffee-grinders` (3 refs), `coffee-tasting-terms`
+(2 refs). `/grinders/` remains the large remaining target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
