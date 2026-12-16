@@ -18,6 +18,7 @@ import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').fr ?? '/guides/burr-replacement-timing/';
+const whatIsABurrGrinderHref = translationsFor('/guides/what-is-a-burr-grinder/').fr ?? '/guides/what-is-a-burr-grinder/';
 
 const path = '/fr/chercheur-de-meules/';
 const title = 'Chercheur de meules : trouvez un type et une taille de meule dans notre comparatif de moulins';
@@ -95,7 +96,7 @@ const faq = [
       </p>
       <p>
         Pour en savoir plus sur ce que le type et la taille de meule changent réellement à votre mouture,
-        consultez <a href="/guides/what-is-a-burr-grinder/">qu'est-ce qu'un moulin à meules (en anglais)</a> et
+        consultez <a href={whatIsABurrGrinderHref}>qu'est-ce qu'un moulin à meules</a> et
         <a href="/guides/conical-vs-flat-burrs/">meules coniques contre plates (en anglais)</a>. Si vous
         cherchez à savoir s'il est temps de remplacer les meules, notre
         <a href={burrReplacementTimingHref}>guide sur le moment de remplacer les meules</a>

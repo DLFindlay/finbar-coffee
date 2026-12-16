@@ -1,0 +1,130 @@
+---
+/**
+ * French translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
+ * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
+ * publication names always do in this rollout. Two outbound links (burr-grinder-microns-per-step-myth,
+ * conical-vs-flat-burrs) are still untranslated, so they keep the existing "(en anglais)" fallback
+ * label precedent from fr/chercheur-de-meules.astro; the third (stepped-vs-stepless-grinders) is
+ * also untranslated and gets the same treatment. grind-size-chart is already translated, so it
+ * routes through translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/what-is-a-burr-grinder-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/fr/quest-ce-quun-moulin-a-meules/';
+const title = "Qu'est-ce qu'un moulin à meules ?";
+const description =
+  "Un moulin à meules écrase le café entre deux surfaces abrasives séparées par une distance fixe, au lieu de le hacher avec une lame rotative. Cette distance fixe est ce qui rend la taille de mouture reproductible.";
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, "Burr Grinder vs. Blade Grinder: Why It Matters"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/burr-grinder-vs-blade-grinder',
+  },
+  atk: {
+    label: "America's Test Kitchen, burr coffee grinder reviews",
+    url: 'https://www.americastestkitchen.com/equipment-reviews/1926-burr-grinders',
+  },
+};
+
+const faq = [
+  {
+    q: "Qu'est-ce qu'un moulin à meules, en bref ?",
+    a: "Un moulin à café qui écrase les grains entre deux meules (disques ou cônes striés ou dentelés) séparées par une distance fixe. Le café ne passe de l'autre côté qu'une fois assez petit pour franchir cet espace, donc chaque particule qui en sort a à peu près la même taille.",
+  },
+  {
+    q: "Quelle est la différence entre un moulin à meules et un moulin à lame ?",
+    a: "Un moulin à lame a une seule lame rotative qui hache les grains tant qu'elle tourne, sans espace fixe pour contrôler le résultat : certains morceaux finissent fins, d'autres grossiers, quelle que soit la durée de fonctionnement. L'espace fixe d'un moulin à meules fait que la taille des particules est déterminée par cet espace lui-même, pas par le temps, ce qui le rend reproductible.",
+  },
+  {
+    q: "Pourquoi la régularité de la mouture compte-t-elle vraiment ?",
+    a: "Des tailles de particules inégales extraient à des rythmes différents dans le même temps d'infusion : les particules fines surextraient et ont un goût amer tandis que les grossières sous-extraient et ont un goût acide ou faible, dans la même tasse au même moment. La plage de tailles plus étroite d'un moulin à meules fait que davantage de la mouture extrait à un rythme à peu près similaire.",
+  },
+  {
+    q: "Tous les moulins à meules sont-ils identiques ?",
+    a: "Non. La forme des meules (coniques ou plates), leur taille, le matériau et le mécanisme de réglage varient tous. Consultez meules coniques contre plates et moulins à réglage étagé contre continu pour voir comment ces différences se traduisent.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="kevin"
+  eyebrow="Guide"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "Qu'est-ce qu'un moulin à meules", path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Le mécanisme à meule conique d'un moulin à café, parmi des grains de café" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> un moulin à meules écrase le café entre deux surfaces abrasives, appelées meules,
+      séparées par une distance fixe, au lieu de le hacher avec une lame rotative. Le café ne sort qu'une fois
+      qu'une particule est assez petite pour franchir cet espace, donc chaque particule qui en sort a à peu près la
+      même taille. Changez l'espace, et vous changez la taille de mouture : c'est toute l'idée.
+    </p>
+  </div>
+
+  <h2>Comment fonctionne réellement un moulin à meules</h2>
+  <p>
+    À l'intérieur d'un moulin à meules, les grains tombent entre deux meules, soit un cône à l'intérieur d'un
+    anneau (meules coniques), soit deux disques plats se faisant face (meules plates), tous deux recouverts de
+    petites stries ou dents. Les meules sont séparées par une distance fixe, et cette distance est le réglage de
+    mouture : plus large pour les moutures grossières comme la cafetière à piston, plus étroite pour les moutures
+    fines comme l'espresso. Lorsque les meules tournent, les grains sont happés, réduits et poussés vers l'espace,
+    et seules les particules assez petites pour franchir cet espace ressortent de l'autre côté.
+  </p>
+  <p>
+    C'est la différence mécanique avec un moulin à lame, qui utilise une seule lame tournant vite, sans aucun
+    espace : elle continue simplement à hacher tout ce qui est encore assez gros pour être touché. Seattle Coffee
+    Gear décrit le résultat comme "ajuster une cible mouvante" : laissez-le tourner un peu plus longtemps et la
+    mouture devient plus fine en moyenne, mais sans aucun contrôle sur l'uniformité de taille des morceaux.
+  </p>
+
+  <h2>Pourquoi l'espace fixe compte pour le goût</h2>
+  <p>
+    Le café extrait en fonction de la surface et du temps : les particules plus petites ont plus de surface et
+    extraient plus vite, les plus grosses extraient plus lentement. Si une préparation contient à la fois des
+    particules très fines et très grossières dans l'eau en même temps, les fines peuvent déjà être surextraites
+    (goût amer) tandis que les grossières sont encore sous-extraites (goût acide ou faible), dans la même tasse.
+    Les <a href={S.atk.url}>tests de moulins à meules d'America's Test Kitchen</a> font de la régularité de
+    mouture le critère de test principal, précisément parce qu'une plage de tailles de particules plus étroite est
+    ce qui permet à tout ce qui est dans la tasse d'extraire à un rythme plus semblable.
+  </p>
+
+  <h2>Ce qu'un moulin à meules ne vous dira pas</h2>
+  <p>
+    Un moulin à meules vous donne un réglage de mouture reproductible et ajustable. Il ne garantit pas à lui seul
+    que deux moulins différents produisent exactement la même taille de particule au "réglage 12", et les chiffres
+    de microns par cran annoncés par les fabricants sont souvent optimistes. Consultez{' '}
+    <a href="/guides/burr-grinder-microns-per-step-myth/">pourquoi les chiffres de "microns par cran" sont
+    généralement faux (en anglais)</a> pour comprendre pourquoi, ainsi que{' '}
+    <a href="/guides/conical-vs-flat-burrs/">meules coniques contre plates (en anglais)</a> et{' '}
+    <a href="/guides/stepped-vs-stepless-grinders/">moulins à réglage étagé contre continu (en anglais)</a> pour
+    voir comment la forme des meules et le type de réglage changent ce que vous obtenez réellement.
+  </p>
+
+  <p>
+    Pour faire correspondre un réglage de mouture à une méthode d'infusion une fois votre moulin à meules en main,
+    commencez par le <a href={grindSizeChartHref}>tableau de taille de mouture</a>.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    locale="fr"
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: "le mécanisme à espace fixe et la comparaison avec le moulin à lame" },
+      { ...S.atk, note: 'la régularité de mouture comme facteur déterminant de la qualité du moulin' },
+    ]}
+  />
+</Article>

@@ -1,0 +1,129 @@
+---
+/**
+ * German translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
+ * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
+ * publication names always do in this rollout. Two outbound links (burr-grinder-microns-per-step-myth,
+ * conical-vs-flat-burrs) are still untranslated, so they keep the existing "(auf Englisch)"
+ * fallback label precedent from de/mahlwerk-finder.astro; the third (stepped-vs-stepless-grinders)
+ * is also untranslated and gets the same treatment. grind-size-chart is already translated, so it
+ * routes through translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/what-is-a-burr-grinder-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/de/was-ist-eine-mahlwerkmuehle/';
+const title = 'Was ist eine Mahlwerkmühle?';
+const description =
+  'Eine Mahlwerkmühle zerkleinert Kaffee zwischen zwei abrasiven Flächen mit festem Abstand, statt ihn mit einer rotierenden Klinge zu zerhacken. Dieser feste Abstand ist es, was den Mahlgrad wiederholbar macht.';
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, "Burr Grinder vs. Blade Grinder: Why It Matters"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/burr-grinder-vs-blade-grinder',
+  },
+  atk: {
+    label: "America's Test Kitchen, burr coffee grinder reviews",
+    url: 'https://www.americastestkitchen.com/equipment-reviews/1926-burr-grinders',
+  },
+};
+
+const faq = [
+  {
+    q: 'Was ist eine Mahlwerkmühle, einfach erklärt?',
+    a: 'Eine Kaffeemühle, die Bohnen zwischen zwei Mahlwerken (geriffelten oder gezahnten Scheiben oder Kegeln) mit festem Abstand zerkleinert. Kaffee gelangt erst hindurch, wenn er klein genug für diesen Spalt ist, sodass jedes austretende Partikel fast die gleiche Größe hat.',
+  },
+  {
+    q: 'Was ist der Unterschied zwischen einer Mahlwerkmühle und einer Schlagmühle?',
+    a: 'Eine Schlagmühle hat eine einzelne rotierende Klinge, die Bohnen zerhackt, solange sie läuft, ohne festen Spalt, der das Ergebnis steuert: manche Stücke werden fein, manche grob, egal wie lange man sie laufen lässt. Der feste Spalt einer Mahlwerkmühle sorgt dafür, dass die Partikelgröße durch den Spalt selbst bestimmt wird, nicht durch die Zeit, was sie wiederholbar macht.',
+  },
+  {
+    q: 'Warum ist eine gleichmäßige Mahlung überhaupt wichtig?',
+    a: 'Ungleichmäßige Partikelgrößen extrahieren in der gleichen Brühzeit unterschiedlich schnell: feine Partikel überextrahieren und schmecken bitter, während grobe unterextrahieren und sauer oder dünn schmecken, in derselben Tasse zur gleichen Zeit. Der engere Größenbereich einer Mahlwerkmühle sorgt dafür, dass mehr vom Mahlgut mit ungefähr der gleichen Rate extrahiert.',
+  },
+  {
+    q: 'Sind alle Mahlwerkmühlen gleich?',
+    a: 'Nein. Mahlwerksform (konisch oder flach), Mahlwerksgröße, Material und Einstellmechanismus variieren alle. Siehe Kegel- vs. Scheibenmahlwerke und gestufte vs. stufenlose Mühlen, um zu sehen, wie sich diese Unterschiede auswirken.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="kevin"
+  eyebrow="Ratgeber"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Was ist eine Mahlwerkmühle', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Der konische Mahlwerksmechanismus einer Kaffeemühle, mit Bohnen in der Nähe" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> Eine Mahlwerkmühle zerkleinert Kaffee zwischen zwei abrasiven Flächen, genannt
+      Mahlwerke, die einen festen Abstand haben, statt ihn mit einer rotierenden Klinge zu zerhacken. Kaffee tritt
+      erst aus, wenn ein Partikel klein genug ist, um durch diesen Spalt zu passen, sodass jedes austretende
+      Partikel fast die gleiche Größe hat. Ändere den Spalt, und du änderst den Mahlgrad: Das ist die ganze Idee.
+    </p>
+  </div>
+
+  <h2>Wie eine Mahlwerkmühle tatsächlich funktioniert</h2>
+  <p>
+    In einer Mahlwerkmühle fallen Bohnen zwischen zwei Mahlwerke, entweder einen Kegel innerhalb eines Rings
+    (konische Mahlwerke) oder zwei einander zugewandte flache Scheiben (Scheibenmahlwerke), beide mit kleinen
+    Riffeln oder Zähnen bedeckt. Die Mahlwerke sitzen in einem festen Abstand, und dieser Abstand ist die
+    Mahlgradeinstellung: weiter für grobe Mahlungen wie French Press, enger für feine Mahlungen wie Espresso.
+    Während die Mahlwerke rotieren, werden Bohnen erfasst, zerkleinert und zum Spalt gedrückt, und nur Partikel, die
+    klein genug sind, um durch den Spalt zu passen, kommen auf der anderen Seite heraus.
+  </p>
+  <p>
+    Das ist der mechanische Unterschied zu einer Schlagmühle, die eine einzelne, schnell rotierende Klinge ohne
+    jeden Spalt verwendet: Sie zerhackt einfach weiter, was noch groß genug ist, um getroffen zu werden. Seattle
+    Coffee Gear beschreibt das Ergebnis als "ein bewegliches Ziel einstellen": Lässt man sie etwas länger laufen,
+    wird die Mahlung im Schnitt feiner, aber ohne jede Kontrolle darüber, wie gleichmäßig groß die Stücke sind.
+  </p>
+
+  <h2>Warum der feste Spalt für den Geschmack wichtig ist</h2>
+  <p>
+    Kaffee extrahiert nach Oberfläche und Zeit: kleinere Partikel haben mehr Oberfläche und extrahieren schneller,
+    größere extrahieren langsamer. Wenn ein Brühvorgang sowohl sehr feine als auch sehr grobe Partikel gleichzeitig
+    im Wasser hat, können die feinen bereits überextrahiert sein (bitterer Geschmack), während die groben noch
+    unterextrahiert sind (saurer oder dünner Geschmack), in derselben Tasse. <a href={S.atk.url}>America's Test
+    Kitchens Mahlwerkmühlen-Tests</a> machen die Mahlgleichmäßigkeit selbst zum zentralen Prüfkriterium, gerade
+    weil ein engerer Partikelgrößenbereich dafür sorgt, dass alles in der Tasse mit annähernd der gleichen Rate
+    extrahiert.
+  </p>
+
+  <h2>Was dir eine Mahlwerkmühle nicht verrät</h2>
+  <p>
+    Eine Mahlwerkmühle gibt dir eine wiederholbare, einstellbare Mahlgradeinstellung. Sie garantiert für sich allein
+    nicht, dass zwei verschiedene Mühlen bei "Einstellung 12" exakt die gleiche Partikelgröße erzeugen, und von
+    Herstellern angegebene Mikrometerwerte pro Klick oder Stufe sind oft optimistisch. Siehe{' '}
+    <a href="/guides/burr-grinder-microns-per-step-myth/">warum "Mikrometer pro Stufe"-Angaben meist falsch sind
+    (auf Englisch)</a> für die Gründe, und <a href="/guides/conical-vs-flat-burrs/">Kegel- vs. Scheibenmahlwerke
+    (auf Englisch)</a> sowie <a href="/guides/stepped-vs-stepless-grinders/">gestufte vs. stufenlose Mühlen
+    (auf Englisch)</a> dafür, wie Mahlwerksform und Einstellungsart das tatsächliche Ergebnis verändern.
+  </p>
+
+  <p>
+    Um eine Mahlgradeinstellung einer Brühmethode zuzuordnen, sobald du eine Mahlwerkmühle hast, fang mit der{' '}
+    <a href={grindSizeChartHref}>Mahlgrad-Tabelle</a> an.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+
+  <Sources
+    locale="de"
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'der Mechanismus des festen Spalts und der Vergleich mit der Schlagmühle' },
+      { ...S.atk, note: 'Mahlgleichmäßigkeit als ausschlaggebender Faktor für die Mühlenqualität' },
+    ]}
+  />
+</Article>

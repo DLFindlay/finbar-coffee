@@ -155,6 +155,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wann-mahlscheiben-wechseln/',
     fr: '/fr/quand-remplacer-les-meules/',
   },
+  '/guides/what-is-a-burr-grinder/': {
+    es: '/es/que-es-un-molinillo-de-muelas/',
+    de: '/de/was-ist-eine-mahlwerkmuehle/',
+    fr: '/fr/quest-ce-quun-moulin-a-meules/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

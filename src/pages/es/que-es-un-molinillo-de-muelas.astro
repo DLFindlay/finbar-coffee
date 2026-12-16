@@ -1,0 +1,130 @@
+---
+/**
+ * Spanish translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 22). Standalone beginner explainer, no shared data file or diagram.
+ * Author and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
+ * publication names always do in this rollout. Two outbound links (burr-grinder-microns-per-step-myth,
+ * conical-vs-flat-burrs) are still untranslated, so they keep the existing "(en inglés)" fallback
+ * label precedent from es/buscador-de-muelas.astro; the third (stepped-vs-stepless-grinders) is
+ * also untranslated and gets the same treatment. grind-size-chart is already translated, so it
+ * routes through translationsFor with no fallback label.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/what-is-a-burr-grinder-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/es/que-es-un-molinillo-de-muelas/';
+const title = '¿Qué es un molinillo de muelas?';
+const description =
+  'Un molinillo de muelas tritura el café entre dos superficies abrasivas separadas por una distancia fija, en lugar de trocearlo con una cuchilla giratoria. Esa distancia fija es lo que hace que el tamaño de molienda sea repetible.';
+const CHECKED = '2026-12-09';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+
+const S = {
+  scg: {
+    label: 'Seattle Coffee Gear, "Burr Grinder vs. Blade Grinder: Why It Matters"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/burr-grinder-vs-blade-grinder',
+  },
+  atk: {
+    label: "America's Test Kitchen, burr coffee grinder reviews",
+    url: 'https://www.americastestkitchen.com/equipment-reviews/1926-burr-grinders',
+  },
+};
+
+const faq = [
+  {
+    q: '¿Qué es un molinillo de muelas, en pocas palabras?',
+    a: 'Un molinillo de café que tritura los granos entre dos muelas (discos o conos con relieve o dentados) separadas por una distancia fija. El café solo pasa al otro lado una vez que es lo bastante pequeño para caber en ese hueco, así que cada partícula que sale tiene un tamaño muy parecido.',
+  },
+  {
+    q: '¿Cuál es la diferencia entre un molinillo de muelas y uno de cuchillas?',
+    a: 'Un molinillo de cuchillas tiene una única cuchilla giratoria que trocea los granos mientras esté en marcha, sin ningún hueco fijo que controle el resultado: algunas piezas acaban finas, otras gruesas, por mucho tiempo que lo dejes funcionando. El hueco fijo de un molinillo de muelas hace que el tamaño de partícula lo determine ese hueco, no el tiempo, que es lo que lo vuelve repetible.',
+  },
+  {
+    q: '¿Por qué importa realmente la uniformidad de la molienda?',
+    a: 'Los tamaños de partícula desiguales se extraen a ritmos distintos en el mismo tiempo de preparación: las partículas finas sobreextraen y saben amargas mientras que las gruesas subextraen y saben ácidas o flojas, en la misma taza al mismo tiempo. El rango de tamaños más estrecho de un molinillo de muelas hace que más del café molido se extraiga a un ritmo parecido.',
+  },
+  {
+    q: '¿Son todos los molinillos de muelas iguales?',
+    a: 'No. La forma de la muela (cónica o plana), su tamaño, el material y el mecanismo de ajuste varían todos. Consulta muelas cónicas frente a planas y molinillos de ajuste escalonado frente a continuo para ver cómo influyen esas diferencias.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  author="kevin"
+  eyebrow="Guía"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Qué es un molinillo de muelas', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="El mecanismo de muela cónica de un molinillo de café, con granos cerca" />
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> un molinillo de muelas tritura el café entre dos superficies abrasivas, llamadas
+      muelas, separadas por una distancia fija, en lugar de trocearlo con una cuchilla giratoria. El café solo sale
+      una vez que una partícula es lo bastante pequeña para pasar por ese hueco, así que cada partícula que sale
+      tiene un tamaño muy parecido. Cambia el hueco y cambias el tamaño de molienda: esa es toda la idea.
+    </p>
+  </div>
+
+  <h2>Cómo funciona realmente un molinillo de muelas</h2>
+  <p>
+    Dentro de un molinillo de muelas, los granos caen entre dos muelas, ya sea un cono dentro de un anillo (muelas
+    cónicas) o dos discos planos enfrentados (muelas planas), ambos cubiertos de pequeños relieves o dientes. Las
+    muelas se sitúan a una distancia fija, y esa distancia es el ajuste de molienda: más ancha para moliendas
+    gruesas como la prensa francesa, más estrecha para moliendas finas como el espresso. A medida que las muelas
+    giran, los granos quedan atrapados, se trocean y se empujan hacia el hueco, y solo las partículas lo bastante
+    pequeñas para pasar por ese hueco llegan al otro lado.
+  </p>
+  <p>
+    Esa es la diferencia mecánica con un molinillo de cuchillas, que usa una única cuchilla que gira rápido sin
+    ningún hueco: simplemente sigue troceando lo que todavía sea lo bastante grande para que lo golpee. Seattle
+    Coffee Gear describe el resultado como "ajustar un objetivo en movimiento": déjalo funcionar un poco más y la
+    molienda se vuelve más fina de media, pero sin ningún control sobre lo uniformes que sean los trozos.
+  </p>
+
+  <h2>Por qué importa el hueco fijo para el sabor</h2>
+  <p>
+    El café se extrae en función de la superficie y el tiempo: las partículas más pequeñas tienen más superficie y
+    extraen más rápido, las más grandes extraen más despacio. Si una preparación tiene partículas muy finas y muy
+    gruesas en el agua al mismo tiempo, las finas ya pueden estar sobreextraídas (con sabor amargo) mientras que las
+    gruesas siguen subextraídas (con sabor ácido o flojo), en la misma taza. Las reseñas de molinillos de muelas
+    de <a href={S.atk.url}>America's Test Kitchen</a> hacen de la uniformidad de molienda la prueba principal,
+    precisamente porque un rango de tamaños de partícula más estrecho es lo que permite que todo en la taza se
+    extraiga a un ritmo más parecido.
+  </p>
+
+  <h2>Lo que un molinillo de muelas no te dirá</h2>
+  <p>
+    Un molinillo de muelas te da un ajuste de molienda repetible y ajustable. Por sí solo no garantiza que dos
+    molinillos distintos produzcan exactamente el mismo tamaño de partícula en el "ajuste 12", y las cifras de
+    micras por paso que indican los fabricantes suelen ser optimistas. Consulta{' '}
+    <a href="/guides/burr-grinder-microns-per-step-myth/">por qué las cifras de "micras por paso" suelen estar
+    equivocadas (en inglés)</a> para saber por qué, y <a href="/guides/conical-vs-flat-burrs/">muelas cónicas
+    frente a planas (en inglés)</a> y <a href="/guides/stepped-vs-stepless-grinders/">molinillos de ajuste
+    escalonado frente a continuo (en inglés)</a> para ver cómo la forma de la muela y el tipo de ajuste cambian lo
+    que realmente obtienes.
+  </p>
+
+  <p>
+    Para hacer coincidir un ajuste de molienda con un método de preparación una vez que tengas un molinillo de
+    muelas, empieza por la <a href={grindSizeChartHref}>tabla de tamaño de molienda</a>.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    locale="es"
+    checked={CHECKED}
+    items={[
+      { ...S.scg, note: 'el mecanismo de hueco fijo y la comparación con el molinillo de cuchillas' },
+      { ...S.atk, note: 'la uniformidad de molienda como factor determinante de la calidad del molinillo' },
+    ]}
+  />
+</Article>

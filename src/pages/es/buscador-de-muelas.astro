@@ -18,6 +18,7 @@ import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').es ?? '/guides/burr-replacement-timing/';
+const whatIsABurrGrinderHref = translationsFor('/guides/what-is-a-burr-grinder/').es ?? '/guides/what-is-a-burr-grinder/';
 
 const path = '/es/buscador-de-muelas/';
 const title = 'Buscador de muelas: encuentra un tipo y tamaño de muela en nuestra comparativa de molinillos';
@@ -95,7 +96,7 @@ const faq = [
       </p>
       <p>
         Para saber qué cambia realmente el tipo y tamaño de muela en tu molienda, consulta
-        <a href="/guides/what-is-a-burr-grinder/">qué es un molinillo de muelas (en inglés)</a> y
+        <a href={whatIsABurrGrinderHref}>qué es un molinillo de muelas</a> y
         <a href="/guides/conical-vs-flat-burrs/">muelas cónicas frente a planas (en inglés)</a>. Si estás
         intentando averiguar si es hora de reemplazar las muelas, nuestra
         <a href={burrReplacementTimingHref}>guía de cuándo reemplazar las muelas</a> cubre
