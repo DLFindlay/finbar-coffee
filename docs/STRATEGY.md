@@ -6936,3 +6936,39 @@ separate shared diagram component that would need a `locale` prop first). Only
 Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
 entire effort — unresolved, no free workaround. None of the shipped translation work, batch 52
 included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation, batch 53: best-way-to-store-coffee-beans
+
+Translated `/guides/best-way-to-store-coffee-beans/` into es/de/fr (Seattle Coffee Gear/Clive
+Coffee-sourced storage guide, `live: STAGE.bestWayToStoreCoffeeBeans` = 2026-12-13, already live).
+
+Carries an inline `<svg>` bar chart (illustrative air-exposure ranking across five storage
+choices) built directly in the page from a plain JS array, wrapped in `DiagramFigure` — same
+pattern as batch 52's pour-order diagram, no separate component, translated in place with no
+locale-prop work needed. All three cross-links on this page (`freezing-coffee`,
+`coffee-grinder-gift-guide`, `coffee-freshness-15-15-15-rule`) are still genuinely
+future-`STAGE`'d (2027-04-05, 2026-12-18, 2027-01-21 respectively), so the source's own
+`isLive()` conditionals were kept as-is, with no fallback rendered when closed, matching the
+English source's own behavior. The "sources disagree" framing on the freezer (Seattle Coffee
+Gear allows it for a careful long-term batch, Clive Coffee advises against it outright) was
+preserved explicitly in all three translations rather than flattened into a single answer.
+
+Checks: `astro check` 364 files/0 errors/0 warnings/0 hints; `build` 577 pages; `check-links`
+36228 links/578 pages; `check-copy` 574 pages; `check-mobile` 576 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on
+the French file: 95 real curly apostrophes, 0 literal backslash-escape sequences.
+
+Commit: `a816356` (translation, includes the `i18n.ts` registration).
+
+Running total: 39 of 97 guide/tool/recipe pages now have es/de/fr translations.
+
+Remaining untranslated candidates to check next (per the corrected `isLive()` test):
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso` — each needs the same per-page
+diagram check (inline SVG vs. separate shared component). `how-to-zero-a-grinder-dial`'s
+`GrinderZeroDiagram.astro` still looks the most likely to need a `locale` prop addition before
+it can be translated, not yet confirmed by inspection.
+
+Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
+entire effort — unresolved, no free workaround. None of the shipped translation work, batch 53
+included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
