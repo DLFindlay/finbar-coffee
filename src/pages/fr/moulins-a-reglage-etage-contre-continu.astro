@@ -1,0 +1,169 @@
+---
+/**
+ * French translation of /guides/stepped-vs-stepless-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 24). Named grinder models and brand names (1Zpresso J-Ultra, Comandante
+ * C40 Mk4, Fellow Opus, Baratza Encore ESP, Niche Zero, DF64 Gen 2, Timemore Sculptor 078, Eureka
+ * Mignon Specialità, Baratza Sette 270/270Wi, Mazzer Philos, Mahlkönig EK43S) stay untranslated,
+ * as product names always do in this rollout. g.step_note is read raw from the dataset (English),
+ * matching the established precedent in fr/quiz-moulin.astro and fr/comment-nous-testons.astro.
+ * /grinders/ and single-dose-vs-hopper-grinders are both still untranslated (the former gated
+ * behind Phase 2), so they keep the "(en anglais)" fallback label.
+ */
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/fr/moulins-a-reglage-etage-contre-continu/';
+const title = 'Moulins à réglage étagé contre continu : ce que le clic vous apporte vraiment';
+const description =
+  'Les moulins à réglage étagé se déplacent par clics fixes que vous pouvez répéter ; les moulins continus se déplacent sans à-coups et demandent vos propres repères. Ce que l’adjustment_type et la taille de pas de chaque entrée du jeu de données signifient en pratique.';
+
+const stepped = grinders.filter((g) => g.adjustment_type === 'stepped-clicks');
+const stepless = grinders.filter((g) => g.adjustment_type === 'stepless');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestStepped = [...stepped].sort(byPrice).slice(0, 3);
+const cheapestStepless = [...stepless].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Le réglage continu est-il toujours plus précis que le réglage étagé ?',
+    a: 'Pas automatiquement. La précision vient de la petitesse de chaque mouvement, pas du fait que le mécanisme ait un cran ou non. Un moulin étagé avec des clics de 8 microns (comme le <a href="https://1zpresso.coffee/j-ultra/">1Zpresso J-Ultra</a>, selon sa propre fiche) se déplace par incréments plus fins que beaucoup de moulins continus réglés au jugé. Ce que le réglage continu vous apporte vraiment, c’est un point entre deux clics, pas forcément un réglage plus fin.',
+  },
+  {
+    q: 'Puis-je noter un réglage continu et le retrouver de façon fiable ?',
+    a: 'Seulement si le moulin a un repère de référence que vous pouvez lire avec précision, comme la bague numérotée du DF64 Gen 2 ou du Niche Zero. Sans cela, vous faites correspondre un repère à l’œil, ce qui est plus difficile à reproduire exactement que de compter des clics sur un moulin étagé.',
+  },
+  {
+    q: 'Les moulins hybrides résolvent-ils ce compromis ?',
+    a: 'C’est fait pour. Le Baratza Sette 270 et le Mazzer Philos associent tous deux un réglage macro étagé (pour arriver vite dans la bonne plage) à une bague de micro-réglage continu (pour affiner dans ce pas) : environ 270 combinaisons sur le Sette, contre l’un ou l’autre seul.',
+  },
+  {
+    q: 'La taille des clics varie-t-elle beaucoup entre moulins étagés ?',
+    a: 'Oui. Dans notre jeu de données, les tailles de clic vont des 8,0 microns par clic du 1Zpresso J-Ultra jusqu’aux environ 30 microns par clic du Comandante C40 Mk4 (réductible avec sa pièce optionnelle Red Clix). Le nombre de clics seul ne dit pas la résolution. Vérifiez le chiffre de microns par clic.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.steppedVsStepless}
+  eyebrow="Conseils d’achat"
+  author="laura"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Moulins à réglage étagé contre continu', path }]}
+  schema={[faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Une main tournant la bague de réglage d’un moulin à espresso, dosant du café moulu dans un porte-filtre" />}
+
+  <p>
+    « Étagé » et « continu » décrivent la façon dont un moulin se déplace entre les réglages de
+    mouture, et le jeu de données derrière notre <a href="/grinders/">comparatif de moulins (en
+    anglais)</a> étiquette chaque modèle avec l’une de quatre valeurs : stepped-clicks, stepless,
+    hybrid ou numbered-dial. Voici ce que chacune change vraiment pour la personne qui tourne la
+    bague.
+  </p>
+
+  <h2>Étagé : des clics fixes que vous pouvez compter et répéter</h2>
+  <p>
+    Un moulin étagé se déplace entre un nombre fixe de crans, des clics que vous pouvez sentir et
+    compter. Tournez quatre clics plus fin aujourd’hui, tournez quatre clics en arrière demain, et
+    vous êtes au même réglage. Le compromis est que vous ne pouvez atterrir que sur l’un de ces
+    points fixes ; si la mouture que vous voulez se trouve entre deux clics, vous ne pouvez pas
+    l’atteindre.
+  </p>
+  <p>
+    Ce qui varie beaucoup entre moulins étagés, c’est la finesse de chaque clic individuel. Dans
+    notre jeu de données, le <a href={grinderHref('1zpresso-j-ultra')}>1Zpresso J-Ultra</a> se
+    déplace de <a href="https://1zpresso.coffee/j-ultra/">8,0 microns par clic</a> sur 100 clics par
+    tour, tandis que le <a href={grinderHref('comandante-c40-mk4')}>Comandante C40 Mk4</a> se
+    déplace d’environ 30 microns par clic (sa pièce optionnelle Red Clix double le nombre de clics
+    pour réduire cela de moitié). Un moulin avec moins de clics plus grossiers et un autre avec
+    beaucoup de clics fins sont tous deux « étagés », mais l’un vous donne bien plus de contrôle.
+  </p>
+  <p>
+    Certains moulins étagés divisent aussi leur plage en un réglage macro numéroté plus une
+    molette fine séparée. Le <a href={grinderHref('fellow-opus')}>Fellow Opus</a> associe une
+    bague extérieure (1–11) à une micro-bague intérieure (−2 à +2), et le{' '}
+    <a href={grinderHref('baratza-encore-esp')}>Baratza Encore ESP</a> utilise 40 crans répartis en
+    une plage micro centrée sur l’espresso (1–20) et une plage plus grossière (21–40) sur la même
+    bague.
+  </p>
+
+  <h2>Continu : réglage sans à-coups, pas de crans à atteindre</h2>
+  <p>
+    Un moulin continu n’a pas de clics fixes. Le porte-meule se déplace sans à-coups, donc en
+    théorie vous pouvez atterrir sur n’importe quelle taille de mouture dans sa plage plutôt que
+    sur le clic le plus proche. Dans notre jeu de données, ce groupe comprend des moulins à dose
+    unique comme le <a href={grinderHref('niche-zero')}>Niche Zero</a>, le{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a> et le{' '}
+    <a href={grinderHref('timemore-sculptor-078')}>Timemore Sculptor 078</a>, plus un électrique à
+    trémie, le <a href={grinderHref('eureka-mignon-specialita')}>Eureka Mignon Specialità</a>.
+  </p>
+  <p>
+    Le hic, c’est la répétabilité. Sans repère numéroté, revenir « là où vous étiez hier » signifie
+    faire correspondre un repère à l’œil plutôt que compter des clics. C’est plus difficile à
+    reproduire exactement et plus facile de se tromper subtilement. Les moulins qui atténuent cela
+    donnent à la bague de réglage une échelle numérotée ou marquée que vous pouvez lire avec
+    précision, plutôt qu’une bague nue et sans marque.
+  </p>
+
+  <h2>Hybride : une plage macro étagée, une plage micro continue</h2>
+  <p>
+    Trois moulins de notre jeu de données utilisent un mécanisme à deux étages conçu pour prendre
+    le meilleur des deux : un réglage macro étagé vous amène vite dans la bonne plage générale, et
+    un micro-réglage continu (ou étagé très fin) affine à l’intérieur. Le{' '}
+    <a href={grinderHref('baratza-sette-270')}>Baratza Sette 270</a> et son jumeau, le{' '}
+    <a href={grinderHref('baratza-sette-270wi')}>Sette 270Wi</a>, associent 31 réglages macro à une
+    bague micro à 9 positions (environ 270 combinaisons) ; le{' '}
+    <a href={grinderHref('mazzer-philos')}>Mazzer Philos</a> fait de même avec des pas d’environ 6
+    microns dans son mode micro. Le{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a> utilise une molette numérotée
+    unique (1–11) plutôt que l’un ou l’autre mécanisme, d’où son étiquetage séparé en
+    numbered-dial.
+  </p>
+
+  {(cheapestStepped.length > 0 || cheapestStepless.length > 0) && (
+    <>
+      <h2>Exemples concrets à chaque gamme de prix</h2>
+      <p>Le moins cher d’abord dans chaque groupe, extrait en direct de notre jeu de données.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petit écran)">
+        <table>
+          <thead><tr><th scope="col">Réglage</th><th scope="col">Moulin</th><th scope="col">Prix vérifié</th><th scope="col">Taille de pas, telle que publiée</th></tr></thead>
+          <tbody>
+            {cheapestStepped.map((g) => (
+              <tr><th scope="row">Étagé</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+            {cheapestStepless.map((g) => (
+              <tr><th scope="row">Continu</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Lequel acheter</h2>
+  <ul>
+    <li>Vous passez entre deux ou trois recettes fixes et voulez y revenir exactement : un moulin étagé avec une taille de clic fine.</li>
+    <li>Vous réglez petit à petit et voulez la possibilité d’un point entre deux clics : continu, idéalement avec une bague de référence numérotée.</li>
+    <li>Vous voulez des changements grossiers rapides et un affinage fin dans un même moulin : un hybride, au prix plus élevé des moulins hybrides.</li>
+  </ul>
+
+  <p>
+    Consultez le type de réglage, la taille de meule et le prix de chaque moulin dans le{' '}
+    <a href="/grinders/">comparatif de moulins (en anglais)</a>, ou lisez{' '}
+    <a href="/guides/single-dose-vs-hopper-grinders/">moulins à dose unique contre moulins à
+    trémie (en anglais)</a> pour l’autre grande distinction dans la façon dont les moulins sont
+    construits.
+  </p>
+
+  <Faq items={faq} />
+</Article>

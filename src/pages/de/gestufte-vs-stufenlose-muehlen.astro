@@ -1,0 +1,168 @@
+---
+/**
+ * German translation of /guides/stepped-vs-stepless-grinders/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 24). Named grinder models and brand names (1Zpresso J-Ultra, Comandante
+ * C40 Mk4, Fellow Opus, Baratza Encore ESP, Niche Zero, DF64 Gen 2, Timemore Sculptor 078, Eureka
+ * Mignon Specialità, Baratza Sette 270/270Wi, Mazzer Philos, Mahlkönig EK43S) stay untranslated,
+ * as product names always do in this rollout. g.step_note is read raw from the dataset (English),
+ * matching the established precedent in de/muehlen-quiz.astro and de/wie-wir-testen.astro.
+ * /grinders/ and single-dose-vs-hopper-grinders are both still untranslated (the former gated
+ * behind Phase 2), so they keep the "(auf Englisch)" fallback label.
+ */
+import { grinderHref, STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+import { grinders, displayName } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const path = '/de/gestufte-vs-stufenlose-muehlen/';
+const title = 'Gestufte vs. stufenlose Mühlen: was dir der Klick wirklich bringt';
+const description =
+  'Gestufte Mühlen bewegen sich in festen Klicks, die du wiederholen kannst; stufenlose Mühlen bewegen sich kontinuierlich und brauchen deine eigenen Notizen. Was adjustment_type und die Schrittgröße jedes Datensatzeintrags in der Praxis bedeuten.';
+
+const stepped = grinders.filter((g) => g.adjustment_type === 'stepped-clicks');
+const stepless = grinders.filter((g) => g.adjustment_type === 'stepless');
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestStepped = [...stepped].sort(byPrice).slice(0, 3);
+const cheapestStepless = [...stepless].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Ist stufenlos immer präziser als gestuft?',
+    a: 'Nicht automatisch. Präzision kommt daher, wie klein jede Bewegung ist, nicht davon, ob der Mechanismus eine Rastung hat. Eine gestufte Mühle mit 8-Mikrometer-Klicks (wie der <a href="https://1zpresso.coffee/j-ultra/">1Zpresso J-Ultra</a>, laut eigener Spezifikation) bewegt sich in feineren Schritten als viele stufenlose Mühlen, die nach Gefühl eingestellt werden. Was stufenlos dir wirklich bringt, ist eine Einstellung zwischen zwei Klicks, nicht garantiert eine feinere Einstellung.',
+  },
+  {
+    q: 'Kann ich eine stufenlose Einstellung notieren und zuverlässig wiederfinden?',
+    a: 'Nur wenn die Mühle eine Referenzmarkierung hat, die du präzise ablesen kannst, wie den nummerierten Ring der DF64 Gen 2 oder der Niche Zero. Ohne eine solche gleichst du eine Markierung nach Auge ab, was schwerer exakt zu wiederholen ist als Klicks an einer gestuften Mühle zu zählen.',
+  },
+  {
+    q: 'Lösen Hybridmühlen diesen Kompromiss?',
+    a: 'Sie sind dafür gebaut. Die Baratza Sette 270 und die Mazzer Philos kombinieren beide eine gestufte Grobeinstellung (um schnell in den richtigen Bereich zu kommen) mit einem stufenlosen Feinverstellring (um innerhalb dieses Schritts fein abzustimmen): etwa 270 Kombinationen bei der Sette, gegenüber nur einem der beiden Mechanismen allein.',
+  },
+  {
+    q: 'Variiert die Klickgröße zwischen gestuften Mühlen stark?',
+    a: 'Ja. In unserem Datensatz reichen die Klickgrößen von 8,0 Mikrometern pro Klick beim 1Zpresso J-Ultra bis zu etwa 30 Mikrometern pro Klick beim Comandante C40 Mk4 (reduzierbar mit dessen optionalem Red-Clix-Teil). Die Klickanzahl allein sagt dir nichts über die Auflösung. Prüfe den Wert für Mikrometer pro Klick.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.steppedVsStepless}
+  eyebrow="Kaufberatung"
+  author="laura"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Gestufte vs. stufenlose Mühlen', path }]}
+  schema={[faqSchema(faq)]}
+>
+  {hero && <ArticleHero src={hero} alt="Eine Hand, die den Einstellring einer Espressomühle dreht und gemahlenen Kaffee in einen Siebträger dosiert" />}
+
+  <p>
+    "Gestuft" und "stufenlos" beschreiben, wie sich eine Mühle zwischen Mahlgradeinstellungen
+    bewegt, und der Datensatz hinter unserem <a href="/grinders/">Mühlenvergleich (auf
+    Englisch)</a> kennzeichnet jedes Modell mit einem von vier Werten: stepped-clicks, stepless,
+    hybrid oder numbered-dial. Das ändert sich für die Person, die am Rad dreht, tatsächlich.
+  </p>
+
+  <h2>Gestuft: feste Klicks, die du zählen und wiederholen kannst</h2>
+  <p>
+    Eine gestufte Mühle bewegt sich zwischen einer festen Anzahl von Rasten, Klicks, die du fühlen
+    und zählen kannst. Dreh heute vier Klicks feiner, dreh morgen vier Klicks zurück, und du bist
+    bei derselben Einstellung. Der Kompromiss ist, dass du nur auf einem dieser festen Punkte
+    landen kannst; sitzt der gewünschte Mahlgrad zwischen zwei Klicks, kannst du ihn nicht
+    erreichen.
+  </p>
+  <p>
+    Was zwischen gestuften Mühlen stark variiert, ist, wie fein jeder einzelne Klick ist. In
+    unserem Datensatz bewegt sich der <a href={grinderHref('1zpresso-j-ultra')}>1Zpresso J-Ultra</a>{' '}
+    um <a href="https://1zpresso.coffee/j-ultra/">8,0 Mikrometer pro Klick</a> über 100 Klicks pro
+    Umdrehung, während der <a href={grinderHref('comandante-c40-mk4')}>Comandante C40 Mk4</a> sich
+    um etwa 30 Mikrometer pro Klick bewegt (sein optionales Red-Clix-Teil verdoppelt die
+    Klickanzahl, um das zu halbieren). Eine Mühle mit weniger, gröberen Klicks und eine mit vielen
+    feinen Klicks sind beide "gestuft", aber eine gibt dir weit mehr Kontrolle.
+  </p>
+  <p>
+    Manche gestuften Mühlen teilen ihren Bereich auch in eine nummerierte Grobeinstellung plus ein
+    separates Feinrad. Die <a href={grinderHref('fellow-opus')}>Fellow Opus</a> kombiniert einen
+    äußeren Ring (1–11) mit einem inneren Mikro-Ring (−2 bis +2), und die{' '}
+    <a href={grinderHref('baratza-encore-esp')}>Baratza Encore ESP</a> nutzt 40 Stufen, aufgeteilt
+    in einen espressofokussierten Mikrobereich (1–20) und einen gröberen Bereich (21–40) auf
+    demselben Ring.
+  </p>
+
+  <h2>Stufenlos: kontinuierliche Verstellung, keine Rasten zu treffen</h2>
+  <p>
+    Eine stufenlose Mühle hat keine festen Klicks. Der Mahlwerksträger bewegt sich kontinuierlich,
+    sodass du theoretisch jeden Mahlgrad innerhalb ihres Bereichs erreichen kannst, statt nur den
+    nächstgelegenen Klick. In unserem Datensatz gehören zu dieser Gruppe Single-Dose-Mühlen wie die{' '}
+    <a href={grinderHref('niche-zero')}>Niche Zero</a>, die{' '}
+    <a href={grinderHref('df64-gen-2')}>DF64 Gen 2</a> und die{' '}
+    <a href={grinderHref('timemore-sculptor-078')}>Timemore Sculptor 078</a>, plus eine
+    Trichtermühle, die <a href={grinderHref('eureka-mignon-specialita')}>Eureka Mignon
+    Specialità</a>.
+  </p>
+  <p>
+    Der Haken ist die Wiederholbarkeit. Ohne eine nummerierte Referenz bedeutet die Rückkehr zu
+    "wo du gestern warst", eine Markierung nach Auge abzugleichen, statt Klicks zu zählen. Das ist
+    schwerer exakt zu treffen und leichter subtil daneben zu liegen. Mühlen, die das abmildern,
+    geben dem Einstellring eine nummerierte oder markierte Skala, die du präzise ablesen kannst,
+    statt eines blanken, unmarkierten Rings.
+  </p>
+
+  <h2>Hybrid: ein gestufter Grobbereich, ein stufenloser Feinbereich</h2>
+  <p>
+    Drei Mühlen in unserem Datensatz verwenden einen zweistufigen Mechanismus, der das Beste aus
+    beidem vereinen soll: Eine gestufte Grobeinstellung bringt dich schnell in den richtigen
+    allgemeinen Bereich, und eine stufenlose (oder sehr fein gestufte) Feinverstellung stimmt
+    innerhalb davon ab. Die <a href={grinderHref('baratza-sette-270')}>Baratza Sette 270</a> und
+    ihre Schwester, die <a href={grinderHref('baratza-sette-270wi')}>Sette 270Wi</a>, kombinieren
+    31 Grobeinstellungen mit einem 9-Positionen-Feinring (etwa 270 Kombinationen); die{' '}
+    <a href={grinderHref('mazzer-philos')}>Mazzer Philos</a> macht dasselbe mit etwa
+    6-Mikrometer-Schritten in ihrem Feinmodus. Die{' '}
+    <a href={grinderHref('mahlkonig-ek43s')}>Mahlkönig EK43S</a> verwendet statt eines der beiden
+    Mechanismen ein einziges nummeriertes Rad (1–11), weshalb sie separat als numbered-dial
+    gekennzeichnet ist.
+  </p>
+
+  {(cheapestStepped.length > 0 || cheapestStepless.length > 0) && (
+    <>
+      <h2>Konkrete Beispiele in jeder Preisklasse</h2>
+      <p>Günstigste zuerst in jeder Gruppe, live aus unserem Datensatz gezogen.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <thead><tr><th scope="col">Verstellung</th><th scope="col">Mühle</th><th scope="col">Preis geprüft</th><th scope="col">Schrittgröße, wie angegeben</th></tr></thead>
+          <tbody>
+            {cheapestStepped.map((g) => (
+              <tr><th scope="row">Gestuft</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+            {cheapestStepless.map((g) => (
+              <tr><th scope="row">Stufenlos</th><td><a href={grinderHref(g.id)}>{displayName(g)}</a></td><td>{money(g.price_usd)}</td><td>{g.step_note ?? '—'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Welche solltest du kaufen</h2>
+  <ul>
+    <li>Du wechselst zwischen zwei oder drei festen Rezepten und willst exakt zu ihnen zurückkehren: eine gestufte Mühle mit feiner Klickgröße.</li>
+    <li>Du stellst dich langsam ein und willst die Option einer Einstellung zwischen Klicks: stufenlos, idealerweise mit einem nummerierten Referenzring.</li>
+    <li>Du willst schnelle Grobänderungen und Feinabstimmung in einer Mühle: ein Hybrid, zum höheren Preis der Hybridmühlen.</li>
+  </ul>
+
+  <p>
+    Sieh dir den Verstellungstyp, die Mahlwerksgröße und den Preis jeder Mühle im{' '}
+    <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> an, oder lies{' '}
+    <a href="/guides/single-dose-vs-hopper-grinders/">Single-Dose- vs. trichterbetriebene Mühlen
+    (auf Englisch)</a> für die andere große Unterscheidung bei der Bauweise von Mühlen.
+  </p>
+
+  <Faq items={faq} />
+</Article>

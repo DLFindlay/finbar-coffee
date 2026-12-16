@@ -165,6 +165,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/kegel-vs-scheibenmahlwerke/',
     fr: '/fr/meules-coniques-contre-plates/',
   },
+  '/guides/stepped-vs-stepless-grinders/': {
+    es: '/es/molinillos-de-ajuste-escalonado-frente-a-continuo/',
+    de: '/de/gestufte-vs-stufenlose-muehlen/',
+    fr: '/fr/moulins-a-reglage-etage-contre-continu/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

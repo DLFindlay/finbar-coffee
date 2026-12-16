@@ -3,11 +3,11 @@
  * French translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
  * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. burr-grinder-microns-per-step-myth and
- * stepped-vs-stepless-grinders are still untranslated, so they keep the existing "(en anglais)"
- * fallback label precedent from fr/chercheur-de-meules.astro. conical-vs-flat-burrs and
- * grind-size-chart are both already translated (the former backfilled in batch 23), so they route
- * through translationsFor with no fallback label.
+ * publication names always do in this rollout. burr-grinder-microns-per-step-myth is still
+ * untranslated, so it keeps the existing "(en anglais)" fallback label precedent from
+ * fr/chercheur-de-meules.astro. conical-vs-flat-burrs, grind-size-chart and (as of batch 24)
+ * stepped-vs-stepless-grinders are all already translated, so they route through translationsFor
+ * with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -24,6 +24,7 @@ const description =
 const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
 const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').fr ?? '/guides/conical-vs-flat-burrs/';
+const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').fr ?? '/guides/stepped-vs-stepless-grinders/';
 
 const S = {
   scg: {
@@ -109,7 +110,7 @@ const faq = [
     <a href="/guides/burr-grinder-microns-per-step-myth/">pourquoi les chiffres de "microns par cran" sont
     généralement faux (en anglais)</a> pour comprendre pourquoi, ainsi que{' '}
     <a href={conicalVsFlatBurrsHref}>meules coniques contre plates</a> et{' '}
-    <a href="/guides/stepped-vs-stepless-grinders/">moulins à réglage étagé contre continu (en anglais)</a> pour
+    <a href={steppedVsSteplessHref}>moulins à réglage étagé contre continu</a> pour
     voir comment la forme des meules et le type de réglage changent ce que vous obtenez réellement.
   </p>
 

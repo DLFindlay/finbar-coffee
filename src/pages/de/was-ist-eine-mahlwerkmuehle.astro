@@ -3,11 +3,11 @@
  * German translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
  * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. burr-grinder-microns-per-step-myth and
- * stepped-vs-stepless-grinders are still untranslated, so they keep the existing "(auf Englisch)"
- * fallback label precedent from de/mahlwerk-finder.astro. conical-vs-flat-burrs and
- * grind-size-chart are both already translated (the former backfilled in batch 23), so they route
- * through translationsFor with no fallback label.
+ * publication names always do in this rollout. burr-grinder-microns-per-step-myth is still
+ * untranslated, so it keeps the existing "(auf Englisch)" fallback label precedent from
+ * de/mahlwerk-finder.astro. conical-vs-flat-burrs, grind-size-chart and (as of batch 24)
+ * stepped-vs-stepless-grinders are all already translated, so they route through translationsFor
+ * with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -24,6 +24,7 @@ const description =
 const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
 const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
+const steppedVsSteplessHref = translationsFor('/guides/stepped-vs-stepless-grinders/').de ?? '/guides/stepped-vs-stepless-grinders/';
 
 const S = {
   scg: {
@@ -108,8 +109,8 @@ const faq = [
     Herstellern angegebene Mikrometerwerte pro Klick oder Stufe sind oft optimistisch. Siehe{' '}
     <a href="/guides/burr-grinder-microns-per-step-myth/">warum "Mikrometer pro Stufe"-Angaben meist falsch sind
     (auf Englisch)</a> für die Gründe, und <a href={conicalVsFlatBurrsHref}>Kegel- vs. Scheibenmahlwerke</a>
-    sowie <a href="/guides/stepped-vs-stepless-grinders/">gestufte vs. stufenlose Mühlen
-    (auf Englisch)</a> dafür, wie Mahlwerksform und Einstellungsart das tatsächliche Ergebnis verändern.
+    sowie <a href={steppedVsSteplessHref}>gestufte vs. stufenlose Mühlen</a> dafür, wie
+    Mahlwerksform und Einstellungsart das tatsächliche Ergebnis verändern.
   </p>
 
   <p>
