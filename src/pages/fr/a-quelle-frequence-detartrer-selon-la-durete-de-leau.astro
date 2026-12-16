@@ -1,0 +1,197 @@
+---
+/**
+ * French translation of /guides/descale-by-water-hardness/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 27). Citation/author labels (Nespresso, Seattle Coffee Gear, De'Longhi) stay
+ * untranslated, as publication and brand names always do in this rollout; their URLs are
+ * unchanged. HARDNESS_BANDS.label values ('Soft', 'Moderately hard', 'Hard', 'Very hard') are a
+ * closed four-item vocabulary rendered as the main table's row headers, so unlike step_note/
+ * best_for they are translated here via a small local bandLabel map rather than read raw.
+ * water-hardness-by-state and best-water-for-coffee are both still untranslated, so they keep the
+ * "(en anglais)" fallback label; descale-schedule-generator is already translated and routes
+ * through translationsFor with no fallback label.
+ */
+import { STAGE, isLive } from '../../lib/pages';
+import { HARDNESS_BANDS, HARDNESS_SOURCE, type HardnessClass } from '../../lib/water-hardness';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-by-water-hardness-hero.jpg';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/fr/a-quelle-frequence-detartrer-selon-la-durete-de-leau/';
+const generatorHref = translationsFor('/descale-schedule-generator/').fr ?? '/descale-schedule-generator/';
+const generatorLive = isLive('/descale-schedule-generator/');
+const bestWaterLive = isLive('/guides/best-water-for-coffee/');
+
+const title = 'À quelle fréquence détartrer, selon la dureté de votre eau';
+const description =
+  'Les calendriers de détartrage des fabricants sont construits autour de la dureté de l’eau, pas d’un nombre de mois fixe. Voici ce que recommandent réellement Nespresso, De’Longhi et d’autres pour chaque tranche de dureté, et les signes qui disent « maintenant », quel que soit le calendrier.';
+const CHECKED = '2026-12-08';
+
+const bandLabel: Record<HardnessClass, string> = {
+  Soft: 'Douce',
+  'Moderately hard': 'Moyennement dure',
+  Hard: 'Dure',
+  'Very hard': 'Très dure',
+};
+
+const S = {
+  nespresso: {
+    label: 'Nespresso, "How often should I descale my machine?"',
+    url: 'https://www.contact.nespresso.com/faq/pl/en/detail/11600',
+  },
+  scgDescale: {
+    label: 'Seattle Coffee Gear, "How to Descale Your Espresso Machine"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/how-to-descale-espresso-machine',
+  },
+  scgAsking: {
+    label: 'Seattle Coffee Gear, "Why Does My Machine Keep Asking Me to Descale?"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/machine-keeps-asking-to-descale',
+  },
+  delonghi: {
+    label: 'De’Longhi, "How to Descale a Coffee Machine"',
+    url: 'https://www.delonghi.com/en-us/e/r/descale-coffee-machine',
+  },
+};
+
+const faq = [
+  {
+    q: 'Ma machine a un réglage de dureté de l’eau intégré. Dois-je quand même vérifier mon propre chiffre ?',
+    a: `Oui. Le réglage ne fonctionne que s'il est exact. La plupart des alertes de détartrage intégrées comptent les utilisations ou les jours par rapport à la valeur de dureté que vous avez saisie lors de la configuration, et ${S.delonghi.label} note que certaines machines sont livrées avec cette valeur réglée par défaut par le fabricant plutôt que sur l'eau réelle de votre robinet. Un réglage erroné fait que l'alerte se déclenche au mauvais moment, dans un sens ou dans l'autre.`,
+  },
+  {
+    q: 'Puis-je simplement détartrer selon un calendrier fixe et ignorer le chiffre de dureté ?',
+    a: `Vous le pouvez, mais vous détartrerez soit plus que nécessaire (gaspillant du détartrant et usant la machine avec une eau douce), soit moins que nécessaire (laissant le calcaire s'accumuler avec une eau dure). ${S.nespresso.label} donne directement l'ampleur de cet écart : l'eau douce s'étire jusqu'à 3-6 mois entre deux détartrages, l'eau dure nécessite 1-2 mois. C'est une différence de plus de 3 fois que l'approche du calendrier fixe ignore.`,
+  },
+  {
+    q: 'Le vinaigre est-il un substitut acceptable à une véritable solution de détartrage ?',
+    a: `Non. ${S.scgAsking.label} est direct là-dessus : "Skip vinegar entirely" (évitez complètement le vinaigre). L'acidité du vinaigre n'est pas formulée pour les joints et les matériaux internes d'une machine à espresso comme l'est un détartrant conçu pour cela (des produits à base d'acide citrique comme Urnex Dezcal, ou la propre solution du fabricant), et les résidus de vinaigre sont plus difficiles à rincer complètement, ce qui peut altérer les prochains cafés.`,
+  },
+  {
+    q: 'Pourquoi mon voyant de détartrage se rallume-t-il juste après que je viens de détartrer ?',
+    a: `Quelques causes courantes, selon ${S.scgAsking.label} : le cycle ne s'est pas enregistré comme totalement terminé, le réglage de dureté est plus élevé que celui de votre eau réelle (donc le compteur se réinitialise sur un cycle plus court que nécessaire), ou la machine ignore qu'un filtre à eau est installé et compte les utilisations comme s'il n'y en avait pas. Vérifier ces trois points en premier évite un second détartrage inutile.`,
+  },
+  {
+    q: 'Une machine prosumer (échangeur de chaleur, double chaudière) se détartre-t-elle de la même façon ?',
+    a: `Pas toujours de façon sûre en bricolage soi-même. ${S.scgAsking.label} signale que "prosumer heat exchanger and dual boiler machines have complex water circuits where descaling solution can become trapped" (les machines prosumer à échangeur de chaleur et double chaudière ont des circuits d'eau complexes où la solution de détartrage peut rester piégée), et recommande un détartrage professionnel pour ces machines plutôt que le même cycle que sur une machine plus simple à chaudière unique.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.descaleByWaterHardness}
+  eyebrow="Statistiques sur le café"
+  author="finbar"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'À quelle fréquence détartrer, selon la dureté de votre eau', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Nettoyage et entretien du bac d’égouttage et des composants d’une machine à espresso" />
+  <p>
+    Les consignes de détartrage de chaque fabricant reviennent toutes à la même variable : la
+    dureté de votre eau. Nespresso indique les trois niveaux directement : "Hard water: every 1–2
+    months. Medium hardness: every 2–3 months. Soft water: every 3–6 months" (eau dure : tous les
+    1-2 mois ; dureté moyenne : tous les 2-3 mois ; eau douce : tous les 3-6 mois)
+    (<a href={S.nespresso.url} target="_blank" rel="noopener noreferrer">{S.nespresso.label}</a>),
+    et les recommandations générales de Seattle Coffee Gear se situent dans la même fourchette :
+    "every two to three months for daily home use, but this varies significantly based on your
+    water hardness. Hard water areas may need monthly descaling" (tous les deux à trois mois pour
+    un usage domestique quotidien, mais cela varie fortement selon la dureté de votre eau ; les
+    zones d'eau dure peuvent nécessiter un détartrage mensuel)
+    (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
+    Vérifier <a href="/guides/water-hardness-by-state/">la dureté médiane de votre État (en anglais)</a>{' '}
+    est le moyen le plus rapide de savoir où vous vous situez réellement dans cette fourchette.
+  </p>
+
+  <h2>Fréquence de détartrage, par tranche de dureté</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+    <table>
+      <thead><tr><th scope="col">Tranche de dureté</th><th scope="col">mg/L en CaCO₃</th><th scope="col">Intervalle de détartrage typique</th></tr></thead>
+      <tbody>
+        {HARDNESS_BANDS.map((b) => (
+          <tr>
+            <th scope="row">{bandLabel[b.label]}</th>
+            <td>{b.mgL}</td>
+            <td>
+              {b.label === 'Soft' && 'Tous les 3-6 mois'}
+              {b.label === 'Moderately hard' && 'Tous les 2-3 mois'}
+              {b.label === 'Hard' && 'Tous les 1-2 mois'}
+              {b.label === 'Very hard' && 'Mensuel, ou plus tôt si votre machine le signale avant'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Ces intervalles proviennent des consignes des fabricants, construites autour de trois niveaux
+    nommés (douce, moyenne, dure) ; la ligne « très dure » ci-dessus est une extrapolation propre à
+    ce site, à partir de la remarque de Seattle Coffee Gear selon laquelle les zones d'eau dure
+    peuvent nécessiter des cycles mensuels, appliquée à la tranche de classification la plus dure
+    de{' '}
+    <a href="/guides/water-hardness-by-state/">notre jeu de données par État (en anglais)</a>,
+    sourcé auprès de {HARDNESS_SOURCE.publisher}. Ce n'est pas un chiffre distinct du fabricant pour
+    cette tranche précise. Si votre machine a son propre compteur de détartrage intégré, ce
+    compteur prévaut sur tout calendrier général présenté ici, une fois réglé sur la dureté réelle
+    de votre eau.
+  </p>
+
+  <h2>Signes qui l’emportent sur le calendrier</h2>
+  <p>
+    Un calendrier est un point de départ, pas une garantie. Détartrez plus tôt que prévu si vous
+    remarquez un débit plus lent que la normale depuis la tête de groupe ou la lance vapeur, une
+    machine qui met plus de temps à atteindre la température d'infusion, des cognements ou
+    crachotements inhabituels de la pompe, ou un goût plat et terne qui persiste même après avoir
+    nettoyé le porte-filtre et le panier. Ce sont les symptômes concrets du calcaire qui rétrécit
+    les conduits internes et isole les éléments chauffants, quoi que dise le calendrier.
+  </p>
+
+  <h2>Ce qu’il ne faut pas utiliser</h2>
+  <p>
+    {S.scgAsking.label} est catégorique sur un raccourci courant : <q>Skip vinegar entirely</q>{' '}
+    (évitez complètement le vinaigre). Utilisez un détartrant conçu pour les machines à espresso
+    (un produit à base d'acide citrique comme Urnex Dezcal, ou la propre solution de marque de
+    votre fabricant) plutôt que du vinaigre, à la fois parce que le vinaigre n'est pas formulé pour
+    les joints internes de la machine et parce que ses résidus sont plus difficiles à rincer
+    complètement avant votre prochain café.
+  </p>
+
+  <p>
+    Si vous diagnostiquez une machine qui redemande un détartrage juste après que vous en avez déjà
+    fait un, commencez par le réglage de dureté lui-même. Consultez{' '}
+    <a href="/guides/water-hardness-by-state/">la dureté de l'eau par État américain (en anglais)</a>{' '}
+    pour voir comment se classe votre État, et revérifiez la valeur configurée sur votre machine
+    avant de supposer qu'elle est défectueuse.
+  </p>
+  {generatorLive && (
+    <p>
+      Vous voulez une date précise plutôt qu'une fourchette ? Le{' '}
+      <a href={generatorHref}>générateur de calendrier de détartrage</a> prend votre État et votre
+      dernière date de détartrage et calcule votre prochaine échéance, avec un rappel calendrier en
+      un seul geste.
+    </p>
+  )}
+  {bestWaterLive && (
+    <p>
+      Les mêmes minéraux qui entartrent une machine affectent aussi le goût de l'extraction ; voyez
+      notre{' '}
+      <a href="/guides/best-water-for-coffee/">guide de la meilleure eau pour le café (en anglais)</a>{' '}
+      pour cet autre aspect de la question.
+    </p>
+  )}
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.nespresso, note: 'le calendrier de détartrage en trois niveaux (dure/moyenne/douce)' },
+      { ...S.scgDescale, note: 'recommandations générales sur la fréquence de détartrage et les symptômes d’accumulation de calcaire' },
+      { ...S.scgAsking, note: 'mise en garde sur le vinaigre, dépannage des alertes répétées et nuance sur les machines prosumer' },
+      { ...S.delonghi, note: 'comment le réglage de dureté intégré d’une machine pilote sa propre alerte de détartrage' },
+    ]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>

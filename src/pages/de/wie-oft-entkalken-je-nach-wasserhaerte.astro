@@ -1,0 +1,196 @@
+---
+/**
+ * German translation of /guides/descale-by-water-hardness/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 27). Citation/author labels (Nespresso, Seattle Coffee Gear, De'Longhi) stay
+ * untranslated, as publication and brand names always do in this rollout; their URLs are
+ * unchanged. HARDNESS_BANDS.label values ('Soft', 'Moderately hard', 'Hard', 'Very hard') are a
+ * closed four-item vocabulary rendered as the main table's row headers, so unlike step_note/
+ * best_for they are translated here via a small local bandLabel map rather than read raw.
+ * water-hardness-by-state and best-water-for-coffee are both still untranslated, so they keep the
+ * "(auf Englisch)" fallback label; descale-schedule-generator is already translated and routes
+ * through translationsFor with no fallback label.
+ */
+import { STAGE, isLive } from '../../lib/pages';
+import { HARDNESS_BANDS, HARDNESS_SOURCE, type HardnessClass } from '../../lib/water-hardness';
+import { translationsFor } from '../../lib/i18n';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/descale-by-water-hardness-hero.jpg';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/de/wie-oft-entkalken-je-nach-wasserhaerte/';
+const generatorHref = translationsFor('/descale-schedule-generator/').de ?? '/descale-schedule-generator/';
+const generatorLive = isLive('/descale-schedule-generator/');
+const bestWaterLive = isLive('/guides/best-water-for-coffee/');
+
+const title = 'Wie oft entkalken, je nach Wasserhärte';
+const description =
+  'Die Entkalkungspläne der Hersteller richten sich nach der Wasserhärte, nicht nach einer festen Monatszahl. Das empfehlen Nespresso, De’Longhi und andere tatsächlich für jede Härtestufe, plus die Anzeichen, die "jetzt" sagen, egal was der Kalender meint.';
+const CHECKED = '2026-12-08';
+
+const bandLabel: Record<HardnessClass, string> = {
+  Soft: 'Weich',
+  'Moderately hard': 'Mittelhart',
+  Hard: 'Hart',
+  'Very hard': 'Sehr hart',
+};
+
+const S = {
+  nespresso: {
+    label: 'Nespresso, "How often should I descale my machine?"',
+    url: 'https://www.contact.nespresso.com/faq/pl/en/detail/11600',
+  },
+  scgDescale: {
+    label: 'Seattle Coffee Gear, "How to Descale Your Espresso Machine"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/how-to-descale-espresso-machine',
+  },
+  scgAsking: {
+    label: 'Seattle Coffee Gear, "Why Does My Machine Keep Asking Me to Descale?"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/machine-keeps-asking-to-descale',
+  },
+  delonghi: {
+    label: 'De’Longhi, "How to Descale a Coffee Machine"',
+    url: 'https://www.delonghi.com/en-us/e/r/descale-coffee-machine',
+  },
+};
+
+const faq = [
+  {
+    q: 'Meine Maschine hat eine eingebaute Wasserhärte-Einstellung. Sollte ich trotzdem meinen eigenen Wert prüfen?',
+    a: `Ja. Die Einstellung funktioniert nur, wenn sie stimmt. Die meisten eingebauten Entkalkungswarnungen zählen Nutzungen oder Tage gegen den Härtewert, den du bei der Einrichtung eingegeben hast, und ${S.delonghi.label} weist darauf hin, dass manche Maschinen ab Werk mit dem Standardwert des Herstellers statt mit deinem tatsächlichen Leitungswasserwert ausgeliefert werden. Eine falsche Einstellung bedeutet, dass die Warnung zum falschen Zeitpunkt in beide Richtungen auslöst.`,
+  },
+  {
+    q: 'Kann ich einfach nach einem festen Zeitplan entkalken und den Härtewert ignorieren?',
+    a: `Du kannst, aber dann entkalkst du entweder öfter als nötig (verschwendet Entkalker und Maschinenverschleiß bei weichem Wasser) oder seltener als nötig (lässt Kalk sich bei hartem Wasser aufbauen). ${S.nespresso.label} nennt direkt, wie groß diese Spanne ist: weiches Wasser reicht bis zu 3-6 Monate zwischen Entkalkungen, hartes Wasser braucht 1-2 Monate. Das ist ein mehr als dreifacher Unterschied, den der feste Zeitplan ignoriert.`,
+  },
+  {
+    q: 'Ist Essig ein akzeptabler Ersatz für eine richtige Entkalkungslösung?',
+    a: `Nein. ${S.scgAsking.label} ist da eindeutig: "Skip vinegar entirely" (Essig komplett meiden). Die Säure im Essig ist nicht für die Dichtungen und inneren Materialien einer Espressomaschine geeignet, wie es ein speziell dafür gemachter Entkalker ist (zitronensäurebasierte Produkte wie Urnex Dezcal, oder die eigene Lösung des Herstellers), und Essigrückstände lassen sich schwerer vollständig ausspülen, was die nächsten Bezüge beeinträchtigen kann.`,
+  },
+  {
+    q: 'Warum geht meine Entkalkungsanzeige direkt wieder an, nachdem ich gerade entkalkt habe?',
+    a: `Ein paar häufige Ursachen laut ${S.scgAsking.label}: Der Zyklus wurde nicht als vollständig abgeschlossen registriert, die Härteeinstellung ist höher als dein tatsächliches Wasser (sodass der Zähler mit einem kürzeren Zyklus zurückgesetzt wird, als er müsste), oder die Maschine weiß nicht, dass ein Wasserfilter installiert ist, und zählt Nutzungen, als wäre er nicht da. Diese drei Punkte zuerst zu prüfen erspart eine unnötige zweite Entkalkung.`,
+  },
+  {
+    q: 'Entkalkt man eine Prosumer-Maschine (Wärmetauscher, Doppelkessel) genauso?',
+    a: `Nicht in jedem Fall sicher als DIY-Aufgabe. ${S.scgAsking.label} weist darauf hin, dass "prosumer heat exchanger and dual boiler machines have complex water circuits where descaling solution can become trapped" (Prosumer-Maschinen mit Wärmetauscher und Doppelkessel haben komplexe Wasserkreisläufe, in denen sich Entkalkungslösung festsetzen kann), und empfiehlt für solche Maschinen eine professionelle Entkalkung statt desselben Zyklus wie bei einer einfacheren Einzelkessel-Maschine.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.descaleByWaterHardness}
+  eyebrow="Kaffeestatistiken"
+  author="finbar"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wie oft entkalken, je nach Wasserhärte', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Reinigung und Wartung der Abtropfschale und Komponenten einer Espressomaschine" />
+  <p>
+    Die Entkalkungsvorgaben jedes Herstellers laufen auf dieselbe Variable hinaus: wie hart dein
+    Wasser ist. Nespresso nennt die drei Stufen direkt: "Hard water: every 1–2 months. Medium
+    hardness: every 2–3 months. Soft water: every 3–6 months" (hartes Wasser: alle 1-2 Monate;
+    mittlere Härte: alle 2-3 Monate; weiches Wasser: alle 3-6 Monate)
+    (<a href={S.nespresso.url} target="_blank" rel="noopener noreferrer">{S.nespresso.label}</a>),
+    und die allgemeine Empfehlung von Seattle Coffee Gear liegt im selben Bereich: "every two to
+    three months for daily home use, but this varies significantly based on your water hardness.
+    Hard water areas may need monthly descaling" (alle zwei bis drei Monate bei täglichem
+    Hausgebrauch, aber das variiert deutlich je nach deiner Wasserhärte; Gebiete mit hartem Wasser
+    brauchen eventuell monatliche Entkalkung)
+    (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
+    Der schnellste Weg herauszufinden, auf welcher Seite dieser Spanne du tatsächlich liegst, ist{' '}
+    <a href="/guides/water-hardness-by-state/">die Medianhärte deines US-Bundesstaates zu prüfen (auf Englisch)</a>.
+  </p>
+
+  <h2>Entkalkungshäufigkeit nach Härtestufe</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (scrollt seitlich auf kleinen Bildschirmen)">
+    <table>
+      <thead><tr><th scope="col">Härtestufe</th><th scope="col">mg/L als CaCO₃</th><th scope="col">Typisches Entkalkungsintervall</th></tr></thead>
+      <tbody>
+        {HARDNESS_BANDS.map((b) => (
+          <tr>
+            <th scope="row">{bandLabel[b.label]}</th>
+            <td>{b.mgL}</td>
+            <td>
+              {b.label === 'Soft' && 'Alle 3-6 Monate'}
+              {b.label === 'Moderately hard' && 'Alle 2-3 Monate'}
+              {b.label === 'Hard' && 'Alle 1-2 Monate'}
+              {b.label === 'Very hard' && 'Monatlich, oder früher, falls deine Maschine es zuerst anzeigt'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Diese Intervalle stammen aus Herstellervorgaben rund um drei benannte Stufen (weich, mittel,
+    hart); die Zeile "sehr hart" oben ist eine eigene Extrapolation dieser Seite aus Seattle Coffee
+    Gears Hinweis, dass Gebiete mit hartem Wasser monatliche Zyklen brauchen könnten, angewendet auf
+    die härteste Klassifizierungsstufe in{' '}
+    <a href="/guides/water-hardness-by-state/">unserem Datensatz nach Bundesstaat (auf Englisch)</a>,
+    mit Quelle bei {HARDNESS_SOURCE.publisher}. Es ist keine separate Herstellerangabe für diese
+    konkrete Stufe. Hat deine Maschine einen eigenen eingebauten Entkalkungszähler, hat dieser
+    Zähler Vorrang vor jedem allgemeinen Zeitplan hier, sobald er auf deine tatsächliche
+    Wasserhärte eingestellt ist.
+  </p>
+
+  <h2>Anzeichen, die den Kalender außer Kraft setzen</h2>
+  <p>
+    Ein Zeitplan ist ein Ausgangspunkt, keine Garantie. Entkalke früher als geplant, wenn du einen
+    langsameren Fluss als gewöhnlich aus Brühkopf oder Dampfdüse bemerkst, eine Maschine, die
+    länger braucht, um Brühtemperatur zu erreichen, ungewöhnliches Klopfen oder Spucken der Pumpe,
+    oder einen flachen, stumpfen Geschmack, der auch nach dem Reinigen von Siebträger und Sieb
+    nicht verschwindet. Das sind die praktischen Symptome von Kalk, der innere Leitungen verengt
+    und Heizelemente isoliert, unabhängig davon, was der Kalender sagt.
+  </p>
+
+  <h2>Was nicht verwenden</h2>
+  <p>
+    {S.scgAsking.label} ist bei einer verbreiteten Abkürzung unmissverständlich: <q>Skip vinegar
+    entirely</q> (Essig komplett meiden). Verwende einen Entkalker, der für Espressomaschinen
+    gemacht ist (ein zitronensäurebasiertes Produkt wie Urnex Dezcal, oder die eigene Markenlösung
+    deines Herstellers) statt Essig, sowohl weil Essig nicht für die inneren Dichtungen der
+    Maschine formuliert ist als auch weil seine Rückstände sich schwerer vollständig ausspülen
+    lassen, bevor du den nächsten Bezug ziehst.
+  </p>
+
+  <p>
+    Suchst du den Fehler bei einer Maschine, die direkt nach dem Entkalken schon wieder eine
+    Entkalkung verlangt, fang bei der Härteeinstellung selbst an. Sieh dir{' '}
+    <a href="/guides/water-hardness-by-state/">die Wasserhärte nach US-Bundesstaat an (auf Englisch)</a>,
+    um zu sehen, wie dein Bundesstaat abschneidet, und prüfe den eingestellten Wert deiner Maschine
+    erneut gegen diesen Wert, bevor du von einem Defekt ausgehst.
+  </p>
+  {generatorLive && (
+    <p>
+      Willst du ein konkretes Datum statt eines Bereichs? Der{' '}
+      <a href={generatorHref}>Entkalkungskalender-Generator</a> nimmt deinen Bundesstaat und dein
+      letztes Entkalkungsdatum und berechnet, wann du als Nächstes dran bist, mit einer
+      Kalendererinnerung per Fingertipp.
+    </p>
+  )}
+  {bestWaterLive && (
+    <p>
+      Dieselben Mineralien, die eine Maschine verkalken, beeinflussen auch den Extraktionsgeschmack;
+      siehe unseren{' '}
+      <a href="/guides/best-water-for-coffee/">Leitfaden zum besten Wasser für Kaffee (auf Englisch)</a>{' '}
+      für diese andere Seite davon.
+    </p>
+  )}
+
+  <Faq items={faq} />
+  <Sources
+    items={[
+      { ...S.nespresso, note: 'der dreistufige Entkalkungsplan (hart/mittel/weich)' },
+      { ...S.scgDescale, note: 'allgemeine Entkalkungshäufigkeit und Symptome von Kalkablagerungen' },
+      { ...S.scgAsking, note: 'Essig-Warnung, Fehlersuche bei wiederholten Warnungen und Hinweis zu Prosumer-Maschinen' },
+      { ...S.delonghi, note: 'wie die eingebaute Härteeinstellung einer Maschine ihre eigene Entkalkungswarnung steuert' },
+    ]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

@@ -3,7 +3,8 @@
  * Spanish translation of /descale-schedule-generator/ (docs/STRATEGY.md -> "Full-site translation").
  * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
  * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
- * guides it's built from stay English, labeled "(en inglés)".
+ * guides it's built from stay English, labeled "(en inglés)"; descale-by-water-hardness is now
+ * translated (batch 27), so it routes through translationsFor with no fallback label.
  */
 import Base from '../../layouts/Base.astro';
 import DescaleGenerator from '../../components/DescaleGenerator.svelte';
@@ -12,9 +13,11 @@ import ToolMeta from '../../components/ToolMeta.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import heroImage from '../../assets/stock/articles/descale-generator-hero.jpg';
 import { HARDNESS_SOURCE } from '../../lib/water-hardness';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const path = '/es/generador-de-calendario-de-descalcificacion/';
+const descaleByHardnessHref = translationsFor('/guides/descale-by-water-hardness/').es ?? '/guides/descale-by-water-hardness/';
 const title = 'Generador de calendario de descalcificación';
 const description =
   'Elige tu estado y la fecha de tu última descalcificación, y obtén una estimación de la próxima basada en la dureza mediana del agua de tu estado, con un recordatorio de un toque para Google Calendar.';
@@ -80,9 +83,8 @@ const faq = [
         La cal es calcio y magnesio disuelto que se separa de la solución dentro de la caldera y las tuberías
         de tu máquina. Cuanto más dura es tu agua, más rápido se acumula, por lo que una sola regla de "cada 3
         meses" o bien desperdicia descalcificador con agua blanda o deja que la cal se acumule con agua dura.
-        Nuestra <a href="/guides/descale-by-water-hardness/">guía de descalcificación según la dureza del agua
-        (en inglés)</a> tiene el desglose completo de los intervalos de referencia del fabricante por franja
-        de dureza, con citas.
+        Nuestra <a href={descaleByHardnessHref}>guía de descalcificación según la dureza del agua</a> tiene
+        el desglose completo de los intervalos de referencia del fabricante por franja de dureza, con citas.
       </p>
       <p>
         Las cifras de dureza detrás de ambas páginas provienen del conjunto de datos {HARDNESS_SOURCE.name} de{' '}

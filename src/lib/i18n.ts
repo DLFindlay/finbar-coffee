@@ -180,6 +180,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/single-dose-vs-trichtermuehlen/',
     fr: '/fr/moulins-a-dose-unique-contre-moulins-a-tremie/',
   },
+  '/guides/descale-by-water-hardness/': {
+    es: '/es/con-que-frecuencia-descalcificar-segun-la-dureza-del-agua/',
+    de: '/de/wie-oft-entkalken-je-nach-wasserhaerte/',
+    fr: '/fr/a-quelle-frequence-detartrer-selon-la-durete-de-leau/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
