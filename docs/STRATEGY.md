@@ -5926,3 +5926,47 @@ English pages go live. `why-is-my-coffee-sour-or-bitter` (3 refs, confirmed live
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 33: why-is-my-coffee-sour-or-bitter translated; 3 stale cross-links backfilled (commit 06e2a65)
+
+**Translation of `/guides/why-is-my-coffee-sour-or-bitter/` into es/de/fr.** Registered
+`/es/por-que-mi-cafe-esta-acido-o-amargo/`, `/de/warum-ist-mein-kaffee-sauer-oder-bitter/`,
+`/fr/pourquoi-mon-cafe-est-il-acide-ou-amer/` in `i18n.ts`'s `TRANSLATIONS` map. Full translation
+of the FAQ, the `HowToSchema` steps, the ordered checklist and the quick-reference table.
+`coffee-ratio-calculator`, `grind-size-chart` and `espresso-vs-pour-over-grind` (all already
+translated) are routed through `translationsFor` with no fallback label; `/grinders/` (still
+untranslated, gated behind Phase 2) keeps its "(en inglés)"/"(auf Englisch)"/"(en anglais)"
+fallback label. The conditional `brewing-by-roast-level` cross-link stays gated behind the same
+`isLive()` check as the English source (that page is future-`STAGE`'d to 2027-04-23, so the block
+does not render yet in any language) and links the untranslated English path when it eventually
+does — consistent with the batch-32 lesson that an unpublished page is not itself a translation
+candidate.
+
+**Cross-link backfill: 3 refs, all inside the batch-30 `espresso-vs-pour-over-grind`
+translations** (`es/espresso-vs-cafetera-goteo-molienda.astro`,
+`de/espresso-vs-filterkaffee-mahlgrad.astro`, `fr/espresso-contre-filtre-mouture.astro`) — a fresh
+`grep -rl "why-is-my-coffee-sour-or-bitter" src/pages/es src/pages/de src/pages/fr` found exactly
+these 3. All 3 used the usual English-title-plus-fallback-label pattern; each now routes through
+`translationsFor` with the real translated title and no fallback label, and each file's doc comment
+was updated accordingly.
+
+Full check suite green: `npx astro check` → 304 files, 0 errors (up from 301); `npm run build` → 517
+pages (up from 514); `npm run check-links` → 33685 internal links across 518 pages all resolve;
+`npm run check-copy` → 514 pages pass; `npm run check-mobile` → 516 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch → clean (only pre-existing `i18n.ts` doc-comment lines, no new prose).
+`git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`5697521`) before commit (`06e2a65`) and `HEAD^`
+matched `FETCH_HEAD` before push; pushed cleanly (`5697521..06e2a65`).
+
+**Running total:** 33 of 97 remaining hand-authored English pages translated (adds
+`why-is-my-coffee-sour-or-bitter`). `/grinders/` remains untranslated and the large remaining
+target, still gated behind Phase 2. `best-water-for-coffee` and `coffee-drinks-glossary` remain
+excluded from the candidate list until their `STAGE` dates pass. No further live, un-translated
+page with 3+ cross-link references was identified by a quick scan this round; the next batch should
+re-run the reference-count scan across the now-larger set of translated pages, or pick the next
+highest-reference-count live page from the original keyword-gap/cross-link audit.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
