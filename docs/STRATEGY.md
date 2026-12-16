@@ -7053,3 +7053,59 @@ Netlify deploy status: unchanged. Every deploy on this account has shown "Skippe
 credit usage exceeded" across every check run this session and prior sessions, with no change in
 reason or pattern. None of batches 52-55's shipped translation work is live on finbarcoffee.com.
 Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation batch 56: how-to-zero-a-grinder-dial (es/de/fr)
+
+Translated `/guides/how-to-zero-a-grinder-dial/` into Spanish, German and French. A house-authored
+how-to on finding the "kissing point" on a stepless or numbered-dial grinder and using it as a
+reference zero, with a `howToSchema` step list and an FAQ. No external sourced claims to
+paraphrase here; this is original content, not a sources-disagree page.
+
+This batch closed the diagram-locale gap flagged since batch 37 for this page specifically:
+unlike every inline SVG diagram handled in batches 52-55 (built page-locally from a plain JS
+array, needing no locale prop), this page's diagram is `GrinderZeroDiagram.astro`, a separate
+shared component with every string hardcoded in English. Added `locale?: Locale` support to it
+(new `GRINDER_ZERO_DIAGRAM_STRINGS` in `src/lib/i18n-strings.ts`), following the
+`CuppingDiagram.astro` precedent exactly: every string falls back to its original English default
+when `locale` is unset, so the existing unlocalized `<GrinderZeroDiagram />` usage on the English
+page renders byte-for-byte unchanged. `DiagramFigure` already accepted a `locale` prop (confirmed
+via its use alongside `CuppingDiagram` on the Spanish `coffee-tasting-terms` translation), so no
+further changes were needed there.
+
+All five internal cross-links (`grind-size-chart`, `why-is-my-coffee-sour-or-bitter`,
+`hand-grinder-vs-electric`, `best-coffee-grinders`, `grinder-quiz`) were confirmed already
+translated and routed through `translationsFor`. Note: an early draft of the Spanish translation
+hardcoded guessed slugs for `hand-grinder-vs-electric` and `grinder-quiz` (`molinillo-manual-o-
+electrico`, `cuestionario-de-molinillo`) that turned out to be wrong — the actual registered slugs
+are `molinillo-manual-frente-a-electrico` and `test-de-molinillo`. Caught before committing by
+checking `src/lib/i18n.ts` directly, and fixed by switching all five cross-link hrefs in the
+Spanish file to `translationsFor(...)` calls instead of hand-typed paths — the German and French
+files used `translationsFor` from the start. Worth keeping as the standing approach going forward:
+never hand-type a translated slug, always resolve it through `translationsFor`.
+
+Checks: `astro check` 373 files/0 errors/0 warnings/0 hints; `build` 586 pages; `check-links` 36624
+links/587 pages; `check-copy` 583 pages; `check-mobile` 585 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new pages and the updated
+`GrinderZeroDiagram.astro`. Unicode-escape verification on the French file: 49 real curly
+apostrophes rendered, 0 literal backslash-escape sequences.
+
+Commit: `72d7700` (translation, includes the `i18n.ts` registration, the `i18n-strings.ts` addition,
+and the `GrinderZeroDiagram.astro` locale-prop change). Fetched and compared against `FETCH_HEAD`
+before both commit and push; pushed cleanly with no concurrent-session conflicts.
+
+Running total: 42 of 97 guide/tool/recipe pages translated (confirmed via `grep -c "^  '/guides/"
+src/lib/i18n.ts`).
+
+Remaining untranslated candidates to check next: `nitro-vs-regular-cold-brew`,
+`ristretto-vs-lungo-vs-espresso` (both still need the per-page diagram check this batch and batches
+52-55 established), plus the longer-standing open items: the `james-hoffmann-moka-pot` dynamic
+`[slug].astro` recipe (still not investigated), the `glossary` hub (deferred pending
+`coffee-drinks-glossary` and `coffee-bean-and-roast-terms`), and the remaining
+`EspressoDiagram`/`RoastTimelineDiagram` locale-prop gap still blocking `what-is-espresso` and
+`coffee-bean-and-roast-terms` (now the only two diagram components left without locale support,
+now that `GrinderZeroDiagram` has it).
+
+Netlify deploy status: unchanged. Every deploy on this account has shown "Skipped due to account
+credit usage exceeded" across every check run this session and prior sessions, with no change in
+reason or pattern. None of batches 52-56's shipped translation work is live on finbarcoffee.com.
+Re-checking `netlify-open-deployments` next to confirm.
