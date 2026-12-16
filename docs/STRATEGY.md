@@ -6768,3 +6768,43 @@ prior batches.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 49: best-coffee-for-moka-pot → es/de/fr
+
+Translated `best-coffee-for-moka-pot` (Tasting Table-sourced roast/grind guide), confirmed live per
+the corrected `isLive()` test from batch 48 (`live: STAGE.bestCoffeeForMokaPot` = `2026-12-15`,
+before today's build date). No embedded diagram. Registered three new slugs in `src/lib/i18n.ts`:
+`/es/mejor-cafe-para-cafetera-moka/`, `/de/bester-kaffee-fuer-die-mokakanne/`,
+`/fr/meilleur-cafe-pour-cafetiere-italienne/`.
+
+All four of this page's cross-links (`moka-pots-compared`, `moka-pot-gaskets`,
+`moka-pot-grind-temperature-tamping`, `grind-size-chart`) are now translated, so all four are
+routed through `translationsFor` in each translation rather than the English source's own
+`isLive()` conditionals (same pattern as batch 47's cross-links into the moka cluster). No
+cross-link backfill needed -- `grep -rl "guides/best-coffee-for-moka-pot" src/pages/es src/pages/de
+src/pages/fr` found nothing pointing to it yet.
+
+Full check suite green: `npx astro check` → 352 files, 0 errors, 0 warnings, 0 hints; `npm run
+build` → 565 pages (up from 562); `npm run check-links` → 35741 internal links across 566 pages all
+resolve; `npm run check-copy` → 562 pages pass; `npm run check-mobile` → 564 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+all three new files → clean, zero hits. Unicode-escape verification on the French file → zero
+literal `’`/`\u201x` sequences; 43 real curly apostrophes confirmed rendered. `git fetch`
+confirmed `HEAD` matched `FETCH_HEAD` (`2a7da2d`) before commit (`9d54175`) and `HEAD^` matched
+`FETCH_HEAD` before push; pushed cleanly (`2a7da2d..9d54175`).
+
+**Running total:** 49 of 97 remaining hand-authored English pages translated (adds
+`best-coffee-for-moka-pot`). 34 of 67 guides under `/guides/` now translated.
+
+Remaining untranslated candidates to check next: `low-acid-coffee` (`live: 2026-12-13`) and
+`froth-milk-without-a-frother` (`live: 2026-12-16`, today) are the next two confirmed-live,
+no-diagram candidates per the corrected `isLive()` scoping. After those, the seven live
+`DiagramFigure`-embedding guides flagged in batch 47/48 remain
+(`americano-vs-long-black-vs-red-eye`, `best-way-to-store-coffee-beans`,
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`), pending the per-page
+inline-SVG-vs-separate-component check. `james-hoffmann-moka-pot` recipe and `glossary` hub remain
+open from prior batches.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
