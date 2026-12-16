@@ -1,0 +1,149 @@
+---
+/**
+ * German translation of /guides/burr-replacement-timing/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 21). No shared data file or diagram; the only outbound guide link
+ * (static-in-grounds, batch 19) is already translated, so no "(auf Englisch)" fallback label
+ * is needed. Manufacturer/publication names stay untranslated, as always in this rollout.
+ * Keeps the English original's lbs figures alongside a kg conversion in parentheses, matching
+ * the site-wide convention of citing a source's own stated unit rather than only the converted
+ * one (see es/calculadora-de-coste-por-taza.astro's "2 lb" precedent).
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/burr-replacement-timing-hero.jpg';
+
+const path = '/de/wann-mahlscheiben-wechseln/';
+const title = 'Wann die Mahlscheiben deines Mahlwerks zu ersetzen sind';
+const description =
+  'Eine genannte Herstellerangabe für ein Mahlwerk, dazu die allgemeinen Stahl-/Keramik-Bereiche aus unabhängigen Quellen, und die tatsächlichen Anzeichen, auf die es zu achten lohnt, statt Kilo Kaffee zu zählen.';
+const CHECKED = '2026-12-08';
+const staticPath = translationsFor('/guides/static-in-grounds/').de ?? '/guides/static-in-grounds/';
+
+const S = {
+  moccamaster: {
+    label: 'Moccamaster support, "How often do I need to replace my burrs?"',
+    url: 'https://support.moccamaster.com/hc/en-us/articles/13953530579731-How-often-do-I-need-to-replace-my-burrs',
+  },
+  pourco: {
+    label: 'The Daily Pour Co, "How Often to Replace Your Coffee Gear"',
+    url: 'https://thedailypourco.com/posts/how-often-to-replace-your-coffee-gear',
+  },
+  caffenado: {
+    label: 'Caffenado, "How Often Should You Replace Coffee Grinder Burrs"',
+    url: 'https://www.caffenado.com/how-often-should-you-replace-coffee-grinder-burrs/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Wie viele Kilo Kaffee halten Stahl-Mahlscheiben aus?',
+    a: `Unabhängige Beiträge zu Heim-Mahlwerken setzen flache und konische Stahl-Mahlscheiben bei etwa 500–1.000 lbs (rund 225–450 kg) an, bevor die Leistung merklich nachlässt (${S.pourco.label}). Ein Hersteller, Moccamaster, nennt für sein KM5 direkt eine Zahl für die gehärteten Stahl-Mahlscheiben: etwa 550 lbs (rund 250 kg), bevor ein Austausch nötig sein könnte (${S.moccamaster.label}).`,
+  },
+  {
+    q: 'Halten Keramik-Mahlscheiben länger als Stahl?',
+    a: `Nach den meisten unabhängigen Angaben ja: Eine Quelle setzt Keramik-Mahlscheiben im selben Beitrag bei etwa 750–800 lbs (rund 340–360 kg) an, gegenüber 500–600 lbs (rund 225–270 kg) bei Stahl (${S.caffenado.label}). Keramik ist allerdings spröder und splittert daher eher, statt allmählich stumpf zu werden, wenn sie auf ein hartes Fremdobjekt trifft.`,
+  },
+  {
+    q: 'Wie viele Jahre sind das für einen typischen Heimnutzer?',
+    a: `Bei einem einzigen Aufguss von etwa 20 g am Tag ergeben 500 lbs (rund 225 kg) etwa 10–12 Jahre (${S.pourco.label}), weshalb die meisten Heimnutzer ihre Mahlscheiben nie austauschen, bevor das Mahlwerk selbst aus einem anderen Grund ausgedient hat. Moccamasters eigene Zahl für das KM5 liegt im selben Bereich: etwa 10 Jahre bei einer angegebenen typischen Heimnutzung von 69 g/Tag.`,
+  },
+  {
+    q: 'Nutzt Espresso die Mahlscheiben schneller ab als Filterkaffee?',
+    a: 'Ein feinerer Mahlgrad bedeutet mehr Kontakt zwischen Mahlscheiben und Bohne pro gemahlenem Gramm, was unabhängige Beiträge als merklich schnelleren Verschleiß beschreiben als bei einem gröberen Filtermahlgrad bei gleichem Kaffeegewicht. Das zählt, wenn sich ein Mahlwerk die Zeit zwischen Espresso und Filter teilt, statt immer bei derselben Einstellung zu laufen.',
+  },
+  {
+    q: 'Lohnt es sich, ein Mahlwerk zu behalten, sobald die Mahlscheiben verschlissen sind?',
+    a: 'Bei den meisten Heim-Mahlwerken ja. Ein Ersatz-Mahlscheibensatz kostet nur einen Bruchteil eines neuen Mahlwerks, und nichts sonst in einem gut gebauten Mahlwerk verschleißt in einem vergleichbaren Zeitrahmen. Prüfe, ob der Hersteller noch einen Ersatzsatz für dein genaues Modell führt, bevor du davon ausgehst, dass es verfügbar ist.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.burrReplacementTiming}
+  eyebrow="Wartung"
+  author="kevin"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wann Mahlscheiben wechseln', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Der zahnradgetriebene Mahlscheiben-Einstellmechanismus eines Kaffeemahlwerks zwischen ganzen Kaffeebohnen" />
+  <p>
+    Mahlscheiben verschleißen allmählich, nicht plötzlich, also gibt es keinen einzigen Countdown,
+    der auf jedes Mahlwerk passt. Es hängt vom Mahlscheibenmaterial, davon, wie fein du mahlst, und
+    davon ab, wie viel Kaffee hindurchläuft. Die Zahlen unten sind Ausgangspunkte aus Hersteller-
+    und unabhängigen Quellen, kein Wartungsplan, dem blind zu folgen ist.
+  </p>
+
+  <h2>Eine genannte Herstellerangabe</h2>
+  <p>
+    Moccamasters eigene Support-Dokumentation gibt an, dass die gehärteten Stahl-Mahlscheiben des
+    KM5-Mahlwerks für etwa 550 lbs (rund 250 kg) Kaffee ausgelegt sind, bevor ein Austausch nötig
+    sein könnte, und übersetzt das in eine Lebensdauer von etwa 10 Jahren bei einer angegebenen
+    typischen Heimnutzungsrate von etwa 69 g am Tag ({S.moccamaster.label}). Das ist ein nützlicher
+    Ankerpunkt gerade deshalb, weil sich hier ein Hersteller auf eine Zahl für ein bestimmtes
+    Mahlwerk festlegt, statt eine allgemeine Regel über alle Modelle hinweg anzuwenden.
+  </p>
+
+  <h2>Allgemeine Bereiche aus unabhängigen Quellen</h2>
+  <p>
+    Abgesehen von dieser einen genannten Zahl setzen unabhängige Beiträge zur Wartung von
+    Heim-Mahlwerken flache und konische Stahl-Mahlscheiben bei etwa 500–1.000 lbs (rund 225–450 kg)
+    Kaffee an, bevor die Leistung merklich nachlässt ({S.pourco.label}), wobei Keramik-Mahlscheiben
+    nach mindestens einer Quelle etwas länger halten, im Bereich von 750–800 lbs (rund 340–360 kg)
+    ({S.caffenado.label}). Bei typischen Brühmengen eines einzelnen Haushalts liegen beide im selben
+    Mehrjahresbereich wie die Moccamaster-Zahl oben, weshalb ein Mahlscheibenwechsel bei einem
+    Heim-Mahlwerk selten zur Debatte steht, bevor ein anderes Teil zuerst versagt.
+  </p>
+
+  <h2>Anzeichen, auf die zu achten ist, statt Kilo zu zählen</h2>
+  <p>
+    Nur wenige Heimnutzer verfolgen das kumulativ gemahlene Gewicht, daher ist der praktischere
+    Ansatz, auf die Symptome zu achten, die verschlissene Mahlscheiben tatsächlich erzeugen, statt
+    eine Kilozahl zu schätzen:
+  </p>
+  <ul>
+    <li>Die Mahlzeit kriecht bei derselben Einstellung, für dieselbe Dosierung, nach oben.</li>
+    <li>Ein eingestellter Mahlgrad, der früher richtig schmeckte, muss jetzt merklich feiner gestellt werden, um dieselbe Extraktion zu erreichen.</li>
+    <li>Mehr Feinanteile oder ein sichtbar weniger gleichmäßiger Mahlgrad bei einer Einstellung, die früher konsistent aussah.</li>
+    <li>Ein Mahlgeräusch, das sich verändert hat, etwa ein dumpferer oder metallischerer Klang als bei neuem Mahlwerk.</li>
+  </ul>
+  <p>
+    Jedes dieser Anzeichen für sich kann eine andere Ursache haben (abgestandene Bohnen, eine
+    andere Röstung, ein teilweise verstopfter Auswurf), also eine Kombination mehrerer Anzeichen,
+    die über mehr als eine Tüte Kaffee hinweg anhält, als das stärkere Signal behandeln.
+  </p>
+
+  <h2>Espresso nutzt die Mahlscheiben schneller ab als Filter</h2>
+  <p>
+    Ein feinerer Mahlgrad bedeutet mehr Kontakt zwischen Mahlscheiben und Bohne bei gleichem
+    Kaffeegewicht, was unabhängige Quellen als deutlich schnelleren Verschleiß beschreiben als bei
+    gröberem Filtermahlgrad bei einer entsprechenden Menge. Ein Mahlwerk, das sich die Zeit
+    zwischen Espresso und Filter teilt, erreicht den Verschleißpunkt seiner Mahlscheiben nach
+    Gewicht früher als eines, das nur für Filter genutzt wird.
+  </p>
+
+  <p>
+    Sobald ein Austausch ansteht, prüfe, ob der Hersteller noch einen Mahlscheibensatz für dein
+    genaues Modell führt, bevor du davon ausgehst, dass er verfügbar ist. Siehe unseren Leitfaden
+    zur{' '}
+    <a href={staticPath}>Statik im Kaffeemehl</a> für eine andere, häufigere Beschwerde über die
+    Mahlqualität, die mit Mahlscheibenverschleiß überhaupt nichts zu tun hat.
+  </p>
+
+  <Faq items={faq} heading="Häufige Fragen" />
+  <Sources
+    locale="de"
+    items={[
+      { ...S.moccamaster, note: 'Lebensdauer der KM5-Mahlscheiben, ~550 lbs / ~10 Jahre bei angegebener Heimnutzungsrate' },
+      { ...S.pourco, note: 'allgemeine Lebensdauer von Stahl-Mahlscheiben, 500–1.000 lbs' },
+      { ...S.caffenado, note: 'Vergleich der Lebensdauer von Keramik- und Stahl-Mahlscheiben' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

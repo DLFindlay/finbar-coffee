@@ -4,18 +4,21 @@
  * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
  * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
  * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
- * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
- * "(en inglés)", matching the existing precedent in es/buscador-de-muelas.astro.
+ * names always do in this rollout. The burr-replacement-timing cross-link was backfilled in
+ * batch 21, once that guide was translated, to use translationsFor instead of its original
+ * "(en inglés)" fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
 
 const path = '/es/estatica-en-el-cafe-molido/';
+const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').es ?? '/guides/burr-replacement-timing/';
 const title = 'Por qué el café molido se pega a todo, y la solución (RDT)';
 const description =
   'Moler carga eléctricamente las partículas de café, y un estudio revisado por pares de 2023 en Matter encontró que la carga depende sobre todo de la humedad del grano. Por eso un poco de agua añadida la neutraliza.';
@@ -114,7 +117,7 @@ const faq = [
 
   <p>
     La estática es un problema aparte de cómo se comportan las muelas gastadas. Consulta nuestra{' '}
-    <a href="/guides/burr-replacement-timing/">guía de cuándo reemplazar las muelas (en inglés)</a>{' '}
+    <a href={burrReplacementTimingHref}>guía de cuándo reemplazar las muelas</a>{' '}
     si el apelmazamiento o las moliendas inconsistentes persisten incluso después de probar RDT.
   </p>
 

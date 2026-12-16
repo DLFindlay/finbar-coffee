@@ -1,0 +1,147 @@
+---
+/**
+ * Spanish translation of /guides/burr-replacement-timing/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 21). No shared data file or diagram; the only outbound guide link
+ * (static-in-grounds, batch 19) is already translated, so no "(en inglés)" fallback label
+ * is needed. Manufacturer/publication names (Moccamaster, The Daily Pour Co, Caffenado) stay
+ * untranslated, as always in this rollout.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/burr-replacement-timing-hero.jpg';
+
+const path = '/es/cuando-reemplazar-las-muelas/';
+const title = 'Cuándo reemplazar las muelas de tu molinillo';
+const description =
+  'Una cifra concreta de un fabricante para un molinillo, más los rangos generales de acero/cerámica según fuentes independientes, y las señales reales a vigilar en vez de contar kilos de café.';
+const CHECKED = '2026-12-08';
+const staticPath = translationsFor('/guides/static-in-grounds/').es ?? '/guides/static-in-grounds/';
+
+const S = {
+  moccamaster: {
+    label: 'Moccamaster support, "How often do I need to replace my burrs?"',
+    url: 'https://support.moccamaster.com/hc/en-us/articles/13953530579731-How-often-do-I-need-to-replace-my-burrs',
+  },
+  pourco: {
+    label: 'The Daily Pour Co, "How Often to Replace Your Coffee Gear"',
+    url: 'https://thedailypourco.com/posts/how-often-to-replace-your-coffee-gear',
+  },
+  caffenado: {
+    label: 'Caffenado, "How Often Should You Replace Coffee Grinder Burrs"',
+    url: 'https://www.caffenado.com/how-often-should-you-replace-coffee-grinder-burrs/',
+  },
+};
+
+const faq = [
+  {
+    q: '¿Cuántos kilos de café aguantan las muelas de acero?',
+    a: `Los artículos independientes sobre molinillos domésticos sitúan las muelas planas y cónicas de acero en torno a 500–1.000 lbs (unos 225–450 kg) antes de que el rendimiento baje de forma notable (${S.pourco.label}). Un fabricante, Moccamaster, indica directamente la cifra de su KM5 con muelas de acero endurecido: unas 550 lbs (unos 250 kg) antes de que pueda hacer falta reemplazarlas (${S.moccamaster.label}).`,
+  },
+  {
+    q: '¿Las muelas de cerámica duran más que las de acero?',
+    a: `Según la mayoría de fuentes independientes, sí: una fuente sitúa las muelas de cerámica en torno a 750–800 lbs (unos 340–360 kg) frente a las 500–600 lbs (unos 225–270 kg) del acero en el mismo artículo (${S.caffenado.label}). La cerámica es más frágil, eso sí, así que tiende a astillarse en vez de desafilarse poco a poco si golpea un objeto extraño duro.`,
+  },
+  {
+    q: '¿Cuántos años son esos para un usuario doméstico típico?',
+    a: `Con una única extracción de unos 20 g al día, 500 lbs (unos 225 kg) equivalen a unos 10–12 años (${S.pourco.label}), por lo que la mayoría de usuarios domésticos nunca llegan a reemplazar las muelas antes de que el propio molinillo se retire por otro motivo. La cifra propia de Moccamaster para el KM5 cae en el mismo rango: unos 10 años con un uso doméstico típico indicado de 69 g/día.`,
+  },
+  {
+    q: '¿El espresso desgasta las muelas más rápido que la molienda para filtro?',
+    a: 'Un ajuste de molienda más fino significa más contacto entre muelas y grano por cada gramo molido, lo que los artículos independientes describen como un desgaste más rápido que una molienda para filtro más gruesa con el mismo peso de café. Eso importa si un molinillo reparte su tiempo entre espresso y filtro en vez de funcionar siempre al mismo ajuste.',
+  },
+  {
+    q: '¿Merece la pena conservar un molinillo una vez que las muelas se desgastan?',
+    a: 'Para la mayoría de molinillos domésticos, sí. Un juego de muelas de repuesto cuesta una fracción de lo que cuesta un molinillo nuevo, y nada más en un molinillo bien construido se desgasta en una escala de tiempo comparable. Comprueba si el fabricante sigue vendiendo un juego de repuesto para tu modelo exacto antes de dar por hecho que está disponible.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.burrReplacementTiming}
+  eyebrow="Mantenimiento"
+  author="kevin"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cuándo reemplazar las muelas', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="El mecanismo de ajuste de muelas de un molinillo de café, engranado, entre granos de café enteros" />
+  <p>
+    Las muelas se desgastan de forma gradual, no repentina, así que no hay una cuenta atrás única
+    que valga para todos los molinillos. Depende del material de las muelas, de lo fino que muelas
+    y de cuánto café pasa por ellas. Las cifras siguientes son puntos de partida de fuentes del
+    fabricante e independientes, no un calendario de mantenimiento que seguir a ciegas.
+  </p>
+
+  <h2>Una cifra concreta de un fabricante</h2>
+  <p>
+    La documentación de soporte propia de Moccamaster indica que las muelas de acero endurecido del
+    molinillo KM5 están calificadas para unas 550 lbs (unos 250 kg) de café antes de que pueda hacer
+    falta reemplazarlas, y lo traduce a una vida útil de unos 10 años con una tasa de uso doméstico típico
+    indicada de unos 69 g al día ({S.moccamaster.label}). Es una referencia útil precisamente porque
+    es un fabricante comprometiéndose con una cifra para un molinillo concreto, en vez de una regla
+    general aplicada a todos los modelos.
+  </p>
+
+  <h2>Rangos generales según fuentes independientes</h2>
+  <p>
+    Más allá de esa única cifra con nombre propio, los artículos independientes sobre el
+    mantenimiento de molinillos domésticos sitúan las muelas planas y cónicas de acero en torno a
+    500–1.000 lbs (unos 225–450 kg) de café antes de que el rendimiento baje de forma notable
+    ({S.pourco.label}), con las muelas de cerámica aguantando algo más, hasta el rango de 750–800 lbs
+    (unos 340–360 kg) en al menos una fuente ({S.caffenado.label}). A los volúmenes de preparación típicos de un hogar, ambas cifras caen en
+    el mismo territorio de varios años que la cifra de Moccamaster de arriba, por lo que el
+    reemplazo de muelas rara vez llega a plantearse en un molinillo doméstico antes de que falle
+    alguna otra pieza primero.
+  </p>
+
+  <h2>Señales a vigilar en vez de contar kilos</h2>
+  <p>
+    Pocos usuarios domésticos llevan la cuenta del peso acumulado molido, así que el enfoque más
+    práctico es vigilar los síntomas que de verdad producen las muelas gastadas, en vez de estimar
+    un recuento de kilos:
+  </p>
+  <ul>
+    <li>El tiempo de molienda que va subiendo con el mismo ajuste, para la misma dosis.</li>
+    <li>Un ajuste de molienda ya calibrado que antes sabía bien y ahora necesita moverse notablemente más fino para llegar a la misma extracción.</li>
+    <li>Más finos o una molienda visiblemente menos uniforme en un ajuste que antes se veía consistente.</li>
+    <li>Un sonido de molienda que ha cambiado, como una nota más apagada o más metálica que cuando el molinillo era nuevo.</li>
+  </ul>
+  <p>
+    Cualquiera de estas señales por sí sola puede tener otra causa (granos pasados, un tueste
+    distinto, un conducto parcialmente obstruido), así que trata una combinación de varias, que
+    persista en más de una bolsa de café, como la señal más fuerte.
+  </p>
+
+  <h2>El espresso desgasta las muelas más rápido que el filtro</h2>
+  <p>
+    Un ajuste de molienda más fino significa más contacto entre muelas y grano con el mismo peso de
+    café, lo que las fuentes independientes describen como un desgaste notablemente más rápido que
+    una molienda para filtro más gruesa con un volumen equivalente. Un molinillo que reparte su
+    tiempo entre espresso y filtro llegará al punto de desgaste de sus muelas antes, por peso, que
+    uno usado solo para filtro.
+  </p>
+
+  <p>
+    Cuando toque reemplazarlas, comprueba si el fabricante sigue teniendo un juego de muelas para tu
+    modelo exacto antes de dar por hecho que está disponible. Consulta nuestra guía sobre{' '}
+    <a href={staticPath}>la estática en el café molido</a> para otra queja distinta y más común
+    sobre la calidad de la molienda que no tiene nada que ver con el desgaste de las muelas.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+  <Sources
+    locale="es"
+    items={[
+      { ...S.moccamaster, note: 'vida útil de las muelas del KM5, ~550 lbs / ~10 años con la tasa de uso doméstico indicada' },
+      { ...S.pourco, note: 'vida útil general de muelas de acero, 500–1.000 lbs' },
+      { ...S.caffenado, note: 'comparación de vida útil entre muelas cerámicas y de acero' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

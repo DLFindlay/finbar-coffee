@@ -1,0 +1,150 @@
+---
+/**
+ * French translation of /guides/burr-replacement-timing/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 21). No shared data file or diagram; the only outbound guide link
+ * (static-in-grounds, batch 19) is already translated, so no "(en anglais)" fallback label
+ * is needed. Manufacturer/publication names stay untranslated, as always in this rollout.
+ * Keeps the English original's lbs figures alongside a kg conversion in parentheses, matching
+ * the site-wide convention of citing a source's own stated unit rather than only the converted
+ * one.
+ */
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/burr-replacement-timing-hero.jpg';
+
+const path = '/fr/quand-remplacer-les-meules/';
+const title = "Quand remplacer les meules de votre moulin";
+const description =
+  "Un chiffre donné par un fabricant pour un moulin, les plages générales acier/céramique selon des sources indépendantes, et les signes réels à surveiller plutôt que de compter les kilos de café.";
+const CHECKED = '2026-12-08';
+const staticPath = translationsFor('/guides/static-in-grounds/').fr ?? '/guides/static-in-grounds/';
+
+const S = {
+  moccamaster: {
+    label: 'Moccamaster support, "How often do I need to replace my burrs?"',
+    url: 'https://support.moccamaster.com/hc/en-us/articles/13953530579731-How-often-do-I-need-to-replace-my-burrs',
+  },
+  pourco: {
+    label: 'The Daily Pour Co, "How Often to Replace Your Coffee Gear"',
+    url: 'https://thedailypourco.com/posts/how-often-to-replace-your-coffee-gear',
+  },
+  caffenado: {
+    label: 'Caffenado, "How Often Should You Replace Coffee Grinder Burrs"',
+    url: 'https://www.caffenado.com/how-often-should-you-replace-coffee-grinder-burrs/',
+  },
+};
+
+const faq = [
+  {
+    q: 'Combien de kilos de café supportent les meules en acier ?',
+    a: `Les articles indépendants sur les moulins domestiques situent les meules plates et coniques en acier autour de 500–1 000 lbs (environ 225–450 kg) avant que la performance ne baisse nettement (${S.pourco.label}). Un fabricant, Moccamaster, donne directement le chiffre de son KM5 avec des meules en acier trempé : environ 550 lbs (environ 250 kg) avant qu'un remplacement puisse être nécessaire (${S.moccamaster.label}).`,
+  },
+  {
+    q: 'Les meules en céramique durent-elles plus longtemps que l’acier ?',
+    a: `Selon la plupart des sources indépendantes, oui : une source situe les meules en céramique autour de 750–800 lbs (environ 340–360 kg) contre 500–600 lbs (environ 225–270 kg) pour l'acier dans le même article (${S.caffenado.label}). La céramique est cependant plus cassante, donc elle a tendance à s'ébrécher plutôt qu'à s'émousser progressivement si elle heurte un corps étranger dur.`,
+  },
+  {
+    q: 'Combien d’années cela représente-t-il pour un utilisateur domestique type ?',
+    a: `Avec une seule extraction d'environ 20 g par jour, 500 lbs (environ 225 kg) représentent environ 10–12 ans (${S.pourco.label}), ce qui explique pourquoi la plupart des utilisateurs domestiques ne remplacent jamais les meules avant que le moulin lui-même ne soit mis au rebut pour une autre raison. Le chiffre propre à Moccamaster pour le KM5 se situe dans la même fourchette : environ 10 ans pour un usage domestique type indiqué de 69 g/jour.`,
+  },
+  {
+    q: "L'espresso use-t-il les meules plus vite que la mouture pour filtre ?",
+    a: "Un réglage de mouture plus fin signifie plus de contact entre les meules et le grain par gramme moulu, ce que les articles indépendants décrivent comme une usure plus rapide qu'une mouture pour filtre plus grossière à poids de café égal. Cela compte si un moulin partage son temps entre espresso et filtre plutôt que de fonctionner toujours au même réglage.",
+  },
+  {
+    q: 'Vaut-il la peine de garder un moulin une fois les meules usées ?',
+    a: "Pour la plupart des moulins domestiques, oui. Un jeu de meules de remplacement coûte une fraction du prix d'un moulin neuf, et rien d'autre dans un moulin bien construit ne s'use sur une échelle de temps comparable. Vérifiez si le fabricant vend encore un jeu de remplacement pour votre modèle exact avant de supposer qu'il est disponible.",
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.burrReplacementTiming}
+  eyebrow="Entretien"
+  author="kevin"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Quand remplacer les meules', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Le mécanisme de réglage des meules d'un moulin à café, engrené, parmi des grains de café entiers" />
+  <p>
+    Les meules s'usent progressivement, pas soudainement, donc il n'existe pas de compte à rebours
+    unique qui convienne à tous les moulins. Cela dépend du matériau des meules, de la finesse de
+    mouture et de la quantité de café qui y passe. Les chiffres ci-dessous sont des points de
+    départ issus de sources de fabricants et indépendantes, pas un calendrier d'entretien à suivre
+    aveuglément.
+  </p>
+
+  <h2>Un chiffre donné par un fabricant</h2>
+  <p>
+    La documentation d'assistance propre à Moccamaster indique que les meules en acier trempé du
+    moulin KM5 sont conçues pour environ 550 lbs (environ 250 kg) de café avant qu'un remplacement
+    puisse être nécessaire, et traduit cela en une durée de vie d'environ 10 ans pour un usage
+    domestique type indiqué d'environ 69 g par jour ({S.moccamaster.label}). C'est une référence
+    utile précisément parce qu'il s'agit d'un fabricant qui s'engage sur un chiffre pour un moulin
+    précis, plutôt que d'une règle générale appliquée à tous les modèles.
+  </p>
+
+  <h2>Fourchettes générales selon des sources indépendantes</h2>
+  <p>
+    Au-delà de ce chiffre unique et nommé, les articles indépendants sur l'entretien des moulins
+    domestiques situent les meules plates et coniques en acier autour de 500–1 000 lbs (environ
+    225–450 kg) de café avant que la performance ne baisse nettement ({S.pourco.label}), les meules
+    en céramique tenant un peu plus longtemps, jusqu'à la fourchette de 750–800 lbs (environ
+    340–360 kg) selon au moins une source ({S.caffenado.label}). Aux volumes de préparation
+    habituels d'un foyer, les deux se situent dans le même territoire pluriannuel que le chiffre de
+    Moccamaster ci-dessus, ce qui explique pourquoi le remplacement des meules se pose rarement sur
+    un moulin domestique avant qu'une autre pièce ne tombe en panne en premier.
+  </p>
+
+  <h2>Des signes à surveiller plutôt que de compter les kilos</h2>
+  <p>
+    Peu d'utilisateurs domestiques suivent le poids cumulé moulu, donc l'approche la plus pratique
+    consiste à surveiller les symptômes que produisent réellement des meules usées, plutôt que
+    d'estimer un nombre de kilos :
+  </p>
+  <ul>
+    <li>Le temps de mouture qui augmente progressivement au même réglage, pour la même dose.</li>
+    <li>Un réglage de mouture bien ajusté qui avait bon goût et qui doit maintenant être réglé nettement plus fin pour atteindre la même extraction.</li>
+    <li>Plus de fines ou une mouture visiblement moins uniforme à un réglage qui paraissait auparavant constant.</li>
+    <li>Un bruit de mouture qui a changé, comme une note plus sourde ou plus métallique que lorsque le moulin était neuf.</li>
+  </ul>
+  <p>
+    Chacun de ces signes pris isolément peut avoir une autre cause (grains rassis, torréfaction
+    différente, goulotte partiellement bouchée), donc traitez une combinaison de plusieurs d'entre
+    eux, persistant sur plus d'un sac de café, comme le signal le plus fort.
+  </p>
+
+  <h2>L'espresso use les meules plus vite que le filtre</h2>
+  <p>
+    Un réglage de mouture plus fin signifie plus de contact entre les meules et le grain pour un
+    même poids de café, ce que les sources indépendantes décrivent comme une usure nettement plus
+    rapide qu'une mouture pour filtre plus grossière à un volume équivalent. Un moulin qui partage
+    son temps entre espresso et filtre atteindra le point d'usure de ses meules plus tôt, en poids,
+    qu'un moulin utilisé uniquement pour le filtre.
+  </p>
+
+  <p>
+    Une fois le remplacement nécessaire, vérifiez si le fabricant vend encore un jeu de meules pour
+    votre modèle exact avant de supposer qu'il est disponible. Consultez notre guide sur{' '}
+    <a href={staticPath}>l'électricité statique dans la mouture</a> pour une plainte différente et
+    plus courante sur la qualité de la mouture, qui n'a rien à voir avec l'usure des meules.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+  <Sources
+    locale="fr"
+    items={[
+      { ...S.moccamaster, note: 'durée de vie des meules du KM5, ~550 lbs / ~10 ans à l’usage domestique indiqué' },
+      { ...S.pourco, note: 'durée de vie générale des meules en acier, 500–1 000 lbs' },
+      { ...S.caffenado, note: 'comparaison de durée de vie entre meules céramique et acier' },
+    ]}
+    checked={CHECKED}
+  />
+</Article>

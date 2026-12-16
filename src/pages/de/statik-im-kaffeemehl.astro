@@ -4,18 +4,21 @@
  * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
  * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
  * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
- * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
- * "(auf Englisch)".
+ * names always do in this rollout. The burr-replacement-timing cross-link was backfilled in
+ * batch 21, once that guide was translated, to use translationsFor instead of its original
+ * "(auf Englisch)" fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
 
 const path = '/de/statik-im-kaffeemehl/';
+const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').de ?? '/guides/burr-replacement-timing/';
 const title = 'Warum Kaffeemehl an allem klebt, und die Lösung (RDT)';
 const description =
   'Mahlen lädt Kaffeepartikel elektrostatisch auf, und eine 2023 begutachtete Studie in Matter fand, dass die Ladung hauptsächlich von der Bohnenfeuchtigkeit abhängt. Deshalb neutralisiert eine winzige Menge Wasser sie.';
@@ -115,7 +118,7 @@ const faq = [
   <p>
     Statik ist ein separates Problem, losgelöst davon, wie sich verschlissene Mahlscheiben
     verhalten. Siehe unseren{' '}
-    <a href="/guides/burr-replacement-timing/">Leitfaden, wann die Mahlscheiben zu ersetzen sind (auf Englisch)</a>,
+    <a href={burrReplacementTimingHref}>Leitfaden, wann die Mahlscheiben zu ersetzen sind</a>,
     falls Verklumpung oder uneinheitliche Mahlergebnisse auch nach RDT bestehen bleiben.
   </p>
 

@@ -4,18 +4,21 @@
  * batch 19). Short, single-topic guide with no diagram or brew-method data, so the main work is
  * the prose and the FAQ. Sources.astro takes `locale` (fixed in the Sources.astro batch). Author
  * and citation names (Méndez Harper, Hendon, Sci.News) stay untranslated, as people/publication
- * names always do in this rollout. The burr-replacement-timing cross-link stays English, labeled
- * "(en anglais)".
+ * names always do in this rollout. The burr-replacement-timing cross-link was backfilled in
+ * batch 21, once that guide was translated, to use translationsFor instead of its original
+ * "(en anglais)" fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import { STAGE } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema } from '../../lib/schema';
 import heroImage from '../../assets/stock/articles/static-in-grounds-hero.jpg';
 
 const path = '/fr/electricite-statique-mouture/';
+const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').fr ?? '/guides/burr-replacement-timing/';
 const title = 'Pourquoi le café moulu colle partout, et la solution (RDT)';
 const description =
   'Moudre charge électrostatiquement les particules de café, et une étude évaluée par des pairs de 2023 dans Matter a trouvé que la charge dépend surtout de l’humidité du grain. C’est pourquoi un peu d’eau ajoutée la neutralise.';
@@ -116,7 +119,7 @@ const faq = [
   <p>
     L’électricité statique est un problème distinct du comportement des meules usées. Consultez
     notre{' '}
-    <a href="/guides/burr-replacement-timing/">guide sur le moment de remplacer les meules (en anglais)</a>,
+    <a href={burrReplacementTimingHref}>guide sur le moment de remplacer les meules</a>,
     si l’agglomération ou des moutures inégales persistent même après avoir essayé le RDT.
   </p>
 

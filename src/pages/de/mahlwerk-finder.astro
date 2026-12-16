@@ -14,7 +14,10 @@ import Faq from '../../components/Faq.astro';
 import ToolMeta from '../../components/ToolMeta.astro';
 import { grinders, datasetModified, displayName } from '../../lib/grinders';
 import { LIVE_GRINDER_IDS } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
 import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const burrReplacementTimingHref = translationsFor('/guides/burr-replacement-timing/').de ?? '/guides/burr-replacement-timing/';
 
 const path = '/de/mahlwerk-finder/';
 const title = 'Mahlwerk-Finder: Mahlwerktyp und -größe in unserem Mühlenvergleich finden';
@@ -93,7 +96,7 @@ const faq = [
         <a href="/guides/what-is-a-burr-grinder/">was ist eine Mahlwerkmühle (auf Englisch)</a> und
         <a href="/guides/conical-vs-flat-burrs/">Kegel- vs. Scheibenmahlwerke (auf Englisch)</a>. Wenn du
         herausfinden willst, ob es Zeit ist, die Mahlwerke überhaupt zu ersetzen, behandelt unser
-        <a href="/guides/burr-replacement-timing/">Leitfaden zum Zeitpunkt des Mahlwerkwechsels (auf Englisch)</a>
+        <a href={burrReplacementTimingHref}>Leitfaden zum Zeitpunkt des Mahlwerkwechsels</a>
         die von Herstellern veröffentlichten Bereiche.
       </p>
 

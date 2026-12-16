@@ -150,6 +150,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/pour-over-fehlerbehebung/',
     fr: '/fr/depannage-pour-over/',
   },
+  '/guides/burr-replacement-timing/': {
+    es: '/es/cuando-reemplazar-las-muelas/',
+    de: '/de/wann-mahlscheiben-wechseln/',
+    fr: '/fr/quand-remplacer-les-meules/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
