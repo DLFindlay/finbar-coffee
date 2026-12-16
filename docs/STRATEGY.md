@@ -6532,3 +6532,51 @@ open for a future batch and blocks `coffee-bean-and-roast-terms` and `what-is-es
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 45: japanese-vending-machine-coffee → es/de/fr
+
+Translated `/guides/japanese-vending-machine-coffee/` (the second "coffee curiosities" piece,
+sourced to UCC's own company history, Nippon.com and Perfect Daily Grind) into Spanish, German and
+French. No `published` prop on the English source and no embedded diagram, confirmed clear in
+batch 43's scoping pass. Registered three new slugs in `src/lib/i18n.ts`:
+`/es/cafe-en-maquinas-expendedoras-japonesas/`, `/de/kaffee-aus-japanischen-verkaufsautomaten/`,
+`/fr/cafe-dans-les-distributeurs-automatiques-japonais/`.
+
+The source has one direct English quote (Nippon.com's framing of canned coffee as "easily enjoyed
+anywhere"), paraphrased into target-language prose in all three translations rather than reproduced
+literally, per the batch-34/41/44 convention. All three outbound source links (UCC, Nippon.com,
+Perfect Daily Grind) stay as English URLs with translated "en inglés"/"auf Englisch"/"en anglais"
+notes in the `Sources` block.
+
+`coffee-ratio-calculator` and `grind-size-chart` are both already translated and routed through
+`translationsFor` in all three files. No cross-link backfill needed — `grep -rl
+"japanese-vending-machine-coffee" src/pages/es src/pages/de src/pages/fr` found no already-shipped
+page linking to it.
+
+Full check suite green: `npx astro check` → 340 files, 0 errors, 0 warnings, 0 hints (up from 337);
+`npm run build` → 553 pages (up from 550); `npm run check-links` → 35218 internal links across 554
+pages all resolve; `npm run check-copy` → 550 pages pass; `npm run check-mobile` → 552 pages fit
+320px with frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash
+grep across every new file this batch → clean, zero hits. Unicode-escape verification on the French
+file → zero literal `’` sequences, actual apostrophe characters confirmed rendered via a
+follow-up grep. `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`811cc0f`) before commit
+(`dab1c45`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly (`811cc0f..dab1c45`).
+
+**Running total:** 45 of 97 remaining hand-authored English pages translated (adds
+`japanese-vending-machine-coffee`). 30 of 67 guides under `/guides/` now translated. `/grinders/`
+remains the large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `lesser-known-coffee-drinks` (already checked clear
+of both prerequisites in batch 43's scoping pass, not yet translated), `james-hoffmann-moka-pot`
+recipe (dynamic `[slug].astro` route backed by a data file, needs a different approach than the
+standing pattern, still not investigated), `glossary` hub (deferred until `coffee-drinks-glossary`
+and `coffee-bean-and-roast-terms` are translatable). The diagram-locale gap flagged in batch 37
+remains open for a future batch and blocks `coffee-bean-and-roast-terms` and `what-is-espresso`.
+With both other "coffee curiosities" pieces now translated, `lesser-known-coffee-drinks` is the
+next natural candidate to scope and translate.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
