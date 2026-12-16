@@ -7006,3 +7006,50 @@ confirmed by inspection.
 Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
 entire effort — unresolved, no free workaround. None of the shipped translation work, batch 54
 included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation batch 55: how-often-to-clean-a-coffee-grinder (es/de/fr)
+
+Translated `/guides/how-often-to-clean-a-coffee-grinder/` into Spanish, German and French. Source
+is Breville's and Seattle Coffee Gear's grinder-cleaning guidance: roughly monthly for a home burr
+grinder, more often for heavy use or dark-roast volume; weekly for blade grinders per Breville.
+Inline SVG cleaning-cadence bar chart (four tasks: wipe hopper, brush chute/chamber, full burr
+clean, deep disassembly) translated in place as ordinary page content, continuing the pattern
+confirmed in batches 52-54: no locale-prop addition needed for a page-local inline-SVG diagram
+built from a plain JS array.
+
+Cross-link handling: `burr-replacement-timing` and `static-in-grounds` are now confirmed
+translated, so both are routed through `translationsFor('/guides/...').{locale}` rather than
+copied as unconditional English links or stale `isLive()` gates. `grinder-retention-explained`
+remains genuinely future-`STAGE`'d (2027-01-19, reconfirmed via `grep` on `src/lib/pages.ts`), so
+its source `isLive()` gate was kept as-is in all three translations.
+
+Preserved the explicit "sources disagree" framing on using rice to clean burr grinders: Breville
+warns against it for burr grinders (fine for blade grinders only) and warns it can damage burrs and
+void warranty; Seattle Coffee Gear notes some people do it on burr grinders but its author hasn't
+tested it and can't vouch for it being safe or effective. Neither source's caution was flattened
+into a single recommendation; both translations state the disagreement and recommend treating rice
+as blade-grinder-only given it.
+
+Checks: `astro check` 370 files/0 errors/0 warnings/0 hints; `build` 583 pages; `check-links` 36488
+links/584 pages; `check-copy` 580 pages; `check-mobile` 582 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on the
+French file: 48 real curly apostrophes rendered, 0 literal backslash-escape sequences.
+
+Commits: `1a799bc` (translation, includes the `i18n.ts` registration). Fetched and compared against
+`FETCH_HEAD` before both commit and push; pushed cleanly with no concurrent-session conflicts.
+
+Running total: 41 of 97 guide/tool/recipe pages translated (confirmed via `grep -c "^  '/guides/"
+src/lib/i18n.ts`).
+
+Remaining untranslated candidates to check next: `how-to-zero-a-grinder-dial` (uses the separate
+`GrinderZeroDiagram.astro` component — not yet inspected to confirm whether it needs a `locale`
+prop, unlike this batch's page-local inline SVG), `nitro-vs-regular-cold-brew`,
+`ristretto-vs-lungo-vs-espresso`, plus the longer-standing open items: the `james-hoffmann-moka-pot`
+dynamic `[slug].astro` recipe (still not investigated), the `glossary` hub (deferred pending
+`coffee-drinks-glossary` and `coffee-bean-and-roast-terms`), and the `EspressoDiagram`/
+`RoastTimelineDiagram` locale-prop gap blocking `what-is-espresso` and `coffee-bean-and-roast-terms`.
+
+Netlify deploy status: unchanged. Every deploy on this account has shown "Skipped due to account
+credit usage exceeded" across every check run this session and prior sessions, with no change in
+reason or pattern. None of batches 52-55's shipped translation work is live on finbarcoffee.com.
+Re-checking `netlify-open-deployments` next to confirm.
