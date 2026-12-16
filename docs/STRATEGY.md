@@ -5201,3 +5201,57 @@ existing "(en inglés)" cross-link trail.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 — Batch 21: burr-replacement-timing translated; its 6 stale cross-links backfilled (commit 2c99c92)
+
+**Batch 21 (shipped):** Translated `/guides/burr-replacement-timing/` to es/de/fr. Scoped by
+grepping every shipped es/de/fr page for the `(en inglés|auf Englisch|en anglais)` fallback-label
+pattern and ranking the hit candidates by reference count: `burr-replacement-timing` led with 6
+references, ahead of `what-is-a-burr-grinder` (3), `water-hardness-by-state` (3),
+`espresso-vs-pour-over-grind` (3), `conical-vs-flat-burrs` (3), and `coffee-tasting-terms` (1) —
+by far the highest-value next target, since translating it immediately retires 6 stale fallback
+links at once. 124-line English original (author `kevin`, eyebrow "Maintenance"), no shared data
+file or diagram, a 5-item FAQ citing Moccamaster KM5 burr-life figures plus The Daily Pour Co and
+Caffenado, and a single outbound link to `static-in-grounds` (already translated in batch 19, so
+no fallback label needed on that one). Registered the three new slugs
+(`/es/cuando-reemplazar-las-muelas/`, `/de/wann-mahlscheiben-wechseln/`,
+`/fr/quand-remplacer-les-meules/`) in `i18n.ts`'s `TRANSLATIONS` map.
+
+**Units self-correction, caught before committing.** The English original and the site's existing
+convention (see `es/calculadora-de-coste-por-taza.astro`, which keeps "2 lb" untranslated) both
+cite weight figures in lbs with a kg conversion in parentheses, e.g. "500–1,000 lbs (about
+225–450 kg)". The first draft of the Spanish translation converted every figure to kg-only,
+silently dropping the lbs figure the original carries. Caught this while reviewing the existing
+units precedent, before running the check suite, and corrected all five affected spots in the
+Spanish file (three FAQ answers, two body paragraphs, plus the two `Sources` `note` fields) back to
+the "X lbs (unos Y kg)" dual-unit form. The German and French files were written from scratch
+already including both units throughout, having learned the lesson from the Spanish catch.
+
+**Cross-link backfill — all 6 identified stale links retired.** With `burr-replacement-timing` now
+translated, updated the 6 already-shipped pages that linked it with a fallback label: `es/buscador-de-muelas.astro`
+and `es/estatica-en-el-cafe-molido.astro` ("en inglés"), `fr/chercheur-de-meules.astro` and
+`fr/electricite-statique-mouture.astro` ("en anglais"), `de/mahlwerk-finder.astro` and
+`de/statik-im-kaffeemehl.astro` ("auf Englisch"). Each got a `translationsFor('/guides/burr-replacement-timing/').<locale>
+?? '/guides/burr-replacement-timing/'` const and had its link's fallback-label text dropped. Also
+updated the top-of-file doc comments in the two `static-in-grounds` translations (es, fr — the de
+one already matched) that had explicitly noted the old fallback-label state, so they no longer
+describe a condition that's now stale.
+
+Full check suite green (268 files through `astro check`, 0 errors, up from 265; 481 pages built, up
+from 478; 31603 internal links across 482 pages; 478 pages through check-copy; 480 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file, matching only the pre-existing comment lines in `i18n.ts`). `git fetch` confirmed `HEAD`
+matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`8d75ca5..2c99c92`).
+
+**Running total:** 21 of 97 remaining hand-authored English pages translated (adds
+`burr-replacement-timing`). All 6 cross-links identified from this batch's grep sweep against that
+page are now resolved. Remaining "(en inglés)"-style candidates from the same sweep, for a future
+batch: `what-is-a-burr-grinder` (3 refs), `water-hardness-by-state` (3 refs),
+`espresso-vs-pour-over-grind` (3 refs), `conical-vs-flat-burrs` (3 refs), `coffee-tasting-terms`
+(1 ref). `/grinders/` remains the large remaining target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
