@@ -3,8 +3,9 @@
  * Spanish translation of /descale-schedule-generator/ (docs/STRATEGY.md -> "Full-site translation").
  * RelatedLinks/PageFeedback/SupportLink are English-only widgets not yet internationalized, so
  * they're left out here, as in every prior Base-layout batch. Cross-links to the not-yet-translated
- * guides it's built from stay English, labeled "(en inglés)"; descale-by-water-hardness is now
- * translated (batch 27), so it routes through translationsFor with no fallback label.
+ * guides it's built from stay English, labeled "(en inglés)"; descale-by-water-hardness (batch 27)
+ * and water-hardness-by-state (batch 28) are both translated and route through translationsFor
+ * with no fallback label.
  */
 import Base from '../../layouts/Base.astro';
 import DescaleGenerator from '../../components/DescaleGenerator.svelte';
@@ -18,6 +19,7 @@ import { faqSchema, webAppSchema } from '../../lib/schema';
 
 const path = '/es/generador-de-calendario-de-descalcificacion/';
 const descaleByHardnessHref = translationsFor('/guides/descale-by-water-hardness/').es ?? '/guides/descale-by-water-hardness/';
+const waterHardnessByStateHref = translationsFor('/guides/water-hardness-by-state/').es ?? '/guides/water-hardness-by-state/';
 const title = 'Generador de calendario de descalcificación';
 const description =
   'Elige tu estado y la fecha de tu última descalcificación, y obtén una estimación de la próxima basada en la dureza mediana del agua de tu estado, con un recordatorio de un toque para Google Calendar.';
@@ -90,7 +92,7 @@ const faq = [
         Las cifras de dureza detrás de ambas páginas provienen del conjunto de datos {HARDNESS_SOURCE.name} de{' '}
         {HARDNESS_SOURCE.publisher}, medianas estatales construidas a partir de miles de ciudades de EE. UU.
         medidas. Consulta el desglose completo, con un mapa, en nuestra página de
-        <a href="/guides/water-hardness-by-state/">dureza del agua por estado (en inglés)</a>.
+        <a href={waterHardnessByStateHref}>dureza del agua por estado</a>.
       </p>
 
       <h2>Conservar el recordatorio</h2>

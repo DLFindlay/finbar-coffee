@@ -6,8 +6,8 @@
  * unchanged. HARDNESS_BANDS.label values ('Soft', 'Moderately hard', 'Hard', 'Very hard') are a
  * closed four-item vocabulary rendered as the main table's row headers, so unlike step_note/
  * best_for they are translated here via a small local bandLabel map rather than read raw.
- * water-hardness-by-state and best-water-for-coffee are both still untranslated, so they keep the
- * "(auf Englisch)" fallback label; descale-schedule-generator is already translated and routes
+ * best-water-for-coffee is still untranslated, so it keeps the "(auf Englisch)" fallback label;
+ * descale-schedule-generator and water-hardness-by-state (batch 28) are both translated and route
  * through translationsFor with no fallback label.
  */
 import { STAGE, isLive } from '../../lib/pages';
@@ -22,6 +22,7 @@ import { faqSchema } from '../../lib/schema';
 
 const path = '/de/wie-oft-entkalken-je-nach-wasserhaerte/';
 const generatorHref = translationsFor('/descale-schedule-generator/').de ?? '/descale-schedule-generator/';
+const waterHardnessByStateHref = translationsFor('/guides/water-hardness-by-state/').de ?? '/guides/water-hardness-by-state/';
 const generatorLive = isLive('/descale-schedule-generator/');
 const bestWaterLive = isLive('/guides/best-water-for-coffee/');
 
@@ -103,7 +104,7 @@ const faq = [
     brauchen eventuell monatliche Entkalkung)
     (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
     Der schnellste Weg herauszufinden, auf welcher Seite dieser Spanne du tatsächlich liegst, ist{' '}
-    <a href="/guides/water-hardness-by-state/">die Medianhärte deines US-Bundesstaates zu prüfen (auf Englisch)</a>.
+    <a href={waterHardnessByStateHref}>die Medianhärte deines US-Bundesstaates zu prüfen</a>.
   </p>
 
   <h2>Entkalkungshäufigkeit nach Härtestufe</h2>
@@ -131,7 +132,7 @@ const faq = [
     hart); die Zeile "sehr hart" oben ist eine eigene Extrapolation dieser Seite aus Seattle Coffee
     Gears Hinweis, dass Gebiete mit hartem Wasser monatliche Zyklen brauchen könnten, angewendet auf
     die härteste Klassifizierungsstufe in{' '}
-    <a href="/guides/water-hardness-by-state/">unserem Datensatz nach Bundesstaat (auf Englisch)</a>,
+    <a href={waterHardnessByStateHref}>unserem Datensatz nach Bundesstaat</a>,
     mit Quelle bei {HARDNESS_SOURCE.publisher}. Es ist keine separate Herstellerangabe für diese
     konkrete Stufe. Hat deine Maschine einen eigenen eingebauten Entkalkungszähler, hat dieser
     Zähler Vorrang vor jedem allgemeinen Zeitplan hier, sobald er auf deine tatsächliche
@@ -161,7 +162,7 @@ const faq = [
   <p>
     Suchst du den Fehler bei einer Maschine, die direkt nach dem Entkalken schon wieder eine
     Entkalkung verlangt, fang bei der Härteeinstellung selbst an. Sieh dir{' '}
-    <a href="/guides/water-hardness-by-state/">die Wasserhärte nach US-Bundesstaat an (auf Englisch)</a>,
+    <a href={waterHardnessByStateHref}>die Wasserhärte nach US-Bundesstaat an</a>,
     um zu sehen, wie dein Bundesstaat abschneidet, und prüfe den eingestellten Wert deiner Maschine
     erneut gegen diesen Wert, bevor du von einem Defekt ausgehst.
   </p>

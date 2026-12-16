@@ -5,11 +5,17 @@
  * dataset, explicitly not a precise cartographic projection.
  */
 import type { StateHardness } from '../lib/water-hardness';
+import type { Locale } from '../lib/i18n';
+import { WATER_HARDNESS_MAP_STRINGS } from '../lib/i18n-strings';
 
 interface Props {
   states: StateHardness[];
+  /** Set only on a translated guide (src/pages/{es,de,fr}/...). Unset renders exactly as before. */
+  locale?: Locale;
 }
-const { states } = Astro.props;
+const { states, locale } = Astro.props;
+const t = locale ? WATER_HARDNESS_MAP_STRINGS[locale] : undefined;
+const labelFor = (c: StateHardness['classification']) => t?.bandLabel[c] ?? c;
 const bbox: [number, number, number, number] = [-125, -66, 24, 50];
 const [minLon, maxLon, minLat, maxLat] = bbox;
 const W = 720;
@@ -25,14 +31,14 @@ const mainland = states.filter((s) => s.state !== 'Alaska' && s.state !== 'Hawai
 const insets = states.filter((s) => s.state === 'Alaska' || s.state === 'Hawaii');
 ---
 <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hardness-title hardness-desc">
-  <title id="hardness-title">US water hardness by state</title>
+  <title id="hardness-title">{t?.mapTitle ?? 'US water hardness by state'}</title>
   <desc id="hardness-desc">
-    {states.map((s) => `${s.state}: ${s.classification}, ${s.mgL} mg/L (${s.gpg} gpg)`).join('; ')}.
+    {states.map((s) => `${s.state}: ${labelFor(s.classification)}, ${s.mgL} mg/L (${s.gpg} gpg)`).join('; ')}.
   </desc>
   <rect x={pad - 10} y={pad - 10} width={W - pad * 2 + 20} height={H - pad * 2 + 20} fill="#F4EDE1" rx="10" />
   {mainland.map((s) => (
     <circle cx={x(s.lon)} cy={y(s.lat)} r="7" fill={colorFor(s.classification)} opacity="0.9">
-      <title>{s.state}: {s.classification} ({s.mgL} mg/L)</title>
+      <title>{t ? t.tooltip(s.state, labelFor(s.classification), s.mgL) : `${s.state}: ${s.classification} (${s.mgL} mg/L)`}</title>
     </circle>
   ))}
   {insets.map((s, i) => (
@@ -46,12 +52,11 @@ const insets = states.filter((s) => s.state === 'Alaska' || s.state === 'Hawaii'
     {(['Soft', 'Moderately hard', 'Hard', 'Very hard'] as const).map((label, i) => (
       <g transform={`translate(0, ${i * 22})`}>
         <circle cx="8" cy="8" r="6" fill={colorFor(label)} />
-        <text x="22" y="12" font-size="12" fill="#2B1B14">{label}</text>
+        <text x="22" y="12" font-size="12" fill="#2B1B14">{labelFor(label)}</text>
       </g>
     ))}
   </g>
 </svg>
 <p class="small muted" style="margin-top:0.5rem;">
-  One schematic dot per state, positioned by approximate centroid, not a precise map projection.
-  Hover or tap a dot for its exact value.
+  {t?.caption ?? 'One schematic dot per state, positioned by approximate centroid, not a precise map projection. Hover or tap a dot for its exact value.'}
 </p>

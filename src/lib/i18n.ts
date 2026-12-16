@@ -185,6 +185,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/wie-oft-entkalken-je-nach-wasserhaerte/',
     fr: '/fr/a-quelle-frequence-detartrer-selon-la-durete-de-leau/',
   },
+  '/guides/water-hardness-by-state/': {
+    es: '/es/dureza-del-agua-por-estado-de-ee-uu/',
+    de: '/de/wasserhaerte-nach-us-bundesstaat/',
+    fr: '/fr/durete-de-leau-par-etat-americain/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

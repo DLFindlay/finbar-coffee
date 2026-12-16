@@ -1,0 +1,156 @@
+---
+/**
+ * French translation of /guides/water-hardness-by-state/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 28). This batch added `locale?: Locale` support to WaterHardnessMap.astro
+ * (new WATER_HARDNESS_MAP_STRINGS in lib/i18n-strings.ts) so this page's map renders fully
+ * localized rather than falling back to English chrome. HARDNESS_BANDS.label and
+ * STATE_HARDNESS[].classification are both the same closed HardnessClass vocabulary translated in
+ * batch 27's descale-by-water-hardness page, so the same bandLabel map pattern is reused here.
+ * State names themselves stay in English (an unprecedented 50-item translation task, consistent
+ * with other raw per-item dataset text like step_note/best_for staying untranslated elsewhere in
+ * this rollout). grind-size-chart and coffee-ratio-calculator are both already translated and
+ * route through translationsFor with no fallback label; descale-by-water-hardness (batch 27) and
+ * descale-schedule-generator are translated too; best-water-for-coffee is still untranslated and
+ * keeps its "(en anglais)" fallback label.
+ */
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import WaterHardnessMap from '../../components/WaterHardnessMap.astro';
+import { STATE_HARDNESS, HARDNESS_BANDS, HARDNESS_SOURCE, type HardnessClass } from '../../lib/water-hardness';
+import { translationsFor } from '../../lib/i18n';
+import { faqSchema } from '../../lib/schema';
+import heroImage from '../../assets/stock/articles/water-hardness-by-state-hero.jpg';
+
+const path = '/fr/durete-de-leau-par-etat-americain/';
+const grindSizeChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+const ratioCalculatorHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const descaleByHardnessHref = translationsFor('/guides/descale-by-water-hardness/').fr ?? '/guides/descale-by-water-hardness/';
+const generatorHref = translationsFor('/descale-schedule-generator/').fr ?? '/descale-schedule-generator/';
+
+const bandLabel: Record<HardnessClass, string> = {
+  Soft: 'Douce',
+  'Moderately hard': 'Moyennement dure',
+  Hard: 'Dure',
+  'Very hard': 'Très dure',
+};
+
+const title = "La dureté de l'eau par État américain, et ce qu'elle fait à votre café";
+const description =
+  "La dureté médiane de l'eau de chaque État américain, à partir du jeu de données de TapWaterData portant sur 4 855 villes mesurées, avec les tranches de classification USGS et ce que l'eau dure change réellement dans une préparation.";
+
+const sorted = [...STATE_HARDNESS].sort((a, b) => b.mgL - a.mgL);
+const hardest = sorted.slice(0, 5);
+const softest = [...sorted].reverse().slice(0, 5);
+const descaleLive = isLive('/guides/descale-by-water-hardness/');
+const generatorLive = isLive('/descale-schedule-generator/');
+const bestWaterLive = isLive('/guides/best-water-for-coffee/');
+
+const faq = [
+  {
+    q: "Une eau plus dure rend-elle le café moins bon ?",
+    a: "Pas forcément moins bon, mais différent. Les minéraux de l'eau, en particulier le magnésium, se lient aux composés du café pendant l'extraction et influencent la perception des composés aromatiques ; une eau très douce peut avoir un goût plat ou sous-extrait même avec un ratio de préparation normal, tandis qu'une eau très dure peut avoir un goût terne ou crayeux et laisse plus de calcaire dans une bouilloire ou une machine à espresso.",
+  },
+  {
+    q: "Dois-je utiliser une eau filtrée ou en bouteille si mon État a une eau dure ?",
+    a: "Beaucoup de baristas amateurs dans les zones à eau très dure utilisent une carafe filtrante, un filtre en ligne, ou une eau spécifiquement formulée pour le café (comme Third Wave Water) pour ramener la dureté à une plage plus modérée, à la fois pour le goût et pour réduire l'accumulation de calcaire dans une machine au fil du temps. Un adoucisseur d'eau seul (qui remplace le calcium/magnésium par du sodium) n'est généralement pas recommandé pour les machines à espresso, car le sodium apporte ses propres enjeux de goût et de corrosion.",
+  },
+  {
+    q: "Quelle est la fiabilité d'une moyenne au niveau de l'État ?",
+    a: `Considérez-la comme un point de départ, pas comme le chiffre de votre propre robinet. La dureté varie beaucoup au sein d'un État, parfois même d'une rue à l'autre selon la source d'eau. Le jeu de données de ${HARDNESS_SOURCE.publisher} est construit à partir de ${HARDNESS_SOURCE.measuredCities.toLocaleString()} villes mesurées individuellement sur ${HARDNESS_SOURCE.totalTracked.toLocaleString()} suivies, donc certaines médianes d'État (quelques-unes reposent sur seulement 2-3 villes mesurées) sont bien mieux étayées que d'autres. Le rapport annuel de confiance du consommateur de votre propre service des eaux reste le chiffre le plus fiable pour votre robinet précis.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.waterHardnessUS}
+  eyebrow="Statistiques sur le café"
+  author="finbar"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: "La dureté de l'eau par État américain", path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Eau versée dans un verre transparent" />
+  <p>
+    La dureté de l'eau, c'est-à-dire la quantité de calcium et de magnésium dissous dans l'eau de
+    votre robinet, affecte à la fois l'extraction du café et la quantité de calcaire qui
+    s'accumule dans une bouilloire ou une machine à espresso au fil du temps. Les cinq États les
+    plus durs par dureté médiane sont {hardest.map((s) => s.state).join(', ')} ; les cinq plus
+    doux sont {softest.map((s) => s.state).join(', ')}.
+  </p>
+
+  <DiagramFigure title="La dureté de l'eau par État américain" filename="water-hardness-us-map" locale="fr">
+    <WaterHardnessMap states={STATE_HARDNESS} locale="fr" />
+  </DiagramFigure>
+
+  <h2>Les tranches de classification USGS</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+    <table>
+      <thead><tr><th scope="col">Classification</th><th scope="col">mg/L en CaCO₃</th><th scope="col">Grains par gallon</th></tr></thead>
+      <tbody>
+        {HARDNESS_BANDS.map((b) => (
+          <tr><th scope="row">{bandLabel[b.label]}</th><td>{b.mgL}</td><td>{b.gpg}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Chaque État, par dureté médiane</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+    <table>
+      <caption>
+        Source : <a href={HARDNESS_SOURCE.url} target="_blank" rel="noopener">{HARDNESS_SOURCE.publisher}, « {HARDNESS_SOURCE.name} »</a>,{' '}
+        mis à jour le {HARDNESS_SOURCE.updated}. Médianes par État à partir de {HARDNESS_SOURCE.measuredCities.toLocaleString()} villes américaines mesurées individuellement.
+      </caption>
+      <thead><tr><th scope="col">État</th><th scope="col">mg/L</th><th scope="col">Grains/gallon</th><th scope="col">Classification</th><th scope="col">Villes mesurées</th></tr></thead>
+      <tbody>
+        {sorted.map((s) => (
+          <tr>
+            <th scope="row">{s.state}</th>
+            <td>{s.mgL.toFixed(1)}</td>
+            <td>{s.gpg.toFixed(1)}</td>
+            <td>{bandLabel[s.classification]}</td>
+            <td>{s.measuredCities}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Que faire concrètement</h2>
+  <ul>
+    <li><strong>Eau douce (moins de 60 mg/L) :</strong> l'extraction peut être rapide et avoir un goût peu intense ; une mouture légèrement plus fine ou un peu plus de café peut aider.</li>
+    <li><strong>Moyennement dure à dure (60-180 mg/L) :</strong> généralement la plage autour de laquelle la plupart des recommandations de préparation (y compris la norme d'eau de la SCA elle-même) sont écrites, et la moins susceptible de nécessiter un ajustement.</li>
+    <li><strong>Très dure (plus de 180 mg/L) :</strong> attendez-vous à une accumulation de calcaire plus rapide dans une bouilloire, une machine filtre ou une machine à espresso, et envisagez une carafe filtrante ou un détartrage selon un cycle plus court que celui par défaut du fabricant.</li>
+  </ul>
+
+  <p>
+    Voyez comment votre propre eau affecte l'extraction aux côtés de la taille de la mouture sur
+    le{' '}
+    <a href={grindSizeChartHref}>tableau de mouture</a>, ou consultez ce que la dureté de votre
+    État signifie pour votre ratio avec le{' '}
+    <a href={ratioCalculatorHref}>calculateur de ratio café-eau</a>.
+    {descaleLive && (
+      <>
+        {' '}La dureté détermine aussi la fréquence de détartrage ; consultez{' '}
+        <a href={descaleByHardnessHref}>à quelle fréquence détartrer, selon la dureté de votre eau</a>
+        {generatorLive && (
+          <> ou allez directement au <a href={generatorHref}>générateur de calendrier de détartrage</a> pour
+          votre prochaine échéance</>
+        )}.
+      </>
+    )}
+    {bestWaterLive && (
+      <>
+        {' '}Pour l'aspect goût de la chimie de l'eau, pas seulement l'accumulation de calcaire,
+        voyez notre{' '}
+        <a href="/guides/best-water-for-coffee/">guide de la meilleure eau pour le café (en anglais)</a>.
+      </>
+    )}
+  </p>
+
+  <Faq items={faq} />
+</Article>

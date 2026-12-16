@@ -6,8 +6,8 @@
  * unchanged. HARDNESS_BANDS.label values ('Soft', 'Moderately hard', 'Hard', 'Very hard') are a
  * closed four-item vocabulary rendered as the main table's row headers, so unlike step_note/
  * best_for they are translated here via a small local bandLabel map rather than read raw.
- * water-hardness-by-state and best-water-for-coffee are both still untranslated, so they keep the
- * "(en inglés)" fallback label; descale-schedule-generator is already translated and routes
+ * best-water-for-coffee is still untranslated, so it keeps the "(en inglés)" fallback label;
+ * descale-schedule-generator and water-hardness-by-state (batch 28) are both translated and route
  * through translationsFor with no fallback label.
  */
 import { STAGE, isLive } from '../../lib/pages';
@@ -22,6 +22,7 @@ import { faqSchema } from '../../lib/schema';
 
 const path = '/es/con-que-frecuencia-descalcificar-segun-la-dureza-del-agua/';
 const generatorHref = translationsFor('/descale-schedule-generator/').es ?? '/descale-schedule-generator/';
+const waterHardnessByStateHref = translationsFor('/guides/water-hardness-by-state/').es ?? '/guides/water-hardness-by-state/';
 const generatorLive = isLive('/descale-schedule-generator/');
 const bestWaterLive = isLive('/guides/best-water-for-coffee/');
 
@@ -100,7 +101,7 @@ const faq = [
     water areas may need monthly descaling" (cada dos o tres meses para uso doméstico diario, pero
     varía significativamente según la dureza de tu agua; las zonas de agua dura pueden necesitar
     descalcificación mensual) (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
-    Comprobar <a href="/guides/water-hardness-by-state/">la dureza mediana de tu estado (en inglés)</a> es
+    Comprobar <a href={waterHardnessByStateHref}>la dureza mediana de tu estado</a> es
     la forma más rápida de saber en qué extremo de ese rango estás realmente.
   </p>
 
@@ -129,7 +130,7 @@ const faq = [
     niveles con nombre (blanda, media, dura); la fila "muy dura" de arriba es una extrapolación
     propia de este sitio a partir de la nota de Seattle Coffee Gear de que las zonas de agua dura
     pueden necesitar ciclos mensuales, aplicada a la franja de clasificación más dura de{' '}
-    <a href="/guides/water-hardness-by-state/">nuestro conjunto de datos por estado (en inglés)</a>,
+    <a href={waterHardnessByStateHref}>nuestro conjunto de datos por estado</a>,
     con fuente en {HARDNESS_SOURCE.publisher}. No es una cifra independiente del fabricante para esa
     franja concreta. Si tu máquina tiene su propio contador de descalcificación integrado, ese
     contador prevalece sobre cualquier calendario general aquí, una vez ajustado a la dureza real de
@@ -158,7 +159,7 @@ const faq = [
   <p>
     Si estás resolviendo problemas con una máquina que sigue pidiendo una descalcificación justo
     después de haber hecho una, empieza por el propio ajuste de dureza. Consulta{' '}
-    <a href="/guides/water-hardness-by-state/">la dureza del agua por estado de EE. UU. (en inglés)</a>{' '}
+    <a href={waterHardnessByStateHref}>la dureza del agua por estado de EE. UU.</a>{' '}
     para ver cómo se compara tu estado, y vuelve a comprobar el valor configurado en tu máquina
     antes de asumir que está averiada.
   </p>

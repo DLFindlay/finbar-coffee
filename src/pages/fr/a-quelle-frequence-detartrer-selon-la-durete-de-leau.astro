@@ -6,8 +6,8 @@
  * unchanged. HARDNESS_BANDS.label values ('Soft', 'Moderately hard', 'Hard', 'Very hard') are a
  * closed four-item vocabulary rendered as the main table's row headers, so unlike step_note/
  * best_for they are translated here via a small local bandLabel map rather than read raw.
- * water-hardness-by-state and best-water-for-coffee are both still untranslated, so they keep the
- * "(en anglais)" fallback label; descale-schedule-generator is already translated and routes
+ * best-water-for-coffee is still untranslated, so it keeps the "(en anglais)" fallback label;
+ * descale-schedule-generator and water-hardness-by-state (batch 28) are both translated and route
  * through translationsFor with no fallback label.
  */
 import { STAGE, isLive } from '../../lib/pages';
@@ -22,6 +22,7 @@ import { faqSchema } from '../../lib/schema';
 
 const path = '/fr/a-quelle-frequence-detartrer-selon-la-durete-de-leau/';
 const generatorHref = translationsFor('/descale-schedule-generator/').fr ?? '/descale-schedule-generator/';
+const waterHardnessByStateHref = translationsFor('/guides/water-hardness-by-state/').fr ?? '/guides/water-hardness-by-state/';
 const generatorLive = isLive('/descale-schedule-generator/');
 const bestWaterLive = isLive('/guides/best-water-for-coffee/');
 
@@ -102,7 +103,7 @@ const faq = [
     un usage domestique quotidien, mais cela varie fortement selon la dureté de votre eau ; les
     zones d'eau dure peuvent nécessiter un détartrage mensuel)
     (<a href={S.scgDescale.url} target="_blank" rel="noopener noreferrer">{S.scgDescale.label}</a>).
-    Vérifier <a href="/guides/water-hardness-by-state/">la dureté médiane de votre État (en anglais)</a>{' '}
+    Vérifier <a href={waterHardnessByStateHref}>la dureté médiane de votre État</a>{' '}
     est le moyen le plus rapide de savoir où vous vous situez réellement dans cette fourchette.
   </p>
 
@@ -132,7 +133,7 @@ const faq = [
     ce site, à partir de la remarque de Seattle Coffee Gear selon laquelle les zones d'eau dure
     peuvent nécessiter des cycles mensuels, appliquée à la tranche de classification la plus dure
     de{' '}
-    <a href="/guides/water-hardness-by-state/">notre jeu de données par État (en anglais)</a>,
+    <a href={waterHardnessByStateHref}>notre jeu de données par État</a>,
     sourcé auprès de {HARDNESS_SOURCE.publisher}. Ce n'est pas un chiffre distinct du fabricant pour
     cette tranche précise. Si votre machine a son propre compteur de détartrage intégré, ce
     compteur prévaut sur tout calendrier général présenté ici, une fois réglé sur la dureté réelle
@@ -162,7 +163,7 @@ const faq = [
   <p>
     Si vous diagnostiquez une machine qui redemande un détartrage juste après que vous en avez déjà
     fait un, commencez par le réglage de dureté lui-même. Consultez{' '}
-    <a href="/guides/water-hardness-by-state/">la dureté de l'eau par État américain (en anglais)</a>{' '}
+    <a href={waterHardnessByStateHref}>la dureté de l'eau par État américain</a>{' '}
     pour voir comment se classe votre État, et revérifiez la valeur configurée sur votre machine
     avant de supposer qu'elle est défectueuse.
   </p>

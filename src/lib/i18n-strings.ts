@@ -8,6 +8,7 @@
  * behaviour unless a `locale` prop is explicitly passed.
  */
 import type { Locale } from './i18n';
+import type { HardnessClass } from './water-hardness';
 
 export interface ChromeStrings {
   skipToContent: string;
@@ -1529,5 +1530,33 @@ export const CHROME_STRINGS: Dict = {
     },
     feedback: { question: 'Cette page vous a-t-elle été utile ?', yes: 'Oui', no: 'Non', thanks: 'Merci.', tellUsMore: 'Dites-nous quoi améliorer' },
     languageSwitcher: { label: 'Langue' },
+  },
+};
+
+export interface WaterHardnessMapStrings {
+  mapTitle: string;
+  tooltip: (state: string, classification: string, mgL: number) => string;
+  bandLabel: Record<HardnessClass, string>;
+  caption: string;
+}
+
+export const WATER_HARDNESS_MAP_STRINGS: Record<Locale, WaterHardnessMapStrings> = {
+  es: {
+    mapTitle: 'Dureza del agua por estado de EE. UU.',
+    tooltip: (state, classification, mgL) => `${state}: ${classification} (${mgL} mg/L)`,
+    bandLabel: { Soft: 'Blanda', 'Moderately hard': 'Moderadamente dura', Hard: 'Dura', 'Very hard': 'Muy dura' },
+    caption: 'Un punto esquemático por estado, posicionado por centroide aproximado, no una proyección cartográfica precisa. Pasa el cursor o toca un punto para ver su valor exacto.',
+  },
+  de: {
+    mapTitle: 'Wasserhärte nach US-Bundesstaat',
+    tooltip: (state, classification, mgL) => `${state}: ${classification} (${mgL} mg/L)`,
+    bandLabel: { Soft: 'Weich', 'Moderately hard': 'Mittelhart', Hard: 'Hart', 'Very hard': 'Sehr hart' },
+    caption: 'Ein schematischer Punkt pro Bundesstaat, positioniert nach ungefährem Zentroid, keine präzise kartografische Projektion. Fahre mit der Maus über einen Punkt oder tippe darauf, um den genauen Wert zu sehen.',
+  },
+  fr: {
+    mapTitle: "Dureté de l'eau par État américain",
+    tooltip: (state, classification, mgL) => `${state} : ${classification} (${mgL} mg/L)`,
+    bandLabel: { Soft: 'Douce', 'Moderately hard': 'Moyennement dure', Hard: 'Dure', 'Very hard': 'Très dure' },
+    caption: "Un point schématique par État, positionné selon un centroïde approximatif, et non une projection cartographique précise. Survolez ou touchez un point pour voir sa valeur exacte.",
   },
 };
