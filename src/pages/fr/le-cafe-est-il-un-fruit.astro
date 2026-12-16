@@ -1,0 +1,126 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/is-coffee-a-fruit-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/is-coffee-a-fruit/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 37). No `published` prop on the English source (evergreen "Coffee curiosities" cluster,
+ * unconditionally live). Both sources (Britannica, the SCA's own botany guide) keep their
+ * original URLs with translated surrounding anchor text. `coffee-ratio-calculator` (already
+ * translated) is routed through `translationsFor` with no fallback.
+ */
+const title = 'Le café est-il un fruit ? Ce qu\'est vraiment un grain de café';
+const description =
+  "Le grain de café est une graine, mais elle pousse à l'intérieur d'un vrai fruit appelé cerise de café. Comment les botanistes l'appellent, pourquoi il y a généralement deux grains par cerise, et ce qu'est un caracoli.";
+const CHECKED = '2026-12-09';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, « Coffea »',
+    url: 'https://www.britannica.com/plant/Coffea',
+  },
+  sca: {
+    label: 'Specialty Coffee Association, « A Botanists’ Guide to Specialty Coffee »',
+    url: 'https://sca.coffee/research/botany',
+  },
+};
+
+const faq = [
+  {
+    q: 'Un grain de café est-il une graine ou un haricot ?',
+    a: "Une graine. Le guide botanique de la Specialty Coffee Association décrit le fruit du caféier comme une « drupe » à deux graines (techniquement un fruit à noyau, comme une pêche ou une cerise), et les « grains » sont ces graines, pas un vrai haricot de la famille des légumineuses.",
+  },
+  {
+    q: 'Qu\'est-ce qu\'une cerise de café ?',
+    a: "Le fruit du caféier (genre Coffea). Britannica le décrit comme une drupe à une ou deux graines qui mûrit en rouge, violet, jaune, orange, bleu ou noir selon l'espèce, avec les graines arrondies (les grains de café) à l'intérieur.",
+  },
+  {
+    q: 'Qu\'est-ce qu\'un caracoli ?',
+    a: "Une cerise de café qui ne développe qu'une seule graine au lieu des deux habituelles. Cela arrive sur une minorité des cerises de n'importe quel plant et certains torréfacteurs les trient et les vendent comme catégorie à part, même si l'idée répandue que le caracoli a meilleur goût n'est confirmée par aucune de nos sources, donc nous ne la reprenons pas comme un fait établi.",
+  },
+  {
+    q: 'Pourrait-on manger une cerise de café comme un fruit ?',
+    a: "La chair autour des grains est comestible et se fait sécher pour donner le cascara, vendu comme infusion. Nous n'avons pas trouvé de source fiable qui décrive précisément son goût, donc nous préférons ne rien dire plutôt que de deviner.",
+  },
+];
+const ratioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Curiosités du café"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Le café est-il un fruit ?', path: '/fr/le-cafe-est-il-un-fruit/' }]}
+>
+  <ArticleHero src={heroImage} alt="Des cerises de café rouges et mûres poussant sur la branche" />
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> oui, botaniquement. <a href={S.sca.url}>Le guide botanique de la
+      Specialty Coffee Association</a> décrit le fruit du caféier comme une drupe à deux graines
+      (la même catégorie de fruit qu'une pêche ou une cerise), communément appelée cerise de café.
+      Le « grain » de café est la graine à l'intérieur, pas le fruit lui-même.
+    </p>
+  </div>
+
+  <h2>Quel genre de fruit est une cerise de café ?</h2>
+  <p>
+    <a href={S.britannica.url}>L'article de l'Encyclopaedia Britannica sur <em>Coffea</em></a>
+    décrit le fruit comme « une drupe à une ou deux graines » qui peut mûrir en rouge, violet,
+    jaune, orange, bleu ou noir selon l'espèce. Une drupe est un fruit avec une couche extérieure
+    charnue autour d'un noyau dur qui protège la graine : un fruit à noyau, en d'autres termes, la
+    même famille qu'une pêche, une prune ou une cerise. Les grains de café sont les « graines
+    arrondies et oblongues » à l'intérieur de ce noyau, chacune avec le sillon longitudinal qui
+    rend un grain de café reconnaissable.
+  </p>
+
+  <h2>Pourquoi il y a si peu de « fruit » quand on en ouvre une</h2>
+  <p>
+    Le guide botanique de la Specialty Coffee Association souligne que si vous pressez une cerise
+    de café mûre pour l'ouvrir, il n'y a presque pas de chair : la majeure partie de la drupe est
+    occupée par les deux graines glissantes. C'est l'inverse d'une pêche, où le noyau est petit et
+    la chair constitue l'essentiel de ce qu'on mange. C'est aussi pourquoi le café est généralement
+    vendu comme une graine (torréfiée, moulue, infusée) plutôt que mangé comme un fruit.
+  </p>
+
+  <h2>Deux graines, généralement, parfois une seule</h2>
+  <p>
+    La plupart des cerises de café contiennent deux graines, aplaties l'une contre l'autre d'un
+    côté, c'est de là que vient le sillon caractéristique du grain. Dans une minorité de cerises,
+    une seule graine se développe, plus ronde et plus petite que la normale ; on l'appelle un
+    caracoli. Certains torréfacteurs les trient et les vendent séparément. Nous ne pouvons pas
+    citer de source pour l'affirmation répandue selon laquelle le caracoli aurait un goût
+    nettement meilleur qu'un grain ordinaire, donc nous laissons cette affirmation de côté plutôt
+    que de la répéter comme établie.
+  </p>
+
+  <h2>Alors, est-ce un fruit ou un légume ?</h2>
+  <p>
+    Ni « légume » ni « haricot » n'est le mot botaniquement exact. La plante, du genre
+    <em>Coffea</em>, produit un fruit ; la partie que l'on boit vient de la graine à l'intérieur de
+    ce fruit. Le café est un fruit au même titre qu'une cerise ou une olive : simplement, presque
+    personne ne mange la partie fruit, et tout le monde transforme, torréfie et moud la graine.
+  </p>
+
+  <p>
+    Pour savoir quelle quantité de cette graine torréfiée entre dans une dose, consultez le
+    <a href={ratioHref}>calculateur de ratio café</a>.
+  </p>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="fr"
+    items={[
+      { ...S.britannica, note: 'classification en drupe, description de la graine, couleurs de la cerise selon l’espèce' },
+      { ...S.sca, note: 'drupe à deux graines, le peu de chair que contient réellement une cerise' },
+    ]}
+  />
+</Article>

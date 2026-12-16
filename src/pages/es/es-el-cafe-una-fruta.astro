@@ -1,0 +1,130 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/is-coffee-a-fruit-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/is-coffee-a-fruit/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 37). No `published` prop on the English source (evergreen "Coffee curiosities" glossary
+ * cluster, unconditionally live). Both sources (Britannica, the SCA's own botany guide) are
+ * reputable external references and keep their original URLs with translated surrounding anchor
+ * text (not appended "(in English)", since neither page is purely an English-language tool like
+ * batches 34-36's external links — the SCA and Britannica pages themselves may offer other
+ * languages, so no claim is made about the link's language). `coffee-ratio-calculator` (already
+ * translated) is routed through `translationsFor` with no fallback.
+ */
+const title = '¿Es el café una fruta? Qué es en realidad un grano de café';
+const description =
+  'El grano de café es una semilla, pero crece dentro de una fruta real llamada cereza de café. Cómo la llaman los botánicos, por qué suele haber dos granos por cereza, y qué es un caracolillo.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, «Coffea»',
+    url: 'https://www.britannica.com/plant/Coffea',
+  },
+  sca: {
+    label: 'Specialty Coffee Association, «A Botanists’ Guide to Specialty Coffee»',
+    url: 'https://sca.coffee/research/botany',
+  },
+};
+
+const faq = [
+  {
+    q: '¿Un grano de café es una semilla o un grano?',
+    a: 'Una semilla. La guía botánica de la Specialty Coffee Association describe el fruto del café como una «drupa» de dos semillas (técnicamente una fruta de hueso, como un melocotón o una cereza), y los «granos» son esas semillas, no un grano verdadero de la familia de las legumbres.',
+  },
+  {
+    q: '¿Qué es una cereza de café?',
+    a: 'El fruto de la planta Coffea. Britannica lo describe como una drupa de una o dos semillas que madura a rojo, morado, amarillo, naranja, azul o negro según la especie, con las semillas redondeadas (los granos de café) en su interior.',
+  },
+  {
+    q: '¿Qué es un caracolillo?',
+    a: 'Una cereza de café que desarrolla solo una semilla en lugar de las dos habituales. Ocurre en una minoría de las cerezas de cualquier planta y algunos tostadores lo venden como su propia categoría, aunque la creencia popular de que el caracolillo sabe mejor no es algo que confirme ninguna de nuestras fuentes, así que no la repetimos como un hecho.',
+  },
+  {
+    q: '¿Se podría comer una cereza de café como fruta?',
+    a: 'La pulpa que rodea los granos es comestible y se seca para hacer cáscara, que se vende como infusión. No hemos encontrado una fuente autorizada que describa su sabor en detalle, así que lo dejamos fuera en lugar de aventurarnos a adivinarlo.',
+  },
+];
+const ratioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Curiosidades del café"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: '¿Es el café una fruta?', path: '/es/es-el-cafe-una-fruta/' }]}
+>
+  <ArticleHero src={heroImage} alt="Cerezas de café rojas y maduras creciendo en la rama" />
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> sí, botánicamente. <a href={S.sca.url}>La propia guía
+      botánica de la Specialty Coffee Association</a> describe el fruto de la planta del café como
+      una drupa de dos semillas (la misma categoría de fruta que un melocotón o una cereza),
+      llamada comúnmente cereza de café. El «grano» de café es la semilla que hay dentro, no el
+      fruto en sí.
+    </p>
+  </div>
+
+  <h2>¿Qué tipo de fruta es una cereza de café?</h2>
+  <p>
+    <a href={S.britannica.url}>La entrada de la Encyclopaedia Britannica sobre <em>Coffea</em></a>
+    describe el fruto como «una drupa de una o dos semillas» que puede madurar a rojo, morado,
+    amarillo, naranja, azul o negro según la especie. Una drupa es una fruta con una capa exterior
+    carnosa alrededor de un hueso duro que protege la semilla: una fruta de hueso, en otras
+    palabras, la misma familia que un melocotón, una ciruela o una cereza. Los granos de café son
+    las «semillas redondeadas y alargadas» que hay dentro de ese hueso, cada una con el surco
+    longitudinal que hace reconocible a un grano de café.
+  </p>
+
+  <h2>Por qué apenas hay «fruta» cuando se abre una</h2>
+  <p>
+    La guía botánica de la Specialty Coffee Association señala que si aprietas una cereza de café
+    madura para abrirla, casi no hay pulpa: la mayor parte de la drupa la ocupan las dos semillas
+    resbaladizas. Es lo contrario de un melocotón, donde el hueso es pequeño y la pulpa es casi
+    todo lo que se come. Por eso el café suele venderse como semilla (tostada, molida, preparada)
+    en lugar de comerse como fruta.
+  </p>
+
+  <h2>Dos semillas, por lo general, a veces una</h2>
+  <p>
+    La mayoría de las cerezas de café contienen dos semillas, aplanadas una contra otra por un
+    lado, de ahí viene el surco característico del grano. En una minoría de cerezas se desarrolla
+    una sola semilla, más redonda y pequeña de lo normal; se llama caracolillo. Algunos tostadores
+    lo seleccionan y lo venden por separado. No podemos señalar una fuente para la afirmación
+    popular de que el caracolillo sabe notablemente mejor que un grano normal, así que la dejamos
+    fuera en lugar de repetirla como algo asentado.
+  </p>
+
+  <h2>Entonces, ¿es una fruta o una verdura?</h2>
+  <p>
+    Ni «verdura» ni «grano» son la palabra botánicamente correcta. La planta, del género
+    <em>Coffea</em>, produce un fruto; la parte que bebemos viene de la semilla que hay dentro de
+    ese fruto. El café es una fruta en el mismo sentido en que lo son una cereza o una aceituna:
+    simplemente casi nadie come la parte de fruta, y todo el mundo procesa, tuesta y muele la
+    semilla.
+  </p>
+
+  <p>
+    Para saber qué cantidad de esa semilla tostada va en una dosis, consulta la
+    <a href={ratioHref}>calculadora de proporción de café</a>.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.britannica, note: 'clasificación como drupa, descripción de la semilla, colores de la cereza según la especie' },
+      { ...S.sca, note: 'drupa de dos semillas, lo poco de pulpa que tiene en realidad una cereza' },
+    ]}
+  />
+</Article>

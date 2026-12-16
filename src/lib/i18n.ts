@@ -230,6 +230,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/der-mahlgrad-ist-das-rezept/',
     fr: '/fr/la-mouture-cest-la-recette/',
   },
+  '/guides/is-coffee-a-fruit/': {
+    es: '/es/es-el-cafe-una-fruta/',
+    de: '/de/ist-kaffee-eine-frucht/',
+    fr: '/fr/le-cafe-est-il-un-fruit/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

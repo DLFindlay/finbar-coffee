@@ -1,0 +1,125 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/is-coffee-a-fruit-hero.jpg';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/is-coffee-a-fruit/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 37). No `published` prop on the English source (evergreen "Coffee curiosities" cluster,
+ * unconditionally live). Both sources (Britannica, the SCA's own botany guide) keep their
+ * original URLs with translated surrounding anchor text. `coffee-ratio-calculator` (already
+ * translated) is routed through `translationsFor` with no fallback.
+ */
+const title = 'Ist Kaffee eine Frucht? Was eine Kaffeebohne eigentlich ist';
+const description =
+  'Die Kaffeebohne ist ein Samen, wächst aber in einer echten Frucht namens Kaffeekirsche. Wie Botaniker sie nennen, warum es meist zwei Bohnen pro Kirsche gibt, und was eine Perlbohne ist.';
+const CHECKED = '2026-12-09';
+
+const S = {
+  britannica: {
+    label: 'Encyclopaedia Britannica, „Coffea“',
+    url: 'https://www.britannica.com/plant/Coffea',
+  },
+  sca: {
+    label: 'Specialty Coffee Association, „A Botanists’ Guide to Specialty Coffee“',
+    url: 'https://sca.coffee/research/botany',
+  },
+};
+
+const faq = [
+  {
+    q: 'Ist eine Kaffeebohne ein Samen oder eine Bohne?',
+    a: 'Ein Samen. Der botanische Leitfaden der Specialty Coffee Association beschreibt die Kaffeefrucht als zweisamige „Steinfrucht“ (botanisch eine Steinfrucht wie Pfirsich oder Kirsche), und die „Bohnen“ sind diese Samen, keine echte Bohne aus der Familie der Hülsenfrüchtler.',
+  },
+  {
+    q: 'Was ist eine Kaffeekirsche?',
+    a: 'Die Frucht der Coffea-Pflanze. Britannica beschreibt sie als ein- oder zweisamige Steinfrucht, die je nach Art rot, violett, gelb, orange, blau oder schwarz reift, mit den abgerundeten Samen (den Kaffeebohnen) im Inneren.',
+  },
+  {
+    q: 'Was ist eine Perlbohne?',
+    a: 'Eine Kaffeekirsche, in der sich nur ein Samen statt der üblichen zwei entwickelt. Das kommt bei einer Minderheit der Kirschen jeder Pflanze vor und wird von manchen Röstereien als eigene Sorte verkauft, auch wenn die verbreitete Behauptung, Perlbohnen würden besser schmecken, von keiner unserer Quellen bestätigt wird, weshalb wir sie nicht als Tatsache wiederholen.',
+  },
+  {
+    q: 'Könnte man eine Kaffeekirsche als Frucht essen?',
+    a: 'Das Fruchtfleisch um die Bohnen ist essbar und wird zu Cascara getrocknet, das als Tee verkauft wird. Wir haben keine verlässliche Quelle gefunden, die seinen Geschmack im Detail beschreibt, deshalb lassen wir das lieber aus, als zu raten.',
+  },
+];
+const ratioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+---
+<Article
+  title={title}
+  description={description}
+  author="finbar"
+  eyebrow="Kaffee-Kuriositäten"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Ist Kaffee eine Frucht?', path: '/de/ist-kaffee-eine-frucht/' }]}
+>
+  <ArticleHero src={heroImage} alt="Reife, rote Kaffeekirschen wachsen am Zweig" />
+  <div class="summary">
+    <p>
+      <strong>Kurzfassung:</strong> ja, botanisch gesehen. <a href={S.sca.url}>Der eigene
+      botanische Leitfaden der Specialty Coffee Association</a> beschreibt die Frucht der
+      Kaffeepflanze als zweisamige Steinfrucht (dieselbe Fruchtkategorie wie ein Pfirsich oder eine
+      Kirsche), die gemeinhin Kaffeekirsche genannt wird. Die Kaffee„bohne“ ist der Samen darin,
+      nicht die Frucht selbst.
+    </p>
+  </div>
+
+  <h2>Was für eine Frucht ist eine Kaffeekirsche?</h2>
+  <p>
+    <a href={S.britannica.url}>Der Encyclopaedia-Britannica-Eintrag zu <em>Coffea</em></a>
+    beschreibt die Frucht als „eine ein- oder zweisamige Steinfrucht“, die je nach Art rot,
+    violett, gelb, orange, blau oder schwarz reifen kann. Eine Steinfrucht hat eine fleischige
+    äußere Schicht um einen harten Stein, der den Samen schützt: Steinobst also, dieselbe Familie
+    wie Pfirsich, Pflaume oder Kirsche. Die Kaffeebohnen sind die „abgerundeten, länglichen Samen“
+    darin, jede mit der Längsrille, an der man eine Kaffeebohne erkennt.
+  </p>
+
+  <h2>Warum beim Öffnen kaum „Frucht“ zu sehen ist</h2>
+  <p>
+    Der botanische Leitfaden der Specialty Coffee Association weist darauf hin, dass beim
+    Aufdrücken einer reifen Kaffeekirsche fast kein Fruchtfleisch vorhanden ist: Den größten Teil
+    der Steinfrucht nehmen die zwei glitschigen Samen ein. Das ist das Gegenteil eines Pfirsichs,
+    bei dem der Stein klein ist und das Fruchtfleisch den größten Teil ausmacht. Deshalb wird
+    Kaffee meist als Samen verkauft (geröstet, gemahlen, aufgebrüht) statt als Frucht gegessen.
+  </p>
+
+  <h2>Meist zwei Samen, manchmal einer</h2>
+  <p>
+    Die meisten Kaffeekirschen enthalten zwei Samen, die an einer Seite flach aneinanderliegen,
+    daher stammt die charakteristische Rille der Bohne. Bei einer Minderheit der Kirschen entwickelt
+    sich nur ein Samen, runder und kleiner als sonst; er wird Perlbohne genannt. Manche Röstereien
+    sortieren und verkaufen Perlbohnen separat. Wir können die verbreitete Behauptung, Perlbohnen
+    würden spürbar besser schmecken als gewöhnliche Bohnen, nicht mit einer Quelle belegen, deshalb
+    lassen wir sie aus, statt sie als gesichert zu wiederholen.
+  </p>
+
+  <h2>Ist es also eine Frucht oder ein Gemüse?</h2>
+  <p>
+    Weder „Gemüse“ noch „Bohne“ ist das botanisch korrekte Wort. Die Pflanze, Gattung
+    <em>Coffea</em>, bringt eine Frucht hervor; der Teil, den wir trinken, stammt aus dem Samen in
+    dieser Frucht. Kaffee ist eine Frucht im selben Sinn wie eine Kirsche oder eine Olive: Es isst
+    nur fast niemand den Fruchtteil, und alle verarbeiten, rösten und mahlen den Samen.
+  </p>
+
+  <p>
+    Wie viel von diesem gerösteten Samen in eine Dosis gehört, zeigt der
+    <a href={ratioHref}>Kaffee-Verhältnis-Rechner</a>.
+  </p>
+
+  <Faq items={faq} heading="Häufig gestellte Fragen" />
+
+  <Sources
+    checked={CHECKED}
+    locale="de"
+    items={[
+      { ...S.britannica, note: 'Einordnung als Steinfrucht, Beschreibung des Samens, Kirschenfarben nach Art' },
+      { ...S.sca, note: 'zweisamige Steinfrucht, wie wenig Fruchtfleisch eine Kirsche tatsächlich hat' },
+    ]}
+  />
+</Article>
