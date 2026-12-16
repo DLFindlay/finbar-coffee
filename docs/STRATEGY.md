@@ -5681,3 +5681,62 @@ gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 29: coffee-tasting-terms translated; new CuppingDiagram locale-support feature added; all 3 stale cross-links backfilled (commit 6aeea64)
+
+**New reusable feature, not just a translation: `CuppingDiagram.astro` now supports `locale?:
+Locale`.** This unblocks `coffee-tasting-terms`, which batch 28's log flagged as still deferred.
+Followed the same pattern as `DiagramFigure.astro`/`WaterHardnessMap.astro`: a new
+`CuppingDiagramStrings` interface and `CUPPING_DIAGRAM_STRINGS: Record<Locale,
+CuppingDiagramStrings>` dictionary added to `src/lib/i18n-strings.ts`, covering the SVG
+`<title>`/`<desc>`, the 3 cupping steps (each with `title`, `detail`, and its `sections: {name,
+sense}[]` pairs), the 5-line score box (`scoreHeading`, 3-line `scoreBody`, `scoreSource`), and the
+`<figcaption>`. The component takes an optional `locale?: Locale` prop; unset, it renders exactly
+as before (verified via `astro check` immediately after the edit — 289 files, 0 errors, confirming
+the optional prop breaks nothing for the existing unlocalized `<CuppingDiagram />` usage on the
+English `coffee-tasting-terms.astro`).
+
+**Corrected cross-link count: 3 refs, not the "2 refs" the batch-28 sweep estimated.** A fresh grep
+at the start of this batch found exactly 3 files linking `coffee-tasting-terms` with a fallback
+label, one occurrence each — one per already-shipped language (`es/terminos-de-extraccion-del-
+cafe.astro`, `de/begriffe-der-kaffeeextraktion.astro`, `fr/termes-extraction-cafe.astro`), the same
+pattern batch 28 already flagged: a sweep's stale-reference count can itself go stale once more
+languages of a linking page exist. The DE/FR files had been linking with the literal English title
+("coffee tasting terms (auf Englisch)"/"(en anglais)") rather than a translated label — these are
+now replaced with the real translated titles ("Kaffee-Verkostungsbegriffe"/"termes de dégustation
+du café") and routed through `translationsFor`.
+
+**Translation of `/guides/coffee-tasting-terms/` into es/de/fr.** Registered
+`/es/terminos-de-cata-de-cafe/`, `/de/kaffee-verkostungsbegriffe/`,
+`/fr/termes-de-degustation-du-cafe/` in `i18n.ts`'s `TRANSLATIONS` map. All 4 SCA/WCR term groups
+(senses, cupping sections, process, scoring — 30 terms total), the 5-row taste-reference table, the
+5-row mouthfeel-reference table, the 5-item FAQ, the at-home cupping instructions, and the
+`<Sources>` notes are fully translated in each language; the SCA/WCR source labels, standard
+numbers and URLs stay in English/as published, per the citation convention. Each translated page is
+the first in its language to pass `locale` into `CuppingDiagram`. `coffee-ratio-calculator`
+(already translated) is routed through `translationsFor` with no fallback label; `coffee-drinks-
+glossary` (still unconfirmed/untranslated) keeps its "(en inglés)"/"(auf Englisch)"/"(en anglais)"
+fallback label. Term `id`s are preserved unchanged across locales so `definedTermSetSchema`'s
+schema stays stable; only the term `name`/`def` text is translated.
+
+Full check suite green: `npx astro check` → 292 files, 0 errors (up from 289); `npm run build` →
+505 pages (up from 502); `npm run check-links` → 32727 internal links across 506 pages all resolve;
+`npm run check-copy` → 502 pages pass; `npm run check-mobile` → 504 pages fit 320px with frozen
+first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across every
+new/changed file this batch (`CuppingDiagram.astro`, `i18n-strings.ts`, `i18n.ts`, all 3 new
+translations, all 3 backfilled files) → clean (remaining `—` hits are only pre-existing comment-
+block lines, none in new prose). `git fetch` confirmed `HEAD` matched `FETCH_HEAD` (`c93cba6`)
+before commit (`6aeea64`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`c93cba6..6aeea64`).
+
+**Running total:** 29 of 97 remaining hand-authored English pages translated (adds
+`coffee-tasting-terms`). Remaining "(en inglés)"-style candidates from the standing sweep, for a
+future batch: `espresso-vs-pour-over-grind` (3 refs, pulls brew-method data and a `GrinderTable`
+instance — still blocked on `GrinderTable.astro` locale support or a rework to avoid it),
+`best-coffee-grinders` (3 refs, same `GrinderTable`/`RegionSwitch` blocker). `/grinders/` remains
+the large remaining target, still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
