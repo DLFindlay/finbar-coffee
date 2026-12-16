@@ -6318,3 +6318,71 @@ pages, so translating them closes out the last of that cluster's fallback labels
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 41: how-a-moka-pot-works translated into es/de/fr, plus six-file cross-link backfill
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Last page in the moka-pot cluster besides the `james-hoffmann-moka-pot` recipe, checked for both
+prerequisites first: `how-a-moka-pot-works.astro` has no `published` prop on its `<Article>` tag
+(evergreen, live) and embeds no hand-coded diagram component. Registered
+`/es/como-funciona-una-cafetera-moka/`, `/de/wie-eine-mokakanne-funktioniert/`,
+`/fr/comment-fonctionne-une-cafetiere-italienne/` in `i18n.ts`.
+
+This is the moka-pot cluster's science article: it leans on a 2009 Navarini et al. paper in
+*Applied Thermal Engineering* (temperature/pressure measurements, the "strombolian phase" term)
+plus a short history sourced to Bialetti's own blog and MoMA's collection page. The English source
+has several short direct quotes from the paper embedded in prose (e.g. the extraction-onset
+temperature language, "strombolian phase," the rattling-sound description). Before translating,
+checked how the batch-34 `espresso-pressure-why-lower-can-taste-better` science-article precedent
+handled this: that page does not reproduce the study's prose as literal English quotations embedded
+in translated sentences, it paraphrases the finding into Spanish throughout, reserving quote marks
+only for a paper's own title used as a link's anchor text (kept in English with an
+"(en inglés)"-style suffix). Applied the same approach here: every quoted descriptive phrase from
+Navarini et al. is paraphrased into the target language as ordinary translated prose, not left as an
+English quotation; the DOI link itself (`https://hal.science/hal-00618977/document`) stays the
+original English URL with a translated, "(en inglés)"/"auf Englisch"/"en anglais"-suffixed source
+note, consistent with the "Outbound links for science-backed articles" rule. The temperature data
+table (°C figures for two heater-power settings) is carried over as numeric data, not prose, so no
+translation judgment call was needed there. Links to `moka-pot-sizes`, `moka-pots-compared`,
+`moka-pot-gaskets` and `moka-pot-ratio-calculator` (all already translated) are routed through
+`translationsFor`; the `james-hoffmann-moka-pot` recipe link keeps its `isLive()` gate with a
+translated fallback label, since that recipe remains untranslated.
+
+**Cross-link backfill needed on six already-shipped pages, and done** — `grep -rln
+"how-a-moka-pot-works" src/pages/es src/pages/de src/pages/fr` found the three batch-39
+`moka-pots-compared` translations and the three batch-38 `moka-pot-sizes` translations all linking
+unconditionally to this page's still-English path. Each got a new `translationsFor`-routed
+`worksHref` const added alongside its existing cross-link consts, replacing the plain English href.
+This closes out the last of the fallback-label cross-links among the four moka-pot-cluster guide
+pages translated so far; only the `james-hoffmann-moka-pot` recipe remains untranslated within the
+cluster.
+
+Full check suite green: `npx astro check` → 328 files, 0 errors, 0 warnings, 0 hints (up from 325);
+`npm run build` → 541 pages (up from 538); `npm run check-links` → 34701 internal links across 542
+pages all resolve; `npm run check-copy` → 538 pages pass; `npm run check-mobile` → 540 pages fit
+320px with frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash
+grep across every new/changed file this batch → clean (only pre-existing doc-comment hits in
+`i18n.ts`, unrelated to this batch's edits). `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`c465cab`) before commit (`f572336`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`c465cab..f572336`).
+
+**Running total:** 41 of 97 remaining hand-authored English pages translated (adds
+`how-a-moka-pot-works`). 26 of 67 guides under `/guides/` now translated. The moka-pot cluster is
+now fully translated except for the `james-hoffmann-moka-pot` recipe. `/grinders/` remains the
+large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `james-hoffmann-moka-pot` (closes out the very last
+fallback label in the moka-pot cluster, referenced from `how-a-moka-pot-works` via `hoffmannLive`),
+`coffee-bean-and-roast-terms`, `coffee-equipment-terms`, `glossary`, `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `whole-bean-to-ground-coffee-ratio`,
+`why-finland-drinks-the-most-coffee`. The diagram-locale gap flagged in batch 37
+(`EspressoDiagram.astro` and similar hand-coded SVG components needing a `locale` prop before
+`what-is-espresso` and friends can be translated) remains open for a future batch.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Checked
+`netlify-open-deployments` again before writing this entry — all 5 most recent deploys still show
+`skipped` / "Skipped due to account credit usage exceeded," unchanged from every prior check this
+segment. Re-checking again after this log entry's own push.
