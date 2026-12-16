@@ -1,0 +1,227 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { BIALETTI_MOKA_SIZES } from '../../lib/moka-sizes';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/moka-pot-sizes/ (docs/STRATEGY.md -> "Full-site translation",
+ * batch 38). No `published` prop on the English source (evergreen moka-pot cluster, live).
+ * `coffee-ratio-calculator` and `moka-pot-ratio-calculator` (already translated) are routed
+ * through `translationsFor`, the former keeping its `?method=moka-pot` query string. The three
+ * still-untranslated cross-links (`moka-pots-compared`, `james-hoffmann-moka-pot` recipe,
+ * `moka-pot-gaskets`) keep their isLive() gates and English fallback hrefs/labels, per the
+ * standing fallback-label convention; `how-a-moka-pot-works` is linked unconditionally in the
+ * English source (not isLive()-gated there either, since it carries no `published` prop and is
+ * evergreen) and is kept as a plain English href with a Spanish fallback label, same convention.
+ * Sources (Bialetti, Alessi, James Hoffmann's YouTube video) keep their original URLs with
+ * translated anchor text; none is purely an English-only tool, so no "(en inglés)" label is added.
+ */
+const title = 'Tamaños de la cafetera moka: qué contienen realmente "3 tazas" y "6 tazas"';
+const description =
+  'Una "taza" de cafetera moka es un trago del tamaño de un espresso, no una taza grande. Bialetti indica que su Moka Express de 3 tazas tiene 130 ml y la de 6 tazas 250 ml. Todos los tamaños, según las propias páginas de los fabricantes, y cómo elegir.';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/moka-pot-sizes-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+const CHECKED = '2026-12-08';
+
+const S = {
+  bialettiAu: {
+    label: 'Bialetti Australia, página del producto Moka Express (tamaño y servicio)',
+    url: 'https://www.bialetti.com/au_en/moka-pot-italian-coffee-maker-1.html',
+  },
+  bialettiIt: {
+    label: 'Bialetti, página del producto Moka Express (cómo usarla)',
+    url: 'https://www.bialetti.com/it_en/moka-express.html',
+  },
+  valve: {
+    label: 'Bialetti, «La válvula de la moka: un pequeño componente de enorme importancia»',
+    url: 'https://www.bialetti.com/it_en/inspiration/post/the-moka-valve-a-tiny-component-of-remarkable-importance',
+  },
+  alessi9090: { label: 'Alessi, página del producto 9090 espresso coffee maker', url: 'https://alessi.com/products/9090-espresso-coffee-maker' },
+  pulcina: { label: 'Alessi, página del producto Pulcina espresso coffee maker', url: 'https://alessi.com/products/pulcina-espresso-coffee-maker' },
+  hoffmann: { label: 'James Hoffmann, «The Ultimate Moka Pot Technique (Episode #3)» (vídeo, 28 de enero de 2022)', url: 'https://www.youtube.com/watch?v=BfDLoIvb0w4' },
+};
+
+const BIALETTI = BIALETTI_MOKA_SIZES;
+const ALESSI = [
+  { model: '9090', cups: 1, ml: 70, code: '9090/1' },
+  { model: '9090', cups: 3, ml: 150, code: '9090/3' },
+  { model: '9090', cups: 6, ml: 300, code: '9090/6' },
+  { model: '9090', cups: 10, ml: 500, code: '9090/M' },
+  { model: 'Pulcina', cups: 1, ml: 70, code: 'MDL02/1' },
+  { model: 'Pulcina', cups: 3, ml: 150, code: 'MDL02/3' },
+  { model: 'Pulcina', cups: 6, ml: 300, code: 'MDL02/6' },
+];
+const flOz = (ml: number) => Math.round((ml / 29.5735) * 10) / 10;
+const perCup = (ml: number, cups: number) => Math.round(ml / cups);
+
+const gasketsLive = isLive('/guides/moka-pot-gaskets/');
+const comparedLive = isLive('/guides/moka-pots-compared/');
+const recipeLive = isLive('/recipes/james-hoffmann-moka-pot/');
+const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
+const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').es ?? '/moka-pot-ratio-calculator/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+
+const faq = [
+  {
+    q: '¿Cuánto es una taza en una cafetera moka?',
+    a: 'Un trago del tamaño de un espresso, no una taza grande. Bialetti dice que una «taza» Bialetti es un trago del tamaño de un espresso, y su propia tabla de capacidades sale en unos 40–60 ml por taza según el tamaño. Las cafeteras de Alessi salen en 50–70 ml por taza.',
+  },
+  {
+    q: '¿Cuántos ml tiene una Moka Express de 6 tazas?',
+    a: 'La página australiana de Bialetti indica que la Moka Express de 6 tazas tiene 250 ml. Bialetti añade que lo que se obtiene depende del volumen de agua y de la molienda de café usada.',
+  },
+  {
+    q: '¿Puedo preparar menos café en una cafetera moka más grande?',
+    a: 'Bialetti dice que hay que llenar la base hasta la válvula de seguridad y el embudo generosamente. James Hoffmann llena una base de 6 tazas solo entre dos tercios y tres cuartos para tuestes más oscuros, pero siempre con el embudo lleno de café. Ninguno de los dos sugiere llenar el embudo a la mitad, así que si normalmente quieres menos café, compra la cafetera más pequeña.',
+  },
+  {
+    q: '¿Qué tamaño de cafetera moka debería comprar para una persona?',
+    a: 'Cuenta las raciones del tamaño de un espresso que quieres de una vez. Bialetti indica que la Moka Express de 1 taza tiene 60 ml, la de 2 tazas 90 ml y la de 3 tazas 130 ml. Si te gusta diluir el café de la moka con agua caliente o leche, elige un tamaño mayor.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetera moka" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Tamaños de la cafetera moka', path: '/es/tamanos-de-la-cafetera-moka/' }]}>
+  {hero && <ArticleHero src={hero} alt="Una cafetera moka de fuego" />}
+
+  <div class="summary">
+    <p>
+      <strong>Versión corta:</strong> la «taza» de una cafetera moka es una ración pequeña del tamaño de un
+      espresso, no una taza grande. Bialetti lo dice en su propia página de producto, y indica que su Moka
+      Express original tiene 130 ml en la versión de 3 tazas y 250 ml en la de 6 tazas. Las cafeteras de Alessi
+      son algo más grandes por taza: 150 ml para la de 3 tazas y 300 ml para la de 6 tazas. Elige el tamaño
+      según la cantidad que prepares cada vez, porque una cafetera moka está pensada para llenarse del todo.
+    </p>
+  </div>
+
+  <h2>Qué significa una "taza"</h2>
+  <p>
+    La tienda australiana de Bialetti lo dice sin rodeos: «Una "taza" Bialetti es un trago del tamaño de un
+    espresso, no una taza grande». Por eso una cafetera de 6 tazas sorprende a quien esperaba seis tazas
+    grandes de café. Divide cada capacidad publicada entre su número de tazas y obtienes entre 40 y 60 ml por
+    taza en la Moka Express, y entre 50 y 70 ml en las cafeteras de Alessi.
+  </p>
+
+  <h2>Tamaños de la Bialetti Moka Express</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Capacidades de la Moka Express (se puede desplazar lateralmente en pantallas pequeñas)">
+    <table>
+      <caption>Capacidades según Bialetti, comprobadas el 8 de diciembre de 2026.</caption>
+      <thead>
+        <tr><th scope="col">Tamaño</th><th scope="col">Capacidad</th><th scope="col">US fl oz</th><th scope="col">Por taza</th></tr>
+      </thead>
+      <tbody>
+        {BIALETTI.map((b) => (
+          <tr>
+            <th scope="row">{b.cups} tazas</th>
+            <td>{b.ml} ml</td>
+            <td>{flOz(b.ml)}</td>
+            <td>unos {perCup(b.ml, b.cups)} ml</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Bialetti añade que el resultado «depende del volumen de agua y de la molienda de café utilizada». Usamos su
+    página de la tienda australiana porque es la que encontramos que indica todos los tamaños en mililitros.
+    Para hacerse una idea de cómo se compara con un llenado real, James Hoffmann dice que su Bialetti de
+    aluminio de 6 tazas contiene «justo por debajo de 300 gramos» de agua hasta la válvula.
+  </p>
+
+  <h2>Tamaños de Alessi</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Capacidades de las cafeteras moka de Alessi (se puede desplazar lateralmente en pantallas pequeñas)">
+    <table>
+      <caption>Capacidades según Alessi (en centilitros; 1 cl = 10 ml), comprobadas el 8 de diciembre de 2026.</caption>
+      <thead>
+        <tr><th scope="col">Modelo</th><th scope="col">Tamaño</th><th scope="col">Capacidad</th><th scope="col">Por taza</th><th scope="col">Código Alessi</th></tr>
+      </thead>
+      <tbody>
+        {ALESSI.map((a) => (
+          <tr>
+            <th scope="row">{a.model}</th>
+            <td>{a.cups} tazas</td>
+            <td>{a.ml} ml</td>
+            <td>unos {perCup(a.ml, a.cups)} ml</td>
+            <td>{a.code}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {comparedLive && (
+    <p>
+      Para materiales, compatibilidad con inducción y los demás modelos, consulta nuestra
+      <a href="/guides/moka-pots-compared/">comparativa de cafeteras moka</a>.
+    </p>
+  )}
+  {ratioCalcLive && (
+    <p>
+      ¿Ya sabes tu tamaño? La <a href={ratioCalcHref}>calculadora de proporción para moka</a> lo convierte
+      directamente en una dosis de café, un tamaño de molienda y una temperatura del agua.
+    </p>
+  )}
+
+  <h2>Por qué no se puede llenar a medias</h2>
+  <p>
+    Una cafetera moka está construida alrededor de un embudo fijo. Las instrucciones de Bialetti son llenar la
+    base de agua hasta la válvula de seguridad y llenar el embudo «generosamente, sin presionar el café», y su
+    guía sobre la válvula la llama una marca de medición: el agua «debe llegar justo por debajo de la válvula
+    de seguridad». Bialetti también advierte de que llenar más allá de la válvula deja el café demasiado
+    aguado.
+  </p>
+  <p>
+    James Hoffmann sí varía el agua: para tuestes más oscuros llena la base solo entre dos tercios y tres
+    cuartos, para una preparación más corta y fuerte. Pero mantiene el embudo lleno; un embudo lleno es una de
+    las constantes de su método{recipeLive && (<>, que recogemos en <a href="/recipes/james-hoffmann-moka-pot/">su técnica para la cafetera moka</a></>)}.
+    Ninguna de las dos fuentes sugiere un embudo medio vacío. Así que si normalmente quieres menos café, la
+    cafetera más pequeña es la respuesta.
+  </p>
+
+  <h2>Cómo elegir el tamaño</h2>
+  <ul>
+    <li>
+      Cuenta raciones, no tazas grandes. Calcula cuántas raciones del tamaño de un espresso quieres de una vez,
+      y ajusta ese número al de tazas de la cafetera.
+    </li>
+    <li>
+      Elige un tamaño mayor si añades agua o leche. Hoffmann sugiere diluir el café de la moka con agua
+      caliente o usarlo como base de una bebida con leche, así que una cafetera que hace de dos a tres tragos
+      puede dar una taza grande generosa.
+    </li>
+    <li>
+      Comprueba tu placa. Las cafeteras de aluminio como la Moka Express necesitan el adaptador de Bialetti
+      para inducción. Alessi advierte de que en sus cafeteras para inducción la placa tiene que activarse con
+      una base de al menos 90 mm, algo que importa en los tamaños más pequeños.
+    </li>
+    <li>
+      Los repuestos van por tamaño. Las juntas y los filtros se venden según el tamaño de taza
+      {gasketsLive ? <>(consulta <a href="/guides/moka-pot-gaskets/">qué junta encaja</a>)</> : null}, así que
+      anota el tamaño cuando compres.
+    </li>
+  </ul>
+  <p>
+    Para calcular cuánto café moler para una cantidad de agua dada, el
+    <a href={`${coffeeRatioHref}?method=moka-pot`}>ajuste para moka de la calculadora de proporción</a> hace las
+    cuentas, y <a href="/guides/how-a-moka-pot-works/">cómo funciona una cafetera moka</a> explica qué hacen la
+    válvula y el embudo.
+  </p>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    checked={CHECKED}
+    locale="es"
+    items={[
+      { ...S.bialettiAu, note: 'la definición de «trago del tamaño de un espresso» y todas las capacidades de la Moka Express' },
+      { ...S.bialettiIt, note: 'llenar hasta la válvula, llenar el embudo sin presionar' },
+      { ...S.valve, note: 'la válvula como marca del nivel de agua' },
+      { ...S.alessi9090, note: 'capacidades y códigos de la 9090, y la nota sobre los 90 mm para inducción' },
+      { ...S.pulcina, note: 'capacidades y códigos de la Pulcina' },
+      { ...S.hoffmann, note: 'su llenado para 6 tazas, el llenado parcial para tuestes oscuros y la dilución' },
+    ]}
+  />
+</Article>

@@ -235,6 +235,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/ist-kaffee-eine-frucht/',
     fr: '/fr/le-cafe-est-il-un-fruit/',
   },
+  '/guides/moka-pot-sizes/': {
+    es: '/es/tamanos-de-la-cafetera-moka/',
+    de: '/de/mokakanne-groessen/',
+    fr: '/fr/tailles-de-cafetiere-italienne/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */
