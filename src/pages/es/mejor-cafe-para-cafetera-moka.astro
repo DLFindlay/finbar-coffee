@@ -1,0 +1,125 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/best-coffee-for-moka-pot/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 49). `live: STAGE.bestCoffeeForMokaPot` = 2026-12-15, before today's
+ * 2026-12-16 build date, so the English source is live (see the batch-48 isLive() correction: a
+ * `published` prop alone does not gate a page). No embedded diagram. All four cross-links
+ * (moka-pots-compared, moka-pot-gaskets, moka-pot-grind-temperature-tamping, grind-size-chart) are
+ * now translated, so all four are routed through `translationsFor` rather than the source's own
+ * `isLive()` conditionals.
+ */
+const title = 'El mejor café para cafetera moka: tueste y molienda';
+const description =
+  'Un tueste medio a medio-oscuro y una molienda media-fina, más fina que el goteo y más gruesa que el espresso, es el punto de partida en el que coinciden la mayoría de las fuentes y nuestros propios datos de molienda.';
+const CHECKED = '2026-12-13';
+const moka = METHOD_BY_ID['moka-pot'];
+const esp = METHOD_BY_ID.espresso;
+const drip = METHOD_BY_ID.drip;
+
+const S = {
+  tastingTable: {
+    label: 'Tasting Table, orientación experta sobre molienda para cafeteras moka',
+    url: 'https://www.tastingtable.com/1574059/expert-tips-extract-perfect-coffee-moka-pot/',
+  },
+};
+
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').es;
+const comparedHref = translationsFor('/guides/moka-pots-compared/').es;
+const tempTampHref = translationsFor('/guides/moka-pot-grind-temperature-tamping/').es;
+const chartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: '¿Un tueste oscuro da el mejor café para cafetera moka?',
+    a: 'No necesariamente. Una cafetera moka concentra el sabor que ya tiene el grano, porque prepara en caliente y bajo presión ligera con una proporción bastante fuerte. Un tueste medio o medio-oscuro es la recomendación habitual porque resiste esa concentración sin volverse monótono, mientras que un tueste muy oscuro puede derivar hacia lo amargo y uno claro puede resultar fino y ácido a la intensidad de una moka.',
+  },
+  {
+    q: '¿Qué molienda debo usar para una cafetera moka?',
+    a: `Media-fina, más fina que el goteo y el pour-over pero más gruesa que el espresso, aproximadamente ${moka.micron.min}-${moka.micron.max} micras según nuestra propia referencia. Si la molienda es demasiado fina, el agua tiene dificultades para atravesar el filtro, acumulando una presión excesiva y a menudo con sabor amargo y sobreextraído; si es demasiado gruesa, el agua pasa demasiado rápido, dando un sabor fino y ácido.`,
+  },
+  {
+    q: '¿Debo usar una bolsa etiquetada como "para espresso" en una cafetera moka?',
+    a: 'Solo como orientación aproximada. «Tueste espresso» en el envase suele indicar un estilo de tueste adecuado para preparaciones concentradas en general, lo que sí coincide con la moka, pero la molienda de una bolsa de espresso ya molida es casi siempre demasiado fina para el filtro de una moka. Compra en grano y muele específicamente en el rango de moka, o pide una molienda para moka/cafetera italiana si compras molido en un tostador.',
+  },
+  {
+    q: '¿El café tiene que ser fresco?',
+    a: 'La frescura afecta a una preparación en moka igual que afecta a cualquier otro método: un grano muy pasado sabe plano sin importar el tueste o la molienda elegidos. No hay nada específico de la moka que haga que la frescura importe más o menos que en otros métodos de preparación.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Cafetera moka"
+  author="mark"
+  schema={[faqSchema(faq)]}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'El mejor café para cafetera moka', path: '/es/mejor-cafe-para-cafetera-moka/' }]}
+>
+  <ArticleHero src={heroImage} alt="Granos de café tostados oscuros sobre una superficie de madera" />
+  <p>
+    Una cafetera moka empuja agua caliente a través de un lecho de café molido bajo una ligera
+    presión de vapor, produciendo un café fuerte y concentrado situado entre el goteo y el espresso.
+    Hay dos decisiones que importan más que la bolsa que compres: el nivel de tueste y el tamaño de
+    molienda. Acierta en esas dos y prácticamente cualquier café razonablemente fresco sabrá bien en
+    una moka; falla en ellas y hasta una bolsa muy bien valorada sabrá mal.
+  </p>
+
+  <h2>Nivel de tueste: medio a medio-oscuro es la opción más segura</h2>
+  <p>
+    <a href={S.tastingTable.url}>{S.tastingTable.label}</a> y la mayoría de las demás fuentes
+    cafeteras coinciden en la misma recomendación: un tueste medio a medio-oscuro se adapta mejor a
+    la intensidad de la cafetera moka que cualquiera de los dos extremos. Un tueste muy claro tiende
+    a resultar ácido y fino a la intensidad de una moka, porque el calor y la presión del método
+    superan lo que los ácidos más delicados de un tueste claro pueden equilibrar. Un tueste muy
+    oscuro puede derivar directamente hacia lo amargo, porque la cafetera moka ya concentra lo que
+    hay en el grano. Los tuestes medio y medio-oscuro se sitúan entre ambos, resistiendo la
+    concentración sin volverse monótonos hacia ningún lado.
+  </p>
+
+  <h2>Tamaño de molienda: más fina que el goteo, más gruesa que el espresso</h2>
+  <p>
+    Nuestra propia referencia de molienda sitúa la cafetera moka en {moka.grindLabel.toLowerCase()},
+    aproximadamente {moka.micron.min}-{moka.micron.max} micras, entre el pour-over/goteo
+    ({drip.micron.min}-{drip.micron.max} micras) y el espresso ({esp.micron.min}-{esp.micron.max}{' '}
+    micras).{' '}
+    Consulta la <a href={chartHref}>tabla de tamaño de molienda</a> para ver dónde se sitúa eso en
+    tu propio molinillo.{' '}
+    Una molienda demasiado fina compacta el filtro lo suficiente como para que la presión del vapor
+    tenga dificultades para pasar el agua, lo que puede frenar la preparación o forzarla de forma
+    desigual y dar un sabor amargo. Demasiado gruesa, y el agua pasa demasiado rápido,
+    subextrayendo y dando un sabor ácido o débil.
+  </p>
+  <p>
+    {tempTampHref ? (
+      <>Nunca apisones el café molido, empieza con agua caliente en la base en lugar de fría, y llena el filtro a nivel en lugar de compactado; nuestra <a href={tempTampHref}>guía de molienda, temperatura y apisonado para cafetera moka</a> cubre todo el proceso de preparación.</>
+    ) : (
+      'Nunca apisones el café molido, empieza con agua caliente en la base en lugar de fría, y llena el filtro a nivel en lugar de compactado.'
+    )}
+  </p>
+
+  <h2>Elegir una cafetera y un café concretos</h2>
+  <p>
+    {comparedHref && <>Nuestra guía de <a href={comparedHref}>cafeteras moka comparadas</a> cubre los modelos concretos de los que hemos revisado las especificaciones</>}
+    {gasketsHref && comparedHref && ', y '}
+    {gasketsHref && <>nuestra <a href={gasketsHref}>guía de juntas</a> cubre cómo mantener una cafetera más antigua sellando correctamente</>}
+    {(comparedHref || gasketsHref) && '. '}
+    Más allá de eso, las decisiones de tueste y molienda anteriores se aplican independientemente del tamaño o material de la cafetera.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[{ ...S.tastingTable, note: 'recomendación de molienda media-fina y el efecto de moler demasiado fino o demasiado grueso, en inglés' }]}
+    checked={CHECKED}
+    locale="es"
+  />
+</Article>

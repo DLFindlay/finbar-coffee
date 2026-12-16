@@ -1,0 +1,121 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/best-coffee-for-moka-pot/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 49). `live: STAGE.bestCoffeeForMokaPot` = 2026-12-15, already live today.
+ * No embedded diagram. All four cross-links are already translated and routed through
+ * `translationsFor`.
+ */
+const title = 'Der beste Kaffee für die Mokakanne: Röstgrad und Mahlgrad';
+const description =
+  'Eine mittlere bis mittel-dunkle Röstung und ein mittelfeiner Mahlgrad, feiner als Filterkaffee und gröber als Espresso, ist der Ausgangspunkt, auf den sich die meisten Quellen und unsere eigenen Mahlgrad-Daten einigen.';
+const CHECKED = '2026-12-13';
+const moka = METHOD_BY_ID['moka-pot'];
+const esp = METHOD_BY_ID.espresso;
+const drip = METHOD_BY_ID.drip;
+
+const S = {
+  tastingTable: {
+    label: 'Tasting Table, fachkundige Mahlgrad-Hinweise für Mokakannen',
+    url: 'https://www.tastingtable.com/1574059/expert-tips-extract-perfect-coffee-moka-pot/',
+  },
+};
+
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').de;
+const comparedHref = translationsFor('/guides/moka-pots-compared/').de;
+const tempTampHref = translationsFor('/guides/moka-pot-grind-temperature-tamping/').de;
+const chartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: 'Ergibt eine dunkle Röstung den besten Mokakannen-Kaffee?',
+    a: 'Nicht unbedingt. Eine Mokakanne konzentriert, was auch immer bereits in der Bohne steckt, da sie heiß und unter leichtem Dampfdruck bei einem recht kräftigen Verhältnis brüht. Eine mittlere oder mittel-dunkle Röstung ist die übliche Empfehlung, weil sie dieser Konzentration standhält, ohne eintönig zu wirken, während eine sehr dunkle Röstung ins Bittere abdriften kann und eine helle Röstung bei Moka-Stärke dünn und sauer schmecken kann.',
+  },
+  {
+    q: 'Welchen Mahlgrad sollte ich für eine Mokakanne verwenden?',
+    a: `Mittelfein, feiner als Filterkaffee und Pour-over, aber gröber als Espresso, nach unserer eigenen Referenz etwa ${moka.micron.min}-${moka.micron.max} Mikrometer. Ist der Mahlgrad zu fein, hat das Wasser Mühe, den Siebeinsatz zu durchdringen, was übermäßigen Druck aufbaut und oft bitter und überextrahiert schmeckt; ist er zu grob, strömt das Wasser zu schnell durch und schmeckt dünn und sauer.`,
+  },
+  {
+    q: 'Sollte ich eine als „Espresso“ ausgezeichnete Packung für eine Mokakanne verwenden?',
+    a: 'Nur als grobe Orientierung. „Espressoröstung“ auf der Verpackung signalisiert meist einen Röststil, der sich allgemein für konzentrierte Zubereitungen eignet, was sich mit Moka überschneidet, aber der Mahlgrad einer bereits gemahlenen Espresso-Packung ist für einen Moka-Siebeinsatz fast immer zu fein. Kaufe ganze Bohnen und mahle gezielt im Moka-Bereich, oder frage beim Röster nach einem Moka-/Herdkannen-Mahlgrad, falls du bereits gemahlen kaufst.',
+  },
+  {
+    q: 'Muss der Kaffee frisch sein?',
+    a: 'Frische wirkt sich auf eine Moka-Zubereitung genauso aus wie auf jede andere Methode: sehr altbackene Bohnen schmecken unabhängig von Röstung oder Mahlgrad flach. Es gibt nichts Moka-Spezifisches, das Frische wichtiger oder unwichtiger macht als bei anderen Brühmethoden.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Mokakanne"
+  author="mark"
+  schema={[faqSchema(faq)]}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Der beste Kaffee für die Mokakanne', path: '/de/bester-kaffee-fuer-die-mokakanne/' }]}
+>
+  <ArticleHero src={heroImage} alt="Dunkel geröstete Kaffeebohnen auf einer Holzoberfläche" />
+  <p>
+    Eine Mokakanne presst heißes Wasser unter leichtem Dampfdruck durch ein Kaffeemehlbett und
+    erzeugt einen starken, konzentrierten Kaffee irgendwo zwischen Filterkaffee und Espresso. Zwei
+    Entscheidungen zählen mehr als die gekaufte Tüte: Röstgrad und Mahlgrad. Stimmen diese beiden,
+    schmeckt fast jeder einigermaßen frische Kaffee gut in einer Mokakanne; stimmen sie nicht,
+    schmeckt selbst eine hochgelobte Tüte daneben.
+  </p>
+
+  <h2>Röstgrad: mittel bis mittel-dunkel ist die sicherere Standardwahl</h2>
+  <p>
+    <a href={S.tastingTable.url}>{S.tastingTable.label}</a> und die meisten anderen Kaffeequellen
+    einigen sich auf dieselbe Empfehlung: Eine mittlere bis mittel-dunkle Röstung passt besser zur
+    Intensität der Mokakanne als beide Extreme. Eine sehr helle Röstung neigt bei Moka-Stärke zu
+    saurem und dünnem Geschmack, weil Hitze und Druck der Methode schneller sind, als die
+    empfindlicheren Säuren einer hellen Röstung ausgleichen können. Eine sehr dunkle Röstung kann
+    geradewegs ins Bittere kippen, weil die Mokakanne ohnehin schon konzentriert, was in der Bohne
+    steckt. Mittlere und mittel-dunkle Röstungen liegen dazwischen und halten der Konzentration
+    stand, ohne nach einer Seite hin eintönig zu werden.
+  </p>
+
+  <h2>Mahlgrad: feiner als Filterkaffee, gröber als Espresso</h2>
+  <p>
+    Unsere eigene Mahlgrad-Referenz setzt die Mokakanne bei {moka.grindLabel.toLowerCase()} an,
+    etwa {moka.micron.min}-{moka.micron.max} Mikrometer, zwischen Pour-over/Filterkaffee
+    ({drip.micron.min}-{drip.micron.max} Mikrometer) und Espresso ({esp.micron.min}-{esp.micron.max}{' '}
+    Mikrometer).{' '}
+    Die <a href={chartHref}>Mahlgrad-Tabelle</a> zeigt, wo das auf der eigenen Mühle liegt.{' '}
+    Ein zu feiner Mahlgrad verdichtet den Siebeinsatz so stark, dass der Dampfdruck Mühe hat, Wasser
+    überhaupt hindurchzudrücken, was die Zubereitung ins Stocken bringen oder ungleichmäßig
+    durchpressen kann und bitter schmeckt. Zu grob, und das Wasser läuft zu schnell durch, was
+    unterextrahiert und sauer oder schwach schmeckt.
+  </p>
+  <p>
+    {tempTampHref ? (
+      <>Das Kaffeemehl niemals antampen, mit heißem statt kaltem Wasser im Unterteil beginnen und den Siebeinsatz eben statt gepresst befüllen; unser <a href={tempTampHref}>Leitfaden zu Mahlgrad, Temperatur und Antampen bei der Mokakanne</a> deckt den gesamten Brühvorgang ab.</>
+    ) : (
+      'Das Kaffeemehl niemals antampen, mit heißem statt kaltem Wasser im Unterteil beginnen und den Siebeinsatz eben statt gepresst befüllen.'
+    )}
+  </p>
+
+  <h2>Eine bestimmte Kanne und Bohne auswählen</h2>
+  <p>
+    {comparedHref && <>Unser Leitfaden <a href={comparedHref}>Mokakannen im Vergleich</a> deckt die konkreten Modelle ab, deren Spezifikationen wir geprüft haben</>}
+    {gasketsHref && comparedHref && ', und '}
+    {gasketsHref && <>unser <a href={gasketsHref}>Dichtungsleitfaden</a> zeigt, wie eine ältere Kanne dicht bleibt</>}
+    {(comparedHref || gasketsHref) && '. '}
+    Darüber hinaus gelten die obigen Röst- und Mahlgrad-Entscheidungen unabhängig von Größe oder Material der Kanne.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[{ ...S.tastingTable, note: 'Empfehlung zum mittelfeinen Mahlgrad und die Wirkung zu feinen oder zu groben Mahlens, auf Englisch' }]}
+    checked={CHECKED}
+    locale="de"
+  />
+</Article>

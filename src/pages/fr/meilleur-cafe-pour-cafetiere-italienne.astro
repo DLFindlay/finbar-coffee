@@ -1,0 +1,124 @@
+---
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import heroImage from '../../assets/stock/articles/best-coffee-for-moka-pot-hero.jpg';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/best-coffee-for-moka-pot/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 49). `live: STAGE.bestCoffeeForMokaPot` = 2026-12-15, already live today.
+ * No embedded diagram. All four cross-links are already translated and routed through
+ * `translationsFor`.
+ */
+const title = 'Le meilleur café pour une cafetière italienne : torréfaction et mouture';
+const description =
+  'Une torréfaction moyenne à moyennement foncée et une mouture mi-fine, plus fine que pour le filtre et plus grossière que pour l’espresso, est le point de départ sur lequel s’accordent la plupart des sources et nos propres données de mouture.';
+const CHECKED = '2026-12-13';
+const moka = METHOD_BY_ID['moka-pot'];
+const esp = METHOD_BY_ID.espresso;
+const drip = METHOD_BY_ID.drip;
+
+const S = {
+  tastingTable: {
+    label: 'Tasting Table, conseils d’experts sur la mouture pour cafetière italienne',
+    url: 'https://www.tastingtable.com/1574059/expert-tips-extract-perfect-coffee-moka-pot/',
+  },
+};
+
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').fr;
+const comparedHref = translationsFor('/guides/moka-pots-compared/').fr;
+const tempTampHref = translationsFor('/guides/moka-pot-grind-temperature-tamping/').fr;
+const chartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+
+const faq = [
+  {
+    q: 'Une torréfaction foncée donne-t-elle le meilleur café en cafetière italienne ?',
+    a: 'Pas forcément. Une cafetière italienne concentre la saveur déjà présente dans le grain, car elle infuse à chaud sous une légère pression de vapeur avec une proportion assez forte. Une torréfaction moyenne à moyennement foncée est la recommandation habituelle car elle résiste à cette concentration sans devenir monotone, tandis qu’une torréfaction très foncée peut virer à l’amer et une torréfaction claire peut sembler fine et acide à l’intensité d’une italienne.',
+  },
+  {
+    q: 'Quelle mouture utiliser pour une cafetière italienne ?',
+    a: `Mi-fine, plus fine que pour le filtre et le pour-over mais plus grossière que pour l’espresso, environ ${moka.micron.min}-${moka.micron.max} microns selon notre propre référence. Une mouture trop fine complique le passage de l’eau à travers le panier, créant une pression excessive et donnant souvent un goût amer et surextrait ; trop grossière, l’eau passe trop vite et le résultat est fin et acide.`,
+  },
+  {
+    q: 'Dois-je utiliser un sachet étiqueté « espresso » pour une cafetière italienne ?',
+    a: 'Seulement comme repère approximatif. La mention « torréfaction espresso » sur l’emballage signale en général un style de torréfaction adapté aux préparations concentrées en général, ce qui recoupe l’italienne, mais la mouture d’un sachet d’espresso déjà moulu est presque toujours trop fine pour le panier d’une italienne. Achetez en grains et moulez spécifiquement dans la plage italienne, ou demandez une mouture italienne/cafetière à induction si vous achetez moulu chez un torréfacteur.',
+  },
+  {
+    q: 'Le café doit-il être frais ?',
+    a: 'La fraîcheur affecte une préparation en cafetière italienne de la même manière que n’importe quelle autre méthode : des grains très rassis donnent un goût plat quels que soient la torréfaction ou le réglage de mouture choisis. Rien de spécifique à l’italienne ne rend la fraîcheur plus ou moins importante que pour les autres méthodes d’infusion.',
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  eyebrow="Cafetière italienne"
+  author="mark"
+  schema={[faqSchema(faq)]}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Le meilleur café pour une cafetière italienne', path: '/fr/meilleur-cafe-pour-cafetiere-italienne/' }]}
+>
+  <ArticleHero src={heroImage} alt="Grains de café torréfiés foncés sur une surface en bois" />
+  <p>
+    Une cafetière italienne pousse l’eau chaude à travers un lit de mouture sous une légère
+    pression de vapeur, produisant un café fort et concentré situé entre le filtre et l’espresso.
+    Deux choix comptent plus que le paquet acheté : le niveau de torréfaction et la taille de
+    mouture. Réussissez ces deux points et presque n’importe quel café raisonnablement frais
+    aura bon goût en cafetière italienne ; ratez-les et même un sachet très bien noté aura un goût
+    décevant.
+  </p>
+
+  <h2>Niveau de torréfaction : moyen à moyennement foncé est le choix le plus sûr</h2>
+  <p>
+    <a href={S.tastingTable.url}>{S.tastingTable.label}</a> et la plupart des autres sources
+    spécialisées en café s’accordent sur la même recommandation : une torréfaction moyenne à
+    moyennement foncée convient mieux à l’intensité de la cafetière italienne que l’un ou
+    l’autre des deux extrêmes. Une torréfaction très claire tend à paraître acide et fine à
+    l’intensité d’une italienne, car la chaleur et la pression de la méthode dépassent ce
+    que les acides plus délicats d’une torréfaction claire peuvent équilibrer. Une torréfaction
+    très foncée peut basculer franchement vers l’amer, car la cafetière italienne concentre déjà
+    ce qui se trouve dans le grain. Les torréfactions moyenne et moyennement foncée se situent entre
+    les deux, résistant à la concentration sans devenir monotones d’un côté ou de l’autre.
+  </p>
+
+  <h2>Taille de mouture : plus fine que le filtre, plus grossière que l’espresso</h2>
+  <p>
+    Notre propre référence de mouture situe la cafetière italienne à {moka.grindLabel.toLowerCase()},
+    environ {moka.micron.min}-{moka.micron.max} microns, entre le pour-over/filtre
+    ({drip.micron.min}-{drip.micron.max} microns) et l’espresso ({esp.micron.min}-{esp.micron.max}{' '}
+    microns).{' '}
+    Consultez le <a href={chartHref}>tableau des tailles de mouture</a> pour voir où cela se situe
+    sur votre propre moulin.{' '}
+    Une mouture trop fine tasse le panier au point que la pression de vapeur peine à faire passer
+    l’eau, ce qui peut bloquer l’infusion ou la forcer de façon inégale et donner un goût
+    amer. Trop grossière, et l’eau passe trop vite, sous-extrayant et donnant un goût acide ou
+    faible.
+  </p>
+  <p>
+    {tempTampHref ? (
+      <>Ne tassez jamais la mouture, commencez avec de l’eau chaude dans le réservoir plutôt que froide, et remplissez le panier à niveau plutôt que tassé ; notre <a href={tempTampHref}>guide sur la mouture, la température et le tassage pour cafetière italienne</a> couvre l’ensemble du processus d’infusion.</>
+    ) : (
+      'Ne tassez jamais la mouture, commencez avec de l’eau chaude dans le réservoir plutôt que froide, et remplissez le panier à niveau plutôt que tassé.'
+    )}
+  </p>
+
+  <h2>Choisir une cafetière et un café précis</h2>
+  <p>
+    {comparedHref && <>Notre guide <a href={comparedHref}>cafetières italiennes comparées</a> couvre les modèles précis dont nous avons vérifié les caractéristiques</>}
+    {gasketsHref && comparedHref && ', et '}
+    {gasketsHref && <>notre <a href={gasketsHref}>guide des joints</a> explique comment garder une cafetière plus ancienne bien étanche</>}
+    {(comparedHref || gasketsHref) && '. '}
+    Au-delà de cela, les choix de torréfaction et de mouture ci-dessus s’appliquent quelle que soit la taille ou le matériau de la cafetière.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    items={[{ ...S.tastingTable, note: 'recommandation de mouture mi-fine et l’effet d’une mouture trop fine ou trop grossière, en anglais' }]}
+    checked={CHECKED}
+    locale="fr"
+  />
+</Article>
