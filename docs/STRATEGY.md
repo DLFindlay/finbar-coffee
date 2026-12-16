@@ -6434,3 +6434,51 @@ pages (`what-is-espresso`, `coffee-bean-and-roast-terms`).
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+## 2026-12-16 (continued) — Batch 43: whole-bean-to-ground-coffee-ratio translated into es/de/fr
+
+Continuing the full-site translation under the standing "Continue with what you can" instruction.
+Checked `whole-bean-to-ground-coffee-ratio.astro` for both prerequisites: no `published` prop on
+its `<Article>` tag (evergreen, live) and no embedded diagram component. (Checked the `glossary`
+hub page in the same pass and deferred it instead: it aggregates terms from four themed pages, two
+of which — `coffee-drinks-glossary`, STAGE-gated, and `coffee-bean-and-roast-terms`, blocked on the
+`RoastTimelineDiagram` locale gap — aren't translatable yet, so translating the hub's UI chrome now
+would leave term content in English underneath it; better to wait until more of the underlying
+sources are available.) Registered `/es/ratio-de-cafe-en-grano-a-molido/`,
+`/de/kaffeebohnen-zu-mahlgut-verhaeltnis/`, `/fr/ratio-grains-entiers-vers-cafe-moulu/` in
+`i18n.ts`.
+
+All four pages this page links to (`static-in-grounds`, `coffee-ratio-calculator`,
+`grind-size-chart`, `bean-weight-to-volume-calculator`) are already translated, so every link is
+routed through `translationsFor`. Brew-method names in the dose table use `BREW_METHOD_I18N`
+(`src/lib/i18n-brew-methods.ts`), the same per-locale override map the translated
+`coffee-ratio-calculator` page already uses, rather than the raw English `BREW_METHODS` names. No
+cross-link backfill needed — `grep -rl "whole-bean-to-ground-coffee-ratio" src/pages/es src/pages/de
+src/pages/fr` found no already-shipped page linking to it.
+
+Full check suite green: `npx astro check` → 334 files, 0 errors, 0 hints (up from 331); `npm run
+build` → 547 pages (up from 544); `npm run check-links` → 34964 internal links across 548 pages all
+resolve; `npm run check-copy` → 544 pages pass; `npm run check-mobile` → 546 pages fit 320px with
+frozen first columns; `npm run check-creatives` → clean; `npm test` → 5/5 pass. Em-dash grep across
+every new file this batch → clean, zero hits. `git fetch` confirmed `HEAD` matched `FETCH_HEAD`
+(`cde2b05`) before commit (`3ea63c5`) and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`cde2b05..3ea63c5`).
+
+**Running total:** 43 of 97 remaining hand-authored English pages translated (adds
+`whole-bean-to-ground-coffee-ratio`). 28 of 67 guides under `/guides/` now translated. `/grinders/`
+remains the large remaining target, still gated behind Phase 2. `best-water-for-coffee`,
+`coffee-drinks-glossary` and `brewing-by-roast-level` remain excluded until their respective
+`STAGE` dates pass.
+
+Remaining untranslated candidates to check next, each individually for a `published` prop and any
+embedded diagram, per the batch-32/37 lessons: `lesser-known-coffee-drinks`,
+`japanese-vending-machine-coffee`, `why-finland-drinks-the-most-coffee` (all three already checked
+clear of both prerequisites in this batch's scoping pass, not yet translated),
+`james-hoffmann-moka-pot` recipe (dynamic `[slug].astro` route backed by a data file, needs a
+different approach than the standing pattern, still not investigated), `glossary` hub (deferred as
+above until `coffee-drinks-glossary` and `coffee-bean-and-roast-terms` are translatable). The
+diagram-locale gap flagged in batch 37 remains open for a future batch and blocks
+`coffee-bean-and-roast-terms` and `what-is-espresso`.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
+`netlify-open-deployments` next to confirm.
