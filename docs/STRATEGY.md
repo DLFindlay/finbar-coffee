@@ -7284,3 +7284,68 @@ than launching into it unscoped.
 
 Netlify deploy status: unchanged, still "Skipped due to account credit usage exceeded" on every
 recent deploy, re-confirmed after batch 58's push.
+
+## 2026-12-16: Indexing & traffic health check (run 2)
+
+Second run of the merged indexing + traffic check (first was 2026-12-13, run 1). Comparing against
+that baseline below.
+
+**Netlify — production deploy is 120 commits behind HEAD, stuck since ~04:00 UTC today (headline
+finding):** all 5 most recent deploys (`6b220ba8`, `6b220b04`, `6b220aed`, `6b2209f3`, `6b2209de`,
+spanning 2026-12-16T03:47–03:55 UTC) show `state: "skipped"`, `error: "Skipped due to account credit
+usage exceeded"` — a recurrence of the 2026-12-07/08 incident. The last successful (`ready`)
+production deploy is `6b219820` (commit `c6786ea9`, "Add Spanish/German/French language variants:
+i18n foundation + 3-page pilot," 2026-12-15T19:42 UTC). `FETCH_HEAD` at the start of this run was
+`c3b34d3` ("Log translation queue scoping..."), **120 commits ahead** of what's actually live on
+finbarcoffee.com. A full day of translation-queue work, STYLE/link-audit fixes and other pushes
+since last night are sitting un-deployed. This is an account-level credit problem, not something a
+code fix addresses — flagging to David as the top item this run.
+
+**Indexing — aggregate report:** **Indexed 26 / Not indexed 48** (reasons: "Crawled - currently not
+indexed" 35, "Discovered – currently not indexed" 11, "Alternative page with proper canonical tag"
+2). Big jump from run 1's "Indexed 0 / Not indexed 1" — confirms the aggregate report has caught up
+and is now showing real signal, not just lag.
+
+**Sitemap:** `/sitemap-index.xml` — 332 discovered URLs (up from 262 at run 1), last read 15 Dec
+2026 (1 day stale, no resubmission needed).
+
+**URL Inspection spot-check (7 pages):**
+
+| URL | Live status |
+|---|---|
+| `/` | Indexed, clean |
+| `/guides/` | Indexed, clean |
+| `/guides/best-coffee-grinders/` | Indexed, "has issues" (same stale-canonical GSC-crawl artifact as run 1 — live canonical tag re-checked via `document.querySelector`, correctly self-referencing; no fix needed) |
+| `/grinders/` | **Now indexed** (was "Discovered – currently not indexed" in run 1; requested indexing that run) — still flagged "has issues" for the same stale-canonical reason, live tag re-checked and correct, no fix needed |
+| `/grinder-quiz/` | **Now indexed, clean** (was "Discovered – currently not indexed" in run 1; requested indexing that run) |
+| `/guides/coffee-to-water-ratio/` | Indexed, clean (new pick, 9 inbound related-links) |
+| `/guides/hand-grinder-vs-electric/` | Indexed, clean (new pick, 7 inbound related-links) |
+
+All 7 spot-checked pages are indexed this run — both pages requested in run 1 confirmed indexed, and
+0 of the 7 are currently un-indexed, so no re-requests needed from this set.
+
+**Requested indexing (1 of 6-per-run budget used):** `/tools/` (the new tools hub added 2026-12-15,
+not yet known to Google — confirmed live, "Discovered — URL is unknown to Google," request
+accepted). Also attempted `/coffee-statistics/` and `/recipes/` as candidates before checking their
+`STAGE` dates: both are staged for the future (`statistics: '2026-12-31'`, `recipes: '2026-12-17'`
+— tomorrow) and correctly `noindex` right now, so neither was actually live-eligible.
+`/coffee-statistics/` inspection was stopped before submitting once the STAGE date was checked;
+`/recipes/` inspection had already reached Request Indexing before the STAGE check — Google's own
+live test correctly rejected it ("Excluded by 'noindex' tag"), confirming the `isLive()` /
+`Base.astro` noindex gating is working as designed, not a bug. No further action — it'll be
+naturally indexable from tomorrow's build.
+
+**Traffic pulse (7-day, GSC Performance):** **9 clicks** (up from 2), **560 impressions** (up from
+65, ~8.6x), **1.6% CTR** (down from 3.1% — expected as impressions scale across more long-tail
+queries), average position **24.9** (improved from 32). Top queries this week: `zpresso j ultra for
+pour over` (1 click, 25% CTR, position 3.3), `j ultra for pour over` (1 click, 50% CTR, position
+4.0), plus a `finbarcoffee.com` brand impression and a long tail of grinder-setting/caffeine-math
+queries (`kingrinder k6 for pour over`, `mignon zero 65`, `hand grinder vs electric grinder`, etc.)
+— 104 distinct queries recorded this week vs. a much shorter list at run 1. Growth reads as organic
+query-diversity expansion, not a single spike.
+
+**No 3+ consecutive flat-zero runs** (indexed count is now climbing, not flat at 0), so the
+"likely needs backlinks, not more requests" flag still doesn't apply.
+
+No code changes made this run — the only two "issues" surfaced (stale GSC canonical flags) were
+confirmed non-bugs via live inspection, and the Netlify problem is account-level, not code.
