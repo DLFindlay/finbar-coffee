@@ -63,6 +63,7 @@ const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
 const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').fr ?? '/moka-pot-ratio-calculator/';
 const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
 const comparedHref = translationsFor('/guides/moka-pots-compared/').fr ?? '/guides/moka-pots-compared/';
+const worksHref = translationsFor('/guides/how-a-moka-pot-works/').fr ?? '/guides/how-a-moka-pot-works/';
 
 const faq = [
   {
@@ -205,7 +206,7 @@ const faq = [
   <p>
     Pour calculer la quantité de café à moudre pour une quantité d'eau donnée, le
     <a href={`${coffeeRatioHref}?method=moka-pot`}>réglage moka du calculateur de ratio</a> fait le calcul, et
-    <a href="/guides/how-a-moka-pot-works/">comment fonctionne une cafetière italienne</a> explique ce que font
+    <a href={worksHref}>comment fonctionne une cafetière italienne</a> explique ce que font
     la soupape et l'entonnoir.
   </p>
 

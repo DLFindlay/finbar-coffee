@@ -66,6 +66,7 @@ const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
 const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').es ?? '/moka-pot-ratio-calculator/';
 const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
 const comparedHref = translationsFor('/guides/moka-pots-compared/').es ?? '/guides/moka-pots-compared/';
+const worksHref = translationsFor('/guides/how-a-moka-pot-works/').es ?? '/guides/how-a-moka-pot-works/';
 
 const faq = [
   {
@@ -207,7 +208,7 @@ const faq = [
   <p>
     Para calcular cuánto café moler para una cantidad de agua dada, el
     <a href={`${coffeeRatioHref}?method=moka-pot`}>ajuste para moka de la calculadora de proporción</a> hace las
-    cuentas, y <a href="/guides/how-a-moka-pot-works/">cómo funciona una cafetera moka</a> explica qué hacen la
+    cuentas, y <a href={worksHref}>cómo funciona una cafetera moka</a> explica qué hacen la
     válvula y el embudo.
   </p>
 

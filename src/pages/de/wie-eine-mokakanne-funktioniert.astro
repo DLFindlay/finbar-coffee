@@ -1,0 +1,213 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * German translation of /guides/how-a-moka-pot-works/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 41). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked moka-pot-cluster pages are already translated as of
+ * batches 38-40, so the "More on moka pots" list and the ratio-calculator link are all routed
+ * through `translationsFor`; only the `james-hoffmann-moka-pot` recipe link stays an
+ * `isLive()`-gated English fallback. Per CLAUDE.md's science-article convention, direct English
+ * quotes from the Navarini et al. (2009) paper are paraphrased into German rather than kept as
+ * literal English quotations, matching the batch-34 espresso-pressure precedent; the DOI link
+ * itself stays the original English URL with a translated, "auf Englisch"-suffixed anchor label.
+ */
+const hoffmannLive = isLive('/recipes/james-hoffmann-moka-pot/');
+
+const title = 'Wie eine Mokakanne funktioniert, und warum sie kein Espresso ist';
+const description =
+  'Eine Mokakanne nutzt Dampfdruck im Unterteil, um heißes Wasser durch den Kaffee zu drücken. Eine Laborstudie von 2009 maß das Wasser bei etwa 94–98 °C und den Druck bei ungefähr 1–2 bar, weit unter den 9 bar des Espressos.';
+
+const moka = BREW_METHODS.find((m) => m.id === 'moka-pot')!;
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-a-moka-pot-works-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').de ?? '/guides/moka-pot-sizes/';
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').de ?? '/guides/moka-pot-gaskets/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').de ?? '/guides/moka-pots-compared/';
+const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').de ?? '/moka-pot-ratio-calculator/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+
+const S = {
+  navarini: {
+    label: 'Navarini L, Nobile E, Pinto F, Scheri A, Suggi-Liverani F. „Experimental investigation of steam pressure coffee extraction in a stove-top coffee maker“. Applied Thermal Engineering 29 (2009) 998–1004 (akzeptiertes Manuskript)',
+    url: 'https://hal.science/hal-00618977/document',
+  },
+  bialetti: {
+    label: 'Bialetti, „An idea with a mustache: do you know who invented the Moka?“',
+    url: 'https://www.bialetti.com/us_en/learn-and-brew/post/an-idea-with-a-mustache-do-you-know-who-invented-the-moka',
+  },
+  moma: {
+    label: 'The Museum of Modern Art, Alfonso Bialetti, Moka Express (Sammlungseintrag)',
+    url: 'https://www.moma.org/collection/works/118645',
+  },
+};
+
+const faq = [
+  {
+    q: 'Ist Mokakannen-Kaffee dasselbe wie Espresso?',
+    a: 'Nein. Espresso wird mit etwa 9 bar Pumpendruck gebrüht. In der Studie von Navarini und Kollegen aus dem Jahr 2009 erreichte der Dampfdruck einer Mokakanne höchstens etwa 1–2 bar. Das Ergebnis ist stark und konzentriert, aber ein anderes Getränk.',
+  },
+  {
+    q: 'Kocht das Wasser in einer Mokakanne?',
+    a: 'Nicht auf seinem Weg durch den Kaffee. Die Studie fand, dass die Extraktion deutlich unter 100 °C beginnt, wobei das Wasser im Unterteil während des Brühens im Schnitt bei etwa 94–98 °C lag und der Kaffee bei etwa 79–80 °C austrat. Gegen Ende wird das Wasser heißer, was genau der Moment ist, in dem die Kanne zu spucken beginnt.',
+  },
+  {
+    q: 'Warum gluckert eine Mokakanne am Ende?',
+    a: 'Sobald der Wasserstand im Unterteil unter den Boden des Trichters sinkt, werden Dampf und Wasser gemeinsam nach oben gedrückt. Die Forschenden nannten diese laute letzte Phase die „strombolianische Phase“, nach dem Vulkan. Das ist das übliche Signal, die Kanne vom Herd zu nehmen, denn dieser letzte Schub ist das heißeste Wasser des gesamten Brühvorgangs.',
+  },
+  {
+    q: 'Wer hat die Mokakanne erfunden?',
+    a: 'Bialetti schreibt die Erfindung Alfonso Bialetti im Jahr 1933 zu, und die Sammlung des MoMA führt die Moka Express als von ihm in jenem Jahr entworfen. Bialetti sagt, sein Sohn Renato habe sie nach dem Zweiten Weltkrieg als Moka Express neu aufgelegt, und das Patent sei 1950 angemeldet worden. Manche Darstellungen schreiben ein früheres Design einem anderen Erfinder zu, sodass die vollständige Geschichte umstritten ist.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Mokakanne" schema={[faqSchema(faq)]} locale="de" breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Wie eine Mokakanne funktioniert', path: '/de/wie-eine-mokakanne-funktioniert/' }]}>
+  {hero && <ArticleHero src={hero} alt="Eine Mokakanne auf dem Herd" />}
+
+  <div class="summary">
+    <p>
+      <strong>Kurz gesagt:</strong> Eine Mokakanne ist eine abgedichtete Wasserkammer unter einem
+      Kaffeetrichter. Während sich das Unterteil erhitzt, bauen Dampf und Luft über dem Wasser Druck
+      auf, der das Wasser durch den Kaffee nach oben in die obere Kammer drückt. Eine Studie von 2009
+      in <em>Applied Thermal Engineering</em> maß das Wasser während des Brühens im Schnitt bei etwa
+      94–98 °C, den Kaffee bei etwa 79–80 °C, und der Druck erreichte höchstens etwa 1–2 bar, einen
+      Bruchteil der 9 bar, die beim Espresso verwendet werden.
+    </p>
+  </div>
+
+  <h2>Die drei Teile</h2>
+  <ul>
+    <li><strong>Das Unterteil</strong> enthält das Wasser und hat ein Sicherheitsventil an der Seite.</li>
+    <li><strong>Der Trichter</strong> sitzt im Unterteil und hält den gemahlenen Kaffee. Sein Röhrchen reicht hinunter ins Wasser.</li>
+    <li><strong>Die obere Kammer</strong> wird über eine Filterplatte und eine Gummidichtung geschraubt, die die Verbindung abdichtet. Der gebrühte Kaffee steigt durch ihren mittleren Auslauf auf und sammelt sich dort.</li>
+  </ul>
+
+  <h2>Was beim Erhitzen passiert</h2>
+  <p>
+    Navarini und Kollegen beschreiben die Mokakanne als ein Gerät, das den von Wasser in einer Art
+    Aluminium-Autoklav erzeugten Dampfdruck nutzt, um Wasser nach oben durch eine geröstete und
+    gemahlene Kaffeeschicht zu drücken. Anders gesagt: Das Unterteil ist ein kleines Druckgefäß.
+    Während es sich erhitzt, dehnen sich Luft und Dampf über dem Wasser aus, und der einzige Ausweg
+    führt nach unten durch das Wasser, hinauf durch das Trichterrohr und durch den Kaffee.
+  </p>
+  <p>
+    Das nützlichste Ergebnis für Hobby-Barista: Der Kaffee wird nicht mit kochendem Wasser gebrüht.
+    Die Extraktion beginnt bei recht niedrigen Temperaturen, deutlich unter dem verbreiteten
+    Irrglauben von 100 °C. Wie früh sie beginnt, hängt davon ab, wie viel Luft beim Verschließen im
+    Unterteil eingeschlossen wird.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (auf kleinen Bildschirmen seitlich scrollbar)">
+    <table>
+      <caption>Während der Extraktion gemessene Temperaturen, nach Navarini et al. (2009), Tabellen 1 und 2.</caption>
+      <thead>
+        <tr><th scope="col">Heizleistung</th><th scope="col">Wasser am Anfang</th><th scope="col">Wasser am Ende</th><th scope="col">Wasser, Mittel</th><th scope="col">Kaffee, Mittel</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">400 W</th><td>68,7 °C</td><td>117,2 °C</td><td>94,3 °C</td><td>78,8 °C</td></tr>
+        <tr><th scope="row">600 W</th><td>70,2 °C</td><td>120,6 °C</td><td>97,6 °C</td><td>80,5 °C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    In °F lag das Wasser im Schnitt bei etwa 202–208 °F und der Kaffee bei etwa 174–177 °F. Die
+    Endtemperaturen liegen über dem Siedepunkt, weil das Unterteil unter Druck steht.
+  </p>
+
+  <h2>Das Gluckern am Ende</h2>
+  <p>
+    Die letzte Phase des Brühvorgangs kündigt sich mit einem bekannten rasselnden Geräusch an, das
+    die Studie die <em>strombolianische Phase</em> nennt. Zu diesem Zeitpunkt ist der Wasserstand im
+    Unterteil so weit gesunken, dass Dampf und Wasser gemeinsam nach oben spritzen. Es ist auch der
+    Moment, in dem das Wasser am heißesten ist, weshalb die meisten Anleitungen, auch unsere eigene,
+    empfehlen, die Kanne sofort nach diesem Geräusch vom Herd zu nehmen.
+  </p>
+
+  <h2>Warum es kein Espresso ist</h2>
+  <p>
+    Dieselbe Studie definiert Espresso als mit Wasser bei 90 ± 5 °C unter einem Druck von 9 ± 2 bar
+    gebrüht. Der vom Team für die Mokakanne gemessene Druck erreichte höchstens etwa 1–2 bar (die
+    Studie nennt keine einzelne Hauptzahl, der Wert ist also als Näherung zu verstehen). Deshalb ist
+    Mokakaffee zwar kräftig, aber meist dünner als Espresso, und deshalb ist auch der Mahlgrad
+    gröber: Unsere <a href={grindChartHref}>Mahlgrad-Tabelle</a> ordnet ihn bei
+    {moka.grindLabel.toLowerCase()} ein, etwa {moka.micron.min}–{moka.micron.max} µm, zwischen
+    Espresso und Filterkaffee.
+  </p>
+
+  <h2>Praktische Tipps, die sich aus der Physik ergeben</h2>
+  <ul>
+    <li>
+      Nicht tampen. Es steht nur ein bis zwei bar Druck zur Verfügung, um Wasser durch den Kaffee zu
+      drücken. Den Trichter eben befüllen und locker lassen.
+    </li>
+    <li>
+      Unterhalb des Ventils bleiben. Das Sicherheitsventil lässt Dampf ab, wenn der Druck zu hoch
+      wird. Wasser darüber hinaus einzufüllen verhindert, dass es seine Aufgabe erfüllt.
+    </li>
+    <li>
+      Beim ersten Gluckern abnehmen. Der letzte Schub ist das heißeste Wasser des gesamten
+      Brühvorgangs, deutlich heißer als das, mit dem der restliche Kaffee gebrüht wurde.
+    </li>
+    <li>
+      Mit heißem Wasser im Unterteil beginnen. Das verkürzt die Zeit, die die Kanne auf dem Herd
+      steht, bevor Kaffee zu fließen beginnt. {moka.note}
+    </li>
+  </ul>
+  <p>
+    Die Trichtergröße bestimmt die Dosis. Um das Wasser für eine bestimmte Kaffeemenge zu berechnen,
+    beginnt die <a href={`${coffeeRatioHref}?method=moka-pot`}>Moka-Einstellung des
+    Verhältnis-Rechners</a> bei 1:{moka.ratio.default}.
+  </p>
+  {hoffmannLive && (
+    <p>
+      Für eine vollständige Methode, die auf diesen Erkenntnissen aufbaut, siehe <a href="/recipes/james-hoffmann-moka-pot/">James Hoffmanns
+      Mokakannen-Technik</a>, Schritt für Schritt.
+    </p>
+  )}
+
+  <h2>Eine kurze Geschichte</h2>
+  <p>
+    Bialetti sagt, Alfonso Bialetti habe die Moka 1933 in einer kleinen gemieteten Werkstatt
+    erfunden, inspiriert von der <em>lessiveuse</em>, einer frühen französischen Waschmaschine. Die
+    Produktion stoppte während des Zweiten Weltkriegs. Danach übernahm sein Sohn Renato: In diesem
+    Moment wurde aus der Moka die Moka Express, und das Patent wurde 1950 angemeldet. Das
+    schnurrbärtige Maskottchen folgte 1953. Die achteckige Form der Kanne erlaube laut Unternehmen
+    „einen besseren Griff auf nasser Oberfläche“.
+  </p>
+  <p>
+    Das MoMA bewahrt eine Moka Express in seiner Sammlung auf, katalogisiert als 1933 von Alfonso
+    Bialetti entworfen, und merkt an, dass neun von zehn italienischen Haushalten eine Moka Express
+    besitzen. Nicht jede Darstellung ist sich einig, wer das Design zuerst entwickelt hat; manche
+    schreiben eine frühere Herdkanne einem anderen Erfinder zu. Wir haben uns an das gehalten, was
+    Bialetti und das MoMA sagen.
+  </p>
+
+  <h2>Mehr über Mokakannen</h2>
+  <ul>
+    <li><a href={ratioCalcHref}>Moka-Verhältnis-Rechner: Dosis, Mahlgrad und Temperatur nach Trichtergröße</a></li>
+    <li><a href={sizesHref}>Mokakannen-Größen: was jede Größe fasst</a></li>
+    <li><a href={gasketsHref}>Welche Ersatzdichtung zu deiner Kanne passt</a></li>
+    <li><a href={comparedHref}>Bialetti- und Alessi-Mokakannen im Vergleich</a></li>
+  </ul>
+
+  <Faq items={faq} heading="Häufig gestellte Fragen" />
+
+  <Sources
+    checked="2026-12-07"
+    locale="de"
+    items={[
+      { ...S.navarini, note: 'wie die Mokakanne funktioniert, alle Temperaturen, die strombolianische Phase und der Vergleich mit Espresso, auf Englisch' },
+      { ...S.bialetti, note: 'die Geschichte, das Patent von 1950 und das Maskottchen, auf Englisch' },
+      { ...S.moma, note: 'das Entwurfsdatum 1933 und die Haushaltszahl, auf Englisch' },
+    ]}
+  />
+</Article>

@@ -63,6 +63,7 @@ const ratioCalcLive = isLive('/moka-pot-ratio-calculator/');
 const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').de ?? '/moka-pot-ratio-calculator/';
 const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').de ?? '/coffee-ratio-calculator/';
 const comparedHref = translationsFor('/guides/moka-pots-compared/').de ?? '/guides/moka-pots-compared/';
+const worksHref = translationsFor('/guides/how-a-moka-pot-works/').de ?? '/guides/how-a-moka-pot-works/';
 
 const faq = [
   {
@@ -203,7 +204,7 @@ const faq = [
   <p>
     Um zu berechnen, wie viel Kaffee für eine bestimmte Wassermenge gemahlen werden soll, übernimmt die
     <a href={`${coffeeRatioHref}?method=moka-pot`}>Moka-Einstellung des Verhältnis-Rechners</a> die Rechnung,
-    und <a href="/guides/how-a-moka-pot-works/">wie eine Mokakanne funktioniert</a> erklärt, was Ventil und
+    und <a href={worksHref}>wie eine Mokakanne funktioniert</a> erklärt, was Ventil und
     Trichter tun.
   </p>
 

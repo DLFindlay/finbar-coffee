@@ -119,6 +119,7 @@ const ROWS: { key: keyof Pot; label: string }[] = [
 
 const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
 const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').fr ?? '/guides/moka-pot-gaskets/';
+const worksHref = translationsFor('/guides/how-a-moka-pot-works/').fr ?? '/guides/how-a-moka-pot-works/';
 
 const faq = [
   {
@@ -239,7 +240,7 @@ const faq = [
     <li>Pour la taille, souvenez-vous qu'une « tasse » de cafetière italienne est une portion taille espresso{sizesHref && (<> ; notre <a href={sizesHref}>guide des tailles</a> montre ce que donne chaque taille</>)}.</li>
   </ul>
   <p>
-    Quelle que soit la cafetière choisie, le fonctionnement est le même : voir <a href="/guides/how-a-moka-pot-works/">comment fonctionne une cafetière italienne</a>.
+    Quelle que soit la cafetière choisie, le fonctionnement est le même : voir <a href={worksHref}>comment fonctionne une cafetière italienne</a>.
   </p>
 
   <p class="note small">

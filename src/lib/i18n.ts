@@ -250,6 +250,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/mokakanne-dichtungen/',
     fr: '/fr/joints-de-cafetiere-italienne/',
   },
+  '/guides/how-a-moka-pot-works/': {
+    es: '/es/como-funciona-una-cafetera-moka/',
+    de: '/de/wie-eine-mokakanne-funktioniert/',
+    fr: '/fr/comment-fonctionne-une-cafetiere-italienne/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

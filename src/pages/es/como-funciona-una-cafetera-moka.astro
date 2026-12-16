@@ -1,0 +1,214 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * Spanish translation of /guides/how-a-moka-pot-works/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 41). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked moka-pot-cluster pages (`moka-pot-sizes`,
+ * `moka-pots-compared`, `moka-pot-gaskets`, plus `moka-pot-ratio-calculator`) are already
+ * translated as of batches 38-40, so the `more` list and the ratio-calculator link are all routed
+ * through `translationsFor`; only the `james-hoffmann-moka-pot` recipe link stays an
+ * `isLive()`-gated English fallback. Per CLAUDE.md's science-article convention, direct English
+ * quotes from the Navarini et al. (2009) paper are paraphrased into Spanish rather than kept as
+ * literal English quotations in quote marks, matching the batch-34 espresso-pressure precedent;
+ * the DOI link itself stays the original English URL with a translated, "(en inglés)"-suffixed
+ * anchor label, also per that same batch-34 convention.
+ */
+const hoffmannLive = isLive('/recipes/james-hoffmann-moka-pot/');
+
+const title = 'Cómo funciona una cafetera moka, y por qué no es espresso';
+const description =
+  'Una cafetera moka usa la presión del vapor en su base para empujar el agua caliente a través del café. Un estudio de laboratorio de 2009 midió el agua a unos 94–98 °C y la presión en aproximadamente 1–2 bar, muy por debajo de los 9 del espresso.';
+
+const moka = BREW_METHODS.find((m) => m.id === 'moka-pot')!;
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-a-moka-pot-works-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').es ?? '/guides/moka-pot-sizes/';
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').es ?? '/guides/moka-pot-gaskets/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').es ?? '/guides/moka-pots-compared/';
+const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').es ?? '/moka-pot-ratio-calculator/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').es ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+
+const S = {
+  navarini: {
+    label: 'Navarini L, Nobile E, Pinto F, Scheri A, Suggi-Liverani F. «Experimental investigation of steam pressure coffee extraction in a stove-top coffee maker». Applied Thermal Engineering 29 (2009) 998–1004 (manuscrito aceptado)',
+    url: 'https://hal.science/hal-00618977/document',
+  },
+  bialetti: {
+    label: 'Bialetti, «An idea with a mustache: do you know who invented the Moka?»',
+    url: 'https://www.bialetti.com/us_en/learn-and-brew/post/an-idea-with-a-mustache-do-you-know-who-invented-the-moka',
+  },
+  moma: {
+    label: 'The Museum of Modern Art, Alfonso Bialetti, Moka Express (ficha de la colección)',
+    url: 'https://www.moma.org/collection/works/118645',
+  },
+};
+
+const faq = [
+  {
+    q: '¿El café de cafetera moka es lo mismo que el espresso?',
+    a: 'No. El espresso se hace a unos 9 bar de presión de bomba. En el estudio de 2009 de Navarini y colegas, la presión de vapor de una cafetera moka alcanzó como máximo aproximadamente 1–2 bar. El resultado es fuerte y concentrado, pero es una bebida distinta.',
+  },
+  {
+    q: '¿Hierve el agua en una cafetera moka?',
+    a: 'No en su paso por el café. El estudio encontró que la extracción empieza bastante por debajo de 100 °C, con el agua en la base promediando unos 94–98 °C durante la preparación y el café saliendo a unos 79–80 °C. El agua se calienta más hacia el final, que es cuando la cafetera empieza a borbotear.',
+  },
+  {
+    q: '¿Por qué una cafetera moka borbotea al final?',
+    a: 'Cuando el nivel de agua en la base baja por debajo de la parte inferior del embudo, el vapor y el agua suben juntos. Los investigadores llamaron a esta ruidosa última etapa la «fase estromboliana», en referencia al volcán. Es la señal habitual para retirar la cafetera del fuego, porque ese último chorro es el agua más caliente de toda la preparación.',
+  },
+  {
+    q: '¿Quién inventó la cafetera moka?',
+    a: 'Bialetti atribuye su invención a Alfonso Bialetti en 1933, y la colección del MoMA cataloga la Moka Express como diseñada por él ese año. Bialetti dice que su hijo Renato la relanzó como Moka Express tras la Segunda Guerra Mundial y que la patente se presentó en 1950. Algunos relatos atribuyen un diseño anterior a otro inventor, así que la historia completa está en disputa.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetera italiana" schema={[faqSchema(faq)]} locale="es" breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Cómo funciona una cafetera moka', path: '/es/como-funciona-una-cafetera-moka/' }]}>
+  {hero && <ArticleHero src={hero} alt="Una cafetera moka sobre el fuego" />}
+
+  <div class="summary">
+    <p>
+      <strong>En resumen:</strong> una cafetera moka es una cámara de agua sellada bajo un embudo de
+      café. Al calentarse la base, el vapor y el aire atrapados sobre el agua generan presión, que
+      empuja el agua hacia arriba a través del café y hasta la cámara superior. Un estudio de 2009 en
+      <em>Applied Thermal Engineering</em> midió el agua en un promedio de unos 94–98 °C durante la
+      preparación, el café a unos 79–80 °C, y la presión con un máximo de aproximadamente 1–2 bar,
+      una fracción de los 9 bar que se usan en el espresso.
+    </p>
+  </div>
+
+  <h2>Las tres partes</h2>
+  <ul>
+    <li><strong>La base</strong> contiene el agua y tiene una válvula de seguridad en el lateral.</li>
+    <li><strong>El embudo</strong> va en la base y sostiene el café molido. Su tubo llega hasta el agua.</li>
+    <li><strong>La cámara superior</strong> se enrosca por encima de una placa filtro y una junta de goma que sella la unión. El café preparado sube por su pico central y se recoge ahí.</li>
+  </ul>
+
+  <h2>Qué pasa al calentarla</h2>
+  <p>
+    Navarini y colegas describen la cafetera moka como un aparato que usa la presión de vapor
+    generada por el agua dentro de una especie de autoclave de aluminio para empujar el agua hacia
+    arriba a través de una capa de café molido y tostado. Dicho de otra forma, la base es un pequeño
+    recipiente a presión. Al calentarse, el aire y el vapor sobre el agua se expanden, y la única
+    salida posible es hacia abajo por el agua, hacia arriba por el tubo del embudo y a través del
+    café.
+  </p>
+  <p>
+    El dato más útil para quien prepara café en casa es que no se hace con agua hirviendo. La
+    extracción empieza a temperaturas bastante bajas, muy por debajo del extendido mito de los
+    100 °C. Cuándo empieza exactamente depende de cuánto aire quede atrapado en la base al cerrarla.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (desplazamiento lateral en pantallas pequeñas)">
+    <table>
+      <caption>Temperaturas medidas durante la extracción, de Navarini et al. (2009), tablas 1 y 2.</caption>
+      <thead>
+        <tr><th scope="col">Potencia del fuego</th><th scope="col">Agua al inicio</th><th scope="col">Agua al final</th><th scope="col">Agua, media</th><th scope="col">Café, media</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">400 W</th><td>68,7 °C</td><td>117,2 °C</td><td>94,3 °C</td><td>78,8 °C</td></tr>
+        <tr><th scope="row">600 W</th><td>70,2 °C</td><td>120,6 °C</td><td>97,6 °C</td><td>80,5 °C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    En °F, el agua promedió unos 202–208 °F y el café unos 174–177 °F. Las temperaturas finales
+    superan el punto de ebullición porque la base está presurizada.
+  </p>
+
+  <h2>El borboteo final</h2>
+  <p>
+    La última etapa de la preparación se anuncia con un conocido sonido traqueteante, que el estudio
+    llama la <em>fase estromboliana</em>. En ese momento el agua en la base ha bajado lo suficiente
+    para que el vapor y el agua suban juntos de golpe. También es cuando el agua está más caliente,
+    así que la mayoría de las guías, la nuestra incluida, sugieren retirar la cafetera del fuego en
+    cuanto se oiga.
+  </p>
+
+  <h2>Por qué no es espresso</h2>
+  <p>
+    El mismo estudio define el espresso como preparado con agua a 90 ± 5 °C bajo una presión de 9 ±
+    2 bar. La presión que el equipo registró para la cafetera moka alcanzó como máximo
+    aproximadamente 1–2 bar (el estudio no da una única cifra definitiva, así que considérese
+    aproximada). Por eso el café de moka es fuerte pero suele quedar más ligero que el espresso, y
+    por eso la molienda es más gruesa: nuestra <a href={grindChartHref}>tabla de tamaño de
+    molienda</a> la sitúa en {moka.grindLabel.toLowerCase()}, unos {moka.micron.min}–{moka.micron.max}
+    µm, entre el espresso y el filtro.
+  </p>
+
+  <h2>Consejos prácticos que se derivan de la física</h2>
+  <ul>
+    <li>
+      No tampees. Solo hay uno o dos bar de presión para empujar el agua a través del café. Llena
+      el embudo a nivel y déjalo suelto.
+    </li>
+    <li>
+      Mantente por debajo de la válvula. La válvula de seguridad deja salir el vapor si la presión
+      sube demasiado. Llenar de agua por encima de ella impide que haga su trabajo.
+    </li>
+    <li>
+      Retírala en el primer borboteo. El último chorro es el agua más caliente de toda la
+      preparación, muy por encima de la que preparó el resto del café.
+    </li>
+    <li>
+      Empieza con agua caliente en la base. Acorta el tiempo que la cafetera pasa al fuego antes de
+      que empiece a salir café. {moka.note}
+    </li>
+  </ul>
+  <p>
+    El tamaño del embudo determina tu dosis. Para calcular el agua para una cantidad de café dada, el
+    <a href={`${coffeeRatioHref}?method=moka-pot`}>ajuste para moka de la calculadora de
+    proporción</a> empieza en 1:{moka.ratio.default}.
+  </p>
+  {hoffmannLive && (
+    <p>
+      Para un método completo basado en estas ideas, consulta <a href="/recipes/james-hoffmann-moka-pot/">la técnica de James Hoffmann
+      para cafetera moka</a>, paso a paso.
+    </p>
+  )}
+
+  <h2>Una breve historia</h2>
+  <p>
+    Bialetti dice que Alfonso Bialetti inventó la moka en 1933 en un pequeño taller alquilado,
+    inspirado en la <em>lessiveuse</em>, una lavadora francesa temprana. La producción se detuvo
+    durante la Segunda Guerra Mundial. Después, su hijo Renato se hizo cargo: fue entonces cuando la
+    Moka se convirtió en la Moka Express, y la patente se presentó en 1950. La mascota del bigote
+    llegó en 1953. Según la empresa, la forma octogonal de la cafetera «permite un mejor agarre en
+    una superficie mojada».
+  </p>
+  <p>
+    El MoMA conserva una Moka Express en su colección, catalogada como diseñada por Alfonso Bialetti
+    en 1933, y señala que nueve de cada diez hogares italianos tienen una Moka Express. No todos los
+    relatos coinciden en quién ideó primero el diseño; algunos atribuyen una cafetera anterior a otro
+    inventor. Aquí nos hemos ceñido a lo que dicen Bialetti y el MoMA.
+  </p>
+
+  <h2>Más sobre cafeteras moka</h2>
+  <ul>
+    <li><a href={ratioCalcHref}>Calculadora de proporción para cafetera moka: dosis, molienda y temperatura según el tamaño del embudo</a></li>
+    <li><a href={sizesHref}>Tamaños de cafetera italiana: qué contiene cada tamaño</a></li>
+    <li><a href={gasketsHref}>Qué junta de repuesto encaja en tu cafetera</a></li>
+    <li><a href={comparedHref}>Cafeteras moka Bialetti y Alessi comparadas</a></li>
+  </ul>
+
+  <Faq items={faq} heading="Preguntas frecuentes" />
+
+  <Sources
+    checked="2026-12-07"
+    locale="es"
+    items={[
+      { ...S.navarini, note: 'cómo funciona la cafetera moka, todas las temperaturas, la fase estromboliana y la comparación con el espresso, en inglés' },
+      { ...S.bialetti, note: 'la historia, la patente de 1950 y la mascota, en inglés' },
+      { ...S.moma, note: 'la fecha de diseño de 1933 y el dato de los hogares, en inglés' },
+    ]}
+  />
+</Article>

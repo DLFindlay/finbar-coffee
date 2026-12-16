@@ -1,0 +1,216 @@
+---
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import Sources from '../../components/Sources.astro';
+import { BREW_METHODS } from '../../lib/brew-methods';
+import { faqSchema } from '../../lib/schema';
+import { isLive } from '../../lib/pages';
+import { translationsFor } from '../../lib/i18n';
+
+/**
+ * French translation of /guides/how-a-moka-pot-works/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 41). No `published` prop on the English source (evergreen, live) and no
+ * embedded diagram. All four cross-linked moka-pot-cluster pages are already translated as of
+ * batches 38-40, so the "More on moka pots" list and the ratio-calculator link are all routed
+ * through `translationsFor`; only the `james-hoffmann-moka-pot` recipe link stays an
+ * `isLive()`-gated English fallback. Per CLAUDE.md's science-article convention, direct English
+ * quotes from the Navarini et al. (2009) paper are paraphrased into French rather than kept as
+ * literal English quotations, matching the batch-34 espresso-pressure precedent; the DOI link
+ * itself stays the original English URL with a translated, "en anglais"-suffixed anchor label.
+ */
+const hoffmannLive = isLive('/recipes/james-hoffmann-moka-pot/');
+
+const title = 'Comment fonctionne une cafetière italienne, et pourquoi ce n’est pas de l’espresso';
+const description =
+  'Une cafetière italienne utilise la pression de la vapeur dans sa base pour pousser l’eau chaude à travers le café. Une étude de laboratoire de 2009 a mesuré l’eau à environ 94–98 °C et la pression à environ 1–2 bar, bien en dessous des 9 bar de l’espresso.';
+
+const moka = BREW_METHODS.find((m) => m.id === 'moka-pot')!;
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-a-moka-pot-works-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+
+const sizesHref = translationsFor('/guides/moka-pot-sizes/').fr ?? '/guides/moka-pot-sizes/';
+const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').fr ?? '/guides/moka-pot-gaskets/';
+const comparedHref = translationsFor('/guides/moka-pots-compared/').fr ?? '/guides/moka-pots-compared/';
+const ratioCalcHref = translationsFor('/moka-pot-ratio-calculator/').fr ?? '/moka-pot-ratio-calculator/';
+const coffeeRatioHref = translationsFor('/coffee-ratio-calculator/').fr ?? '/coffee-ratio-calculator/';
+const grindChartHref = translationsFor('/grind-size-chart/').fr ?? '/grind-size-chart/';
+
+const S = {
+  navarini: {
+    label: 'Navarini L, Nobile E, Pinto F, Scheri A, Suggi-Liverani F. « Experimental investigation of steam pressure coffee extraction in a stove-top coffee maker ». Applied Thermal Engineering 29 (2009) 998–1004 (manuscrit accepté)',
+    url: 'https://hal.science/hal-00618977/document',
+  },
+  bialetti: {
+    label: 'Bialetti, « An idea with a mustache: do you know who invented the Moka? »',
+    url: 'https://www.bialetti.com/us_en/learn-and-brew/post/an-idea-with-a-mustache-do-you-know-who-invented-the-moka',
+  },
+  moma: {
+    label: 'The Museum of Modern Art, Alfonso Bialetti, Moka Express (fiche de la collection)',
+    url: 'https://www.moma.org/collection/works/118645',
+  },
+};
+
+const faq = [
+  {
+    q: 'Le café de la cafetière italienne est-il identique à l’espresso ?',
+    a: 'Non. L’espresso est préparé à environ 9 bar de pression de pompe. Dans l’étude de 2009 de Navarini et ses collègues, la pression de vapeur d’une cafetière italienne a atteint au maximum environ 1–2 bar. Le résultat est fort et concentré, mais c’est une boisson différente.',
+  },
+  {
+    q: 'L’eau bout-elle dans une cafetière italienne ?',
+    a: 'Pas sur son trajet à travers le café. L’étude a montré que l’extraction commence à des températures assez basses, bien en dessous du mythe répandu des 100 °C, l’eau dans la base se situant en moyenne autour de 94–98 °C pendant la préparation, et le café sortant à environ 79–80 °C. L’eau devient plus chaude vers la fin, ce qui correspond au moment où la cafetière commence à crachoter.',
+  },
+  {
+    q: 'Pourquoi une cafetière italienne gargouille-t-elle à la fin ?',
+    a: 'Une fois que le niveau d’eau dans la base descend sous le bas de l’entonnoir, la vapeur et l’eau remontent ensemble. Les chercheurs ont appelé cette dernière phase bruyante la « phase strombolienne », du nom du volcan. C’est le signal habituel pour retirer la cafetière du feu, car ce dernier jet est l’eau la plus chaude de toute la préparation.',
+  },
+  {
+    q: 'Qui a inventé la cafetière italienne ?',
+    a: 'Bialetti attribue son invention à Alfonso Bialetti en 1933, et la collection du MoMA répertorie la Moka Express comme ayant été conçue par lui cette année-là. Bialetti indique que son fils Renato l’a relancée sous le nom de Moka Express après la Seconde Guerre mondiale, le brevet ayant été déposé en 1950. Certains récits attribuent une conception antérieure à un autre inventeur, l’histoire complète reste donc débattue.',
+  },
+];
+---
+<Article title={title} description={description} author="chris" eyebrow="Cafetière italienne" schema={[faqSchema(faq)]} locale="fr" breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Comment fonctionne une cafetière italienne', path: '/fr/comment-fonctionne-une-cafetiere-italienne/' }]}>
+  {hero && <ArticleHero src={hero} alt="Une cafetière italienne sur le feu" />}
+
+  <div class="summary">
+    <p>
+      <strong>En bref :</strong> une cafetière italienne est une chambre d’eau scellée sous un
+      entonnoir à café. Lorsque la base chauffe, la vapeur et l’air emprisonnés au-dessus de
+      l’eau créent une pression qui pousse l’eau à travers le café jusqu’à la chambre
+      supérieure. Une étude de 2009 publiée dans <em>Applied Thermal Engineering</em> a mesuré
+      l’eau en moyenne autour de 94–98 °C pendant la préparation, le café à environ
+      79–80 °C, et la pression a atteint au maximum environ 1–2 bar, une fraction des 9 bar
+      utilisés pour l’espresso.
+    </p>
+  </div>
+
+  <h2>Les trois parties</h2>
+  <ul>
+    <li><strong>La base</strong> contient l’eau et possède une soupape de sécurité sur le côté.</li>
+    <li><strong>L’entonnoir</strong> se place dans la base et retient le café moulu. Son tube descend jusque dans l’eau.</li>
+    <li><strong>La chambre supérieure</strong> se visse par-dessus une plaque filtrante et un joint en caoutchouc qui scelle la jonction. Le café préparé remonte par son bec central et s’y accumule.</li>
+  </ul>
+
+  <h2>Ce qui se passe à la chauffe</h2>
+  <p>
+    Navarini et ses collègues décrivent la cafetière italienne comme un appareil qui utilise la
+    pression de vapeur générée par l’eau dans une sorte d’autoclave en aluminium pour pousser
+    l’eau vers le haut à travers une couche de café torréfié et moulu. Autrement dit, la base est
+    un petit récipient sous pression. En chauffant, l’air et la vapeur au-dessus de l’eau se
+    dilatent, et la seule issue possible est vers le bas à travers l’eau, puis vers le haut par le
+    tube de l’entonnoir et à travers le café.
+  </p>
+  <p>
+    Le résultat le plus utile pour qui prépare du café à la maison : ce n’est pas fait avec de
+    l’eau bouillante. L’extraction commence à des températures assez basses, bien en dessous
+    du mythe répandu des 100 °C. Le moment exact où elle commence dépend de la quantité d’air
+    emprisonné dans la base à la fermeture.
+  </p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défilement latéral sur petits écrans)">
+    <table>
+      <caption>Températures mesurées pendant l’extraction, d’après Navarini et al. (2009), tableaux 1 et 2.</caption>
+      <thead>
+        <tr><th scope="col">Puissance du feu</th><th scope="col">Eau au début</th><th scope="col">Eau à la fin</th><th scope="col">Eau, moyenne</th><th scope="col">Café, moyenne</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">400 W</th><td>68,7 °C</td><td>117,2 °C</td><td>94,3 °C</td><td>78,8 °C</td></tr>
+        <tr><th scope="row">600 W</th><td>70,2 °C</td><td>120,6 °C</td><td>97,6 °C</td><td>80,5 °C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    En °F, l’eau se situait en moyenne autour de 202–208 °F et le café autour de 174–177 °F.
+    Les températures finales dépassent le point d’ébullition parce que la base est sous pression.
+  </p>
+
+  <h2>Le gargouillis final</h2>
+  <p>
+    La dernière phase de la préparation s’annonce par un bruit de crépitement bien connu, que
+    l’étude nomme la <em>phase strombolienne</em>. À ce moment-là, le niveau d’eau dans la
+    base a suffisamment baissé pour que la vapeur et l’eau remontent ensemble d’un coup. C’est
+    aussi le moment où l’eau est la plus chaude, raison pour laquelle la plupart des guides, y
+    compris le nôtre, recommandent de retirer la cafetière du feu dès que ce bruit se fait entendre.
+  </p>
+
+  <h2>Pourquoi ce n’est pas de l’espresso</h2>
+  <p>
+    La même étude définit l’espresso comme préparé avec de l’eau à 90 ± 5 °C sous une pression
+    de 9 ± 2 bar. La pression relevée par l’équipe pour la cafetière italienne a atteint au
+    maximum environ 1–2 bar (l’étude ne donne pas un chiffre unique définitif, cette valeur est
+    donc à considérer comme approximative). C’est pourquoi le café de cafetière italienne est fort
+    mais généralement plus léger que l’espresso, et pourquoi la mouture est plus grossière : notre
+    <a href={grindChartHref}>tableau des tailles de mouture</a> la situe à
+    {moka.grindLabel.toLowerCase()}, soit environ {moka.micron.min}–{moka.micron.max} µm, entre
+    l’espresso et le filtre.
+  </p>
+
+  <h2>Conseils pratiques tirés de la physique</h2>
+  <ul>
+    <li>
+      Ne tassez pas. Il n’y a qu’un à deux bars de pression pour pousser l’eau à travers le
+      café. Remplissez l’entonnoir à niveau et laissez-le meuble.
+    </li>
+    <li>
+      Restez sous la soupape. La soupape de sécurité libère la vapeur si la pression monte trop.
+      Remplir d’eau au-dessus d’elle l’empêche de jouer son rôle.
+    </li>
+    <li>
+      Retirez-la au premier gargouillis. Le dernier jet est l’eau la plus chaude de toute la
+      préparation, bien plus chaude que celle qui a préparé le reste du café.
+    </li>
+    <li>
+      Commencez avec de l’eau chaude dans la base. Cela réduit le temps que la cafetière passe sur
+      le feu avant que le café ne commence à couler. {moka.note}
+    </li>
+  </ul>
+  <p>
+    La taille de l’entonnoir détermine votre dose. Pour calculer l’eau nécessaire pour une
+    quantité de café donnée, le <a href={`${coffeeRatioHref}?method=moka-pot`}>réglage moka du
+    calculateur de ratio</a> commence à 1:{moka.ratio.default}.
+  </p>
+  {hoffmannLive && (
+    <p>
+      Pour une méthode complète basée sur ces constats, consultez <a href="/recipes/james-hoffmann-moka-pot/">la technique de James Hoffmann
+      pour cafetière italienne</a>, étape par étape.
+    </p>
+  )}
+
+  <h2>Un bref historique</h2>
+  <p>
+    Bialetti indique qu’Alfonso Bialetti a inventé la Moka en 1933 dans un petit atelier loué,
+    inspiré par la <em>lessiveuse</em>, un des premiers lave-linge français. La production s’est
+    arrêtée pendant la Seconde Guerre mondiale. Son fils Renato a ensuite repris l’affaire : c’est
+    à ce moment-là que la Moka est devenue la Moka Express, le brevet étant déposé en 1950. La
+    mascotte à moustache est arrivée en 1953. Selon l’entreprise, la forme octogonale de la
+    cafetière « permet une meilleure prise en main sur une surface mouillée ».
+  </p>
+  <p>
+    Le MoMA conserve une Moka Express dans sa collection, cataloguée comme conçue par Alfonso
+    Bialetti en 1933, et note que neuf foyers italiens sur dix possèdent une Moka Express. Tous les
+    récits ne s’accordent pas sur qui a conçu le dessin en premier ; certains attribuent une
+    cafetière antérieure à un autre inventeur. Nous nous en sommes tenus ici à ce que disent Bialetti
+    et le MoMA.
+  </p>
+
+  <h2>En savoir plus sur les cafetières italiennes</h2>
+  <ul>
+    <li><a href={ratioCalcHref}>Calculateur de ratio pour cafetière italienne : dose, mouture et température selon la taille de l’entonnoir</a></li>
+    <li><a href={sizesHref}>Tailles de cafetière italienne : ce que contient chaque taille</a></li>
+    <li><a href={gasketsHref}>Quel joint de rechange convient à votre cafetière</a></li>
+    <li><a href={comparedHref}>Cafetières italiennes Bialetti et Alessi comparées</a></li>
+  </ul>
+
+  <Faq items={faq} heading="Questions fréquentes" />
+
+  <Sources
+    checked="2026-12-07"
+    locale="fr"
+    items={[
+      { ...S.navarini, note: 'comment fonctionne la cafetière italienne, toutes les températures, la phase strombolienne et la comparaison avec l’espresso, en anglais' },
+      { ...S.bialetti, note: 'l’histoire, le brevet de 1950 et la mascotte, en anglais' },
+      { ...S.moma, note: 'la date de conception de 1933 et le chiffre sur les foyers, en anglais' },
+    ]}
+  />
+</Article>

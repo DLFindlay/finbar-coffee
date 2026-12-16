@@ -119,6 +119,7 @@ const ROWS: { key: keyof Pot; label: string }[] = [
 
 const sizesHref = translationsFor('/guides/moka-pot-sizes/').es ?? '/guides/moka-pot-sizes/';
 const gasketsHref = translationsFor('/guides/moka-pot-gaskets/').es ?? '/guides/moka-pot-gaskets/';
+const worksHref = translationsFor('/guides/how-a-moka-pot-works/').es ?? '/guides/how-a-moka-pot-works/';
 
 const faq = [
   {
@@ -234,7 +235,7 @@ const faq = [
     <li>En cuanto al tamaño, recuerda que una «taza» de moka es una porción tamaño espresso{sizesHref && (<>; nuestra <a href={sizesHref}>guía de tamaños</a> muestra cuánto da cada una</>)}.</li>
   </ul>
   <p>
-    Sea cual sea la cafetera que elijas, funciona igual: consulta <a href="/guides/how-a-moka-pot-works/">cómo funciona una cafetera moka</a>.
+    Sea cual sea la cafetera que elijas, funciona igual: consulta <a href={worksHref}>cómo funciona una cafetera moka</a>.
   </p>
 
   <p class="note small">
