@@ -5358,3 +5358,70 @@ gated behind Phase 2.
 `netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
 usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
 fix, and still outside what can be done for free from here.
+
+## 2026-12-16 (continued) — Batch 24: stepped-vs-stepless-grinders translated; its 3 stale cross-links backfilled (commit b9701b5)
+
+**Batch 24 (shipped):** Translated `/guides/stepped-vs-stepless-grinders/` to es/de/fr. Re-ran the
+`(en inglés|auf Englisch|en anglais)` fallback-label sweep after batch 23, which returned
+`water-hardness-by-state` (3), `espresso-vs-pour-over-grind` (3), `stepped-vs-stepless-grinders`
+(1) and `coffee-tasting-terms` (1) — confirming `conical-vs-flat-burrs` and `what-is-a-burr-grinder`
+had dropped off the list entirely (fully resolved by batches 22/23). The aggregate sweep's "1" for
+`stepped-vs-stepless-grinders` undercounted: a direct `grep -rln` found 3 files actually referencing
+it (the 3 `what-is-a-burr-grinder` translations from batch 22), one more than
+`espresso-vs-pour-over-grind`'s and `water-hardness-by-state`'s already-higher counts of 3 — the
+regex's `[^<]*\((en inglés|...)\)` pattern apparently missed matches where the link text wraps
+across a line break in the source (the batch-22 pages' JSX formats this link's text across two
+lines). Chose `stepped-vs-stepless-grinders` on that corrected count, and because it completes the
+burr-grinder beginner cluster alongside the now-translated `what-is-a-burr-grinder` and
+`conical-vs-flat-burrs`.
+
+139-line English original (author `laura`, eyebrow "Buying advice"), builds one data table of
+named cheapest-stepped/cheapest-stepless examples straight from the live grinders dataset (hand-
+rolled, no `GrinderTable` usage, so no locale-support blocker) plus extensive named-grinder prose
+(1Zpresso J-Ultra, Comandante C40 Mk4, Fellow Opus, Baratza Encore ESP, Niche Zero, DF64 Gen 2,
+Timemore Sculptor 078, Eureka Mignon Specialità, Baratza Sette 270/270Wi, Mazzer Philos, Mahlkönig
+EK43S) — all left untranslated as product names always are in this rollout. `g.step_note` is read
+raw from the dataset (English spec text), matching the precedent already established in
+`es/test-de-molinillo.astro`, `de/muehlen-quiz.astro` and `fr/quiz-moulin.astro`. Registered the
+three new slugs (`/es/molinillos-de-ajuste-escalonado-frente-a-continuo/`,
+`/de/gestufte-vs-stufenlose-muehlen/`, `/fr/moulins-a-reglage-etage-contre-continu/`) in `i18n.ts`'s
+`TRANSLATIONS` map, matching the title phrasing ("molinillos de ajuste escalonado frente a
+continuo" / "gestufte vs. stufenlose Mühlen" / "moulins à réglage étagé contre continu") already in
+use on the batch-22 pages' existing fallback-labeled links, rather than inventing new phrasing.
+
+**One remaining outbound link stays on a fallback label.** This guide also links `/grinders/` (the
+large Phase-2-gated target, still untranslated), so all three new translations keep the "(en
+inglés)"/"(auf Englisch)"/"(en anglais)" fallback label there, and on
+`single-dose-vs-hopper-grinders` (also still untranslated).
+
+**Cross-link backfill — all 3 identified stale links retired.** The 3 `what-is-a-burr-grinder`
+translations from batch 22 (`es/que-es-un-molinillo-de-muelas.astro`,
+`de/was-ist-eine-mahlwerkmuehle.astro`, `fr/quest-ce-quun-moulin-a-meules.astro`) each got a
+`steppedVsSteplessHref` const, had the fallback label dropped from their link, and had their
+top-of-file doc comments updated to drop `stepped-vs-stepless-grinders` from the "still
+untranslated" list (leaving only `burr-grinder-microns-per-step-myth` there).
+
+Full check suite green (277 files through `astro check`, 0 errors, up from 274; 490 pages built, up
+from 487; 32062 internal links across 491 pages; 487 pages through check-copy; 489 pages through
+check-mobile; check-creatives clean; all 5 tests passing; em-dash grep clean on every new/changed
+file — the only `—` hits are the pre-existing `'—'` missing-step_note placeholder, matching the
+English original, and the pre-existing comment lines in `i18n.ts`). `git fetch` confirmed `HEAD`
+matched `FETCH_HEAD` before commit and `HEAD^` matched `FETCH_HEAD` before push; pushed cleanly
+(`de4b0f1..b9701b5`).
+
+**Running total:** 24 of 97 remaining hand-authored English pages translated (adds
+`stepped-vs-stepless-grinders`). Remaining "(en inglés)"-style candidates for a future batch:
+`water-hardness-by-state` (3 refs, map/data-heavy), `espresso-vs-pour-over-grind` (3 refs, pulls
+brew-method data and a `GrinderTable` instance — would need either locale support added to
+`GrinderTable.astro` first or a rework to avoid it), `burr-grinder-microns-per-step-myth` (linked
+with a fallback label from the batch-22 trio, not yet re-counted site-wide with the corrected
+cross-line-wrap-aware grep), `coffee-tasting-terms` (1 ref per the last sweep). Given the regex
+undercount found this batch, the next sweep should use a line-join-tolerant pattern (e.g. strip
+newlines from each file before grepping, or match per-`<a>`-tag spans rather than per-line) to
+avoid missing further wrapped fallback labels. `/grinders/` remains the large remaining target,
+still gated behind Phase 2.
+
+**Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checked
+`netlify-open-deployments` after this push: still fully `skipped` ("Skipped due to account credit
+usage exceeded") on all 5 most recent deploys. Netlify's billing/plan page is still the only real
+fix, and still outside what can be done for free from here.
