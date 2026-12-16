@@ -1,0 +1,175 @@
+---
+/**
+ * German translation of /guides/conical-vs-flat-burrs/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 23). Builds its own two data tables straight from the grinders dataset
+ * (median price/size stats, then named cheapest examples per burr type) rather than the shared
+ * GrinderTable component, which has no locale support yet -- so this page's hand-written table
+ * headers translate normally while brand/model/category fields stay in English, matching the
+ * established precedent (see de/mahlwerk-finder.astro, which does the same). best-coffee-grinders
+ * and /grinders/ are both still untranslated (the latter gated behind Phase 2), so they keep the
+ * "(auf Englisch)" fallback label.
+ */
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/de/kegel-vs-scheibenmahlwerke/';
+const title = 'Kegel- vs. Scheibenmahlwerke: was der Unterschied für deine Tasse bedeutet';
+const description =
+  'Wie sich Kegel- und Scheibenmahlwerke in Partikelverteilung, Geschmack und Preis unterscheiden, und welches für Espresso oder Filterkaffee die richtige Wahl ist, mit konkreten Beispielen.';
+const conical = grinders.filter((g) => g.burr_type === 'conical');
+const flat = grinders.filter((g) => g.burr_type === 'flat');
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestConical = [...conical].sort(byPrice).slice(0, 3);
+const cheapestFlat = [...flat].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Kann ich erkennen, welches Mahlwerk meine Mühle hat, ohne sie zu öffnen?',
+    a: 'Meist aus dem Datenblatt oder der Produktbeschreibung: Hersteller geben fast immer "konisch" oder "flach" an. Wenn du es wirklich nicht findest: Eine Scheibenmahlwerk-Mühle ist für ihre Mahlgeschwindigkeit typischerweise breiter und flacher, da die Mahlwerke als zwei parallele Scheiben statt als hoher Kegel sitzen, auch wenn das für sich allein keine zuverlässige Regel für jedes Design ist.',
+  },
+  {
+    q: 'Laufen Scheibenmahlwerke heißer als Kegelmahlwerke?',
+    a: 'Bei gleicher Drehzahl hat ein größeres Scheibenmahlwerk-Set generell mehr Kontaktfläche und kann wärmer laufen, weshalb höherwertige Scheibenmahlwerk-Mühlen oft langsamere Motoren oder größere Mahlwerke verwenden, um die Wärme zu kontrollieren. In der Praxis ist bei Haushaltsmengen (eine oder zwei Dosen gleichzeitig) der Wärmeaufbau selten groß genug, um geschmacklich aufzufallen; es spielt eher bei Cafés eine Rolle, die durchgehend mahlen.',
+  },
+  {
+    q: 'Ist eine teurere Scheibenmahlwerk-Mühle immer besser als eine günstige konische?',
+    a: 'Nein. Die Mahlwerksgeometrie ist eine Variable unter mehreren: Ausrichtung, Mahlwerksgröße, Motordrehzahl und das Schachtdesign spielen ebenfalls eine Rolle, und eine gut ausgerichtete günstige Kegelmühle kann eine schlecht ausgerichtete Scheibenmahlwerk-Einheit zu einem höheren Preis übertreffen. Der Preis spiegelt vor allem Verarbeitungsqualität und Konsistenz innerhalb eines Mahlwerkstyps wider, nicht eine klare Rangfolge zwischen den Typen.',
+  },
+  {
+    q: 'Kann ich die Mahlwerke einer konischen Mühle gegen flache austauschen?',
+    a: 'Bei einer Serienmühle praktisch nie. Die Mahlwerksgeometrie ist fest ins Gehäuse, die Motorhalterung und den Schacht der Mühle eingebaut, sodass eine Mühle mit Kegelmahlwerk nicht auf Scheibenmahlwerke umgebaut werden kann (oder umgekehrt), ohne die ganze Einheit zu ersetzen. Einige Mühlen bieten alternative Mahlwerk-Sets desselben Typs an (etwa ein anderes Scheibenmahlwerk-Profil) für dasselbe Modell, was etwas anderes ist.',
+  },
+];
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const stat = (list: typeof grinders) => ({
+  n: list.length,
+  price: median(list.map((g) => g.price_usd)),
+  size: median(list.map((g) => g.burr_size_mm)),
+  espresso: list.filter((g) => g.espresso_um).length,
+});
+const c = stat(conical);
+const f = stat(flat);
+---
+<Article
+  title={title}
+  seoTitle="Kegel- vs. Scheibenmahlwerke: Was ist der Unterschied?"
+  description={description}
+  published="2026-12-07"
+  eyebrow="Ausrüstung erklärt"
+  author="kevin"
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Kegel- vs. Scheibenmahlwerke', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Abstrakte Illustration, die ein kegelförmiges und ein scheibenförmiges Mahlwerk vergleicht" />
+
+  <p>
+    Jede Mahlwerkmühle zerkleinert Bohnen zwischen zwei gezahnten Flächen. Bei einer Kegelmühle dreht sich ein
+    kegelförmiges Mahlwerk innerhalb eines ringförmigen. Bei einer Scheibenmühle stehen sich zwei parallele
+    Scheiben gegenüber, und der Kaffee wandert zwischen ihnen nach außen. Beide funktionieren. Sie erzeugen
+    tendenziell leicht unterschiedliche Partikelgrößenverteilungen, und daher kommt der Geschmacksunterschied.
+  </p>
+
+  <h2>Die Kurzfassung</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Konisch</th><th scope="col">Flach</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Typischer Geschmacksruf</th><td>Mehr Körper, weichere Kanten</td><td>Mehr Klarheit, deutlichere Aromen</td></tr>
+        <tr><th scope="row">Partikelverteilung</th><td>Breiter, mit mehr Feinanteil</td><td>Meist enger</td></tr>
+        <tr><th scope="row">Häufig bei</th><td>Handmühlen, günstigen und mittleren elektrischen Mühlen</td><td>Mittleren bis hochwertigen elektrischen Mühlen</td></tr>
+        <tr><th scope="row">Geschwindigkeit bei niedriger Drehzahl</th><td>Gut, deshalb verwenden Handmühlen sie</td><td>Braucht mehr Motorleistung</td></tr>
+        {c.n > 0 && f.n > 0 && (
+          <tr><th scope="row">In unserem Datensatz</th><td>{c.n} {c.n === 1 ? "Mühle" : "Mühlen"}, Median {c.size} mm, Median ${c.price?.toLocaleString('en-US')}</td><td>{f.n} {f.n === 1 ? "Mühle" : "Mühlen"}, Median {f.size} mm, Median ${f.price?.toLocaleString('en-US')}</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Die Zeilen zum "Ruf" spiegeln einen seit Langem bestehenden Konsens unter Baristas und Heimbrauern wider, keinen
+    eigenen kontrollierten Geschmackstest. Einzelne Mühlen variieren stärker, als allein die Mahlwerksform nahelegt.
+  </p>
+
+  <h2>Warum die Partikelverteilung den Geschmack verändert</h2>
+  <p>
+    Keine Mühle erzeugt Partikel einer einzigen Größe. Man bekommt immer eine Verteilung, darunter sehr feinen
+    Staub (Feinanteil) und einige größere Stücke (Brocken). <a href="https://www.mahlkoenig.com/blogs/news/flat-vs-conical-burr">Mahlkönig</a>
+    beschreibt Scheibenmahlwerke als Erzeuger einer engeren, unimodalen Verteilung und Kegelmahlwerke als bimodal,
+    mit zwei deutlichen Größengipfeln statt einem. Feinanteil extrahiert schnell und fügt Körper und Bitterkeit
+    hinzu; Brocken extrahieren langsam und können Säure hinzufügen. Eine Mühle mit breiterer Verteilung erzeugt
+    eine Tasse mit mehr Textur und einem runderen, vermischten Geschmack. Eine engere Verteilung schmeckt meist
+    klarer, wodurch fruchtige oder blumige Noten hervortreten können.
+  </p>
+  <p>
+    Deshalb haben Scheibenmahlwerke unter Trinkern von hellen Röstungen im Pour-Over eine Fangemeinde, und deshalb
+    sind viele Espresso-Trinker, die einen kräftigen, schokoladigen Shot mögen, mit Kegelmahlwerken zufrieden.
+    Keines von beiden ist falsch. Es sind unterschiedliche Ziele.
+  </p>
+
+  <h2>Andere praktische Unterschiede</h2>
+  <p>
+    <strong>Rückstand.</strong> Wie viel Kaffee nach dem Mahlen innen zurückbleibt, hat mehr mit dem Schacht und
+    dem Design der Mühle zu tun als mit der Mahlwerksform, auch wenn Kegelmühlen mit einem geraden Weg nach unten
+    oft sehr wenig zurückhalten.
+  </p>
+  <p>
+    <strong>Hitze und Geschwindigkeit.</strong> Größere Mahlwerke beider Typen mahlen schneller. Kegelmahlwerke
+    greifen gut bei niedriger Geschwindigkeit, deshalb verwenden fast alle Handmühlen sie.
+  </p>
+  <p>
+    <strong>Ausrichtung.</strong> Scheibenmahlwerke reagieren empfindlicher darauf, perfekt parallel zu sein. Eine
+    schlechte Ausrichtung verbreitert die Verteilung und zunichtet einen Großteil ihres Vorteils.
+  </p>
+  <p>
+    <strong>Preis.</strong> Große Scheibenmahlwerk-Sets kosten mehr in der Herstellung und brauchen stärkere
+    Motoren, weshalb sie sich am oberen Ende des Marktes konzentrieren.
+  </p>
+
+  <h2>Welches solltest du wählen?</h2>
+  <ul>
+    <li>Hauptsächlich Espresso mit Milch, oder du magst kräftigen Körper: Konisch ist eine sichere, oft günstigere Wahl.</li>
+    <li>Hauptsächlich Pour-Over mit heller Röstung und du suchst Klarheit: Eine gut ausgerichtete Scheibenmahlwerk-Mühle ist den Aufpreis wert.</li>
+    <li>Eine Mischung aus beidem bei knappem Budget: Ein gutes Kegelmahlwerk macht beides gut, und eine Handmühle ist der günstigste Weg zu einer solchen.</li>
+  </ul>
+
+  {(cheapestConical.length > 0 || cheapestFlat.length > 0) && (
+    <>
+      <h2>Konkrete Beispiele in jeder Preisklasse</h2>
+      <p>
+        Direkt aus unserem <a href="/grinders/">Mühlen-Datensatz (auf Englisch)</a> gezogen, günstigste zuerst
+        innerhalb jedes Mahlwerkstyps, damit die Preise aktuell bleiben, während sich der Datensatz aktualisiert.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Mahlwerkstyp</th><th scope="col">Mühle</th><th scope="col">Kategorie</th><th scope="col">Preis geprüft</th></tr></thead>
+          <tbody>
+            {cheapestConical.map((g) => (
+              <tr><th scope="row">Konisch</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+            {cheapestFlat.map((g) => (
+              <tr><th scope="row">Flach</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtere den <a href="/grinders/">Mühlenvergleich (auf Englisch)</a> nach Mahlwerkstyp, um alle Optionen zu
+    sehen, die wir erfassen, oder lies <a href="/guides/best-coffee-grinders/">die besten Kaffeemühlen nach
+    Brühmethode (auf Englisch)</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

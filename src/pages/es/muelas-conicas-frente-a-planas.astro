@@ -1,0 +1,176 @@
+---
+/**
+ * Spanish translation of /guides/conical-vs-flat-burrs/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 23). Builds its own two data tables straight from the grinders dataset
+ * (median price/size stats, then named cheapest examples per burr type) rather than the shared
+ * GrinderTable component, which has no locale support yet -- so this page's hand-written table
+ * headers translate normally while brand/model/category fields stay in English, matching the
+ * established precedent (see es/buscador-de-muelas.astro, which does the same). best-coffee-grinders
+ * and /grinders/ are both still untranslated (the latter gated behind Phase 2), so they keep the
+ * "(en inglés)" fallback label.
+ */
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/es/muelas-conicas-frente-a-planas/';
+const title = 'Muelas cónicas frente a planas: qué cambia realmente en tu taza';
+const description =
+  'En qué se diferencian los molinillos de muelas cónicas y planas en la dispersión de partículas, el sabor y el precio, y cuál elegir para espresso o café de filtro, con ejemplos concretos.';
+const conical = grinders.filter((g) => g.burr_type === 'conical');
+const flat = grinders.filter((g) => g.burr_type === 'flat');
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestConical = [...conical].sort(byPrice).slice(0, 3);
+const cheapestFlat = [...flat].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: '¿Puedo saber qué tipo de muela tiene mi molinillo sin abrirlo?',
+    a: 'Normalmente consultando la ficha técnica o el anuncio del producto: los fabricantes casi siempre indican muela "cónica" o "plana". Si de verdad no lo encuentras, un molinillo de muelas planas suele ser más ancho y bajo para su velocidad de molienda, ya que las muelas se sitúan como dos discos paralelos en lugar de un cono alto, aunque esto no es una regla fiable por sí sola en todos los diseños.',
+  },
+  {
+    q: '¿Las muelas planas calientan más que las cónicas?',
+    a: 'A las mismas RPM, un juego de muelas planas más grande suele tener más superficie de contacto y puede calentarse más, lo que es una de las razones por las que los molinillos de muelas planas de gama alta suelen usar motores más lentos o muelas más grandes para gestionar el calor. En la práctica, para volúmenes domésticos (una o dos dosis a la vez), la acumulación de calor rara vez es lo bastante grande para notarse en el sabor; importa más en cafeterías que muelen de forma continua.',
+  },
+  {
+    q: '¿Un molinillo de muelas planas más caro es siempre mejor que uno cónico barato?',
+    a: 'No. La geometría de la muela es una variable entre varias: la alineación, el tamaño de la muela, la velocidad del motor y el diseño de la tolva también importan, y un molinillo cónico económico bien alineado puede superar a una unidad de muelas planas mal alineada a un precio más alto. El precio refleja sobre todo la calidad de fabricación y la consistencia dentro de un tipo de muela, no una clasificación directa entre tipos.',
+  },
+  {
+    q: '¿Puedo cambiar las muelas de un molinillo cónico por unas planas?',
+    a: 'Prácticamente nunca en un molinillo de serie. La geometría de la muela está integrada en la carcasa, el soporte del motor y la tolva del molinillo, así que un molinillo de muela cónica no se puede convertir a muelas planas (ni al revés) sin sustituir toda la unidad. Algunos molinillos sí venden juegos de muelas alternativos del mismo tipo (por ejemplo, un perfil de muela plana distinto) para el mismo modelo, que es algo diferente.',
+  },
+];
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const stat = (list: typeof grinders) => ({
+  n: list.length,
+  price: median(list.map((g) => g.price_usd)),
+  size: median(list.map((g) => g.burr_size_mm)),
+  espresso: list.filter((g) => g.espresso_um).length,
+});
+const c = stat(conical);
+const f = stat(flat);
+---
+<Article
+  title={title}
+  seoTitle="Muelas cónicas frente a planas: ¿cuál es la diferencia?"
+  description={description}
+  published="2026-12-07"
+  eyebrow="Equipo explicado"
+  author="kevin"
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Muelas cónicas frente a planas', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Ilustración abstracta que compara una muela en forma de cono y una en forma de disco" />
+
+  <p>
+    Todo molinillo de muelas tritura los granos entre dos superficies dentadas. En un molinillo cónico, una muela
+    con forma de cono gira dentro de una muela con forma de anillo. En uno plano, dos discos paralelos se enfrentan
+    y el café viaja hacia fuera entre ellos. Ambos funcionan. Tienden a producir dispersiones de tamaño de
+    partícula ligeramente distintas, y de ahí viene la diferencia de sabor.
+  </p>
+
+  <h2>La versión corta</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Cónica</th><th scope="col">Plana</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Reputación de sabor típica</th><td>Más cuerpo, bordes más suaves</td><td>Más claridad, sabores más definidos</td></tr>
+        <tr><th scope="row">Dispersión de partícula</th><td>Más amplia, con más finos</td><td>Normalmente más estrecha</td></tr>
+        <tr><th scope="row">Habitual en</th><td>Molinillos manuales, eléctricos económicos y de gama media</td><td>Eléctricos de gama media a alta</td></tr>
+        <tr><th scope="row">Velocidad a bajas RPM</th><td>Buena, por eso los molinillos manuales las usan</td><td>Necesita más potencia de motor</td></tr>
+        {c.n > 0 && f.n > 0 && (
+          <tr><th scope="row">En nuestro conjunto de datos</th><td>{c.n} {c.n === 1 ? "molinillo" : "molinillos"}, mediana {c.size} mm, mediana ${c.price?.toLocaleString('en-US')}</td><td>{f.n} {f.n === 1 ? "molinillo" : "molinillos"}, mediana {f.size} mm, mediana ${f.price?.toLocaleString('en-US')}</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Las filas de "reputación" reflejan el consenso de larga data entre baristas y aficionados, no una cata
+    controlada propia. Cada molinillo concreto varía más de lo que sugiere la forma de la muela por sí sola.
+  </p>
+
+  <h2>Por qué la dispersión de partícula cambia el sabor</h2>
+  <p>
+    Ningún molinillo produce partículas de un solo tamaño. Siempre se obtiene una dispersión, que incluye algo de
+    polvo muy fino (finos) y algunas piezas más grandes (bloques). <a href="https://www.mahlkoenig.com/blogs/news/flat-vs-conical-burr">Mahlkönig</a>
+    describe las muelas planas como productoras de una dispersión más ajustada y unimodal, y las cónicas de una
+    bimodal, con dos picos de tamaño distintos en lugar de uno. Los finos extraen rápido y añaden cuerpo y amargor;
+    los bloques extraen despacio y pueden añadir acidez. Un molinillo con una dispersión más amplia produce una taza
+    con más textura y un sabor más redondo y mezclado. Una dispersión más estrecha suele saber más limpia, lo que
+    deja destacar las notas afrutadas o florales.
+  </p>
+  <p>
+    Por eso las muelas planas tienen seguidores entre quienes toman café de tueste claro en pour-over, y por eso
+    muchos aficionados al espresso a los que les gusta un shot espeso y achocolatado están contentos con las muelas
+    cónicas. Ninguna opción es incorrecta. Son objetivos distintos.
+  </p>
+
+  <h2>Otras diferencias prácticas</h2>
+  <p>
+    <strong>Retención.</strong> Cuánto café queda dentro tras moler tiene más que ver con la tolva y el diseño del
+    molinillo que con la forma de la muela, aunque los molinillos cónicos con un recorrido recto hacia abajo suelen
+    retener muy poco.
+  </p>
+  <p>
+    <strong>Calor y velocidad.</strong> Las muelas más grandes de cualquier tipo muelen más rápido. Las muelas
+    cónicas muerden bien a baja velocidad, por eso casi todos los molinillos manuales las usan.
+  </p>
+  <p>
+    <strong>Alineación.</strong> Las muelas planas son más sensibles a estar perfectamente paralelas. Una mala
+    alineación amplía la dispersión y anula buena parte de su ventaja.
+  </p>
+  <p>
+    <strong>Precio.</strong> Los juegos de muelas planas grandes cuestan más de fabricar y necesitan motores más
+    potentes, así que se concentran en la gama alta del mercado.
+  </p>
+
+  <h2>¿Cuál deberías elegir?</h2>
+  <ul>
+    <li>Sobre todo espresso con leche, o te gusta un cuerpo intenso: la cónica es una opción segura y a menudo más barata.</li>
+    <li>Sobre todo pour-over de tueste claro y buscas claridad: un molinillo de muelas planas bien alineado merece la prima de precio.</li>
+    <li>Una mezcla de ambos con un presupuesto ajustado: una buena muela cónica hace bien las dos cosas, y un molinillo manual es la vía más barata a una.</li>
+  </ul>
+
+  {(cheapestConical.length > 0 || cheapestFlat.length > 0) && (
+    <>
+      <h2>Ejemplos concretos en cada rango de precio</h2>
+      <p>
+        Tomados directamente de nuestro <a href="/grinders/">conjunto de datos de molinillos (en inglés)</a>, el más
+        barato primero dentro de cada tipo de muela, para que los precios se mantengan actualizados conforme se
+        actualiza el conjunto de datos.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Tipo de muela</th><th scope="col">Molinillo</th><th scope="col">Categoría</th><th scope="col">Precio comprobado</th></tr></thead>
+          <tbody>
+            {cheapestConical.map((g) => (
+              <tr><th scope="row">Cónica</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+            {cheapestFlat.map((g) => (
+              <tr><th scope="row">Plana</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtra la <a href="/grinders/">comparación de molinillos (en inglés)</a> por tipo de muela para ver todas las
+    opciones que seguimos, o lee <a href="/guides/best-coffee-grinders/">los mejores molinillos de café por método
+    de preparación (en inglés)</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

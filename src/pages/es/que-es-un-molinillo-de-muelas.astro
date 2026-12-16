@@ -3,11 +3,11 @@
  * Spanish translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram.
  * Author and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. Two outbound links (burr-grinder-microns-per-step-myth,
- * conical-vs-flat-burrs) are still untranslated, so they keep the existing "(en inglés)" fallback
- * label precedent from es/buscador-de-muelas.astro; the third (stepped-vs-stepless-grinders) is
- * also untranslated and gets the same treatment. grind-size-chart is already translated, so it
- * routes through translationsFor with no fallback label.
+ * publication names always do in this rollout. burr-grinder-microns-per-step-myth and
+ * stepped-vs-stepless-grinders are still untranslated, so they keep the existing "(en inglés)"
+ * fallback label precedent from es/buscador-de-muelas.astro. conical-vs-flat-burrs and
+ * grind-size-chart are both already translated (the former backfilled in batch 23), so they route
+ * through translationsFor with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -23,6 +23,7 @@ const description =
   'Un molinillo de muelas tritura el café entre dos superficies abrasivas separadas por una distancia fija, en lugar de trocearlo con una cuchilla giratoria. Esa distancia fija es lo que hace que el tamaño de molienda sea repetible.';
 const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').es ?? '/grind-size-chart/';
+const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').es ?? '/guides/conical-vs-flat-burrs/';
 
 const S = {
   scg: {
@@ -106,8 +107,8 @@ const faq = [
     molinillos distintos produzcan exactamente el mismo tamaño de partícula en el "ajuste 12", y las cifras de
     micras por paso que indican los fabricantes suelen ser optimistas. Consulta{' '}
     <a href="/guides/burr-grinder-microns-per-step-myth/">por qué las cifras de "micras por paso" suelen estar
-    equivocadas (en inglés)</a> para saber por qué, y <a href="/guides/conical-vs-flat-burrs/">muelas cónicas
-    frente a planas (en inglés)</a> y <a href="/guides/stepped-vs-stepless-grinders/">molinillos de ajuste
+    equivocadas (en inglés)</a> para saber por qué, y <a href={conicalVsFlatBurrsHref}>muelas cónicas
+    frente a planas</a> y <a href="/guides/stepped-vs-stepless-grinders/">molinillos de ajuste
     escalonado frente a continuo (en inglés)</a> para ver cómo la forma de la muela y el tipo de ajuste cambian lo
     que realmente obtienes.
   </p>

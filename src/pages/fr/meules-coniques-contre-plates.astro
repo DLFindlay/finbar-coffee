@@ -1,0 +1,176 @@
+---
+/**
+ * French translation of /guides/conical-vs-flat-burrs/ (docs/STRATEGY.md -> "Full-site
+ * translation", batch 23). Builds its own two data tables straight from the grinders dataset
+ * (median price/size stats, then named cheapest examples per burr type) rather than the shared
+ * GrinderTable component, which has no locale support yet -- so this page's hand-written table
+ * headers translate normally while brand/model/category fields stay in English, matching the
+ * established precedent (see fr/chercheur-de-meules.astro, which does the same). best-coffee-grinders
+ * and /grinders/ are both still untranslated (the latter gated behind Phase 2), so they keep the
+ * "(en anglais)" fallback label.
+ */
+import { grinderHref } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import heroImage from '../../assets/stock/articles/conical-vs-flat-burrs-hero.jpg';
+import { grinders } from '../../lib/grinders';
+import { faqSchema } from '../../lib/schema';
+
+const path = '/fr/meules-coniques-contre-plates/';
+const title = 'Meules coniques contre plates : ce que la différence change vraiment dans votre tasse';
+const description =
+  "En quoi les moulins à meules coniques et plates diffèrent en dispersion des particules, en goût et en prix, et lequel choisir pour l'espresso ou le café filtre, avec des exemples nommés.";
+const conical = grinders.filter((g) => g.burr_type === 'conical');
+const flat = grinders.filter((g) => g.burr_type === 'flat');
+const byPrice = (a: { price_usd: number }, b: { price_usd: number }) => a.price_usd - b.price_usd;
+const cheapestConical = [...conical].sort(byPrice).slice(0, 3);
+const cheapestFlat = [...flat].sort(byPrice).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Puis-je savoir quel type de meule a mon moulin sans l\'ouvrir ?',
+    a: "Généralement via la fiche technique ou l'annonce du produit : les fabricants indiquent presque toujours une meule \"conique\" ou \"plate\". Si vous ne trouvez vraiment pas l'information, un moulin à meules plates est en général plus large et plus bas pour sa vitesse de mouture, puisque les meules se présentent comme deux disques parallèles plutôt qu'un cône haut, bien que ce ne soit pas une règle fiable à elle seule pour tous les modèles.",
+  },
+  {
+    q: 'Les meules plates chauffent-elles plus que les meules coniques ?',
+    a: "À un régime donné, un jeu de meules plates plus grand a généralement plus de surface de contact et peut chauffer davantage, ce qui est une des raisons pour lesquelles les moulins à meules plates haut de gamme utilisent souvent des moteurs plus lents ou des meules plus grandes pour gérer la chaleur. En pratique, pour des volumes domestiques (une ou deux doses à la fois), l'accumulation de chaleur est rarement assez importante pour se goûter ; cela compte davantage pour les cafés qui moulent en continu.",
+  },
+  {
+    q: "Un moulin à meules plates plus cher est-il toujours meilleur qu'un modèle conique bon marché ?",
+    a: "Non. La géométrie des meules n'est qu'une variable parmi d'autres : l'alignement, la taille des meules, la vitesse du moteur et la conception de la trémie comptent aussi, et un moulin conique d'entrée de gamme bien aligné peut surpasser une unité à meules plates mal alignée vendue plus cher. Le prix reflète surtout la qualité de fabrication et la régularité au sein d'un même type de meule, pas un classement direct entre les types.",
+  },
+  {
+    q: 'Puis-je remplacer les meules coniques d\'un moulin par des meules plates ?',
+    a: "Pratiquement jamais sur un moulin de série. La géométrie des meules est intégrée au boîtier, au support moteur et à la trémie du moulin, donc un moulin à meule conique ne peut pas être converti en meules plates (ni l'inverse) sans remplacer toute l'unité. Certains moulins vendent des jeux de meules alternatifs du même type (par exemple un profil de meule plate différent) pour le même modèle, ce qui est différent.",
+  },
+];
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+const stat = (list: typeof grinders) => ({
+  n: list.length,
+  price: median(list.map((g) => g.price_usd)),
+  size: median(list.map((g) => g.burr_size_mm)),
+  espresso: list.filter((g) => g.espresso_um).length,
+});
+const c = stat(conical);
+const f = stat(flat);
+---
+<Article
+  title={title}
+  seoTitle="Meules coniques contre plates : quelle est la différence ?"
+  description={description}
+  published="2026-12-07"
+  eyebrow="Matériel expliqué"
+  author="kevin"
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Meules coniques contre plates', path }]}
+  schema={[faqSchema(faq)]}
+>
+  <ArticleHero src={heroImage} alt="Illustration abstraite comparant une meule en forme de cône et une en forme de disque" />
+
+  <p>
+    Tout moulin à meules écrase les grains entre deux surfaces dentelées. Dans un moulin conique, une meule en
+    forme de cône tourne à l'intérieur d'une meule en forme d'anneau. Dans un moulin plat, deux disques parallèles
+    se font face et le café voyage vers l'extérieur entre eux. Les deux fonctionnent. Ils tendent à produire des
+    dispersions de taille de particules légèrement différentes, et c'est de là que vient la différence de goût.
+  </p>
+
+  <h2>La version courte</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur petit écran)">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Conique</th><th scope="col">Plate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Réputation de goût typique</th><td>Plus de corps, des contours plus doux</td><td>Plus de clarté, des saveurs plus définies</td></tr>
+        <tr><th scope="row">Dispersion des particules</th><td>Plus large, avec plus de fines</td><td>Généralement plus étroite</td></tr>
+        <tr><th scope="row">Courant chez</th><td>Moulins manuels, électriques d'entrée et de milieu de gamme</td><td>Électriques de milieu à haut de gamme</td></tr>
+        <tr><th scope="row">Vitesse à bas régime</th><td>Bonne, c'est pourquoi les moulins manuels les utilisent</td><td>Demande plus de puissance moteur</td></tr>
+        {c.n > 0 && f.n > 0 && (
+          <tr><th scope="row">Dans notre base de données</th><td>{c.n} {c.n === 1 ? "moulin" : "moulins"}, médiane {c.size} mm, médiane ${c.price?.toLocaleString('en-US')}</td><td>{f.n} {f.n === 1 ? "moulin" : "moulins"}, médiane {f.size} mm, médiane ${f.price?.toLocaleString('en-US')}</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Les lignes de "réputation" reflètent un consensus de longue date chez les baristas et amateurs, pas une
+    dégustation contrôlée de notre part. Chaque moulin varie plus que ce que la seule forme des meules suggère.
+  </p>
+
+  <h2>Pourquoi la dispersion des particules change le goût</h2>
+  <p>
+    Aucun moulin ne produit des particules d'une seule taille. On obtient toujours une dispersion, incluant de la
+    poussière très fine (fines) et des morceaux plus gros (blocs). <a href="https://www.mahlkoenig.com/blogs/news/flat-vs-conical-burr">Mahlkönig</a>
+    décrit les meules plates comme produisant une dispersion plus resserrée et unimodale, et les meules coniques
+    une dispersion bimodale, avec deux pics de taille distincts plutôt qu'un seul. Les fines extraient vite et
+    ajoutent du corps et de l'amertume ; les blocs extraient lentement et peuvent ajouter de l'acidité. Un moulin
+    à dispersion plus large produit une tasse avec plus de texture et un goût plus rond et mélangé. Une dispersion
+    plus étroite a tendance à avoir un goût plus net, ce qui laisse ressortir les notes fruitées ou florales.
+  </p>
+  <p>
+    C'est pourquoi les meules plates ont des adeptes parmi les buveurs de torréfaction claire en pour-over, et
+    pourquoi beaucoup d'amateurs d'espresso qui aiment un shot épais et chocolaté sont satisfaits des meules
+    coniques. Aucune des deux n'a tort. Ce sont des objectifs différents.
+  </p>
+
+  <h2>Autres différences pratiques</h2>
+  <p>
+    <strong>Rétention.</strong> La quantité de café qui reste à l'intérieur après la mouture dépend davantage de
+    la trémie et de la conception du moulin que de la forme des meules, même si les moulins coniques au trajet
+    bien droit vers le bas retiennent souvent très peu.
+  </p>
+  <p>
+    <strong>Chaleur et vitesse.</strong> Des meules plus grandes, quel que soit le type, moulent plus vite. Les
+    meules coniques mordent bien à basse vitesse, c'est pourquoi presque tous les moulins manuels les utilisent.
+  </p>
+  <p>
+    <strong>Alignement.</strong> Les meules plates sont plus sensibles à un parallélisme parfait. Un mauvais
+    alignement élargit la dispersion et annule une bonne partie de leur avantage.
+  </p>
+  <p>
+    <strong>Prix.</strong> Les grands jeux de meules plates coûtent plus cher à fabriquer et nécessitent des
+    moteurs plus puissants, donc ils se concentrent dans le haut de gamme du marché.
+  </p>
+
+  <h2>Lequel choisir ?</h2>
+  <ul>
+    <li>Surtout de l'espresso avec du lait, ou vous aimez un corps prononcé : la conique est un choix sûr, souvent moins cher.</li>
+    <li>Surtout du pour-over en torréfaction claire et vous recherchez la clarté : un moulin à meules plates bien aligné vaut la prime de prix.</li>
+    <li>Un mélange des deux avec un budget serré : une bonne meule conique fait bien les deux, et un moulin manuel est la voie la moins chère vers l'une d'elles.</li>
+  </ul>
+
+  {(cheapestConical.length > 0 || cheapestFlat.length > 0) && (
+    <>
+      <h2>Exemples nommés à chaque gamme de prix</h2>
+      <p>
+        Tirés directement de notre <a href="/grinders/">base de données de moulins (en anglais)</a>, le moins cher
+        en premier au sein de chaque type de meule, pour que les prix restent à jour à mesure que la base de
+        données est mise à jour.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Type de meule</th><th scope="col">Moulin</th><th scope="col">Catégorie</th><th scope="col">Prix vérifié</th></tr></thead>
+          <tbody>
+            {cheapestConical.map((g) => (
+              <tr><th scope="row">Conique</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+            {cheapestFlat.map((g) => (
+              <tr><th scope="row">Plate</th><td><a href={grinderHref(g.id)}>{g.brand} {g.model}</a></td><td>{g.category.replace('-', ' ')}</td><td>${g.price_usd.toLocaleString('en-US')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <p>
+    Filtrez la <a href="/grinders/">comparaison de moulins (en anglais)</a> par type de meule pour voir toutes les
+    options que nous suivons, ou lisez <a href="/guides/best-coffee-grinders/">les meilleurs moulins à café par
+    méthode d'infusion (en anglais)</a>.
+  </p>
+
+  <Faq items={faq} />
+</Article>

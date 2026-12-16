@@ -160,6 +160,11 @@ export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
     de: '/de/was-ist-eine-mahlwerkmuehle/',
     fr: '/fr/quest-ce-quun-moulin-a-meules/',
   },
+  '/guides/conical-vs-flat-burrs/': {
+    es: '/es/muelas-conicas-frente-a-planas/',
+    de: '/de/kegel-vs-scheibenmahlwerke/',
+    fr: '/fr/meules-coniques-contre-plates/',
+  },
 };
 
 /** The locale siblings of an English canonical path (empty object if none translated yet). */

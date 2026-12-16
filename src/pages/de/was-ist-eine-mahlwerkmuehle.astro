@@ -3,11 +3,11 @@
  * German translation of /guides/what-is-a-burr-grinder/ (docs/STRATEGY.md -> "Full-site
  * translation", batch 22). Standalone beginner explainer, no shared data file or diagram. Author
  * and citation names (Seattle Coffee Gear, America's Test Kitchen) stay untranslated, as
- * publication names always do in this rollout. Two outbound links (burr-grinder-microns-per-step-myth,
- * conical-vs-flat-burrs) are still untranslated, so they keep the existing "(auf Englisch)"
- * fallback label precedent from de/mahlwerk-finder.astro; the third (stepped-vs-stepless-grinders)
- * is also untranslated and gets the same treatment. grind-size-chart is already translated, so it
- * routes through translationsFor with no fallback label.
+ * publication names always do in this rollout. burr-grinder-microns-per-step-myth and
+ * stepped-vs-stepless-grinders are still untranslated, so they keep the existing "(auf Englisch)"
+ * fallback label precedent from de/mahlwerk-finder.astro. conical-vs-flat-burrs and
+ * grind-size-chart are both already translated (the former backfilled in batch 23), so they route
+ * through translationsFor with no fallback label.
  */
 import Article from '../../layouts/Article.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
@@ -23,6 +23,7 @@ const description =
   'Eine Mahlwerkmühle zerkleinert Kaffee zwischen zwei abrasiven Flächen mit festem Abstand, statt ihn mit einer rotierenden Klinge zu zerhacken. Dieser feste Abstand ist es, was den Mahlgrad wiederholbar macht.';
 const CHECKED = '2026-12-09';
 const grindSizeChartHref = translationsFor('/grind-size-chart/').de ?? '/grind-size-chart/';
+const conicalVsFlatBurrsHref = translationsFor('/guides/conical-vs-flat-burrs/').de ?? '/guides/conical-vs-flat-burrs/';
 
 const S = {
   scg: {
@@ -106,8 +107,8 @@ const faq = [
     nicht, dass zwei verschiedene Mühlen bei "Einstellung 12" exakt die gleiche Partikelgröße erzeugen, und von
     Herstellern angegebene Mikrometerwerte pro Klick oder Stufe sind oft optimistisch. Siehe{' '}
     <a href="/guides/burr-grinder-microns-per-step-myth/">warum "Mikrometer pro Stufe"-Angaben meist falsch sind
-    (auf Englisch)</a> für die Gründe, und <a href="/guides/conical-vs-flat-burrs/">Kegel- vs. Scheibenmahlwerke
-    (auf Englisch)</a> sowie <a href="/guides/stepped-vs-stepless-grinders/">gestufte vs. stufenlose Mühlen
+    (auf Englisch)</a> für die Gründe, und <a href={conicalVsFlatBurrsHref}>Kegel- vs. Scheibenmahlwerke</a>
+    sowie <a href="/guides/stepped-vs-stepless-grinders/">gestufte vs. stufenlose Mühlen
     (auf Englisch)</a> dafür, wie Mahlwerksform und Einstellungsart das tatsächliche Ergebnis verändern.
   </p>
 
