@@ -6890,3 +6890,49 @@ or previously remain genuinely future-`STAGE`'d.
 
 **Important standing caveat, unchanged:** none of this is live on finbarcoffee.com. Re-checking
 `netlify-open-deployments` next to confirm.
+
+### 2026-12-16 — Full-site translation, batch 52: americano-vs-long-black-vs-red-eye
+
+Translated `/guides/americano-vs-long-black-vs-red-eye/` into es/de/fr (NESCAFÉ/Whole Latte
+Love-sourced drink-differences guide, `live: STAGE.americanoVsLongBlackVsRedEye` = 2026-12-13,
+already live under the corrected `isLive()` scoping rule from the batch-48 entry).
+
+This page carries an inline `<svg>` diagram built directly in the `.astro` file from a plain JS
+array of hardcoded English strings (`{ name: 'Americano', first: 'Espresso', second: '...' }`
+mapped into `<g>` elements), wrapped in `DiagramFigure` — not a separate shared diagram component
+like `EspressoDiagram` or `RoastTimelineDiagram`. This confirms it needed no locale-prop addition:
+the labels were simply translated in place as part of the page's own content, the same as any
+other prose. The drink names Americano, long black and red eye were kept unchanged across all
+three locales (as with espresso, cappuccino, affogato), so the slug
+`/americano-vs-long-black-vs-red-eye/` is identical in es/de/fr. The direct NESCAFÉ/Whole Latte
+Love quotes and findings were paraphrased into target-language prose per the standing
+science/sourced-claims convention, with the outbound source links kept as the original English
+URLs and a translated "en inglés"/"auf Englisch"/"en anglais" note appended in the Sources block.
+The one cross-link, to `coffee-drinks-glossary`, stays `isLive()`-gated with no fallback rendered
+when the gate is closed (matching the English source's own behavior), since that target page is
+itself still genuinely future-`STAGE`'d.
+
+Checks: `astro check` 361 files/0 errors/0 warnings/0 hints; `build` 574 pages; `check-links`
+36107 links/575 pages; `check-copy` 571 pages; `check-mobile` 573 pages; `check-creatives` clean;
+`npm test` 5/5. Em-dash sweep clean across all three new files. Unicode-escape verification on
+the French file: 51 real curly apostrophes, 0 literal backslash-escape sequences.
+
+Commits: `bf5e3ed` (translation, includes the `i18n.ts` registration). No separate log-only commit
+needed this batch — the log entry below is being added in the same push cycle as the translation
+commit's fetch/compare, logged here immediately after.
+
+Running total: 38 of 97 guide/tool/recipe pages now have es/de/fr translations (confirmed via a
+grep count of `/guides/` entries in `TRANSLATIONS` in `src/lib/i18n.ts`).
+
+Remaining untranslated candidates to check next (per the corrected `isLive()` test): the other
+live `DiagramFigure`-embedding guides — `best-way-to-store-coffee-beans`,
+`french-press-troubleshooting`, `how-often-to-clean-a-coffee-grinder`, `how-to-zero-a-grinder-dial`,
+`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso` — each needs the same per-page check
+`americano-vs-long-black-vs-red-eye` just received (inline SVG with translatable text, vs. a
+separate shared diagram component that would need a `locale` prop first). Only
+`how-to-zero-a-grinder-dial`'s `GrinderZeroDiagram.astro` looks likely to need the
+`CuppingDiagram.astro`-style `locale` prop addition, not yet confirmed by inspection.
+
+Netlify deploy status: still "Skipped due to account credit usage exceeded" on every check this
+entire effort — unresolved, no free workaround. None of the shipped translation work, batch 52
+included, is live on finbarcoffee.com. Re-checking `netlify-open-deployments` next to confirm.
