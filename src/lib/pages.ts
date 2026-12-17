@@ -185,6 +185,15 @@ export const STAGE = {
   affogato: '2026-12-14',
   bestCoffeeForMokaPot: '2026-12-15',
   frothMilkWithoutFrother: '2026-12-16',
+
+  // Fourth keyword-gap research pass (2026-12-17, see STRATEGY.md decision log of the same date):
+  // DataForSEO had recovered (not credit-exhausted this time), so this round used real MSV/KD numbers
+  // rather than the live-SERP fallback. Queue was at 0 unwritten reservations (below the ~3 floor),
+  // triggering this restock per the standing rule. Reserved ahead of each page's own build, same
+  // pattern as the passes above; staggered a few days apart per the anti-batch-publishing principle.
+  irishCoffeeRecipe: '2027-04-27', // keyword-gap: "irish coffee recipe" ~27K/mo US, competition index 22 (LOW) — genuinely uncovered (no Irish coffee content anywhere on site); real history (Joe Sheridan/Foynes, Buena Vista Cafe SF) plus the classic recipe
+  vietnameseCoffeeRecipe: '2027-05-01', // keyword-gap: "vietnamese coffee recipe" ~8.1K/mo, competition index 8 (LOW, lowest of this batch) — phin filter + condensed milk method, uncovered
+  turkishCoffeeHowTo: '2027-05-05', // keyword-gap: "turkish coffee recipe" ~1K/mo at competition index 17 (LOW); the drink is already glossary-defined (UNESCO-sourced) and its grind sits in grind-size-chart, but there's no standalone how-to for the cezve technique itself — cross-links both ways rather than duplicating either
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
