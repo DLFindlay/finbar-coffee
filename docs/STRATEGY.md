@@ -7776,3 +7776,82 @@ all 32 per-grinder pages (including their inline SVG diagrams and step_note pros
 hreflang in both directions, translated breadcrumbs throughout, and no known remaining English-only
 reader-facing text on any of the 708+ translated pages in this family. No further outstanding items
 from this gap list remain.
+
+## Weekly content-publishing run (2026-12-17) — queue restocked (0 → 3), nothing new written this week, Netlify still stuck on account-credit skip since 2026-12-16
+
+Ran the finalized end-to-end pipeline (this doc's "Content Publishing Pipeline" section, above).
+
+**Step 0 — queue check: 0 unwritten STAGE reservations**, below the ~3 floor, triggering a restock
+before picking anything. Verified properly this time rather than trusting old "still queued, not yet
+built" notes: cross-referenced every key in `STAGE` (`src/lib/pages.ts`) against an actual `src/pages`
+file, not just against a `PAGES` metadata entry (a few older decision-log notes undercounted this
+exact way). Every one of the prior 80 reservations has a real, built page — the entire original
+keyword-gap backlog, the HCG-parity batch, the Coffee Chronicler batch, the cinderandcup batch and the
+translation work have all landed. Queue was genuinely empty, not just under-read.
+
+**Research pass:** DataForSEO (via Firecrawl's Alexandria `dataforseo` provider) answered live this
+time — not credit-exhausted — so this used real `keywords/ideas` and `keywords/search-volume` calls
+(US, English) rather than the documented live-SERP fallback. Checked candidates against the site's
+existing 300+ pages before reserving anything:
+
+- **Reserved:** `irishCoffeeRecipe` (2027-04-27) — "irish coffee recipe" ~27.1K/mo US (33K most recent
+  month), competition index 22 (LOW); zero Irish-coffee content anywhere on site. Real, sourceable
+  history (Joe Sheridan at Foynes/Shannon in the 1940s, popularized in the US via the Buena Vista
+  Cafe, San Francisco) plus the classic whiskey/coffee/sugar/cream recipe.
+- **Reserved:** `vietnameseCoffeeRecipe` (2027-05-01) — "vietnamese coffee recipe" ~8.1K/mo,
+  competition index 8 (LOW, the lowest found this round); phin-filter + sweetened-condensed-milk
+  method, uncovered.
+- **Reserved:** `turkishCoffeeHowTo` (2027-05-05) — "turkish coffee recipe" ~1K/mo, competition index
+  17 (LOW); "how to make turkish coffee" itself scored MEDIUM (40) so the narrower "recipe" variant is
+  the one targeted. Turkish coffee is already glossary-defined (UNESCO-sourced) and its grind is
+  already in `grind-size-chart.astro`, but there's no standalone cezve-technique how-to — this
+  cross-links both ways rather than re-explaining either.
+
+All three staggered a few days apart per the anti-batch-publishing principle, continuing on from the
+existing furthest-out reservation (`brewingByRoastLevel`, 2027-04-23).
+
+**Checked and explicitly excluded** (same discipline as the 2026-12-08 "coffee bean storage"
+exclusion): "arabica vs robusta" (~4.4K/mo, LOW 15) looked promising on volume/competition alone, but
+`coffee-bean-and-roast-terms.astro`'s own title is literally "arabica, robusta and what happens in the
+roaster" and it already defines both terms with SCA sourcing — a standalone comparison page would be
+near-duplicate cannibalization of a page already live, not a real gap. "Cezve" and "phin filter coffee"
+as their own pages were skipped for the same product-roundup-noise reason as the 2026-12-08 exclusion
+(both scored HIGH competition, dominated by retailer/product listings, not informational demand) —
+folded as a technique mention into the Turkish/Vietnamese pieces instead of standalone pages. A batch
+of coffee-science long-tails (coffee bloom, coffee degassing, roast-date freshness, crema meaning, how
+long to rest after roasting, single-origin-vs-blend) all came back at single- or low-double-digit
+monthly volume — not worth a dedicated page each.
+
+**Step 1 — nothing built this week.** Per the standing rule, newly-reserved pieces don't get written
+the same run they're reserved. No other item cleared the Stage 0 priority order either: no found
+article is pending in `content/inspiration-log.md` (its one entry is already published), and no
+competitor-scale gap or live Search Console signal surfaced one either. This is a restock-only week —
+reported plainly rather than forcing a weak piece out.
+
+**Netlify — production deploys still skipped on account-credit exhaustion, now into a second day.**
+Checked via the Netlify project tool before doing anything that assumed a working deploy pipeline:
+`currentDeploy` is still `6b219820c501efb62a64f8be`, the same deploy already identified as "last
+successful" in the 2026-12-16 "Indexing & traffic health check (run 2)" entry (commit `c6786ea9`,
+2026-12-15T19:42 UTC). The five most recent production deploy attempts, from 2026-12-16T11:44–12:03
+UTC, all show `state: "skipped"`, `error: "Skipped due to account credit usage exceeded"` — the same
+failure mode as the 2026-12-07/08 incident, not a new bug, but now roughly a day and a half old and
+still unresolved as of this run (2026-12-17, early afternoon UTC). This is an account-level billing
+problem, not something fixable from this session.
+
+**Direct consequence for today's own STAGE dates:** `recipes` and `brewTimer` are both staged
+`2026-12-17` (today) and `giftGuide`/`costOfCoffeeUS` are staged `2026-12-18` (tomorrow) — none of
+these will actually go live on finbarcoffee.com on schedule while deploys stay skipped, regardless of
+what their `STAGE` date says, because the site is still serving the 2026-12-15 build. No Bing/GSC
+indexing requests were attempted this run for that reason — there's nothing newly live to submit, and
+requesting indexing against a stale deployed site would be the same wasted-request mistake the
+pipeline doc already warns against for not-yet-live pages.
+
+**This run's only commit:** the three new `STAGE` reservations in `src/lib/pages.ts` (metadata only,
+no new page files) — `npx astro check` (389 files, 0/0/0), `npm run build` (1480 pages), `check-links`,
+`check-copy` and `check-mobile` all clean. Rebased onto `origin/claude/eager-ritchie-7ml0nu` cleanly
+(no concurrent commits from another session this run) before pushing.
+
+**Queue health after this run:** 3 unwritten reservations (the three just added), up from 0. Flagged
+to David: the Netlify account-credit outage is the actual blocker this week, not a content gap — it
+needs resolving on Netlify's billing side before anything staged for the past two days, or pushed by
+any session, actually reaches finbarcoffee.com.
