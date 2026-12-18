@@ -7855,3 +7855,52 @@ no new page files) — `npx astro check` (389 files, 0/0/0), `npm run build` (14
 to David: the Netlify account-credit outage is the actual blocker this week, not a content gap — it
 needs resolving on Netlify's billing side before anything staged for the past two days, or pushed by
 any session, actually reaches finbarcoffee.com.
+
+## 2026-12-18 — Scheduled social-posting run: Instagram image post for the water-hardness-by-state article
+
+Ran the recurring social-posting task. Checked priority order: both previously-tracked articles
+(`espresso-pressure-why-lower-can-taste-better`, `how-to-zero-a-grinder-dial`) already had both
+their Instagram post and Pinterest pin, so no Pinterest pin was due. Rebased onto
+`origin/claude/eager-ritchie-7ml0nu` (picked up 5 commits from other sessions since the last social
+run — content-queue restocking, `/grinders/` Phase 2 completion, translations — no conflicts).
+
+Scanned `src/lib/pages.ts` for live guides with no `social-post-log.json` entry: the social pipeline
+only considers articles from the 2026-12-11 start of the program onward (the Dec-7 launch-week
+cornerstone guides are out of scope, per the 2026-12-14 entry's precedent), so the oldest unposted
+candidate was a tie between `/guides/water-hardness-by-state/` and
+`/guides/brew-ratio-maths-without-the-guesswork/` (both published 2026-12-11) — picked
+`water-hardness-by-state` as the first of the two in file order, same tiebreak rule as 2026-12-14.
+`brew-ratio-maths-without-the-guesswork` is still due for its own post in a future run.
+
+Generated the Instagram card with `generate_article_card.py` (1080x1350, plain photo crop, no
+baked-in text) from the article's own hero (`water-hardness-by-state-hero.jpg`), uploaded it via
+Claude in Chrome on the logged-in `finbarcoffeeco` account.
+
+**Blocker hit and resolved, worth flagging for future runs:** Chrome wasn't reachable from this
+session on the first attempt (extension not connected) — reported this and stopped rather than
+improvising, per the runbook's stop condition. On retry a few minutes later Chrome connected, but
+Instagram then showed a new blocking interstitial not seen in prior runs: a Meta "Make a choice
+about your ads" / UK ad-free-subscription consent wall (`ad_free_subscription_uk` flow), forcing a
+choice between "Subscribe to use without ads" (paid, from £2.99/month) and "Use for free with ads"
+(free, opts the account into ad personalization) before any part of Instagram would load. Checked
+with David before proceeding (this is either a recurring charge or an account-level settings
+change, both requiring explicit sign-off) — he said to continue, so selected "Use for free with
+ads" (no payment) and the site unblocked normally from there. **Future runs should expect this
+wall may reappear** (it may be a one-time-per-session or per-cookie prompt) and should stop and
+ask rather than picking an option unprompted, same as this run did.
+
+Caption leads with a one-line hook, explains the water-hardness angle in two sentences citing the
+TapWaterData source, links back to the article URL, closes with 5 hashtags — no "X, not Y"
+construction, no em dash, per the standing caption-style rules. Alt text set to the real photo
+description ("Water being poured into a clear glass", matching the article's own `ArticleHero` alt)
+rather than a generic string. Left "Add AI label" off — real stock photo, not AI-generated. Live
+post: https://www.instagram.com/p/DhFrouKg1Ri/
+
+Logged `heroPostedInstagram: "2026-12-18"` / `heroPostedPinterest: null` for this article in
+`data/social-post-log.json`. Per the cadence rule, the Pinterest pin for this same article is left
+for a future run (1-2 days out), not posted same-day.
+
+Netlify's account-credit deploy outage (first flagged 2026-12-16, still live as of the 2026-12-17
+content-publishing run) wasn't re-checked this run — out of scope for the social-posting task, and
+already tracked above; worth a fresh check whenever a session is next doing a build/deploy-touching
+task.
