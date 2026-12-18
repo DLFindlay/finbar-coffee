@@ -7904,3 +7904,84 @@ Netlify's account-credit deploy outage (first flagged 2026-12-16, still live as 
 content-publishing run) wasn't re-checked this run — out of scope for the social-posting task, and
 already tracked above; worth a fresh check whenever a session is next doing a build/deploy-touching
 task.
+
+## 2026-12-18: Indexing & traffic health check (run 3)
+
+Third run of the merged indexing + traffic check (run 1: 2026-12-13, run 2: 2026-12-16). This run
+also fired as a direct ask ("try chrome now") after an earlier automated firing today found Claude
+in Chrome unreachable (not connected) and stopped per the task's own instructions, sending one push
+notification and doing nothing else; Chrome connected cleanly on this retry.
+
+**Netlify — production deploy outage has now run 3 days straight and gotten worse, not better
+(headline finding, escalating from run 2):** all 5 most recent deploys checked via
+`netlify-open-deployments` (`6b23f2fa`, `6b227df6`, `6b227de0`, `6b227bb9`, `6b227ba2`, spanning
+2026-12-16T11:53–2026-12-17T14:34 UTC) show `state: "skipped"`, `error: "Skipped due to account
+credit usage exceeded"`. Re-querying with `status: "ready"` confirms the last successful production
+deploy is still the same one run 2 found: `6b219820` (commit `c6786ea9`, "Add Spanish/German/French
+language variants: i18n foundation + 3-page pilot," 2026-12-15T19:42 UTC). `FETCH_HEAD` at the start
+of this run was `bd0ad9d` (then `d528469` after a concurrent session's push mid-run) — **144 commits
+ahead** of what's actually live on finbarcoffee.com, up from 120 commits at run 2 two days ago. The
+backlog is growing (~12 commits/day), not draining. This is the same account-level credit problem
+flagged in runs 2 and the 2026-12-17 content-publishing run — still not something a code fix
+addresses. Flagging to David again as the top item, more urgently: finbarcoffee.com has now been
+serving a 3-day-stale build (missing all of Phase 2 grinder-translation work, the Instagram/social
+posting changes, and today's queue work) since 2026-12-16.
+
+**Indexing — aggregate report:** **Indexed 75 / Not indexed 203** (reasons: "Discovered – currently
+not indexed" 190, "Crawled - currently not indexed" 11, "Alternative page with proper canonical tag"
+2). Indexed count nearly tripled since run 2 (26→75, and 0→26→75 overall) — strong continued growth,
+confirming the aggregate report is tracking real indexing progress now that the site has history.
+Not-indexed also grew sharply (48→203), almost entirely in "Discovered – currently not indexed"
+(11→190) rather than "Crawled" (35→11 — actually down) — consistent with the site's page count
+roughly tripling since run 2 (592 pages → ~1480+ with the i18n/grinder-combo expansion), so Google has
+discovered far more URLs than it has had time to crawl yet. Not a red flag on its own.
+
+**Sitemap:** `/sitemap-index.xml` — 344 discovered URLs (up from 332 at run 2), last read 18 Dec 2026
+(same-day, no resubmission needed).
+
+**URL Inspection spot-check (7 pages):**
+
+| URL | Live status |
+|---|---|
+| `/` | Indexed, clean |
+| `/guides/` | Indexed, clean |
+| `/guides/best-coffee-grinders/` | Indexed, "has issues" (same recurring stale-canonical GSC-crawl artifact as runs 1 & 2 — live canonical tag re-checked via `document.querySelector`, correctly self-referencing `/guides/best-coffee-grinders/`; no fix needed, third run confirming this) |
+| `/tools/` | **Now indexed, clean** (was "Discovered — URL is unknown to Google" at run 2; requested indexing that run — confirmed indexed this run) |
+| `/guides/water-hardness-by-state/` | Not indexed ("Discovered – currently not indexed," live since 2026-12-11/7 days) — **requested indexing** |
+| `/guides/stepped-vs-stepless-grinders/` | Not indexed ("URL is unknown to Google," live since 2026-12-15/3 days) — **requested indexing** (first attempt failed with a transient GSC error, "Oops! Something went wrong" — retried once and succeeded) |
+| `/caffeine-half-life-calculator/` | Not indexed ("Discovered – currently not indexed," live since 2026-12-14/4 days) — **requested indexing** |
+
+All 7 spot-checked pages were confirmed either live-eligible (none staged for the future) and none
+are `/grinders/{id}/{method}/` combo pages (out of scope, left to the Tuesday task). The two pages
+confirmed indexed in run 2 (`/grinders/`, `/grinder-quiz/`) weren't re-checked this run to make room
+for fresh picks; no reason to suspect regression.
+
+**Requested indexing (3 of 6-per-run budget used):** `/guides/water-hardness-by-state/`,
+`/guides/stepped-vs-stepless-grinders/`, `/caffeine-half-life-calculator/` — all three confirmed
+live (past their `STAGE` dates), currently not indexed per their own live URL Inspection, and none
+requested in a prior run. Stopped at 3 rather than using the full budget since that covered every
+not-yet-indexed candidate worth picking this run from the oldest live, non-excluded pages.
+
+**Traffic pulse (7-day, GSC Performance, using the built-in "Compare last 7 days to previous period"
+view):** **16 clicks** (previous 7-day window: 0 — reporting-lag artifact, not a real cliff; GSC's
+"last 7 days" here covers 10–16 Dec, and the prior window falls fully in the site's pre-indexing
+infancy), **1,050 impressions** (previous: 4), average CTR **1.5%**, average position **20.1**
+(improved from run 2's 24.9). Versus run 2's reported same-metric figures (9 clicks / 560
+impressions / 1.6% CTR / 24.9 position for roughly the preceding week), this run's 10–16 Dec window
+shows continued growth: clicks nearly doubled, impressions nearly doubled, position improved by
+~5 points. CTR ticked down slightly (1.6%→1.5%), consistent with the expected pattern as impressions
+scale across more long-tail queries. Top queries: `zpresso j ultra for pour over` (1 click, position
+2.8), `j ultra for pour over` (1 click, 50% CTR, position 4.0), plus a long tail of 163 distinct
+queries this week (up from 104 at run 2) — grinder-setting, caffeine-math, and ratio-calculator
+queries dominate, same pattern as prior runs. Growth continues to read as organic query-diversity
+expansion, not a single spike.
+
+**No 3+ consecutive flat-zero runs** (indexed count is accelerating: 0→26→75), so the "likely needs
+backlinks, not more requests" flag still doesn't apply — on-site indexing requests are still showing
+real effect (`/tools/` confirmed indexed after being requested last run).
+
+No code changes made this run — the one recurring "issue" (stale GSC canonical flag on
+`/guides/best-coffee-grinders/`) was again confirmed a non-bug via live inspection (third
+consecutive run), and the Netlify problem remains account-level, not code. Next scheduled run in ~3
+days, still in the every-3-day cadence (frequency step-down to weekly is scheduled for the first run
+on/after 2027-01-22).
