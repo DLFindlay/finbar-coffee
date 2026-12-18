@@ -203,6 +203,24 @@ first-pin-after-claiming glitch or a standing Pinterest quirk that needs a worka
 adding the link at publish time rather than editing it in afterward, or always double-checking
 after a short delay). Do not just retry blindly in the moment and move on without a dated note here.
 
+## Instagram ads-consent wall — may block the whole site until resolved, ask David first
+
+As of 2026-12-18, Chrome hit a Meta "Make a choice about your ads" consent wall
+(`ad_free_subscription_uk` flow) the first time it loaded instagram.com in a run — a full-page,
+unavoidable choice between **"Subscribe to use without ads"** (a paid recurring subscription, from
+£2.99/month) and **"Use for free with ads"** (free, opts the account's data into ad
+personalization), blocking every part of the site (feed, profile, post composer) until one is
+picked. This wasn't present in earlier runs (2026-12-12/14/16), so it may be new, intermittent, or
+tied to session/cookie state rather than a permanent fixture.
+
+**Never pick an option here without asking David first** — subscribing is a real recurring charge
+(never do that without explicit per-instance approval, per the standing payment rules), and even
+the free option changes an account-level ads/data setting (also requires explicit sign-off before
+acting, same as any other consent/settings change). If it appears again: stop, describe the two
+options plainly (cost of the paid one, what the free one does with account data), and wait for
+David's answer before clicking either. Once resolved for a session it didn't reappear on
+subsequent navigations within the same run.
+
 ## Strategy and competitive position
 
 `docs/STRATEGY.md` is the living strategy doc — competitor analysis (Honest Coffee Guide, Home
