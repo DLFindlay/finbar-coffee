@@ -33,3 +33,6 @@ Each run of the scheduled task:
 - **2026-12-14:** Ran the weekly check. No rows are `live` or `nofollow` yet — the only row
   (Juan José Coffee Co.) is still `pending`, with no indication the agreement has been confirmed
   since the last run, so nothing was fetched or changed this week.
+- **2026-12-21:** Ran the weekly check. Still only one row (Juan José Coffee Co.), still `pending`
+  with no new context confirming it's gone live, so nothing was fetched or changed — no `live`/
+  `nofollow` rows exist yet to verify.
