@@ -8043,3 +8043,58 @@ Logged `heroPostedPinterest: "2026-12-22"` for this article in `data/social-post
 previously-tracked articles plus this one now have full Instagram+Pinterest coverage; next run should
 move to `/guides/brew-ratio-maths-without-the-guesswork/` (published 2026-12-11, still unposted) per
 the file-order tiebreak used on 2026-12-14 and 2026-12-18, unless a quote card is due first by then.
+
+## 2026-12-22 (continued) — AdSense rejection reason identified: "Low-value content"; still blocked by the Netlify outage
+
+David asked to resolve the AdSense rejection logged above. Checked the AdSense Sites page directly
+(the forwarded email gave no itemized reason) via Claude in Chrome:
+`https://adsense.google.com/adsense/u/0/pub-3153095485352345/sites/detail/url=finbarcoffee.com`.
+
+**Specific reason: "Low-value content."** Google's own wording: "a site must provide substantial
+unique value, establish a consistent presence on the web and show a level of user interest that
+supports a commercial advertising partnership," and lists three resubmission conditions: (1)
+authentic, high-quality information/tools/services, (2) ongoing curation and structural
+maintenance, (3) genuine, sustained user interest. This is not a template/trust-page gap — `about`,
+`privacy`, `terms`, `affiliate-disclosure`, `authors/`, `how-we-test` all already exist and are
+wired up. It reads as a site-maturity/trust signal, not a missing-page bug.
+
+**Two things this session did NOT do, on purpose:**
+- Did not request a new AdSense review. Requesting again before the underlying signals (maturity,
+  traffic, a live deploy that matches the repo) have improved would very likely burn a review cycle
+  on the same rejection. Timing that resubmission is a judgment call for David, not a mechanical fix.
+- Did not touch content/page count. The site's rapid programmatic expansion (i18n translations
+  across de/es/fr, `/grinders/{id}/{method}/` combo pages, dozens of calculators) is exactly the
+  shape of site Google's low-value-content reviewers scrutinize hardest, even when each page is
+  individually substantial — more of the same right now would not help and could hurt.
+
+**Why this is very plausible for a site this age regardless of content quality:** finbarcoffee.com
+is ~13 days old (first live ~2026-12-09/11). Per the 2026-12-18 indexing/traffic check: only 75 of
+~344 discovered URLs are indexed, 7-day traffic is 16 clicks / 1,050 impressions, and the page count
+has roughly tripled in under two weeks (592 → 1,480+) with the i18n/combo-page expansion. Google's
+own description — "consistent presence," "genuine user interest" — describes exactly what a
+two-week-old, still-mostly-unindexed, low-traffic site cannot yet show, independent of content
+quality.
+
+**Blocking issue (unchanged, now 6+ days running): Netlify production deploys are still failing.**
+Re-checked live via `netlify-open-deployments` — all deploys through the one created at
+2026-12-22T08:54 UTC still show `state: "skipped"`, `error: "Skipped due to account credit usage
+exceeded"`. Production (`https://finbarcoffee.com`) is still serving commit `c6786ea9`
+(2026-12-15T19:42 UTC) per `get-projects`' `currentDeploy`. This means **any code or content change
+made in this or a future session cannot reach the live site, and therefore cannot factor into a
+future AdSense review, until David adds payment/credits to the Netlify team account**
+(`hello-jhqmzqo's team`). This is an account-billing action outside what any session here can do.
+
+**Recommendation given to David (not a code change):**
+1. Fix the Netlify account-credit issue first — nothing else matters for AdSense until deploys
+   resume, since a resubmission would still be reviewed against the stale 2026-12-15 build.
+2. Let the site run for a few more weeks on a now-current, continuously-deploying build before
+   resubmitting — give indexing/traffic (already growing: 0→26→75 indexed, 16 clicks/week and
+   rising) more runway rather than resubmitting immediately off the rejection.
+3. Hold off on further programmatic expansion (more locales, more combo pages) until after
+   approval; the existing scheduled content-publishing/translation tasks can keep running but
+   shouldn't be scaled up further in the meantime.
+4. Resubmit for review only once (1) deploys are current and (2) a few more weeks of real
+   indexing/traffic growth have accrued — David's call on exact timing, not mechanical.
+
+No code changes made. Next scheduled AdSense-status check should keep reporting this as
+not-yet-approved and reference this entry for the reason, rather than re-diagnosing from scratch.
