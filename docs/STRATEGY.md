@@ -8309,3 +8309,32 @@ everything else this week.
 Full check suite (`build`, `check-links`, `check-copy`, `astro check`, `check-mobile`,
 `check-creatives`) all passed before committing. Rebased onto `FETCH_HEAD` (another session had landed
 5 commits concurrently) before pushing.
+
+## Netlify account-credit outage: expected resolution date now known (2026-12-22, owner confirmation)
+
+David confirmed directly: Netlify credits will be added and deploys will resume on **2027-01-07**.
+Until then, treat the outage documented since 2026-12-16 (run 2 of the indexing/traffic health
+check) as expected, not a new finding — every `netlify-open-deployments` check between now and
+2027-01-07 will very likely keep showing `state: "skipped"` / "Skipped due to account credit usage
+exceeded" on all 5 most recent deploys, and that's known, not news. **Sessions and scheduled tasks
+should keep checking deploy status (per CLAUDE.md's verification procedure) and still log the
+check, but stop escalating it as a fresh or urgent finding each time** — a one-line "still frozen,
+expected until 2027-01-07" is enough; save the detail for (a) the first check that shows something
+different (a `ready` deploy, a different error, or a date past 2027-01-07 still skipped — any of
+those is new and worth flagging properly) or (b) a periodic/weekly summary roll-up.
+
+**What doesn't change in the meantime:** git pushes themselves are unaffected and should continue
+as normal — keep writing content, queuing STAGE reservations, running the SEO/social/indexing
+pipelines, and committing/pushing per the usual rebase-before-push workflow. None of it will reach
+finbarcoffee.com until the 2027-01-07 deploy resumes, but there's no reason to pause the backlog;
+it'll deploy in one shot (151+ commits as of today) once credits are added. Continue requesting GSC
+indexing only for pages that are *actually* live per their `STAGE` date against the **frozen
+2026-12-15 production build**, not against what's merely pushed — this was already the discipline in
+place (run 4's correct skip of `dial-in-espresso`), just restating it since the gap between "pushed"
+and "live" is now a known, dated ~3-week window rather than an open-ended unknown.
+
+**After 2027-01-07:** the first session to check post-date should confirm the newest deploy's commit
+matches `FETCH_HEAD` and is `ready` with no errors in the other 4, then do a proper catch-up pass —
+re-check which `STAGE` dates have now passed against the new live build (several will have, since
+pages staged for dates between 2026-12-17 and 2027-01-07 will all go live in the same deploy) and
+run the Bing/GSC indexing step for all of them, not just the newest one.
