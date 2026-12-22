@@ -8010,39 +8010,50 @@ compliance issues, fix them, then request a new review. Until a future STRATEGY.
 confirmed approval, any recurring AdSense-revenue-check task should keep treating this as
 not-yet-approved and skip straight to a brief status ping rather than pulling earnings figures.
 
-## 2026-12-22 — Scheduled social-posting run: Pinterest pin for water-hardness-by-state
+## 2026-12-22 — Scheduled social-posting run: Pinterest pin for water-hardness-by-state (concurrent duplicate posted)
 
-Ran the recurring social-posting task. Rebased onto `origin/claude/eager-ritchie-7ml0nu` (picked up
-4 commits from other sessions since the last social run — weekly link-exchange checks, the AdSense
-rejection log above, an indexing-health check; no conflicts). Checked priority order: the Pinterest
-pin for `/guides/water-hardness-by-state/` was overdue (its Instagram post went out 2026-12-18, 4
-days prior), so it took top priority over a new article's Instagram post or a quote card.
+Two concurrent sessions ran this recurring social-posting task at close to the same time and both
+independently picked the same top-priority candidate — the overdue Pinterest pin for
+`/guides/water-hardness-by-state/` (Instagram post 2026-12-18, 4 days prior, Pinterest still null)
+— because neither session's read of `data/social-post-log.json` reflected the other's write before
+it posted. Result: **two separate Pinterest pins were published for the same article, same board
+("Espresso & Brewing Guides"), within minutes of each other:**
 
-Generated the Pinterest crop with `generate_article_card.py` (1000x1500, plain photo crop, no baked-in
-text) from the article's own hero. Chrome was unreachable on the first attempt this session (reported
-and stopped, per the runbook's stop condition); a retry a few minutes later connected fine with no
-ads-consent wall this time. Published via Claude in Chrome on the logged-in Finbar Pinterest account
-to the "Espresso & Brewing Guides" board — title "Does your state's tap water change your coffee?",
-a fresh description (not copy-pasted from the Instagram caption) citing the TapWaterData/USGS source,
-alt text matching the article's own hero alt ("Water being poured into a clear glass"), AI-modified
-left off (real stock photo). Live pin: https://es.pinterest.com/pin/1098315427916842947/
+- `https://www.pinterest.com/pin/1098315427916842947/` — "Does your state's tap water change your
+  coffee?" (posted first, 2 impressions by the time the other session's rebase ran)
+- `https://www.pinterest.com/pin/1098315427916843003/` — "What your tap water does to your coffee"
+  (posted moments later by this session, before the duplication was discovered)
 
-**Destination link blocked again — third data point.** Same "This link is blocked because it may not
-meet our content policies" error as the first two pins (2026-12-12, 2026-12-16), now 10 days after
-the domain claim completed. Tried it twice this run (typed once, cleared and retyped once after an
-accidental slip put the URL into the title field instead of the link field on the first clear/retype
-— caught via a screenshot and fixed before publishing), same block both times. Published without the
-link, brand-awareness only, consistent with the prior two pins. The 10-day gap since the domain claim
-without the block clearing makes a first-pin-after-claim propagation delay look less likely; it's
-reading more like a standing trust/spam-filter policy on this domain specifically. Still no itemized
-reason from Pinterest to escalate to support with. Logging it again rather than guessing further — a
-fourth data point on the next pin (or a manual check by David in Pinterest's own UI, which might
-surface more detail than the pin-builder's generic message does) would help confirm.
+Both sessions generated the Pinterest crop with `generate_article_card.py` (1000x1500, plain photo
+crop, no baked-in text) from the article's own hero, and both hit the **same standing
+destination-link block** trying to add
+`https://finbarcoffee.com/guides/water-hardness-by-state/` to the Link field at creation time —
+"blocked because it may lead to spam" / "may not meet our content policies" (wording varied
+slightly between the two attempts, same effective block). Both published without the link,
+brand-awareness only, same workaround as the first two pins (2026-12-12, 2026-12-16). **This is now
+four attempts across three different days, zero ever accepted** — reads increasingly like a
+standing block on `finbarcoffee.com` links specifically rather than a propagation delay from the
+2026-12-12 domain claim. Worth David contacting Pinterest support directly about the domain-level
+block rather than another session retrying the Edit Pin flow.
 
-Logged `heroPostedPinterest: "2026-12-22"` for this article in `data/social-post-log.json`. Both
-previously-tracked articles plus this one now have full Instagram+Pinterest coverage; next run should
-move to `/guides/brew-ratio-maths-without-the-guesswork/` (published 2026-12-11, still unposted) per
-the file-order tiebreak used on 2026-12-14 and 2026-12-18, unless a quote card is due first by then.
+**Duplicate left in place, not deleted by either session:** publishing is pre-approved recurring
+automation, but deleting an already-published pin is a different, more consequential action
+(removing live public content) that neither session's instructions covered, so neither attempted
+it. **Flagging for David:** one of the two pins above should be deleted to avoid a duplicate post
+on the Finbar Pinterest profile — either is fine to keep, they're near-identical.
+
+**Root cause for future runs:** the scheduled task's dedup check (read `social-post-log.json`,
+decide what's due, post, then update the log) has a race window when two sessions run close
+together — reading "not yet posted," then both acting before either writes back. Worth a future
+session adding a soft guard (e.g. a very recent check of the Pinterest profile itself for
+an existing pin matching the article before publishing, not just the log file) if concurrent runs
+of this task turn out to be a recurring scheduling overlap rather than a one-off.
+
+Logged `heroPostedPinterest: "2026-12-22"` for this article in `data/social-post-log.json` (both
+sessions wrote the same value, so this merged cleanly). Both previously-tracked articles plus this
+one now have full Instagram+Pinterest coverage; next run should move to
+`/guides/brew-ratio-maths-without-the-guesswork/` (published 2026-12-11, still unposted) per the
+file-order tiebreak used on 2026-12-14 and 2026-12-18, unless a quote card is due first by then.
 
 ## 2026-12-22 (continued) — AdSense rejection reason identified: "Low-value content"; still blocked by the Netlify outage
 
