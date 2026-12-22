@@ -36,7 +36,13 @@
         update();
       }).observe(footer);
     }
-    update();
+    // Defer the initial visibility check to the next frame rather than calling update()
+    // synchronously here: reading window.scrollY mid-script forces the browser to flush a
+    // synchronous layout of whatever has been parsed so far (this button sits late in the
+    // DOM on every page, so that flush lays out the whole document) instead of letting it
+    // happen as part of the normal render pipeline. rAF preserves the same visible result
+    // (the button starts `hidden` in markup, so there's nothing to flash) one frame later.
+    requestAnimationFrame(update);
     el.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       el.blur();
