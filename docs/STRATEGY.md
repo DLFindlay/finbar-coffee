@@ -7985,3 +7985,27 @@ No code changes made this run — the one recurring "issue" (stale GSC canonical
 consecutive run), and the Netlify problem remains account-level, not code. Next scheduled run in ~3
 days, still in the every-3-day cadence (frequency step-down to weekly is scheduled for the first run
 on/after 2027-01-22).
+
+## 2026-12-22 — AdSense review result: site REJECTED, not approved
+
+Correcting the record set by the 2026-12-09 "AdSense turned on" entry above: that entry only
+documented flipping `PUBLIC_ADS_ENABLED`/`PUBLIC_ADSENSE_CLIENT` on in anticipation, not an actual
+approval. David forwarded Google's review notice today: AdSense has now reviewed
+`finbarcoffee.com` (publisher ID `pub-3153095485352345`) and **the site is not approved to show
+ads** — "your site isn't ready to show ads at this time. There are some issues which need fixing
+before your site is ready to show ads." The notice points to the Sites page in the AdSense account
+and an "AdSense Site Approvals" troubleshooting video series for specifics, but gave no itemized
+policy violations in what David forwarded, so the exact fix-list isn't known from this session —
+David should check the Sites page in the dashboard for the specific issues flagged.
+
+**Status going forward:** ads are NOT live/serving. `PUBLIC_ADS_ENABLED` stays on in config (the
+`AdSlot` component keeps rendering an empty, consent-gated unit per the 2026-12-14 frontend-audit
+note above — not a bug, just unfilled), but no revenue is being generated and none should be
+expected until the site is resubmitted and approved. This supersedes the "pending AdSense
+review" framing used in earlier entries (2026-12-14 frontend audit, 2026-12-09 turn-on) — it's not
+pending, it's rejected-pending-fixes.
+
+**Action needed from David:** review the Sites page in the AdSense dashboard for the specific
+compliance issues, fix them, then request a new review. Until a future STRATEGY.md entry logs a
+confirmed approval, any recurring AdSense-revenue-check task should keep treating this as
+not-yet-approved and skip straight to a brief status ping rather than pulling earnings figures.
