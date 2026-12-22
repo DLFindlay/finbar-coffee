@@ -8009,3 +8009,37 @@ pending, it's rejected-pending-fixes.
 compliance issues, fix them, then request a new review. Until a future STRATEGY.md entry logs a
 confirmed approval, any recurring AdSense-revenue-check task should keep treating this as
 not-yet-approved and skip straight to a brief status ping rather than pulling earnings figures.
+
+## 2026-12-22 — Scheduled social-posting run: Pinterest pin for water-hardness-by-state
+
+Ran the recurring social-posting task. Rebased onto `origin/claude/eager-ritchie-7ml0nu` (picked up
+4 commits from other sessions since the last social run — weekly link-exchange checks, the AdSense
+rejection log above, an indexing-health check; no conflicts). Checked priority order: the Pinterest
+pin for `/guides/water-hardness-by-state/` was overdue (its Instagram post went out 2026-12-18, 4
+days prior), so it took top priority over a new article's Instagram post or a quote card.
+
+Generated the Pinterest crop with `generate_article_card.py` (1000x1500, plain photo crop, no baked-in
+text) from the article's own hero. Chrome was unreachable on the first attempt this session (reported
+and stopped, per the runbook's stop condition); a retry a few minutes later connected fine with no
+ads-consent wall this time. Published via Claude in Chrome on the logged-in Finbar Pinterest account
+to the "Espresso & Brewing Guides" board — title "Does your state's tap water change your coffee?",
+a fresh description (not copy-pasted from the Instagram caption) citing the TapWaterData/USGS source,
+alt text matching the article's own hero alt ("Water being poured into a clear glass"), AI-modified
+left off (real stock photo). Live pin: https://es.pinterest.com/pin/1098315427916842947/
+
+**Destination link blocked again — third data point.** Same "This link is blocked because it may not
+meet our content policies" error as the first two pins (2026-12-12, 2026-12-16), now 10 days after
+the domain claim completed. Tried it twice this run (typed once, cleared and retyped once after an
+accidental slip put the URL into the title field instead of the link field on the first clear/retype
+— caught via a screenshot and fixed before publishing), same block both times. Published without the
+link, brand-awareness only, consistent with the prior two pins. The 10-day gap since the domain claim
+without the block clearing makes a first-pin-after-claim propagation delay look less likely; it's
+reading more like a standing trust/spam-filter policy on this domain specifically. Still no itemized
+reason from Pinterest to escalate to support with. Logging it again rather than guessing further — a
+fourth data point on the next pin (or a manual check by David in Pinterest's own UI, which might
+surface more detail than the pin-builder's generic message does) would help confirm.
+
+Logged `heroPostedPinterest: "2026-12-22"` for this article in `data/social-post-log.json`. Both
+previously-tracked articles plus this one now have full Instagram+Pinterest coverage; next run should
+move to `/guides/brew-ratio-maths-without-the-guesswork/` (published 2026-12-11, still unposted) per
+the file-order tiebreak used on 2026-12-14 and 2026-12-18, unless a quote card is due first by then.
