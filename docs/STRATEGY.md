@@ -8220,3 +8220,92 @@ coffee?"), which already had 2 impressions / 1 pin click and is unaffected. Only
 article remains on the "Espresso & Brewing Guides" board. No change needed to
 `data/social-post-log.json` — it already records a single `heroPostedPinterest: "2026-12-22"` date
 for the article, which still holds.
+
+## 2026-12-22: Page-speed & Core Web Vitals check
+
+Third monthly run. Mobile PageSpeed Insights, same five sampled pages, vs. the 2026-12-15 baseline:
+
+| Page | Performance | LCP | CLS | TBT | Speed Index |
+|---|---|---|---|---|---|
+| `/` (homepage) | 100 (=) | 0.9 s (=) | 0 (=) | 0 ms (=) | 1.5 s (was 1.4 s) |
+| `/guides/` | 100 (=) | 1.2 s (=) | 0 (=) | 0 ms (was 10 ms) | 1.2 s (=) |
+| `/guides/best-coffee-grinders/` | 100 (was 98, +2) | 1.7 s (was 1.6 s) | 0 (=) | 60 ms (was 140 ms) | 1.9 s (was 2.0 s) |
+| `/cost-per-cup-calculator/` | 98 (was 100, -2) | 1.4 s (was 1.6 s) | 0.086 (was 0) | 0 ms (=) | 1.6 s |
+| `/grinders/niche-zero/espresso/` | 100 (=) | 0.9 s (=) | 0.045 (was 0) | 0 ms (=) | 0.9 s (was 1.1 s) |
+
+Accessibility, Best Practices and SEO still 100 everywhere. **No regression crosses the flag
+threshold** (10+ point score drop, or a Core Web Vital moving out of "good") — the
+`/guides/best-coffee-grinders/` TBT/Speed Index dip flagged as noise last run reverted exactly as
+predicted (98 → 100, TBT 140 ms → 60 ms), confirming it was run-to-run lab variance, not a trend.
+
+**Important caveat these numbers come with:** production has been stuck on the 2026-12-15 build for
+a week (Netlify deploys skipped on account-credit exhaustion — see the 2026-12-18 run-3 entry and
+today's AdSense-diagnosis entry above for the full history; still unresolved, needs David to add
+credits/payment to the `hello-jhqmzqo's team` Netlify account). Confirmed independently this run: the
+homepage's video poster image PSI flagged (below) measured 1600×899 at 271 KiB, which matches neither
+dimension in the current repo (`pour-over-hero.jpg` is 1600×2400) — direct evidence PSI is scoring the
+frozen 2026-12-15 deploy, not current `HEAD`. This run's comparisons are still valid (both this run and
+the 2026-12-15 baseline hit the same frozen build), but **any fix below won't reach the live site until
+the Netlify billing issue is resolved** — they're queued in the same growing undeployed backlog as
+everything else this week.
+
+### Fixes applied this run
+
+1. **Homepage `<video>` poster served the raw, unprocessed stock-photo asset directly** (new this
+   run — the hero-video feature wasn't live on the sampled page as of 2026-12-15). `index.astro` set
+   `poster={heroPhotoMeta?.src}`, where `heroPhotoMeta` comes straight from `import.meta.glob`'s eager
+   import — Astro does not run that through the image-optimization pipeline the way `<Image>`/
+   `<Picture>` do, so the poster was the full original JPEG (277 KiB locally; PSI measured the
+   deployed version at 271 KiB/1600×899) decoded at native resolution for an element that's on screen
+   for a fraction of a second before the video takes over. Generated a proper poster with
+   `getImage({ src: heroPhotoMeta, width: 900, format: 'webp', quality: 65 })` instead. Compared
+   q80/q70/q65/q60 webp at 900w locally with `sharp` (full-frame, no visible difference at any of
+   these on this photo) before picking q65, consistent with this project's established quality
+   choices elsewhere. Built output confirms the new poster at exactly 52,236 bytes (matches the local
+   test byte-for-byte) — **down from 277 KiB to 51 KiB, an ~81% reduction**, applied to both the
+   `<video poster>` attribute and the `--hero-poster` CSS custom property used for
+   `prefers-reduced-motion`. PSI's own flagged savings estimate (167.5 KiB: 36.9 KiB format + 151.2
+   KiB resizing) was computed against the smaller frozen-build image, so the real saving once this
+   deploys is larger still.
+2. **`/cost-per-cup-calculator/` hero, quality 65 → 55.** PSI's "Improve image delivery" insight
+   flagged a further 18.3 KiB of compression headroom on the already-optimized (2026-12-15) hero.
+   Confirmed the flagged resource (72.2 KiB) matches the current repo's quality=65/768w build output
+   byte-for-byte (73,918 bytes), so this is the current code, not a stale-deploy artifact. Tested
+   q65/q58/q55/q52/q48 locally with `sharp` at 768w; compared full-frame and a zoomed crop of the
+   busiest region (the dark stone-wall background) — no visible banding or blockiness even at q52.
+   Shipped q55 (a conservative middle step, consistent with this project's past single-step quality
+   moves) rather than jumping straight to PSI's implied target: 768w variant 73.9 KiB → 62.2 KiB
+   (confirmed in build output: 63,730 bytes).
+
+### Flagged but not fixed
+
+- **New, sitewide: a small CLS regression from web-font swap**, on `/cost-per-cup-calculator/`
+  (0 → 0.086) and `/grinders/niche-zero/espresso/` (0 → 0.045). PSI's "Layout shift culprits" insight
+  names the cause directly on both pages: the Inter/Fraunces variable-font files
+  (`inter-lat....woff2`, `fraunces-....woff2`) swapping in after first paint and reflowing text below
+  them. Both fonts already use `font-display: swap` (fontsource's default — verified in
+  `node_modules/@fontsource-variable/*/wght.css`) and are preloaded in `Base.astro`, so this isn't a
+  missing-attribute bug; it's the residual reflow a font swap causes when the fallback and webfont
+  don't share metrics. The real fix is a font-metric-override `@font-face` (`size-adjust`,
+  `ascent-override`, etc.) for the fallback stack, calculated to match Inter/Fraunces closely enough
+  to eliminate the shift — exactly the "sitewide font-metric-override calculation without a verified
+  tool and a visual diff" this project's house rules say not to attempt blind. Both scores stay
+  comfortably in "good" (<0.1), so this isn't a Core Web Vital regression, just a new line item to
+  watch. Flagging for a future session with the right tooling (or for David to decide the cost/benefit
+  is worth a dedicated pass) rather than guessing at override values now.
+- **New: "Forced reflow" on `/cost-per-cup-calculator/`** (54 ms, unscored). PSI points at a built/
+  minified line (`/cost-per-cup-calculator/:433:152`), not a source file — checked
+  `CostPerCupCalculator.svelte` directly and it has no `offsetWidth`/`getBoundingClientRect` calls, so
+  the actual culprit is in some other script bundled onto this page (a candidate: the global site
+  scripts seen in the Network-dependency-tree insight, `SiteSearch` or the analytics `track.js`,
+  neither scoped to this page specifically). 54 ms is minor and pinning down the exact call site needs
+  a recorded DevTools trace with sourcemaps, which this session doesn't have set up — flagging rather
+  than guessing which script to change.
+- **Render-blocking `/_astro/Base.D....css`** and the **network dependency tree** it drives — flagged
+  on every sampled page again this run, same reasoning as 2026-12-12/15 (sitewide blast radius, no
+  narrower fixable resource named beyond what the render-blocking item already covers). Still not
+  attempted blind.
+
+Full check suite (`build`, `check-links`, `check-copy`, `astro check`, `check-mobile`,
+`check-creatives`) all passed before committing. Rebased onto `FETCH_HEAD` (another session had landed
+5 commits concurrently) before pushing.

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { READING_LIST as GUIDES } from '../lib/pages';
 import { grinders, datasetModified } from '../lib/grinders';
 import { SITE } from '../lib/site';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import StockImage from '../components/StockImage.astro';
 import { stockImage } from '../lib/stock';
 import { stockVideo } from '../lib/stock-video';
@@ -13,6 +13,13 @@ import { GUIDE_HERO, GUIDE_PHOTO } from '../lib/guide-photos';
 const heroPhotoMeta = stockImage('home/pour-over-hero');
 const heroPhoto = !!heroPhotoMeta;
 const heroVideo = stockVideo('home/hero-grinder');
+// The <video> poster is shown only briefly (replaced by the video once it can play) and as the
+// static fallback for prefers-reduced-motion, so it doesn't need the full-resolution source — generate
+// a resized, compressed poster instead of serving heroPhotoMeta's raw original (2026-12-22 page-speed
+// check: PSI flagged ~150+ KiB of oversizing from serving the unprocessed stock photo directly here).
+const heroPosterImage =
+  heroPhotoMeta && heroVideo ? await getImage({ src: heroPhotoMeta, width: 900, format: 'webp', quality: 65 }) : undefined;
+const heroPosterSrc = heroPosterImage?.src ?? heroPhotoMeta?.src;
 
 const fmt = (d?: string) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
@@ -39,7 +46,7 @@ const fmt = (d?: string) =>
       {heroVideo ? (
         <figure
           class="hero__photo hero__video-wrap"
-          style={heroPhotoMeta ? `--hero-poster: url(${JSON.stringify(heroPhotoMeta.src)})` : undefined}
+          style={heroPosterSrc ? `--hero-poster: url(${JSON.stringify(heroPosterSrc)})` : undefined}
         >
           <video
             class="hero__video"
@@ -48,7 +55,7 @@ const fmt = (d?: string) =>
             loop
             playsinline
             preload="metadata"
-            poster={heroPhotoMeta?.src}
+            poster={heroPosterSrc}
             aria-hidden="true"
           >
             <source src={heroVideo} type="video/mp4" />
