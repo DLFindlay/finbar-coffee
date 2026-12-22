@@ -8277,30 +8277,48 @@ everything else this week.
    moves) rather than jumping straight to PSI's implied target: 768w variant 73.9 KiB → 62.2 KiB
    (confirmed in build output: 63,730 bytes).
 
+### Resolved in same-day follow-up (David asked to "resolve these flagged")
+
+Both items below were deferred above specifically for lack of a verified tool/trace; once asked to
+go back and resolve them properly (rather than guess), both turned out fixable with the right tool:
+
+- **Sitewide CLS regression from web-font swap** — fixed by installing
+  [`fontaine`](https://github.com/made-in-common/fontaine), a widely-used Vite plugin that computes
+  real font-metric-override `@font-face` fallbacks (`size-adjust`, `ascent-override`,
+  `descent-override`) from the actual Inter/Fraunces font files, rather than hand-picked values —
+  exactly the "verified tool" this project's house rules require before a sitewide font-metrics
+  change. Wired into `astro.config.mjs` for both families, with fallback stacks matching the site's
+  existing non-webfont fonts (`system-ui`/Segoe UI/Roboto for Inter, Georgia/Times New Roman for
+  Fraunces). Confirmed in the built CSS (`dist/_astro/Base.*.css`) that fontaine generated real,
+  per-subset `Inter Variable fallback`/`Fraunces Variable fallback` faces with distinct computed
+  metrics (e.g. `size-adjust:134.577%;ascent-override:71.9846%` for an Inter/Roboto pairing) —
+  not placeholder values. Added the ` fallback` family names fontaine expects into the
+  `--font-serif`/`--font-sans` CSS variables in `global.css` (required since fontaine can't detect a
+  font used only through a custom property). Visually diffed the calculator and a grinder page after
+  rebuild — typography unchanged, no regression.
+- **"Forced reflow" on `/cost-per-cup-calculator/`** (and, it turns out, every page) — root-caused
+  with a Playwright + raw Chrome DevTools Protocol performance trace against a locally served build
+  (`Tracing.start` with the `disabled-by-default-devtools.timeline.stack` and
+  `...invalidationTracking` categories added, which the first trace attempt hadn't included and so
+  came back with layout events but no JS call stacks). The stack-attributed trace pinned a 38 ms
+  forced synchronous `Layout` of the whole document (613 objects) directly to
+  `BackToTop.astro`'s inline script: it calls `update()` synchronously right after wiring up its
+  scroll listener and `IntersectionObserver`, and `update()` reads `window.scrollY` — which forces
+  the browser to flush a full layout of whatever's been parsed so far, rather than letting it happen
+  on the normal render-pipeline schedule, because this component sits late in the DOM on every page.
+  Fix: deferred that one initial call to `requestAnimationFrame(update)` (the scroll listener and
+  `IntersectionObserver` callback are untouched, since the trace showed they weren't the forced
+  calls). Re-ran the same trace method after the fix: the big initial layout still happens (expected —
+  the page still needs laying out once) but now carries **no JS stack at all**, confirming it's the
+  browser's own natural layout pass rather than one forced mid-script. This was a sitewide fix (the
+  component is used on every page per its own doc comment) but a narrow one — one `requestAnimationFrame`
+  wrap, no behavior change (the button already starts `hidden` in markup, so there's nothing to flash).
+
+Both shipped in commit `fa083f3`, same day. Full check suite passed on the rebased tree before
+pushing; see that commit's message for the detailed trace/metrics evidence.
+
 ### Flagged but not fixed
 
-- **New, sitewide: a small CLS regression from web-font swap**, on `/cost-per-cup-calculator/`
-  (0 → 0.086) and `/grinders/niche-zero/espresso/` (0 → 0.045). PSI's "Layout shift culprits" insight
-  names the cause directly on both pages: the Inter/Fraunces variable-font files
-  (`inter-lat....woff2`, `fraunces-....woff2`) swapping in after first paint and reflowing text below
-  them. Both fonts already use `font-display: swap` (fontsource's default — verified in
-  `node_modules/@fontsource-variable/*/wght.css`) and are preloaded in `Base.astro`, so this isn't a
-  missing-attribute bug; it's the residual reflow a font swap causes when the fallback and webfont
-  don't share metrics. The real fix is a font-metric-override `@font-face` (`size-adjust`,
-  `ascent-override`, etc.) for the fallback stack, calculated to match Inter/Fraunces closely enough
-  to eliminate the shift — exactly the "sitewide font-metric-override calculation without a verified
-  tool and a visual diff" this project's house rules say not to attempt blind. Both scores stay
-  comfortably in "good" (<0.1), so this isn't a Core Web Vital regression, just a new line item to
-  watch. Flagging for a future session with the right tooling (or for David to decide the cost/benefit
-  is worth a dedicated pass) rather than guessing at override values now.
-- **New: "Forced reflow" on `/cost-per-cup-calculator/`** (54 ms, unscored). PSI points at a built/
-  minified line (`/cost-per-cup-calculator/:433:152`), not a source file — checked
-  `CostPerCupCalculator.svelte` directly and it has no `offsetWidth`/`getBoundingClientRect` calls, so
-  the actual culprit is in some other script bundled onto this page (a candidate: the global site
-  scripts seen in the Network-dependency-tree insight, `SiteSearch` or the analytics `track.js`,
-  neither scoped to this page specifically). 54 ms is minor and pinning down the exact call site needs
-  a recorded DevTools trace with sourcemaps, which this session doesn't have set up — flagging rather
-  than guessing which script to change.
 - **Render-blocking `/_astro/Base.D....css`** and the **network dependency tree** it drives — flagged
   on every sampled page again this run, same reasoning as 2026-12-12/15 (sitewide blast radius, no
   narrower fixable resource named beyond what the render-blocking item already covers). Still not
