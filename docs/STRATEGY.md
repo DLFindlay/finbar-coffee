@@ -8207,3 +8207,16 @@ future AdSense review, until David adds payment/credits to the Netlify team acco
 
 No code changes made. Next scheduled AdSense-status check should keep reporting this as
 not-yet-approved and reference this entry for the reason, rather than re-diagnosing from scratch.
+
+## 2026-12-22 (continued) — Duplicate Pinterest pin resolved
+
+David asked to fix the duplicate Pinterest pin flagged above (two concurrent sessions both posted
+a pin for `/guides/water-hardness-by-state/` to the same board). Deleted the later of the two via
+Edit Pin → Delete in Claude in Chrome:
+`https://www.pinterest.com/pin/1098315427916843003/` ("What your tap water does to your coffee")
+— confirmed gone (reloading its URL now returns `?show_error=true`). Kept the first-posted pin,
+`https://www.pinterest.com/pin/1098315427916842947/` ("Does your state's tap water change your
+coffee?"), which already had 2 impressions / 1 pin click and is unaffected. Only one pin for this
+article remains on the "Espresso & Brewing Guides" board. No change needed to
+`data/social-post-log.json` — it already records a single `heroPostedPinterest: "2026-12-22"` date
+for the article, which still holds.
