@@ -8356,3 +8356,34 @@ matches `FETCH_HEAD` and is `ready` with no errors in the other 4, then do a pro
 re-check which `STAGE` dates have now passed against the new live build (several will have, since
 pages staged for dates between 2026-12-17 and 2027-01-07 will all go live in the same deploy) and
 run the Bing/GSC indexing step for all of them, not just the newest one.
+
+## 2026-12-23: Indexing & traffic health check (run 5, incomplete — Chrome disconnected mid-run)
+
+Fifth run of the merged indexing + traffic check (runs 1–4: 2026-12-13, 12-16, 12-18, 12-22).
+Repo synced cleanly (`git fetch` + rebase onto `FETCH_HEAD`, no conflicts; `FETCH_HEAD` =
+`021014ad`, "Update page-speed STRATEGY.md entry: both flagged items now resolved").
+
+**Netlify — outage unchanged, expected, not re-escalating per the 2026-12-22 owner-confirmation
+note above:** all 5 most recent deploys (`6b2a4421`, `6b2a43fb`, `6b2a4254`, `6b2a3f77`, `6b2a3e73`,
+2026-12-22T09:10–09:34 UTC) still `state: "skipped"`, `error: "Skipped due to account credit usage
+exceeded"`. Still frozen on the same 2026-12-15 production build (commit `c6786ea9`). This matches
+exactly what David's 2027-01-07 resolution-date note predicted — no new finding, no action needed
+until that date or a different error appears.
+
+**Indexing — aggregate report (captured before disconnect):** **Indexed 96 / Not indexed 250**,
+reasons breakdown "Discovered – currently not indexed" 247, "Crawled - currently not indexed" 1,
+"Alternative page with proper canonical tag" 2 — identical to run 4 (2026-12-22), which is expected
+since production hasn't rebuilt (same frozen 2026-12-15 build, same crawl state).
+
+**Run interrupted — Chrome extension disconnected mid-session** right after the aggregate Page
+Indexing numbers above were read, while loading the Sitemaps page. Two immediate retries of
+`tabs_context_mcp` (with a 15s wait between) both returned "Browser extension is not connected."
+Per the task's own instructions, stopped rather than guessing or substituting another method for
+the browser-dependent steps. **Not completed this run:** sitemap last-read/discovered-count check,
+URL Inspection spot-checks (homepage/hub/cornerstone pages, any indexing-request candidates), and
+the 7-day traffic pulse (clicks/impressions/CTR/position, top queries). No indexing requests were
+made this run (0 of the 6-per-run budget used) since the URL Inspection step never ran. No code
+changes. One push notification sent per the task's instructions. Next scheduled run should run the
+full checklist from scratch (this run's partial data doesn't need carrying forward beyond what's
+logged above, since the indexing/Netlify numbers it did capture match what the next run will also
+see on an unchanged frozen build).
