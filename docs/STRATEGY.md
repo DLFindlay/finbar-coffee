@@ -8644,3 +8644,28 @@ further, per the standing "restock when the queue drops near empty" rule from ea
 **Open item carried forward:** whether `/guides/moka-pot-gaskets/`'s existing scope actually covers
 general moka-pot cleaning in enough depth to rule out a dedicated "how to clean a moka pot" page,
 or whether that's a genuine remaining gap — flagged above, not resolved this run.
+
+## 2026-12-24 — Connectively (HARO-style) quote claim: 7 quotes claimed for the water-quality request, 6-month reservation window open
+
+David claimed 7 submitted quotes on Connectively (the HARO-style journalist-request platform
+already named above under "Backlink acquisition, beyond asking" alongside Qwoted and Help a B2B
+Writer) against a journalist's water-quality request, **request #98108**. Claiming was free — it
+just reserves those 7 quotes for **6 months** against that request (no payment, no commitment to
+use them). Reservation window: claimed 2026-12-24, so it runs to roughly **2027-06-24**.
+
+This is the first real bite from the journalist-outreach channel this doc has tracked (previously
+only logged as a planned tactic, never an actual claim). Nothing further to do on it from this
+session — a journalist's decision to actually quote/publish from a claimed submission isn't
+something Finbar Coffee controls or can check code-side; it just needs periodic follow-up so a
+successful pickup (a backlink opportunity) or a lapsed window doesn't go unnoticed.
+
+**New standing coverage added:** a new monthly scheduled task, "Finbar Coffee: Connectively quote
+follow-up," checks the Connectively dashboard for request #98108's status (quotes still pending,
+used/published by a journalist, or the request closed) and reports any live pickup (with its URL,
+so it becomes a backlink-acquisition citation entry here and in the backlink log) or a window
+nearing its 2027-06-24 expiry. No existing scheduled task covered this (checked the full list:
+inbox-review already drafts replies to *new* HARO/Connectively-style submissions arriving by email,
+but nothing tracked a quote already claimed on the platform itself through to outcome) — this fills
+that gap rather than overloading an unrelated task. The task is set to stop itself once the request
+is confirmed closed/expired or a pickup is confirmed and logged, whichever comes first, rather than
+running indefinitely past relevance.
