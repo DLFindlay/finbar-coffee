@@ -8387,3 +8387,86 @@ changes. One push notification sent per the task's instructions. Next scheduled 
 full checklist from scratch (this run's partial data doesn't need carrying forward beyond what's
 logged above, since the indexing/Netlify numbers it did capture match what the next run will also
 see on an unchanged frozen build).
+
+## 2026-12-24: monthly Semrush/Ahrefs/Bing/Yandex + progress-vs-targets run — Semrush unchanged, Ahrefs/Bing/Yandex/GSC unreachable (no computer this run, second consecutive time)
+
+Second run of the merged monthly task (first: 2026-12-12, above) since the 2026-12-13 addition of
+Bing URL Submission and Yandex Webmaster. **This was another cloud-only scheduled firing with no
+device bridge/Claude-in-Chrome tool at all** — confirmed by searching for the Chrome tool names
+this run's own instructions name before concluding anything was unreachable, same limitation as the
+2026-12-12 run of this task.
+
+**1. Semrush — reviewed via the MCP site-audit toolkit, nothing new to action.** Latest snapshot
+(campaign 32295429): 75 errors / 18 warnings / 17 notices against the same 32-page free-tier crawl
+sample, and every delta (`errors_delta`, `warnings_delta`, `notices_delta`) reads **0** versus the
+prior audit — i.e. the issue mix is byte-for-byte unchanged from the 2026-12-12 review: the same 75
+"structured data markup errors" (the documented, accepted Merchant-listing `image` gap in
+`schema.ts`'s `grinderProduct()`), the same 17 `nofollow` notices (correct Amazon Associates
+disclosure practice, not a defect), the same 16 "low text-to-HTML ratio" notices (calculator/hub/
+legal pages, thin-by-design), and the same 1 "title too long" + 1 "low word count" notice already
+reviewed and dismissed as non-outliers. No new issue codes appeared. Nothing actioned; no fabricated
+"mark up aggregate rating" suggestion present or actioned, per the standing rule. The On-Page SEO
+Checker Idea Tasks page (`on-page-seo-checker/32295429/trend`) has no MCP report — it's
+browser-only, same as last run — so it wasn't reviewed this pass; the 9 Idea Tasks from the
+2026-12-08 sweep remain fully actioned and nothing in the MCP site-audit snapshot suggests a new one
+has appeared.
+
+**2. Ahrefs, 3. Bing (incl. URL Submission), 3b. Yandex Webmaster — all unreachable this run**, same
+root cause as Ahrefs/Bing in the 2026-12-12 run: no device bridge/Claude-in-Chrome tool present in
+this firing (confirmed via a tool search for the exact Chrome tool names this task's instructions
+list, which found none — not assumed from the session type alone). All three need a signed-in
+browser session (`app.ahrefs.com`, `bing.com/webmasters/...`, `webmaster.yandex.com`). No workaround
+attempted, per the task's own instruction not to substitute another method for browser-dependent
+steps. No new data from any of the three this pass. (Bing/Yandex setup itself — account under
+`hello@finbarcoffee.com`, HTML-file verification — was already completed 2026-12-13 and needs no
+redo; this is purely a missed monthly check-in, not a setup gap.)
+
+**4. Progress vs. targets.** Site is **17 days old** (launched 2026-12-07; today 2026-12-24) — still
+well inside the Month-3 band (`docs/STRATEGY.md`'s Targets table: <1,000 sessions, $0–50 revenue,
+net loss expected). GSC itself needed a browser this run too (not reachable), so no fresh pull was
+attempted here — instead using the most recent GSC figures already logged by the separate
+indexing/traffic health-check task (which does run with device-bridge access), to avoid either
+guessing or duplicating a live pull that task already does more often (every ~3 days vs. this task's
+monthly cadence):
+- **Traffic (GSC 7-day pulse, from that task's 2026-12-22 run 4):** 16 clicks (prior 7-day window:
+  6), 1.88k impressions (prior: 340), CTR 0.9% (prior 1.8%, declining as expected with more long-tail
+  impressions), average position **18.2** — the best average position across all four of that task's
+  runs (27.5 → 20.1 → 18.2). Absolute numbers are tiny in isolation (16 clicks/week) but every trend
+  line is moving the right direction: impressions and position both improving run-over-run.
+- **Indexing (GSC Pages report, same source):** **96 indexed / 250 not indexed** as of 2026-12-22/23,
+  continuing steady growth (0→26→75→96) with "not indexed" almost entirely "Discovered – currently
+  not indexed" (the expected first-crawl backlog for a growing, newly-launched site, not a red flag) —
+  notably this is a non-zero indexed count with real crawl progress, a materially different and more
+  specific read than a flat "too early to say anything," which was last month's honest answer when
+  no GSC data existed at all.
+- **Verdict — directional only, not a confident prediction:** with only one prior progress-vs-targets
+  readout to compare against (2026-12-12, which had literally no traffic data to anchor to), there
+  isn't yet a real trend to call "ahead of," "behind," or "on" the Month-3 band in a rigorous sense —
+  but the directional signal available (indexed-page growth continuing, GSC position and impressions
+  both improving week over week per the indexing/traffic task's more frequent checks) is consistent
+  with normal early-indexing progress for a 17-day-old site, not a warning sign. Revisit with a third
+  data point next month, by which time the site will be ~47 days old and the indexing/traffic task
+  will have several more runs logged to show an actual trend line.
+- **Semrush's own rank-history proxy** (`resource_rank_history`, free/cheap, used as a fallback last
+  month when GSC was unreachable) was checked again and is **still not a usable signal**: its most
+  recent monthly snapshot is dated 2026-11-15 — before the site even launched — so every column reads
+  0 across the board. This isn't new information; Semrush's own keyword-position database simply
+  hasn't produced a post-launch monthly snapshot yet, and won't help cross-check GSC data until it
+  does.
+
+**Context noted, not re-escalated:** production is still frozen on the 2026-12-15 build
+(`c6786ea9`) per the separate indexing/traffic task's logs, with credits confirmed by David to
+resume 2027-01-07 — this doesn't affect anything in this review (Semrush/Ahrefs/Bing/Yandex all
+audit/report on the live, currently-deployed site regardless of what's merely pushed, and that's
+unchanged from last run), just restating the known context rather than treating it as new.
+
+**Standing gap, now two consecutive monthly firings in a row:** this is the second time this
+specific task has landed with no computer access (after 2026-12-12), while the separate daily/
+~3-day indexing & traffic health-check task clearly does have "Require this computer" enabled (it
+used Claude in Chrome successfully as recently as 2026-12-22). If this monthly task's own scheduled-
+task setting doesn't have "Require this computer" turned on, that's very likely why Ahrefs/Bing/
+Yandex keep going unreviewed month after month — flagging this to David plainly in the closing
+message again, since it's his setting to flip, not something fixable from inside a firing that
+doesn't have the capability it would need to fix.
+
+No code changed this pass (Semrush showed nothing new to fix), so no build/push.
