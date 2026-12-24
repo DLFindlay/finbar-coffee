@@ -536,7 +536,7 @@ export const PAGES: PageMeta[] = [
     short: 'Brewing and extraction terms',
     section: 'guide',
     published: STAGE.extractionTerms,
-    modified: STAGE.extractionTerms,
+    modified: '2026-12-24', // keyword-gap direct-answer pass: added a "what does bloom mean" FAQ, quoted/sourced to Seattle Coffee Gear
     live: STAGE.extractionTerms,
     blurb: 'TDS, extraction yield, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature.',
     author: 'finbar',
@@ -641,7 +641,7 @@ export const PAGES: PageMeta[] = [
     short: 'Moka pot gaskets',
     section: 'guide',
     published: STAGE.mokaGaskets,
-    modified: STAGE.mokaGaskets,
+    modified: '2026-12-24', // keyword-gap direct-answer pass: added a "how do I clean a moka pot" FAQ (the broader query, not just the gasket), from facts already sourced on this page
     live: STAGE.mokaGaskets,
     blurb: 'Bialetti sells gaskets by pot size and model, not by diameter. Every set, its part code and what it fits, plus how to care for the seal and valve.',
     author: 'chris',
@@ -773,7 +773,7 @@ export const PAGES: PageMeta[] = [
     short: 'Descaling by water hardness',
     section: 'guide',
     published: STAGE.descaleByWaterHardness,
-    modified: STAGE.descaleByWaterHardness,
+    modified: '2026-12-24', // keyword-gap direct-answer pass: added a step-by-step "how do I actually descale" FAQ, quoted/sourced to Seattle Coffee Gear
     live: STAGE.descaleByWaterHardness,
     author: 'finbar',
     blurb: 'Nespresso’s own schedule runs from monthly on hard water to every 3–6 months on soft. A flat descaling calendar ignores a 3x-plus difference manufacturers already build in.',

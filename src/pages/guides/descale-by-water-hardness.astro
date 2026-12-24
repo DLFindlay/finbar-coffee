@@ -14,7 +14,7 @@ const bestWaterLive = isLive('/guides/best-water-for-coffee/');
 const title = 'How often to descale, based on your water hardness';
 const description =
   'Manufacturer descaling schedules are built around water hardness, not a flat number of months. Here is what Nespresso, De’Longhi and others actually recommend at each hardness band, and the signs that say "now" regardless of the calendar.';
-const CHECKED = '2026-12-08';
+const CHECKED = '2026-12-24';
 
 const S = {
   nespresso: {
@@ -55,6 +55,10 @@ const faq = [
   {
     q: 'Does a prosumer machine (heat exchanger, dual boiler) descale the same way?',
     a: `Not safely as a DIY job in every case. ${S.scgAsking.label} flags that "prosumer heat exchanger and dual boiler machines have complex water circuits where descaling solution can become trapped," and recommends professional descaling for those rather than running the same cycle you'd use on a simpler single-boiler machine.`,
+  },
+  {
+    q: 'How do I actually descale my coffee maker or espresso machine?',
+    a: `${S.scgDescale.label.split(',')[0]}'s general sequence (always check your own manual first, since "steps vary by machine"): empty and remove the water tank, then "mix the descaling solution with water per the product instructions" and refill the tank with it. Run your machine's descaling program if it has one, or manually run the solution through the group head and steam wand in stages, and "let the solution soak for the recommended time between cycles." Empty and rinse the tank thoroughly, then "run two to three full tanks of fresh water through the machine to flush out all descaler residue" before pulling a test shot or two to discard. The whole job takes "about 15 to 30 minutes."`,
   },
 ];
 ---

@@ -8587,6 +8587,46 @@ title match, per the standard David set on 2026-12-13):
   its scope. Flagged as a closer look for a future pass (the existing page's cleaning-method depth
   wasn't separately re-verified beyond the initial grep), not ruled out with full confidence.
 
+**Update, same day (2026-12-24), per David's explicit follow-up instruction:** a title-match
+cannibalization ruling isn't the same as the existing page actually answering the query the way a
+reader (or an AI engine) would type it. For all three items above, went back into the covering page
+and checked whether it contained a direct, quotable, exact-match-phrased answer — not just adjacent
+coverage — and added one where it didn't, building from facts already sourced on that page wherever
+possible:
+
+- **`descale-by-water-hardness.astro`** already had the vinegar-debate FAQ quoted and sourced, so
+  that half needed nothing. What was missing was the actual step-by-step "how do I descale" method
+  itself — added a new FAQ, `"How do I actually descale my coffee maker or espresso machine?"`,
+  with a direct quoted sequence sourced to Seattle Coffee Gear (tank removal, solution mix/refill,
+  run program or manual stages, soak time, flush with 2-3 tanks of fresh water, discard first shots,
+  "about 15 to 30 minutes" total).
+- **`coffee-extraction-terms.astro`** had "bloom" in its glossary but no FAQ phrased as the real
+  query. Added `"What does \"bloom\" mean in coffee brewing, and how long should it take?"`, quoted
+  directly from Seattle Coffee Gear ("that's the bloom," "the sweet spot for most coffees" at
+  30-45 seconds, the water-to-coffee ratio for pour-over/French press), and enriched the glossary
+  definition itself with the CO2-release mechanism. New source `scgBloom` added to the page's
+  `Sources` list.
+- **`moka-pot-gaskets.astro`** — this is the item that was genuinely unresolved, not just
+  under-quoted. Checked the page's existing content and confirmed it already has sourced facts
+  (Bialetti's own care guide) for rinsing, drying, gasket/valve care, and periodic descaling, just
+  never assembled into an answer to the broader query. Added
+  `"How do I clean a moka pot?"` synthesizing those already-sourced facts into one direct answer —
+  no new citation needed since every claim traces to Bialetti's guide already cited on the page.
+  This resolves the open item below.
+
+All three pages: `CHECKED` bumped to `2026-12-24`, `pages.ts` `modified` date overridden to
+`'2026-12-24'` with an inline comment explaining why (existing precedent for this pattern elsewhere
+in the file), full check suite re-run clean (`build` 1482 pages, `check-links` 110347 links/1483
+pages, `check-copy` 1479 pass — confirming the quoted-text em-dash exemption holds for the new
+quotes, `astro check` 0/0/0, `check-creatives` clean), and verified via `grep` against the built
+`dist/` HTML that each new FAQ renders in both the visible markup and the FAQPage JSON-LD schema.
+
+**Standing process change, effective this run and logged into the scheduled task's own prompt so
+future runs do this automatically:** "ruled out as cannibalized" is no longer a dead end. Every
+future candidate ruled out this way gets the same treatment — open the covering page, check for a
+literal exact-match Q&A answer, and add one from already-sourced facts if it's missing — rather than
+being logged as "covered elsewhere" and left alone.
+
 ### Prioritized candidate table (this pass)
 
 | Candidate keyword/topic | Demand signal (free-source) | Niche fit | Cannibalization check | Build-readiness | Status |
@@ -8641,9 +8681,13 @@ These three are reserved in `STAGE` with sourcing already identified (see table 
 written — next session/pass should build from these reservations before restocking the queue
 further, per the standing "restock when the queue drops near empty" rule from earlier passes.
 
-**Open item carried forward:** whether `/guides/moka-pot-gaskets/`'s existing scope actually covers
-general moka-pot cleaning in enough depth to rule out a dedicated "how to clean a moka pot" page,
-or whether that's a genuine remaining gap — flagged above, not resolved this run.
+**Open item — resolved same day (2026-12-24):** whether `/guides/moka-pot-gaskets/`'s existing scope
+actually covers general moka-pot cleaning in enough depth to rule out a dedicated "how to clean a
+moka pot" page. Resolved by adding a direct `"How do I clean a moka pot?"` FAQ to that page (see the
+direct-quote-and-answer update above), built entirely from Bialetti facts already sourced on the
+page. A standalone "how to clean a moka pot" page remains not built — this existing page now
+answers the query directly, which is what ruling a candidate out as cannibalized should have meant
+all along.
 
 ## 2026-12-24 — Connectively (HARO-style) quote claim: 7 quotes claimed for the water-quality request, 6-month reservation window open
 

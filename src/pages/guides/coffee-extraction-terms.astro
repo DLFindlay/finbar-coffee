@@ -24,7 +24,7 @@ const hero = Object.values(heroFiles)[0]?.default;
 const title = 'Brewing and extraction terms: TDS, extraction yield and the Brewing Control Chart';
 const description =
   'TDS, extraction yield, brew ratio, the Golden Cup Standard, channeling and fines, defined from SCA Standard 310-2021 and the peer-reviewed brewing-science literature, with exact numbers and sources.';
-const CHECKED = '2026-12-08';
+const CHECKED = '2026-12-24';
 
 const S = {
   s310: {
@@ -46,6 +46,10 @@ const S = {
   smrke: {
     label: 'Smrke, Eiermann & Yeretzian, Scientific Reports 14:5620 (2024)',
     url: 'https://doi.org/10.1038/s41598-024-55831-x',
+  },
+  scgBloom: {
+    label: 'Seattle Coffee Gear, "What Is Coffee Bloom and Why Does It Matter?"',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/what-is-coffee-bloom',
   },
 };
 
@@ -146,7 +150,7 @@ const GROUPS: Group[] = [
       {
         id: 'bloom',
         name: 'Bloom (pre-infusion, saturation)',
-        def: 'Wetting the grounds with a small amount of water before the main pour and pausing briefly, which lets trapped carbon dioxide escape before the rest of the water goes through.',
+        def: 'Wetting the grounds with a small amount of water before the main pour and pausing briefly, around 30-45 seconds for most coffees. Freshly roasted grounds swell and bubble as trapped CO2 rushes out, which is why the step is also called "blooming."',
       },
       {
         id: 'contact-time',
@@ -205,6 +209,10 @@ const faq = [
   {
     q: 'What counts as “fines” in ground coffee?',
     a: 'A 2024 Scientific Reports study on espresso extraction defines fines as the particles under 100 micrometres in a batch of ground coffee. A higher share of fines reduces how easily water can move through the coffee bed, which slows the flow rate and lengthens extraction time.',
+  },
+  {
+    q: 'What does "bloom" mean in coffee brewing, and how long should it take?',
+    a: `${S.scgBloom.label.split(',')[0]} describes it directly: "If you've ever poured hot water over fresh grounds and watched the coffee swell, bubble, and rise — that's the bloom," caused because "when hot water hits fresh grounds, the CO2 rushes out rapidly, which is what causes the bed to swell and bubble." On timing, it gives "around 30 to 45 seconds" as "the sweet spot for most coffees," warning that "going longer than 45 to 60 seconds starts pulling some extraction during the bloom." For the water itself, it recommends "about twice the weight of water as coffee" for pour-over and French press, for example 30 g of water against 15 g of coffee.`,
   },
 ];
 ---
@@ -280,6 +288,7 @@ const faq = [
       { ...S.liang, note: 'equilibrium extraction yield and how yield and TDS relate to brew ratio and grind size in full immersion' },
       { ...S.cameron, note: 'channeling (inhomogeneous extraction) and the non-monotonic grind-size-versus-yield finding' },
       { ...S.smrke, note: 'the definition of fines and their effect on bed permeability and flow' },
+      { ...S.scgBloom, note: 'what bloom is, why CO2 release causes it, timing and the water-to-coffee ratio to use' },
     ]}
   />
 </Article>
