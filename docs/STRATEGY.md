@@ -8713,3 +8713,107 @@ but nothing tracked a quote already claimed on the platform itself through to ou
 that gap rather than overloading an unrelated task. The task is set to stop itself once the request
 is confirmed closed/expired or a pickup is confirmed and logged, whichever comes first, rather than
 running indefinitely past relevance.
+
+## Weekly content-publishing run (2026-12-24, second run this day) — queue replenished, shipped `/guides/how-to-clean-a-french-press/` (staged, live 2026-12-27)
+
+Ran the finalized Content Publishing Pipeline (STRATEGY.md's own section above) end to end. This
+run had no Chrome/device-bridge access (cloud-only scheduled session), which bears on steps 3 and
+7b below.
+
+**Step 0 — queue runway check.** Before picking, three unwritten `STAGE` reservations remained
+(`howToCleanAFrenchPress` 2026-12-27, `howIsDecafMade` 2026-12-30, `pourOverVsDripCoffeeMaker`
+2027-01-05). Building one this run would drop that to two, under the ~3 floor, so a fresh
+keyword-gap pass ran first, via the `seo-strategy` skill's documented DataForSEO workflow against
+the Alexandria/Firecrawl `dataforseo` provider (credits were available, no 402; no Chrome fallback
+was needed). `keywords/ideas` on broad seeds (coffee grinder, pour-over, moka pot, espresso) mostly
+returned brand-navigational/vanity terms (Dutch Bros, Nespresso, Lavazza) and was discarded per the
+skill's own auto-reject rule. Narrower `keywords/suggestions` seeds found real gaps:
+- **"Can you reuse coffee grounds?"** — 1,300 MSV core term (plus brew-method variants: French
+  press, cold brew, moka pot, pour-over), competition ≈0. Confirmed zero prior site coverage via
+  `grep -rliE "reuse.{0,20}grounds"`. Reserved as `canYouReuseCoffeeGrounds: '2027-01-11'`,
+  answerable from the extraction-yield science already sourced on `coffee-extraction-terms.astro`.
+- **Water temperature for coffee, by brew method** — "pour over coffee water temperature" 1,600
+  MSV, "french press coffee water temperature" 1,900 MSV, "coffee water temperature" 1,000 MSV, all
+  at 0.05-0.21 competition. Zero dedicated page exists (only passing mentions across
+  `brewing-by-roast-level`, `grind-size-is-the-recipe`, `pour-over-troubleshooting` and others).
+  Reserved as `waterTemperatureByBrewMethod: '2027-01-14'`, buildable from the SCA Golden Cup
+  Standard and WBC espresso-temperature rules already cited elsewhere on site.
+- **Explicitly excluded as commercial-intent noise**, same discipline as the 2026-12-08
+  coffee-bean-storage exclusion: "coffee bean storage container[s]" (mostly product-buying queries
+  for a specific container, not informational), "espresso puck prep [tools/kit]" (tool-buying
+  queries, comp≈1).
+- **Explicitly ruled out as already cannibalized with a direct exact-match answer in place**
+  (checked the actual page content, not just a title match, per the standing 2026-12-24 process):
+  "espresso crema" / "what is crema" / "no crema on espresso" — `espresso-troubleshooting.astro`'s
+  FAQ already answers "Why does my espresso have no crema?" verbatim, and `what-is-espresso.astro`
+  already defines crema directly ("Crema is the layer of fine foam on top of a fresh espresso.").
+  "coffee TDS" — already the lead subject of `coffee-extraction-terms.astro`'s title and glossary.
+  "descaling espresso machine" (5,400 MSV, but almost entirely product-brand queries once
+  Breville/De'Longhi variants are excluded) — the generic/vinegar-debate query is already answered
+  directly in `descale-by-water-hardness.astro`'s FAQ (added this same day, see the entry above).
+  No FAQ additions were made to these pages this run beyond what the prior same-day pass already
+  added; nothing new to add was found.
+
+**Step 1-2 — picked and wrote `/guides/how-to-clean-a-french-press/`.** Earliest-dated unwritten
+reservation, live 2026-12-27 (3 days out). Confirmed distinct from
+`french-press-troubleshooting.astro` (taste diagnosis only, never physical cleaning) and
+`how-often-to-clean-a-coffee-grinder.astro` (grinders, not the press). Sourced to two independent,
+non-competitor sources found via WebSearch and WebFetch: Masterclass's own guide and Homes &
+Gardens' barista-sourced piece (Laura Honey, a qualified barista). They agree on method (dish soap
+wash, overnight vinegar soak for a deep clean, baking-soda paste for stains, never pour grounds
+down the sink) but genuinely disagree on deep-clean cadence: Masterclass says "occasionally", the
+Homes & Gardens barista says specifically once a week. Both details are in the page, as a real
+"sources disagree" callout rather than a flattened single answer. `FAQPage` and `HowTo` schema
+added; bidirectional cross-links added to/from `french-press-troubleshooting` and
+`how-often-to-clean-a-coffee-grinder`, one-way to `coffee-to-water-ratio`.
+
+**Step 3 — no hero photo.** Sourcing a real photo requires Claude in Chrome + the device bridge
+(CLAUDE.md's stock-photography section), neither available in this cloud-only scheduled run.
+Per CLAUDE.md/the pipeline's own instruction, the page ships without a hero rather than with an AI
+image. `npm run check-creatives` correctly flags this (`2026-12-27 /guides/how-to-clean-a-french-press/
+— no ArticleHero and no DiagramFigure`); flagging it here so a session with Chrome/device access
+sources one before, or shortly after, 2026-12-27.
+
+**Step 4-5 — links, schema, glossary.** Two outbound links (Masterclass, Homes & Gardens), both
+new domains for this site, neither a named Tier-1 competitor. No claims required a DOI/paper link
+(this is a practical cleaning guide, not a science piece). No glossary terms used warranted a
+first-mention link. Internal links: 3 (within the ~5-10/2,000-words target for the page's length).
+
+**Step 6 — build/verify.** Full suite clean: `build` 1483 pages, `check-links` 110,389
+links/1,484 pages resolve, `check-copy` 1,480 pass, `astro check` 0/0/0 across 392 files,
+`check-mobile` 1,482 pages fit 320px with frozen table columns intact (no table on this page; ran
+anyway per the standing rule). Also built into a scratch `outDir` with
+`FINBAR_BUILD_DATE=2026-12-27` to simulate the page actually live, and reran `check-copy` against
+that build: clean, `noindex` correctly absent, `FAQPage`/`HowTo` schema present in the output.
+One copy fix caught on manual re-read (not by any script): a confusing section heading ("Where the
+method actually came from gets a mechanical detail") was reworded to "Grounds disposal and the
+wash itself" before the final check-copy/astro-check pass.
+
+**Step 7 — push, no indexing submission needed yet.** No Netlify/GSC/Bing step was run this pass:
+the new page isn't live until 2026-12-27, so per the pipeline's own rule ("only submit URLs that
+are actually live") there's nothing to submit yet, and no Chrome/device access was available this
+run regardless. The two pages shipped same-day in the prior run today
+(`iced-coffee-vs-cold-brew`, `single-origin-vs-blend-coffee`) are the separate daily
+indexing-watch task's responsibility going forward, not re-checked here. `how-to-clean-a-french-press`
+goes on the list for Bing URL Submission + GSC "Request indexing" on the first content-publishing
+run after 2026-12-27, once a Netlify deploy has actually put it live.
+
+**Step 7b — Connectively request #98108.** Skipped this run: no Chrome/device bridge available
+(cloud-only scheduled session). The 6-month reservation window (claimed 2026-12-24, running to
+~2027-06-24) isn't anywhere near its expiry yet, so nothing is at risk from one skipped check; a
+dedicated monthly scheduled task already covers this independently of this pipeline run.
+
+**Queue health after this run:** two unwritten reservations remain from before this run
+(`howIsDecafMade` 2026-12-30, `pourOverVsDripCoffeeMaker` 2027-01-05), plus the two added this run
+(`canYouReuseCoffeeGrounds` 2027-01-11, `waterTemperatureByBrewMethod` 2027-01-14) — four in total,
+comfortably above the ~3 floor for next week's pick.
+
+**To David:** published a new guide this week, "How to clean a French press" (daily wash + weekly
+deep clean, Masterclass vs. a Homes & Gardens barista on cadence), staged to go live 2026-12-27 —
+`src/pages/guides/how-to-clean-a-french-press.astro`. It has no hero photo yet; this scheduled run
+had no access to Chrome, which real-photo sourcing needs, so flagging that for a session that does.
+Also restocked the content queue with two new researched, high-demand/low-competition topics
+("can you reuse coffee grounds", "water temperature by brew method") since only 3 unwritten
+reservations were left. Queue now has 4 reservations in hand. The Connectively quote-claim
+follow-up (request #98108) was skipped this run for lack of Chrome access; its separate monthly
+task still covers it and the window isn't close to expiring.

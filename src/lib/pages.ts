@@ -205,6 +205,14 @@ export const STAGE = {
   howToCleanAFrenchPress: '2026-12-27', // keyword-gap: staged — physical cleaning method (baking soda/vinegar/grounds disposal), distinct from french-press-troubleshooting.astro's taste-diagnosis scope; completes the "clean your gear" pairing alongside how-often-to-clean-a-coffee-grinder
   howIsDecafMade: '2026-12-30', // keyword-gap: staged — production process (Swiss Water vs. solvent methods), distinct angle from decaf-grind-size.astro (grind-setting adjustment only); genuine science/safety nuance between methods
   pourOverVsDripCoffeeMaker: '2027-01-05', // keyword-gap: staged — equipment/method comparison; only passing mentions of "drip coffee maker" exist on site (coffee-extraction-terms, coffee-ratio-by-brew-method), no dedicated comparison page
+  // Sixth keyword-gap research pass (2026-12-24, DataForSEO via Alexandria, queue-replenishment
+  // step 0 — triggered because only 3 unwritten reservations remained before this week's pick).
+  // Both below are genuine, unbuilt gaps: zero site coverage confirmed by grep across
+  // src/pages/guides before reserving, high-demand/near-zero-competition per DataForSEO, and
+  // buildable from data already sourced elsewhere on site (extraction-yield science, WBC/SCA
+  // temperature standards already cited in coffee-extraction-terms.astro and what-is-espresso.astro).
+  canYouReuseCoffeeGrounds: '2027-01-11', // keyword-gap: staged — "can you reuse coffee grounds" family, 1300 MSV core term, ~0 competition, zero prior site coverage; answer from extraction-yield science already sourced on coffee-extraction-terms.astro (second extraction pulls far less of the solubles, cross-checked for french press/pour-over/cold brew/moka pot variants in the query data)
+  waterTemperatureByBrewMethod: '2027-01-14', // keyword-gap: staged — "water temperature for coffee/pour-over/french press" family, 1000-1900 MSV per phrasing, 0.05-0.21 competition, zero dedicated page (only passing mentions across brewing-by-roast-level, grind-size-is-the-recipe, pour-over-troubleshooting etc.); a by-method reference table built from SCA Golden Cup Standard (195-205°F) and the WBC espresso rules (90.5-96°C) already cited elsewhere on site
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -938,7 +946,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.howOftenToCleanAGrinder,
     author: 'kevin',
     blurb: 'Breville and Seattle Coffee Gear both say monthly for a home burr grinder, with the brush-and-Grindz method, and why neither recommends rice.',
-    related: ['/guides/burr-replacement-timing/', '/guides/grinder-retention-explained/', '/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/'],
+    related: ['/guides/burr-replacement-timing/', '/guides/grinder-retention-explained/', '/guides/static-in-grounds/', '/guides/stepped-vs-stepless-grinders/', '/guides/how-to-clean-a-french-press/'],
   },
   {
     path: '/guides/best-way-to-store-coffee-beans/',
@@ -998,7 +1006,19 @@ export const PAGES: PageMeta[] = [
     live: STAGE.frenchPressTroubleshooting,
     author: 'caitriona',
     blurb: 'Seattle Coffee Gear and Complete Home Barista agree: muddiness and bitterness are two different problems with two different fixes.',
-    related: ['/guides/pour-over-troubleshooting/', '/guides/coffee-extraction-terms/', '/guides/coffee-to-water-ratio/', '/guides/best-coffee-grinders/'],
+    related: ['/guides/pour-over-troubleshooting/', '/guides/coffee-extraction-terms/', '/guides/coffee-to-water-ratio/', '/guides/best-coffee-grinders/', '/guides/how-to-clean-a-french-press/'],
+  },
+  {
+    path: '/guides/how-to-clean-a-french-press/',
+    title: 'How to clean a French press (daily wash and weekly deep clean)',
+    short: 'How to clean a French press',
+    section: 'guide',
+    published: STAGE.howToCleanAFrenchPress,
+    modified: STAGE.howToCleanAFrenchPress,
+    live: STAGE.howToCleanAFrenchPress,
+    author: 'kevin',
+    blurb: 'Masterclass and a Homes & Gardens barista agree on the method, dish soap, vinegar and baking soda, but disagree on how often a deep clean is actually needed.',
+    related: ['/guides/french-press-troubleshooting/', '/guides/how-often-to-clean-a-coffee-grinder/', '/guides/coffee-to-water-ratio/'],
   },
   {
     path: '/guides/espresso-troubleshooting/',

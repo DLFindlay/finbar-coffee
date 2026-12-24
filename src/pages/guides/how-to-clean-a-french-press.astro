@@ -1,0 +1,188 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema, howToSchema } from '../../lib/schema';
+
+/**
+ * "How to clean a French press" (the physical method: baking soda, vinegar, grounds disposal) is
+ * a long-running, heavily syndicated query (Masterclass, Homes & Gardens, Yahoo, The Kitchn,
+ * Mashed, coffeeness.de) that this site didn't yet have a dedicated page for. Confirmed distinct
+ * from french-press-troubleshooting.astro, which diagnoses taste problems (muddy, bitter, weak)
+ * and never covers the physical cleaning method, and from how-often-to-clean-a-coffee-grinder.astro,
+ * which is about grinders, not the press itself. Sourced to two independent, non-competitor
+ * sources: Masterclass's own guide and Homes & Gardens' barista-sourced piece (Laura Honey, a
+ * qualified barista). They largely agree on method (dish soap wash, vinegar soak for a deep
+ * clean, baking-soda paste for stains, never pour grounds down the sink) but genuinely disagree
+ * on cadence: Masterclass says a deep clean is only needed "occasionally", while Homes & Gardens'
+ * barista recommends one specifically once a week, a real "sources disagree" callout rather than a
+ * single flattened number.
+ */
+const title = 'How to clean a French press (daily wash and weekly deep clean)';
+const description =
+  'Masterclass and a qualified barista at Homes & Gardens agree on the method, dish soap, a vinegar soak and baking soda for stains, but disagree on how often a deep clean is needed.';
+const CHECKED = '2026-12-24';
+const troubleshootingLive = isLive('/guides/french-press-troubleshooting/');
+const grinderCleanLive = isLive('/guides/how-often-to-clean-a-coffee-grinder/');
+const ratioLive = isLive('/guides/coffee-to-water-ratio/');
+
+const S = {
+  masterclass: {
+    label: 'Masterclass, “How to Clean a French Press in 5 Simple Steps”',
+    url: 'https://www.masterclass.com/articles/how-to-clean-french-press',
+  },
+  hg: {
+    label: 'Homes & Gardens, “How to clean a French press: a barista’s advice for a spotless cafetière”',
+    url: 'https://www.homesandgardens.com/uk/advice/how-to-clean-a-French-press',
+  },
+};
+
+const faq = [
+  {
+    q: 'How often should I deep clean a French press?',
+    a: `The two sources disagree. ${S.masterclass.label.split(',')[0]} says regular washing after each use is usually enough, and a vinegar deep clean is only needed "occasionally". ${S.hg.label.split(',')[0]}'s barista, Laura Honey, is more specific: she says "you should only need to do a deep French press clean once a week." Given that split, treat weekly as the safer default if you brew daily, and stretch it out if you wash thoroughly after every use already.`,
+  },
+  {
+    q: 'Can I pour French press grounds down the sink?',
+    a: `No, both sources are explicit about this. ${S.masterclass.label.split(',')[0]} warns that grounds can clog the drain or damage a garbage disposal, and recommends scooping them into the trash or compost with a rubber spatula or wooden spoon rather than metal, which can scratch the glass carafe. ${S.hg.label.split(',')[0]} agrees: compost, food waste bin, or garbage, never the sink.`,
+  },
+  {
+    q: 'How do I deep clean a French press with vinegar?',
+    a: `${S.masterclass.label.split(',')[0]}'s method: fill the carafe with one cup of distilled white vinegar, top up with hot water, reassemble so every part is submerged, and let it soak overnight. ${S.hg.label.split(',')[0]} gives a milder ratio for the filter and plunger parts specifically, a 4:1 water-to-white-vinegar mix soaked for a few hours or overnight, then rinsed in warm soapy water.`,
+  },
+  {
+    q: 'What removes stains from a French press carafe?',
+    a: `Baking soda, per both sources. ${S.masterclass.label.split(',')[0]} says to make a paste of baking soda and water and gently scrub until stains lift. ${S.hg.label.split(',')[0]} cites the same approach from a separate cleaning expert, and a stronger version (1 tablespoon of baking soda in 1 cup of hot water, left in the press at least 30 minutes, then rinsed) for stubborn buildup.`,
+  },
+  {
+    q: 'Can a French press go in the dishwasher?',
+    a: `${S.hg.label.split(',')[0]} says to check the manufacturer's guide first, since not every model is dishwasher-safe, but if it is, empty the grounds, separate the parts, and place them on the top rack. Neither source recommends it as the default method; both treat hand-washing as the normal routine.`,
+  },
+  {
+    q: 'Why does my French press need drying completely before storing?',
+    a: `${S.masterclass.label.split(',')[0]} warns that leftover moisture can cause mold or oxidize stainless-steel parts if the press is put away damp. Air-drying on a rack, or wiping dry immediately with a lint-free cloth, is what both sources recommend before reassembling and storing.`,
+  },
+];
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/how-to-clean-a-french-press-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.howToCleanAFrenchPress}
+  eyebrow="Maintenance"
+  author="kevin"
+  schema={[
+    faqSchema(faq),
+    howToSchema({
+      name: 'How to clean a French press',
+      description: 'Wash after each use, deep clean with a vinegar soak, and lift stains with baking soda.',
+      path: '/guides/how-to-clean-a-french-press/',
+      supply: ['Dish soap', 'Distilled white vinegar', 'Baking soda'],
+      tool: ['Rubber spatula or wooden spoon', 'Soft cloth or sponge', 'Drying rack or lint-free cloth'],
+      steps: [
+        { name: 'Empty the grounds', text: 'Scoop grounds into the trash or compost with a spatula or wooden spoon, never down the sink.' },
+        { name: 'Take it apart and rinse', text: 'Disassemble the plunger and rinse every part under warm water.' },
+        { name: 'Wash with dish soap', text: 'Fill the carafe with hot water and a few drops of dish soap, reassemble the plunger, and work it up and down to clean the mesh.' },
+        { name: 'Rinse again', text: 'Drain the soapy water and rinse every component clean.' },
+        { name: 'Dry completely', text: 'Air-dry on a rack or wipe dry with a lint-free cloth before reassembling and storing.' },
+      ],
+    }),
+  ]}
+>
+  {hero && <ArticleHero src={hero} alt="A disassembled French press being washed in a kitchen sink" />}
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> wash the French press after every use with hot water and dish
+      soap, working the plunger up and down to clean the mesh filter, then dry it completely before
+      storing. For a deeper clean, Masterclass and a Homes & Gardens barista both recommend an
+      overnight vinegar soak and a baking-soda paste for stains, though they disagree on how often
+      that deep clean is actually needed. Never pour grounds down the sink.
+    </p>
+  </div>
+
+  <h2>The daily wash</h2>
+  <p>
+    Both sources describe the same basic routine for after each brew.
+    {S.masterclass.label.split(',')[0]} lists it as five steps (
+    <a href={S.masterclass.url} target="_blank" rel="noopener noreferrer">Masterclass</a>
+    ): empty the grounds into the trash or compost, never the sink, using a rubber spatula or
+    wooden spoon rather than metal, which can scratch or chip the glass; take the parts apart and
+    rinse them under warm water; refill the carafe with hot water and a few drops of dish soap,
+    then plunge the reassembled filter up and down several times to work the soap through the
+    mesh and lift oils; drain and rinse again; and dry, either on a rack or immediately with a
+    lint-free cloth or paper towel.
+  </p>
+  <p>
+    {S.hg.label.split(',')[0]} (
+    <a href={S.hg.url} target="_blank" rel="noopener noreferrer">Homes &amp; Gardens</a>
+    ), quoting qualified barista Laura Honey, adds one habit worth picking up between full washes:
+    remove the plunger and fill the carafe with cold water right after pouring your coffee, so
+    grounds don't sit and stain the glass while the press waits to be washed properly.
+  </p>
+
+  <h2>Grounds disposal and the wash itself</h2>
+  <p>
+    Grounds belong in the trash or compost, not the drain, on both accounts: {S.masterclass.label.split(',')[0]}
+    warns they can clog a sink drain or damage a garbage disposal, and {S.hg.label.split(',')[0]} says
+    the same, suggesting a fine sieve if you want a cleaner scoop. For the wash itself, Homes &amp;
+    Gardens' barista uses hot water with dish soap and a soft cloth or sponge, then a final rinse
+    with warm water plunged through as if brewing, to dislodge anything left behind before
+    emptying and rinsing a last time.
+  </p>
+
+  <h2>The deep clean: vinegar and baking soda, how often is disputed</h2>
+  <p>
+    For a deeper clean beyond the daily wash, both sources reach for the same two household
+    ingredients but describe slightly different methods. {S.masterclass.label.split(',')[0]} soaks
+    the whole assembled carafe overnight in one cup of distilled white vinegar topped up with hot
+    water. {S.hg.label.split(',')[0]} instead soaks just the filter and plunger parts in a 4:1
+    water-to-white-vinegar mix for a few hours or overnight, then rinses them in warm soapy water
+    before reassembling. For stains on the carafe itself, both point to baking soda: a paste of
+    baking soda and water scrubbed gently until the marks lift, or a stronger soak (1 tablespoon
+    of baking soda in 1 cup of hot water, left in the press at least 30 minutes) for buildup the
+    paste alone doesn't clear.
+  </p>
+  <p>
+    The two sources genuinely disagree on cadence, though. {S.masterclass.label.split(',')[0]} says
+    the deep clean is only needed "occasionally" if the daily wash is thorough, with no fixed
+    schedule given. {S.hg.label.split(',')[0]}'s barista is specific: "you should only need to do a
+    deep French press clean once a week." Neither is wrong so much as pitched at a different
+    baseline, so a daily drinker who skips steps in the quick wash is closer to the weekly
+    recommendation, while someone washing carefully every time can likely stretch it further.
+  </p>
+
+  <h2>What about the dishwasher?</h2>
+  <p>
+    {S.hg.label.split(',')[0]} says to check the manufacturer's own guide first, since not every
+    French press model tolerates a dishwasher cycle, but where it's allowed the parts go on the
+    top rack, separated, with the grounds already emptied out. Neither source treats the dishwasher
+    as the default method; hand-washing after each use is the baseline both describe, with the
+    dishwasher as an occasional option rather than a routine.
+  </p>
+
+  <p>
+    Cleaning the press itself is a separate question from{' '}
+    {troubleshootingLive && (
+      <>diagnosing a bad-tasting cup, which our <a href="/guides/french-press-troubleshooting/">French press troubleshooting</a> guide covers symptom by symptom</>
+    )}
+    {!troubleshootingLive && <>diagnosing a bad-tasting cup</>}
+    {troubleshootingLive && grinderCleanLive && ', and '}
+    {grinderCleanLive && (
+      <>from keeping the <a href="/guides/how-often-to-clean-a-coffee-grinder/">grinder itself</a> clean, which runs on its own monthly cadence</>
+    )}
+    {(troubleshootingLive || grinderCleanLive) && '. '}
+    {ratioLive && <>If the cup tastes weak or sour once the press is spotless, check your <a href="/guides/coffee-to-water-ratio/">coffee-to-water ratio</a> before anything else.</>}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.masterclass, note: 'five-step wash, grounds disposal, overnight vinegar soak, baking-soda stain paste, drying' },
+      { ...S.hg, note: 'barista-sourced method, weekly deep-clean cadence, dishwasher guidance, cold-water rinse habit' },
+    ]}
+  />
+</Article>
