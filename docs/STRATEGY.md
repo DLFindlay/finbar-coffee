@@ -8509,3 +8509,40 @@ section for the same constraint applied elsewhere):
 **Net result: 17 of 18 live and correct, 1 dead (the findly.tools "Featured on" badge — flagged for
 David's call above), 1 normal DOI redirect (no action needed), no code changes made this run.**
 Next run should re-check the findly.tools badge first and otherwise re-sweep the full list.
+## 2026-12-24 — Scheduled social-posting run: Instagram image post for the brew-ratio-maths guide
+
+Ran the recurring social-posting task. Rebased onto `origin/claude/eager-ritchie-7ml0nu` first.
+Priority check: no Pinterest pin was due (both previously-tracked articles,
+`how-to-zero-a-grinder-dial` and `water-hardness-by-state`, already have both their Instagram post
+and Pinterest pin logged). Listed every live guide/recipe page via `src/lib/pages.ts` sorted by
+`published` date and diffed against `data/social-post-log.json`: well over a dozen live articles
+published since 2026-12-11 had no log entry yet. Picked the oldest, `/guides/brew-ratio-maths
+-without-the-guesswork/` (published 2026-12-11), which the 2026-12-14 run's own log entry had
+already flagged as "still due for its own post in a future run" and which no run since has picked
+up.
+
+Generated the Instagram card with `generate_article_card.py` (1080x1350, plain photo crop, no baked
+-in text) from the article's own hero (`brew-ratio-maths-hero.jpg` — a barista pouring from a
+gooseneck kettle onto a glass brewer on a scale). Committed it to David's Downloads via the device
+bridge, then posted it via Claude in Chrome on the logged-in `finbarcoffeeco` account (no ads-
+consent interstitial this run). Caption: one-line hook ("Same ratio, any size."), two short
+sentences on the percentage-of-water-weight method, a link back to the article, 5 hashtags — no
+em dash, no "X, not Y" construction, per the standing caption-style rules. Added real alt text
+describing the actual photo rather than relying on Instagram's auto-generated one. Left "Add AI
+label" off (real stock photo). Live post: https://www.instagram.com/p/DhUw7fjgMxZ/
+
+Note on tooling: Claude in Chrome's `file_upload` tool rejected the Windows-path spelling of the
+staged file (`C:\Users\david\Downloads\...`) with "only files this session is allowed to read can
+be uploaded" even though the device bridge had just written it there and `device_list_dir`
+confirmed it existed — uploading the same file by its path inside this container
+(`/mnt/user-data/outputs/...`) worked immediately. Worth remembering for future runs: stage to
+Downloads only if something later needs the file on David's machine itself; for the Chrome upload
+step, pass the container path, not the device path.
+
+Logged `heroPostedInstagram: "2026-12-24"` / `heroPostedPinterest: null` for this article in
+`data/social-post-log.json`. Per the cadence rule, the Pinterest pin for this same article is left
+for a future run (1-2 days out), not posted same-day. Backlog note: with well over a dozen live
+articles still unlogged, future runs will keep finding a per-article post due before the quote-card
+fallback is ever reached — that's expected given the cadence (one per run) versus publish volume,
+not a bug, but it does mean quote-card entries in `data/social-quotes.json` (all still unposted)
+may keep waiting indefinitely unless a run is ever idle on the per-article front.
