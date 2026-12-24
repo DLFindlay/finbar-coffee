@@ -8470,3 +8470,42 @@ message again, since it's his setting to flip, not something fixable from inside
 doesn't have the capability it would need to fix.
 
 No code changed this pass (Semrush showed nothing new to fix), so no build/push.
+
+## 2026-12-24: External link-rot check
+
+First run of this new quarterly task (added 2026-12-12 as part of the automation-stack review —
+`scripts/check-links.mjs` covers internal links on every build, but nothing previously checked
+whether external citation links stay live). Scope: every external (non-finbarcoffee.com)
+`href="http..."` across `src/pages/**/*.astro`, per CLAUDE.md's "Outbound links for science-backed
+articles" section. Affiliate/retailer links (Amazon etc.) are **out of scope here** — confirmed via
+this doc's 2026-12-08 Ahrefs-sweep decision log that the monthly Semrush/Ahrefs/Bing technical-SEO
+sweep already covers external 3XX/5XX on those (e.g. the `amazon.com/s?k=...` 503 false-positive
+entry above); no affiliate links were found in this pass's scope anyway, since none of the 18
+external URLs found were Amazon/retailer links.
+
+**18 distinct external URLs checked** (fetched directly; none required a shell request, since the
+container's own network allowlist doesn't reach arbitrary external hosts — see CLAUDE.md's Amazon
+section for the same constraint applied elsewhere):
+
+| URL | Status |
+|---|---|
+| `1zpresso.coffee/j-ultra/` | OK |
+| `adssettings.google.com` | OK (known redirect to an auth-state-dependent page — already documented above as expected, not re-checked as an issue) |
+| `aiindex.tools` (About page "Featured on" badge) | OK |
+| `cinderandcup.shop/blogs/.../coffee-grind-size-guide-...` | OK |
+| `coffeegeek.com/techniques/one-to-fourteen/` | OK |
+| `doi.org/10.1063/5.0319611` | OK — resolves via a normal 302 to `aipp.silverchair-cdn.com/article-minimal/3396119` (Physics of Fluids, "Under pressure: Poroelastic regulation of flow in espresso brewing"), which loads fine. This is DOI's standard resolution behavior, not link rot — no action needed. |
+| `findly.tools/finbar-coffee?utm_source=finbar-coffee` (About page "Featured on" badge) | **Dead.** The findly.tools domain itself is up and other listing pages on it (e.g. `/k2shell`) load fine, but `/finbar-coffee` (with or without the query string, with or without a trailing slash) and the `/coffee` category page both return a client error. No Wayback Machine snapshot exists for this URL (`archived_snapshots` empty). A web search turns up no live findly.tools listing for Finbar Coffee anywhere. This looks like the directory listing itself was removed or delisted, not a URL typo — not a citation-link swap I can safely make unilaterally, since there's no equivalent page to redirect to and the badge's claim ("Featured on Findly.tools") may no longer be true. **Not fixed — flagged for David:** either resubmit to findly.tools and restore the badge once re-listed, or remove the "Featured on Findly.tools" badge from `about.astro` (lines 96–98) if the listing is confirmed gone for good. |
+| `help.acaia.co/hc/.../Orbit-Grinder-Glossary` | OK |
+| `sca.coffee/sca-news/.../coffee-staling-bjcx7` | OK |
+| `toolifyhub.tools` + `toolifyhub.tools/tools/percentage-calculator` | OK |
+| `www.combien-coute.net/cappuccino/irlande/` | OK |
+| `www.mahlkoenig.com/blogs/news/flat-vs-conical-burr` | OK |
+| `www.nhs.uk/conditions/repetitive-strain-injury/` | OK |
+| `www.sciencefocus.com/science/one-change-home-coffee-taste-better` | OK |
+| `www.scottrao.com/blog/2017/10/20/immersion-vs-percolation` | OK |
+| `www.youtube.com/watch?v=1oB1oDrDkHM` (James Hoffmann V60 video) | OK — YouTube served a bot-protection page to the fetch tool, but title/channel/upload-date metadata confirmed the video is live; this is an automated-fetch artifact, not evidence of a dead video, same class of false-positive as the documented Ahrefs/Amazon one above. |
+
+**Net result: 17 of 18 live and correct, 1 dead (the findly.tools "Featured on" badge — flagged for
+David's call above), 1 normal DOI redirect (no action needed), no code changes made this run.**
+Next run should re-check the findly.tools badge first and otherwise re-sweep the full list.
