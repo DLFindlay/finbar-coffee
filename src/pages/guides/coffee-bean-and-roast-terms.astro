@@ -173,6 +173,7 @@ const allTerms = GROUPS.flatMap((g) => g.terms);
 const tastingLive = isLive('/guides/coffee-tasting-terms/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const espressoLive = isLive('/guides/what-is-espresso/');
+const singleOriginLive = isLive('/guides/single-origin-vs-blend-coffee/');
 
 const faq = [
   {
@@ -258,6 +259,11 @@ const faq = [
     {extractionLive && <> <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a>,</>}
     {espressoLive && <> and <a href="/guides/what-is-espresso/">what is espresso?</a></>}
   </p>
+  {singleOriginLive && (
+    <p>
+      For the buying decision these terms feed into, see <a href="/guides/single-origin-vs-blend-coffee/">single origin vs blend coffee</a>: what each actually gets you, and why roasters choose one over the other.
+    </p>
+  )}
 
   <Faq items={faq} />
 

@@ -1,0 +1,199 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Free-source keyword-gap pass (2026-12-24, see STRATEGY.md's dated entry). "Iced coffee vs cold
+ * brew" is a recurring comparison across retailer/brand blogs and lifestyle syndication
+ * (Breville, Seattle Coffee Gear, Gear Patrol, Masterclass, and wide AOL/Yahoo syndication of the
+ * same underlying piece) but wasn't yet a page here -- grep across src/pages/guides for "iced
+ * coffee" returned zero hits before this page, and nitro-vs-regular-cold-brew/
+ * cold-brew-dilution-calculator both assume the reader already knows what cold brew is rather
+ * than explaining how it differs from iced coffee in the first place.
+ *
+ * Genuine sources-disagree angle: Breville's own blog repeats the popular claim that cold brew is
+ * both "sweeter" and "less acidic" than iced hot-brewed coffee. The Specialty Coffee Association's
+ * own published sensory-analysis research (a peer-style panel study, not marketing copy) tested
+ * that exact claim and found partial support, not full support: cold brew measured slightly less
+ * acidic (higher pH, lower perceived sourness), but sweetness wasn't among the differences the
+ * panel actually detected -- the measured sensory difference was "floral," not "sweet." That's a
+ * genuine, sourced correction to a widely-repeated claim, exactly the kind of callout this site's
+ * AEO positioning is built around.
+ */
+const title = 'Iced coffee vs cold brew: what actually differs';
+const description =
+  "Iced coffee is hot-brewed coffee cooled over ice; cold brew is steeped 12-24 hours in cool water. A Specialty Coffee Association sensory study backs the \"less acidic\" claim with real numbers, but not the popular \"sweeter\" one.";
+const CHECKED = '2026-12-24';
+const dilutionLive = isLive('/cold-brew-dilution-calculator/');
+const nitroLive = isLive('/guides/nitro-vs-regular-cold-brew/');
+const ratioLive = isLive('/guides/coffee-ratio-by-brew-method/');
+
+const S = {
+  breville: {
+    label: 'Breville, "Cold Brew vs. Iced Coffee"',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/cold-brew-vs-iced-coffee',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, "Iced Coffee Vs. Cold Brew"',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/iced-coffee-vs-cold-brew',
+  },
+  sca: {
+    label: 'Specialty Coffee Association, "Cold vs. Iced: Using Sensory Analysis to Test the Claim that Cold Brew is Sweeter and Less Acidic"',
+    url: 'https://sca.coffee/sca-news/25/issue-19/cold-vs-iced-using-sensory-analysis-to-test-the-claim-that-cold-brew-is-sweeter-and-less-acidic',
+  },
+};
+
+// Illustrative process steps, both sources, not an invented house method.
+const STEPS = {
+  iced: ['Brew hot, as usual', 'Pour over ice (or cool to room temp first)', 'Serve'],
+  cold: ['Coarse grounds + cool/room-temp water', 'Steep 12-24 hours', 'Filter out the grounds', 'Serve over ice'],
+};
+
+const faq = [
+  {
+    q: 'Is iced coffee just cold brew with ice?',
+    a: `No. ${S.breville.label.split(',')[0]} and ${S.scg.label.split(',')[0]} agree on the core distinction: iced coffee is hot-brewed coffee, brewed as usual (or directly over ice, adjusting the ratio for melt), then cooled; cold brew is steeped from the start in cool or room-temperature water, with no heat involved anywhere in the process.`,
+  },
+  {
+    q: 'How long does cold brew actually take?',
+    a: `${S.breville.label.split(',')[0]} gives 12 to 24 hours, usually overnight, for coarsely ground beans steeping in cool or room-temperature water. ${S.scg.label.split(',')[0]} describes the same slow extraction, citing dedicated steepers like the Toddy and slow-drip brewers like the Bruer as common home setups. Iced coffee has no steep step at all.`,
+  },
+  {
+    q: 'Is cold brew really less acidic than iced coffee?',
+    a: `Partly confirmed by real research, not just marketing copy. The ${S.sca.label.split(',')[0]}'s own sensory-analysis study measured cold-brewed coffee at a consistently higher pH than hot-brewed (equilibrium TDS 3.76-3.98% for cold vs. 4.27% for hot, extraction yield 19.55-20.74% vs. 22.28%), and its tasting panel separately rated hot-brewed coffee as more "sour" -- a result the study's authors say "matched the pH readings." They call the less-acidic claim one with "some validity," while noting brew temperature made only a small difference next to the choice of coffee itself.`,
+  },
+  {
+    q: 'Is cold brew actually sweeter than iced coffee?',
+    a: `The same SCA study didn't find that. Sweetness wasn't among the sensory differences its tasting panel actually detected between hot- and cold-brewed coffee -- the panel rated hot brew as more "bitter," "sour" and "rubbery," and cold brew as more "floral," but not meaningfully sweeter. ${S.breville.label.split(',')[0]} repeats the popular "sweeter" claim; the SCA's own measured research doesn't back that specific part of it, even while partly supporting the acidity claim.`,
+  },
+  {
+    q: 'Does cold brew have more caffeine than iced coffee?',
+    a: "Neither source gives a direct milligram comparison between the two drinks as served, since both depend heavily on the coffee-to-water ratio used. Cold brew concentrate is typically diluted before drinking (see our cold brew dilution calculator), which is the bigger caffeine-per-cup variable than the brewing temperature itself.",
+  },
+];
+
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/iced-coffee-vs-cold-brew-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+---
+<Article title={title} description={description} published={STAGE.icedCoffeeVsColdBrew} eyebrow="Cold brew" author="caitriona" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="A glass of iced coffee next to a jar of cold brew concentrate" />}
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> iced coffee is hot-brewed coffee cooled down and served over
+      ice; cold brew is steeped from the start in cool water for 12-24 hours, with no heat anywhere
+      in the process. A real sensory-analysis study from the Specialty Coffee Association backs the
+      popular "cold brew is less acidic" claim with actual numbers, but doesn't support the
+      "sweeter" half of that same claim.
+    </p>
+  </div>
+
+  <h2>Two different processes, not two names for the same drink</h2>
+  <p>
+    {S.breville.label.split(',')[0]} and {S.scg.label.split(',')[0]} describe the same core split.
+    Iced coffee starts hot: brew it as usual, then either cool it to room temperature before
+    pouring over ice or brew directly over ice, adjusting the ratio for the ice that melts into it
+    (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). Cold brew never touches heat: coarse grounds steep in cool or room-temperature water for 12
+    to 24 hours, usually overnight, before the grounds are filtered out (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ).
+    {dilutionLive && (
+      <> If you're steeping your own concentrate, our <a href="/cold-brew-dilution-calculator/">cold brew dilution calculator</a> works out how much water to add before serving.</>
+    )}
+  </p>
+
+  <DiagramFigure title="Iced coffee vs cold brew: where each one starts" filename="iced-coffee-vs-cold-brew-process">
+    <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="icb-title icb-desc">
+      <title id="icb-title">Iced coffee and cold brew follow different processes from the start</title>
+      <desc id="icb-desc">
+        Iced coffee: brew hot, then pour over ice or cool first. Cold brew: steep coarse grounds in cool water for 12 to 24 hours, then filter and serve over ice.
+      </desc>
+      <text x="20" y="22" font-size="13" font-weight="700" fill="#2B1B14">Iced coffee</text>
+      {STEPS.iced.map((s, i) => {
+        const x = 20 + i * 210;
+        return (
+          <g>
+            <rect x={x} y="32" width="190" height="42" rx="8" fill="#B5542D" />
+            <text x={x + 95} y="58" text-anchor="middle" font-size="12" fill="#F4EDE1">{s}</text>
+            {i < STEPS.iced.length - 1 && (
+              <line x1={x + 190} y1="53" x2={x + 210} y2="53" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow3)" />
+            )}
+          </g>
+        );
+      })}
+      <text x="20" y="112" font-size="13" font-weight="700" fill="#2B1B14">Cold brew</text>
+      {STEPS.cold.map((s, i) => {
+        const x = 20 + i * 155;
+        return (
+          <g>
+            <rect x={x} y="122" width="140" height="42" rx="8" fill="#2B1B14" />
+            <text x={x + 70} y="140" text-anchor="middle" font-size="10.5" fill="#F4EDE1">{s.split(' ').slice(0, 3).join(' ')}</text>
+            <text x={x + 70} y="153" text-anchor="middle" font-size="10.5" fill="#F4EDE1">{s.split(' ').slice(3).join(' ')}</text>
+            {i < STEPS.cold.length - 1 && (
+              <line x1={x + 140} y1="143" x2={x + 155} y2="143" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow3)" />
+            )}
+          </g>
+        );
+      })}
+      <text x="20" y="195" font-size="11" fill="#6B5F53">No heat enters the cold brew process at any point; iced coffee starts hot.</text>
+      <defs>
+        <marker id="arrow3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">Sources: {S.breville.label}; {S.scg.label}.</figcaption>
+  </DiagramFigure>
+
+  <h2>What a real sensory study found, and what it didn't</h2>
+  <p>
+    The {S.sca.label.split(',')[0]} ran an actual tasting-panel study to check a specific claim
+    repeated across coffee marketing: that cold brew is both sweeter and less acidic than the same
+    coffee brewed hot and iced. The result was a split verdict, not a clean confirmation. On
+    acidity, the measurements backed it up: equilibrium TDS came in at 4.27% for hot-brewed coffee
+    against 3.76-3.98% for cold, with extraction yield at 22.28% hot against 19.55-20.74% cold, and
+    the tasting panel separately rated hot-brewed coffee as more "sour" -- a result the study's
+    authors say matched the pH readings directly (
+    <a href={S.sca.url} target="_blank" rel="noopener noreferrer">Specialty Coffee Association</a>
+    ). They describe the less-acidic claim as having "some validity."
+  </p>
+  <p>
+    Sweetness is where the popular claim doesn't hold up under testing. The panel's actual
+    descriptors for the two brews were "bitter," "sour" and "rubbery" for hot-brewed coffee, and
+    "floral" for cold brew -- sweetness wasn't one of the differences the panel detected at all.
+    The study's own authors go further, noting that brew temperature made only a "small but
+    noticeable" difference next to the choice of coffee itself. That's a useful corrective: the
+    acidity half of the popular claim has real measurements behind it, the sweetness half doesn't.
+  </p>
+
+  <h2>Which one to make, and what else differs</h2>
+  <p>
+    Iced coffee needs no special timeline: brew as usual and serve over ice within minutes, which
+    is the faster, more flexible option if you want a single cup right now. Cold brew needs
+    planning ahead by half a day to a full day, but the payoff per {S.scg.label.split(',')[0]} is a
+    concentrate you can store and dilute to taste over several days rather than a single-serve
+    drink made fresh each time.
+    {nitroLive && (
+      <> If you already make cold brew and want to know what changes when nitrogen gets added at serving, see <a href="/guides/nitro-vs-regular-cold-brew/">nitro vs regular cold brew</a>.</>
+    )}
+    {ratioLive && (
+      <> For the dose and ratio each brew method actually needs, see our <a href="/guides/coffee-ratio-by-brew-method/">ratio by brew method</a> guide.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'Core process definitions, steep time, flavor framing' },
+      { ...S.scg, note: 'Brewing-over-ice method, Toddy/Bruer examples, serving notes' },
+      { ...S.sca, note: 'Sensory-panel measurements testing the sweeter/less-acidic claim directly' },
+    ]}
+  />
+</Article>

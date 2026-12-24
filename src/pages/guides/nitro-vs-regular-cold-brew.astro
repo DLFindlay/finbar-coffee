@@ -17,6 +17,7 @@ const description =
   'Nitro cold brew starts as the same cold brew concentrate as a regular glass; what changes is a nitrogen infusion added at serving, which alters texture and mouthfeel, not the coffee itself.';
 const CHECKED = '2026-12-13';
 const dilutionLive = isLive('/cold-brew-dilution-calculator/');
+const icedVsColdLive = isLive('/guides/iced-coffee-vs-cold-brew/');
 
 const S = {
   stumptown: {
@@ -112,6 +113,13 @@ const hero = Object.values(heroFiles)[0]?.default;
     adds that the nitrogen itself contributes a perceived sweetness, on top of cold brew's naturally lower acidity
     from its long, cool steep, without any sugar added.
   </p>
+
+  {icedVsColdLive && (
+    <p>
+      That's nitro vs. regular cold brew specifically. For how cold brew itself differs from iced
+      coffee in the first place, see our <a href="/guides/iced-coffee-vs-cold-brew/">iced coffee vs cold brew</a> guide.
+    </p>
+  )}
 
   <Faq items={faq} />
   <Sources

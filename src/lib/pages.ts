@@ -194,6 +194,17 @@ export const STAGE = {
   irishCoffeeRecipe: '2027-04-27', // keyword-gap: "irish coffee recipe" ~27K/mo US, competition index 22 (LOW) — genuinely uncovered (no Irish coffee content anywhere on site); real history (Joe Sheridan/Foynes, Buena Vista Cafe SF) plus the classic recipe
   vietnameseCoffeeRecipe: '2027-05-01', // keyword-gap: "vietnamese coffee recipe" ~8.1K/mo, competition index 8 (LOW, lowest of this batch) — phin filter + condensed milk method, uncovered
   turkishCoffeeHowTo: '2027-05-05', // keyword-gap: "turkish coffee recipe" ~1K/mo at competition index 17 (LOW); the drink is already glossary-defined (UNESCO-sourced) and its grind sits in grind-size-chart, but there's no standalone how-to for the cezve technique itself — cross-links both ways rather than duplicating either
+
+  // Fifth keyword-gap research pass (2026-12-24, see STRATEGY.md decision log of the same date):
+  // free-source WebSearch mining (Reddit, home-barista.com, repeated retailer/roaster-blog framing
+  // and wide lifestyle syndication) per the budget-constrained methodology — no Semrush credits
+  // spent. Reserved ahead of each page's own build, same pattern as the passes above; two built
+  // same day, three staggered into the near-term queue per the anti-batch-publishing principle.
+  icedCoffeeVsColdBrew: '2026-12-24', // keyword-gap: built same day — extends the existing drink-comparison cluster (nitro-vs-regular-cold-brew, ristretto-vs-lungo-vs-espresso); SCA sensory-study numbers back the "less acidic" half of the popular claim but not the "sweeter" half
+  singleOriginVsBlend: '2026-12-24', // keyword-gap: built same day — zero prior coverage (coffee-bean-and-roast-terms.astro defines terms but never the buying decision itself); Breville + Seattle Coffee Gear, complementary not conflicting
+  howToCleanAFrenchPress: '2026-12-27', // keyword-gap: staged — physical cleaning method (baking soda/vinegar/grounds disposal), distinct from french-press-troubleshooting.astro's taste-diagnosis scope; completes the "clean your gear" pairing alongside how-often-to-clean-a-coffee-grinder
+  howIsDecafMade: '2026-12-30', // keyword-gap: staged — production process (Swiss Water vs. solvent methods), distinct angle from decaf-grind-size.astro (grind-setting adjustment only); genuine science/safety nuance between methods
+  pourOverVsDripCoffeeMaker: '2027-01-05', // keyword-gap: staged — equipment/method comparison; only passing mentions of "drip coffee maker" exist on site (coffee-extraction-terms, coffee-ratio-by-brew-method), no dedicated comparison page
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -400,7 +411,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.coldBrew,
     live: STAGE.coldBrew,
     blurb: 'How much water or milk to add to your cold brew concentrate, and how many glasses it makes.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/', '/grinders/', '/guides/nitro-vs-regular-cold-brew/'],
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/coffee-to-water-ratio/', '/grinders/', '/guides/nitro-vs-regular-cold-brew/', '/guides/iced-coffee-vs-cold-brew/'],
   },
   {
     path: '/grinder-quiz/',
@@ -586,7 +597,31 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.nitroVsRegularColdBrew,
     live: STAGE.nitroVsRegularColdBrew,
     blurb: 'Nitro cold brew is the same concentrate as a regular glass, with nitrogen added at serving. Stumptown and Healthline on what that changes.',
-    related: ['/cold-brew-dilution-calculator/', '/guides/coffee-to-water-ratio/'],
+    related: ['/cold-brew-dilution-calculator/', '/guides/coffee-to-water-ratio/', '/guides/iced-coffee-vs-cold-brew/'],
+  },
+  {
+    path: '/guides/iced-coffee-vs-cold-brew/',
+    title: 'Iced coffee vs cold brew: what actually differs',
+    short: 'Iced coffee vs cold brew',
+    section: 'guide',
+    published: STAGE.icedCoffeeVsColdBrew,
+    modified: STAGE.icedCoffeeVsColdBrew,
+    live: STAGE.icedCoffeeVsColdBrew,
+    blurb: 'Iced coffee is hot-brewed and cooled; cold brew steeps 12-24 hours cold. An SCA sensory study backs the "less acidic" claim but not the "sweeter" one.',
+    author: 'caitriona',
+    related: ['/cold-brew-dilution-calculator/', '/guides/nitro-vs-regular-cold-brew/', '/guides/coffee-ratio-by-brew-method/'],
+  },
+  {
+    path: '/guides/single-origin-vs-blend-coffee/',
+    title: 'Single origin vs blend coffee: what you actually get',
+    short: 'Single origin vs blend',
+    section: 'guide',
+    published: STAGE.singleOriginVsBlend,
+    modified: STAGE.singleOriginVsBlend,
+    live: STAGE.singleOriginVsBlend,
+    blurb: 'Single origin is one farm or region with seasonal flavor shifts; a blend mixes several for a consistent taste. Breville and Seattle Coffee Gear, named.',
+    author: 'anya',
+    related: ['/guides/coffee-bean-and-roast-terms/', '/guides/coffee-freshness-15-15-15-rule/', '/guides/espresso-vs-pour-over-grind/'],
   },
   {
     path: '/guides/coffee-bean-and-roast-terms/',
@@ -598,7 +633,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.beanRoastTerms,
     blurb: 'Coffea arabica and canephora, variety and cultivar, green coffee grading, and what roasters mean by time to first crack and development time, from the SCA, World Coffee Research and peer-reviewed roasting research.',
     author: 'finbar',
-    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/', '/guides/glossary/'],
+    related: ['/guides/coffee-tasting-terms/', '/guides/coffee-extraction-terms/', '/guides/what-is-espresso/', '/guides/glossary/', '/guides/single-origin-vs-blend-coffee/'],
   },
   {
     path: '/guides/moka-pot-gaskets/',

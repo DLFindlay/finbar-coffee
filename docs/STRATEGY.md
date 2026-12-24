@@ -8509,6 +8509,7 @@ section for the same constraint applied elsewhere):
 **Net result: 17 of 18 live and correct, 1 dead (the findly.tools "Featured on" badge — flagged for
 David's call above), 1 normal DOI redirect (no action needed), no code changes made this run.**
 Next run should re-check the findly.tools badge first and otherwise re-sweep the full list.
+
 ## 2026-12-24 — Scheduled social-posting run: Instagram image post for the brew-ratio-maths guide
 
 Ran the recurring social-posting task. Rebased onto `origin/claude/eager-ritchie-7ml0nu` first.
@@ -8546,3 +8547,100 @@ articles still unlogged, future runs will keep finding a per-article post due be
 fallback is ever reached — that's expected given the cadence (one per run) versus publish volume,
 not a bug, but it does mean quote-card entries in `data/social-quotes.json` (all still unposted)
 may keep waiting indefinitely unless a run is ever idle on the per-article front.
+
+## 2026-12-24 — Fifth keyword-gap research pass (free-source only, Semrush deliberately skipped per budget constraint): two pages shipped, three staged
+
+Ran the scheduled keyword-gap research pass (`trig_01SpBxohvGAdyDJYicUTYSLM`) ahead of its stored
+schedule, by hand. Per the task's own instructions and David's budget note logged in the
+2026-12-13 "Scheduled free-source pass rescheduled and reworked" entry above — no paid-tool budget
+until the site has meaningful traffic, which David estimated at roughly a month out from
+2026-12-13 — **no `mcp__Semrush__*` tool was called this run.** Whether that estimate has actually
+been reached isn't something this session can confirm on its own (Netlify is still mid-outage per
+the entry above, so there's no fresh Search Console traffic signal to check it against either), so
+the safe default from the task's own instructions was followed: skip Semrush, run free-source only,
+and ask David at the end whether to turn it back on for the next pass. **Asking now: is it time to
+re-enable Semrush for the next keyword-gap pass, or should free-source continue?**
+
+**Method:** same free-source methodology as the 2026-12-13 run that shipped `how-often-to-clean-a-coffee-grinder`,
+`best-way-to-store-coffee-beans` and `french-press-troubleshooting` — WebSearch mining of Reddit
+threads, home-barista.com forum patterns, and recurring question framing already used across
+brand/retailer blogs (Breville, Seattle Coffee Gear, Masterclass, Gear Patrol, Peet's and others),
+treated as a free proxy for demonstrated search demand. The `seo-strategy` skill's relevance
+scoring/clustering framework was applied to triage and prioritize candidates, adapted to skip any
+step requiring a paid keyword-volume API.
+
+### Cannibalization checks run before building (all against the current ~65-guide corpus plus the
+### full `grinders.json`/tool-page set, via `grep -rliE` across `src/pages/guides/*.astro` and
+### `src/pages/*.astro`)
+
+Ruled out, genuinely covered elsewhere (re-verified by reading the actual page content, not just a
+title match, per the standard David set on 2026-12-13):
+
+- **Full descaling method / vinegar-vs-proper-descaler debate** — fully covered by
+  `descale-by-water-hardness.astro`'s FAQ, which already quotes Seattle Coffee Gear's "skip vinegar
+  entirely" line directly against the citric-acid-descaler alternative. A "how to descale" page
+  would duplicate this near-verbatim. Not built.
+- **What "bloom" means in coffee brewing** — already defined in `coffee-extraction-terms.astro`'s
+  glossary and referenced in `why-is-my-coffee-sour-or-bitter.astro`. Not built.
+- **"How to clean a moka pot"** — the gasket-replacement and general-maintenance ground is already
+  held by `moka-pot-gaskets.astro`; a separate cleaning-method page would overlap substantially with
+  its scope. Flagged as a closer look for a future pass (the existing page's cleaning-method depth
+  wasn't separately re-verified beyond the initial grep), not ruled out with full confidence.
+
+### Prioritized candidate table (this pass)
+
+| Candidate keyword/topic | Demand signal (free-source) | Niche fit | Cannibalization check | Build-readiness | Status |
+| --- | --- | --- | --- | --- | --- |
+| **Iced coffee vs cold brew** | Heavy, repeated syndication (Breville, Seattle Coffee Gear, Gear Patrol, Masterclass, KitchenAid, Peet's, wide AOL/Yahoo reprint pattern matching the "best way to store coffee beans" precedent) | Exact — extends the existing drink-comparison cluster (`nitro-vs-regular-cold-brew`, `ristretto-vs-lungo-vs-espresso`, `americano-vs-long-black-vs-red-eye`) | Clear: zero hits for "iced coffee" anywhere in `src/pages/guides` before this page; `cold-brew-dilution-calculator` and `nitro-vs-regular-cold-brew` both assume the reader already knows what cold brew is | High — two pre-approved/fresh sources (Breville, Seattle Coffee Gear) plus a genuine third: a Specialty Coffee Association sensory-panel study that tests the popular "sweeter and less acidic" claim directly, with real numbers (TDS, extraction yield) | **Shipped** `/guides/iced-coffee-vs-cold-brew/` |
+| **Single origin vs blend coffee** | Heavy, repeated syndication (Breville, Seattle Coffee Gear, Peet's, Caffè Nero, Gear Patrol, Origin Coffee, methodical, Bean Box) | Exact — extends `coffee-bean-and-roast-terms.astro`'s glossary into the buying-decision question that glossary deliberately leaves out | Clear: zero hits for "single origin" or "blend" anywhere on site before this page | High — Breville (general definition/tradeoffs) + Seattle Coffee Gear (naming conventions, brew-method recommendation); complementary, not conflicting, same pattern as the french-press-troubleshooting precedent | **Shipped** `/guides/single-origin-vs-blend-coffee/` |
+| **How to clean a French press** (physical method — baking soda, vinegar, grounds disposal) | Heavy, repeated syndication (Yahoo, Homes & Gardens, Masterclass, The Kitchn, Mashed, Food Republic, coffeeness.de); homegrounds.co also surfaced but is a named Tier-1 competitor, won't be used as a source | Exact — completes a "clean your gear" mini-cluster alongside the already-shipped `how-often-to-clean-a-coffee-grinder` | Clear: `french-press-troubleshooting.astro` diagnoses taste problems (muddy/bitter), never physical cleaning method; zero overlap confirmed by re-reading its scope | High, not yet sourced in depth | **Staged**, `howToCleanAFrenchPress: '2026-12-27'` |
+| **How is decaf coffee made** (Swiss Water vs. solvent process) | Good, repeated coverage (Seattle Coffee Gear, Breville, Scientific American/PopSci-tier science press, Discover Magazine, Baristamagazine) with a genuine safety/marketing nuance between methods | Strong — distinct from `decaf-grind-size.astro`, which is grind-setting adjustment only and never explains how decaf is produced | Clear: zero mentions of decaffeination process/method anywhere on site | High, Seattle Coffee Gear pre-approved; science angle fits AEO positioning well | **Staged**, `howIsDecafMade: '2026-12-30'` |
+| **Pour-over vs drip coffee maker** | Good, repeated coverage (Breville, KitchenAid, Blue Bottle, Wayfair, Death Wish) | Good — equipment/method comparison, natural neighbor to `espresso-vs-pour-over-grind.astro` (which compares grind size, not brewing equipment/method) | Clear: only passing mentions of "drip coffee maker" in `coffee-extraction-terms.astro` and `coffee-ratio-by-brew-method.astro`, no dedicated comparison page | Good, Breville pre-approved/light prior use | **Staged**, `pourOverVsDripCoffeeMaker: '2027-01-05'` |
+
+### Pages shipped this run
+
+**`/guides/iced-coffee-vs-cold-brew/`** (STAGE key `icedCoffeeVsColdBrew: '2026-12-24'`, live same
+day). Sourced to Breville ("Cold Brew vs. Iced Coffee," 3rd use on site — still within the informal
+reuse norm, not a major-authority exemption but a fresh-enough domain) and Seattle Coffee Gear
+("Iced Coffee Vs. Cold Brew," pre-approved authority, now 10 prior uses) for the core process
+definitions, plus a genuine third source for the "sources disagree" angle: the Specialty Coffee
+Association's own sensory-analysis research paper testing the popular claim that cold brew is
+"sweeter and less acidic." The SCA study backs the acidity half with real measurements
+(equilibrium TDS 4.27% hot vs. 3.76–3.98% cold; extraction yield 22.28% hot vs. 19.55–20.74% cold;
+panel-rated "sour" for hot matching the pH readings) but does **not** support the sweetness half —
+the panel's actual descriptors were "bitter/sour/rubbery" for hot and "floral" for cold, with
+sweetness absent from the measured differences. This is exactly the kind of sourced correction to
+a widely-repeated marketing claim the site's AEO positioning is built around, not a flattened
+single answer. Diagram-only layout (two-process SVG comparison, wrapped in `DiagramFigure`,
+following the `nitro-vs-regular-cold-brew` pattern), no stock photo. Bidirectional cross-links
+added to/from `nitro-vs-regular-cold-brew` and `cold-brew-dilution-calculator`; one-way links to
+`coffee-ratio-by-brew-method`.
+
+**`/guides/single-origin-vs-blend-coffee/`** (STAGE key `singleOriginVsBlend: '2026-12-24'`, live
+same day). Sourced to Breville ("Single Origin Coffee," 3rd use — definitions, flavor/price
+tradeoffs, seasonal variation) and Seattle Coffee Gear ("Single Origins Vs. Blends," pre-approved
+authority, now 10 prior uses — naming conventions, reasons roasters blend, and a specific
+brew-method recommendation: single origins as pour-over, blends often purpose-built for espresso).
+Complementary, not conflicting, sourcing — each page covers ground the other skips, same pattern
+as the `french-press-troubleshooting` precedent. Diagram-only layout (one-farm-to-one-bag vs.
+multi-origin-to-fixed-recipe SVG comparison), no stock photo. Bidirectional cross-link added
+to/from `coffee-bean-and-roast-terms`; one-way links to `coffee-freshness-15-15-15-rule` and
+`espresso-vs-pour-over-grind`.
+
+Full check suite clean on first pass: `build` → 1482 pages, `check-links` → 110347 links across
+1483 pages resolve, `check-copy` → 1479 pass, `astro check` → 0 errors/0 warnings/0 hints across
+391 files, `check-creatives` → clean (no `check-mobile` run — no layout/CSS/table change this run).
+
+### Staged, not yet built (reserved slots, staggered per the anti-batch-publishing principle)
+
+- `howToCleanAFrenchPress: '2026-12-27'`
+- `howIsDecafMade: '2026-12-30'`
+- `pourOverVsDripCoffeeMaker: '2027-01-05'`
+
+These three are reserved in `STAGE` with sourcing already identified (see table above) but not yet
+written — next session/pass should build from these reservations before restocking the queue
+further, per the standing "restock when the queue drops near empty" rule from earlier passes.
+
+**Open item carried forward:** whether `/guides/moka-pot-gaskets/`'s existing scope actually covers
+general moka-pot cleaning in enough depth to rule out a dedicated "how to clean a moka pot" page,
+or whether that's a genuine remaining gap — flagged above, not resolved this run.

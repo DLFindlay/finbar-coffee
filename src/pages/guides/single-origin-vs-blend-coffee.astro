@@ -1,0 +1,165 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import DiagramFigure from '../../components/DiagramFigure.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * Free-source keyword-gap pass (2026-12-24, see STRATEGY.md's dated entry). "Single origin vs
+ * blend coffee" is covered across a long list of roaster and retailer blogs (Breville, Seattle
+ * Coffee Gear, Peet's, Caffè Nero, Gear Patrol) but grep across src/pages/guides for "single
+ * origin" and "blend" returned zero hits before this page -- coffee-bean-and-roast-terms.astro
+ * (the glossary covering roast levels, processing methods and origin vocabulary) defines
+ * individual terms but never addresses the single-origin-vs-blend buying decision as its own
+ * question. Genuinely uncovered.
+ *
+ * Complementary-sourcing angle, not a disagreement: Breville covers the general definition,
+ * flavor tradeoffs and price; Seattle Coffee Gear adds the detail Breville's piece skips --
+ * single-origin naming conventions (country + cooperative/grade) and its own brewing
+ * recommendation (single origins as pour-over, blends often purpose-built for espresso). Each
+ * source covers something the other doesn't, so the page draws on both rather than picking one,
+ * same pattern as french-press-troubleshooting.astro.
+ */
+const title = 'Single origin vs blend coffee: what you actually get';
+const description =
+  'Single origin is one farm or region, with flavor that shifts by season; a blend mixes several, built for a consistent taste or a specific brew method. Neither is objectively better.';
+const CHECKED = '2026-12-24';
+const roastTermsLive = isLive('/guides/coffee-bean-and-roast-terms/');
+const freshnessLive = isLive('/guides/coffee-freshness-15-15-15-rule/');
+const espressoVsPourOverLive = isLive('/guides/espresso-vs-pour-over-grind/');
+
+const S = {
+  breville: {
+    label: 'Breville, "Single Origin Coffee"',
+    url: 'https://www.breville.com/en-us/blog/coffee-and-espresso/single-origin-coffee',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, "Single Origins Vs. Blends"',
+    url: 'https://www.seattlecoffeegear.com/blogs/scg-blog/single-origins-vs-blends',
+  },
+};
+
+const faq = [
+  {
+    q: 'What does "single origin" actually mean?',
+    a: `Coffee traced to one place, not blended with beans from anywhere else. ${S.breville.label.split(',')[0]} describes that place as "a particular country, a distinct region within that boundary, or even a lone farm," down to a specific micro-lot. ${S.scg.label.split(',')[0]} adds how that usually shows up on the bag: country plus a cooperative or grade, such as "Ethiopia Idido" (Idido is the cooperative) or "Kenya Kiganjo AA" (AA is the bean grade).`,
+  },
+  {
+    q: 'Why do roasters blend coffee instead of selling it single-origin?',
+    a: `${S.scg.label.split(',')[0]} gives two main reasons: blends help a roaster hit a specific, repeatable tasting note (its example is a blend built around an intense chocolate flavor), and some are purpose-built for one brew method, like Intelligentsia's Black Cat Espresso. ${S.breville.label.split(',')[0]} adds that blends tend to suit darker roasts and pair well with milk, sugar or syrup, since a balanced profile holds up better against those additions than a delicate single-origin coffee does.`,
+  },
+  {
+    q: 'Does single-origin coffee taste the same every time I buy it?',
+    a: `No, and that's largely the point. ${S.breville.label.split(',')[0]} says single-origin flavor shifts with the growing season, since it's tied directly to variety, elevation and processing at one place; a blend is designed to deliver "a steady flavor profile" by rotating beans in and out as needed, so one bag tastes close to the last even as the coffees underneath it change.`,
+  },
+  {
+    q: 'Is single origin or blend better for espresso vs. pour-over?',
+    a: `${S.scg.label.split(',')[0]} gives a specific recommendation: try single origins as pour-overs first, since that method shows off their complexity best, and only branch into other brew methods once you know which single origins you like. Blends, on the other hand, are often built for a specific method from the start, espresso being the most common example.${espressoVsPourOverLive ? ' For the grind-size side of that split, see our espresso vs. pour-over grind guide.' : ''}`,
+  },
+  {
+    q: 'Is single origin coffee always more expensive than a blend?',
+    a: `${S.breville.label.split(',')[0]} says yes, generally, citing traceability and the ethical/sustainability sourcing commitments that often come with it as part of what justifies the higher price. Neither source frames this as a quality gap, though: both are explicit that the choice comes down to what you're after (a snapshot of one specific place, or a consistent everyday cup) rather than one format being objectively better.`,
+  },
+];
+
+import ArticleHero from '../../components/ArticleHero.astro';
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/stock/articles/single-origin-vs-blend-coffee-hero.jpg', { eager: true });
+const hero = Object.values(heroFiles)[0]?.default;
+---
+<Article title={title} description={description} published={STAGE.singleOriginVsBlend} eyebrow="Beans & roasting" author="anya" schema={[faqSchema(faq)]}>
+  {hero && <ArticleHero src={hero} alt="Two open bags of coffee beans, one labeled with a single farm, one a house blend" />}
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> single origin is coffee traced to one farm, cooperative or
+      region, with a flavor that shifts by season; a blend mixes beans from several places to hit a
+      consistent taste, often one built for a specific brew method. Neither is objectively better;
+      they're built to do different jobs.
+    </p>
+  </div>
+
+  <h2>One traceable place, or a built-to-spec mix</h2>
+  <p>
+    {S.breville.label.split(',')[0]} defines single origin as coffee from one place, which can be
+    as broad as a country or as narrow as a single micro-lot (
+    <a href={S.breville.url} target="_blank" rel="noopener noreferrer">Breville</a>
+    ). {S.scg.label.split(',')[0]} fills in how that place usually shows up on the label: a country
+    name plus a cooperative or a bean grade, so "Ethiopia Idido" names the cooperative and "Kenya
+    Kiganjo AA" names the grade (
+    <a href={S.scg.url} target="_blank" rel="noopener noreferrer">Seattle Coffee Gear</a>
+    ). A blend mixes beans from more than one of those places into a single bag, built around a
+    tasting note, a roast style or a brew method rather than around one place's character.
+    {roastTermsLive && (
+      <> If the origin/processing terms themselves (natural, washed, varietal) aren't familiar, our <a href="/guides/coffee-bean-and-roast-terms/">bean and roast terms glossary</a> defines them.</>
+    )}
+  </p>
+
+  <DiagramFigure title="Single origin vs blend: where the flavor comes from" filename="single-origin-vs-blend-coffee">
+    <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sovb-title sovb-desc">
+      <title id="sovb-title">Single origin traces to one place; a blend mixes several</title>
+      <desc id="sovb-desc">
+        Single origin: one farm or region feeds one bag, with flavor that shifts by season. Blend: several origins are mixed to a fixed recipe, giving a steady flavor bag to bag.
+      </desc>
+      <text x="20" y="22" font-size="13" font-weight="700" fill="#2B1B14">Single origin</text>
+      <rect x="20" y="32" width="170" height="44" rx="8" fill="#B5542D" />
+      <text x="105" y="58" text-anchor="middle" font-size="12" fill="#F4EDE1">One farm / region</text>
+      <line x1="190" y1="54" x2="235" y2="54" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow4)" />
+      <rect x="240" y="32" width="150" height="44" rx="8" fill="none" stroke="#2B1B14" stroke-width="2" />
+      <text x="315" y="58" text-anchor="middle" font-size="12" fill="#2B1B14">One bag</text>
+      <text x="410" y="58" font-size="11" fill="#6B5F53">Flavor shifts with the season</text>
+
+      <text x="20" y="112" font-size="13" font-weight="700" fill="#2B1B14">Blend</text>
+      <rect x="20" y="122" width="100" height="40" rx="8" fill="#2B1B14" />
+      <text x="70" y="146" text-anchor="middle" font-size="10.5" fill="#F4EDE1">Origin A</text>
+      <rect x="128" y="122" width="100" height="40" rx="8" fill="#2B1B14" />
+      <text x="178" y="146" text-anchor="middle" font-size="10.5" fill="#F4EDE1">Origin B</text>
+      <line x1="120" y1="142" x2="236" y2="142" stroke="none" />
+      <line x1="228" y1="142" x2="265" y2="142" stroke="#6B5F53" stroke-width="2" marker-end="url(#arrow4)" />
+      <rect x="270" y="122" width="150" height="40" rx="8" fill="#B5542D" />
+      <text x="345" y="146" text-anchor="middle" font-size="12" fill="#F4EDE1">Fixed recipe</text>
+      <text x="440" y="146" font-size="11" fill="#6B5F53">Steady flavor, bag to bag</text>
+      <defs>
+        <marker id="arrow4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#6B5F53" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="small muted">Sources: {S.breville.label}; {S.scg.label}.</figcaption>
+  </DiagramFigure>
+
+  <h2>Why a roaster blends coffee on purpose</h2>
+  <p>
+    Blending isn't a budget shortcut, per either source: it's a deliberate way to hit a repeatable
+    result. {S.scg.label.split(',')[0]} gives two concrete reasons roasters blend: to land on a
+    specific tasting note (its example is a blend engineered around an intense chocolate flavor)
+    and to build a bag purpose-made for one brew method, pointing to Intelligentsia's "Black Cat
+    Espresso" as a named example. {S.breville.label.split(',')[0]} adds that blends tend to suit
+    darker roasts and hold up well against milk, sugar or syrup, where a more delicate
+    single-origin cup can get lost.
+  </p>
+
+  <h2>Which one to reach for, and when</h2>
+  <p>
+    {S.scg.label.split(',')[0]} is specific here: try single origins as pour-overs first, since
+    that method shows off the complexity and seasonal variation that's the whole point of buying
+    single-origin in the first place, then branch into other brew methods once you've found
+    origins you like. Blends are often built for a specific method from the outset, with espresso
+    the most common target. {S.breville.label.split(',')[0]} frames the overall choice the same
+    way both sources land on: single origin trades a higher price and seasonal variation for
+    traceability and a specific place's character; a blend trades that character for consistency
+    bag to bag. Neither source calls one objectively better.
+    {freshnessLive && (
+      <> Either way, how fresh the beans are when you buy them matters more to the cup than single-origin vs. blend does on its own -- see our <a href="/guides/coffee-freshness-15-15-15-rule/">coffee freshness guide</a>.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.breville, note: 'Definitions, flavor and price tradeoffs, seasonal variation' },
+      { ...S.scg, note: 'Naming conventions, reasons roasters blend, brew-method recommendation' },
+    ]}
+  />
+</Article>
