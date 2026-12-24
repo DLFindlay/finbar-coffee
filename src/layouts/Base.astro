@@ -241,6 +241,9 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
           <a href="/affiliate-disclosure/">{chrome.footer.affiliateDisclosureLink}</a>.
         </p>
         <p>© {year} Finbar Coffee · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/privacy/" data-cookie-settings>{chrome.footer.cookieSettings}</a></p>
+        <a class="site-footer__badge" href="https://findly.tools/finbar-coffee?utm_source=finbar-coffee" target="_blank" rel="noopener noreferrer">
+          <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="94" height="30" loading="lazy" />
+        </a>
       </div>
     </footer>
 
@@ -368,5 +371,19 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
   }
   .site-footer__legal p {
     margin-bottom: 0.4rem;
+  }
+  .site-footer__badge {
+    display: inline-block;
+    margin-top: 0.4rem;
+    line-height: 0;
+    opacity: 0.85;
+  }
+  .site-footer__badge:hover {
+    opacity: 1;
+  }
+  .site-footer__badge img {
+    display: block;
+    max-width: 100%;
+    height: auto;
   }
 </style>
