@@ -8859,3 +8859,80 @@ Logged `heroPostedPinterest: "2026-12-25"` in `data/social-post-log.json`. All f
 articles now have full Instagram+Pinterest coverage. Per the backlog note in the 2026-12-24 entry,
 next run should move back to the per-article Instagram queue (well over a dozen live, unlogged
 articles) rather than a quote card, unless another Pinterest pin comes due first.
+
+## 2026-12-25: Social post performance review
+
+First run of the new monthly social-performance-review task (added 2026-12-12). Read
+`data/social-post-log.json` and `data/social-quotes.json`: in the ~30-day window, every single
+post on both platforms has been an **article link-out** — all 8 entries in `social-quotes.json`
+still show `posted: null` on both platforms. Quote cards have never once been tried, for a
+structural reason the 2026-12-24 posting run itself already flagged: the posting task's priority
+order always puts an overdue per-article Pinterest pin or a new article's Instagram post ahead of
+a quote card, and with well over a dozen live articles still unlogged, that backlog never runs dry.
+
+Checked Chrome, signed into both accounts (`finbarcoffeeco` on Instagram, `FinbarCoffeeCo` on
+Pinterest). Note: while this review was running, a concurrent firing of the Instagram/Pinterest
+posting task (today's Mon/Wed/Fri slot) posted a fifth item — the `brew-ratio-maths` Pinterest pin
+— mid-session; rebased onto it before writing this entry, so the table below reflects the
+post-rebase state.
+
+**Instagram (`finbarcoffeeco`, 0 followers, 0 following) — all 4 posts are article link-outs:**
+
+| Article | Posted | Views | Likes | Comments | Saves | Shares |
+|---|---|---|---|---|---|---|
+| espresso-pressure-why-lower-can-taste-better | 2026-12-12 | 3 | 0 | 0 | 0 | 0 |
+| how-to-zero-a-grinder-dial | 2026-12-14 | 2 | 0 | 0 | 0 | 0 |
+| water-hardness-by-state | 2026-12-18 | -- (too few to show) | 0 | 0 | 0 | 0 |
+| brew-ratio-maths-without-the-guesswork | 2026-12-24 | -- (too few to show) | 0 | 0 | 0 | 0 |
+
+Every single Instagram metric beyond views is flat zero. With 0 followers, none of these posts has
+reached anyone who wasn't served it cold by Instagram's own (evidently very thin) non-follower
+distribution — 2-3 views on the oldest two, effectively none yet on the newest two.
+
+**Pinterest (`FinbarCoffeeCo`, 0 followers, 48 monthly profile views) — all 4 pins are article
+link-outs, same four articles, "Espresso & Brewing Guides" board:**
+
+| Article | Pin title | Posted | Days live | Impressions | Impr./day | Pin clicks | Saves | Outbound clicks |
+|---|---|---|---|---|---|---|---|---|
+| espresso-pressure-why-lower-can-taste-better | "More pressure won't pull a better shot" | 2026-12-12 | 13 | 39 | ~3.0 | 3 | 0 | 0 |
+| how-to-zero-a-grinder-dial | "Find your grinder's zero point" | 2026-12-16 | 9 | 37 | ~4.1 | 0 | 1 | 0 |
+| water-hardness-by-state | "Does your state's tap water change your coffee?" | 2026-12-22 | 3 | 3 | ~1.0 | 1 | 0 | 0 |
+| brew-ratio-maths-without-the-guesswork | "Scale any coffee recipe without losing the taste" | 2026-12-25 | 0 (just posted) | 1 | n/a | 1 | 0 | 0 |
+
+Outbound clicks are 0 on every pin, which is expected and not a content problem — it's the standing
+Pinterest link-block on `finbarcoffee.com` logged repeatedly since 2026-12-12 (every pin has
+published with no destination link).
+
+**Patterns identified:**
+
+1. **Quote cards vs. article link-outs: no comparison is possible yet** — one side of the test has
+   never run. This is itself the headline finding: a ready-made, fact-checked content format
+   (`data/social-quotes.json`) has sat completely untested for two weeks because the posting task's
+   own priority order can't reach it while the article backlog exists.
+2. **Pinterest is doing essentially all of the organic reach right now; Instagram is nearly
+   invisible.** Impressions/day on Pinterest (around 1.0-4.1) dwarf Instagram's views (0-3 total,
+   not per day) for the same four pieces of content — a 0-follower account gets real discovery
+   traffic from Pinterest's search/recommendation surface but gets almost nothing from Instagram's
+   feed algorithm without an existing audience.
+3. **Within article topics, normalizing for days live:** `how-to-zero-a-grinder-dial` (a
+   calibration how-to) leads at ~4.1 Pinterest impressions/day, narrowly ahead of
+   `espresso-pressure-why-lower-can-taste-better` (a pressure/science piece) at ~3.0/day.
+   `water-hardness-by-state` (a state-by-state data piece) is the clear laggard at ~1.0/day and
+   still 0 visible Instagram views after a week live — worth noting, but low-confidence given only
+   3 fully-aged data points and the obvious recency confound (older pins have simply had more time
+   to accumulate impressions).
+4. **Real engagement (likes/comments/saves beyond a single save) is flat zero everywhere.** Not
+   surprising for a 0-follower account this early, and not yet a meaningful signal on its own — the
+   impressions-per-day gap above is the more useful read at this stage.
+
+**Recommendation:** since quote cards have never been tested and the per-article backlog will keep
+crowding them out indefinitely under the posting task's current priority order, the posting task
+should carve out a guaranteed slot for a quote card periodically (e.g., every 4th run) even when an
+article post or Pinterest pin is technically due, so the format actually gets a chance to show how
+it performs against article link-outs before the next review. Added a short, narrow note to that
+effect to the posting task's own prompt (`trig_012xmXAPMQMUyABDvT3DAtNS`) via `update_trigger`. The
+softer topic-level observation (calibration/how-to content modestly ahead of broad data-stat
+pieces) is flagged here for the record but not acted on automatically — three data points with a
+recency confound isn't solid enough to steer the posting task's topic choice yet; worth re-checking
+next month once `water-hardness-by-state` and `brew-ratio-maths-without-the-guesswork` have had more
+time live.
