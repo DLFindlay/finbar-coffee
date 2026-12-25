@@ -8817,3 +8817,45 @@ Also restocked the content queue with two new researched, high-demand/low-compet
 reservations were left. Queue now has 4 reservations in hand. The Connectively quote-claim
 follow-up (request #98108) was skipped this run for lack of Chrome access; its separate monthly
 task still covers it and the window isn't close to expiring.
+
+## 2026-12-25 — Scheduled social-posting run: Pinterest pin for the brew-ratio-maths guide
+
+Ran the recurring social-posting task. Rebased onto `FETCH_HEAD` (the local checkout had drifted
+onto a detached `main` with a stray unrelated commit from an earlier session state; recreated
+`claude/eager-ritchie-7ml0nu` tracking `origin/claude/eager-ritchie-7ml0nu` cleanly before doing
+anything else). Priority check: `data/social-post-log.json` showed
+`/guides/brew-ratio-maths-without-the-guesswork/` with `heroPostedInstagram: "2026-12-24"` and
+`heroPostedPinterest: null` — the highest-priority case per the task's own ordering (an overdue
+Pinterest pin beats a new Instagram post or a quote card), one day after the Instagram post.
+
+Generated the Pinterest crop with `generate_article_card.py` (1000x1500, plain photo crop, no
+baked-in text) from the article's own hero (`brew-ratio-maths-hero.jpg`). Staged it to David's
+Downloads via the device bridge for the record, but per the 2026-12-24 run's own tooling note,
+uploaded to Chrome's file input using the container path (`/mnt/user-data/outputs/...`), which
+worked immediately.
+
+Posted to the Finbar Pinterest account's "Espresso & Brewing Guides" board via Claude in Chrome:
+title "Scale any coffee recipe without losing the taste" (distinct wording from the Instagram
+caption's "Same ratio, any size.", per the standing cadence rule that the two posts shouldn't read
+as copy-pasted), description leading with the percentage-of-water-weight method, no em dash, no
+"X, not Y" construction.
+
+**Link field: same standing block, fifth data point.** Entered
+`https://finbarcoffee.com/guides/brew-ratio-maths-without-the-guesswork/` into the Link field at
+creation time as CLAUDE.md's existing note instructs; got the same "Sorry, we blocked this link
+because it may lead to spam" response immediately on blur, same as all four prior pins
+(2026-12-12, 2026-12-16, two on 2026-12-22). Per the standing instruction not to keep hammering it
+same-day, cleared the field and published without a destination link — brand-awareness only, same
+as every prior pin. Five attempts across four different days, zero ever accepted; this now reads
+as a confirmed standing block on `finbarcoffee.com` specifically (domain claimed/verified since
+2026-12-12) rather than a propagation delay — still worth David contacting Pinterest support
+directly about, as flagged before.
+
+Live pin: https://www.pinterest.com/pin/1098315427917087398/ — confirmed in place on the board
+(4 Pins, up from 3) after publish, no duplicate this run (single session, no race with a concurrent
+run this time).
+
+Logged `heroPostedPinterest: "2026-12-25"` in `data/social-post-log.json`. All four tracked
+articles now have full Instagram+Pinterest coverage. Per the backlog note in the 2026-12-24 entry,
+next run should move back to the per-article Instagram queue (well over a dozen live, unlogged
+articles) rather than a quote card, unless another Pinterest pin comes due first.
