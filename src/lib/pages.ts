@@ -213,6 +213,7 @@ export const STAGE = {
   // temperature standards already cited in coffee-extraction-terms.astro and what-is-espresso.astro).
   canYouReuseCoffeeGrounds: '2027-01-11', // keyword-gap: staged — "can you reuse coffee grounds" family, 1300 MSV core term, ~0 competition, zero prior site coverage; answer from extraction-yield science already sourced on coffee-extraction-terms.astro (second extraction pulls far less of the solubles, cross-checked for french press/pour-over/cold brew/moka pot variants in the query data)
   waterTemperatureByBrewMethod: '2027-01-14', // keyword-gap: staged — "water temperature for coffee/pour-over/french press" family, 1000-1900 MSV per phrasing, 0.05-0.21 competition, zero dedicated page (only passing mentions across brewing-by-roast-level, grind-size-is-the-recipe, pour-over-troubleshooting etc.); a by-method reference table built from SCA Golden Cup Standard (195-205°F) and the WBC espresso rules (90.5-96°C) already cited elsewhere on site
+  dutchCoffeeAtHome: '2027-01-08', // guest article (Hemant/WebDevSoft ItTech, dutchbrosmenuguide.com) — content written and committed 2026-12-27; David asked for this one staged rather than published immediately, live around 7-8 Jan once the reciprocal link side is settled and Netlify tokens are sorted. Check this is actually live before telling Hemant it's live.
 } as const;
 
 const recipe = (path: string, title: string, short: string, live: string, blurb: string): PageMeta => ({
@@ -605,7 +606,7 @@ export const PAGES: PageMeta[] = [
     modified: STAGE.nitroVsRegularColdBrew,
     live: STAGE.nitroVsRegularColdBrew,
     blurb: 'Nitro cold brew is the same concentrate as a regular glass, with nitrogen added at serving. Stumptown and Healthline on what that changes.',
-    related: ['/cold-brew-dilution-calculator/', '/guides/coffee-to-water-ratio/', '/guides/iced-coffee-vs-cold-brew/'],
+    related: ['/cold-brew-dilution-calculator/', '/guides/coffee-to-water-ratio/', '/guides/iced-coffee-vs-cold-brew/', '/guides/dutch-coffee-at-home/'],
   },
   {
     path: '/guides/iced-coffee-vs-cold-brew/',
@@ -617,7 +618,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.icedCoffeeVsColdBrew,
     blurb: 'Iced coffee is hot-brewed and cooled; cold brew steeps 12-24 hours cold. An SCA sensory study backs the "less acidic" claim but not the "sweeter" one.',
     author: 'caitriona',
-    related: ['/cold-brew-dilution-calculator/', '/guides/nitro-vs-regular-cold-brew/', '/guides/coffee-ratio-by-brew-method/'],
+    related: ['/cold-brew-dilution-calculator/', '/guides/nitro-vs-regular-cold-brew/', '/guides/coffee-ratio-by-brew-method/', '/guides/dutch-coffee-at-home/'],
   },
   {
     path: '/guides/single-origin-vs-blend-coffee/',
@@ -1333,6 +1334,18 @@ export const PAGES: PageMeta[] = [
     author: 'abdul-raziq',
     blurb: 'Same beans, same dose, same water, three grind settings: why one cup tastes sour, one balanced and one bitter. A guest article.',
     related: ['/grind-size-chart/', '/guides/why-is-my-coffee-sour-or-bitter/', '/guides/best-coffee-grinders/'],
+  },
+  {
+    path: '/guides/dutch-coffee-at-home/',
+    title: 'Dutch coffee at home: slow-drip iced coffee, step by step',
+    short: 'Dutch coffee at home',
+    section: 'guide',
+    published: STAGE.dutchCoffeeAtHome,
+    modified: STAGE.dutchCoffeeAtHome,
+    live: STAGE.dutchCoffeeAtHome,
+    author: 'hemant',
+    blurb: "Ice water drips through ground coffee for hours instead of brewing hot. Grind, ratio, drip rate and the mistakes that make it muddy or sour. A guest article.",
+    related: ['/guides/iced-coffee-vs-cold-brew/', '/guides/nitro-vs-regular-cold-brew/', '/cold-brew-dilution-calculator/'],
   },
   { path: '/submit/', title: 'Write for us, or send a correction', short: 'Contribute', section: 'about', published: D, modified: D },
   { path: '/privacy/', title: 'Privacy Policy', short: 'Privacy', section: 'legal', published: D, modified: D },

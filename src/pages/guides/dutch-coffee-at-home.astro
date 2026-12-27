@@ -1,0 +1,71 @@
+---
+import { STAGE } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import ArticleHero from '../../components/ArticleHero.astro';
+import type { ImageMetadata } from 'astro';
+
+const heroFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/stock/articles/dutch-coffee-at-home-hero.jpg',
+  { eager: true },
+);
+const hero = Object.values(heroFiles)[0]?.default;
+
+const title = 'Dutch coffee at home: slow-drip iced coffee, step by step';
+const description =
+  'Ice water drips through ground coffee for hours instead of brewing hot. The grind, the ratio, the drip rate and the mistakes that make it muddy or sour. A guest article.';
+---
+<Article title={title} description={description} published={STAGE.dutchCoffeeAtHome} eyebrow="Brewing basics" author="hemant">
+  {hero && <ArticleHero src={hero} alt="Ice-cold water dripping slowly through a bed of ground coffee in a glass slow-drip tower" />}
+
+  <p>
+    Dutch coffee is a method more than a menu item: ice-cold water drips through ground coffee one drop at a
+    time, for hours, with no heat anywhere in the process. What comes out the bottom is clear, sweet and
+    noticeably less sharp than a hot-brewed cup, and it keeps in the fridge for days rather than hours.
+  </p>
+
+  <h2>What you need</h2>
+  <p>
+    A slow-drip tower or a dripper fitted with a flow valve, a paper filter, medium-coarse ground coffee, ice
+    water and time. A kitchen scale makes the ratio repeatable but isn't required if you're happy eyeballing it.
+  </p>
+
+  <h2>Grind and ratio</h2>
+  <p>
+    Grind a little coarser than you would for a paper-filter drip brew. A reasonable starting ratio is 1 part
+    coffee to 10 parts water by weight, for example 50 grams of coffee to 500 ml of ice water. That's a strong
+    concentrate by design: Dutch coffee is usually diluted at serving, the same way cold brew concentrate is.
+  </p>
+
+  <h2>Step by step</h2>
+  <p>
+    Rinse the paper filter, add the ground coffee and level the bed. Wet the grounds with a small amount of cold
+    water and let them sit for five minutes so the coffee degasses before the real drip starts. Fill the top
+    chamber with ice water and set the valve to roughly one drop per second. Let it run for three to five hours,
+    checking the flow occasionally since a clogged bed will slow or stop it. Once it's done, chill the coffee and
+    rest it in the fridge overnight if you can: the flavor rounds out and loses any rough edges it had straight
+    off the drip.
+  </p>
+
+  <h2>Serving it</h2>
+  <p>
+    Pour it over ice as it is, add milk for a softer cup, or top it with tonic water and a slice of orange for
+    something brighter. Because the concentrate is stronger than a finished cup, expect to cut it with water,
+    milk or ice before it tastes like a normal serving.
+  </p>
+
+  <h2>Common mistakes</h2>
+  <p>
+    Grinding too fine clogs the filter bed and pulls fines through into a muddy cup. Running the drip too fast,
+    well above one drop per second, under-extracts and leaves the coffee weak and sour rather than sweet. Using
+    water that isn't properly ice-cold speeds the whole process up, which sounds convenient but brings back the
+    bitterness the slow, cold method is meant to avoid. Keep the water as close to freezing as you can manage for
+    the whole drip.
+  </p>
+
+  <hr />
+  <p class="small muted">
+    <strong>About the author:</strong> Hemant is with WebDevSoft ItTech and runs
+    <a href="https://dutchbrosmenuguide.com">dutchbrosmenuguide.com</a>. He contributed this guest article on
+    making Dutch-style slow-drip coffee at home.
+  </p>
+</Article>

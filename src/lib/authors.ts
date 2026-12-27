@@ -76,6 +76,12 @@ export const AUTHORS: Record<string, Author> = {
     role: 'Guest contributor',
     bio: 'Abdul Raziq is with Cinder & Cup Coffee Co, a US online coffee store for home brewers. He contributed a guest article on what changing grind size does to the same bag of coffee.',
   },
+  hemant: {
+    id: 'hemant',
+    name: 'Hemant',
+    role: 'Guest contributor',
+    bio: 'Hemant is with WebDevSoft ItTech and runs dutchbrosmenuguide.com. He contributed a guest article on making Dutch-style slow-drip coffee at home.',
+  },
 };
 
 export const DEFAULT_AUTHOR = AUTHORS.finbar;

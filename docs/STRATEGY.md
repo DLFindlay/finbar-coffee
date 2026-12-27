@@ -9041,3 +9041,51 @@ coffee-grinders/`) was again confirmed a non-bug via live inspection (fifth cons
 Netlify problem remains account-level, not code, with a known resolution date. Next scheduled run in
 ~3 days, still in the every-3-day cadence (frequency step-down to weekly remains scheduled for the
 first run on/after 2027-01-22).
+
+## 2026-12-27 — Shipped `/guides/dutch-coffee-at-home/` (guest article, Hemant/WebDevSoft ItTech), staged live 2027-01-08
+
+**Source:** inbound guest-post pitch via the hello@finbarcoffee.com inbox (processed through the
+scheduled inbox-review task), from Hemant, who runs `dutchbrosmenuguide.com` (WebDevSoft ItTech).
+Standard pitch flow: one-way author-bio link request declined, countered with David's usual reciprocal
+link-exchange condition, which Hemant accepted; outline requested and approved; full draft text
+submitted and rewritten in house style below; Hemant then separately confirmed his reciprocal link is
+live at `https://dutchbrosmenuguide.com/dutch-bros-coffee-menu-prices/`, a contextual link to Finbar
+Coffee placed in that post's cold-brew section (not independently re-verified by this session —
+worth a spot-check before/around the live date).
+
+**Content:** "Dutch coffee at home: slow-drip iced coffee, step by step" — the Kyoto-style/Dutch
+slow-drip method (ice water through grounds over 3-5 hours, no heat). Rewritten from Hemant's
+submitted draft against `docs/STYLE.md` (no em dashes, no AI-tell vocabulary, sentence-case headings,
+concrete numbers kept: 1:10 ratio e.g. 50g:500ml, ~1 drop/sec, 3-5 hour drip, overnight rest). No
+cannibalization: checked `iced-coffee-vs-cold-brew.astro` and `nitro-vs-regular-cold-brew.astro`
+(the only adjacent guides) and neither covers the Dutch/cold-drip method specifically. Credited with
+a new `authors.ts` "Guest contributor" entry (`hemant`), matching the existing `ali-gohar`/
+`abdul-raziq` guest-post pattern, with the reciprocal link to `dutchbrosmenuguide.com` placed once in
+the "About the author" footer only (not a competitor domain, not on the Tier-1-competitor exclusion
+list — it's a Dutch Bros menu/price fan site, unrelated to coffee gear). Added to `related` on both
+`iced-coffee-vs-cold-brew` and `nitro-vs-regular-cold-brew` (filtered by `isLive()` automatically, so
+safe to add even while this page is staged).
+
+**One rejected submission along the way:** Hemant separately sent an image file captioned as "photos
+for the Dutch slow-drip article" that was actually an AI-generated/stock promotional graphic for the
+real **Dutch Bros** coffee chain (trademarked windmill logo, festive sparkler branding, three
+unrelated frozen drinks) — not a photo of the slow-drip method at all. Declined (competitor-brand/
+trademark issue, doesn't depict the subject, looks AI-generated, conflicts with the site's real-
+photo-only hero rule); told Hemant Finbar Coffee would source its own photo instead. A real,
+non-AI, unused Pexels photo (a wooden-stand glass cold-drip tower, photographer Denys Gromov,
+`pexels.com/photo/hourglass-on-wooden-frame-4765845/`) was selected to replace it, pending being
+staged into the repo as `src/assets/stock/articles/dutch-coffee-at-home-hero.jpg` and registered in
+`guide-photos.ts`'s `GUIDE_HERO` map — not yet committed as of this entry; David's device-folder
+access to stage the downloaded file wasn't auto-approved this session, so this is the one open item
+on this page (the page builds and renders correctly without a hero in the meantime; `ArticleHero` is
+conditional on the file existing).
+
+**Staged, not published immediately, because of the ongoing Netlify account-credit freeze (see the
+2026-12-22 entry above): David set this page's `STAGE.dutchCoffeeAtHome` to 2027-01-08, matching the
+site's own 2027-01-07 deploy-resume date** rather than the usual keyword-gap-driven staging logic —
+there was no reason to stage it for SEO purposes; it's staged purely because nothing pushed now will
+actually go live before deploys resume anyway. `published`/`modified`/`live` on the page all reference
+`STAGE.dutchCoffeeAtHome`. A one-off scheduled check was set for 2027-01-08 to confirm the page is
+actually live on the resumed deploy (not just pushed) before drafting a reply to Hemant confirming
+publication — see the task list / scheduled-tasks tooling for that reminder's details, not duplicated
+here.
