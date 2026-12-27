@@ -31,6 +31,7 @@ import brewRatioMathsHero from '../assets/stock/articles/brew-ratio-maths-hero.j
 import coffeeEquipmentTermsHero from '../assets/stock/articles/coffee-equipment-terms-hero.jpg';
 import steppedVsSteplessGrindersHero from '../assets/stock/articles/stepped-vs-stepless-grinders-hero.jpg';
 import singleDoseVsHopperGrindersHero from '../assets/stock/articles/single-dose-vs-hopper-grinders-hero.jpg';
+import dutchCoffeeAtHomeHero from '../assets/stock/articles/dutch-coffee-at-home-hero.jpg';
 import grindSizeIsTheRecipeHero from '../assets/stock/articles/grind-size-is-the-recipe-hero.jpg';
 import waterHardnessByStateHero from '../assets/stock/articles/water-hardness-by-state-hero.jpg';
 import extractionYieldCalculatorHero from '../assets/stock/articles/extraction-yield-calculator-hero.jpg';
@@ -180,6 +181,7 @@ export const GUIDE_HERO: Record<string, ImageMetadata> = {
   '/guides/glossary/': glossaryHero,
   '/guides/how-often-to-clean-a-coffee-grinder/': howOftenToCleanACoffeeGrinderHero,
   '/guides/best-way-to-store-coffee-beans/': bestWayToStoreCoffeeBeansHero,
+  '/guides/dutch-coffee-at-home/': dutchCoffeeAtHomeHero,
 };
 
 /** Fallback for a page with no hero of its own -- see the comment on GUIDE_HERO above. */
