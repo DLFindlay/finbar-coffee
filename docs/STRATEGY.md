@@ -9177,3 +9177,36 @@ the same already-documented/accepted schema gap seen elsewhere on the site, not 
 the Netlify problem remains account-level with a known resolution date (10 days out). Next scheduled
 run in ~3 days, still in the every-3-day cadence (frequency step-down to weekly remains scheduled for
 the first run on/after 2027-01-22).
+
+## 2026-12-28 — Scheduled social-posting run: Instagram image post for the coffee-equipment-terms guide
+
+Ran the recurring social-posting task. Rebased onto `FETCH_HEAD` first (no conflicts). Priority
+check: no Pinterest pin was due (all four previously-tracked articles already have both their
+Instagram post and Pinterest pin logged). Listed every live guide page from `src/lib/pages.ts`
+sorted by `published` date and diffed against `data/social-post-log.json`: well over a dozen live
+articles published since 2026-12-13 still had no log entry. Picked the oldest, `/guides/coffee
+-equipment-terms/` (published 2026-12-13, the "coffee words, part 4" glossary piece — burrs, WDT,
+Q Grader, bypass shot, single dosing), using the file-order tiebreak noted in the 2026-12-22 entry
+since several other articles share the same 2026-12-13 publish date.
+
+Generated the Instagram card with `generate_article_card.py` (1080x1350, plain photo crop, no
+baked-in text) from the article's own hero (`coffee-equipment-terms-hero.jpg` — two grinder
+hoppers full of beans on a cafe counter). Committed it to David's Downloads via the device bridge
+per the task's instructions, but uploaded to Instagram using the container path
+(`/mnt/user-data/outputs/...`) directly into Chrome's file-upload tool, per the 2026-12-24 entry's
+lesson that the Windows-path spelling gets rejected. Posted via Claude in Chrome on the logged-in
+`finbarcoffeeco` account (no ads-consent interstitial this run). Caption: one-line hook ("Burrs.
+WDT. Q Grader. Bypass shot."), one sentence framing the four terms, a link back to the article, 5
+hashtags — no em dash, no "X, not Y" construction, per the standing caption-style rules. Added real
+alt text describing the actual photo. Left "Add AI label" off (real stock photo). Live post:
+https://www.instagram.com/p/DhfSl5ygZeZ/
+
+Logged `heroPostedInstagram: "2026-12-28"` / `heroPostedPinterest: null` for this article in
+`data/social-post-log.json`. Per the cadence rule, the Pinterest pin for this same article is left
+for a future run (1-2 days out). Backlog note, unchanged from prior runs: well over a dozen live
+articles are still unlogged, so a per-article post keeps winning the priority order ahead of the
+quote-card fallback — `data/social-quotes.json`'s 8 entries remain completely untested. The
+2026-12-25 performance review already flagged this and added a note to this task's own prompt
+asking for a guaranteed quote-card slot periodically; that addition does not appear in the prompt
+text this run actually received, so it may not have taken effect — worth checking with David or
+re-adding it explicitly in a future run if quote cards are still untested after a few more cycles.
