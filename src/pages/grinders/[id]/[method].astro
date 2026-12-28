@@ -123,6 +123,17 @@ const summary = t
       range ? `overlapping ${methodMid}'s ${rangeText(m.micron)} target` : `which is why it's listed here`
     }. A typical ${methodMid} starting point is ${doseG} g of coffee to ${waterG} g of water (${ratioLabel})${m.tempF ? `, water at ${m.tempF.min}–${m.tempF.max}°F` : ''}, for about ${m.time}.`;
 
+/** Head-only short versions (English pages): the H1, schema and on-page summary keep the full text.
+ * Translated pages still use the long title/summary here, a known follow-up. */
+const metaDescription = t
+  ? undefined
+  : `${name} for ${methodMid}: ${doseG}g:${waterG}g (${ratioLabel}), ${m.time}${
+      range
+        ? `. ${bandLabel.charAt(0).toUpperCase()}${bandLabel.slice(1)} range ${rangeText(range)}.`
+        : `. No published ${bandLabel} range for this grinder.`
+    }`;
+const seoTitle = t ? undefined : `${name} for ${methodMid}: grind setting`;
+
 const faq = t
   ? [
       { q: t.faq.gradeQ({ name, methodMid }), a: range ? t.faq.gradeYes({ name, bandLabel, range: rangeText(range), methodMid, target: rangeText(m.micron) }) : t.faq.gradeNo({ name, methodMid }) },
@@ -179,7 +190,9 @@ const howTo = t
 
 <Article
   title={title}
+  seoTitle={seoTitle}
   description={summary}
+  metaDescription={metaDescription}
   author="finbar"
   eyebrow="Grinder"
   schema={[howTo, faqSchema(faq), breadcrumbSchema(

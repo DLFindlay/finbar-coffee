@@ -22,6 +22,10 @@ interface Props {
   /** Overrides title in the <title> tag only (H1 and OG stay on `title`), for a page whose on-page heading reads better longer than its search-result title should be. */
   seoTitle?: string;
   description: string;
+  /** Overrides <meta name="description">/og:description/twitter:description only (schema.org
+   * `description` stays on the full `description`), for a page whose full on-page/schema summary
+   * runs past Google's ~155-160 char SERP-snippet display length. */
+  metaDescription?: string;
   /** Page-specific JSON-LD objects. */
   schema?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
@@ -43,6 +47,7 @@ const {
   title,
   seoTitle,
   description,
+  metaDescription,
   schema = [],
   ogType = 'website',
   pageType = 'WebPage',
@@ -68,6 +73,7 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const meta = PAGE_BY_PATH[path];
 const titleForSeo = seoTitle ?? title;
+const descForMeta = metaDescription ?? description;
 const fullTitle = path === '/' ? `${SITE.name}: ${titleForSeo}` : `${titleForSeo} | ${SITE.name}`;
 /* A translated page has no registry entry (meta is undefined), so fall back to its English sibling's
    OG image rather than the generic home image — same branded template, just not yet a translated
@@ -150,7 +156,7 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
     <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={descForMeta} />
     <link rel="canonical" href={canonical} />
     {enPathForThisPage && localeSiblings.length > 0 && (
       <>
@@ -173,7 +179,7 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={descForMeta} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -184,7 +190,7 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
     {ogType === 'article' && meta && <meta property="article:modified_time" content={meta.modified} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={descForMeta} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
