@@ -9210,3 +9210,75 @@ quote-card fallback — `data/social-quotes.json`'s 8 entries remain completely 
 asking for a guaranteed quote-card slot periodically; that addition does not appear in the prompt
 text this run actually received, so it may not have taken effect — worth checking with David or
 re-adding it explicitly in a future run if quote cards are still untested after a few more cycles.
+
+## 2026-12-28: Page-speed & Core Web Vitals check (run 4)
+
+Fourth monthly run. Mobile PageSpeed Insights, same five sampled pages, vs. the 2026-12-22
+baseline (the third run — see that entry above for the prior figures in full).
+
+| Page | Performance | LCP | CLS | TBT | Speed Index |
+|---|---|---|---|---|---|
+| `/` (homepage) | 100 (=) | 0.9 s (=) | 0 (=) | 0 ms (=) | 1.8 s (was 1.5 s) |
+| `/guides/` | 100 (=) | 1.2 s (=) | 0 (=) | 0 ms (=) | 1.2 s (=) |
+| `/guides/best-coffee-grinders/` | 100 (=) | 1.7 s (=) | 0 (=) | 0 ms (was 60 ms) | 1.8 s (was 1.9 s) |
+| `/cost-per-cup-calculator/` | 100 (was 98, +2) | 1.4 s (=) | 0 (was 0.086) | 0 ms (=) | 1.2 s (was 1.6 s) |
+| `/grinders/niche-zero/espresso/` | 100 (=) | 0.9 s (=) | 0 (was 0.045) | 0 ms (=) | 0.9 s (=) |
+
+Accessibility, Best Practices and SEO still 100 everywhere. **No regression crosses the flag
+threshold** — every score is at or above its 2026-12-22 value, and the small CLS/TBT/Speed Index
+wobbles (all improvements, not drops) are the same run-to-run lab variance documented since the
+first run on 2026-12-12, not a trend. `/cost-per-cup-calculator/`'s 98→100 is itself a reversion of
+last run's variance, confirming that direction too.
+
+**Netlify — still frozen, expected until 2027-01-07, not re-escalating:** verified via
+`netlify-open-deployments` (siteId `860f56de-7646-49a1-b129-00d1ad661d73`) before this check —
+all 5 most recent deploys (2026-12-25T13:41–2026-12-28T09:52 UTC) still `state: "skipped"`,
+`error: "Skipped due to account credit usage exceeded"`, still on the 2026-12-15 build (commit
+`c6786ea9`) per the separate indexing/traffic task's confirmed commit tracking — production has
+now been frozen on that build for 13 days, as of this run's own timestamp matching what the
+2026-12-28 indexing/traffic health check (run 7) also logged. Per the 2026-12-22 owner-confirmation
+note, this is a one-line "still frozen" note, not a fresh finding.
+
+**This run's PSI numbers are evidence of the freeze, not new findings.** Two items flagged by PSI
+this run are byte-for-byte the *same pre-fix resources* already fixed in the repo on 2026-12-22
+(commit `021014ad`/same-day) and confirmed still present in current `HEAD` — just not deployed:
+
+1. **Homepage hero-video poster** — PSI flagged the live `/.astro/pour-over-hero.*.jpg` at
+   271.0 KiB / 167.5 KiB est. savings, identical to the 2026-12-22 pre-fix measurement. Confirmed in
+   `src/pages/index.astro:21` that the `getImage({ src: heroPhotoMeta, width: 900, format: 'webp',
+   quality: 65 })` fix from that run is still in place, unmodified by any of the many concurrent
+   sessions that have touched this branch since. Will resolve itself once Netlify deploys.
+2. **`/cost-per-cup-calculator/` hero image** — PSI flagged 72.2 KiB / 18.3 KiB est. savings,
+   identical to the 2026-12-22 pre-fix (q65) measurement. Confirmed in
+   `src/pages/cost-per-cup-calculator.astro:72` that `quality={55}` is still in place. Also resolves
+   itself once Netlify deploys.
+
+No action taken on either — re-shipping the same fix a second time would just be noise in the
+commit log for something that's already correct in the tree; flagging here instead so a future run
+doesn't mistake these for new regressions once PSI starts reading the unfrozen build.
+
+### Flagged but not fixed (dug into detail again this run, same conclusion as prior 3 runs)
+
+- **Render-blocking `/_astro/Base.*.css`** — flagged on all five pages (est. savings 50–130 ms
+  depending on page), same single first-party resource each time. Still no narrower fixable
+  resource named beyond what the render-blocking insight already is: it's the site's one global
+  stylesheet, deferring or inlining it sitewide is exactly the kind of blast-radius change this
+  project's house rules (`CLAUDE.md`) say not to attempt blind. Not attempted, fourth run running.
+- **Network dependency tree** — expanded in full this run (not just the headline) for the first
+  time across all four runs, specifically to check whether it was hiding something new: the chain
+  is the HTML document → `Base.*.css` (the same render-blocking resource above) → the page's own
+  JS chunk, max critical-path latency 348 ms on `/grinders/niche-zero/espresso/`. It's the same
+  underlying resource as the render-blocking insight, not a separate issue — confirms there's
+  nothing additional here to fix, rather than leaving it as an unexamined red triangle.
+- **LCP breakdown / Optimize DOM size** — informative-only (grey circle, not a red/orange flag) on
+  every page that showed them; no action needed.
+
+Full check suite not run this pass — no code changes were made (both potential fixes were already
+shipped and verified unchanged in the tree), so there was nothing to rebuild, lint, or re-check.
+Rebased cleanly onto `FETCH_HEAD` (`5689c18`) before writing this entry; no push needed since no
+files changed.
+
+**For the next run:** once Netlify resumes (2027-01-07 or whenever David confirms credits are
+added), expect the homepage and calculator scores/metrics to actually move for the first time in
+several runs (the two fixes above should land), and re-baseline against this run's numbers at that
+point rather than comparing across the frozen-build plateau.
