@@ -9321,3 +9321,32 @@ backlog for a growing, newly-launched site, not a red flag. Didn't duplicate tha
 No commit needed for the finding itself (no code change), just this log entry — committed together
 with it so the next person who gets this same "wnc_" notification link doesn't have to
 re-investigate from scratch.
+
+## 2026-12-28 (continued) — Re-added the missing guaranteed quote-card-slot note to the posting task's own prompt
+
+Follow-up to this same day's "Instagram image post for the coffee-equipment-terms guide" entry
+above, which flagged that the 2026-12-25 social-post-performance-review's claimed addition (a
+guaranteed quote-card slot every 4th run, via `update_trigger` on `trig_012xmXAPMQMUyABDvT3DAtNS`)
+did not actually appear in that task's stored prompt. Confirmed directly via `list_triggers`: the
+trigger's `updated_at` does show a 2026-12-25 timestamp matching the review's claim, but the prompt
+text itself has no mention of a guaranteed slot or every-4th-run rule — so either that
+`update_trigger` call touched something other than the prompt field, or a later edit silently
+reverted it. Root cause not pinned down further (not worth the time against the fix itself).
+
+Called `update_trigger` on `trig_012xmXAPMQMUyABDvT3DAtNS` with the full prompt text unchanged
+except for one new paragraph inserted right after the numbered priority list in section 2: a
+"Guaranteed quote-card slot" rule saying every 4th firing of the task should skip priorities 1
+and 2 (Pinterest pin due / Instagram article post due) even if something otherwise qualifies, and
+post the oldest-unposted quote card instead — with a note that the skipped per-article item isn't
+lost, just pushed one run later. Also folded in, while already touching this prompt, the small
+Chrome `file_upload` container-path-vs-Windows-path lesson from both the 2026-12-24 and 2026-12-28
+run entries above (a note under section 4), since that's been independently rediscovered twice now
+and belongs in the task's own instructions rather than only in this decision log.
+
+The update call returned successfully and the response's own text confirms this trigger "requires
+that computer" and the prompt was "re-signed by D" — so this edit is live for the next firing
+(2026-12-30) without needing David to do anything further. Didn't change the cron schedule, name,
+or anything else about the trigger. Next step is simply to watch whether a future run (ideally
+within the next ~4 firings) actually posts a quote card for the first time — if `data/social-
+quotes.json` still shows all 8 entries unposted after several more runs, this note needs
+re-checking again, the same way this one did.
