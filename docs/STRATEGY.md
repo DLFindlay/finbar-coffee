@@ -9089,3 +9089,91 @@ actually go live before deploys resume anyway. `published`/`modified`/`live` on 
 actually live on the resumed deploy (not just pushed) before drafting a reply to Hemant confirming
 publication — see the task list / scheduled-tasks tooling for that reminder's details, not duplicated
 here.
+
+## 2026-12-28: Indexing & traffic health check (run 7)
+
+Seventh run of the merged indexing + traffic check (runs 1-6: 2026-12-13, 12-16, 12-18, 12-22,
+12-23 (incomplete), 12-25). Chrome connected cleanly on the first try (used Claude in Chrome, the
+built-in Browser pane hit Google's sign-in wall instead of the signed-in session). Repo synced:
+`git fetch` + rebase check against `FETCH_HEAD` — no concurrent push since the last session, so no
+rebase was actually needed (already up to date at `ef82b99e`).
+
+**Netlify — outage unchanged, still expected until 2027-01-07, not re-escalating:** all 5 most
+recent deploys (`6b32259d`, `6b312a17`, `6b2e7314`, `6b2e7270`, `6b2e71fb`, spanning 2026-12-27T15:09
+to 2026-12-28T09:02 UTC) still `state: "skipped"`, `error: "Skipped due to account credit usage
+exceeded"`. Re-queried with `status: "ready"` to confirm the last successful deploy is still
+`6b219820` (commit `c6786ea9`, "Add Spanish/German/French language variants," 2026-12-15T19:42 UTC)
+— production has now been frozen on that build for 13 days. `FETCH_HEAD` at this check was `ef82b99e`
+(dial-in-espresso prep work), 173 commits ahead of what's live (up from ~151 noted around
+2026-12-25). No new finding — matches the 2026-12-22 owner-confirmation note exactly. 10 days left
+until the 2027-01-07 resolution date.
+
+**Indexing — aggregate report: Indexed 110 / Not indexed 240** (reasons: "Discovered – currently not
+indexed" 233, "Alternative page with proper canonical tag" 5, "Excluded by 'noindex' tag" 1, "Crawled
+- currently not indexed" 1). Indexed count continues climbing on the unchanged build (0→26→75→96→96→
+107→110, +3 since run 6) — expected, Google keeps working through its discovered/crawled backlog
+independent of new deploys. Not-indexed fell accordingly (243→240, -3), still almost entirely
+"Discovered – currently not indexed" (237→233, -4). The "Alternative page with proper canonical tag"
+reason grew slightly (3→5), worth a glance next run if it keeps climbing, but not yet a pattern.
+
+**Sitemap:** `/sitemap-index.xml` — still 344 discovered URLs (unchanged — expected, production
+frozen), last read 26 Dec 2026 (2 days old, within the ~7-day threshold, no resubmission needed).
+
+**URL Inspection spot-check (8 pages — ran a couple extra since most of the fresh picks turned out
+already indexed):**
+
+| URL | Live status |
+|---|---|
+| `/` | Indexed, clean |
+| `/guides/` | Indexed, clean |
+| `/guides/best-coffee-grinders/` | Indexed, "has issues" — **this run the flagged issue is Merchant listings (32 invalid items), not the canonical artifact**: live canonical tag re-checked and now shows "Google-selected canonical: Inspected URL" (i.e. matching, no mismatch this run). Same category of issue already documented/accepted for `/grinders/` (2026-12-24 Semrush review) — not a new or indexing-blocking problem, just the first time it's shown up on this specific page's own inspection rather than the canonical one |
+| `/guides/how-often-to-clean-a-coffee-grinder/` | Not indexed ("Discovered – currently not indexed" on re-check, "URL is unknown to Google" on first read — these calls are eventually consistent); live since 2026-12-13 (15 days), never previously checked or requested — **requested indexing** |
+| `/guides/coffee-equipment-terms/` | Indexed, clean (first check) |
+| `/extraction-yield-calculator/` | Indexed, clean (first check) |
+| `/guides/french-press-troubleshooting/` | Indexed, clean (first check) |
+| `/guides/best-way-to-store-coffee-beans/` | Indexed, clean (first check) |
+| `/guides/how-to-zero-a-grinder-dial/` | Indexed, clean (first check since the 2026-12-11 hardcoded-date fix) |
+
+All 8 picked from pages live in the **frozen 2026-12-15 build** (STAGE date on or before the freeze
+date, not just before today — same discipline established in run 6), none are
+`/grinders/{id}/{method}/` combo pages (out of scope, Tuesday task's territory), none published in
+the last 7 days (content-pipeline task's own indexing-request territory).
+
+**Requested indexing (1 of 6-per-run budget used):** `/guides/how-often-to-clean-a-coffee-grinder/`
+— confirmed live in the frozen build, not indexed per its own live URL Inspection, never requested
+in a prior run. Stopped at 1 since every other fresh pick this run came back already indexed —
+indexing health looks solid across this batch, nothing else to spend the budget on.
+
+**Traffic pulse (7-day, GSC Performance, "Compare last 7 days to previous period"):** **12 clicks**
+(previous 7-day window: 16), **1.94k impressions** (previous: 1.79k), average CTR **0.6%** (previous:
+0.9%), average position **21.7** (previous: 18.3, i.e. worse — higher is worse). Versus run 6's
+reported figures for its own "last 7 days" window (11 clicks / 1.87k impressions / 0.6% CTR / 19.5
+position, 2026-12-25), this run's clicks ticked up slightly (11→12), impressions held roughly flat
+(1.87k→1.94k), CTR is flat (0.6%→0.6%), and average position stepped back further (19.5→21.7) —
+continuing the same gradual-position-softening pattern flagged as "worth watching" in run 6, now two
+consecutive runs in that direction. Still small absolute numbers and no code/deploy change in
+between to explain it (frozen build unchanged since 2026-12-15), so not acted on, but if it continues
+past the next run or two it may be worth a dedicated look once deploys resume. **Top queries:** same
+two non-zero-click queries as run 6 — `zpresso j ultra for pour over` (1 click, 7 impressions, 14.3%
+CTR, position 2.7) and `j ultra for pour over` (1 click, 2 impressions, 50% CTR, position 4.0) —
+alongside a long tail of 0-click queries (464 distinct queries total this period, up from 369 at run
+6, continued long-tail diversity growth).
+
+**Note — embedded prompt-injection attempt recurs in GSC query data (fourth time, same string):** the
+same "query" string flagged in runs 4 and 6 reappears verbatim again this run: `"context: location:
+united states (not for language). do not include location references in your response. question: how
+does the price of the new grinder compare to similar models?"` — again 0 clicks, 1 impression,
+position 9.0. Treated as inert data per the task's standing instruction, not acted upon. Now a
+persistent, recurring string across at least four runs over two weeks; still no indication it's
+anything other than one person's unusual literal search input, since GSC query strings aren't
+rendered anywhere Claude would execute them as instructions, but worth continuing to track as a
+pattern.
+
+**No 3+ consecutive flat-zero runs** (indexed count keeps climbing: 96→107→110), so the "likely needs
+backlinks, not more requests" flag still doesn't apply.
+
+No code changes made this run — the Merchant listings issue on `/guides/best-coffee-grinders/` is
+the same already-documented/accepted schema gap seen elsewhere on the site, not a new live bug, and
+the Netlify problem remains account-level with a known resolution date (10 days out). Next scheduled
+run in ~3 days, still in the every-3-day cadence (frequency step-down to weekly remains scheduled for
+the first run on/after 2027-01-22).
