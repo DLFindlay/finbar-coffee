@@ -1,0 +1,201 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * "How is decaf coffee made" (keyword-gap, staged 2026-12-30, see docs/STRATEGY.md). Distinct from
+ * decaf-grind-size.astro, which covers only the grind-setting adjustment: this page is the actual
+ * production-process explainer promised in that STAGE comment, including the genuine safety/
+ * regulatory dispute between a 2023 FDA petition and the National Coffee Association's position,
+ * which decaf-grind-size.astro doesn't touch at all. Sourced to: 21 CFR 173.255 via the official
+ * eCFR (government, the regulation itself), Seattle Coffee Gear (already used site-wide, mechanism
+ * detail and numbers), National Geographic (methods overview, 2010 phenol study), the National
+ * Coffee Association's own newsroom statement (primary source for the industry position) and the
+ * Swiss Water Process's own site (primary source for how that method describes its own mechanism).
+ */
+const title = 'How decaf coffee is made, and the one method still under FDA review';
+const description =
+  'Every decaf method starts the same way: soaking green beans to pull caffeine out before roasting. Where they differ is solvent versus water versus CO2, and whether the FDA should still allow the most common one.';
+const CHECKED = '2026-12-28';
+
+const S = {
+  ecfr: {
+    label: 'Electronic Code of Federal Regulations, 21 CFR 173.255',
+    url: 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-173/subpart-C/section-173.255',
+  },
+  scg: {
+    label: 'Seattle Coffee Gear, “How Coffee Is Decaffeinated”',
+    url: 'https://www.seattlecoffeegear.com/blogs/learning-center/how-coffee-is-decaffeinated',
+  },
+  natgeo: {
+    label: 'National Geographic, on decaf coffee methods and methylene chloride',
+    url: 'https://nationalgeographic.com/science/article/decaf-coffee-methods-methylene-chloride',
+  },
+  nca: {
+    label: 'National Coffee Association, “Banning European Method decaf would defy science and harm Americans’ health”',
+    url: 'https://www.ncausa.org/Newsroom/NCA-Banning-European-Method-decaf-would-defy-science-and-harm-Americans-health',
+  },
+  swissWater: {
+    label: 'Swiss Water Process, on its own water-based method',
+    url: 'https://www.swisswater.com/blogs/sw/a-closer-look-at-water-process-vs-chemical-solvent-method-decaf-coffee',
+  },
+};
+
+const decafGrindLive = isLive('/guides/decaf-grind-size/');
+const caffeineCalcLive = isLive('/caffeine-calculator/');
+const statsLive = isLive('/coffee-statistics/');
+
+const faq = [
+  {
+    q: 'What are the four decaf methods, in short?',
+    a: `Direct solvent, indirect solvent, carbon dioxide, and the Swiss Water Process. Direct and indirect solvent both use methylene chloride or ethyl acetate to pull caffeine out, the difference being whether the solvent touches the beans themselves or a separate batch of water first. CO2 and Swiss Water use no solvent at all, pressurized carbon dioxide in one case, a caffeine-free water solution in the other (${S.scg.label.split(',')[0]}).`,
+  },
+  {
+    q: 'Is methylene chloride decaf actually dangerous?',
+    a: `Sources disagree, and the disagreement is over interpretation of the same facts rather than a factual dispute. ${S.ecfr.label.split(',')[0]} caps residue at 10 parts per million in decaffeinated roasted coffee. ${S.nca.label.split(',')[0]} cites an FDA statement that this level presents "essentially non-existent" risk and says independent testing has found actual residues far below it. The advocacy groups behind the 2023 petition argue no amount of a substance the EPA has linked to cancer in other contexts belongs in food, and that the FDA's own 1958 Delaney Clause should bar it outright regardless of the dose.`,
+  },
+  {
+    q: 'Has the FDA banned methylene chloride in decaf?',
+    a: `Not as of this writing. The FDA moved against methylene chloride in two narrower uses, fruit-marking inks and certain food colorings, effective January 2027, but its own announcement didn't touch decaffeination, which stays governed by the existing 10 ppm limit. The petition asking it to go further is still listed as under review, with no decision date given.`,
+  },
+  {
+    q: 'Does decaf still have any caffeine?',
+    a: `Yes. US rules require at least 97% of the original caffeine to be removed, and ${S.scg.label.split(',')[0]} reports that Swiss Water and CO2 typically reach 99.9%. What's left is a few milligrams per cup rather than zero, against roughly 95 mg in a regular cup.`,
+  },
+  {
+    q: 'Does the decaffeination method change how the coffee tastes?',
+    a: `${S.natgeo.label.split(',')[0]} points to a 2010 study finding that Swiss Water and methylene chloride decaf measured slightly lower in phenol, an antioxidant compound, than ethyl acetate or liquid CO2 decaf, though every method kept more than 80% of the bean's original antioxidant level. Beyond that one measurement, taste differences come down mostly to roast and bean quality rather than the decaffeination method itself, per the same source.`,
+  },
+];
+---
+<Article
+  title={title}
+  description={description}
+  published={STAGE.howIsDecafMade}
+  eyebrow="Coffee science"
+  author="chris"
+  schema={[faqSchema(faq)]}
+>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> every decaf method starts by soaking green, unroasted beans
+      to pull caffeine out before roasting ever happens. Two methods use a solvent, methylene
+      chloride or ethyl acetate, either touching the beans directly or washing it out of a separate
+      batch of water first. Two methods use no solvent: pressurized carbon dioxide, or the Swiss
+      Water Process's caffeine-free water solution. The FDA currently permits up to 10 parts per
+      million of residual methylene chloride in finished decaf; a 2023 petition wants that
+      permission withdrawn entirely, and the FDA's decision on it is still pending.
+    </p>
+  </div>
+
+  <h2>The step every method shares</h2>
+  <p>
+    Decaffeination happens to green coffee, before it's roasted, not afterward. Beans are first
+    steamed or soaked to open their cell structure, because dry roasted coffee doesn't give up
+    caffeine easily. From there the four common methods split on what actually extracts the
+    caffeine and whether anything but water touches the bean ({S.scg.label.split(',')[0]}).
+  </p>
+
+  <h2>Direct and indirect solvent: the "European Method"</h2>
+  <p>
+    In the direct method, steamed beans are rinsed repeatedly with a solvent, usually methylene
+    chloride or ethyl acetate, which binds selectively to caffeine and carries it out of the bean.
+    The indirect method soaks beans in hot water instead, pulling out both caffeine and flavor
+    compounds together, then treats that water with solvent to strip the caffeine back out before
+    returning the now caffeine-free water to the beans so they reabsorb what they lost
+    ({S.scg.label.split(',')[0]}). Both versions are sometimes marketed as the "European Method,"
+    the industry's own name for solvent decaf, and it remains the most widely used process by
+    volume ({S.natgeo.label.split(',')[0]}).
+  </p>
+  <p>
+    The case for methylene chloride specifically rests partly on how it behaves under heat: it
+    boils off at 104°F, well below both coffee's roasting temperature (above 400°F) and typical
+    brewing temperature (around 200°F), so what little remains has already evaporated twice over by
+    the time anyone drinks the coffee ({S.scg.label.split(',')[0]}).
+  </p>
+
+  <h2>No solvent: carbon dioxide and the Swiss Water Process</h2>
+  <p>
+    The CO2 method moistens beans and circulates liquid carbon dioxide through them under high
+    pressure, in a state between gas and liquid. Carbon dioxide binds caffeine selectively and
+    largely leaves flavor compounds alone; once the caffeine-laden CO2 moves to a separate chamber,
+    releasing the pressure drops the caffeine out, and the CO2 itself gets recycled
+    ({S.scg.label.split(',')[0]}).
+  </p>
+  <p>
+    The Swiss Water Process, by its own description, starts with green coffee extract: water that's
+    already saturated with every soluble coffee compound except caffeine. Unroasted beans sit in
+    that solution, and because the water is already full of everything else, only caffeine still has
+    anywhere to migrate to. The caffeine-laden extract is then run through carbon filters sized to
+    catch caffeine molecules but not the larger flavor compounds, and the cleaned extract goes back
+    into use for the next batch ({S.swissWater.label.split(',')[0]}). The company's own site
+    describes this as avoiding solvent exposure entirely, a claim that's mechanically accurate but
+    worth reading as the manufacturer's own framing rather than independent testing.
+  </p>
+
+  <h2>Where sources genuinely disagree: is any of this unsafe?</h2>
+  <p>
+    {S.ecfr.label.split(',')[0]} sets the actual rule: methylene chloride residue in finished
+    decaffeinated roasted coffee, or in decaffeinated soluble coffee extract, may not exceed 10
+    parts per million. That figure isn't a guess, it's the binding regulation. What's disputed is
+    whether 10 ppm is the right number at all.
+  </p>
+  <p>
+    A 2023 petition from environmental and consumer advocacy groups asks the FDA to withdraw its
+    approval of methylene chloride (and three other solvents) in food outright, arguing the agency's
+    own 1958 Delaney Clause bars any additive shown to cause cancer in animal studies, regardless of
+    dose. {S.nca.label.split(',')[0]} pushes back directly: it cites the FDA's own description of the
+    10 ppm exposure as "essentially non-existent" risk, points to Clean Label Project testing that
+    found real-world residues running 10% to 99.5% below that limit, and cites a UK Biobank cohort
+    study linking coffee drinking, including decaf, to lower overall mortality. The FDA itself moved
+    against methylene chloride in two unrelated uses, fruit-marking inks and some food colorings,
+    effective January 2027, but left decaffeination's existing approval untouched in that same
+    announcement. The petition covering decaf specifically remains listed as under review, with no
+    date given for a decision.
+  </p>
+  <p>
+    Nothing here is settled by reading one source alone. The regulation permits the current practice,
+    the industry's own trade body defends it on safety grounds, and the petitioners say the standard
+    itself is the problem. Anyone avoiding the question entirely has three non-solvent options: Swiss
+    Water, CO2, or checking a bag's label for which method a roaster actually used, since none of the
+    four is required to be disclosed on packaging by default.
+  </p>
+
+  <h2>What this means for your cup</h2>
+  <p>
+    Whichever method made it, decaf still carries a little caffeine, a few milligrams against
+    roughly 95 mg in a regular cup, because US rules require only 97% removal, not 100%.{' '}
+    {caffeineCalcLive && (
+      <>Run your own servings through the <a href="/caffeine-calculator/">caffeine calculator</a> if
+      you're tracking a daily total that includes decaf.</>
+    )}
+    {statsLive && !caffeineCalcLive && (
+      <>Our <a href="/coffee-statistics/">coffee statistics hub</a> has the typical range by serving
+      size.</>
+    )}
+    {' '}The method also changes how the bean grinds, not just how it's processed:{' '}
+    {decafGrindLive ? (
+      <>our <a href="/guides/decaf-grind-size/">decaf grind size guide</a> covers the porosity and
+      brittleness effects that call for a grind adjustment, separate from anything in this
+      explainer.</>
+    ) : (
+      <>decaffeination's effect on grind setting, separate from anything in this explainer, is
+      covered in a companion guide.</>
+    )}
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.ecfr, note: 'the binding 10 ppm residue limit for methylene chloride in decaf' },
+      { ...S.scg, note: 'direct/indirect solvent and CO2 mechanisms, boiling point, caffeine-removal percentages' },
+      { ...S.natgeo, note: 'four-method overview, EPA context, 2010 antioxidant study' },
+      { ...S.nca, note: 'industry safety position, FDA risk-level quote, UK Biobank study' },
+      { ...S.swissWater, note: 'green coffee extract mechanism, company’s own framing' },
+    ]}
+  />
+</Article>

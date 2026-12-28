@@ -9350,3 +9350,109 @@ or anything else about the trigger. Next step is simply to watch whether a futur
 within the next ~4 firings) actually posts a quote card for the first time — if `data/social-
 quotes.json` still shows all 8 entries unposted after several more runs, this note needs
 re-checking again, the same way this one did.
+
+## Weekly content-publishing run (2026-12-28, second run of the day)
+
+Ran the full pipeline from `docs/STRATEGY.md`'s Content Publishing Pipeline section. **No computer
+access this run** (cloud-only scheduled firing, no desktop bridge, no Claude in Chrome) — this
+shaped several steps below.
+
+**Step 0, queue check:** `src/lib/pages.ts`'s `STAGE` object has 91 entries; 7 had no corresponding
+`PAGES` row yet (unwritten reservations) going into this run: `howIsDecafMade`,
+`pourOverVsDripCoffeeMaker`, `canYouReuseCoffeeGrounds`, `waterTemperatureByBrewMethod`,
+`irishCoffeeRecipe`, `vietnameseCoffeeRecipe`, `turkishCoffeeHowTo`. That's above the ~3 floor even
+before this week's pick, so **skipped the keyword-gap research pass** — nothing forced, no new
+reservations added. 6 unwritten reservations remain after this run's pick (below).
+
+**Step 1, pick:** `howIsDecafMade` (staged 2026-12-30, the earliest unwritten date in the queue, and
+the only one with real near-term runway — the rest are staged into January through May). Its own
+`STAGE` comment already scoped the angle: a production-process explainer (Swiss Water vs. CO2 vs.
+solvent methods) distinct from the already-built `decaf-grind-size.astro`, which covers only the
+grind-setting adjustment and never the methods or the safety dispute. No found-article item was
+waiting in `content/inspiration-log.md`.
+
+**Step 2, write:** Published as `/guides/how-is-decaf-made/` ("How decaf coffee is made, and the
+one method still under FDA review"), eyebrow "Coffee science", byline Chris (fits his "explainer
+when a number needs more context than a table row can give" bio). Sourced to: the official eCFR's
+21 CFR 173.255 (the actual 10 ppm methylene-chloride residue regulation — government primary
+source), Seattle Coffee Gear (pre-approved, already used site-wide; mechanism detail for direct/
+indirect solvent and CO2, the 104°F solvent boiling point, 97%/99.9% caffeine-removal figures),
+National Geographic (four-method overview, a 2010 antioxidant study, EPA/EDF context — fresh
+domain, not used elsewhere on site), the National Coffee Association's own newsroom statement
+(primary source for the industry's safety position: the FDA's "essentially non-existent" risk
+quote, Clean Label Project test results, a UK Biobank mortality study), and the Swiss Water
+Process's own site (primary source for its green-coffee-extract mechanism, flagged in the copy as
+the manufacturer's own framing rather than independent testing). Genuine "sources disagree" callout
+front and center: a 2023 advocacy-group petition citing the Delaney Clause vs. the NCA's cited FDA
+risk assessment and test data, with the FDA's actual Nov 2026 action (two narrower solvent uses
+revoked, decaf's own petition still listed under review) reported plainly as unresolved rather than
+flattened into a verdict either way. Avoided reusing `dailycoffeenews.com` a third time (already
+cited twice elsewhere) even though it had the most detail on the FDA's Nov 2026 action, in favor of
+`ecfr.gov`/`ncausa.org`/National Geographic for the same facts — same "don't reuse a non-major-
+authority domain" house rule.
+
+**Cross-linking (same change, not left orphaned):** added a `PAGES` entry with `related` pointing
+at `/guides/decaf-grind-size/`, `/caffeine-calculator/` and `/coffee-statistics/`; added a forward
+link from `decaf-grind-size.astro` (which predates this piece) into the new page, both gated on
+`isLive()` so neither link appears before both go live together on 2026-12-30. Checked the site's
+other "decaf"-mentioning pages (`affogato.astro`, `caffeine-calculator.astro`, `coffee-statistics.astro`)
+— those are passing caffeine-content mentions, not conceptual "what is decaf" prose, so no glossary-
+style first-mention link was owed there. No existing glossary page defines "decaf" as a term; this
+new page itself is the standalone page the Editorial Intake Process's glossary-pass step calls for
+when a term has real standalone search intent, rather than a glossary-entry edit.
+
+**Step 3, hero image: none this run, by design, not an oversight.** No device bridge or Claude in
+Chrome this run, so the Pexels/Pixabay sourcing step in Stage 2 couldn't run. Per CLAUDE.md's
+real-photo-only policy, that means **ship without a hero rather than reach for an AI image** — done.
+`npm run check-creatives` flags it (and also still flags `/guides/how-to-clean-a-french-press/`,
+staged 2026-12-27, a pre-existing gap from an earlier run, not touched here) — both are open
+follow-ups for a future run that has Chrome/device access, not blockers for this one.
+
+**Step 4, outbound links and originality:** every outbound link above is live, relevant, and
+checked (fetched and read in full this run, not just linked blind); none of the five domains above
+duplicates a *non-major-authority* domain already used elsewhere (Seattle Coffee Gear is the
+explicit pre-approved exception). No affiliate links on this page (nothing to mark). This is an
+original synthesis of five sources' own numbers and claims, not a rewrite of any one of them, so no
+separate duplicate-content tool run was needed beyond the normal sourcing discipline.
+
+**Step 5, schema/build/push:** `faqSchema` only (no `HowTo` — this is an explainer, not a procedure).
+Ran `npm run build` (clean, includes `astro check`), `npm run check-links` (110,527 internal links,
+all resolve), `npm run check-copy` (1,483 pages pass), `npm run check-mobile` (1,485 pages fit
+320px; the only failures logged were 17 unrelated `findly.tools` proxy-blocked requests for the
+footer badge, pre-existing and not from this change). Also built into a scratch `outDir` with
+`FINBAR_BUILD_DATE=2099-01-01` and re-ran `check-copy.mjs` against it specifically to check the new
+page's copy with its future stage date live, per CLAUDE.md's instruction for pages not yet live —
+clean. Rebased onto `FETCH_HEAD` before and confirmed no new commits landed on the branch between
+start and push (single-session run, no conflict).
+
+**Step 6/6b, indexing:** **skipped entirely, correctly, not just for lack of Chrome.** Production
+is still on the frozen 2026-12-15 Netlify build (confirmed via the same-day page-speed and indexing/
+traffic check-in entries above, both logged earlier today) — nothing published in any session since
+then, including this one, is actually live on finbarcoffee.com yet, and `/guides/how-is-decaf-made/`
+is additionally staged for 2026-12-30, past even the eventual unfreeze. Requesting indexing for a
+page that isn't live would be the exact "wastes the request, risks an excluded status" mistake
+Stage 6b's own text warns against. Nothing to submit to Bing or GSC this run regardless of the
+Chrome gap; revisit once Netlify resumes (expected ~2027-01-07) and the page's own 2026-12-30 stage
+date has passed.
+
+**Step 7b, Connectively follow-up on request #98108:** skipped silently per the task's own
+instruction — no Chrome/device access this run. No change to the ~2027-06-24 expiry tracking; still
+roughly six months out, not yet in the "flag the approaching deadline" window.
+
+**Queue health after this run:** 6 unwritten `STAGE` reservations remain
+(`pourOverVsDripCoffeeMaker`, `canYouReuseCoffeeGrounds`, `waterTemperatureByBrewMethod`,
+`irishCoffeeRecipe`, `vietnameseCoffeeRecipe`, `turkishCoffeeHowTo`) — still above the ~3 floor, so
+no restock needed next run either unless this week's pick or another concurrent session draws it
+down further.
+
+**For David:** published one new piece this week, `/guides/how-is-decaf-made/` — the decaf
+production-methods explainer (Swiss Water vs. CO2 vs. the solvent method currently under a pending
+FDA petition), paired with a forward link from the existing decaf grind-size guide. It ships
+without a hero photo for now (no computer access this run to source one from Pexels/Pixabay — safe
+to add whenever a future run has Chrome access, rather than reaching for an AI image). Nothing was
+indexed or submitted to Bing/GSC this run: Netlify is still frozen on the Dec 15 build (separate,
+already-tracked issue, expected to clear ~Jan 7) and this page is staged for Dec 30 anyway, so there
+was nothing live yet to submit. Queue has 6 unwritten topics in reserve, comfortably above the
+floor, so no fresh keyword research was needed this week. The Connectively quote-claim watch
+(#98108) wasn't checked this run for the same no-Chrome reason; still well inside its six-month
+window.

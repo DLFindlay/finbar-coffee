@@ -28,6 +28,7 @@ const S = {
 };
 
 const chartLive = isLive('/grind-size-chart/');
+const howMadeLive = isLive('/guides/how-is-decaf-made/');
 
 const faq = [
   {
@@ -104,6 +105,12 @@ const faq = [
     See our <a href="/guides/dial-in-espresso/">how to dial in espresso</a> guide for the general
     process of adjusting grind against taste,{' '}
     {chartLive && <>and the <a href="/grind-size-chart/">grind size chart</a> for starting-point micron ranges by brew method.</>}
+    {' '}
+    {howMadeLive && (
+      <>What actually happens to the bean before it reaches the grinder, solvent, CO2 or Swiss
+      Water, is a separate question: see <a href="/guides/how-is-decaf-made/">how decaf coffee is
+      made</a> for the production process itself.</>
+    )}
   </p>
 
   <Faq items={faq} />
