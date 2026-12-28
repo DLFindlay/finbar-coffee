@@ -9282,3 +9282,42 @@ files changed.
 added), expect the homepage and calculator scores/metrics to actually move for the first time in
 several runs (the two fixes above should land), and re-baseline against this run's numbers at that
 point rather than comparing across the frozen-build plateau.
+
+## 2026-12-28: GSC "what's new" notification check — "Alternative page with proper canonical tag"
+
+David forwarded a Search Console notification-panel link (utm_source=wnc_20237597) pointing at the
+Page Indexing report. Opened it in Chrome and read the actual message from the bell/Messages panel
+(the panel link alone just lands on the aggregate report — the specific new reason is only in the
+message text): dated **14 Dec 2026**, title "New reasons prevent pages from being indexed on site
+https://finbarcoffee.com/", body: *"Search Console has identified that some pages on your site are
+not being indexed due to the following new reason: **Alternative page with proper canonical
+tag**."* (A second, already-read copy of the same notification exists dated 24 Dec 2026 — same
+reason, no new one since.)
+
+**Checked and this is a non-issue — intentional, correct canonicalization, nothing to fix:**
+- The report shows 5 affected URLs, all query-string variants of pages that already have a clean
+  canonical: `/caffeine-half-life-calculator/?d=brewed.1.1400&bed=2230&hl=5`,
+  `/coffee-ratio-calculator/?method=moka-pot`,
+  `/coffee-ratio-calculator/?method=aeropress&dose=15&ratio=14`, `/?ref=indiehackers.com`, and one
+  more homepage-with-tracking-param variant.
+- These are calculator-state query params and a referrer-tracking param (`?ref=`), not distinct
+  content — Google crawled them, correctly recognized the real page as the canonical, and is
+  intentionally not indexing the parameterized duplicate separately. That's the mechanism working
+  as designed, not a misconfiguration.
+- Verified in code: `src/layouts/Base.astro` line 68 builds `canonical` from `new URL(path,
+  Astro.site).href` — `path` has no query string in it — so every page's `<link rel="canonical">`
+  already points at the clean URL regardless of what query params the visitor's URL carries. No
+  code change needed; this is exactly the intended behavior GSC is reporting back to us.
+- The notification's generic "if this reason is not intentional, we recommend you fix it" line is
+  boilerplate shown for every new reason type, not a signal that something's wrong here — worth
+  noting for whoever reads the next one of these, so it isn't mistaken for an actual regression.
+
+**Not a separate issue, and not re-investigated as new:** the same Page Indexing report's much
+larger "Discovered – currently not indexed" bucket (233 pages) is the same ongoing, already-tracked
+figure the recurring ~3-day indexing/traffic health-check task has been logging and trending since
+2026-12-13 (247→237→233, steadily improving) — already documented there as the expected first-crawl
+backlog for a growing, newly-launched site, not a red flag. Didn't duplicate that task's work here.
+
+No commit needed for the finding itself (no code change), just this log entry — committed together
+with it so the next person who gets this same "wnc_" notification link doesn't have to
+re-investigate from scratch.
