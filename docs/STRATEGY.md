@@ -9351,6 +9351,96 @@ within the next ~4 firings) actually posts a quote card for the first time — i
 quotes.json` still shows all 8 entries unposted after several more runs, this note needs
 re-checking again, the same way this one did.
 
+## 2026-12-28 (continued) — Monthly Semrush/Ahrefs/Bing/Yandex/GSC-notifications + progress-vs-targets run — Semrush out of API units (new blocker), Ahrefs/Bing/Yandex/GSC unreachable (no computer this run, third consecutive time)
+
+Third run of the merged monthly task (first: 2026-12-12; second: 2026-12-24, above). **Another
+cloud-only scheduled firing with no device bridge/Claude-in-Chrome tool at all** — confirmed via a
+targeted `ToolSearch` for the exact Chrome tool names this task's instructions list, which found
+none, same as both prior runs. Rebased: `git fetch origin claude/eager-ritchie-7ml0nu` showed
+`FETCH_HEAD` unchanged at `99377b8` (no concurrent push since this session started), so nothing to
+rebase.
+
+**1. Semrush — new blocker, not seen in the first two runs: the account has 0 API units left.**
+`site_audit`, `domain_overview` and `traffic_overview` toolkits were all queried; every single
+report and action in all three (site-audit snapshots/history/issue-lookup, domain rank, traffic
+summary/sources/toppages, etc.) came back `"available": false` with the same
+`hint: "The user's Semrush account has no API units left for this report."` and a link to
+`https://www.semrush.com/mcp-access`. Only the no-cost `projects` toolkit (`list_projects`/
+`get_project`) still works, and that doesn't surface audit or Idea Task data. This is a genuinely
+new condition — the 2026-12-12 and 2026-12-24 runs of this same task both read live Site Audit data
+successfully — so it's being flagged plainly rather than silently treated as "nothing new to
+action": **it isn't that nothing changed, it's that nothing could be checked this run.** No
+On-Page SEO Checker Idea Tasks review was possible either (that page is browser-only regardless,
+same as every prior run, and would have needed Chrome anyway). This needs David to either wait for
+the account's unit quota to reset on its normal cycle or add more units/upgrade the plan at the
+link above; nothing actionable from inside this session.
+
+**2. Ahrefs, 3. Bing (incl. URL Submission), 3b. Yandex Webmaster, 3c. GSC notifications panel —
+all unreachable this run**, same root cause as every prior run of this task: no device bridge/
+Claude-in-Chrome tool present in this firing. No workaround attempted, per the task's own
+instruction not to substitute another method for browser-dependent steps. No new data from any of
+the four this pass.
+
+**Standing gap, now three consecutive monthly firings in a row** with no computer access, while the
+separate ~3-day indexing/traffic health-check task clearly does have "Require this computer"
+enabled (it ran Claude in Chrome successfully earlier this same day — see the 2026-12-28 run-7 entry
+above). If this monthly task's own scheduled-task setting doesn't have "Require this computer"
+turned on, that is almost certainly why Ahrefs/Bing/Yandex/GSC-notifications have now gone three
+months without ever actually being reviewed by this task — flagging this to David again, more
+pointedly, since three in a row is a pattern, not an anomaly, and it's his setting to flip from a
+claude.ai chat or the task's own settings, not something fixable from inside a firing that doesn't
+have the capability it would need to fix.
+
+**4. Progress vs. targets.** Site is **21 days old** (launched 2026-12-07; today 2026-12-28) —
+still inside the Month-3 band (`docs/STRATEGY.md`'s Targets table: <1,000 sessions, $0–50 revenue,
+net loss expected). GSC itself needed a browser this run too (unreachable) — reusing the same-day
+figures the separate indexing/traffic health-check task already pulled this morning (run 7, logged
+above) rather than guessing or duplicating a live pull:
+- **Traffic (GSC 7-day pulse, from run 7):** 12 clicks (previous 7-day window: 16), 1.94k
+  impressions (previous: 1.79k), CTR 0.6% (previous 0.9%), average position **21.7** — this is a
+  step *backward* versus the position trend this same monthly task reported last run (27.5 → 20.1 →
+  18.2 across its first three data points), and matches what the indexing/traffic task itself has
+  now flagged twice in a row (19.5 → 21.7) as "worth watching." Clicks and impressions are both
+  still tiny in absolute terms and roughly flat-to-up; position is the one metric moving the wrong
+  way, with no code/deploy change to explain it (production has been frozen on the same 2026-12-15
+  build throughout).
+- **Indexing (GSC Pages report, same source):** **110 indexed / 240 not indexed** as of this
+  morning, continuing steady growth (0→26→75→96→96→107→110 across the indexing/traffic task's seven
+  runs) — not a 0-indexed-with-healthy-sitemap situation (that would mean "first crawl pass not
+  done yet"); this is well past that stage, with "not indexed" still almost entirely "Discovered –
+  currently not indexed" (233 of 240), the expected backlog for a growing, newly-launched site, not
+  a red flag.
+- **Verdict — directional only, not a confident prediction.** Three progress-vs-targets readouts now
+  exist (2026-12-12, 2026-12-24, this one). Indexed-page growth continues cleanly and is the
+  clearest positive signal. Average search position, the other trackable trend, worsened for a
+  second consecutive run (18.2 → 19.5 → 21.7 across the last three available readings) — not yet
+  enough data points, and no corresponding drop in impressions, to call this a real regression
+  rather than noise from a widening long-tail of new, not-yet-ranking queries (464 distinct queries
+  this period, up from 369), but it's the one line in this readout worth a closer look once Netlify
+  unfreezes and new content starts actually reaching production again. Nothing here moves the
+  Month-3 band verdict: still too early and too small in absolute numbers (single-digit-to-low-
+  double-digit weekly clicks) to say "ahead of" or "behind" with any confidence.
+- Semrush's rank-history proxy couldn't be rechecked this run (API units exhausted, see above).
+
+**Context noted, not re-escalated:** production remains frozen on the 2026-12-15 build
+(`c6786ea9`), 13 days in as of this morning's check, expected to resume 2027-01-07 per David's
+confirmation — this doesn't change anything in this specific review (the live site is what Ahrefs/
+Bing/Yandex/GSC would audit regardless of what's merely pushed), just restating known context.
+
+No code changed this pass (nothing was reachable to review), so no build/push.
+
+**For David:** two things need your attention this run, both outside what this session can fix
+itself: (1) the Semrush account is out of API units — site audit and On-Page checks couldn't run
+at all this month, first time that's happened; (2) this is now the third straight month this task
+has had no browser/computer access, so Ahrefs, Bing (including the URL-submission quota that's been
+sitting mostly unused), Yandex Webmaster and the GSC notifications panel have never actually been
+reviewed by this specific task — if it's missing "Require this computer" in its scheduled-task
+settings, turning that on should fix it going forward. On the numbers that could be checked: still
+well within the expected Month-3 range, 110 pages indexed and climbing steadily, but average search
+position has softened two runs running (18.2 → 19.5 → 21.7) — worth a look once Netlify's credit
+freeze clears and new content starts shipping to production again, but not acted on yet since
+impressions and the indexing trend are both still healthy.
+
 ## Weekly content-publishing run (2026-12-28, second run of the day)
 
 Ran the full pipeline from `docs/STRATEGY.md`'s Content Publishing Pipeline section. **No computer
