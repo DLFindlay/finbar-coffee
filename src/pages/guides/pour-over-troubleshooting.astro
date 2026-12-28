@@ -14,6 +14,7 @@ const description =
 const pourOver = METHOD_BY_ID['pour-over'];
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
 const ratioLive = isLive('/coffee-ratio-calculator/');
+const dialInLive = isLive('/guides/dial-in-espresso/');
 
 const rows = [
   {
@@ -111,11 +112,11 @@ const faq = [
   <p>
     A single symptom can have more than one cause, so change one variable, re-brew, and taste before
     changing a second. See{' '}
-    <a href="/guides/dial-in-espresso/">how to dial in espresso</a> for the equivalent process on
+    {dialInLive ? <a href="/guides/dial-in-espresso/">how to dial in espresso</a> : 'our dial-in-espresso guide'} for the equivalent process on
     an espresso machine,{' '}
     {ratioLive && <>the <a href="/coffee-ratio-calculator/">coffee ratio calculator</a> for working out dose and yield,</>}{' '}
-    and our{' '}
-    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide, which covers
+    and{' '}
+    {extractionLive && <>our <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide, which covers</>}{' '}
     the <a href={SOURCES.scaGoldenCup.url}>{SOURCES.scaGoldenCup.label}</a>, for what extraction
     yield and channeling mean in more depth.
   </p>

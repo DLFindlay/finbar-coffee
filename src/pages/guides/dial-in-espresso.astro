@@ -14,6 +14,7 @@ const description =
 const esp = METHOD_BY_ID.espresso;
 const ratioLive = isLive('/coffee-ratio-calculator/');
 const extractionLive = isLive('/guides/coffee-extraction-terms/');
+const troubleshooterLive = isLive('/espresso-troubleshooter/');
 
 const steps = [
   {
@@ -113,13 +114,16 @@ const faq = [
   </div>
 
   <p>
-    This is a starting process, not a full diagnostic list. For symptom-by-symptom troubleshooting
-    once a shot still tastes wrong after dialing in, see our{' '}
-    <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide for what
-    channeling, fines and extraction yield actually mean, and our{' '}
-    <a href="/espresso-troubleshooter/">espresso diagnostic guide</a> for specific taste problems
-    and their fixes.
+    This is a starting process, not a full diagnostic list. A shot that still tastes wrong after
+    dialing in usually comes down to channeling, uneven fines distribution, or an extraction yield
+    that's off target even though the clock and scale looked right.
   </p>
+  {(extractionLive || troubleshooterLive) && (
+    <p>
+      For more detail, see{' '}
+      {extractionLive && <>our <a href="/guides/coffee-extraction-terms/">brewing and extraction terms</a> guide for what channeling, fines and extraction yield actually mean</>}{extractionLive && troubleshooterLive && ', and '}{troubleshooterLive && <>our <a href="/espresso-troubleshooter/">espresso diagnostic guide</a> for specific taste problems and their fixes</>}.
+    </p>
+  )}
 
   <Faq items={faq} />
 </Article>
