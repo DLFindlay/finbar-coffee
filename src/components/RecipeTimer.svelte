@@ -6,8 +6,11 @@
    */
   import { onDestroy } from 'svelte';
   import { track } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { RECIPE_TIMER_STRINGS } from '../lib/i18n-strings';
 
-  let { steps, recipe }: { steps: { at?: string; text: string }[]; recipe: string } = $props();
+  let { steps, recipe, locale = undefined }: { steps: { at?: string; text: string }[]; recipe: string; locale?: Locale } = $props();
+  const t = $derived(locale ? RECIPE_TIMER_STRINGS[locale] : undefined);
 
   const toSec = (t: string) => {
     const m = t.match(/(\d+):(\d{2})/);
@@ -72,27 +75,27 @@
 
 <section class="timer card" aria-labelledby="timer-h">
   <div class="timer__head">
-    <h2 id="timer-h">Brew along</h2>
+    <h2 id="timer-h">{t?.heading ?? 'Brew along'}</h2>
     <p class="timer__clock" aria-live="off">{fmt(elapsed)}</p>
   </div>
   <div class="timer__btns">
     {#if running}
-      <button type="button" class="btn" onclick={pause}>Pause</button>
+      <button type="button" class="btn" onclick={pause}>{t?.pause ?? 'Pause'}</button>
     {:else}
-      <button type="button" class="btn" onclick={start}>{started ? 'Resume' : 'Start brewing'}</button>
+      <button type="button" class="btn" onclick={start}>{started ? (t?.resume ?? 'Resume') : (t?.startBrewing ?? 'Start brewing')}</button>
     {/if}
-    {#if started}<button type="button" class="btn btn--ghost" onclick={reset}>Reset</button>{/if}
+    {#if started}<button type="button" class="btn btn--ghost" onclick={reset}>{t?.reset ?? 'Reset'}</button>{/if}
   </div>
   {#if started}
-    <p class="timer__now" aria-live="polite"><strong>Now:</strong> {timeline[current].text}</p>
+    <p class="timer__now" aria-live="polite"><strong>{t?.now ?? 'Now:'}</strong> {timeline[current].text}</p>
     {#if next?.start != null}
-      <p class="small muted">Next at {next.at}, in {fmt(Math.max(0, next.start - elapsed))}: {next.text}</p>
+      <p class="small muted">{t ? t.nextAt(next.at ?? '', fmt(Math.max(0, next.start - elapsed))) : `Next at ${next.at}, in ${fmt(Math.max(0, next.start - elapsed))}`}: {next.text}</p>
     {:else if current < timeline.length - 1}
-      <p class="small muted">Then, when ready: {timeline[current + 1].text}</p>
+      <p class="small muted">{t ? t.thenWhenReady(timeline[current + 1].text) : `Then, when ready: ${timeline[current + 1].text}`}</p>
     {/if}
   {:else}
     <p class="small muted">
-      Start the timer as you begin the first pour. It follows {recipe}’s own timings and keeps your screen on while it runs.
+      {t ? t.introNote(recipe) : `Start the timer as you begin the first pour. It follows ${recipe}’s own timings and keeps your screen on while it runs.`}
     </p>
   {/if}
 </section>

@@ -9742,3 +9742,20 @@ briefly looked like an indexing problem ("URL is unknown to Google") until the S
 corrected before any indexing request was made. The entry above already followed the better
 practice of checking `STAGE` dates before inspecting, which avoided this wasted step; worth
 standardizing on checking `STAGE` first in every future run.
+
+## 2026-12-31 — Flagged: `/brew-recipe-finder/` reuses the ratio calculator's hero image (never-reuse violation, not fixed this run)
+
+While adding a bad-cup troubleshooter and es/de/fr locale pages to `/brew-recipe-finder/`, found that
+the English page's hero (`coffee-ratio-calculator-hero.jpg`, imported in `brew-recipe-finder.astro`)
+is the *same* stock photo already used on `/coffee-ratio-calculator/` and `/es/calculadora-de-ratio-de-cafe/`
+— a violation of this doc's "never reuse an image" rule (likely an oversight from when the page was
+first built, reaching for the nearest dial/scale photo rather than sourcing a dedicated one). Not
+fixed in this run: sourcing a new photo needs Chrome + Pexels/Pixabay + the device bridge, which was
+out of scope for the troubleshooting/locale/prominence work this run was doing. To avoid compounding
+it, the three new locale pages (`/es/buscador-de-recetas-de-cafe/`, `/de/kaffee-rezept-finder/`,
+`/fr/chercheur-de-recettes-de-cafe/`) ship **without** a hero image rather than reusing it a 4th–6th
+time — allowed under the "ships without a hero rather than with an AI one" rule. `check-creatives`
+will not flag these three since they have no `{hero && <ArticleHero .../>}` pattern to begin with.
+**Follow-up task:** source a dedicated hero for `/brew-recipe-finder/` (flavor/brew-recipe themed,
+not another dial-and-scale photo) and swap it in on all four pages that currently need one (the
+English page plus the three new locale pages), then re-run `check-creatives`.

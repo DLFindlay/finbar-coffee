@@ -11,7 +11,7 @@
   import RecipeTimer from './RecipeTimer.svelte';
   import { units } from '../lib/unit-store';
   import { weight, volume, temp as fmtTemp, G_PER_OZ, ML_PER_FL_OZ } from '../lib/units';
-  import { BREW_METHODS, METHOD_BY_ID } from '../lib/brew-methods';
+  import { BREW_METHODS, METHOD_BY_ID, type BrewMethod } from '../lib/brew-methods';
   import {
     FLAVOR_GROUPS,
     TASTES,
@@ -22,6 +22,7 @@
     coolingMinutes,
     VESSELS,
     grindSuggestion,
+    type FlavorGroup,
     type FlavorGroupId,
     type Taste,
     type Vessel,
@@ -30,8 +31,43 @@
   import type { Grinder } from '../lib/grinder-schema';
   import { readParams, writeParams, num as numParam } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
+  import type { Locale } from '../lib/i18n';
+  import { FLAVOR_BREW_FINDER_STRINGS } from '../lib/i18n-strings';
+  import { FLAVOR_GROUP_I18N, TASTE_I18N } from '../lib/i18n-flavor-brew';
+  import { BREW_METHOD_I18N, BAND_I18N } from '../lib/i18n-brew-methods';
 
-  let { grinders = [], recipeLinks = {} }: { grinders: Grinder[]; recipeLinks?: Record<string, { path: string; label: string }> } = $props();
+  /**
+   * `locale` for a translated page (src/pages/{es,de,fr}/...). Unset renders exactly as before this
+   * prop existed. A translated page is deliberately narrower: the flash-brew toggle, the water-cooling
+   * assistant, the bad-cup troubleshooter, the known-creator-recipe link and brew history are all
+   * English-only widgets not yet internationalized, so they're hidden rather than shown half-translated
+   * (same convention as the Spanish ratio calculator omitting SaveSetup/EmailCapture/RelatedLinks).
+   */
+  let {
+    grinders = [],
+    recipeLinks = {},
+    locale = undefined,
+  }: { grinders: Grinder[]; recipeLinks?: Record<string, { path: string; label: string }>; locale?: Locale } = $props();
+  const t = $derived(locale ? FLAVOR_BREW_FINDER_STRINGS[locale] : undefined);
+  function localizedMethod(m: BrewMethod): BrewMethod {
+    if (!locale) return m;
+    const override = BREW_METHOD_I18N[locale][m.id];
+    return override ? { ...m, ...override } : m;
+  }
+  function localizedFlavor(g: FlavorGroup): FlavorGroup {
+    if (!locale) return g;
+    const override = FLAVOR_GROUP_I18N[locale][g.id];
+    return override ? { ...g, ...override } : g;
+  }
+  function localizedTaste(ts: { id: Taste; label: string; hint: string }): { id: Taste; label: string; hint: string } {
+    if (!locale) return ts;
+    const override = TASTE_I18N[locale][ts.id];
+    return override ? { ...ts, ...override } : ts;
+  }
+  function bandLabel(band: string): string {
+    if (!locale) return band;
+    return BAND_I18N[locale][band as never] ?? band;
+  }
 
   let flavorId: FlavorGroupId = $state('citrus');
   let taste: Taste = $state('balanced');
@@ -48,9 +84,9 @@
   let elevationFt = $state(0);
 
   const us = $derived($units === 'us');
-  const flavor = $derived(FLAVOR_GROUPS.find((g) => g.id === flavorId) ?? FLAVOR_GROUPS[0]);
+  const flavor = $derived(localizedFlavor(FLAVOR_GROUPS.find((g) => g.id === flavorId) ?? FLAVOR_GROUPS[0]));
   const rec = $derived(recommend(flavorId, taste, methodId, doseG));
-  const method = $derived(rec.method);
+  const method = $derived(localizedMethod(rec.method));
   const isCold = $derived(method.id === 'cold-brew');
   const steps = $derived(isCold ? [] : brewSteps(rec));
   const cold = $derived(isCold ? readyAt(rec) : null);
@@ -85,6 +121,8 @@
   const round = (n: number, dp: number) => Math.round(n * 10 ** dp) / 10 ** dp;
   const microTemp = (f: number) => (us ? `${Math.round(f)}°F` : `${Math.round(((f - 32) * 5) / 9)}°C`);
   function whereInRange(pct: number) {
+    const w = t?.whereInRange;
+    if (w) return pct < 20 ? w.fine : pct > 80 ? w.coarse : pct < 40 ? w.finerMid : pct > 60 ? w.coarserMid : w.middle;
     return pct < 20 ? 'the fine end' : pct > 80 ? 'the coarse end' : pct < 40 ? 'the finer side of middle' : pct > 60 ? 'the coarser side of middle' : 'the middle';
   }
 
@@ -158,9 +196,10 @@
 
 <div class="finder">
   <fieldset class="group">
-    <legend>1. What flavor are you going for?</legend>
+    <legend>{t?.flavorLegend ?? 'What flavor are you going for?'}</legend>
     <div class="opts">
-      {#each FLAVOR_GROUPS as g}
+      {#each FLAVOR_GROUPS as g0}
+        {@const g = localizedFlavor(g0)}
         <button type="button" class="opt" aria-pressed={flavorId === g.id} onclick={() => selectFlavor(g.id)}>
           {g.label}
           <span class="opt__hint">{g.notes.slice(0, 2).join(', ')}&hellip;</span>
@@ -170,12 +209,13 @@
   </fieldset>
 
   <fieldset class="group">
-    <legend>2. How do you like it?</legend>
+    <legend>{t?.tasteLegend ?? 'How do you like it?'}</legend>
     <div class="opts">
-      {#each TASTES as t}
-        <button type="button" class="opt" aria-pressed={taste === t.id} onclick={() => selectTaste(t.id)}>
-          {t.label}
-          <span class="opt__hint">{t.hint}</span>
+      {#each TASTES as ts0}
+        {@const ts = localizedTaste(ts0)}
+        <button type="button" class="opt" aria-pressed={taste === ts.id} onclick={() => selectTaste(ts.id)}>
+          {ts.label}
+          <span class="opt__hint">{ts.hint}</span>
         </button>
       {/each}
     </div>
@@ -184,56 +224,56 @@
   <div class="recipe card">
     <div class="recipe__top">
       <label class="field field--method">
-        <span>Brew method</span>
+        <span>{t?.brewMethodLabel ?? 'Brew method'}</span>
         <select value={methodId} onchange={(e) => selectMethod(e.currentTarget.value)}>
-          {#each BREW_METHODS as m}
-            <option value={m.id}>{flavor.methods[0] === m.id ? `${m.name} (recommended for this flavor)` : flavor.methods.includes(m.id) ? `${m.name} (also suits this flavor)` : m.name}</option>
+          {#each BREW_METHODS as m0}
+            {@const m = localizedMethod(m0)}
+            <option value={m.id}>{flavor.methods[0] === m.id ? (t ? t.recommendedOption(m.name) : `${m.name} (recommended for this flavor)`) : flavor.methods.includes(m.id) ? (t ? t.alsoSuitsOption(m.name) : `${m.name} (also suits this flavor)`) : m.name}</option>
           {/each}
         </select>
       </label>
       <label class="field">
-        <span>Coffee</span>
+        <span>{t?.coffeeLabel ?? 'Coffee'}</span>
         <div class="input">
           <input type="number" inputmode="decimal" min="0" step={us ? 0.05 : 0.5} value={doseDisplay} oninput={onDose} />
           <em>{us ? 'oz' : 'g'}</em>
         </div>
       </label>
-      <UnitToggle source="flavor_brew_finder" />
+      <UnitToggle source="flavor_brew_finder" {locale} />
     </div>
 
     {#if !rec.wellSuited}
       <p class="small muted">
-        {method.name} isn’t one of our picks for {flavor.label.toLowerCase()}, but the numbers below still follow its own
-        published ranges. Our picks for this flavor: {flavor.methods.map((m) => METHOD_BY_ID[m].name.split(' (')[0]).join(', ')}.
+        {t
+          ? t.notSuitedNote(method.name, flavor.label, flavor.methods.map((m) => localizedMethod(METHOD_BY_ID[m]).name.split(' (')[0]).join(', '))
+          : `${method.name} isn’t one of our picks for ${flavor.label.toLowerCase()}, but the numbers below still follow its own published ranges. Our picks for this flavor: ${flavor.methods.map((m) => METHOD_BY_ID[m].name.split(' (')[0]).join(', ')}.`}
       </p>
     {/if}
 
     <dl class="recipe__out" aria-live="polite">
       <div>
-        <dt>Coffee</dt>
+        <dt>{t?.coffeeLabel ?? 'Coffee'}</dt>
         <dd>{weight(rec.doseG, $units)}</dd>
       </div>
       <div>
-        <dt>Water</dt>
+        <dt>{t?.outWater ?? 'Water'}</dt>
         <dd>{volume(rec.waterG, $units)}</dd>
-        <dd class="sub">Ratio 1:{rec.ratio}</dd>
+        <dd class="sub">{t ? t.ratioSub(rec.ratio) : `Ratio 1:${rec.ratio}`}</dd>
       </div>
       <div>
-        <dt>Temperature</dt>
-        <dd>{rec.tempF ? fmtTemp(rec.tempF, $units) : 'Room temp or cold'}</dd>
+        <dt>{t?.outTemperature ?? 'Temperature'}</dt>
+        <dd>{rec.tempF ? fmtTemp(rec.tempF, $units) : (t?.roomTempOrCold ?? 'Room temp or cold')}</dd>
       </div>
       <div>
-        <dt>Grind</dt>
+        <dt>{t?.outGrind ?? 'Grind'}</dt>
         <dd>&asymp; {rec.microns} &micro;m</dd>
-        <dd class="sub">{method.grindLabel} &middot; <a href={`/grind-size-chart/#${method.id}`}>chart</a></dd>
+        <dd class="sub">{method.grindLabel} &middot; <a href={`/grind-size-chart/#${method.id}`}>{t?.chartLinkWord ?? 'chart'}</a></dd>
       </div>
     </dl>
     <p class="small muted">
-      Bright pulls toward this method’s own hotter, leaner, coarser end for more clarity; sweet pulls toward its cooler,
-      stronger, finer end for more body. These are reasoned starting points from the method’s published ranges, not a
-      lab measurement. Adjust by taste.
+      {t?.brightSweetNote ?? 'Bright pulls toward this method’s own hotter, leaner, coarser end for more clarity; sweet pulls toward its cooler, stronger, finer end for more body. These are reasoned starting points from the method’s published ranges, not a lab measurement. Adjust by taste.'}
     </p>
-    {#if knownRecipe}
+    {#if knownRecipe && !locale}
       <p class="small muted">
         Prefer a proven technique over a calculated one? Try <a href={knownRecipe.path} onclick={() => track('flavor_brew_recipe_link_click', { method: methodId, to: knownRecipe.path })}>{knownRecipe.label}</a>, timed
         step by step from the creator’s own video or page.
@@ -241,26 +281,31 @@
     {/if}
 
     <div class="actions">
-      <button type="button" class="btn" onclick={sync}>Copy link to this recipe</button>
+      <button type="button" class="btn" onclick={sync}>{t?.copyLinkBtn ?? 'Copy link to this recipe'}</button>
     </div>
-    <SaveSetup tool="brew-recipe-finder" label="this recipe" />
+    {#if !locale}<SaveSetup tool="brew-recipe-finder" label="this recipe" />{/if}
   </div>
 
   <section class="timer-wrap">
     {#if isCold && cold}
       <div class="card">
-        <h2>Ready at</h2>
-        <p>
-          Steep about <strong>{cold.hours} hours</strong>, which puts it ready around
-          <strong>{cold.at.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</strong>.
-        </p>
-        <p class="small muted">Steep at room temperature or in the fridge; a shorter steep reads brighter and clearer, a longer one fuller and sweeter.</p>
+        <h2>{t?.readyAtHeading ?? 'Ready at'}</h2>
+        {#if t}
+          <p>{t.readyAtSentence(cold.hours, cold.at.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</p>
+        {:else}
+          <p>
+            Steep about <strong>{cold.hours} hours</strong>, which puts it ready around
+            <strong>{cold.at.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</strong>.
+          </p>
+        {/if}
+        <p class="small muted">{t?.steepNote ?? 'Steep at room temperature or in the fridge; a shorter steep reads brighter and clearer, a longer one fuller and sweeter.'}</p>
       </div>
     {:else}
-      <RecipeTimer steps={steps} recipe={`your ${flavor.label.toLowerCase()} ${method.name.toLowerCase()}`} />
+      <RecipeTimer steps={steps} recipe={`your ${flavor.label.toLowerCase()} ${method.name.toLowerCase()}`} {locale} />
     {/if}
   </section>
 
+  {#if !locale}
   <section class="fix card">
     <h2>Troubleshoot a bad cup</h2>
     <p class="small muted">
@@ -337,32 +382,41 @@
       </p>
     {/if}
   </section>
+  {/if}
 
   {#if grinders.length > 0}
     <section class="grind card">
-      <h2>Your grinder</h2>
+      <h2>{t?.yourGrinderHeading ?? 'Your grinder'}</h2>
       <label class="field">
-        <span>Grinder</span>
+        <span>{t?.grinderLabel ?? 'Grinder'}</span>
         <select value={grinderId} onchange={(e) => selectGrinder(e.currentTarget.value)}>
           {#each grinders as g}<option value={g.id}>{g.brand ? `${g.brand} ${g.model}` : g.model}</option>{/each}
         </select>
       </label>
       {#if grindSel}
         {#if grindSel.range}
-          <p>
-            Start around <strong>{whereInRange(grindSel.position ?? 50)}</strong> of its {grindSel.band} range
-            ({grindSel.range.min}&ndash;{grindSel.range.max} &micro;m){#if grindSel.clicksFromFine != null}, about
-            <strong>{grindSel.clicksFromFine} clicks</strong> up from its finest setting in that range{/if}.
-            {#if !grindSel.inRange}This target sits outside what that range covers; we’ve rounded to its nearest end.{/if}
-          </p>
+          {#if t}
+            <p>
+              {t.grindRangeSentence(whereInRange(grindSel.position ?? 50), bandLabel(grindSel.band), grindSel.range.min, grindSel.range.max, grindSel.clicksFromFine)}
+              {#if !grindSel.inRange}{t.grindOutOfRangeNote}{/if}
+            </p>
+          {:else}
+            <p>
+              Start around <strong>{whereInRange(grindSel.position ?? 50)}</strong> of its {grindSel.band} range
+              ({grindSel.range.min}&ndash;{grindSel.range.max} &micro;m){#if grindSel.clicksFromFine != null}, about
+              <strong>{grindSel.clicksFromFine} clicks</strong> up from its finest setting in that range{/if}.
+              {#if !grindSel.inRange}This target sits outside what that range covers; we’ve rounded to its nearest end.{/if}
+            </p>
+          {/if}
         {:else}
-          <p class="small muted">This grinder doesn’t publish a {method.band} range, so we can’t place a setting for {method.name.toLowerCase()}.</p>
+          <p class="small muted">{t ? t.grindNoRangeSentence(bandLabel(method.band), method.name) : `This grinder doesn’t publish a ${method.band} range, so we can’t place a setting for ${method.name.toLowerCase()}.`}</p>
         {/if}
       {/if}
-      <p class="small"><a href="/grind-size-chart/">Full grind size chart and grinder-to-grinder converter</a></p>
+      <p class="small"><a href="/grind-size-chart/">{t?.gridChartLinkText ?? 'Full grind size chart and grinder-to-grinder converter'}</a></p>
     </section>
   {/if}
 
+  {#if !locale}
   <details class="cooling card">
     <summary><h2>Water-cooling assistant</h2></summary>
     <p class="small muted">
@@ -407,8 +461,9 @@
       <p>About <strong>{coolMin} minutes</strong> in a {VESSELS.find((v) => v.id === vessel)?.label.toLowerCase()}.</p>
     {/if}
   </details>
+  {/if}
 
-  <BrewHistory pending={pendingLog} />
+  {#if !locale}<BrewHistory pending={pendingLog} />{/if}
 </div>
 
 <style>
