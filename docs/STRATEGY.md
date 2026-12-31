@@ -9790,3 +9790,110 @@ Deliberately did not touch the sitewide nav (already listed it, see `site.ts`) o
 redesign/reshuffle of other tool pages' related arrays beyond what the troubleshooting-mode work had
 already set — the three changes above are additive and low-risk, aimed at the existing highest-traffic
 surfaces (homepage, the sitewide CTA pill, the most relevant guide) rather than a wholesale rework.
+
+## Weekly content-publishing run (2026-12-31)
+
+Ran the finalized Content Publishing Pipeline (STRATEGY.md's own section above) end to end.
+**No computer access this run** (cloud-only scheduled firing, no desktop bridge, no Claude in
+Chrome) — shaped Steps 3 and 7b below the same way it has in prior runs.
+
+**Step 0, queue check:** 6 unwritten `STAGE` reservations going into this run
+(`irishCoffeeRecipe`, `vietnameseCoffeeRecipe`, `turkishCoffeeHowTo`, `pourOverVsDripCoffeeMaker`,
+`canYouReuseCoffeeGrounds`, `waterTemperatureByBrewMethod`), comfortably above the ~3 floor, so
+**skipped the keyword-gap research pass** per the standing rule — nothing forced, no new
+reservations added. 5 remain after this run's pick (below).
+
+**Step 1, pick:** `pourOverVsDripCoffeeMaker` (staged 2027-01-05, the earliest unwritten date in
+the queue with real near-term runway; the other five are staged into April/May 2027). Its own
+`STAGE` comment scoped the gap correctly: only passing mentions of "drip coffee maker" existed on
+site (`coffee-extraction-terms`, `coffee-ratio-by-brew-method`), no dedicated comparison page. No
+found-article item was waiting in `content/inspiration-log.md`.
+
+**Step 2, write:** Published as `/guides/pour-over-vs-drip-coffee-maker/` ("Pour-over vs. drip
+coffee maker: what the numbers actually say"), eyebrow "Brewing methods", byline Anya (brews
+pour-over daily, writes the ratio guides). Original angle: most existing comparisons online frame
+this as "manual control vs. convenience" on brand copy alone. This piece instead leads with two
+things already sourced on this site: (1) `brew-methods.ts`'s own data, which shows pour-over and
+drip actually share almost the same temperature band (195-205°F) and ratio range (1:15-17 vs.
+1:15-18), so neither method has a built-in quality edge on those two variables; and (2) the real
+procedural split almost no comparison piece names: SCA Standard 310 requires a certified drip
+brewer to score a uniformity-of-extraction rating of 60+ (tested at full capacity), a repeatability
+test that has no pour-over equivalent because pour-over has no machine cycle to repeat. Verified
+that figure independently via two separate fetches of the SCA's own PDF (`sca.coffee/s/SCA_Standard_310-2021.pdf`)
+rather than trusting the already-on-site glossary entry alone, both landing on the same 90-96°C
+slurry-temperature window and rating-60 threshold already recorded in `glossary-terms.ts`. Sourced
+to: SCA Standard 310-2021 (primary source, already used site-wide so no new-domain reuse concern),
+KitchenAid's own brewing guide (fresh domain — equipment, cleanup/descaling, capacity comparison)
+and Blue Bottle's blog (fresh domain, explicitly flagged in-copy as a pour-over-equipment seller's
+own framing, used only for the bloom/pre-infusion description, same "manufacturer's own framing"
+caveat pattern as the Swiss Water citation in the decaf piece).
+
+**Glossary pass:** first mention of "slurry temperature," "uniformity-of-extraction rating" and
+"bloom" each link to their existing glossary entries on `coffee-extraction-terms.astro`
+(`glossary-terms.ts` ids `slurry-temp`, `uniformity-extraction`, `bloom`) rather than redefining
+any of them — a genuine glossary-pass link, not a new entry, since all three were already defined.
+
+**Cross-linking (same change, not left orphaned):** added a `PAGES` entry with `related` pointing
+at `/grind-size-chart/`, `/coffee-ratio-calculator/`, `/guides/coffee-extraction-terms/`,
+`/guides/coffee-ratio-by-brew-method/` and `/guides/pour-over-troubleshooting/` (the last two
+future-staged; `RelatedLinks.astro` already filters by `isLive()` so no manual gating needed
+there). Added this new page into the `related` arrays of `/grind-size-chart/` and
+`/guides/coffee-ratio-by-brew-method/` so it has two live inbound paths once it goes live, not
+just outbound links of its own.
+
+**Step 3, hero image: none this run, by design.** No device bridge or Claude in Chrome this run,
+so the Pexels/Pixabay sourcing step couldn't run. Per CLAUDE.md's real-photo-only policy, ships
+without a hero rather than reach for an AI image, same choice as the `how-is-decaf-made` and
+`brew-recipe-finder` locale pages in recent runs. `check-creatives` will flag it alongside the
+existing open gaps (`how-to-clean-a-french-press`, `brew-recipe-finder`'s four pages) — a follow-up
+for a future run with Chrome/device access, not a blocker for this one.
+
+**Step 4, outbound links and originality:** all three outbound sources fetched and read in full
+this run (not linked blind), including a second independent fetch of the SCA PDF to cross-check
+the rating-60 figure before publishing it as a direct claim. No domain reuse issue: SCA is a major
+authority already cited site-wide; KitchenAid and Blue Bottle are both fresh domains (grepped
+`src/pages` first). No affiliate links on this page. This is an original synthesis built around the
+site's own brew-method data plus one underused primary-source figure, not a rewrite of either
+brand's comparison article, so no separate duplicate-content tool run was needed beyond the normal
+sourcing discipline.
+
+**Step 5, build/verify/push:** `faqSchema` only (comparison explainer, no `HowTo`). Installed
+dependencies fresh (`npm ci`, no `node_modules` present at session start) then ran `npm run build`
+(clean, 0 errors/0 warnings, 1491 pages), `npm run check-links` (113,763 internal links, all
+resolve), `npm run check-copy` (1,488 pages pass), `npx astro check` (0 errors/0 warnings/0 hints),
+`npm run check-mobile` (1,490 pages fit 320px; the only failures were the same 17 pre-existing
+`findly.tools` proxy-blocked footer-badge requests seen in recent runs, unrelated to this change).
+Also built into a scratch `outDir` with `FINBAR_BUILD_DATE=2027-01-05` (this page's own live date)
+and reran `check-copy.mjs` against it specifically — clean. Read the draft once more afterward for
+rule-of-three cadence and sentence rhythm; varied, no mechanical fix needed. Rebased onto
+`FETCH_HEAD` both before writing and again immediately before pushing; no concurrent commits either
+time, single-session run.
+
+**Step 6/6b, indexing:** **skipped, correctly.** Per today's earlier "Indexing & traffic health
+check (run 8)" entry (above, same date), production is still frozen on the 2026-12-15 Netlify
+build (account-credit outage, resolution still tracked for ~2027-01-07) — nothing published since
+then, including this run, is actually live on finbarcoffee.com yet, and this page is additionally
+staged for 2027-01-05, past even the eventual unfreeze. Nothing to submit to Bing or GSC this run
+regardless of the Chrome gap; revisit once Netlify resumes and this page's own stage date has
+passed.
+
+**Step 7b, Connectively follow-up on request #98108:** skipped silently per the task's own
+instruction — no Chrome/device access this run. Still comfortably inside the ~2027-06-24 expiry
+window (about six months out), no change to that tracking.
+
+**Queue health after this run:** 5 unwritten `STAGE` reservations remain (`irishCoffeeRecipe`,
+`vietnameseCoffeeRecipe`, `turkishCoffeeHowTo`, `canYouReuseCoffeeGrounds`,
+`waterTemperatureByBrewMethod`) — still above the ~3 floor, so no restock needed next run either
+unless this week's pick or a concurrent session draws it down further.
+
+**For David:** published one new piece this week, `/guides/pour-over-vs-drip-coffee-maker/` — a
+comparison guide arguing (with the actual SCA certification numbers) that the real difference
+between the two methods isn't temperature or ratio, which mostly overlap, but that only a drip
+machine can be certified against a repeatability test pour-over has no equivalent for. It ships
+without a hero photo for now (no computer access this run to source one from Pexels/Pixabay — safe
+to add whenever a future run has Chrome access). Nothing was indexed or submitted to Bing/GSC this
+run: Netlify is still frozen on the Dec 15 build (separate, already-tracked issue) and this page is
+staged for Jan 5 anyway, so there was nothing live yet to submit. Queue has 5 unwritten topics in
+reserve, comfortably above the floor, so no fresh keyword research was needed this week. The
+Connectively quote-claim watch (#98108) wasn't checked this run for the same no-Chrome reason;
+still well inside its six-month window.
