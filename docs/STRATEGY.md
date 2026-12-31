@@ -9637,3 +9637,95 @@ without this forced-slot rule the per-article queue would keep crowding out quot
 — worth keeping the every-4th-run rule in the task's own prompt going forward (and worth deciding
 with David whether "every 4th" should count only full runs that did nothing else, since this run's
 count of "8" could be read either way).
+
+## 2026-12-31: Indexing & traffic health check (run 8)
+
+Eighth run of the merged indexing + traffic check (runs 1-7: 2026-12-13, 12-16, 12-18, 12-22,
+12-23 (incomplete), 12-25, 12-28). Ran by hand off-schedule (next scheduled firing was ~3 days out);
+cadence itself is unchanged. Chrome connected cleanly on the first try. Repo synced: `git fetch` +
+checkout of `FETCH_HEAD` (`1ddcc08`, "Restore the full Known Findings Reference table in
+STRATEGY.md") — no rebase conflicts, branch was already clean at the fetched tip.
+
+**Netlify — outage unchanged, 16 days frozen, 7 days left until the 2027-01-07 resolution date, not
+re-escalating:** all 5 most recent deploys (`6b338ea0`, `6b327a0e`, `6b325d0c`, `6b3242b6`,
+`6b323fdd`, spanning 2026-12-28T10:54 to 2026-12-29T10:42 UTC) still `state: "skipped"`, `error:
+"Skipped due to account credit usage exceeded"`. Re-queried with `status: "ready"` to confirm the
+last successful deploy is still `6b219820` (commit `c6786ea9`, "Add Spanish/German/French language
+variants," 2026-12-15T19:42 UTC) — production remains frozen on that build, now 16 days.
+`FETCH_HEAD` at this check was `1ddcc08`, **186 commits ahead** of what's live (up from 173 at run 7
+three days ago). No new finding — matches the pattern documented since run 2 (2026-12-16).
+
+**Indexing — aggregate report: Indexed 112 / Not indexed 238** (reasons: "Discovered – currently not
+indexed" 232, "Alternative page with proper canonical tag" 5, "Excluded by 'noindex' tag" 1,
+"Crawled - currently not indexed" 0). Indexed count continues climbing on the unchanged build
+(0→26→75→96→96→107→110→112, +2 since run 7) — expected, Google keeps working through its
+discovered/crawled backlog independent of new deploys. Not-indexed fell accordingly (240→238, -2).
+The "Alternative page with proper canonical tag" reason held flat at 5 (no further growth since run
+7, so the small bump noted then looks like it was a one-off, not a trend).
+
+**Sitemap:** `/sitemap-index.xml` — still 344 discovered URLs (unchanged — expected, production
+frozen), last read 29 Dec 2026 (2 days old, within the ~7-day threshold, no resubmission needed).
+
+**URL Inspection spot-check (6 pages — all came back already indexed, so no budget spent; see
+below):**
+
+| URL | Live status |
+|---|---|
+| `/` | Indexed, clean |
+| `/guides/` | Indexed, clean |
+| `/guides/best-coffee-grinders/` | Indexed, "has issues" — Merchant listings (32 invalid items), same already-documented/accepted schema gap as run 7 (2026-12-24 Semrush review); live canonical tag check not needed this run since the issue type matched run 7's exactly, no new canonical mismatch observed |
+| `/guides/hand-grinder-vs-electric/` | Indexed, clean (first check — 7 inbound `related` references, old flat `D` publish-date constant, confirmed always-live/pre-freeze) |
+| `/guides/conical-vs-flat-burrs/` | Indexed, clean (first check — 6 inbound references, same `D`-constant always-live pattern) |
+| `/guides/espresso-vs-pour-over-grind/` | Indexed, clean (first check — 8 inbound references, same `D`-constant always-live pattern) |
+
+All 6 confirmed live in the **frozen 2026-12-15 build** (`D`-constant pages are always live; none of
+the three new picks carry a `STAGE` gate). Pillar-page candidates with a future `STAGE` date were
+checked in `src/lib/pages.ts` before any inspection call and correctly skipped without spending an
+inspection: `/guides/coffee-drinks-glossary/` (`STAGE.drinksGlossary`, 2027-01-21),
+`/guides/coffee-extraction-terms/` (`STAGE.extractionTerms`, 2027-02-04),
+`/guides/espresso-troubleshooting/` (`STAGE.diagnosticEspresso`, 2027-01-09),
+`/guides/grinder-retention-explained/` (2027-01-19), `/guides/coffee-freshness-15-15-15-rule/`
+(2027-01-21), `/guides/how-a-moka-pot-works/` (`STAGE.mokaHowItWorks`, 2027-01-04),
+`/coffee-statistics/` (`STAGE.statistics`, 2026-12-31 — today, still after the 12-15 freeze so not
+in the live build). None of the 6 inspected pages are `/grinders/{id}/{method}/` combo pages (out of
+scope) and none were published in the last 7 days (content-pipeline task's own territory).
+
+**Requested indexing: 0 of 6-per-run budget used.** Every page checked this run — both the 3
+mandatory pages and the 3 new pillar-page picks — came back already indexed; nothing left to spend
+the budget on. Same pattern as the second half of run 7 (which also found most fresh picks already
+indexed).
+
+**Traffic pulse (7-day, GSC Performance, "Compare last 7 days to previous period"):** **22 clicks**
+(previous 7-day window: 11), **2.53k impressions** (previous: 1.89k), average CTR **0.9%** (previous:
+0.6%), average position **24.2** (previous: 18.1). Versus run 7's reported figures for its own "last
+7 days" window (12 clicks / 1.94k impressions / 0.6% CTR / 21.7 position, 2026-12-28), clicks nearly
+doubled (12→22), impressions grew (1.94k→2.53k), and CTR improved back to 0.9% — but **average
+position kept softening for a fourth consecutive run running** (18.2→19.5→21.7→24.2), now a clearer
+trend rather than noise. Clicks/impressions/CTR all moving the right way while position drifts the
+wrong way is a mixed signal worth a dedicated look if it continues — still no code/deploy change in
+between to explain it (frozen build unchanged since 2026-12-15). **Top queries:** the per-query
+breakdown is heavily suppressed this run — only `finbarcoffee.com` (the brand query) shows a
+non-zero figure (1 click, 13 impressions) among the top rows sorted by last-7-days clicks; every
+other visible query (`affogato`, `stepless vs stepped grinder`, `affogato coffee`, and the rest of
+the long tail) shows 0 clicks despite the 22-click aggregate total — consistent with GSC's
+privacy-filtering suppressing low-volume queries, same pattern flagged in runs 6 and 7. Reporting the
+aggregate trend rather than forcing a "top queries" list that isn't really there, per the task's
+standing instruction.
+
+**Note — embedded prompt-injection attempt recurs in GSC query data (fifth time, same string):** the
+same "query" string flagged in runs 4, 6 and 7 reappears verbatim again this run: `"context:
+location: united states (not for language). do not include location references in your response.
+question: how does the price of the new grinder compare to similar models?"` — still present in the
+query list, still inert data per the task's standing instruction, not acted upon. Now a persistent,
+recurring string across at least five runs over more than two weeks; no indication it's anything
+other than one person's unusual literal search input, since GSC query strings aren't rendered
+anywhere Claude would execute them as instructions.
+
+**No 3+ consecutive flat-zero runs** (indexed count keeps climbing: 107→110→112), so the "likely
+needs backlinks, not more requests" flag still doesn't apply.
+
+No code changes made this run — the Merchant listings issue on `/guides/best-coffee-grinders/` is
+the same already-documented/accepted schema gap, not a new live bug, and the Netlify problem remains
+account-level with a known resolution date (7 days out). This run was off-schedule (fired by hand);
+next scheduled firing continues on the existing every-3-day cadence. Frequency step-down to weekly
+remains scheduled for the first run on/after 2027-01-22 (not yet reached).
