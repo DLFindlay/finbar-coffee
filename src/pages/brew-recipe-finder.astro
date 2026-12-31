@@ -32,11 +32,11 @@ const data = grinders.map((g) => ({
 const faq = [
   {
     q: 'How are these numbers worked out?',
-    a: 'They start from the published ranges on our <a href="/grind-size-chart/">grind size chart</a> and <a href="/coffee-ratio-calculator/">ratio calculator</a> for whichever brew method you pick. “Bright” and “sweet” move the ratio, temperature and grind toward that method’s own hotter/leaner/coarser or cooler/stronger/finer end; “balanced” uses the method’s own published default exactly. They’re reasoned starting points, not a lab measurement — adjust by taste.',
+    a: 'They start from the published ranges on our <a href="/grind-size-chart/">grind size chart</a> and <a href="/coffee-ratio-calculator/">ratio calculator</a> for whichever brew method you pick. “Bright” and “sweet” move the ratio, temperature and grind toward that method’s own hotter/leaner/coarser or cooler/stronger/finer end; “balanced” uses the method’s own published default exactly. They’re reasoned starting points, not a lab measurement. Adjust by taste.',
   },
   {
     q: 'Why does it recommend a different method than the one I use?',
-    a: 'Some flavors come through more clearly in certain methods — delicate floral and tropical notes read better from a cleaner filter brew like a V60 or AeroPress, while cocoa and caramel notes hold up better in a fuller-bodied brew like a French press or moka pot. You can still pick any method; the calculator just tells you when your flavor pick isn’t one of ours for it.',
+    a: 'Some flavors come through more clearly in certain methods. Delicate floral and tropical notes read better from a cleaner filter brew like a V60 or AeroPress, while cocoa and caramel notes hold up better in a fuller-bodied brew like a French press or moka pot. You can still pick any method; the calculator just tells you when your flavor pick isn’t one of ours for it.',
   },
   {
     q: 'What does flash brew actually do?',
@@ -44,7 +44,7 @@ const faq = [
   },
   {
     q: 'How accurate is the water-cooling estimate?',
-    a: 'It’s a rough, reasoned estimate — a simple cooling model scaled by volume and vessel, not a measurement of your actual kettle. Use it as a starting point and adjust once you’ve tried it with a thermometer.',
+    a: 'It’s a rough, reasoned estimate: a simple cooling model scaled by volume and vessel, not a measurement of your actual kettle. Use it as a starting point and adjust once you’ve tried it with a thermometer.',
   },
   {
     q: 'Is anything I enter sent anywhere?',
@@ -99,7 +99,7 @@ const faq = [
 
       <h2>How the recipe is worked out</h2>
       <p>
-        Choosing “bright” or “sweet” doesn’t pick an arbitrary number — it moves the ratio, temperature and grind
+        Choosing “bright” or “sweet” doesn’t pick an arbitrary number. It moves the ratio, temperature and grind
         toward the method’s own published range from <a href="/coffee-ratio-calculator/">our ratio calculator</a> and{' '}
         <a href="/grind-size-chart/">grind size chart</a>: hotter, leaner and coarser for more clarity and acidity;
         cooler, stronger and finer for more sweetness and body. “Balanced” uses that method’s own typical numbers

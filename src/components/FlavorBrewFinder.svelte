@@ -200,7 +200,7 @@
     <p class="small muted">
       Bright pulls toward this method’s own hotter, leaner, coarser end for more clarity; sweet pulls toward its cooler,
       stronger, finer end for more body. These are reasoned starting points from the method’s published ranges, not a
-      lab measurement &mdash; adjust by taste.
+      lab measurement. Adjust by taste.
     </p>
 
     <div class="actions">
@@ -277,7 +277,7 @@
   <details class="cooling card">
     <summary><h2>Water-cooling assistant</h2></summary>
     <p class="small muted">
-      A rough estimate of how long boiled water takes to cool to a target temperature &mdash; useful for AeroPress or
+      A rough estimate of how long boiled water takes to cool to a target temperature, useful for AeroPress or
       any method that wants water off the boil. Not a lab measurement: your kettle, draughts and how full it is all
       shift this.
     </p>
