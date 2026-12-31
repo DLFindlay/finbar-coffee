@@ -26,6 +26,7 @@
     type Taste,
     type Vessel,
   } from '../lib/flavor-brew';
+  import { SYMPTOMS, fixFor, clicksFor, type Symptom } from '../lib/brew-troubleshoot';
   import type { Grinder } from '../lib/grinder-schema';
   import { readParams, writeParams, num as numParam } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
@@ -57,6 +58,18 @@
   const grinder = $derived(grinders.find((g) => g.id === grinderId));
   const grindSel = $derived(grinder ? grindSuggestion(grinder, rec) : null);
   const knownRecipe = $derived(recipeLinks[methodId]);
+
+  // Troubleshoot a bad cup: separate from the taste dial above (see brew-troubleshoot.ts) and
+  // defaults to whatever method is already selected, so it reads as "fix this cup", not a new topic.
+  let symptom: Symptom = $state('sour');
+  let fixMethodIdOverride: string | null = $state(null);
+  const fixMethodId = $derived(fixMethodIdOverride ?? methodId);
+  const fix = $derived(fixFor(symptom, fixMethodId));
+  const fixClicks = $derived(fix.grind ? clicksFor(fix.grind, grinder) : null);
+  function selectSymptom(id: Symptom) {
+    symptom = id;
+    track('troubleshoot_symptom_select', { symptom: id, method: fixMethodId });
+  }
 
   const GRINDER_KEY = 'finbar:lastgrinder';
   function selectGrinder(id: string) {
@@ -248,6 +261,58 @@
     {/if}
   </section>
 
+  <section class="fix card">
+    <h2>Troubleshoot a bad cup</h2>
+    <p class="small muted">
+      This follows the same checklist as our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour-or-bitter troubleshooting guide</a>:
+      ratio first, then grind (the biggest lever), then water temperature. It is independent of the flavor dial above.
+    </p>
+    <label class="field">
+      <span>Brewing with</span>
+      <select value={fixMethodId} onchange={(e) => (fixMethodIdOverride = e.currentTarget.value)}>
+        {#each BREW_METHODS as m (m.id)}
+          <option value={m.id}>{m.name}</option>
+        {/each}
+      </select>
+    </label>
+    <div class="opts">
+      {#each SYMPTOMS as s (s.id)}
+        <button type="button" class="opt" aria-pressed={symptom === s.id} onclick={() => selectSymptom(s.id)} title={s.hint}>
+          {s.label}
+        </button>
+      {/each}
+    </div>
+    <div class="fix__out">
+      {#if fix.ratio}
+        <p>
+          <strong>Ratio:</strong> {fix.ratio.direction === 'lower' ? 'lower' : 'raise'} it from 1:{fix.ratio.from} to about
+          1:{fix.ratio.to}{#if fix.ratio.atLimit}, which is already this method’s published limit{/if}.
+        </p>
+      {/if}
+      {#if fix.grind}
+        <p>
+          <strong>Grind:</strong> go {fix.grind.direction}, from about {fix.grind.fromMicron} to
+          {fix.grind.toMicron} &micro;m{#if fixClicks != null}, roughly <strong>{fixClicks} click{fixClicks === 1 ? '' : 's'}</strong>
+          on your selected grinder{/if}{#if fix.grind.atLimit}, already at the {fix.grind.direction === 'finer' ? 'fine' : 'coarse'} end of
+          this method’s published range{/if}. See the <a href={`/grind-size-chart/#${fix.method.id}`}>grind size chart</a> for the full range.
+        </p>
+      {/if}
+      {#if fix.temp}
+        <p>
+          <strong>Water:</strong> go {fix.temp.direction}, from about {fmtTemp(fix.temp.fromF, $units)} to
+          {fmtTemp(fix.temp.toF, $units)}{#if fix.temp.atLimit}, already at this method’s published limit{/if}.
+        </p>
+      {/if}
+      <p class="small muted">{fix.note}</p>
+      {#if fix.method.id === 'espresso'}
+        <p class="small muted">
+          For crema, channelling, spraying or inconsistent shots, our <a href="/espresso-troubleshooter/">dedicated espresso troubleshooter</a>
+          covers more ground than these five symptoms.
+        </p>
+      {/if}
+    </div>
+  </section>
+
   <section class="flash card">
     <div class="flash__head">
       <h2>Flash brew (over ice)</h2>
@@ -382,4 +447,9 @@
   .cooling summary { cursor: pointer; list-style: none; }
   .cooling summary::-webkit-details-marker { display: none; }
   .cooling__inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+  .fix { display: grid; gap: 0.9rem; }
+  .fix h2 { margin: 0; font-size: 1.2rem; }
+  .fix .field { max-width: 26rem; }
+  .fix__out { display: grid; gap: 0.5rem; }
+  .fix__out p { margin: 0; }
 </style>

@@ -16,7 +16,7 @@ import { faqSchema, webAppSchema } from '../lib/schema';
 const path = '/brew-recipe-finder/';
 const title = 'Coffee recipe finder: brew to match the flavor you want';
 const description =
-  'Pick the flavor notes you want and how you like your cup, and get a brew method, ratio, temperature and grind target, a timed brew-along schedule, flash-brew (iced) numbers and a grinder setting suggestion.';
+  'Pick the flavor notes you want and how you like your cup, and get a brew method, ratio, temperature and grind target, a timed brew-along schedule, flash-brew (iced) numbers, a grinder setting suggestion and a bad-cup troubleshooter.';
 
 // A known creator recipe for a brew method, when we have one, linked from the recipe card so
 // readers can go from "numbers" to a proven, named technique instead of just our own estimate.
@@ -59,6 +59,10 @@ const faq = [
     q: 'Is anything I enter sent anywhere?',
     a: 'No. The recipe, your saved links and your brew history all live only in this browser’s local storage. Nothing is sent to us.',
   },
+  {
+    q: 'How is the troubleshooting tool different from the flavor finder above it?',
+    a: 'The flavor finder moves ratio, temperature and grind together toward a taste preference you choose. The troubleshooter is separate: it follows the same checklist as our <a href="/guides/why-is-my-coffee-sour-or-bitter/">sour-or-bitter troubleshooting guide</a>, ratio first, then grind, then water temperature, so the two tools never give contradictory advice.',
+  },
 ];
 ---
 <Base
@@ -72,6 +76,7 @@ const faq = [
       'Flash brew (over ice) numbers',
       'Grinder setting suggestion from our dataset',
       'Rough water-cooling estimate',
+      'Troubleshoots a sour, bitter, weak, strong or uneven cup',
       'Works offline',
     ]),
     faqSchema(faq),
