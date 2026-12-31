@@ -1,0 +1,187 @@
+---
+import { STAGE, isLive } from '../../lib/pages';
+import Article from '../../layouts/Article.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import { faqSchema } from '../../lib/schema';
+
+/**
+ * "Pour-over vs drip coffee maker" (keyword-gap, staged 2027-01-05, see docs/STRATEGY.md). Only
+ * passing mentions of "drip coffee maker" existed on site before this (coffee-extraction-terms,
+ * coffee-ratio-by-brew-method) -- no dedicated comparison page.
+ *
+ * Original angle: most existing comparisons online (KitchenAid, Blue Bottle and similar) frame
+ * this as "manual control vs convenience" without citing anything beyond manufacturer or brand
+ * copy. This page instead pulls two things straight from data already sourced on this site: (1)
+ * our own brew-methods.ts specs, which show the two methods actually share almost the same
+ * temperature band and ratio range, and differ mainly in grind and batch size, not in some vague
+ * "quality gap"; and (2) the real reason a drip machine can be independently certified and a
+ * pour-over setup can't -- SCA Standard 310's uniformity-of-extraction pass threshold (rating
+ * >=60), which is a test built around a machine repeating the same cycle, not something a manual
+ * pour has an equivalent for. Both of those SCA 310 figures (slurry temperature, uniformity
+ * rating) are already independently verified and glossary-defined on coffee-extraction-terms.astro
+ * (glossary-terms.ts ids uniformity-extraction / slurry-temp / bloom), so this page links first
+ * mention of each to that existing entry rather than re-defining them.
+ *
+ * Sourced to: SCA Standard 310-2021 (sca.coffee, already used site-wide, primary source for the
+ * certification figures), KitchenAid's own brewing guide (fresh domain, general equipment/
+ * cleanup/capacity comparison) and Blue Bottle's blog (fresh domain, flagged in-copy as a
+ * pour-over-equipment seller's own framing, used only for the bloom/pre-infusion description).
+ */
+const title = 'Pour-over vs. drip coffee maker: what the numbers actually say';
+const description =
+  "The two methods land in almost the same temperature range and ratio band. What actually separates them is that a drip machine can be certified against a published extraction-uniformity score, and a pour-over can't -- because that score tests a machine repeating one cycle, not a person's pour.";
+const CHECKED = '2026-12-31';
+
+const S = {
+  sca: {
+    label: 'Specialty Coffee Association, SCA Standard 310-2021 ("Home Coffee Brewers: Specifications and Test Methods")',
+    url: 'https://sca.coffee/s/SCA_Standard_310-2021.pdf',
+  },
+  kitchenaid: {
+    label: 'KitchenAid, "Pour Over vs. Drip Coffee: Which Brewing Method Is Better?"',
+    url: 'https://www.kitchenaid.com/pinch-of-help/countertop-appliances/drip-vs-pour-over-coffee-whats-difference.html',
+  },
+  blueBottle: {
+    label: 'Blue Bottle Coffee, "Coffee Maker vs. Pour Over"',
+    url: 'https://blog.bluebottlecoffee.com/posts/coffee-maker-vs-pour-over',
+  },
+};
+
+const extractionTermsLive = isLive('/guides/coffee-extraction-terms/');
+const ratioByMethodLive = isLive('/guides/coffee-ratio-by-brew-method/');
+const pourOverTroubleshootingLive = isLive('/guides/pour-over-troubleshooting/');
+
+const faq = [
+  {
+    q: 'Is pour-over really brewed hotter or cooler than a drip machine?',
+    a: `Neither, by design. ${S.sca.label.split(',')[0]}'s certification range for drip machines is 90-96°C (194-205°F), and the usual guidance for pour-over methods like a V60 or Kalita sits in that same 195-205°F window. The two methods don't differ on temperature; they differ on whether anything enforces it.`,
+  },
+  {
+    q: 'What actually separates a certified drip machine from pour-over, if the temperature overlaps?',
+    a: `A pass/fail test a machine has to repeat. ${S.sca.label.split(',')[0]} requires a brewer to score a uniformity-of-extraction rating of 60 or above, tested at full capacity, meaning repeated cycles have to extract consistently close to each other. Pour-over has no equivalent certification, because the variable being tested, a machine's own repeatability, doesn't exist in the same form when a person pours by hand each time.`,
+  },
+  {
+    q: 'Does that mean a certified drip machine makes better coffee than pour-over?',
+    a: "No, it means something narrower: that machine's repeat cycles land close together. A skilled manual pour can land inside or outside the SCA's own extraction-yield band depending on technique, same as an uncertified machine can. Consistency and quality aren't the same claim, and the certification measures only the first one.",
+  },
+  {
+    q: 'Does grind size need to change between the two methods?',
+    a: "A little. Our own grind-size chart puts pour-over at roughly 500-850 microns and drip at roughly 600-900 microns, both in the medium range but drip running slightly coarser, mainly because flat-bottom drip baskets drain faster than a cone and can over-extract at a pour-over grind.",
+  },
+  {
+    q: "What's the real practical difference day to day?",
+    a: `Batch size and attention, more than taste potential. A typical drip cycle brews a multi-cup carafe hands-off once it's switched on; a pour-over is usually brewed one serving at a time and needs a controlled pour throughout. ${S.kitchenaid.label.split(',')[0]} also notes drip makers need periodic descaling, while pour-over gear is just rinsed.`,
+  },
+];
+---
+<Article title={title} description={description} published={STAGE.pourOverVsDripCoffeeMaker} eyebrow="Brewing methods" author="anya" schema={[faqSchema(faq)]}>
+  <div class="summary">
+    <p>
+      <strong>Short version:</strong> pour-over and drip brewing land in almost the same
+      temperature range and a very similar ratio band, so neither method is inherently hotter,
+      stronger or more "correct" on paper. The real difference is that a drip machine can earn SCA
+      certification by passing a repeatable extraction-uniformity test; pour-over has no such
+      certification, because that test measures how closely a machine's own repeated cycles match
+      each other, which only means something for a machine that repeats a cycle unattended.
+    </p>
+  </div>
+
+  <h2>Where the two methods actually agree</h2>
+  <p>
+    {S.sca.label.split(',')[0]}'s own certification standard for home drip brewers,
+    {' '}<a href={S.sca.url}>SCA Standard 310-2021</a>, requires the water-and-grounds {' '}
+    {extractionTermsLive ? (
+      <a href="/guides/coffee-extraction-terms/">slurry temperature</a>
+    ) : 'slurry temperature'}{' '}
+    to reach 90-96°C (194-205°F) by the time a third of the water has been sprayed onto the grounds,
+    and to stay in that range for the rest of the cycle. That's close to the temperature most
+    pour-over guidance recommends for a V60, Kalita or Chemex, usually quoted around 195-205°F.
+    Neither method has a monopoly on "hot enough" or "too hot," whatever brand copy elsewhere
+    implies.
+  </p>
+  <p>
+    The ratio overlaps too. Our own brew-method data puts pour-over at a 1:15 to 1:17
+    coffee-to-water ratio by weight and drip at 1:15 to 1:18, both centered close to 1:16 or 1:17.
+    {ratioByMethodLive ? (
+      <> Our <a href="/guides/coffee-ratio-by-brew-method/">ratio-by-brew-method guide</a> has the
+      exact numbers for each, plus a calculator pre-set to whichever one you're using.</>
+    ) : (
+      <> A calculator pre-set to either method's ratio is linked below.</>
+    )}
+  </p>
+
+  <h2>What actually separates them: a test, not a taste claim</h2>
+  <p>
+    The genuine procedural difference is a requirement almost no comparison article mentions by
+    name: SCA Standard 310 requires a certified drip brewer to reach a {' '}
+    {extractionTermsLive ? (
+      <a href="/guides/coffee-extraction-terms/">uniformity-of-extraction rating</a>
+    ) : 'uniformity-of-extraction rating'}{' '}
+    of 60 or above, tested at full capacity, meaning several back-to-back brew cycles have to come
+    out close enough to each other in extraction. That rating exists because a machine is supposed
+    to do the same thing every time it's switched on, and the standard checks whether it actually
+    does.
+  </p>
+  <p>
+    Pour-over has nothing equivalent, not because it's an inferior method, but because the thing
+    being tested doesn't apply the same way. Every manual pour is its own event: how fast the water
+    goes in, how evenly it covers the grounds, how long the {' '}
+    {extractionTermsLive ? (
+      <a href="/guides/coffee-extraction-terms/">bloom</a>
+    ) : 'bloom'}{' '}
+    sits before the rest of the pour.
+    {' '}{S.blueBottle.label.split(',')[0]}, which sells pour-over gear and frames the comparison
+    from that angle, describes the bloom step as letting the grounds "swell" while trapped carbon
+    dioxide escapes, and argues that pausing there before the main pour is what a hands-off drip
+    cycle is least able to replicate; its own flagship machine's "pre-infusion" mode is described as
+    an attempt to approximate exactly that step automatically. Whether a given pour-over cup lands
+    inside the SCA's own extraction-yield band on any single brew still comes down to the person
+    holding the kettle, the same way an uncertified drip machine's single brew can land anywhere.
+    Certification measures repeatability, not a guarantee of quality on one cup.
+  </p>
+
+  <h2>The practical differences that aren't about certification</h2>
+  <p>
+    Grind size shifts a little between the two. Our grind-size chart puts pour-over around 500-850
+    microns and drip around 600-900 microns, both medium but drip running a step coarser, mainly
+    because flat-bottom drip baskets drain faster than a cone filter and can over-extract at a
+    pour-over grind. Dose and batch size differ more: a single pour-over serving runs roughly 20 g
+    of coffee, while a typical home drip cycle defaults to around 55 g for a 32 fl oz, four-mug
+    carafe, brewed in one hands-off cycle rather than one cup at a time.
+  </p>
+  <p>
+    {S.kitchenaid.label.split(',')[0]} lists the rest of the practical split plainly: pour-over
+    needs a cone, filter, gooseneck kettle and ideally a thermometer, none of which need an outlet,
+    while a drip machine needs the machine itself, a filter and power, plus periodic descaling that
+    pour-over gear doesn't require beyond a rinse. Neither source claims one method is faster to
+    clean up by much; the time difference is mostly in the brew itself, a few attended minutes
+    against a few unattended ones.
+  </p>
+
+  <h2>Which one actually fits how you drink coffee</h2>
+  <p>
+    If a multi-cup carafe you can start and walk away from matters more than anything else, drip
+    is built for exactly that, and a certified model at least guarantees its own repeat cycles are
+    consistent with each other. If you're brewing one serving at a time and want direct control over
+    pour rate, bloom time and pattern, pour-over gives you that control, with no ceiling imposed by
+    a machine's fixed cycle, and no floor guaranteed by one either.
+    {pourOverTroubleshootingLive && (
+      <> If a pour-over cup keeps coming out wrong despite the control, our {' '}
+      <a href="/guides/pour-over-troubleshooting/">pour-over troubleshooting guide</a> covers sour,
+      bitter, slow draw-down and channeling specifically.</>
+    )}
+    {' '}Either way, start from the ratio and grind numbers above rather than a brand's own
+    marketing claim about which one tastes better.
+  </p>
+
+  <Faq items={faq} />
+  <Sources
+    checked={CHECKED}
+    items={[
+      { ...S.sca, note: 'certified drip brewer temperature range (90-96°C) and uniformity-of-extraction pass threshold (rating 60+)' },
+      { ...S.kitchenaid, note: 'equipment, cleanup/descaling and capacity comparison' },
+      { ...S.blueBottle, note: 'bloom/pre-infusion description, flagged as a pour-over equipment seller\u2019s own framing' },
+    ]}
+  />
+</Article>
