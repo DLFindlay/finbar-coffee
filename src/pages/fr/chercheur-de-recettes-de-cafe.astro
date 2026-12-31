@@ -1,0 +1,99 @@
+---
+/**
+ * French translation of /brew-recipe-finder/ (deliberately narrower — see the Spanish version's
+ * top comment for the full rationale). No hero image: see docs/STRATEGY.md's 2026-12-31 entry.
+ */
+import Base from '../../layouts/Base.astro';
+import FlavorBrewFinder from '../../components/FlavorBrewFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders } from '../../lib/grinders';
+import { FLAVOR_GROUPS } from '../../lib/flavor-brew';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { FLAVOR_GROUP_I18N } from '../../lib/i18n-flavor-brew';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const flavorName = (id: keyof typeof FLAVOR_GROUP_I18N.fr, fallback: string) => FLAVOR_GROUP_I18N.fr[id]?.label ?? fallback;
+const methodName = (id: string, fallback: string) => (BREW_METHOD_I18N.fr[id]?.name ?? fallback).split(' (')[0];
+
+const path = '/fr/chercheur-de-recettes-de-cafe/';
+const title = 'Chercheur de recettes de café : infusez selon le goût que vous voulez';
+const description =
+  'Choisissez les notes de goût que vous voulez et comment vous aimez votre tasse, et obtenez une méthode d’infusion, un ratio, une température, une cible de mouture et un minuteur de préparation guidée.';
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  brand: g.brand,
+  model: g.model,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+}));
+
+const faq = [
+  {
+    q: 'Comment ces chiffres sont-ils calculés ?',
+    a: 'Ils partent des plages publiées dans notre <a href="/fr/tableau-taille-mouture/">tableau de taille de mouture</a> et notre <a href="/fr/calculateur-ratio-cafe-eau/">calculateur de ratio</a> pour la méthode choisie. « Vif » et « doux » déplacent le ratio, la température et la mouture vers l’extrémité plus chaude/légère/grossière ou plus fraîche/forte/fine propre à cette méthode ; « équilibré » utilise exactement la valeur par défaut publiée de la méthode. Ce sont des points de départ raisonnés, pas une mesure de laboratoire. Ajustez au goût.',
+  },
+  {
+    q: 'Pourquoi recommande-t-il une méthode différente de celle que j’utilise ?',
+    a: 'Certains arômes ressortent plus clairement selon la méthode. Les notes florales et tropicales délicates se perçoivent mieux dans une infusion filtre nette comme un V60 ou un AeroPress, tandis que les notes de cacao et de caramel tiennent mieux dans une infusion plus corsée comme une cafetière à piston ou une cafetière italienne. Vous pouvez toujours choisir n’importe quelle méthode ; l’outil vous signale seulement quand votre choix de goût n’est pas l’un de ceux que nous recommandons pour elle.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="fr"
+  breadcrumbs={[{ name: 'Accueil', path: '/fr/' }, { name: 'Chercheur de recettes', path }]}
+  schema={[
+    webAppSchema('Chercheur de recettes de Finbar Coffee', path, description, [
+      'Recommande une méthode d’infusion, un ratio, une température et une mouture à partir d’un objectif de goût',
+      'Minuteur de préparation guidée',
+      'Fonctionne hors ligne',
+    ], 'fr-FR'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Outil</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="fr" />
+    <p class="lede">
+      Choisissez le goût que vous voulez et comment vous aimez votre tasse, et obtenez une recette complète : méthode, ratio, température et mouture.
+    </p>
+
+    <FlavorBrewFinder client:load grinders={data} locale="fr" />
+
+    <div class="prose">
+      <h2>Groupes de goûts, en un coup d’œil</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau (défile latéralement sur les petits écrans)">
+        <table>
+          <thead><tr><th scope="col">Groupe de goût</th><th scope="col">Notes d’exemple</th><th scope="col">Méthodes choisies en premier</th></tr></thead>
+          <tbody>
+            {FLAVOR_GROUPS.map((g) => (
+              <tr>
+                <th scope="row">{flavorName(g.id, g.label)}</th>
+                <td>{(FLAVOR_GROUP_I18N.fr[g.id]?.notes ?? g.notes).join(', ')}</td>
+                <td>{g.methods.map((m) => methodName(m, METHOD_BY_ID[m].name)).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Comment la recette est calculée</h2>
+      <p>
+        Choisir « vif » ou « doux » ne sélectionne pas un chiffre arbitraire. Cela déplace le ratio, la température et
+        la mouture vers la propre plage publiée de la méthode, depuis <a href="/fr/calculateur-ratio-cafe-eau/">notre calculateur de ratio</a> et le
+        <a href="/fr/tableau-taille-mouture/">tableau de taille de mouture</a> : plus chaud, plus léger et plus grossier pour plus
+        de clarté et d’acidité ; plus frais, plus fort et plus fin pour plus de douceur et de corps. « Équilibré »
+        utilise exactement les valeurs typiques propres à cette méthode, sans décalage dans un sens ou l’autre.
+      </p>
+
+      <Faq items={faq} heading="Questions fréquentes" />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,99 @@
+---
+/**
+ * German translation of /brew-recipe-finder/ (deliberately narrower — see the Spanish version's
+ * top comment for the full rationale). No hero image: see docs/STRATEGY.md's 2026-12-31 entry.
+ */
+import Base from '../../layouts/Base.astro';
+import FlavorBrewFinder from '../../components/FlavorBrewFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders } from '../../lib/grinders';
+import { FLAVOR_GROUPS } from '../../lib/flavor-brew';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { FLAVOR_GROUP_I18N } from '../../lib/i18n-flavor-brew';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const flavorName = (id: keyof typeof FLAVOR_GROUP_I18N.de, fallback: string) => FLAVOR_GROUP_I18N.de[id]?.label ?? fallback;
+const methodName = (id: string, fallback: string) => (BREW_METHOD_I18N.de[id]?.name ?? fallback).split(' (')[0];
+
+const path = '/de/kaffee-rezept-finder/';
+const title = 'Kaffee-Rezeptfinder: Brühen nach dem Geschmack, den du willst';
+const description =
+  'Wähle die Geschmacksnoten, die du willst, und wie du deine Tasse magst, und erhalte eine Brühmethode, ein Verhältnis, eine Temperatur, einen Mahlgrad-Zielwert und einen geführten Brüh-Timer.';
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  brand: g.brand,
+  model: g.model,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+}));
+
+const faq = [
+  {
+    q: 'Wie werden diese Zahlen berechnet?',
+    a: 'Sie gehen von den veröffentlichten Bereichen in unserer <a href="/de/mahlgrad-tabelle/">Mahlgrad-Tabelle</a> und unserem <a href="/de/kaffee-wasser-verhaeltnis-rechner/">Verhältnis-Rechner</a> für die gewählte Brühmethode aus. "Spritzig" und "süß" verschieben Verhältnis, Temperatur und Mahlgrad zum jeweils heißeren/leichteren/gröberen oder kühleren/stärkeren/feineren Ende dieser Methode; "ausgewogen" nutzt den eigenen veröffentlichten Standardwert der Methode unverändert. Das sind begründete Ausgangswerte, keine Labormessung. Nach Geschmack anpassen.',
+  },
+  {
+    q: 'Warum wird eine andere Methode empfohlen als die, die ich benutze?',
+    a: 'Manche Aromen kommen bei bestimmten Methoden klarer durch. Zarte blumige und tropische Noten wirken besser bei einer klaren Filterzubereitung wie V60 oder AeroPress, während Kakao- und Karamellnoten bei einer vollmundigeren Zubereitung wie French Press oder Mokkakanne besser zur Geltung kommen. Du kannst trotzdem jede Methode wählen; das Tool weist nur darauf hin, wenn deine Geschmackswahl nicht zu unseren Empfehlungen dafür gehört.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="de"
+  breadcrumbs={[{ name: 'Start', path: '/de/' }, { name: 'Rezeptfinder', path }]}
+  schema={[
+    webAppSchema('Finbar Coffee Rezeptfinder', path, description, [
+      'Empfiehlt Brühmethode, Verhältnis, Temperatur und Mahlgrad aus einem Geschmacksziel',
+      'Geführter Brüh-Timer',
+      'Funktioniert offline',
+    ], 'de-DE'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="de" />
+    <p class="lede">
+      Wähle den Geschmack, den du willst, und wie du deine Tasse magst, und erhalte ein vollständiges Rezept: Methode, Verhältnis, Temperatur und Mahlgrad.
+    </p>
+
+    <FlavorBrewFinder client:load grinders={data} locale="de" />
+
+    <div class="prose">
+      <h2>Geschmacksgruppen auf einen Blick</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabelle (lässt sich auf kleinen Bildschirmen seitlich scrollen)">
+        <table>
+          <thead><tr><th scope="col">Geschmacksgruppe</th><th scope="col">Beispielnoten</th><th scope="col">Methoden, die wir zuerst wählen</th></tr></thead>
+          <tbody>
+            {FLAVOR_GROUPS.map((g) => (
+              <tr>
+                <th scope="row">{flavorName(g.id, g.label)}</th>
+                <td>{(FLAVOR_GROUP_I18N.de[g.id]?.notes ?? g.notes).join(', ')}</td>
+                <td>{g.methods.map((m) => methodName(m, METHOD_BY_ID[m].name)).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Wie das Rezept berechnet wird</h2>
+      <p>
+        "Spritzig" oder "süß" zu wählen, pickt keine beliebige Zahl. Es verschiebt Verhältnis, Temperatur und Mahlgrad
+        zum eigenen veröffentlichten Bereich der Methode aus <a href="/de/kaffee-wasser-verhaeltnis-rechner/">unserem Verhältnis-Rechner</a> und der
+        <a href="/de/mahlgrad-tabelle/">Mahlgrad-Tabelle</a>: heißer, leichter und gröber für mehr Klarheit und Säure;
+        kühler, stärker und feiner für mehr Süße und Körper. "Ausgewogen" nutzt genau die eigenen typischen Werte
+        dieser Methode, ohne Verschiebung in beide Richtungen.
+      </p>
+
+      <Faq items={faq} heading="Häufig gestellte Fragen" />
+    </div>
+  </div>
+</Base>

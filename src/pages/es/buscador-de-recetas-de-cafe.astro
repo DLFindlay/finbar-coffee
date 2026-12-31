@@ -1,0 +1,104 @@
+---
+/**
+ * Spanish translation of /brew-recipe-finder/ (deliberately narrower, same convention as
+ * /es/calculadora-de-ratio-de-cafe.astro). The flash-brew toggle, the water-cooling assistant, the
+ * bad-cup troubleshooter, the known-creator-recipe link and brew history are all English-only
+ * widgets not yet internationalized, so FlavorBrewFinder.svelte hides them itself when `locale` is
+ * set rather than showing them half-translated. No hero image: see docs/STRATEGY.md's 2026-12-31
+ * entry (the English page's hero is already a duplicate of the ratio calculator's; this page
+ * doesn't compound that by reusing it again).
+ */
+import Base from '../../layouts/Base.astro';
+import FlavorBrewFinder from '../../components/FlavorBrewFinder.svelte';
+import Faq from '../../components/Faq.astro';
+import ToolMeta from '../../components/ToolMeta.astro';
+import { grinders } from '../../lib/grinders';
+import { FLAVOR_GROUPS } from '../../lib/flavor-brew';
+import { METHOD_BY_ID } from '../../lib/brew-methods';
+import { FLAVOR_GROUP_I18N } from '../../lib/i18n-flavor-brew';
+import { BREW_METHOD_I18N } from '../../lib/i18n-brew-methods';
+import { faqSchema, webAppSchema } from '../../lib/schema';
+
+const flavorName = (id: keyof typeof FLAVOR_GROUP_I18N.es, fallback: string) => FLAVOR_GROUP_I18N.es[id]?.label ?? fallback;
+const methodName = (id: string, fallback: string) => (BREW_METHOD_I18N.es[id]?.name ?? fallback).split(' (')[0];
+
+const path = '/es/buscador-de-recetas-de-cafe/';
+const title = 'Buscador de recetas de café: prepara según el sabor que buscas';
+const description =
+  'Elige las notas de sabor que quieres y cómo te gusta tu taza, y obtén un método de preparación, ratio, temperatura, objetivo de molienda y un cronómetro de preparación guiada.';
+
+const data = grinders.map((g) => ({
+  id: g.id,
+  brand: g.brand,
+  model: g.model,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+}));
+
+const faq = [
+  {
+    q: '¿Cómo se calculan estos números?',
+    a: 'Parten de los rangos publicados en nuestra <a href="/grind-size-chart/">tabla de tamaño de molienda</a> y <a href="/es/calculadora-de-ratio-de-cafe/">calculadora de ratio</a> para el método que elijas. "Brillante" y "dulce" mueven el ratio, la temperatura y la molienda hacia el extremo más caliente/ligero/grueso o más frío/fuerte/fino propio de ese método; "equilibrado" usa el valor por defecto publicado del método tal cual. Son puntos de partida razonados, no una medición de laboratorio. Ajusta al gusto.',
+  },
+  {
+    q: '¿Por qué recomienda un método distinto al que uso?',
+    a: 'Algunos sabores se perciben con más claridad en ciertos métodos. Las notas florales y tropicales delicadas se aprecian mejor en una preparación de filtro limpia como un V60 o AeroPress, mientras que las notas de cacao y caramelo aguantan mejor en una preparación con más cuerpo como una prensa francesa o una cafetera moka. Puedes elegir cualquier método; la herramienta solo te avisa cuando tu elección de sabor no es una de nuestras recomendadas para él.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  locale="es"
+  breadcrumbs={[{ name: 'Inicio', path: '/es/' }, { name: 'Buscador de recetas', path }]}
+  schema={[
+    webAppSchema('Buscador de recetas de Finbar Coffee', path, description, [
+      'Recomienda un método de preparación, ratio, temperatura y molienda a partir de un objetivo de sabor',
+      'Cronómetro de preparación guiada',
+      'Funciona sin conexión',
+    ], 'es-ES'),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <p class="eyebrow">Herramienta</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} locale="es" />
+    <p class="lede">
+      Elige el sabor que buscas y cómo te gusta tu taza, y obtén una receta completa: método, ratio, temperatura y molienda.
+    </p>
+
+    <FlavorBrewFinder client:load grinders={data} locale="es" />
+
+    <div class="prose">
+      <h2>Grupos de sabor, de un vistazo</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla (se desplaza lateralmente en pantallas pequeñas)">
+        <table>
+          <thead><tr><th scope="col">Grupo de sabor</th><th scope="col">Notas de ejemplo</th><th scope="col">Métodos que elegimos primero</th></tr></thead>
+          <tbody>
+            {FLAVOR_GROUPS.map((g) => (
+              <tr>
+                <th scope="row">{flavorName(g.id, g.label)}</th>
+                <td>{(FLAVOR_GROUP_I18N.es[g.id]?.notes ?? g.notes).join(', ')}</td>
+                <td>{g.methods.map((m) => methodName(m, METHOD_BY_ID[m].name)).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Cómo se calcula la receta</h2>
+      <p>
+        Elegir "brillante" o "dulce" no escoge un número arbitrario. Mueve el ratio, la temperatura y la molienda
+        hacia el rango propio y publicado del método desde <a href="/es/calculadora-de-ratio-de-cafe/">nuestra calculadora de ratio</a> y
+        la <a href="/es/tabla-de-tamano-de-molienda/">tabla de tamaño de molienda</a>: más caliente, ligero y grueso para más claridad
+        y acidez; más frío, fuerte y fino para más dulzor y cuerpo. "Equilibrado" usa los valores típicos propios de ese
+        método tal cual, sin desplazar nada en ninguna dirección.
+      </p>
+
+      <Faq items={faq} heading="Preguntas frecuentes" />
+    </div>
+  </div>
+</Base>

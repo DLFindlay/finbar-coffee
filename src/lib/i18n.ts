@@ -57,6 +57,11 @@ export const LOCALE_META: Record<Locale, { label: string; nativeLabel: string; o
  */
 export const TRANSLATIONS: Record<string, Partial<Record<Locale, string>>> = {
   '/': { es: '/es/', de: '/de/', fr: '/fr/' },
+  '/brew-recipe-finder/': {
+    es: '/es/buscador-de-recetas-de-cafe/',
+    de: '/de/kaffee-rezept-finder/',
+    fr: '/fr/chercheur-de-recettes-de-cafe/',
+  },
   '/coffee-ratio-calculator/': {
     es: '/es/calculadora-de-ratio-de-cafe/',
     de: '/de/kaffee-wasser-verhaeltnis-rechner/',

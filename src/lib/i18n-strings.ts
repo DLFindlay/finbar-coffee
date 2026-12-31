@@ -3182,3 +3182,172 @@ export const GRINDER_RANGE_DIAGRAM_STRINGS: Record<Locale, GrinderRangeDiagramSt
     brewMethodTargetsHeading: 'CIBLES PAR MÉTHODE (TABLEAU DE TAILLE DE MOUTURE)',
   },
 };
+
+export interface RecipeTimerStrings {
+  heading: string;
+  pause: string;
+  startBrewing: string;
+  resume: string;
+  reset: string;
+  now: string;
+  nextAt: (at: string, timeLeft: string) => string;
+  thenWhenReady: (text: string) => string;
+  introNote: (recipe: string) => string;
+}
+
+export const RECIPE_TIMER_STRINGS: Record<Locale, RecipeTimerStrings> = {
+  es: {
+    heading: 'Prepara con el cronómetro',
+    pause: 'Pausar',
+    startBrewing: 'Empezar',
+    resume: 'Reanudar',
+    reset: 'Reiniciar',
+    now: 'Ahora:',
+    nextAt: (at, timeLeft) => `Siguiente a los ${at}, en ${timeLeft}`,
+    thenWhenReady: (text) => `Después, cuando esté listo: ${text}`,
+    introNote: (recipe) => `Inicia el cronómetro al empezar el primer vertido. Sigue los tiempos propios de ${recipe} y mantiene la pantalla encendida mientras funciona.`,
+  },
+  de: {
+    heading: 'Mit dem Timer brühen',
+    pause: 'Pause',
+    startBrewing: 'Starten',
+    resume: 'Fortsetzen',
+    reset: 'Zurücksetzen',
+    now: 'Jetzt:',
+    nextAt: (at, timeLeft) => `Nächster Schritt bei ${at}, in ${timeLeft}`,
+    thenWhenReady: (text) => `Danach, sobald bereit: ${text}`,
+    introNote: (recipe) => `Starte den Timer, sobald du den ersten Aufguss beginnst. Er folgt den eigenen Zeiten von ${recipe} und hält den Bildschirm währenddessen an.`,
+  },
+  fr: {
+    heading: 'Préparer avec le minuteur',
+    pause: 'Pause',
+    startBrewing: 'Démarrer',
+    resume: 'Reprendre',
+    reset: 'Réinitialiser',
+    now: 'Maintenant :',
+    nextAt: (at, timeLeft) => `Prochaine étape à ${at}, dans ${timeLeft}`,
+    thenWhenReady: (text) => `Ensuite, une fois prêt : ${text}`,
+    introNote: (recipe) => `Démarrez le minuteur dès le premier versement. Il suit les temps propres à ${recipe} et garde l’écran allumé pendant qu’il tourne.`,
+  },
+};
+
+export interface FlavorBrewFinderStrings {
+  flavorLegend: string;
+  tasteLegend: string;
+  brewMethodLabel: string;
+  recommendedOption: (name: string) => string;
+  alsoSuitsOption: (name: string) => string;
+  coffeeLabel: string;
+  notSuitedNote: (methodName: string, flavorLabel: string, picks: string) => string;
+  outWater: string;
+  ratioSub: (n: number) => string;
+  outTemperature: string;
+  roomTempOrCold: string;
+  outGrind: string;
+  chartLinkWord: string;
+  brightSweetNote: string;
+  copyLinkBtn: string;
+  readyAtHeading: string;
+  readyAtSentence: (hours: number, time: string) => string;
+  steepNote: string;
+  yourGrinderHeading: string;
+  grinderLabel: string;
+  whereInRange: { fine: string; coarse: string; finerMid: string; coarserMid: string; middle: string };
+  grindRangeSentence: (whereLabel: string, bandLabel: string, min: number, max: number, clicks: number | null) => string;
+  grindOutOfRangeNote: string;
+  grindNoRangeSentence: (bandLabel: string, methodName: string) => string;
+  gridChartLinkText: string;
+}
+
+export const FLAVOR_BREW_FINDER_STRINGS: Record<Locale, FlavorBrewFinderStrings> = {
+  es: {
+    flavorLegend: '1. ¿Qué sabor buscas?',
+    tasteLegend: '2. ¿Cómo te gusta?',
+    brewMethodLabel: 'Método de preparación',
+    recommendedOption: (name) => `${name} (recomendado para este sabor)`,
+    alsoSuitsOption: (name) => `${name} (también va bien con este sabor)`,
+    coffeeLabel: 'Café',
+    notSuitedNote: (methodName, flavorLabel, picks) =>
+      `${methodName} no es uno de nuestros métodos recomendados para ${flavorLabel.toLowerCase()}, pero los números siguen sus propios rangos publicados. Nuestros métodos recomendados para este sabor: ${picks}.`,
+    outWater: 'Agua',
+    ratioSub: (n) => `Ratio 1:${n}`,
+    outTemperature: 'Temperatura',
+    roomTempOrCold: 'Temperatura ambiente o frío',
+    outGrind: 'Molienda',
+    chartLinkWord: 'tabla',
+    brightSweetNote:
+      'Brillante tira hacia el extremo más caliente, ligero y grueso del propio rango de este método, para más claridad; dulce tira hacia su extremo más frío, fuerte y fino, para más cuerpo. Son puntos de partida razonados a partir de los rangos publicados del método, no una medición de laboratorio. Ajusta al gusto.',
+    copyLinkBtn: 'Copiar enlace a esta receta',
+    readyAtHeading: 'Listo a las',
+    readyAtSentence: (hours, time) => `Deja reposar unas ${hours} horas, lo que lo deja listo alrededor de las ${time}.`,
+    steepNote: 'Deja reposar a temperatura ambiente o en la nevera; un reposo más corto da un resultado más brillante y claro, uno más largo, más pleno y dulce.',
+    yourGrinderHeading: 'Tu molinillo',
+    grinderLabel: 'Molinillo',
+    whereInRange: { fine: 'el extremo fino', coarse: 'el extremo grueso', finerMid: 'el lado más fino de la mitad', coarserMid: 'el lado más grueso de la mitad', middle: 'la mitad' },
+    grindRangeSentence: (whereLabel, bandLabel, min, max, clicks) =>
+      `Empieza alrededor de ${whereLabel} de su ${bandLabel.toLowerCase()} (${min}–${max} µm)${clicks != null ? `, unos ${clicks} clics desde su ajuste más fino en ese rango` : ''}.`,
+    grindOutOfRangeNote: 'Este objetivo queda fuera de lo que cubre ese rango; lo hemos redondeado a su extremo más cercano.',
+    grindNoRangeSentence: (bandLabel, methodName) => `Este molinillo no publica un ${bandLabel.toLowerCase()}, así que no podemos indicar un ajuste para ${methodName.toLowerCase()}.`,
+    gridChartLinkText: 'Tabla completa de tamaño de molienda y conversor entre molinillos',
+  },
+  de: {
+    flavorLegend: '1. Welchen Geschmack möchtest du?',
+    tasteLegend: '2. Wie magst du ihn?',
+    brewMethodLabel: 'Brühmethode',
+    recommendedOption: (name) => `${name} (empfohlen für diesen Geschmack)`,
+    alsoSuitsOption: (name) => `${name} (passt auch zu diesem Geschmack)`,
+    coffeeLabel: 'Kaffee',
+    notSuitedNote: (methodName, flavorLabel, picks) =>
+      `${methodName} ist nicht unsere Empfehlung für ${flavorLabel.toLowerCase()}, aber die Zahlen unten folgen trotzdem den eigenen veröffentlichten Bereichen dieser Methode. Unsere Empfehlungen für diesen Geschmack: ${picks}.`,
+    outWater: 'Wasser',
+    ratioSub: (n) => `Verhältnis 1:${n}`,
+    outTemperature: 'Temperatur',
+    roomTempOrCold: 'Raumtemperatur oder kalt',
+    outGrind: 'Mahlgrad',
+    chartLinkWord: 'Tabelle',
+    brightSweetNote:
+      'Spritzig zieht zum heißeren, leichteren, gröberen Ende des eigenen Bereichs dieser Methode für mehr Klarheit; süß zieht zu ihrem kühleren, stärkeren, feineren Ende für mehr Körper. Das sind begründete Ausgangswerte aus den veröffentlichten Bereichen der Methode, keine Labormessung. Nach Geschmack anpassen.',
+    copyLinkBtn: 'Link zu diesem Rezept kopieren',
+    readyAtHeading: 'Fertig um',
+    readyAtSentence: (hours, time) => `Etwa ${hours} Stunden ziehen lassen, dann ist es gegen ${time} fertig.`,
+    steepNote: 'Bei Raumtemperatur oder im Kühlschrank ziehen lassen; kürzer ergibt ein klareres, helleres Ergebnis, länger ein volleres, süßeres.',
+    yourGrinderHeading: 'Deine Mühle',
+    grinderLabel: 'Mühle',
+    whereInRange: { fine: 'das feine Ende', coarse: 'das grobe Ende', finerMid: 'die feinere Mitte', coarserMid: 'die gröbere Mitte', middle: 'die Mitte' },
+    grindRangeSentence: (whereLabel, bandLabel, min, max, clicks) =>
+      `Beginne etwa bei ${whereLabel} ihres ${bandLabel} (${min}–${max} µm)${clicks != null ? `, etwa ${clicks} Klicks von der feinsten Einstellung in diesem Bereich` : ''}.`,
+    grindOutOfRangeNote: 'Dieser Zielwert liegt außerhalb dessen, was dieser Bereich abdeckt; wir haben ihn auf das nächste Ende gerundet.',
+    grindNoRangeSentence: (bandLabel, methodName) => `Diese Mühle veröffentlicht keinen ${bandLabel}, daher können wir für ${methodName.toLowerCase()} keine Einstellung angeben.`,
+    gridChartLinkText: 'Vollständige Mahlgrad-Tabelle und Mühlen-Umrechner',
+  },
+  fr: {
+    flavorLegend: '1. Quel goût recherchez-vous ?',
+    tasteLegend: '2. Comment l’aimez-vous ?',
+    brewMethodLabel: 'Méthode d’infusion',
+    recommendedOption: (name) => `${name} (recommandé pour ce goût)`,
+    alsoSuitsOption: (name) => `${name} (convient aussi à ce goût)`,
+    coffeeLabel: 'Café',
+    notSuitedNote: (methodName, flavorLabel, picks) =>
+      `${methodName} ne fait pas partie de nos choix pour ${flavorLabel.toLowerCase()}, mais les chiffres ci-dessous suivent quand même ses propres plages publiées. Nos choix pour ce goût : ${picks}.`,
+    outWater: 'Eau',
+    ratioSub: (n) => `Ratio 1:${n}`,
+    outTemperature: 'Température',
+    roomTempOrCold: 'Température ambiante ou froid',
+    outGrind: 'Mouture',
+    chartLinkWord: 'tableau',
+    brightSweetNote:
+      'Vif tire vers l’extrémité plus chaude, plus légère et plus grossière de la propre plage de cette méthode, pour plus de clarté ; doux tire vers son extrémité plus fraîche, plus forte et plus fine, pour plus de corps. Ce sont des points de départ raisonnés à partir des plages publiées de la méthode, pas une mesure de laboratoire. Ajustez au goût.',
+    copyLinkBtn: 'Copier le lien vers cette recette',
+    readyAtHeading: 'Prêt à',
+    readyAtSentence: (hours, time) => `Laissez infuser environ ${hours} heures, ce qui le rend prêt vers ${time}.`,
+    steepNote: 'Laissez infuser à température ambiante ou au réfrigérateur ; une infusion plus courte donne un résultat plus vif et plus clair, plus longue, plus plein et plus doux.',
+    yourGrinderHeading: 'Votre moulin',
+    grinderLabel: 'Moulin',
+    whereInRange: { fine: 'l’extrémité fine', coarse: 'l’extrémité grossière', finerMid: 'le côté plus fin du milieu', coarserMid: 'le côté plus grossier du milieu', middle: 'le milieu' },
+    grindRangeSentence: (whereLabel, bandLabel, min, max, clicks) =>
+      `Commencez autour de ${whereLabel} de sa ${bandLabel.toLowerCase()} (${min}–${max} µm)${clicks != null ? `, à peu près ${clicks} clics depuis son réglage le plus fin dans cette plage` : ''}.`,
+    grindOutOfRangeNote: 'Cette cible se situe hors de ce que couvre cette plage ; nous l’avons arrondie à son extrémité la plus proche.',
+    grindNoRangeSentence: (bandLabel, methodName) => `Ce moulin ne publie pas de ${bandLabel.toLowerCase()}, nous ne pouvons donc pas indiquer de réglage pour ${methodName.toLowerCase()}.`,
+    gridChartLinkText: 'Tableau complet de taille de mouture et convertisseur entre moulins',
+  },
+};
