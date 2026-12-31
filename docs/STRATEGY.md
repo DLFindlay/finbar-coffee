@@ -9742,7 +9742,6 @@ briefly looked like an indexing problem ("URL is unknown to Google") until the S
 corrected before any indexing request was made. The entry above already followed the better
 practice of checking `STAGE` dates before inspecting, which avoided this wasted step; worth
 standardizing on checking `STAGE` first in every future run.
-
 ## 2026-12-31 — Flagged: `/brew-recipe-finder/` reuses the ratio calculator's hero image (never-reuse violation, not fixed this run)
 
 While adding a bad-cup troubleshooter and es/de/fr locale pages to `/brew-recipe-finder/`, found that
@@ -9759,3 +9758,35 @@ will not flag these three since they have no `{hero && <ArticleHero .../>}` patt
 **Follow-up task:** source a dedicated hero for `/brew-recipe-finder/` (flavor/brew-recipe themed,
 not another dial-and-scale photo) and swap it in on all four pages that currently need one (the
 English page plus the three new locale pages), then re-run `check-creatives`.
+
+## 2026-12-31 — Surfaced /brew-recipe-finder/ more prominently site-wide (traffic push, per David)
+
+Per David's instruction to surface the brew recipe finder "as you see fit" for more traffic, after
+shipping its troubleshooting mode and es/de/fr locales (see entries above), made it more visible in
+the three highest-leverage spots rather than guessing at a broad redesign:
+
+1. **Homepage (`index.astro`)**: the tool was missing from the homepage entirely — not in the hero
+   CTA row, not in the tools grid. Added it as the primary (`btn--accent`) hero button, ahead of the
+   ratio calculator (which moved to a secondary button), since the recipe finder is the more complete
+   tool (ratio + grind + temperature + troubleshooting + timer in one). Added a matching card to the
+   tools grid, positioned right after the ratio calculator card.
+2. **`FloatingCta.astro` + `Base.astro`**: the sitewide floating pill (shown on every non-tool page)
+   always pointed at the ratio calculator, regardless of page topic. Gave it a new `tool` prop
+   (`'ratio' | 'recipe'`), and had `Base.astro` pick `'recipe'` automatically whenever the current
+   page's own `related[]` array already lists `/brew-recipe-finder/` — which, from the targeted
+   cross-linking done in the troubleshooting-mode and locale work, already covers exactly the
+   pages whose readers are most likely to want it: the sour-or-bitter guide, the best-grinders guide,
+   `/recipes/` hub, and all 8 individual creator-recipe pages (the `recipe()` helper in `pages.ts`).
+   Tool pages themselves (ratio calculator, grind-size-chart) keep the FloatingCta hidden regardless,
+   as before — unaffected. Tracked which pill variant was shown via a new `tool` field on the
+   existing `floating_cta_click`/`floating_cta_dismiss` analytics events.
+3. **In-body callout on `/guides/why-is-my-coffee-sour-or-bitter/`**: added a `.callout` box after
+   the checklist pointing at the recipe finder's new troubleshooting mode as a faster alternative to
+   working through the list by hand — this guide already got the richest related-page lift when the
+   troubleshooter shipped, so it's the single best-targeted spot for an in-body (not just
+   related-footer) push.
+
+Deliberately did not touch the sitewide nav (already listed it, see `site.ts`) or attempt a broader
+redesign/reshuffle of other tool pages' related arrays beyond what the troubleshooting-mode work had
+already set — the three changes above are additive and low-risk, aimed at the existing highest-traffic
+surfaces (homepage, the sitewide CTA pill, the most relevant guide) rather than a wholesale rework.
