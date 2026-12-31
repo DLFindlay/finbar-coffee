@@ -30,7 +30,7 @@
   import { readParams, writeParams, num as numParam } from '../lib/url-state';
   import { track, debounce } from '../lib/track';
 
-  let { grinders = [] }: { grinders: Grinder[] } = $props();
+  let { grinders = [], recipeLinks = {} }: { grinders: Grinder[]; recipeLinks?: Record<string, { path: string; label: string }> } = $props();
 
   let flavorId: FlavorGroupId = $state('citrus');
   let taste: Taste = $state('balanced');
@@ -56,6 +56,18 @@
   const fb = $derived(flashOn ? flashBrew(rec, icePct) : null);
   const grinder = $derived(grinders.find((g) => g.id === grinderId));
   const grindSel = $derived(grinder ? grindSuggestion(grinder, rec) : null);
+  const knownRecipe = $derived(recipeLinks[methodId]);
+
+  const GRINDER_KEY = 'finbar:lastgrinder';
+  function selectGrinder(id: string) {
+    grinderId = id;
+    track('grind_suggestion_grinder_select', { grinder_id: id });
+    try {
+      localStorage.setItem(GRINDER_KEY, id);
+    } catch {
+      /* ignore: the suggestion still works, it just won't be remembered next visit */
+    }
+  }
 
   const round = (n: number, dp: number) => Math.round(n * 10 ** dp) / 10 ** dp;
   const microTemp = (f: number) => (us ? `${Math.round(f)}°F` : `${Math.round(((f - 32) * 5) / 9)}°C`);
@@ -103,6 +115,12 @@
   }
 
   onMount(() => {
+    try {
+      const last = localStorage.getItem(GRINDER_KEY);
+      if (last && grinders.some((g) => g.id === last)) grinderId = last;
+    } catch {
+      /* ignore: falls back to the first grinder in the list */
+    }
     const p = readParams();
     if (!p) return;
     const f = p.get('flavor');
@@ -202,6 +220,12 @@
       stronger, finer end for more body. These are reasoned starting points from the method’s published ranges, not a
       lab measurement. Adjust by taste.
     </p>
+    {#if knownRecipe}
+      <p class="small muted">
+        Prefer a proven technique over a calculated one? Try <a href={knownRecipe.path} onclick={() => track('flavor_brew_recipe_link_click', { method: methodId, to: knownRecipe.path })}>{knownRecipe.label}</a>, timed
+        step by step from the creator’s own video or page.
+      </p>
+    {/if}
 
     <div class="actions">
       <button type="button" class="btn" onclick={sync}>Copy link to this recipe</button>
@@ -254,7 +278,7 @@
       <h2>Your grinder</h2>
       <label class="field">
         <span>Grinder</span>
-        <select value={grinderId} onchange={(e) => { grinderId = e.currentTarget.value; track('grind_suggestion_grinder_select', { grinder_id: grinderId }); }}>
+        <select value={grinderId} onchange={(e) => selectGrinder(e.currentTarget.value)}>
           {#each grinders as g}<option value={g.id}>{g.brand ? `${g.brand} ${g.model}` : g.model}</option>{/each}
         </select>
       </label>

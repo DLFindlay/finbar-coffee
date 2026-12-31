@@ -74,6 +74,7 @@ create a **Custom Event trigger** plus a **GA4 Event tag** in GTM:
 | `flavor_brew_use` (debounced) / `flavor_brew_prefilled` | `flavor`, `taste`, `method`, `dose_g`, `water_g`, `ratio`, `unit_system` |
 | `flash_brew_toggle` / `flash_brew_use` | `on`, `ice_pct` |
 | `grind_suggestion_grinder_select` | `grinder_id` |
+| `flavor_brew_recipe_link_click` | `method`, `to` |
 | `water_cooling_use` (debounced) | `volume_ml`, `vessel`, `target_f`, `unit_system` |
 | `brew_history_log` | `method`, `flavor`, `taste`, `rating` |
 | `affiliate_click` | `retailer`, `product`, `page_path` |

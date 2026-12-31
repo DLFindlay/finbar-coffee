@@ -18,6 +18,15 @@ const title = 'Coffee recipe finder: brew to match the flavor you want';
 const description =
   'Pick the flavor notes you want and how you like your cup, and get a brew method, ratio, temperature and grind target, a timed brew-along schedule, flash-brew (iced) numbers and a grinder setting suggestion.';
 
+// A known creator recipe for a brew method, when we have one, linked from the recipe card so
+// readers can go from "numbers" to a proven, named technique instead of just our own estimate.
+const RECIPE_FOR_METHOD: Record<string, { path: string; label: string }> = {
+  'pour-over': { path: '/recipes/james-hoffmann-v60/', label: 'James Hoffmann’s V60 recipe' },
+  aeropress: { path: '/recipes/james-hoffmann-aeropress/', label: 'James Hoffmann’s AeroPress recipe' },
+  'french-press': { path: '/recipes/james-hoffmann-french-press/', label: 'James Hoffmann’s French press recipe' },
+  'moka-pot': { path: '/recipes/james-hoffmann-moka-pot/', label: 'James Hoffmann’s moka pot technique' },
+};
+
 // Only the fields the grind-suggestion tool reads go to the browser.
 const data = grinders.map((g) => ({
   id: g.id,
@@ -78,7 +87,7 @@ const faq = [
       suggestion all update as you go.
     </p>
 
-    <FlavorBrewFinder client:load grinders={data} />
+    <FlavorBrewFinder client:load grinders={data} recipeLinks={RECIPE_FOR_METHOD} />
 
     <div class="prose">
       <h2>Flavor groups, at a glance</h2>
