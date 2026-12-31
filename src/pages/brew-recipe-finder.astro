@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import FlavorBrewFinder from '../components/FlavorBrewFinder.svelte';
+import Faq from '../components/Faq.astro';
+import ToolMeta from '../components/ToolMeta.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import PageFeedback from '../components/PageFeedback.astro';
+import SupportLink from '../components/SupportLink.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import heroImage from '../assets/stock/articles/coffee-ratio-calculator-hero.jpg';
+import { grinders, datasetModified } from '../lib/grinders';
+import { FLAVOR_GROUPS } from '../lib/flavor-brew';
+import { BREW_METHODS, METHOD_BY_ID } from '../lib/brew-methods';
+import { faqSchema, webAppSchema } from '../lib/schema';
+
+const path = '/brew-recipe-finder/';
+const title = 'Coffee recipe finder: brew to match the flavor you want';
+const description =
+  'Pick the flavor notes you want and how you like your cup, and get a brew method, ratio, temperature and grind target, a timed brew-along schedule, flash-brew (iced) numbers and a grinder setting suggestion.';
+
+// Only the fields the grind-suggestion tool reads go to the browser.
+const data = grinders.map((g) => ({
+  id: g.id,
+  brand: g.brand,
+  model: g.model,
+  step_note: g.step_note ?? null,
+  espresso_um: g.espresso_um,
+  filter_um: g.filter_um,
+  coarse_um: g.coarse_um,
+}));
+
+const faq = [
+  {
+    q: 'How are these numbers worked out?',
+    a: 'They start from the published ranges on our <a href="/grind-size-chart/">grind size chart</a> and <a href="/coffee-ratio-calculator/">ratio calculator</a> for whichever brew method you pick. “Bright” and “sweet” move the ratio, temperature and grind toward that method’s own hotter/leaner/coarser or cooler/stronger/finer end; “balanced” uses the method’s own published default exactly. They’re reasoned starting points, not a lab measurement — adjust by taste.',
+  },
+  {
+    q: 'Why does it recommend a different method than the one I use?',
+    a: 'Some flavors come through more clearly in certain methods — delicate floral and tropical notes read better from a cleaner filter brew like a V60 or AeroPress, while cocoa and caramel notes hold up better in a fuller-bodied brew like a French press or moka pot. You can still pick any method; the calculator just tells you when your flavor pick isn’t one of ours for it.',
+  },
+  {
+    q: 'What does flash brew actually do?',
+    a: 'It brews your coffee stronger onto ice, using less hot water than usual, so that once the ice melts the final glass lands back at your normal ratio. The tool works out how much goes in as hot water and how much as ice for whichever ice share you choose.',
+  },
+  {
+    q: 'How accurate is the water-cooling estimate?',
+    a: 'It’s a rough, reasoned estimate — a simple cooling model scaled by volume and vessel, not a measurement of your actual kettle. Use it as a starting point and adjust once you’ve tried it with a thermometer.',
+  },
+  {
+    q: 'Is anything I enter sent anywhere?',
+    a: 'No. The recipe, your saved links and your brew history all live only in this browser’s local storage. Nothing is sent to us.',
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    webAppSchema('Finbar Coffee recipe finder', path, description, [
+      'Recommends a brew method, ratio, temperature and grind from a flavor goal',
+      `Covers all ${BREW_METHODS.length} brew methods on the site`,
+      'Timed brew-along schedule, or a ready-at time for cold brew',
+      'Flash brew (over ice) numbers',
+      'Grinder setting suggestion from our dataset',
+      'Rough water-cooling estimate',
+      'Works offline',
+    ]),
+    faqSchema(faq),
+  ]}
+>
+  <div class="wrap">
+    <ArticleHero src={heroImage} alt="Abstract illustration of a dial and sliding scale, representing a brewing calculator" />
+    <p class="eyebrow">Tool</p>
+    <h1>{title}</h1>
+    <ToolMeta path={path} dataModified={datasetModified} />
+    <p class="lede">
+      Pick a flavor group and how you like your cup. The recipe, a brew-along timer, flash brew and a grinder setting
+      suggestion all update as you go.
+    </p>
+
+    <FlavorBrewFinder client:load grinders={data} />
+
+    <div class="prose">
+      <h2>Flavor groups, at a glance</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Flavor group</th><th scope="col">Example notes</th><th scope="col">Methods we pick first</th></tr></thead>
+          <tbody>
+            {FLAVOR_GROUPS.map((g) => (
+              <tr>
+                <th scope="row">{g.label}</th>
+                <td>{g.notes.join(', ')}</td>
+                <td>{g.methods.map((m) => METHOD_BY_ID[m].name.split(' (')[0]).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How the recipe is worked out</h2>
+      <p>
+        Choosing “bright” or “sweet” doesn’t pick an arbitrary number — it moves the ratio, temperature and grind
+        toward the method’s own published range from <a href="/coffee-ratio-calculator/">our ratio calculator</a> and{' '}
+        <a href="/grind-size-chart/">grind size chart</a>: hotter, leaner and coarser for more clarity and acidity;
+        cooler, stronger and finer for more sweetness and body. “Balanced” uses that method’s own typical numbers
+        exactly, with nothing shifted either way.
+      </p>
+      <p>
+        Want to start from a known method instead of a flavor? Our <a href="/recipes/">recipes</a> give well-known
+        techniques exactly as their creators published them, and the <a href="/coffee-ratio-calculator/">ratio
+        calculator</a> lets you solve for any of the numbers directly.
+      </p>
+
+      <Faq items={faq} />
+      <PageFeedback />
+      <SupportLink />
+    </div>
+    <RelatedLinks path={path} />
+  </div>
+</Base>

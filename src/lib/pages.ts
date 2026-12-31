@@ -226,7 +226,7 @@ const recipe = (path: string, title: string, short: string, live: string, blurb:
   live,
   blurb,
   author: 'anya',
-  related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/recipes/'],
+  related: ['/coffee-ratio-calculator/', '/brew-recipe-finder/', '/grind-size-chart/', '/recipes/'],
 });
 
 export const PAGES: PageMeta[] = [
@@ -249,7 +249,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Particle size, ratio, temperature and time for seven methods, plus a grinder-to-grinder converter.',
-    related: ['/grinder-quiz/', '/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/', '/guides/how-a-moka-pot-works/', '/guides/decaf-grind-size/', '/guides/grind-without-a-grinder/', '/guides/coffee-freshness-15-15-15-rule/'],
+    related: ['/grinder-quiz/', '/brew-recipe-finder/', '/guides/espresso-vs-pour-over-grind/', '/guides/why-is-my-coffee-sour-or-bitter/', '/coffee-ratio-calculator/', '/guides/how-a-moka-pot-works/', '/guides/decaf-grind-size/', '/guides/grind-without-a-grinder/', '/guides/coffee-freshness-15-15-15-rule/'],
   },
   {
     path: '/coffee-ratio-calculator/',
@@ -259,7 +259,17 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap.',
-    related: ['/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/', '/grinders/'],
+    related: ['/brew-recipe-finder/', '/guides/coffee-to-water-ratio/', '/recipes/', '/cold-brew-dilution-calculator/', '/cost-per-cup-calculator/', '/grind-size-chart/', '/grinders/'],
+  },
+  {
+    path: '/brew-recipe-finder/',
+    title: 'Coffee recipe finder: brew to match the flavor you want',
+    short: 'Recipe finder',
+    section: 'tool',
+    published: '2026-12-31',
+    modified: '2026-12-31',
+    blurb: 'Pick a flavor goal and get a brew method, ratio, temperature, grind, a brew-along timer, flash brew numbers and a grinder setting suggestion.',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/recipes/', '/grinder-quiz/', '/cold-brew-dilution-calculator/'],
   },
   {
     path: '/extraction-yield-calculator/',
@@ -292,7 +302,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'Shortlists for espresso, filter, hand and electric, generated from our dated dataset.',
-    related: ['/grinder-quiz/', '/grinders/', '/grind-size-chart/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
+    related: ['/grinder-quiz/', '/brew-recipe-finder/', '/grinders/', '/grind-size-chart/', '/cost-per-cup-calculator/', '/guides/hand-grinder-vs-electric/'],
   },
   {
     path: '/guides/espresso-vs-pour-over-grind/',
@@ -819,7 +829,7 @@ export const PAGES: PageMeta[] = [
     live: STAGE.recipes,
     blurb: 'Well-known brewing methods with every weight, time and temperature taken from the creator’s own video or page.',
     author: 'anya',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/'],
+    related: ['/coffee-ratio-calculator/', '/brew-recipe-finder/', '/grind-size-chart/'],
   },
   recipe(
     '/recipes/tetsu-kasuya-4-6-method/',
