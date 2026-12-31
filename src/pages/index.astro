@@ -39,7 +39,8 @@ const fmt = (d?: string) =>
         number is sourced and carries the date it was last checked.
       </p>
       <div class="hero__cta">
-        <a class="btn btn--accent" href="/coffee-ratio-calculator/">Ratio calculator</a>
+        <a class="btn btn--accent" href="/brew-recipe-finder/">Recipe finder</a>
+        <a class="btn" href="/coffee-ratio-calculator/">Ratio calculator</a>
         <a class="btn" href="/grind-size-chart/">Grind size chart</a>
       </div>
       </div>
@@ -82,6 +83,11 @@ const fmt = (d?: string) =>
       <span class="eyebrow">Calculate</span>
       <h2>Ratio calculator</h2>
       <p>Change coffee, ratio or water and the rest follows. US ounces by default, metric on one tap. Works offline.</p>
+    </a>
+    <a class="card tool" href="/brew-recipe-finder/">
+      <span class="eyebrow">Recipe + fix-it</span>
+      <h2>Brew recipe finder</h2>
+      <p>Pick a flavor goal for a full recipe with a brew-along timer, or describe a bad cup and get the exact fix.</p>
     </a>
     {isLive('/grinder-quiz/') && (
       <a class="card tool" href="/grinder-quiz/">
