@@ -9662,13 +9662,11 @@ indexed" 232, "Alternative page with proper canonical tag" 5, "Excluded by 'noin
 discovered/crawled backlog independent of new deploys. Not-indexed fell accordingly (240→238, -2).
 The "Alternative page with proper canonical tag" reason held flat at 5 (no further growth since run
 7, so the small bump noted then looks like it was a one-off, not a trend).
-
 **Sitemap:** `/sitemap-index.xml` — still 344 discovered URLs (unchanged — expected, production
 frozen), last read 29 Dec 2026 (2 days old, within the ~7-day threshold, no resubmission needed).
 
 **URL Inspection spot-check (6 pages — all came back already indexed, so no budget spent; see
 below):**
-
 | URL | Live status |
 |---|---|
 | `/` | Indexed, clean |
@@ -9729,3 +9727,18 @@ the same already-documented/accepted schema gap, not a new live bug, and the Net
 account-level with a known resolution date (7 days out). This run was off-schedule (fired by hand);
 next scheduled firing continues on the existing every-3-day cadence. Frequency step-down to weekly
 remains scheduled for the first run on/after 2027-01-22 (not yet reached).
+**Addendum (same date, second concurrent session):** this scheduled task also fired independently
+around the same time from a second session (merged indexing-health + traffic-pulse checker), which
+ran its own full pass and reached the same headline numbers (Indexed 112, Not-indexed 238, Netlify
+still frozen on `c6786ea9`/2026-12-15, 7 days left to the 2027-01-07 resolution date, traffic up
+sharply — 22 vs 11 clicks, 2.53k vs 1.89k impressions — while average position continued softening)
+before discovering on rebase that the entry above, from the other session, had already been pushed.
+Rather than log a duplicate "run 8" entry, this session's findings are folded in here as independent
+confirmation; nothing in its own pass contradicted the entry above. One difference worth noting for
+process: this session initially picked `/guides/dial-in-espresso/` as a pillar-page spot-check (high
+inbound `related[]` link count) without first checking its `STAGE` date in `src/lib/pages.ts`, which
+briefly looked like an indexing problem ("URL is unknown to Google") until the STAGE date
+(2027-01-05, still future) explained it as correct-as-designed gating, not a bug — caught and
+corrected before any indexing request was made. The entry above already followed the better
+practice of checking `STAGE` dates before inspecting, which avoided this wasted step; worth
+standardizing on checking `STAGE` first in every future run.
