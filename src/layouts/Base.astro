@@ -254,7 +254,7 @@ const homePath = (locale && translationsFor('/')[locale]) || '/';
     </footer>
 
     <ConsentBanner />
-    {meta?.section !== 'tool' && <FloatingCta locale={locale} />}
+    {meta?.section !== 'tool' && <FloatingCta locale={locale} tool={meta?.related?.includes('/brew-recipe-finder/') ? 'recipe' : 'ratio'} />}
     <BackToTop />
 
     <script is:inline>

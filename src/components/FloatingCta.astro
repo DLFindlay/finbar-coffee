@@ -1,27 +1,44 @@
 ---
 /**
- * Persistent "Try the ratio calculator" pill, bottom-right, on non-tool pages. Appears after the reader
- * scrolls a little, stays out of the way of the cookie banner, and stays dismissed once closed.
+ * Persistent "Try the ratio calculator" (or, on recipe/grinder/troubleshooting-adjacent pages, "Try
+ * the recipe finder") pill, bottom-right, on non-tool pages. Appears after the reader scrolls a
+ * little, stays out of the way of the cookie banner, and stays dismissed once closed.
+ *
+ * `tool` lets Base.astro point this at whichever tool is most relevant to the current page — it
+ * defaults to the ratio calculator (unchanged behavior) and switches to the recipe finder on pages
+ * whose own `related` array already lists /brew-recipe-finder/ (recipe pages, the grinder-shortlist
+ * guide, the sour-or-bitter guide), so the reader most likely to want it sees it.
  */
 import type { Locale } from '../lib/i18n';
 import { translationsFor } from '../lib/i18n';
 
 interface Props {
   locale?: Locale;
+  tool?: 'ratio' | 'recipe';
 }
-const { locale }: Props = Astro.props;
+const { locale, tool = 'ratio' }: Props = Astro.props;
 
-const FCTA_STRINGS: Record<Locale, { label: string; hide: string }> = {
-  es: { label: 'Prueba la calculadora de ratio', hide: 'Ocultar este acceso directo' },
-  de: { label: 'Probiere den Verhältnisrechner', hide: 'Diese Verknüpfung ausblenden' },
-  fr: { label: 'Essayez le calculateur de ratio', hide: 'Masquer ce raccourci' },
+const FCTA_STRINGS: Record<'ratio' | 'recipe', Record<Locale, { label: string; hide: string }>> = {
+  ratio: {
+    es: { label: 'Prueba la calculadora de ratio', hide: 'Ocultar este acceso directo' },
+    de: { label: 'Probiere den Verhältnisrechner', hide: 'Diese Verknüpfung ausblenden' },
+    fr: { label: 'Essayez le calculateur de ratio', hide: 'Masquer ce raccourci' },
+  },
+  recipe: {
+    es: { label: 'Prueba el buscador de recetas', hide: 'Ocultar este acceso directo' },
+    de: { label: 'Probiere den Rezeptfinder', hide: 'Diese Verknüpfung ausblenden' },
+    fr: { label: 'Essayez le chercheur de recettes', hide: 'Masquer ce raccourci' },
+  },
 };
-const t = locale ? FCTA_STRINGS[locale] : undefined;
-const href = (locale && translationsFor('/coffee-ratio-calculator/')[locale]) || '/coffee-ratio-calculator/';
+const t = locale ? FCTA_STRINGS[tool][locale] : undefined;
+const enPath = tool === 'recipe' ? '/brew-recipe-finder/' : '/coffee-ratio-calculator/';
+const href = (locale && translationsFor(enPath)[locale]) || enPath;
+const icon = tool === 'recipe' ? '☕' : '⚖';
+const enLabel = tool === 'recipe' ? 'Try the recipe finder' : 'Try the ratio calculator';
 ---
-<div class="fcta" id="fcta" hidden>
+<div class="fcta" id="fcta" data-fcta-tool={tool} hidden>
   <a class="fcta__link" href={href} data-fcta>
-    <span aria-hidden="true">⚖</span> {t?.label ?? 'Try the ratio calculator'}
+    <span aria-hidden="true">{icon}</span> {t?.label ?? enLabel}
   </a>
   <button class="fcta__x" type="button" aria-label={t?.hide ?? 'Hide this shortcut'} data-fcta-close>×</button>
 </div>
@@ -51,14 +68,15 @@ const href = (locale && translationsFor('/coffee-ratio-calculator/')[locale]) ||
       }).observe(footer);
     }
     update();
-    el.querySelector('[data-fcta]')?.addEventListener('click', () => track('floating_cta_click', { page_path: location.pathname }));
+    const toolName = el.dataset.fctaTool ?? 'ratio';
+    el.querySelector('[data-fcta]')?.addEventListener('click', () => track('floating_cta_click', { page_path: location.pathname, tool: toolName }));
     el.querySelector('[data-fcta-close]')?.addEventListener('click', () => {
       dismissed = true;
       try {
         localStorage.setItem(KEY, '1');
       } catch {}
       update();
-      track('floating_cta_dismiss', { page_path: location.pathname });
+      track('floating_cta_dismiss', { page_path: location.pathname, tool: toolName });
     });
   }
 </script>
