@@ -9596,3 +9596,44 @@ window.
 - All three code fixes matched the described "before" state and were applied. Across the 255 English combo pages the longest `<title>` is now 91 chars and the longest meta description 112; H1, on-page summary and schema are unchanged.
 - **The Known Findings Reference table did not exist on the remote**: it was lost with the unpushed commits. It was recreated with the three rows handed over plus four backed by this entry. Any other rows the original held still need re-adding by the review task.
 - **Premature-link sweep of the built site** (links from indexable pages to `noindex` staged pages): three more English pages do this, with no `isLive()` check on those links. `/extraction-yield-calculator/` links to `/guides/dial-in-espresso/`, `/guides/espresso-troubleshooting/` and `/guides/pour-over-troubleshooting/`; `/guides/coffee-equipment-terms/` links to `/guides/glossary/`; `/guides/french-press-troubleshooting/` links to `/guides/pour-over-troubleshooting/`. Another 84 such links sit on the es/de/fr pages, pointing at English pages that are still staged. Logged, not fixed: outside the fixes handed over.
+
+## 2026-12-31 — Scheduled social-posting run: forced quote-card run (first quote card ever posted), Instagram
+
+Ran the recurring social-posting task. Rebased onto `FETCH_HEAD` first (no conflicts).
+
+**Priority check:** `/guides/coffee-equipment-terms/` had `heroPostedInstagram: "2026-12-28"` /
+`heroPostedPinterest: null`, so its Pinterest pin was due (priority 1, Instagram posted 3 days
+ago). But per the "guaranteed quote-card slot" note added 2026-12-25 and re-confirmed in the
+prompt 2026-12-28: `data/social-quotes.json`'s 8 entries had never once been posted across every
+run so far (counted the task's own run history from this doc's dated entries — 7 prior scheduled
+firings: 2026-12-14, 16, 18, 22, 24, 25, 28 — making this the 8th, which lands on "every 4th run"
+by either a 4/8 or a 1-indexed count). Treated this as the forced quote-card run: **skipped the
+due Pinterest pin on purpose** (not lost — still due next run, now one run later) and posted a
+quote card instead, per priority 3's own method.
+
+**Picked `us-daily-66`** (file-order tiebreak — all 8 entries are equally untouched, `posted`
+all-null). Installed `cairocffi` (not already present in this session), generated the card with
+`scripts/social/generate_card.py us-daily-66 <path>.png` (1080x1350, Instagram-only per the
+script's own doc comment — quote cards don't get a Pinterest size). Reviewed the render: on-brand
+palette, "66%" in terracotta, no AI-tell construction issues.
+
+Committed the PNG to David's Downloads via the device bridge per the task's instructions, but
+uploaded to Instagram using the container path (`/mnt/user-data/outputs/...`) directly into
+Chrome's file-upload tool, per the 2026-12-24/28 lesson that the Windows-path spelling gets
+rejected — confirmed working again this run. Posted via Claude in Chrome on the logged-in
+`finbarcoffeeco` account (no ads-consent interstitial this run; window needed resizing from the
+default 1280x631 to get the caption/share panel to render instead of overlapping — noting this in
+case it recurs). Used the entry's own authored caption verbatim (hook + NCA source line) plus 5
+hashtags (#CoffeeFacts #CoffeeLovers #CoffeeCulture #CoffeeStats #HomeBarista), left "Add AI label"
+off (this is a rendered text/graphic card, not an AI image — no AI tool touched it), and added
+custom alt text describing the card's text and source. Live post:
+https://www.instagram.com/p/DhnAa8EANkS/
+
+Logged `posted.instagram: "2026-12-31"` for `us-daily-66` in `data/social-quotes.json` (pinterest
+stays null — quote cards are Instagram-only). The coffee-equipment-terms Pinterest pin remains due
+and should be the next run's priority-1 pick unless it also lands on a forced slot. Backlog note,
+unchanged: well over a dozen live articles are still unlogged for their first Instagram post, so
+without this forced-slot rule the per-article queue would keep crowding out quote cards indefinitely
+— worth keeping the every-4th-run rule in the task's own prompt going forward (and worth deciding
+with David whether "every 4th" should count only full runs that did nothing else, since this run's
+count of "8" could be read either way).
