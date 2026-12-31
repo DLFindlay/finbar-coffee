@@ -1,6 +1,7 @@
 # Finbar Coffee
 
-finbarcoffee.com: grinder comparison, grind size chart + converter, coffee-to-water ratio calculator.
+finbarcoffee.com: grinder comparison, grind size chart + converter, coffee-to-water ratio calculator, and a
+flavor-based brew recipe finder.
 Astro + Svelte islands + TypeScript, static output, hosted on Netlify. Project brief: [`docs/STRATEGY.md`](docs/STRATEGY.md).
 
 ## Run it
@@ -69,6 +70,12 @@ create a **Custom Event trigger** plus a **GA4 Event tag** in GTM:
 | `cost_per_cup_use` (debounced) | `edited_field`, `method`, `dose_g`, `cost_per_cup_a`, `cost_per_cup_b`, `unit_system` |
 | `cost_per_cup_method_select` | `method` |
 | `cold_brew_dilution_use` (debounced) | `edited_field`, `concentrate_ml`, `brew_ratio`, `dilution`, `diluent`, `servings`, `unit_system` |
+| `flavor_brew_flavor_select` / `flavor_brew_taste_select` / `flavor_brew_method_select` | `flavor`, `taste`, `method`, `well_suited` |
+| `flavor_brew_use` (debounced) / `flavor_brew_prefilled` | `flavor`, `taste`, `method`, `dose_g`, `water_g`, `ratio`, `unit_system` |
+| `flash_brew_toggle` / `flash_brew_use` | `on`, `ice_pct` |
+| `grind_suggestion_grinder_select` | `grinder_id` |
+| `water_cooling_use` (debounced) | `volume_ml`, `vessel`, `target_f`, `unit_system` |
+| `brew_history_log` | `method`, `flavor`, `taste`, `rating` |
 | `affiliate_click` | `retailer`, `product`, `page_path` |
 | `floating_cta_click` / `floating_cta_dismiss` | `page_path` |
 
@@ -148,6 +155,7 @@ Run the last command only after checking the draft URL. After each production de
 | `/grinders/` | Grinder comparison and filter tool |
 | `/grind-size-chart/` | Grind size chart, grind spectrum, grinder converter |
 | `/coffee-ratio-calculator/` | Ratio calculator (prefill: `?method=aeropress&dose=15&ratio=14`, dose in grams; `/calc` redirects here) |
+| `/brew-recipe-finder/` | Flavor → brew method/ratio/temp/grind recommender, brew-along timer, flash brew, grinder setting suggestion, water-cooling estimate (prefill: `?flavor=citrus&taste=bright&method=aeropress&dose=15`) |
 | `/caffeine-calculator/` | Caffeine per drink and daily total vs. the FDA 400 mg figure (live Dec 7) |
 | `/cost-per-cup-calculator/` | Cost per cup and per 100 g, two bags side by side (live Dec 9) |
 | `/cold-brew-dilution-calculator/` | Water/milk to add to concentrate, servings, equivalent strength (live Dec 12) |

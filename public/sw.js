@@ -1,7 +1,7 @@
 // Finbar Coffee service worker: keeps the tools usable offline once they have been loaded.
 // Pages: network first, falling back to the last cached copy. Hashed build assets: cache first.
 const CACHE = 'finbar-v1';
-const PRECACHE = ['/coffee-ratio-calculator/', '/grind-size-chart/', '/favicon.svg'];
+const PRECACHE = ['/coffee-ratio-calculator/', '/brew-recipe-finder/', '/grind-size-chart/', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

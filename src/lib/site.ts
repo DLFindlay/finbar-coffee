@@ -14,6 +14,7 @@ export const NAV = [
   { href: '/grinders/', label: 'Compare grinders' },
   { href: '/grind-size-chart/', label: 'Grind size chart' },
   { href: '/coffee-ratio-calculator/', label: 'Ratio calculator' },
+  { href: '/brew-recipe-finder/', label: 'Recipe finder' },
   { href: '/guides/', label: 'Guides' },
 ];
 
