@@ -268,8 +268,8 @@ export const PAGES: PageMeta[] = [
     section: 'tool',
     published: '2026-12-31',
     modified: '2026-12-31',
-    blurb: 'Pick a flavor goal and get a brew method, ratio, temperature, grind, a brew-along timer, flash brew numbers and a grinder setting suggestion.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/recipes/', '/grinder-quiz/', '/cold-brew-dilution-calculator/'],
+    blurb: 'Pick a flavor goal and get a brew method, ratio, temperature, grind, a brew-along timer, flash brew numbers, a grinder setting suggestion and a bad-cup troubleshooter.',
+    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/recipes/', '/grinder-quiz/', '/cold-brew-dilution-calculator/', '/guides/why-is-my-coffee-sour-or-bitter/', '/espresso-troubleshooter/'],
   },
   {
     path: '/extraction-yield-calculator/',
@@ -322,7 +322,7 @@ export const PAGES: PageMeta[] = [
     published: D,
     modified: D,
     blurb: 'A checklist that fixes most bad cups in the right order: ratio, grind, time, temperature.',
-    related: ['/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/guides/espresso-troubleshooting/', '/guides/pour-over-troubleshooting/'],
+    related: ['/brew-recipe-finder/', '/coffee-ratio-calculator/', '/grind-size-chart/', '/guides/espresso-vs-pour-over-grind/', '/guides/espresso-pressure-why-lower-can-taste-better/', '/guides/espresso-troubleshooting/', '/guides/pour-over-troubleshooting/'],
   },
   {
     path: '/guides/espresso-pressure-why-lower-can-taste-better/',
