@@ -41,6 +41,7 @@ One row per settled finding from the SEO tools this project checks. Check here b
 | Bing Site Explorer / Backlinks | Small-but-healthy numbers (36 URLs tracked, 35 indexed; 3 referring domains, 6 referring pages) | Expected, not actionable | Consistent with Yandex's own small/young-site backlink readout; nothing broken | 2026-12-28 |
 | Bing URL Submission — backlog process | 1,395 indexable URLs had never been submitted (daily quota is 100) | Ongoing, now automated | A dedicated daily task ("Finbar Coffee: daily Bing URL submission backlog") now clears ~100/day and self-disables once the full indexable set has been submitted at least once | 2026-12-28 |
 | Translated grinder/combo pages (`es`/`de`/`fr`) | Titles and meta descriptions still run long (same issue as the now-fixed English pages) | Known follow-up, not yet fixed | The 2026-12-29 `metaDescription`/`seoTitle` override mechanism in `Base.astro`/`Article.astro` is English-only so far; extending it to translated pages is still open | 2026-12-29 |
+| Semrush MCP connector | Account out of API units | Recurring, not fixable from inside a session | First seen 2026-12-28; still exhausted as of the 2027-01-01 keyword-ranking round. Workaround in use: pull the needed Semrush figures via Claude in Chrome (signed-in web UI) instead of the MCP tools. Resolution depends on David's account/billing, not a code fix | 2027-01-01 |
 
 ## Site Intention & Targets
 
@@ -9943,3 +9944,53 @@ published since 2026-12-13 are still unlogged for their first Instagram post, so
 forced-quote-card rule the next few runs should go back to the per-article Instagram queue unless a
 run lands on that forced slot (10th scheduled firing next, not a multiple of 4 by either the 4/8 or
 1-indexed count from the 2026-12-31 entry's reasoning).
+
+## 2027-01-01 — Keyword-ranking content fixes applied (handoff from a live-conversation session's Semrush/SERP research)
+
+Applied three code fixes, handed off from a live conversation that had been doing keyword-ranking
+follow-up from a user-supplied GSC "Top queries" screenshot. Semrush API units are still exhausted
+(see Known Findings Reference row above, first seen 2026-12-28), so the handoff's volume/difficulty
+figures were pulled via Semrush's signed-in web UI through Claude in Chrome rather than the MCP
+tools, plus live SERP spot-checks. Rebased onto `FETCH_HEAD` first; no conflicts, no overlapping
+Known Findings rows for any of the three pages touched.
+
+**Fix 1 — `/guides/coffee-to-water-ratio/`.** Target query "how much water for coffee" (0 clicks,
+11 impressions, position 83.1) has low base volume (70/mo, KD 18%) but sits next to an
+8.6K/mo-volume, 479-keyword variant cluster ("how much coffee for N cups of water", all Easy
+difficulty) the page never addressed — it only covered grams and ratios, no cup-based phrasing.
+Added four FAQ entries (4, 6, 8 and 10 cups of water), each giving the fl oz/gram water figure, the
+coffee weight at a 1:16 ratio, and the tablespoon equivalent, cross-referencing the page's own
+existing "a coffee-maker cup is usually 5 to 6 fl oz, not 8" caveat. Verified the arithmetic
+independently (29.57 g per fl oz, ÷16 for a 1:16 ratio, ÷6 g per level tablespoon) before publishing
+rather than trusting the handoff's numbers verbatim — all four matched.
+
+**Fix 2 — `/guides/affogato/` + `src/lib/schema.ts`.** Target queries "affogato" (135.0K/mo, KD 61%,
+SERP dominated by formal recipe-card blog posts) and "affogato coffee" (0 clicks, 11 impressions,
+position 71.5). Bare "affogato" isn't realistically winnable at our current link profile, but
+"affogato coffee" (12.1K/mo, KD 40), "what is affogato" (5.4K/mo, KD 30) and "what is an affogato"
+(2.4K/mo, KD 44) are explainer-intent queries that match the page's existing non-recipe format —
+it just lacked the structured recipe content and schema that competing posts have. Added a
+`recipeSchema()` helper to `schema.ts` (Recipe type, name/description/ingredients/instructions/
+prepTime/recipeYield only — deliberately no aggregateRating, review or nutrition fields, same
+no-fabrication discipline as `grinderProduct()`), and a short "How to make it" section to the page
+body between "The classic recipe" and "Where the name comes from", using the same ingredients/steps
+the schema now describes. Left the existing title and H1 unchanged since they already match the
+"what is affogato" framing Semrush confirms is the realistic target, not the unwinnable bare term.
+
+**Fix 3 — `/guides/stepped-vs-stepless-grinders/`.** Target queries "stepless vs stepped grinder"
+(pos 51.2) and "what is a stepless grinder" (pos 38.4), both genuinely tiny volume (30/mo each, KD
+not computable) — not worth heavy investment, but the fix was free. Added one short definitional
+paragraph directly after the H1, stating plainly what stepless vs. stepped actually means, ahead of
+the existing more discursive opening paragraph. Rest of the page unchanged.
+
+**No action taken on** `/grinders/` ("coffee grinder comparison", 20/mo US volume): already ranking
+around position 8.5 mostly because competition for a term this small is thin; not worth touching
+for this round.
+
+**Checks:** `npm run build`, `npx astro check`, `npm run check-links` and `npm run check-copy` all
+passed clean. None of the three fixes touched layout, CSS or a table, so `check-mobile` wasn't run.
+
+**For David:** three small, low-risk content/schema additions targeting keyword variants your GSC
+screenshot surfaced, not the unwinnable high-volume head terms. Semrush is still out of API units
+(now a recurring, logged issue, see the Known Findings row above) — the monthly review task is
+working around it via the Chrome-signed-in web UI for now.

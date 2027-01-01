@@ -166,6 +166,33 @@ export function howToSchema(o: { name: string; description: string; path: string
 }
 
 /**
+ * Recipe markup for a simple, non-baked drink/dessert recipe. Deliberately minimal and
+ * non-fabricated, same discipline as grinderProduct above: no aggregateRating, review or nutrition
+ * fields, and no image unless a real photo is passed in, because we have not collected ratings or
+ * verified nutrition data and don't fabricate either. Add those fields only once they're genuinely
+ * earned (real reader ratings, a verified nutrition panel).
+ */
+export function recipeSchema(o: {
+  name: string;
+  description: string;
+  ingredients: string[];
+  instructions: string[];
+  prepTime?: string;
+  recipeYield?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: o.name,
+    description: o.description,
+    recipeIngredient: o.ingredients,
+    recipeInstructions: o.instructions.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text: strip(text) })),
+    ...(o.prepTime ? { prepTime: o.prepTime } : {}),
+    ...(o.recipeYield ? { recipeYield: o.recipeYield } : {}),
+  };
+}
+
+/**
  * Markup for an in-browser tool page (calculator, quiz, grid). Deliberately typed as WebPage, not
  * WebApplication/SoftwareApplication: Google's structured-data guidelines require an aggregateRating
  * or review on any SoftwareApplication subtype, and (per grinderProduct's comment above) we don't

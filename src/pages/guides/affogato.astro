@@ -6,7 +6,7 @@ import Sources from '../../components/Sources.astro';
 import heroImage from '../../assets/stock/articles/affogato-hero.jpg';
 import { STAGE, isLive } from '../../lib/pages';
 import { METHOD_BY_ID } from '../../lib/brew-methods';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, recipeSchema } from '../../lib/schema';
 
 const title = 'Affogato: what it is and how to make one';
 const description =
@@ -50,6 +50,20 @@ const faq = [
     a: 'Both, depending on where it is served. Italian cafés and restaurants generally treat it as a dessert, served in a bowl or glass with a spoon; some cafés outside Italy list it among coffee drinks instead. The preparation does not change either way.',
   },
 ];
+
+const recipe = recipeSchema({
+  name: title,
+  description,
+  ingredients: ['1 scoop vanilla gelato or fior di latte', '1 shot hot espresso', 'Optional: a shot of liqueur (grappa or amaretto) for an affogato corretto'],
+  instructions: [
+    'Scoop the gelato into a small glass or bowl.',
+    'Pull a shot of hot espresso.',
+    'Pour the espresso directly over the gelato.',
+    'Serve immediately, while the espresso is still hot.',
+  ],
+  prepTime: 'PT2M',
+  recipeYield: '1 serving',
+});
 ---
 <Article
   title={title}
@@ -57,7 +71,7 @@ const faq = [
   published={STAGE.affogato}
   eyebrow="Coffee drinks"
   author="finbar"
-  schema={[faqSchema(faq)]}
+  schema={[faqSchema(faq), recipe]}
 >
   <ArticleHero src={heroImage} alt="A scoop of gelato in a glass with espresso poured over it" />
   <p>
@@ -78,6 +92,17 @@ const faq = [
     Serve immediately: the whole point is the contrast between the hot espresso and the cold,
     melting gelato, which starts fading within a minute or two.
   </p>
+
+  <h2>How to make it</h2>
+  <p>
+    Scoop the gelato into a small glass or bowl, pull a shot of espresso, pour it directly over the
+    gelato, and serve right away. That is the whole recipe: no mixing, no chilling, no extra step.
+  </p>
+  <ul>
+    <li>1 scoop vanilla gelato or fior di latte</li>
+    <li>1 shot hot espresso</li>
+    <li>Optional: a shot of liqueur (grappa or amaretto) for an affogato corretto</li>
+  </ul>
 
   <h2>Where the name comes from, and what’s actually known about its history</h2>
   <p>
