@@ -9897,3 +9897,49 @@ staged for Jan 5 anyway, so there was nothing live yet to submit. Queue has 5 un
 reserve, comfortably above the floor, so no fresh keyword research was needed this week. The
 Connectively quote-claim watch (#98108) wasn't checked this run for the same no-Chrome reason;
 still well inside its six-month window.
+
+## 2027-01-01 — Scheduled social-posting run: Pinterest pin for the coffee-equipment-terms guide
+
+Ran the recurring social-posting task. Rebased onto `FETCH_HEAD` first (no conflicts; already at
+tip). Priority check: `data/social-post-log.json` showed `/guides/coffee-equipment-terms/` with
+`heroPostedInstagram: "2026-12-28"` and `heroPostedPinterest: null` — an overdue Pinterest pin (4
+days since the Instagram post), the highest-priority case per the task's own ordering. The prior
+run (2026-12-31) was the forced quote-card slot (its own entry flagged this pin as "remains due and
+should be the next run's priority-1 pick unless it also lands on a forced slot"); counting this
+task's scheduled firings (2026-12-14, 16, 18, 22, 24, 25, 28, 31 forced), this is the 9th, not a
+multiple of 4 either way, so priority 1 applied normally rather than forcing another quote card.
+
+Installed `cairocffi` was not needed this run (Pinterest pins use `generate_article_card.py`, which
+needs Pillow, already present). Generated the Pinterest crop with `scripts/social/generate_article_card.py`
+(1000x1500, plain photo crop, no baked-in text) from the article's own hero
+(`coffee-equipment-terms-hero.jpg` — the same two-grinder-hoppers photo already used for this
+article's Instagram post; same photo, reformatted per platform, not a new stock image). Committed
+the PNG to David's Downloads via the device bridge for the record, then uploaded it to Chrome's file
+input using the container path (`/mnt/user-data/outputs/...`) directly, per the now-standard lesson
+that the Windows-path spelling gets rejected there.
+
+Posted to the Finbar Pinterest account's "Espresso & Brewing Guides" board via Claude in Chrome
+(confirmed logged in as the "Finbar" business account first). Title "What burrs, WDT and Q Grader
+actually mean" (distinct wording from the Instagram caption's "Burrs. WDT. Q Grader. Bypass shot."),
+description leading with the five defined terms, no em dash, no "X, not Y" construction.
+
+**Link field: same standing block, sixth data point.** Entered
+`https://finbarcoffee.com/guides/coffee-equipment-terms/` into the Link field at creation time per
+CLAUDE.md's standing process; got the same "Sorry, we blocked this link because it may lead to
+spam" response immediately on blur — identical to all five prior pins (2026-12-12, 2026-12-16, two
+on 2026-12-22, 2026-12-25). Cleared the field and published without a destination link, per the
+standing instruction not to keep hammering it same-day. Six attempts across five different days,
+zero ever accepted — this remains a confirmed standing block on `finbarcoffee.com` specifically
+rather than a one-off propagation delay; still worth David contacting Pinterest support about
+directly, as flagged in every prior entry.
+
+Live pin: https://www.pinterest.com/pin/1098315427917642611/ — confirmed in place on the board
+(by the "Finbar" account, correct title/description, board "Espresso & Brewing Guides") immediately
+after publish.
+
+Logged `heroPostedPinterest: "2027-01-01"` in `data/social-post-log.json`. All five tracked articles
+now have full Instagram+Pinterest coverage. Backlog note, unchanged: well over a dozen live articles
+published since 2026-12-13 are still unlogged for their first Instagram post, so per the every-4th
+forced-quote-card rule the next few runs should go back to the per-article Instagram queue unless a
+run lands on that forced slot (10th scheduled firing next, not a multiple of 4 by either the 4/8 or
+1-indexed count from the 2026-12-31 entry's reasoning).
