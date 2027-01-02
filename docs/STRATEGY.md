@@ -9994,3 +9994,17 @@ passed clean. None of the three fixes touched layout, CSS or a table, so `check-
 screenshot surfaced, not the unwinnable high-volume head terms. Semrush is still out of API units
 (now a recurring, logged issue, see the Known Findings row above) — the monthly review task is
 working around it via the Chrome-signed-in web UI for now.
+
+## 2027-01-02 — Quarterly check-in: price/review data source still not picked, nothing to refresh
+
+Routine quarterly check per `CLAUDE.md`'s "Review data — refresh every ~3 months" section. Checked
+`data/affiliate-links.json` for any new `price` fields (none beyond the existing UK-only manual
+entries already there — no `asin`, no rating/review fields of any kind) and re-read this doc's
+decision log for the gate status: the 2026-12-24 content-supply pass still lists individual
+grinder/moka-pot product reviews as "genuinely skip (not scheduled)... gated behind David's
+price/review-data source decision," with no entry anywhere after that recording a decision. No
+working price/review data source exists yet, so per `CLAUDE.md`'s "Amazon — do not attempt to
+automate price-checking" section this is not a job to attempt by scraping/navigating Amazon
+directly. Did not touch any code or content this run. Flagged to David via notification: pick a
+source (manual entry, the Amazon Product Advertising API, or a paid connector like Keepa/TinyFish)
+so this can move forward once he has.
